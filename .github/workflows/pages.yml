@@ -35,7 +35,16 @@ jobs:
             git clone --depth 1 --branch dev "https://github.com/${{ github.repository }}.git" dev
             echo "present=true" >> "$GITHUB_OUTPUT"
           fi
+      # A release puts main and dev on the same commit, so both of their checks start a publish of the same site.
+      # Pages refuses a second deployment of one commit (deployment_failed): leave it to dev's run.
+      - name: Skip a duplicate publish
+        id: duplicate
+        run: |
+          if [ "${{ github.event.workflow_run.head_branch }}" = "main" ] && [ "${{ steps.dev.outputs.present }}" = "true" ] && [ "$(git -C dev rev-parse HEAD)" = "${{ github.event.workflow_run.head_sha }}" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"; echo "main and dev are the same commit: dev's run publishes it."
+          fi
       - name: Assemble site
+        if: steps.duplicate.outputs.skip != 'true'
         run: |
           set -euo pipefail
           copy() { mkdir -p "$2"; tar -C "$1" --exclude=.git --exclude=.github --exclude=tests --exclude=tools --exclude=docs --exclude=design --exclude=legacy -cf - . | tar -C "$2" -xf -; }
@@ -53,6 +62,7 @@ jobs:
           if [ -z "${{ github.event.workflow_run.head_sha }}" ]; then echo "version=$(git -C dev rev-parse HEAD 2>/dev/null || git -C main rev-parse HEAD)" >> "$GITHUB_OUTPUT"; fi
         id: assemble
       - id: artifact
+        if: steps.duplicate.outputs.skip != 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
@@ -63,6 +73,7 @@ jobs:
       # The deploy sometimes cannot see the artifact it was just given ("No artifacts named github-pages",
       # 2026-11-25 and 2026-11-26): wait 30 s and try once more.
       - id: deployment
+        if: steps.duplicate.outputs.skip != 'true'
         uses: actions/github-script@v7
         env:
           ARTIFACT_ID: ${{ steps.artifact.outputs.artifact_id }}
