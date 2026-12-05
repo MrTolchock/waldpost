@@ -58,7 +58,7 @@ const output=process.env.FARBTUPF_SHOTS||'/tmp/waldpost-friend-assignments';
    for(const [host,name]of Object.entries(hosts)){
     const expected=games.filter(game=>game.host===host).map(game=>game.id).sort();
     // since 9.4.43 the reading Rätsel are Dachs' only one; Eule, Maus, Igel, Reh, Eisvogel and Steinbock keep one each
-    assert.equal(expected.length,['bird','beaver','fish','frog'].includes(host)?2:1,host);
+    assert.equal(expected.length,host==='fish'?3:['bird','beaver','frog'].includes(host)?2:1,host);
     await active().getByRole('button',{name:name+' ('+expected.length+')',exact:true}).click();
     const cards=active().locator('.gallery-puzzle');
     assert.deepEqual((await cards.evaluateAll(nodes=>nodes.map(node=>node.dataset.puzzle))).sort(),expected);
@@ -78,7 +78,7 @@ const output=process.env.FARBTUPF_SHOTS||'/tmp/waldpost-friend-assignments';
    assert.equal(await active().locator('.hedge [data-subject="forest-stone"]').count(),3); // 23 Nov: rocks [1,5,10] force a detour
    assert.equal(await active().locator('[data-character="mailman"],[data-subject="swiss-postbox"]').count(),0);
    await page.screenshot({path:output+'/deer-route-'+width+'.png'});
-   for(const [id,key,selector]of [['add','1-1','.puzzle-addition'],['compare','3-4','.puzzle-compare']]){
+   for(const [id,key,selector]of [['add','1-1','.puzzle-addition'],['subtract','7-3','.puzzle-subtraction'],['compare','3-4','.puzzle-compare']]){
     await page.evaluate(({id,key})=>FK.puzzleReview.preview(id,id+'/'+key),{id,key});
     assert.ok(await active().locator(selector+' [data-subject="fish-swim"]').count());
     assert.equal(await active().locator(selector+' [data-subject="forest-apple"],'+selector+' [data-subject="forest-berry"]').count(),0);
