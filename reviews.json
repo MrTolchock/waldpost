@@ -33285,6 +33285,15 @@
       "at": "2026-12-05T20:28:08.944Z",
       "seen": true,
       "operation": "5815840e-755a-40d5-91c1-a110e86bea8d"
+    },
+    "stufe:syllable@6557e734a3857a42": {
+      "key": "stufe:syllable",
+      "revision": "6557e734a3857a42",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-05T20:28:23.229Z",
+      "seen": true,
+      "operation": "52d5d10f-532d-49fa-baab-760eaecc4594"
     }
   },
   "history": [
