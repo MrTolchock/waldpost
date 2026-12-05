@@ -33204,6 +33204,15 @@
       "at": "2026-12-05T20:26:28.304Z",
       "seen": true,
       "operation": "c8c457b5-511b-4820-b834-772f4c7b66d2"
+    },
+    "stufe:count@2846532978fce207": {
+      "key": "stufe:count",
+      "revision": "2846532978fce207",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-05T20:26:42.218Z",
+      "seen": true,
+      "operation": "f8a9adde-699f-41d4-8f35-4b64d82fcc1f"
     }
   },
   "history": [
