@@ -33267,6 +33267,15 @@
       "at": "2026-12-05T20:27:45.450Z",
       "seen": true,
       "operation": "1d2dbc3d-02a4-419f-9784-1b4d26d232ce"
+    },
+    "stufe:friends-bird@009ff561cc5463df": {
+      "key": "stufe:friends-bird",
+      "revision": "009ff561cc5463df",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-05T20:27:56.979Z",
+      "seen": true,
+      "operation": "cdf646ef-a8b2-4442-85cb-7a5758afe219"
     }
   },
   "history": [
