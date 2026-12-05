@@ -10,6 +10,7 @@
     'friends-ibex':['MA.2.A.2.a','Wiederholungsmuster fortsetzen und ergänzen','AAB, ABB, ABC, ABAC, AABC mit Stein, Tanne und Blume; Lücke am Ende oder in der zweiten Gruppe'],
     count:['MA.1.A.2.a','Mengen gezielt zählen','6–15 Marienkäfer zwischen Bienen und Schnecken'],
     add:['MA.1.A.3.a','Sichtbare Gruppen addieren','Zwei positive Summanden; Summe höchstens 10'],
+    subtract:['MA.1.A.3.a','Sichtbar wegnehmen und den Rest bestimmen','2–10 Fische; 1 bis alle ausser einem schwimmen weg; Rest 1–9'],
     rocket:['MA.1.A.4.b','Mengen ergänzen','Gesamtmenge 5–10; besetzte und freie Plätze'],
     picnic:['MA.1.A.4.a (Übung)','Eins zu eins gerecht verteilen','2–4 Freunde; 1–10 Beeren je Freund; insgesamt höchstens 20'],
     syllable:['D.1.A.1.b','Wörter in Silben zerlegen','1–5 Silben; vertraute Bildwörter'],
@@ -150,6 +151,8 @@
   for(let n=6;n<=15;n++)for(let b=2;b<=4;b++)add('count',n+'-'+b,n+' Käfer, '+b+' Bienen',{kind:'count',prompt:'Wie viele Marienkäfer sind hier?',count:n,answer:n,choices:numeric(n),bugs:[...Array(n).fill('ladybird'),...Array(b).fill('bee'),...Array(2).fill('snail')]});
   // Sums 2–10; the ten-partners (sum 10) were added on 23 Nov.
   for(let a=1;a<=9;a++)for(let b=1;b<=10-a;b++)add('add',a+'-'+b,a+' + '+b,{kind:'add',item:'fish-swim',prompt:'Wie viele Fische sind es zusammen?',a,b,answer:a+b,choices:numeric(a+b)});
+  // Mengen abziehen (5 Dec 2026, owner sign-off of variant B): fish that swim away are crossed out; at least one stays.
+  for(let a=2;a<=10;a++)for(let b=1;b<a;b++)add('subtract',a+'-'+b,a+' − '+b,{kind:'subtract',item:'fish-swim',prompt:'Wie viele Fische bleiben?',a,b,answer:a-b,choices:numeric(a-b)});
   const animalQuestions=[
     // Retired after the 22 November review; null keeps later stable IDs.
     null,
@@ -251,9 +254,9 @@
   // Each Aufgabe's slot depends only on its own stable ID and a fixed per-pool salt, so adding or editing another Aufgabe never moves it
   // (and never reopens its review). The salts were chosen once so that every pool spreads its answers evenly (syllable words with one
   // or five syllables can only stand left or right).
-  const slotSalts={count:'39:',add:'24:',rocket:'39:',syllable:'2207:','neighbours-both':'25:','neighbours-left':'13:'};
+  const slotSalts={count:'39:',add:'24:',subtract:'949:',rocket:'39:',syllable:'2207:','neighbours-both':'25:','neighbours-left':'13:'};
   function balanceSlots(pool,items,slots,apply){for(const it of items){const allowed=slots(it);apply(it,allowed[spread(slotSalts[pool]+it.id)%allowed.length]);}}
-  const numberWindows={count:[0,20],add:[0,20],rocket:[0,10],syllable:[1,5]};
+  const numberWindows={count:[0,20],add:[0,20],subtract:[0,10],rocket:[0,10],syllable:[1,5]};
   for(const [id,[min,max]]of Object.entries(numberWindows))balanceSlots(id,pools[id],it=>[0,1,2].filter(slot=>it.question.answer-slot>=min&&it.question.answer-slot+2<=max),(it,slot)=>{const start=it.question.answer-slot;it.question.choices=[start,start+1,start+2];});
   // Zahlennachbarn: the right neighbours appear at the start, in the middle or at the end of the card row; the shown numbers never repeat.
   const neighbourRows={null:[n=>[n-1,n+1,n+2,n+3],n=>[n-2,n-1,n+1,n+2],n=>[n-3,n-2,n-1,n+1]],left:[n=>[n+1,n+2,n+3],n=>[n-2,n+1,n+2],n=>[n-3,n-2,n+1]]};

@@ -15972,6 +15972,7 @@
             "friends-badger",
             "add",
             "syllable",
+            "subtract",
             "compare",
             "vowels"
           ]
@@ -16355,6 +16356,7 @@
             "robot",
             "treasure",
             "neighbours",
+            "subtract",
             "compare",
             "vowels",
             "read-puzzle"
@@ -16387,6 +16389,7 @@
             "robot",
             "treasure",
             "neighbours",
+            "subtract",
             "compare",
             "mirror",
             "vowels",
@@ -16489,6 +16492,7 @@
             "robot",
             "treasure",
             "neighbours",
+            "subtract",
             "compare",
             "mirror",
             "vowels",

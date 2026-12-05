@@ -11,6 +11,7 @@
     'friends-beaver':'In jeder Reihe liegen die gleichen Dinge wie in der ersten Reihe. Welches Bild fehlt?',
     count:'Zähle nur die roten Marienkäfer zwischen den anderen Waldbewohnern. Wähle dann die Zahl.',
     add:'Zähle die Fische in beiden Gruppen zusammen und wähle das Ergebnis.',
+    subtract:'Ein paar Fische schwimmen weg. Zähle, wie viele bleiben. Wähle dann die Zahl.',
     rocket:'Jede Fliege hat einen Platz. Zähle die freien Plätze.',
     picnic:'Ziehe die Beeren zu den Freunden, bis alle gleich viele haben. Du kannst Beeren zurück oder zu einem anderen Freund ziehen.',
     syllable:'Sprich das Bildwort langsam. Zähle seine Silben und wähle die passende Zahl.',
@@ -45,6 +46,10 @@
     if(id==='add'){
       const [a,b]=mix([[2,3],[4,2],[3,4],[5,3],[6,4]],r)[round];
       return {...q,kind:'add',item:'fish-swim',prompt:'Wie viele Fische sind es zusammen?',a,b,answer:a+b,choices:numbers(a+b,12,random)};
+    }
+    if(id==='subtract'){
+      const [a,b]=mix([[5,2],[7,3],[4,1],[9,4],[10,6]],r)[round];
+      return {...q,kind:'subtract',item:'fish-swim',prompt:'Wie viele Fische bleiben?',a,b,answer:a-b,choices:numbers(a-b,10,random)};
     }
     if(id==='pattern'){
       const tokens=mix(['forest-leaf','forest-nut','forest-feather'],random),unit=[[0,0,1],[0,1,1],[0,1,2],[0,1,0,2],[0,0,1,2]][round].map(i=>tokens[i]);

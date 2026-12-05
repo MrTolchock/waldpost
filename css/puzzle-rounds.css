@@ -502,4 +502,13 @@ body .screen-puzzle:is([data-game=add],[data-game=compare]){--pv-fish:min(var(--
 @media(max-width:340px){body .screen-puzzle[data-game=add]{--pv-pic:34px}body .screen-puzzle .puzzle-addition>section{padding:6px !important}}
 body .screen-puzzle :is(.puzzle-addition,.puzzle-compare) .puzzle-objects{display:grid !important;grid-template-columns:repeat(var(--pv-cols,5),var(--pv-fish)) !important;justify-content:center !important;gap:4px !important;width:auto !important;max-width:none !important;margin:0 auto !important}
 body .screen-puzzle :is(.puzzle-addition,.puzzle-compare) .puzzle-objects>.puzzle-picture{width:var(--pv-fish) !important;height:var(--pv-fish) !important;max-width:none !important;max-height:none !important}
+/* Mengen abziehen (Fisch): one group of fish in the addition frame; those that swim away are crossed out like in a school
+   exercise book (owner sign-off of variant B, 5 Dec 2026). Own rules, so the fish sizes of add and compare stay untouched. */
+body .screen-puzzle[data-game=subtract]{--pv-fish:min(var(--pv-pic),calc((100cqi - 48px) / 5))}
+@media(min-width:601px){body .screen-puzzle[data-game=subtract]{--pv-fish:56px}}
+@media(max-width:340px){body .screen-puzzle[data-game=subtract]{--pv-pic:38px}}
+body .screen-puzzle .puzzle-addition.puzzle-subtraction{grid-template-columns:1fr !important;width:auto !important;justify-content:center}
+body .screen-puzzle .puzzle-subtraction>section{min-width:0}
+body .screen-puzzle .puzzle-subtraction .puzzle-picture.is-leaving{position:relative;opacity:.7}
+body .screen-puzzle .puzzle-subtraction .puzzle-picture.is-leaving::after{content:'';position:absolute;left:4%;right:4%;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:#7a5c3a;transform:rotate(-38deg)}
 @media(max-width:600px){body .screen-puzzle .puzzle-compare{grid-template-columns:1fr !important}}

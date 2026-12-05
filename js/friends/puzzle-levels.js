@@ -17,6 +17,7 @@
     compare:['zahlen','Mengen bis 10 vergleichen: 1.1',()=>'1.1'],
     count:['zahlen','Bis 10 Marienkäfer: 1.1; 11–15: 1.2',q=>q.count<=10?'1.1':'1.2'],
     add:['zahlen','Summe bis 5: 1.1; Summe 6–10: 1.2',q=>q.answer<=5?'1.1':'1.2'],
+    subtract:['zahlen','Wegnehmen von bis zu 5 Fischen: 1.2; von 6–10 Fischen: 1.3',q=>q.a<=5?'1.2':'1.3'],
     neighbours:['zahlen','Nachbarn bis 10: 1.1; bis 20: 1.2',q=>q.n+1<=10?'1.1':'1.2'],
     rocket:['zahlen','Ergänzen bis 7: 1.2; bis 8–10: 1.3',q=>q.total<=7?'1.2':'1.3'],
     picnic:['zahlen','Bis 10 Beeren verteilen: 1.2; 11–20: 1.3',q=>q.total<=10?'1.2':'1.3'],

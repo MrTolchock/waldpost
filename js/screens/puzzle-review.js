@@ -15,6 +15,7 @@
     'friends-badger':'Das Kind liest einen kurzen Satz oder eine Naturfrage und wählt das passende Bild: Tiere und ihre Handlungen, Merkmale, Lebensräume und Nahrung, Wachstum und Wetter sowie Farbwörter.',
     count:'Das Kind unterscheidet Marienkäfer von anderen kleinen Tieren und zählt gezielt nur die gesuchte Menge.',
     add:'Das Kind fasst zwei sichtbare Gruppen zu einer Gesamtmenge zusammen und bestimmt ihre Summe bis 10.',
+    subtract:'Das Kind nimmt von einer sichtbaren Menge bis 10 einen Teil weg und bestimmt, wie viele bleiben.',
     pattern:'Das Kind erkennt die wiederkehrende Einheit eines Musters und setzt die Folge nach derselben Regel fort.',
     nature:'Das Kind liest einen kurzen Hinweis und findet das passende Tierbild.',
     rocket:'Das Kind vergleicht besetzte mit freien Plätzen und bestimmt, wie viele bis zur Gesamtmenge von 5 bis 10 fehlen.',

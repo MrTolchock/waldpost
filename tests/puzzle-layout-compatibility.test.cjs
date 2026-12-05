@@ -1,7 +1,11 @@
 /* Preserve decisions only across the exact requested UI migration, never changed tasks/art. */
 const test=require('node:test'),assert=require('node:assert/strict');
 const proof=require('../tools/puzzle-layout-compatibility.json'),baselines=require('../tools/puzzle-review-baselines.json');
-const {sameReviewPresentation}=require('../tools/puzzle-layout-compatibility.cjs'),{setup}=require('../tools/puzzle-catalogue.cjs');
+const {sameReviewPresentation}=require('../tools/puzzle-layout-compatibility.cjs'),{setup:setupCatalogue}=require('../tools/puzzle-catalogue.cjs');
+// These checks are about the releases up to 9.4.47. Rätsel added later (Mengen abziehen, 5 Dec 2026) had no decisions then
+// and are left out; they start unreviewed.
+const ADDED_LATER=new Set(['subtract']);
+function setup(...args){const env=setupCatalogue(...args),L=env.FK.friendsLibrary;L.historic=()=>L.catalogue().filter(g=>!ADDED_LATER.has(g.id));return env;}
 const {environment}=require('../tools/puzzle-environment.cjs'),{snapshotReader}=require('../tools/puzzle-review-build.cjs');
 // Aufgaben changed or added on 23 November (9.4.33) reopen on purpose; all others keep every earlier decision.
 // Aufgaben whose question changed with the unified layout (9.4.41) reopen too.
@@ -92,7 +96,7 @@ const reviewed22=new Set(['friends-hedgehog','treasure','neighbours']);
 const changedTasks22=new Set(['riddle-3','riddle-12','nature-question-11','nature-question-15','nature-question-16','nature-question-17','nature-question-19','nature-question-21','nature-question-22'].map(k=>'friends-hedgehog/'+k));
 test('background-only habitat changes preserve every existing puzzle and task review',()=>{
  const catalogue=setup().FK.puzzleCatalogue;
- for(const game of setup().FK.friendsLibrary.catalogue()){
+ for(const game of setup().FK.friendsLibrary.historic()){
   if(R24.has(game.id)||(R25.puzzleChanged(game.id)||R26.puzzleChanged(game.id)||R27.puzzleChanged(game.id)||R28.puzzleChanged(game.id)||R29.puzzleChanged(game.id))){assert.equal(catalogue.acceptsRevision(game.id,null,historicalCatalogue.puzzleRevision(game.id)),false,game.id+' reopens after the 24 November change');}
   else if(!reviewed22.has(game.id)&&!R23.puzzles.has(game.id)){
    assert.equal(catalogue.acceptsRevision(game.id,null,historicalCatalogue.puzzleRevision(game.id)),true,game.id);
@@ -116,7 +120,7 @@ test('the 23 November habitat paintings and layout corrections keep exactly the 
  const migration=proof.migrations.find(m=>m.baselineCommit===release32.commit),catalogue=setup().FK.puzzleCatalogue;
  assert.ok(migration&&/Owner request 2026-11-23/.test(migration.reason),'the owner-requested bridge is recorded');
  let kept=0,reopened=0;
- for(const game of setup().FK.friendsLibrary.catalogue())for(const it of catalogue.iterations(game.id).filter(it=>!R27.added.has(it.id))){
+ for(const game of setup().FK.friendsLibrary.historic())for(const it of catalogue.iterations(game.id).filter(it=>!R27.added.has(it.id))){
   const before=release32.iterations[it.id];
   if(!before){assert.ok(R23.added(it.id),it.id+' is new');assert.deepEqual([...catalogue.formerIterationRevisions(game.id,it)].filter(r=>r!==release35.iterations[it.id].revision&&r!==release36.iterations[it.id].revision&&r!==release37.iterations[it.id].revision&&r!==release38.iterations[it.id].revision&&r!==release39.iterations[it.id].revision&&r!==release40.iterations[it.id].revision&&r!==release41.iterations[it.id].revision&&r!==release42.iterations[it.id].revision&&r!==release43.iterations[it.id].revision&&r!==release44.iterations[it.id].revision&&r!==release45.iterations[it.id].revision&&r!==release46.iterations[it.id].revision&&r!==release47.iterations[it.id].revision),[],it.id+' inherits nothing from before its addition');continue;}
   const accepted=catalogue.acceptsRevision(game.id,it.id,before.revision);
@@ -131,28 +135,28 @@ test('the 23 November habitat paintings and layout corrections keep exactly the 
 });
 test('the «Juhuii, geschafft!» celebration text keeps every 9.4.36 decision',()=>{
  const release36=baselines.releases.find(r=>r.commit==='d369e95fb46421103b77ca71a96c3ccce378b757'),{FK}=setup(),C=FK.puzzleCatalogue;
- for(const game of FK.friendsLibrary.catalogue()){
+ for(const game of FK.friendsLibrary.historic()){
   assert.equal(C.acceptsRevision(game.id,null,release36.puzzles[game.id].revision),!R24.has(game.id)&&!(R25.puzzleChanged(game.id)||R26.puzzleChanged(game.id)||R27.puzzleChanged(game.id)||R28.puzzleChanged(game.id)||R29.puzzleChanged(game.id)),game.id);
   for(const it of C.iterations(game.id).filter(it=>!R27.added.has(it.id)))assert.equal(C.acceptsRevision(game.id,it.id,release36.iterations[it.id].revision),!R24.changed(it.id)&&!(R25.changed(it.id)||R26.changed(it.id)||R27.changed(it.id)||R28.changed(it.id)||R29.changed(it.id)),it.id);
  }
 });
 test('leaves, flowers and acorns as correct-answer confetti keep every 9.4.37 decision',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue;
- for(const game of FK.friendsLibrary.catalogue()){
+ for(const game of FK.friendsLibrary.historic()){
   assert.equal(C.acceptsRevision(game.id,null,release37.puzzles[game.id].revision),!R24.has(game.id)&&!(R25.puzzleChanged(game.id)||R26.puzzleChanged(game.id)||R27.puzzleChanged(game.id)||R28.puzzleChanged(game.id)||R29.puzzleChanged(game.id)),game.id);
   for(const it of C.iterations(game.id).filter(it=>!R27.added.has(it.id)))assert.equal(C.acceptsRevision(game.id,it.id,release37.iterations[it.id].revision),!R24.changed(it.id)&&!(R25.changed(it.id)||R26.changed(it.id)||R27.changed(it.id)||R28.changed(it.id)||R29.changed(it.id)),it.id);
  }
 });
 test('the adult review ending like child play keeps every 9.4.38 decision',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue;
- for(const game of FK.friendsLibrary.catalogue()){
+ for(const game of FK.friendsLibrary.historic()){
   assert.equal(C.acceptsRevision(game.id,null,release38.puzzles[game.id].revision),!R24.has(game.id)&&!(R25.puzzleChanged(game.id)||R26.puzzleChanged(game.id)||R27.puzzleChanged(game.id)||R28.puzzleChanged(game.id)||R29.puzzleChanged(game.id)),game.id);
   for(const it of C.iterations(game.id).filter(it=>!R27.added.has(it.id)))assert.equal(C.acceptsRevision(game.id,it.id,release38.iterations[it.id].revision),!R24.changed(it.id)&&!(R25.changed(it.id)||R26.changed(it.id)||R27.changed(it.id)||R28.changed(it.id)||R29.changed(it.id)),it.id);
  }
 });
 test('removing read-aloud and the 23 November Rätsel corrections keep every 9.4.39 decision',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue;
- for(const game of FK.friendsLibrary.catalogue()){
+ for(const game of FK.friendsLibrary.historic()){
   assert.equal(C.acceptsRevision(game.id,null,release39.puzzles[game.id].revision),!R24.has(game.id)&&!(R25.puzzleChanged(game.id)||R26.puzzleChanged(game.id)||R27.puzzleChanged(game.id)||R28.puzzleChanged(game.id)||R29.puzzleChanged(game.id)),game.id);
   for(const it of C.iterations(game.id).filter(it=>!R27.added.has(it.id)))assert.equal(C.acceptsRevision(game.id,it.id,release39.iterations[it.id].revision),!R24.changed(it.id)&&!(R25.changed(it.id)||R26.changed(it.id)||R27.changed(it.id)||R28.changed(it.id)||R29.changed(it.id)),it.id);
  }
@@ -161,7 +165,7 @@ test('the unified Rätsel layout keeps every 9.4.40 decision except the four cha
  const migration=proof.migrations.find(m=>m.baselineCommit===R24.commit),{FK}=setup(),C=FK.puzzleCatalogue;
  assert.ok(migration&&/Owner request 2026-11-24/.test(migration.reason),'the owner-requested layout bridge is recorded');
  let kept=0,reopened=0;
- for(const game of FK.friendsLibrary.catalogue()){
+ for(const game of FK.friendsLibrary.historic()){
   assert.equal(C.acceptsRevision(game.id,null,release40.puzzles[game.id].revision),!R24.has(game.id)&&!(R25.puzzleChanged(game.id)||R26.puzzleChanged(game.id)||R27.puzzleChanged(game.id)||R28.puzzleChanged(game.id)||R29.puzzleChanged(game.id)),game.id);
   if(R24.has(game.id))assert.equal(Boolean(migration.puzzles[game.id]),false,game.id+' has no bridge edge');
   for(const it of C.iterations(game.id).filter(it=>!R27.added.has(it.id))){
@@ -178,7 +182,7 @@ test('the unified Rätsel layout keeps every 9.4.40 decision except the four cha
 test('one success look, the neighbour card shape and narrow-phone grids keep every 9.4.41 decision',()=>{
  const migration=proof.migrations.find(m=>m.baselineCommit===release41.commit),{FK}=setup(),C=FK.puzzleCatalogue;
  assert.ok(migration&&/second sign-off/.test(migration.reason),'the owner-approved presentation bridge is recorded');
- for(const game of FK.friendsLibrary.catalogue()){
+ for(const game of FK.friendsLibrary.historic()){
   assert.equal(C.acceptsRevision(game.id,null,release41.puzzles[game.id].revision),!(R25.puzzleChanged(game.id)||R26.puzzleChanged(game.id)||R27.puzzleChanged(game.id)||R28.puzzleChanged(game.id)||R29.puzzleChanged(game.id)),game.id);
   for(const it of C.iterations(game.id).filter(it=>!R27.added.has(it.id)))assert.equal(C.acceptsRevision(game.id,it.id,release41.iterations[it.id].revision),!(R25.changed(it.id)||R26.changed(it.id)||R27.changed(it.id)||R28.changed(it.id)||R29.changed(it.id)),it.id);
  }
@@ -186,7 +190,7 @@ test('one success look, the neighbour card shape and narrow-phone grids keep eve
 test('the six reading Rätsel are one Rätsel of Dachs and keep every review whose Aufgabe is unchanged',()=>{
  const migration=proof.migrations.find(m=>m.baselineCommit===R25.commit),{FK}=setup(),C=FK.puzzleCatalogue;
  assert.ok(migration&&/third sign-off/.test(migration.reason),'the owner-approved merge is recorded');
- const games=FK.friendsLibrary.catalogue();assert.equal(games.length,16); // Mengen zählen retired in 9.4.47
+ const games=FK.friendsLibrary.historic();assert.equal(games.length,16); // Mengen zählen retired in 9.4.47
  for(const id of R25.moved)assert.equal(games.some(g=>g.id===id),false,id+' is no longer a separate Rätsel');
  const reading=C.iterations('friends-badger');assert.equal(reading.length,78); // 223 in 9.4.43; one Aufgabe per answer subject since 9.4.44assert.equal(games.find(g=>g.id==='friends-badger').host,'badger');
  let kept=0,reopened=0,moved=0;
@@ -208,7 +212,7 @@ test('the six reading Rätsel are one Rätsel of Dachs and keep every review who
 test('the 25 November content changes reopen exactly the changed Aufgaben; the presentation fixes keep all others',()=>{
  const migration=proof.migrations.find(m=>m.baselineCommit===R26.commit),{FK}=setup(),C=FK.puzzleCatalogue;
  assert.ok(migration&&/Owner request 2026-11-25/.test(migration.reason),'the owner-requested bridge is recorded');
- const games=FK.friendsLibrary.catalogue();assert.equal(games.length,16); // Mengen zählen retired in 9.4.47
+ const games=FK.friendsLibrary.historic();assert.equal(games.length,16); // Mengen zählen retired in 9.4.47
  assert.equal(C.iterations('friends-badger').length,78);assert.equal(C.iterations('read-puzzle').length,28);
  for(const key of R26.retired)assert.equal(games.some(g=>C.iterations(g.id).some(it=>it.id===key)),false,key+' is retired');
  let kept=0,reopened=0;
@@ -228,7 +232,7 @@ test('the 25 November content changes reopen exactly the changed Aufgaben; the p
 test('rows of five for the fish keep every unchanged 9.4.44 Aufgabe; changed rhymes and comparisons reopen',()=>{
  const migration=proof.migrations.find(m=>m.baselineCommit===R27.commit),{FK}=setup(),C=FK.puzzleCatalogue;
  assert.ok(migration&&/second request, 9.4.45/.test(migration.reason),'the owner-requested bridge is recorded');
- const games=FK.friendsLibrary.catalogue();let kept=0,reopened=0,added=0;
+ const games=FK.friendsLibrary.historic();let kept=0,reopened=0,added=0;
  for(const key of R27.retired)assert.equal(games.some(g=>C.iterations(g.id).some(it=>it.id===key)),false,key+' is retired');
  for(const game of games){
   assert.equal(C.acceptsRevision(game.id,null,release44.puzzles[game.id].revision),!R27.puzzles.has(game.id)&&!R29.puzzleChanged(game.id),game.id);
@@ -245,7 +249,7 @@ test('rows of five for the fish keep every unchanged 9.4.44 Aufgabe; changed rhy
 
 test('the three rhyme cards of 25 November reopen only their Aufgaben; every other 9.4.45 review stays',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue;let kept=0,reopened=0;
- for(const game of FK.friendsLibrary.catalogue()){
+ for(const game of FK.friendsLibrary.historic()){
   assert.equal(C.acceptsRevision(game.id,null,release45.puzzles[game.id].revision),!R28.puzzles.has(game.id)&&!R29.puzzleChanged(game.id),game.id);
   for(const it of C.iterations(game.id)){const accepted=C.acceptsRevision(game.id,it.id,release45.iterations[it.id].revision);assert.equal(accepted,!R28.changed(it.id)&&!R29.changed(it.id),it.id);accepted?kept++:reopened++;}
  }
@@ -253,7 +257,7 @@ test('the three rhyme cards of 25 November reopen only their Aufgaben; every oth
 });
 
 test('9.4.47: no repeated reading pictures keeps every unchanged 9.4.46 review; Mengen zählen retired, Dachs and Zahlennachbarn reopen',()=>{
- const migration=proof.migrations.find(m=>m.baselineCommit===R29.commit),{FK}=setup(),C=FK.puzzleCatalogue,games=FK.friendsLibrary.catalogue();
+ const migration=proof.migrations.find(m=>m.baselineCommit===R29.commit),{FK}=setup(),C=FK.puzzleCatalogue,games=FK.friendsLibrary.historic();
  assert.ok(migration&&/9\.4\.47/.test(migration.reason),'the owner-requested selection bridge is recorded');
  assert.equal(games.some(g=>g.id==='friends-squirrel'),false,'Mengen zählen is retired');assert.equal(C.iterations('friends-squirrel').length,0);
  assert.deepEqual(JSON.parse(JSON.stringify(games.filter(g=>g.host==='squirrel').map(g=>g.id))),['treasure'],'Eichhörnchen keeps Gegenstände merken');
@@ -271,7 +275,7 @@ test('9.4.47: no repeated reading pictures keeps every unchanged 9.4.46 review; 
 
 test('9.4.48: cleared retry rings in Zahlennachbarn reopen only its Aufgaben; every other 9.4.47 review stays',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue;let kept=0,reopened=0;
- for(const game of FK.friendsLibrary.catalogue()){
+ for(const game of FK.friendsLibrary.historic()){
   assert.equal(C.acceptsRevision(game.id,null,release47.puzzles[game.id].revision),!R30.puzzleChanged(game.id),game.id);
   for(const it of C.iterations(game.id)){const accepted=C.acceptsRevision(game.id,it.id,release47.iterations[it.id].revision);assert.equal(accepted,!R30.changed(it.id),it.id);accepted?kept++:reopened++;}
  }

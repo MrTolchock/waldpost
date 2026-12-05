@@ -12,7 +12,7 @@ const assignments={
  beaver:['friends-beaver','mirror'],
  mouse:['vowels'],
  hedgehog:['count'],
- fish:['add','compare'],
+ fish:['add','compare','subtract'],
  deer:['robot'],
  kingfisher:['neighbours'],
  frog:['rocket','picnic'],
@@ -23,7 +23,7 @@ const assignments={
 
 test('all twelve letter friends have their reviewed riddle assignments',()=>{
  const games=setup().FK.friendsLibrary.catalogue();
- assert.equal(games.length,16);
+ assert.equal(games.length,17);
  assert.deepEqual(Object.keys(assignments).sort(),Object.keys(content.hosts).sort());
  for(const [host,ids]of Object.entries(assignments)){
   const actual=Array.from(games.filter(game=>game.host===host),game=>game.id);
@@ -50,7 +50,8 @@ test('two complete invitation bags visit every friend and rotate both assigned r
   assert.ok(state.completeMail(host));
  }
  assert.equal(seen.size,12);
- for(const [host,ids]of seen)assert.deepEqual([...new Set(ids)].sort(),assignments[host].slice().sort());
+ // Two visits per friend: each visit brings another assigned Rätsel (Fisch has three, so two of them).
+ for(const [host,ids]of seen){assert.equal(new Set(ids).size,Math.min(ids.length,assignments[host].length),host);assert.ok(ids.every(id=>assignments[host].includes(id)),host);}
  assert.equal(state.mail().phase,'return-home');
  assert.deepEqual(create(options).mail(),state.mail(),'the completed journey survives reload');
 });

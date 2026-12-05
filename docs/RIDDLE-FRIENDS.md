@@ -10,11 +10,11 @@ Seit 9.4.43 sind die sechs Lese-Rätsel (Kurze Sätze, Lebensräume, Tiermerkmal
 | Biber | [Reihen ergänzen](puzzles/friends-beaver.md), [Muster spiegeln](puzzles/mirror.md) | Reihen aus Waldgegenständen ergänzen und Formen beim Bauen vergleichen |
 | Maus | [Einen Vokal ergänzen](puzzles/vowels.md) | Genau auf Buchstaben achten |
 | Igel | [Mengen gezielt zählen](puzzles/count.md) | Marienkäfer zwischen anderen Waldbewohnern gezielt zählen |
-| Fisch | [Mengen addieren](puzzles/add.md), [Mengen vergleichen](puzzles/compare.md) | Fischgruppen zusammenzählen und ihre Grössen vergleichen |
+| Fisch | [Mengen addieren](puzzles/add.md), [Mengen abziehen](puzzles/subtract.md), [Mengen vergleichen](puzzles/compare.md) | Fischgruppen zusammenzählen, wegschwimmende Fische abziehen und Gruppengrössen vergleichen |
 | Reh | [Schritte im Raum planen](puzzles/robot.md) | Den Weg zurück zum Wald finden |
 | Eisvogel | [Zahlennachbarn bestimmen](puzzles/neighbours.md) | Reihenfolgen am Bach üben |
 | Frosch | [Mengen ergänzen](puzzles/rocket.md), [Mengen verteilen](puzzles/picnic.md) | Fliegen am Teich und gemeinsames Picknick mit den Freunden |
 | Dachs | [Lesen und verstehen](puzzles/friends-badger.md) | Kurze Sätze und Naturfragen lesen und das passende Bild wählen: Tiere, Lebensräume, Wachstum, Wetter und Farben |
 | Steinbock | [Muster fortsetzen](puzzles/friends-ibex.md) | Wiederholungen mit Stein, Tanne und Blume |
 
-Das Reh bewegt sich beim Weg-Rätsel mit den vier Pfeilen zum Wald. Felsen sperren einzelne Felder. Beim Fisch zeigen Addition und Mengenvergleich gezeichnete Fischgruppen.
+Das Reh bewegt sich beim Weg-Rätsel mit den vier Pfeilen zum Wald. Felsen sperren einzelne Felder. Beim Fisch zeigen Addition, Subtraktion und Mengenvergleich gezeichnete Fischgruppen; beim Abziehen sind die wegschwimmenden Fische durchgestrichen.

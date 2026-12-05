@@ -28,4 +28,4 @@ This journey state persists automatically; there is no manual game-save export. 
 
 Validation: `node --test tests/*.test.cjs` and `node tests/letter-sessions-browser.cjs`. The browser suite covers real parent controls, gallery access, invited/non-invited character clicks, whole five-task rounds, the courier, a home route, sleep/game over, reload/offline persistence and the parent-only restart at phone/tablet sizes.
 
-Fisch has the two current Rätsel **Mengen addieren** and **Mengen vergleichen**, both using fish groups. Fisch joins new invitation bags once a current Rätsel is approved. An existing unfinished Fisch invitation keeps its recipient and journey progress. The historical `friends-fish` counting activity remains retired.
+Fisch has three current Rätsel, **Mengen addieren**, **Mengen abziehen** (since Entwicklung 10.1.1) and **Mengen vergleichen**, all using fish groups. Fisch joins new invitation bags once a current Rätsel is approved. An existing unfinished Fisch invitation keeps its recipient and journey progress. The historical `friends-fish` counting activity remains retired.

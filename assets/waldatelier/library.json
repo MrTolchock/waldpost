@@ -62,6 +62,10 @@
       "title": "Zahlennachbarn bestimmen",
       "host": "kingfisher"
     },
+    "subtract": {
+      "title": "Mengen abziehen",
+      "host": "fish"
+    },
     "compare": {
       "title": "Mengen vergleichen",
       "host": "fish"
@@ -4239,6 +4243,7 @@
         "friends-badger",
         "add",
         "syllable",
+        "subtract",
         "compare",
         "vowels"
       ]
@@ -4363,6 +4368,7 @@
         "robot",
         "treasure",
         "neighbours",
+        "subtract",
         "compare",
         "vowels",
         "read-puzzle"
@@ -4462,6 +4468,7 @@
         "robot",
         "treasure",
         "neighbours",
+        "subtract",
         "compare",
         "mirror",
         "vowels",
@@ -4547,6 +4554,7 @@
         "robot",
         "treasure",
         "neighbours",
+        "subtract",
         "compare",
         "mirror",
         "vowels",

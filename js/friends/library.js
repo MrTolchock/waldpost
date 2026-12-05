@@ -88,6 +88,13 @@ const games=[
     "screen": "puzzle"
   },
   {
+    "id": "subtract",
+    "host": "fish",
+    "title": "Mengen abziehen",
+    "picture": "fish-swim",
+    "screen": "puzzle"
+  },
+  {
     "id": "compare",
     "host": "fish",
     "title": "Mengen vergleichen",

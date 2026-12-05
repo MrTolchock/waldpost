@@ -37,7 +37,7 @@ Children are uneven, so the level is held per subject, not as one number.
 
 | Lernpfad | Rätsel today |
 | --- | --- |
-| Zahlen und Rechnen | Mengen vergleichen, Mengen gezielt zählen, Mengen addieren, Zahlennachbarn bestimmen, Mengen ergänzen, Mengen verteilen |
+| Zahlen und Rechnen | Mengen vergleichen, Mengen gezielt zählen, Mengen addieren, Mengen abziehen, Zahlennachbarn bestimmen, Mengen ergänzen, Mengen verteilen |
 | Formen, Muster und Raum | Muster fortsetzen, Reihen ergänzen, Muster spiegeln, Schritte im Raum planen |
 | Laute und Silben | Reime erkennen, Wörter in Silben zerlegen, Einen Vokal ergänzen |
 | Lesen und Verstehen | Silben zu Wörtern verbinden, Lesen und verstehen |
@@ -64,6 +64,7 @@ First estimates (all current content lies in 1.1–1.4):
 | Muster fortsetzen | 1.1–1.2 | unit of three / four |
 | Reihen ergänzen | 1.1–1.2 | two / three different things |
 | Wörter in Silben zerlegen | 1.1–1.3 | 1–2 / 3 / 4–5 syllables |
+| Mengen abziehen | 1.2–1.3 | from up to 5 / from 6–10 fish (new, Entwicklung 10.1.1) |
 | Mengen ergänzen | 1.2–1.3 | to 7 / to 8–10 |
 | Mengen verteilen | 1.2–1.3 | to 10 / 11–20 berries |
 | Muster spiegeln | 1.2–1.3 | three / four–five leaves |
@@ -137,7 +138,7 @@ The adult library already exists (Settings → Rätsel-Galerie). A child-facing 
 | 2 | Level module, catalogue column and per-Aufgabe levels, level decision in the Rätsel-Prüfung, level report tool | built, Entwicklung 1.0.5 |
 | 3 | Per-child level state; adult settings show the report's suggestions to confirm (resting / active); letter selection by level (mix above); review rounds of resting stages | planned |
 | 4 | Child profiles | when the younger child starts |
-| 5 | New Rätsel stages for 1.3 → 3.4, maths first: subtraction to 10 and 20, crossing ten, numbers to 100; then reading of two-sentence texts | planned, each through the normal review |
+| 5 | New Rätsel stages for 1.3 → 3.4, maths first: subtraction to 10 and 20, crossing ten, numbers to 100; then reading of two-sentence texts | started: Mengen abziehen to 10 (Entwicklung 10.1.1, in review); the rest planned, each through the normal review |
 
 ## Using the report
 

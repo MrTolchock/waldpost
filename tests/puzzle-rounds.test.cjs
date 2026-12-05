@@ -5,9 +5,9 @@ function setup(saved){
  for(const path of ['js/learn/glyphs.js','js/learn/routes.js','js/friends/puzzles.js','js/friends/library.js','js/friends/puzzle-rounds.js','js/friends/puzzle-catalogue.js'])vm.runInContext(fs.readFileSync(path,'utf8'),ctx);
  return {FK,memory};
 }
-test('all 16 active riddles have one route, one instruction and five tasks; retired games are absent',()=>{
- // 9.4.43: six reading Rätsel are one Rätsel of Dachs; 9.4.47 retires Mengen zählen, so 16 remain.
- const {FK}=setup(),entries=FK.friendsLibrary.catalogue();assert.equal(entries.length,16);assert.equal(new Set(entries.map(g=>g.id)).size,16);
+test('all 17 active riddles have one route, one instruction and five tasks; retired games are absent',()=>{
+ // 9.4.43: six reading Rätsel are one Rätsel of Dachs; 9.4.47 retires Mengen zählen; Mengen abziehen is added on 5 Dec 2026.
+ const {FK}=setup(),entries=FK.friendsLibrary.catalogue();assert.equal(entries.length,17);assert.equal(new Set(entries.map(g=>g.id)).size,17);
  for(const g of entries){assert.ok(FK.puzzleRounds.instructions[g.id],g.id);assert.ok(g.host);assert.ok(['puzzle','trace'].includes(g.screen));}
  assert.ok(!entries.some(g=>['rhyme','dots','double','shapes','survey'].includes(g.id)));assert.ok(!entries.some(g=>['trace', 'trace-numbers', 'friends-frog', 'friends-kingfisher', 'read-colours', 'read-leaves', 'read-word'].includes(g.id)));
 });
@@ -20,6 +20,7 @@ test('generated questions stay deterministic, solvable and distinct in a five-ta
    if(q.choices){assert.equal(new Set(q.choices.map(v=>Array.isArray(v)?v[0]:v)).size,q.choices.length,id);if(q.answer!==undefined&&!Array.isArray(q.answer))assert.ok(q.choices.some(v=>Array.isArray(v)?v[0]===q.answer:v===q.answer),id);}
    if(id==='count'){assert.equal(q.bugs.filter(v=>v==='ladybird').length,q.answer);assert.ok(q.answer>5&&q.bugs.length>q.answer);}
    if(id==='add')assert.equal(q.a+q.b,q.answer);
+   if(id==='subtract'){assert.equal(q.a-q.b,q.answer);assert.ok(q.answer>0);}
    if(id==='robot')assert.ok(FK.routes.validQuestion(q));
    if(id==='mirror')assert.deepEqual(Array.from(q.answer),Array.from(q.left,i=>Math.floor(i/3)*3+2-i%3).sort((a,b)=>a-b));
    if(id==='picnic')assert.equal(q.each*q.friends,q.total);

@@ -91,6 +91,13 @@
       h('section',{},objects(q.item||'forest-apple',q.b),h('b',{text:q.b}))),
       h('div',{class:'puzzle-equation',text:q.a+' + '+q.b+' = ?'}));numeric();
   }
+  // Mengen abziehen: one group of fish; those that swim away are crossed out (owner sign-off, variant B, 5 Dec 2026).
+  function renderSubtract(q) {
+    const group=objects(q.item||'fish-swim',q.a);[...group.children].slice(q.a-q.b).forEach(n=>n.classList.add('is-leaving'));
+    group.setAttribute('aria-label',q.a+' Fische, '+q.b+' schwimmen weg');
+    scene.append(h('div',{class:'puzzle-addition puzzle-subtraction'},h('section',{},group)),h('div',{class:'puzzle-equation',text:q.a+' − '+q.b+' = ?'}));
+    numeric({choices:q.choices.slice().sort((x,y)=>x-y)});
+  }
   function renderPattern(q) {
     const line=h('div',{class:'puzzle-pattern'});
     q.sequence.forEach((id,i)=>line.append(h('span',{class:'puzzle-pattern-cell'+(i===q.gap?' gap':''),role:'img','aria-label':i===q.gap?'Lücke':pictureName(id)},i===q.gap?'?':picture(id))));
@@ -331,7 +338,7 @@
     if(!session.review)FK.playLog?.show(question);
     body.replaceChildren(context(host,session.round,{total:session.questions.length,back:backButton,showTaskNumber:!!session.review,...(session.review?{taskNumber:FK.puzzleCatalogue.iterations(game).findIndex(it=>it.id===session.iterationIds[session.round])+1,taskTotal:FK.puzzleCatalogue.iterations(game).length}:{})}),progress(session.round,session.questions.length),h('h2',{class:'puzzle-prompt',text:question.prompt}));
     scene=h('div',{class:'puzzle-scene'});answerArea=h('div',{class:'puzzle-answers'});status=h('p',{class:'puzzle-status sr-only',role:'status','aria-live':'polite'});body.append(scene,answerArea,status);
-    const renderers={nuts:renderCount,count:renderCount,reading:renderReading,rhyme:renderReading,add:renderAdd,pattern:renderPattern,fireflies:renderFireflies,picnic:renderPicnic,matrix:renderMatrix,syllable:renderSyllable,robot:renderRobot,order:renderOrder,treasure:renderTreasure,neighbours:renderNeighbours,compare:renderCompare,mirror:renderMirror,vowels:renderVowels,syllables:renderSyllables,colours:renderColours,'shape-match':renderShapeMatch,leaves:renderLeaves};
+    const renderers={nuts:renderCount,count:renderCount,reading:renderReading,rhyme:renderReading,add:renderAdd,subtract:renderSubtract,pattern:renderPattern,fireflies:renderFireflies,picnic:renderPicnic,matrix:renderMatrix,syllable:renderSyllable,robot:renderRobot,order:renderOrder,treasure:renderTreasure,neighbours:renderNeighbours,compare:renderCompare,mirror:renderMirror,vowels:renderVowels,syllables:renderSyllables,colours:renderColours,'shape-match':renderShapeMatch,leaves:renderLeaves};
     renderers[question.kind](question);body.scrollTop=0;
     if(session.review)FK.puzzleReview.attachPreview(root,session,advance);
     // Restore a pending correct transition without accepting the same answer twice.
