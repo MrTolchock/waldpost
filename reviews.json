@@ -33159,6 +33159,15 @@
       "at": "2026-11-25T16:23:43.698Z",
       "seen": true,
       "operation": "7ceffd17-51bd-49c6-9417-77030f0f84fc"
+    },
+    "stufe:vowels@10c747d5575c1279": {
+      "key": "stufe:vowels",
+      "revision": "10c747d5575c1279",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-05T20:24:56.496Z",
+      "seen": true,
+      "operation": "12bbd5cc-c1fe-40fc-bb5a-098d95c15997"
     }
   },
   "history": [
