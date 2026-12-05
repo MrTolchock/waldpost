@@ -6,6 +6,7 @@
 - Host: bird
 - Related competence: **D.1.A.1.b** — Wörter in Silben zerlegen
 - Difficulty: 1–5 Silben; vertraute Bildwörter
+- Waldpost-Stufe: Stufe 1.1–1.3 (Laute und Silben); Regel: Ein oder zwei Silben: 1.1; drei: 1.2; vier oder fünf: 1.3; Verteilung: 1.1 × 29, 1.2 × 10, 1.3 × 8
 - Pool: 47 Aufgaben; eine Runde enthält fünf.
 - Review: solve every unconfirmed iteration to approve it; × rejects with an optional note. The puzzle is released when all current iterations passed. Exact per-iteration revisions gate release; only affected iterations require review after changes.
 
@@ -24,55 +25,55 @@
 
 ## Alle Aufgaben
 
-| Stabile Aufgaben-ID | Inhalt / Konfiguration | Expected answer or solution |
-| --- | --- | --- |
-| `syllable/word-0` | Hase — Hase | 2 |
-| `syllable/word-1` | Biber — Biber | 2 |
-| `syllable/word-2` | Igel — Igel | 2 |
-| `syllable/word-3` | Feder — Feder | 2 |
-| `syllable/word-4` | Rose — Rose | 2 |
-| `syllable/word-5` | Lupe — Lupe | 2 |
-| `syllable/word-6` | Blume — Blume | 2 |
-| `syllable/word-7` | Tanne — Tanne | 2 |
-| `syllable/word-8` | Apfel — Apfel | 2 |
-| `syllable/word-9` | Raupe — Raupe | 2 |
-| `syllable/word-10` | Beere — Beere | 2 |
-| `syllable/word-11` | Biene — Biene | 2 |
-| `syllable/word-12` | Maus — Maus | 1 |
-| `syllable/word-13` | Baum — Baum | 1 |
-| `syllable/word-14` | Pilz — Pilz | 1 |
-| `syllable/word-15` | Nuss — Nuss | 1 |
-| `syllable/word-16` | Fisch — Fisch | 1 |
-| `syllable/word-17` | Nest — Nest | 1 |
-| `syllable/word-18` | Blatt — Blatt | 1 |
-| `syllable/word-19` | Sonne — Sonne | 2 |
-| `syllable/word-20` | Schmetterling — Schmetterling | 3 |
-| `syllable/word-21` | Ameise — Ameise | 3 |
-| `syllable/word-22` | Banane — Banane | 3 |
-| `syllable/word-23` | Tomate — Tomate | 3 |
-| `syllable/word-24` | Kamera — Kamera | 3 |
-| `syllable/word-25` | Nadel — Nadel | 2 |
-| `syllable/word-26` | Gabel — Gabel | 2 |
-| `syllable/word-27` | Glocke — Glocke | 2 |
-| `syllable/word-28` | Karotte — Karotte | 3 |
-| `syllable/word-29` | Wolke — Wolke | 2 |
-| `syllable/word-30` | Schaufel — Schaufel | 2 |
-| `syllable/word-31` | Kuchen — Kuchen | 2 |
-| `syllable/word-32` | Regen — Regen | 2 |
-| `syllable/word-33` | Vogel — Vogel | 2 |
-| `syllable/word-34` | Schnecke — Schnecke | 2 |
-| `syllable/word-35` | Schokolade — Schokolade | 4 |
-| `syllable/word-36` | Lokomotive — Lokomotive | 5 |
-| `syllable/word-37` | Wassermelone — Wassermelone | 5 |
-| `syllable/word-38` | Feuerwehrauto — Feuerwehrauto | 5 |
-| `syllable/word-39` | Sonnenblume — Sonnenblume | 4 |
-| `syllable/word-40` | Marienkäfer — Marienkäfer | 5 |
-| `syllable/word-41` | Eichhörnchen — Eichhörnchen | 3 |
-| `syllable/word-42` | Murmeltier — Murmeltier | 3 |
-| `syllable/word-43` | Schildkröte — Schildkröte | 3 |
-| `syllable/word-44` | Erdbeere — Erdbeere | 3 |
-| `syllable/word-45` | Regenbogen — Regenbogen | 4 |
-| `syllable/word-46` | Gänseblümchen — Gänseblümchen | 4 |
+| Stabile Aufgaben-ID | Inhalt / Konfiguration | Expected answer or solution | Stufe |
+| --- | --- | --- | --- |
+| `syllable/word-0` | Hase — Hase | 2 | 1.1 |
+| `syllable/word-1` | Biber — Biber | 2 | 1.1 |
+| `syllable/word-2` | Igel — Igel | 2 | 1.1 |
+| `syllable/word-3` | Feder — Feder | 2 | 1.1 |
+| `syllable/word-4` | Rose — Rose | 2 | 1.1 |
+| `syllable/word-5` | Lupe — Lupe | 2 | 1.1 |
+| `syllable/word-6` | Blume — Blume | 2 | 1.1 |
+| `syllable/word-7` | Tanne — Tanne | 2 | 1.1 |
+| `syllable/word-8` | Apfel — Apfel | 2 | 1.1 |
+| `syllable/word-9` | Raupe — Raupe | 2 | 1.1 |
+| `syllable/word-10` | Beere — Beere | 2 | 1.1 |
+| `syllable/word-11` | Biene — Biene | 2 | 1.1 |
+| `syllable/word-12` | Maus — Maus | 1 | 1.1 |
+| `syllable/word-13` | Baum — Baum | 1 | 1.1 |
+| `syllable/word-14` | Pilz — Pilz | 1 | 1.1 |
+| `syllable/word-15` | Nuss — Nuss | 1 | 1.1 |
+| `syllable/word-16` | Fisch — Fisch | 1 | 1.1 |
+| `syllable/word-17` | Nest — Nest | 1 | 1.1 |
+| `syllable/word-18` | Blatt — Blatt | 1 | 1.1 |
+| `syllable/word-19` | Sonne — Sonne | 2 | 1.1 |
+| `syllable/word-20` | Schmetterling — Schmetterling | 3 | 1.2 |
+| `syllable/word-21` | Ameise — Ameise | 3 | 1.2 |
+| `syllable/word-22` | Banane — Banane | 3 | 1.2 |
+| `syllable/word-23` | Tomate — Tomate | 3 | 1.2 |
+| `syllable/word-24` | Kamera — Kamera | 3 | 1.2 |
+| `syllable/word-25` | Nadel — Nadel | 2 | 1.1 |
+| `syllable/word-26` | Gabel — Gabel | 2 | 1.1 |
+| `syllable/word-27` | Glocke — Glocke | 2 | 1.1 |
+| `syllable/word-28` | Karotte — Karotte | 3 | 1.2 |
+| `syllable/word-29` | Wolke — Wolke | 2 | 1.1 |
+| `syllable/word-30` | Schaufel — Schaufel | 2 | 1.1 |
+| `syllable/word-31` | Kuchen — Kuchen | 2 | 1.1 |
+| `syllable/word-32` | Regen — Regen | 2 | 1.1 |
+| `syllable/word-33` | Vogel — Vogel | 2 | 1.1 |
+| `syllable/word-34` | Schnecke — Schnecke | 2 | 1.1 |
+| `syllable/word-35` | Schokolade — Schokolade | 4 | 1.3 |
+| `syllable/word-36` | Lokomotive — Lokomotive | 5 | 1.3 |
+| `syllable/word-37` | Wassermelone — Wassermelone | 5 | 1.3 |
+| `syllable/word-38` | Feuerwehrauto — Feuerwehrauto | 5 | 1.3 |
+| `syllable/word-39` | Sonnenblume — Sonnenblume | 4 | 1.3 |
+| `syllable/word-40` | Marienkäfer — Marienkäfer | 5 | 1.3 |
+| `syllable/word-41` | Eichhörnchen — Eichhörnchen | 3 | 1.2 |
+| `syllable/word-42` | Murmeltier — Murmeltier | 3 | 1.2 |
+| `syllable/word-43` | Schildkröte — Schildkröte | 3 | 1.2 |
+| `syllable/word-44` | Erdbeere — Erdbeere | 3 | 1.2 |
+| `syllable/word-45` | Regenbogen — Regenbogen | 4 | 1.3 |
+| `syllable/word-46` | Gänseblümchen — Gänseblümchen | 4 | 1.3 |
 
 ## Exact definitions
 

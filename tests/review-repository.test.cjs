@@ -175,3 +175,11 @@ test('malformed comment deletions preserve the working cache',async()=>{
  const server=remoteServer(),a=client(server);await a.repo.start();const before=a.data;server.ledger={...R.empty(),deletedNotes:[{key:'add/0',note:'Notiz',at:'invalid'}]};
  assert.equal(await a.repo.refresh(),false);assert.deepEqual(a.data,before);a.repo.stop();
 });
+test('a Waldpost-Stufe decision travels through GitHub and does not affect the Rätsel release',async()=>{
+ const levelCatalogue={...catalogue,levelRevision:()=> 'level-r1'},server=remoteServer(),a=client(server,undefined,{catalogue:levelCatalogue});
+ await a.repo.start();assert.ok(await a.repo.connect('test-review-token'));a.decide('stufe:add','approved','level-r1');await a.repo.refresh();
+ assert.equal(a.repo.state.pending,0);const entry=server.ledger.entries['stufe:add@level-r1'];assert.equal(entry.status,'approved');assert.equal(entry.seen,true);
+ assert.equal(a.repo.confirmed('add'),false,'a level decision is no Aufgaben approval');
+ const b=client(server,undefined,{catalogue:levelCatalogue});await b.repo.start();assert.equal(b.data.decisions['stufe:add'].status,'approved');assert.equal(b.data.seen['stufe:add'],'level-r1');
+ a.repo.stop();b.repo.stop();
+});

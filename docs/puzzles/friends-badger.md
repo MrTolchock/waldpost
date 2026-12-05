@@ -6,6 +6,7 @@
 - Host: badger
 - Related competence: **D.2.A.1.b; D.2.B.1.b; NMG.2.1.a; NMG.2.3.a; NMG.2.4.a** — Lesen und verstehen
 - Difficulty: Kurze Sätze und Naturfragen lesen; zwei oder drei Bildantworten
+- Waldpost-Stufe: Stufe 1.2–1.4 (Lesen und Verstehen); Regel: Farbsätze: 1.2; Sätze und Fragen bis 5 Wörter: 1.3; längere Fragen: 1.4; Verteilung: 1.2 × 6, 1.3 × 56, 1.4 × 16
 - Pool: 78 Aufgaben; eine Runde enthält fünf.
 - Review: solve every unconfirmed iteration to approve it; × rejects with an optional note. The puzzle is released when all current iterations passed. Exact per-iteration revisions gate release; only affected iterations require review after changes.
 
@@ -24,86 +25,86 @@
 
 ## Alle Aufgaben
 
-| Stabile Aufgaben-ID | Inhalt / Konfiguration | Expected answer or solution |
-| --- | --- | --- |
-| `friends-badger/riddle-0` | Was fällt aus der Wolke? — Was fällt aus der Wolke? | "rain" |
-| `friends-badger/riddle-2` | Was wächst aus der Bohne? — Was wächst aus der Bohne? | "seedling" |
-| `friends-badger/riddle-3` | Was baut man aus Schnee? — Was baut man aus Schnee? | "snowman" |
-| `friends-badger/riddle-4` | Wer schlüpft aus dem Ei? — Wer schlüpft aus dem Ei? | "chick" |
-| `friends-badger/riddle-5` | Was fällt im Herbst vom Baum? — Was fällt im Herbst vom Baum? | "leaf" |
-| `friends-badger/riddle-6` | Was trinken die Pflanzen? — Was trinken die Pflanzen? | "water" |
-| `friends-badger/riddle-7` | Was hängt im Winter vom Dach? — Was hängt im Winter vom Dach? | "icicle" |
-| `friends-badger/riddle-8` | Woraus kommt der Schmetterling? — Woraus kommt der Schmetterling? | "cocoon" |
-| `friends-badger/riddle-9` | Was legt der Schmetterling auf ein Blatt? — Was legt der Schmetterling auf ein Blatt? | "butterfly-eggs" |
-| `friends-badger/riddle-10` | Was siehst du, wenn am Abend die Sonne untergeht? — Was siehst du, wenn am Abend die Sonne untergeht? | "sunset" |
-| `friends-badger/riddle-11` | Was fällt im Winter vom Himmel? — Was fällt im Winter vom Himmel? | "snowflake" |
-| `friends-badger/riddle-12` | Wer gräbt Gänge in der Erde? — Wer gräbt Gänge in der Erde? | "vocab-worm" |
-| `friends-badger/riddle-13` | Welche Blume schaut zur Sonne? — Welche Blume schaut zur Sonne? | "sunflower" |
-| `friends-badger/riddle-14` | Welche Pflanze hat Nadeln? — Welche Pflanze hat Nadeln? | "fir" |
-| `friends-badger/riddle-15` | Was wächst an der Eiche? — Was wächst an der Eiche? | "forest-nut" |
-| `friends-badger/riddle-16` | Was braucht eine Pflanze zum Wachsen? — Was braucht eine Pflanze zum Wachsen? | "sun" |
-| `friends-badger/riddle-17` | Was wird aus einer Apfelblüte? — Was wird aus einer Apfelblüte? | "apple" |
-| `friends-badger/riddle-18` | Welche Blume blüht im Frühling zuerst? — Welche Blume blüht im Frühling zuerst? | "snowdrop" |
-| `friends-badger/riddle-20` | Was sehen wir bei klarem Himmel in der Nacht? — Was sehen wir bei klarem Himmel in der Nacht? | "moon" |
-| `friends-badger/riddle-21` | Was wächst auf der Erdbeerpflanze? — Was wächst auf der Erdbeerpflanze? | "strawberry" |
-| `friends-badger/riddle-22` | Womit giessen wir die Pflanzen? — Womit giessen wir die Pflanzen? | "watering-can" |
-| `friends-badger/riddle-23` | Was wächst aus einer Eichel? — Was wächst aus einer Eichel? | "tree" |
-| `friends-badger/riddle-24` | Was ernten wir vom Birnbaum? — Was ernten wir vom Birnbaum? | "pear" |
-| `friends-deer/riddle-0` | Wo schwimmt der Fisch? — Wo schwimmt der Fisch? | "habitat-pond" |
-| `friends-deer/riddle-1` | Wo brütet der Vogel? — Wo brütet der Vogel? | "nest" |
-| `friends-deer/riddle-2` | Was frisst der Hase gern? — Was frisst der Hase gern? | "carrot" |
-| `friends-deer/riddle-3` | Was legt der Vogel? — Was legt der Vogel? | "egg" |
-| `friends-deer/riddle-6` | Wo holt die Biene Nektar? — Wo holt die Biene Nektar? | "flower" |
-| `friends-deer/riddle-10` | Wer frisst Blätter? — Wer frisst Blätter? | "caterpillar" |
-| `friends-deer/riddle-11` | Wo wohnt der Biber? — Wo wohnt der Biber? | "beaver-lodge" |
-| `friends-deer/riddle-12` | Was wächst unter den Bäumen? — Was wächst unter den Bäumen? | "forest-mushroom" |
-| `friends-deer/riddle-13` | Wo wohnt der Dachs? — Wo wohnt der Dachs? | "badger-sett" |
-| `friends-deer/riddle-14` | Wo wohnen viele Ameisen? — Wo wohnen viele Ameisen? | "ant-hill" |
-| `friends-deer/riddle-16` | Wo wohnt der Fuchs? — Wo wohnt der Fuchs? | "fox-den-entrance" |
-| `friends-deer/riddle-20` | Wo wohnt der Waldkauz? — Wo wohnt der Waldkauz? | "hollow-tree" |
-| `friends-deer/riddle-21` | Was frisst das Reh gern? — Was frisst das Reh gern? | "red-clover" |
-| `friends-deer/riddle-23` | Was knabbert der Hase auf der Wiese? — Was knabbert der Hase auf der Wiese? | "dandelion-flower" |
-| `friends-deer/riddle-24` | Was fressen die Vögel im Herbst? — Was fressen die Vögel im Herbst? | "rowan-sprig" |
-| `friends-hedgehog/riddle-2` | Wer hat Flossen? — Wer hat Flossen? | "fish-swim" |
-| `friends-hedgehog/riddle-4` | Wer trägt ein Haus? — Wer trägt ein Haus? | "snail" |
-| `friends-hedgehog/riddle-8` | Wer hat schwarze Punkte? — Wer hat schwarze Punkte? | "ladybird" |
-| `friends-hedgehog/riddle-18` | Wessen Kopf ist oben rot? — Wessen Kopf ist oben rot? | "forest-woodpecker" |
-| `friends-hedgehog/riddle-19` | Wer hängt am Ast? — Wer hängt am Ast? | "forest-bat" |
-| `friends-hedgehog/riddle-20` | Wer hat grosse Augen? — Wer hat grosse Augen? | "forest-owl" |
-| `friends-hedgehog/riddle-21` | Wer hat eine rote Brust? — Wer hat eine rote Brust? | "forest-robin" |
-| `friends-hedgehog/riddle-23` | Wer hat einen hellen Hals? — Wer hat einen hellen Hals? | "forest-marten" |
-| `friends-hedgehog/nature-question-3` | Wer macht Honig aus Nektar? — Wer macht Honig aus Nektar? | "bee" |
-| `friends-hedgehog/nature-question-6` | Wer gibt uns Milch? — Wer gibt uns Milch? | "cow" |
-| `friends-hedgehog/nature-question-7` | Wer baut ein Netz? — Wer baut ein Netz? | "spider" |
-| `friends-hedgehog/nature-question-9` | Wen schützt ein Panzer? — Wen schützt ein Panzer? | "tortoise" |
-| `friends-hedgehog/nature-question-11` | Wer entsteht aus einer Raupe? — Wer entsteht aus einer Raupe? | "butterfly" |
-| `friends-hedgehog/nature-question-14` | Wer hat weiche Wolle? — Wer hat weiche Wolle? | "sheep" |
-| `friends-hedgehog/nature-question-16` | Wer klettert auf steile Felsen? — Wer klettert auf steile Felsen? | "alpine-ibex" |
-| `friends-hedgehog/nature-question-17` | Wer pfeift in den Bergen? — Wer pfeift in den Bergen? | "alpine-marmot" |
-| `friends-hedgehog/nature-question-18` | Wer wühlt mit der Schnauze im Waldboden? — Wer wühlt mit der Schnauze im Waldboden? | "wild-boar" |
-| `friends-hedgehog/nature-question-19` | Welcher Vogel steht lange still im Wasser? — Welcher Vogel steht lange still im Wasser? | "heron" |
-| `friends-hedgehog/nature-question-20` | Wer schwimmt im Bach und fängt Fische? — Wer schwimmt im Bach und fängt Fische? | "otter" |
-| `friends-hedgehog/nature-question-21` | Wer hat durchsichtige Flügel? — Wer hat durchsichtige Flügel? | "dragonfly" |
-| `friends-hedgehog/nature-question-22` | Welcher Vogel hat lange rote Beine? — Welcher Vogel hat lange rote Beine? | "stork" |
-| `friends-hedgehog/nature-question-24` | Wer baut einen Damm aus Ästen? — Wer baut einen Damm aus Ästen? | "beaver" |
-| `friends-owl/sentence-2` | Der Vogel fliegt. — Der Vogel fliegt. | "bird-fly" |
-| `friends-owl/sentence-4` | Die Maus schläft. — Die Maus schläft. | "mouse-sleep" |
-| `friends-owl/sentence-6` | Der Hase sitzt. — Der Hase sitzt. | "hare-sit" |
-| `friends-owl/sentence-8` | Der Fuchs rennt. — Der Fuchs rennt. | "fox-run" |
-| `friends-owl/sentence-9` | Die Katze schläft. — Die Katze schläft. | "cat-sleep" |
-| `friends-owl/sentence-11` | Der Hund rennt. — Der Hund rennt. | "dog-run" |
-| `friends-owl/sentence-13` | Die Ente schwimmt. — Die Ente schwimmt. | "duck-swim" |
-| `friends-owl/pair-1` | Das Eichhörnchen rennt. — Das Eichhörnchen rennt. | "squirrel-run" |
-| `friends-owl/pair-2` | Der Igel läuft. — Der Igel läuft. | "hedgehog-walk" |
-| `friends-owl/pair-5` | Der Dachs schläft. — Der Dachs schläft. | "badger-sleep" |
-| `friends-owl/pair-6` | Das Reh steht. — Das Reh steht. | "roe-stand" |
-| `friends-owl/pair-9` | Der Frosch springt. — Der Frosch springt. | "frog-jump" |
-| `colour-words/rot-gelb-blau` | Farbe rot zwischen gelb und blau — Die Blume ist rot. | "rot" |
-| `colour-words/gelb-rot-blau` | Farbe gelb zwischen rot und blau — Die Blume ist gelb. | "gelb" |
-| `colour-words/blau-rot-gelb` | Farbe blau zwischen rot und gelb — Die Blume ist blau. | "blau" |
-| `colour-words/rosa-rot-gelb` | Farbe rosa zwischen rot und gelb — Die Blume ist rosa. | "rosa" |
-| `colour-words/weiss-rot-gelb` | Farbe weiss zwischen rot und gelb — Die Blume ist weiss. | "weiss" |
-| `colour-words/lila-rot-gelb` | Farbe lila zwischen rot und gelb — Die Blume ist lila. | "lila" |
+| Stabile Aufgaben-ID | Inhalt / Konfiguration | Expected answer or solution | Stufe |
+| --- | --- | --- | --- |
+| `friends-badger/riddle-0` | Was fällt aus der Wolke? — Was fällt aus der Wolke? | "rain" | 1.3 |
+| `friends-badger/riddle-2` | Was wächst aus der Bohne? — Was wächst aus der Bohne? | "seedling" | 1.3 |
+| `friends-badger/riddle-3` | Was baut man aus Schnee? — Was baut man aus Schnee? | "snowman" | 1.3 |
+| `friends-badger/riddle-4` | Wer schlüpft aus dem Ei? — Wer schlüpft aus dem Ei? | "chick" | 1.3 |
+| `friends-badger/riddle-5` | Was fällt im Herbst vom Baum? — Was fällt im Herbst vom Baum? | "leaf" | 1.4 |
+| `friends-badger/riddle-6` | Was trinken die Pflanzen? — Was trinken die Pflanzen? | "water" | 1.3 |
+| `friends-badger/riddle-7` | Was hängt im Winter vom Dach? — Was hängt im Winter vom Dach? | "icicle" | 1.4 |
+| `friends-badger/riddle-8` | Woraus kommt der Schmetterling? — Woraus kommt der Schmetterling? | "cocoon" | 1.3 |
+| `friends-badger/riddle-9` | Was legt der Schmetterling auf ein Blatt? — Was legt der Schmetterling auf ein Blatt? | "butterfly-eggs" | 1.4 |
+| `friends-badger/riddle-10` | Was siehst du, wenn am Abend die Sonne untergeht? — Was siehst du, wenn am Abend die Sonne untergeht? | "sunset" | 1.4 |
+| `friends-badger/riddle-11` | Was fällt im Winter vom Himmel? — Was fällt im Winter vom Himmel? | "snowflake" | 1.4 |
+| `friends-badger/riddle-12` | Wer gräbt Gänge in der Erde? — Wer gräbt Gänge in der Erde? | "vocab-worm" | 1.4 |
+| `friends-badger/riddle-13` | Welche Blume schaut zur Sonne? — Welche Blume schaut zur Sonne? | "sunflower" | 1.3 |
+| `friends-badger/riddle-14` | Welche Pflanze hat Nadeln? — Welche Pflanze hat Nadeln? | "fir" | 1.3 |
+| `friends-badger/riddle-15` | Was wächst an der Eiche? — Was wächst an der Eiche? | "forest-nut" | 1.3 |
+| `friends-badger/riddle-16` | Was braucht eine Pflanze zum Wachsen? — Was braucht eine Pflanze zum Wachsen? | "sun" | 1.4 |
+| `friends-badger/riddle-17` | Was wird aus einer Apfelblüte? — Was wird aus einer Apfelblüte? | "apple" | 1.3 |
+| `friends-badger/riddle-18` | Welche Blume blüht im Frühling zuerst? — Welche Blume blüht im Frühling zuerst? | "snowdrop" | 1.4 |
+| `friends-badger/riddle-20` | Was sehen wir bei klarem Himmel in der Nacht? — Was sehen wir bei klarem Himmel in der Nacht? | "moon" | 1.4 |
+| `friends-badger/riddle-21` | Was wächst auf der Erdbeerpflanze? — Was wächst auf der Erdbeerpflanze? | "strawberry" | 1.3 |
+| `friends-badger/riddle-22` | Womit giessen wir die Pflanzen? — Womit giessen wir die Pflanzen? | "watering-can" | 1.3 |
+| `friends-badger/riddle-23` | Was wächst aus einer Eichel? — Was wächst aus einer Eichel? | "tree" | 1.3 |
+| `friends-badger/riddle-24` | Was ernten wir vom Birnbaum? — Was ernten wir vom Birnbaum? | "pear" | 1.3 |
+| `friends-deer/riddle-0` | Wo schwimmt der Fisch? — Wo schwimmt der Fisch? | "habitat-pond" | 1.3 |
+| `friends-deer/riddle-1` | Wo brütet der Vogel? — Wo brütet der Vogel? | "nest" | 1.3 |
+| `friends-deer/riddle-2` | Was frisst der Hase gern? — Was frisst der Hase gern? | "carrot" | 1.3 |
+| `friends-deer/riddle-3` | Was legt der Vogel? — Was legt der Vogel? | "egg" | 1.3 |
+| `friends-deer/riddle-6` | Wo holt die Biene Nektar? — Wo holt die Biene Nektar? | "flower" | 1.3 |
+| `friends-deer/riddle-10` | Wer frisst Blätter? — Wer frisst Blätter? | "caterpillar" | 1.3 |
+| `friends-deer/riddle-11` | Wo wohnt der Biber? — Wo wohnt der Biber? | "beaver-lodge" | 1.3 |
+| `friends-deer/riddle-12` | Was wächst unter den Bäumen? — Was wächst unter den Bäumen? | "forest-mushroom" | 1.3 |
+| `friends-deer/riddle-13` | Wo wohnt der Dachs? — Wo wohnt der Dachs? | "badger-sett" | 1.3 |
+| `friends-deer/riddle-14` | Wo wohnen viele Ameisen? — Wo wohnen viele Ameisen? | "ant-hill" | 1.3 |
+| `friends-deer/riddle-16` | Wo wohnt der Fuchs? — Wo wohnt der Fuchs? | "fox-den-entrance" | 1.3 |
+| `friends-deer/riddle-20` | Wo wohnt der Waldkauz? — Wo wohnt der Waldkauz? | "hollow-tree" | 1.3 |
+| `friends-deer/riddle-21` | Was frisst das Reh gern? — Was frisst das Reh gern? | "red-clover" | 1.3 |
+| `friends-deer/riddle-23` | Was knabbert der Hase auf der Wiese? — Was knabbert der Hase auf der Wiese? | "dandelion-flower" | 1.4 |
+| `friends-deer/riddle-24` | Was fressen die Vögel im Herbst? — Was fressen die Vögel im Herbst? | "rowan-sprig" | 1.4 |
+| `friends-hedgehog/riddle-2` | Wer hat Flossen? — Wer hat Flossen? | "fish-swim" | 1.3 |
+| `friends-hedgehog/riddle-4` | Wer trägt ein Haus? — Wer trägt ein Haus? | "snail" | 1.3 |
+| `friends-hedgehog/riddle-8` | Wer hat schwarze Punkte? — Wer hat schwarze Punkte? | "ladybird" | 1.3 |
+| `friends-hedgehog/riddle-18` | Wessen Kopf ist oben rot? — Wessen Kopf ist oben rot? | "forest-woodpecker" | 1.3 |
+| `friends-hedgehog/riddle-19` | Wer hängt am Ast? — Wer hängt am Ast? | "forest-bat" | 1.3 |
+| `friends-hedgehog/riddle-20` | Wer hat grosse Augen? — Wer hat grosse Augen? | "forest-owl" | 1.3 |
+| `friends-hedgehog/riddle-21` | Wer hat eine rote Brust? — Wer hat eine rote Brust? | "forest-robin" | 1.3 |
+| `friends-hedgehog/riddle-23` | Wer hat einen hellen Hals? — Wer hat einen hellen Hals? | "forest-marten" | 1.3 |
+| `friends-hedgehog/nature-question-3` | Wer macht Honig aus Nektar? — Wer macht Honig aus Nektar? | "bee" | 1.3 |
+| `friends-hedgehog/nature-question-6` | Wer gibt uns Milch? — Wer gibt uns Milch? | "cow" | 1.3 |
+| `friends-hedgehog/nature-question-7` | Wer baut ein Netz? — Wer baut ein Netz? | "spider" | 1.3 |
+| `friends-hedgehog/nature-question-9` | Wen schützt ein Panzer? — Wen schützt ein Panzer? | "tortoise" | 1.3 |
+| `friends-hedgehog/nature-question-11` | Wer entsteht aus einer Raupe? — Wer entsteht aus einer Raupe? | "butterfly" | 1.3 |
+| `friends-hedgehog/nature-question-14` | Wer hat weiche Wolle? — Wer hat weiche Wolle? | "sheep" | 1.3 |
+| `friends-hedgehog/nature-question-16` | Wer klettert auf steile Felsen? — Wer klettert auf steile Felsen? | "alpine-ibex" | 1.3 |
+| `friends-hedgehog/nature-question-17` | Wer pfeift in den Bergen? — Wer pfeift in den Bergen? | "alpine-marmot" | 1.3 |
+| `friends-hedgehog/nature-question-18` | Wer wühlt mit der Schnauze im Waldboden? — Wer wühlt mit der Schnauze im Waldboden? | "wild-boar" | 1.4 |
+| `friends-hedgehog/nature-question-19` | Welcher Vogel steht lange still im Wasser? — Welcher Vogel steht lange still im Wasser? | "heron" | 1.4 |
+| `friends-hedgehog/nature-question-20` | Wer schwimmt im Bach und fängt Fische? — Wer schwimmt im Bach und fängt Fische? | "otter" | 1.4 |
+| `friends-hedgehog/nature-question-21` | Wer hat durchsichtige Flügel? — Wer hat durchsichtige Flügel? | "dragonfly" | 1.3 |
+| `friends-hedgehog/nature-question-22` | Welcher Vogel hat lange rote Beine? — Welcher Vogel hat lange rote Beine? | "stork" | 1.4 |
+| `friends-hedgehog/nature-question-24` | Wer baut einen Damm aus Ästen? — Wer baut einen Damm aus Ästen? | "beaver" | 1.4 |
+| `friends-owl/sentence-2` | Der Vogel fliegt. — Der Vogel fliegt. | "bird-fly" | 1.3 |
+| `friends-owl/sentence-4` | Die Maus schläft. — Die Maus schläft. | "mouse-sleep" | 1.3 |
+| `friends-owl/sentence-6` | Der Hase sitzt. — Der Hase sitzt. | "hare-sit" | 1.3 |
+| `friends-owl/sentence-8` | Der Fuchs rennt. — Der Fuchs rennt. | "fox-run" | 1.3 |
+| `friends-owl/sentence-9` | Die Katze schläft. — Die Katze schläft. | "cat-sleep" | 1.3 |
+| `friends-owl/sentence-11` | Der Hund rennt. — Der Hund rennt. | "dog-run" | 1.3 |
+| `friends-owl/sentence-13` | Die Ente schwimmt. — Die Ente schwimmt. | "duck-swim" | 1.3 |
+| `friends-owl/pair-1` | Das Eichhörnchen rennt. — Das Eichhörnchen rennt. | "squirrel-run" | 1.3 |
+| `friends-owl/pair-2` | Der Igel läuft. — Der Igel läuft. | "hedgehog-walk" | 1.3 |
+| `friends-owl/pair-5` | Der Dachs schläft. — Der Dachs schläft. | "badger-sleep" | 1.3 |
+| `friends-owl/pair-6` | Das Reh steht. — Das Reh steht. | "roe-stand" | 1.3 |
+| `friends-owl/pair-9` | Der Frosch springt. — Der Frosch springt. | "frog-jump" | 1.3 |
+| `colour-words/rot-gelb-blau` | Farbe rot zwischen gelb und blau — Die Blume ist rot. | "rot" | 1.2 |
+| `colour-words/gelb-rot-blau` | Farbe gelb zwischen rot und blau — Die Blume ist gelb. | "gelb" | 1.2 |
+| `colour-words/blau-rot-gelb` | Farbe blau zwischen rot und gelb — Die Blume ist blau. | "blau" | 1.2 |
+| `colour-words/rosa-rot-gelb` | Farbe rosa zwischen rot und gelb — Die Blume ist rosa. | "rosa" | 1.2 |
+| `colour-words/weiss-rot-gelb` | Farbe weiss zwischen rot und gelb — Die Blume ist weiss. | "weiss" | 1.2 |
+| `colour-words/lila-rot-gelb` | Farbe lila zwischen rot und gelb — Die Blume ist lila. | "lila" | 1.2 |
 
 ## Exact definitions
 

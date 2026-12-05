@@ -130,45 +130,50 @@
       retainedFrom:rows[0]?.timestamp??null,retainedTo:rows.at(-1)?.timestamp??null,puzzleDataFrom:firstPuzzle?.timestamp??null,
       analysisGuide:{purpose:'Calibrate fixed Rätsel difficulty first (neither too easy nor too hard); secondarily improve game flow, puzzle clarity, input usability and the forest world.',
         timing:'activeMs is foreground task time within this visit, excluding background, open dialogs and correct-feedback/celebration delays. It includes thinking and unattended visible time.',
-        interpretation:['Compare the same puzzle/iteration revision and input method. Use sample counts; this is not a diagnosis of a child.','Separate wrong answers from cancelled taps, handwriting off-path events, route failures and storage errors.','First-try rates apply only to choice questions with an observed beginning. Construction and handwriting require action/trace analysis as well as completion.','A paused visit can be resumed; it is not proof of abandonment. A missing result is not a wrong answer.','Legacy events without run/iteration IDs are retained but excluded from puzzle outcome summaries.','movement_summary replaces older raw movement_destination/movement_sample events of one walk to save space: counts, duration, sampled path distance, start/end and regions. Check retention before reading gaps in world events.','Do not automatically change difficulty or approve content. Suggested changes still require adult review.'],
+        interpretation:['Compare the same puzzle/iteration revision and input method. Use sample counts; this is not a diagnosis of a child.','Separate wrong answers from cancelled taps, handwriting off-path events, route failures and storage errors.','First-try rates apply only to choice questions with an observed beginning. Construction and tracing tasks have a clean-solve rate instead (solved from an observed beginning without a wrong check); blocked route steps are counted apart as puzzle_action blocked_step, not as wrong answers.','route_failure reason blocked is a tap on ground Fuchs cannot reach (x/z = the tap, nearWonder = a wonder within 8 m, cave = inside the cave); reason stuck is a walk that got wedged. Fast repeated blocked taps near a wonder are curiosity, not lost children.','A paused visit can be resumed; it is not proof of abandonment. A missing result is not a wrong answer.','Legacy events without run/iteration IDs are retained but excluded from puzzle outcome summaries.','movement_summary replaces older raw movement_destination/movement_sample events of one walk to save space: counts, duration, sampled path distance, start/end and regions. Check retention before reading gaps in world events.','Do not automatically change difficulty or approve content. Suggested changes still require adult review.'],
         questions:['Which Rätsel and iterations look too easy (always first-try correct and quick) or too hard (wrong answers, long times, interruptions, resets)?','Which exact iterations need clearer wording or pictures?','Where do retries, rule requests, input problems or long task times cluster?','Where do children visit the wrong friend, open the map repeatedly or struggle to reach a destination?']},
       definitions:defs,summary:summarize(rows,defs),events:rows
     };}
     function clear(){try{storage.removeItem(key);}catch{error='Das lokale Protokoll konnte nicht gelöscht werden.';return false;}if(timer!==null)cancel(timer);timer=null;events=[];definitions={};truncated=false;dropped=droppedPuzzle=droppedWorld=summarized=expired=stored=0;dirty=false;error='';return true;}
     return {record,flush,exportData,clear,status:()=>({enabled:enabled()&&!metadata().development,events:events.length,error,persisted:!dirty&&!error,truncated,droppedEvents:dropped,droppedPuzzleEvents:droppedPuzzle,droppedWorldEvents:droppedWorld,summarizedMovementEvents:summarized,storedCharacters:stored,maxStorageCharacters:maxCharacters})};
   }
+  const BLOCKED_STEP='Hier ist kein freier Weg.';
   const median=values=>{if(!values.length)return null;const a=values.slice().sort((x,y)=>x-y),i=Math.floor(a.length/2);return Math.round(a.length%2?a[i]:(a[i-1]+a[i])/2);};
   const quantile=(values,q)=>{const a=values.slice().sort((x,y)=>x-y),i=(a.length-1)*q,lo=Math.floor(i);return Math.round(a[lo]+(a[Math.ceil(i)]-a[lo])*(i-lo));};
   function summarize(events,definitions){
     const rows=events.filter(e=>!e.development),groups=new Map(),puzzles=new Map();
     for(const e of rows){
       if(!e.runId||!e.puzzleId)continue;
-      const puzzleKey=e.puzzleId+'@'+e.puzzleRevision,p=puzzles.get(puzzleKey)||{puzzleId:e.puzzleId,puzzleRevision:e.puzzleRevision,runs:new Set(),visits:new Set(),completed:new Set(),wrongAnswers:0,ruleRequests:0,resets:0,reinspections:0,inputIssues:0,strokeIssues:0,aufgaben:{observed:0,completed:0,wrong:0,known:0,firstTry:0,times:[]}};puzzles.set(puzzleKey,p);p.runs.add(e.runId);if(e.visitId)p.visits.add(e.visitId);
+      const puzzleKey=e.puzzleId+'@'+e.puzzleRevision,p=puzzles.get(puzzleKey)||{puzzleId:e.puzzleId,puzzleRevision:e.puzzleRevision,runs:new Set(),visits:new Set(),completed:new Set(),wrongAnswers:0,ruleRequests:0,resets:0,reinspections:0,blockedSteps:0,inputIssues:0,strokeIssues:0,aufgaben:{observed:0,completed:0,wrong:0,known:0,firstTry:0,knownClean:0,clean:0,times:[]}};puzzles.set(puzzleKey,p);p.runs.add(e.runId);if(e.visitId)p.visits.add(e.visitId);
       if(e.event==='puzzle_completed')p.completed.add(e.runId);
       if(e.event==='instruction_requested')p.ruleRequests++;
       if(e.event==='puzzle_action'&&e.action==='reset')p.resets++;
       if(e.event==='puzzle_action'&&e.action==='reinspect')p.reinspections++;
+      if(e.event==='puzzle_action'&&e.action==='blocked_step')p.blockedSteps++;
       if(e.event==='input_issue')p.inputIssues++;
       if(e.event==='trace_issue')p.strokeIssues++;
       if(e.event==='puzzle_attempt'&&e.correct===false)p.wrongAnswers++;
       if(!e.taskKey)continue;
-      const key=e.runId+'|'+e.taskKey,g=groups.get(key)||{taskKey:e.taskKey,puzzleId:e.puzzleId,puzzleKey,runId:e.runId,attempts:0,wrong:0,completed:false,fromStart:false,activeMs:0};groups.set(key,g);
+      const key=e.runId+'|'+e.taskKey,g=groups.get(key)||{taskKey:e.taskKey,puzzleId:e.puzzleId,puzzleKey,runId:e.runId,attempts:0,wrong:0,blocked:0,completed:false,fromStart:false,activeMs:0};groups.set(key,g);
       if(e.event==='iteration_presented'&&!e.resumed)g.fromStart=true;
+      if(e.event==='puzzle_action'&&e.action==='blocked_step')g.blocked++;
       if(e.event==='puzzle_attempt'){g.attempts++;if(e.correct===false)g.wrong++;if(e.correct){g.completed=true;g.activeMs+=Number(e.activeMs)||0;}}
       if(e.event==='iteration_interrupted')g.activeMs+=Number(e.activeMs)||0;
     }
     const iterations=new Map();
     for(const g of groups.values()){
       const questionKind=definitions[g.taskKey]?.question.kind,responseModel=!questionKind?'unknown':['picnic','build','robot','order','mirror','neighbours','syllables','trace'].includes(questionKind)?'construction_or_tracing':'choice';
-      const row=iterations.get(g.taskKey)||{taskKey:g.taskKey,puzzleId:g.puzzleId,iterationId:definitions[g.taskKey]?.iterationId||null,responseModel,runsObserved:0,completedRuns:0,wrongAnswers:0,knownFirstAttemptRuns:0,firstTryCorrectRuns:0,activeTimesMs:[]};iterations.set(g.taskKey,row);
-      row.runsObserved++;row.wrongAnswers+=g.wrong;if(g.completed){row.completedRuns++;row.activeTimesMs.push(g.activeMs);if(g.fromStart&&responseModel==='choice'){row.knownFirstAttemptRuns++;if(g.attempts===1)row.firstTryCorrectRuns++;}}
+      const row=iterations.get(g.taskKey)||{taskKey:g.taskKey,puzzleId:g.puzzleId,iterationId:definitions[g.taskKey]?.iterationId||null,responseModel,runsObserved:0,completedRuns:0,wrongAnswers:0,knownFirstAttemptRuns:0,firstTryCorrectRuns:0,knownCleanSolveRuns:0,cleanSolveRuns:0,blockedSteps:0,activeTimesMs:[]};iterations.set(g.taskKey,row);
+      row.runsObserved++;row.wrongAnswers+=g.wrong;row.blockedSteps+=g.blocked;if(g.completed){row.completedRuns++;row.activeTimesMs.push(g.activeMs);if(g.fromStart&&responseModel==='choice'){row.knownFirstAttemptRuns++;if(g.attempts===1)row.firstTryCorrectRuns++;}
+        // Construction: solved from its observed beginning without one wrong check (blocked route steps are listed apart).
+        if(g.fromStart&&responseModel==='construction_or_tracing'){row.knownCleanSolveRuns++;if(g.wrong===0)row.cleanSolveRuns++;}}
       // Puzzle-level calibration across all of its iterations.
-      const p=puzzles.get(g.puzzleKey);if(p){p.aufgaben.observed++;p.aufgaben.wrong+=g.wrong;if(g.completed){p.aufgaben.completed++;p.aufgaben.times.push(g.activeMs);if(g.fromStart&&responseModel==='choice'){p.aufgaben.known++;if(g.attempts===1)p.aufgaben.firstTry++;}}}
+      const p=puzzles.get(g.puzzleKey);if(p){p.aufgaben.observed++;p.aufgaben.wrong+=g.wrong;if(g.completed){p.aufgaben.completed++;p.aufgaben.times.push(g.activeMs);if(g.fromStart&&responseModel==='choice'){p.aufgaben.known++;if(g.attempts===1)p.aufgaben.firstTry++;}if(g.fromStart&&responseModel==='construction_or_tracing'){p.aufgaben.knownClean++;if(g.wrong===0)p.aufgaben.clean++;}}}
     }
     return {events:events.length,legacyEvents:events.filter(e=>!e.eventId).length,unattributedPuzzleEvents:events.filter(e=>e.event==='puzzle_attempt'&&(!e.runId||!e.taskKey)).length,developmentEvents:events.filter(e=>e.development).length,
-      puzzles:[...puzzles.values()].map(({aufgaben:a,...p})=>({...p,runs:p.runs.size,visits:p.visits.size,completedRuns:p.completed.size,completed:undefined,iterationsObserved:a.observed,iterationsCompleted:a.completed,knownFirstAttemptIterations:a.known,firstTryCorrectIterations:a.firstTry,firstTryRate:a.known?a.firstTry/a.known:null,medianActiveMs:median(a.times),activeMsQuartiles:a.times.length?[quantile(a.times,0.25),median(a.times),quantile(a.times,0.75)]:null})),
-      iterations:[...iterations.values()].map(r=>({...r,medianActiveMs:median(r.activeTimesMs),activeTimesMs:undefined,firstTryRate:r.knownFirstAttemptRuns?r.firstTryCorrectRuns/r.knownFirstAttemptRuns:null})),
-      flow:{journeysStarted:rows.filter(e=>e.event==='letter_session_started').length,journeysFinished:rows.filter(e=>e.event==='letter_session_finished').length,lettersOpened:rows.filter(e=>e.event==='letter_opened').length,mapsOpened:rows.filter(e=>e.event==='map_opened').length,wrongFriendVisits:rows.filter(e=>e.event==='friend_unavailable'&&e.reason==='wrong_letter').length,routeFailures:rows.filter(e=>e.event==='route_failure').length,storageIssues:rows.filter(e=>e.event==='storage_error').length},
+      puzzles:[...puzzles.values()].map(({aufgaben:a,...p})=>({...p,runs:p.runs.size,visits:p.visits.size,completedRuns:p.completed.size,completed:undefined,iterationsObserved:a.observed,iterationsCompleted:a.completed,knownFirstAttemptIterations:a.known,firstTryCorrectIterations:a.firstTry,firstTryRate:a.known?a.firstTry/a.known:null,knownCleanSolveIterations:a.knownClean,cleanSolveIterations:a.clean,cleanSolveRate:a.knownClean?a.clean/a.knownClean:null,medianActiveMs:median(a.times),activeMsQuartiles:a.times.length?[quantile(a.times,0.25),median(a.times),quantile(a.times,0.75)]:null})),
+      iterations:[...iterations.values()].map(r=>({...r,medianActiveMs:median(r.activeTimesMs),activeTimesMs:undefined,firstTryRate:r.knownFirstAttemptRuns?r.firstTryCorrectRuns/r.knownFirstAttemptRuns:null,cleanSolveRate:r.knownCleanSolveRuns?r.cleanSolveRuns/r.knownCleanSolveRuns:null})),
+      flow:{journeysStarted:rows.filter(e=>e.event==='letter_session_started').length,journeysFinished:rows.filter(e=>e.event==='letter_session_finished').length,lettersOpened:rows.filter(e=>e.event==='letter_opened').length,mapsOpened:rows.filter(e=>e.event==='map_opened').length,wrongFriendVisits:rows.filter(e=>e.event==='friend_unavailable'&&e.reason==='wrong_letter').length,routeFailures:rows.filter(e=>e.event==='route_failure').length,routeFailureKinds:(()=>{const f=rows.filter(e=>e.event==='route_failure');return {blockedTaps:f.filter(e=>e.reason==='blocked').length,stuckWalks:f.filter(e=>e.reason==='stuck').length,nearWonder:f.filter(e=>e.nearWonder).length,inCave:f.filter(e=>e.cave).length};})(),storageIssues:rows.filter(e=>e.event==='storage_error').length},
       unfinishedVisits:rows.filter(e=>e.event==='puzzle_visit_ended'&&!e.completed).length};
   }
   function createVisit({session,puzzle,record,definition,now=()=>performance.now(),id=()=>crypto.randomUUID(),paused=[]}){
@@ -187,6 +192,9 @@
     }
     function answer(selected,correct,feedback,context={}){
       if(!current||current.correct||closed)return;
+      // A step into a rock or off the board («Schritte im Raum planen») is part of finding the way, not an answer
+      // (play log 5 Dec 2026: such bumps were counted as wrong answers). The puzzle screen stays unchanged.
+      if(correct===false&&feedback===BLOCKED_STEP){emit('puzzle_action',{...context,action:'blocked_step',selected,activeMs:clock()-current.start});return;}
       const activeMs=clock()-current.start;current.attempts++;emit('puzzle_attempt',{...context,selected,correct,feedback,attemptInVisit:current.attempts,activeMs});
       if(correct){current.correct=true;reasons.add('feedback');}
     }

@@ -6,6 +6,7 @@
 - Host: frog
 - Related competence: **MA.1.A.4.a (Übung)** — Eins zu eins gerecht verteilen
 - Difficulty: 2–4 Freunde; 1–10 Beeren je Freund; insgesamt höchstens 20
+- Waldpost-Stufe: Stufe 1.2–1.3 (Zahlen und Rechnen); Regel: Bis 10 Beeren verteilen: 1.2; 11–20: 1.3; Verteilung: 1.2 × 14, 1.3 × 11
 - Pool: 25 Aufgaben; eine Runde enthält fünf.
 - Review: solve every unconfirmed iteration to approve it; × rejects with an optional note. The puzzle is released when all current iterations passed. Exact per-iteration revisions gate release; only affected iterations require review after changes.
 
@@ -24,33 +25,33 @@
 
 ## Alle Aufgaben
 
-| Stabile Aufgaben-ID | Inhalt / Konfiguration | Expected answer or solution |
-| --- | --- | --- |
-| `picnic/2-1` | 2 Freunde, 2 Beeren — Teile alle Beeren gerecht auf. | 1 |
-| `picnic/2-2` | 2 Freunde, 4 Beeren — Teile alle Beeren gerecht auf. | 2 |
-| `picnic/2-3` | 2 Freunde, 6 Beeren — Teile alle Beeren gerecht auf. | 3 |
-| `picnic/2-4` | 2 Freunde, 8 Beeren — Teile alle Beeren gerecht auf. | 4 |
-| `picnic/2-5` | 2 Freunde, 10 Beeren — Teile alle Beeren gerecht auf. | 5 |
-| `picnic/2-6` | 2 Freunde, 12 Beeren — Teile alle Beeren gerecht auf. | 6 |
-| `picnic/2-7` | 2 Freunde, 14 Beeren — Teile alle Beeren gerecht auf. | 7 |
-| `picnic/2-8` | 2 Freunde, 16 Beeren — Teile alle Beeren gerecht auf. | 8 |
-| `picnic/2-9` | 2 Freunde, 18 Beeren — Teile alle Beeren gerecht auf. | 9 |
-| `picnic/2-10` | 2 Freunde, 20 Beeren — Teile alle Beeren gerecht auf. | 10 |
-| `picnic/3-1` | 3 Freunde, 3 Beeren — Teile alle Beeren gerecht auf. | 1 |
-| `picnic/3-2` | 3 Freunde, 6 Beeren — Teile alle Beeren gerecht auf. | 2 |
-| `picnic/3-3` | 3 Freunde, 9 Beeren — Teile alle Beeren gerecht auf. | 3 |
-| `picnic/3-4` | 3 Freunde, 12 Beeren — Teile alle Beeren gerecht auf. | 4 |
-| `picnic/3-5` | 3 Freunde, 15 Beeren — Teile alle Beeren gerecht auf. | 5 |
-| `picnic/3-6` | 3 Freunde, 18 Beeren — Teile alle Beeren gerecht auf. | 6 |
-| `picnic/4-1` | 4 Freunde, 4 Beeren — Teile alle Beeren gerecht auf. | 1 |
-| `picnic/4-2` | 4 Freunde, 8 Beeren — Teile alle Beeren gerecht auf. | 2 |
-| `picnic/4-3` | 4 Freunde, 12 Beeren — Teile alle Beeren gerecht auf. | 3 |
-| `picnic/4-4` | 4 Freunde, 16 Beeren — Teile alle Beeren gerecht auf. | 4 |
-| `picnic/4-5` | 4 Freunde, 20 Beeren — Teile alle Beeren gerecht auf. | 5 |
-| `picnic/started-2-3` | Begonnenes Picknick: 2 × 3 — Teile alle Beeren gerecht auf. | 3 |
-| `picnic/started-2-4` | Begonnenes Picknick: 2 × 4 — Teile alle Beeren gerecht auf. | 4 |
-| `picnic/started-3-2` | Begonnenes Picknick: 3 × 2 — Teile alle Beeren gerecht auf. | 2 |
-| `picnic/started-4-2` | Begonnenes Picknick: 4 × 2 — Teile alle Beeren gerecht auf. | 2 |
+| Stabile Aufgaben-ID | Inhalt / Konfiguration | Expected answer or solution | Stufe |
+| --- | --- | --- | --- |
+| `picnic/2-1` | 2 Freunde, 2 Beeren — Teile alle Beeren gerecht auf. | 1 | 1.2 |
+| `picnic/2-2` | 2 Freunde, 4 Beeren — Teile alle Beeren gerecht auf. | 2 | 1.2 |
+| `picnic/2-3` | 2 Freunde, 6 Beeren — Teile alle Beeren gerecht auf. | 3 | 1.2 |
+| `picnic/2-4` | 2 Freunde, 8 Beeren — Teile alle Beeren gerecht auf. | 4 | 1.2 |
+| `picnic/2-5` | 2 Freunde, 10 Beeren — Teile alle Beeren gerecht auf. | 5 | 1.2 |
+| `picnic/2-6` | 2 Freunde, 12 Beeren — Teile alle Beeren gerecht auf. | 6 | 1.3 |
+| `picnic/2-7` | 2 Freunde, 14 Beeren — Teile alle Beeren gerecht auf. | 7 | 1.3 |
+| `picnic/2-8` | 2 Freunde, 16 Beeren — Teile alle Beeren gerecht auf. | 8 | 1.3 |
+| `picnic/2-9` | 2 Freunde, 18 Beeren — Teile alle Beeren gerecht auf. | 9 | 1.3 |
+| `picnic/2-10` | 2 Freunde, 20 Beeren — Teile alle Beeren gerecht auf. | 10 | 1.3 |
+| `picnic/3-1` | 3 Freunde, 3 Beeren — Teile alle Beeren gerecht auf. | 1 | 1.2 |
+| `picnic/3-2` | 3 Freunde, 6 Beeren — Teile alle Beeren gerecht auf. | 2 | 1.2 |
+| `picnic/3-3` | 3 Freunde, 9 Beeren — Teile alle Beeren gerecht auf. | 3 | 1.2 |
+| `picnic/3-4` | 3 Freunde, 12 Beeren — Teile alle Beeren gerecht auf. | 4 | 1.3 |
+| `picnic/3-5` | 3 Freunde, 15 Beeren — Teile alle Beeren gerecht auf. | 5 | 1.3 |
+| `picnic/3-6` | 3 Freunde, 18 Beeren — Teile alle Beeren gerecht auf. | 6 | 1.3 |
+| `picnic/4-1` | 4 Freunde, 4 Beeren — Teile alle Beeren gerecht auf. | 1 | 1.2 |
+| `picnic/4-2` | 4 Freunde, 8 Beeren — Teile alle Beeren gerecht auf. | 2 | 1.2 |
+| `picnic/4-3` | 4 Freunde, 12 Beeren — Teile alle Beeren gerecht auf. | 3 | 1.3 |
+| `picnic/4-4` | 4 Freunde, 16 Beeren — Teile alle Beeren gerecht auf. | 4 | 1.3 |
+| `picnic/4-5` | 4 Freunde, 20 Beeren — Teile alle Beeren gerecht auf. | 5 | 1.3 |
+| `picnic/started-2-3` | Begonnenes Picknick: 2 × 3 — Teile alle Beeren gerecht auf. | 3 | 1.2 |
+| `picnic/started-2-4` | Begonnenes Picknick: 2 × 4 — Teile alle Beeren gerecht auf. | 4 | 1.2 |
+| `picnic/started-3-2` | Begonnenes Picknick: 3 × 2 — Teile alle Beeren gerecht auf. | 2 | 1.2 |
+| `picnic/started-4-2` | Begonnenes Picknick: 4 × 2 — Teile alle Beeren gerecht auf. | 2 | 1.2 |
 
 ## Exact definitions
 

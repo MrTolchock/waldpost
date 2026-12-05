@@ -123,3 +123,12 @@ test('disabled state logging excludes startup, movement and outcomes while saves
 test('a task tested before normal recording has no invented first-try result',()=>{
  const f=fixture(),s={id:'add',round:0,work:{},solved:false,logTested:true,questions:[{}],iterationIds:['add/1-1']},{run}=visit(f,s);run.show({});run.answer(2,true);run.stop();assert.equal(f.log.exportData().summary.iterations[0].firstTryRate,null);assert.equal(f.log.exportData().events.find(e=>e.event==='iteration_presented').resumed,true);
 });
+test('blocked route steps are not wrong answers; construction tasks get a clean-solve rate; route failures are split',()=>{
+ const f=fixture(),session={id:'robot',round:0,work:{},solved:false,questions:[{kind:'robot'}],iterationIds:['robot/1-1']};
+ const run=createVisit({session,puzzle:{host:'deer',revision:'puzzle-r1'},record:f.log.record,definition:id=>({puzzleId:'robot',iterationId:id,revision:'task-r1',question:{kind:'robot',size:4}}),now:f.now,id:()=>String(++f.sequence)});
+ run.show({kind:'robot'});f.advance(1000);run.answer({control:null,work:{}},false,'Hier ist kein freier Weg.');f.advance(1000);run.answer({work:{}},true);run.finish();run.stop();
+ f.log.record('route_failure',{reason:'blocked',nearWonder:'bats',cave:true});f.log.record('route_failure',{reason:'stuck',nearWonder:null,cave:false});
+ const s=f.log.exportData().summary,p=s.puzzles[0],it=s.iterations[0];
+ assert.equal(p.wrongAnswers,0);assert.equal(p.blockedSteps,1);assert.equal(p.cleanSolveRate,1);assert.equal(p.firstTryRate,null);assert.equal(it.cleanSolveRate,1);assert.equal(it.blockedSteps,1);
+ assert.deepEqual(s.flow.routeFailureKinds,{blockedTaps:1,stuckWalks:1,nearWonder:1,inCave:1});
+});

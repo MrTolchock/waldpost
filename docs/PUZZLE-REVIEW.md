@@ -19,6 +19,10 @@ Use **Allgemeiner Kommentar zum Rätsel** and **Kommentar speichern** to reopen 
 
 Only puzzles whose current iterations are **all approved and confirmed on GitHub** enter play. A changed iteration keeps that puzzle open until it passes; unchanged iterations retain their decisions. A separate repeat of the whole-puzzle sign-off is unnecessary. Explicit iteration or puzzle rejections still block release. Filters show pending, improvement, approved and changed items. The overview omits curriculum codes; the selected puzzle retains its detailed curriculum reference and a general competence heading.
 
+## Waldpost-Stufe
+
+Every Rätsel page in the Rätsel-Prüfung has a **Waldpost-Stufe** section: the level range (1.1–3.4, memory in Merkstufen), the subject, the written rule and how many Aufgaben each Stufe has. Each Aufgabe in the list shows its Stufe. Confirm with **Stufe bestätigen**, or use **Stufe passt nicht** with a note. This is one decision per Rätsel (key `stufe:<id>`), synced to the GitHub ledger like the others. It is separate from the Aufgaben approvals: a changed rule or level reopens only this decision, and the Aufgaben keep their approvals and the Rätsel its release. Levels do not change play yet. See [Waldpost-Stufen](../design/LEVELS.md).
+
 ## Save, restore and revisit
 
 [Connect GitHub once per editing session](REVIEW-STORAGE.md) on the Rätsel-Prüfung entry page to save changes automatically. Other browsers and fresh installations read the shared file without a token. A local-only decision does not release a puzzle for children. Wait for **Auf GitHub gespeichert** before deleting local storage; offline changes remain in the outbox until uploaded.

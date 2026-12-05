@@ -27,8 +27,8 @@
   function seen(id,iteration){const r=revision(id,iteration);if(!r)return false;const next=clone(data);next.seen[recordKey(id,iteration)]=r;return persist(next);}
   function progress(id){const items=C.iterations(id),approved=items.filter(i=>status(id,i.id).status==='approved').length,improve=items.filter(i=>status(id,i.id).status==='improve').length;return {total:items.length,approved,improve,pending:items.length-approved-improve};}
   function feedback(id){
-    const notes=[...Object.values(data.decisions),...data.history].filter(d=>(d.key==='puzzle:'+id||d.key.startsWith(id+'/'))&&d.note.trim()&&!['Alle Iterationen zusammen bestätigt','Alle Aufgaben zusammen bestätigt'].includes(d.note)&&!noteDeleted(d)).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)),unique=new Set();
-    return notes.filter(d=>{const signature=d.key+'\n'+d.note;if(unique.has(signature))return false;unique.add(signature);return true;}).map(d=>({...clone(d),stale:!C.acceptsRevision(id,d.key.startsWith('puzzle:')?null:d.key,d.revision)}));
+    const notes=[...Object.values(data.decisions),...data.history].filter(d=>(d.key==='puzzle:'+id||d.key==='stufe:'+id||d.key.startsWith(id+'/'))&&d.note.trim()&&!['Alle Iterationen zusammen bestätigt','Alle Aufgaben zusammen bestätigt'].includes(d.note)&&!noteDeleted(d)).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)),unique=new Set();
+    return notes.filter(d=>{const signature=d.key+'\n'+d.note;if(unique.has(signature))return false;unique.add(signature);return true;}).map(d=>({...clone(d),stale:d.key.startsWith('stufe:')?d.revision!==FK.puzzleLevels?.revision(id):!C.acceptsRevision(id,d.key.startsWith('puzzle:')?null:d.key,d.revision)}));
   }
   // Delete the displayed note across duplicate revisions, independently of all review decisions.
   function deleteFeedback(id,entry){
@@ -65,8 +65,8 @@
     // An import restores evidence, never manufactures a seen/approved revision.
     const next=clone(data);
     for(const [k,v]of Object.entries(d.decisions)){
-      const id=k.startsWith('puzzle:')?k.slice(7):k.split('/')[0],iteration=k.startsWith('puzzle:')?null:k;
-      if(!C.puzzle(id)||!revision(id,iteration)){error="Die Prüfdatei enthält unbekannte Rätsel-IDs.";return false;}
+      const level=k.startsWith('stufe:'),id=k.startsWith('puzzle:')?k.slice(7):level?k.slice(6):k.split('/')[0],iteration=k.startsWith('puzzle:')||level?null:k;
+      if(!C.puzzle(id)||!(level?FK.puzzleLevels?.has(id):revision(id,iteration))){error="Die Prüfdatei enthält unbekannte Rätsel-IDs.";return false;}
       if(v.status==='approved'&&iteration&&d.seen[k]!==v.revision){error='Die Prüfdatei enthält eine unvollständige Freigabe.';return false;}
       if(next.decisions[k])next.history.push(next.decisions[k]);next.decisions[k]=v;
     }
@@ -135,12 +135,29 @@
     return decide(session.id,null,'approved');
   }
   window.addEventListener?.('storage',event=>{if(event.key!==key)return;try{const next=JSON.parse(event.newValue);if(valid(next)){data=next;error='';}else {data=empty();error='Prüfung wurde geändert. Bitte erneut prüfen.';}FK.emit?.('puzzle-review-change');}catch{data=empty();FK.emit?.('puzzle-review-change');}});
-  FK.puzzleReview={key,status,seen,progress,feedback,deleteFeedback,ready,released,decide,comment,approveAll,exportData,importData,open,openGallery,gallerySession,play,preview,start,previewSession,visit,sessionDecision,finishSession,get authorized(){return authorized;},get error(){return error;}};
+  /* Waldpost-Stufen (design/LEVELS.md): one level decision per Rätsel, key «stufe:<id>», bound to the level revision
+     (scale, rule and every Aufgabe's level). It is separate from the Aufgaben approvals: a changed level reopens only
+     this decision, and the Aufgaben keep their approvals. The level does not change play yet. */
+  const L=()=>FK.puzzleLevels,levelKey=id=>'stufe:'+id;
+  function levelStatus(id){
+    const r=L()?.revision(id)||null,d=data.decisions[levelKey(id)],valid=!!d&&!!r&&d.revision===r;
+    return {revision:r,status:valid?d.status:d?.status==='improve'?'improve':'pending',stale:!!d&&!valid,decision:d?clone(d):null};
+  }
+  function decideLevel(id,value,note=''){
+    if(!authorized||!C.puzzle(id)||!L()?.has(id)){error="Bitte die Rätsel-Prüfung öffnen.";return false;}
+    if(!['approved','improve'].includes(value)){error='Unbekannte Entscheidung.';return false;}
+    note=String(note??'').trim().slice(0,4000);if(value==='improve'&&!note){error='Bitte kurz beschreiben, welche Stufe passt.';return false;}
+    const r=L().revision(id),k=levelKey(id),next=clone(data),old=next.decisions[k];if(old)next.history.push(old);
+    // The level rule and table were on screen when confirming, so the decision counts as seen.
+    if(value==='approved')next.seen[k]=r;
+    next.decisions[k]={key:k,revision:r,status:value,note,at:noteTime(k,note)};return persist(next);
+  }
+  FK.puzzleReview={levelStatus,decideLevel,levelKey,key,status,seen,progress,feedback,deleteFeedback,ready,released,decide,comment,approveAll,exportData,importData,open,openGallery,gallerySession,play,preview,start,previewSession,visit,sessionDecision,finishSession,get authorized(){return authorized;},get error(){return error;}};
   if(FK.CHANNEL!=='main'&&FK.ReviewRepository&&window.fetch&&window.document&&new URLSearchParams(location.search).get('dev')!=='1'){
     let tokenStorage;try{tokenStorage=window.sessionStorage;}catch{/* A temporary connection still works. */}
     FK.reviewRepository=FK.ReviewRepository.create({
       vault:{read:()=>data,write:next=>valid(next)&&persist(next,true)},
-      catalogue:{games:()=>FK.friendsLibrary.catalogue(),iterations:C.iterations,puzzleRevision:C.puzzleRevision,iterationRevision:C.iterationRevision,revisions:(id,it)=>it?C.iterationRevisions(id,it):C.puzzleRevisions(id)},
+      catalogue:{games:()=>FK.friendsLibrary.catalogue(),iterations:C.iterations,puzzleRevision:C.puzzleRevision,iterationRevision:C.iterationRevision,revisions:(id,it)=>it?C.iterationRevisions(id,it):C.puzzleRevisions(id),levelRevision:id=>FK.puzzleLevels?.revision(id)||null},
       fetch:window.fetch.bind(window),tokenStorage,onChange:()=>FK.emit?.('review-repository-change')
     });
     window.addEventListener('online',()=>FK.reviewRepository.resume());

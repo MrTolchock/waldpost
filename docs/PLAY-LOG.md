@@ -50,6 +50,16 @@ Attach the downloaded JSON to an AI conversation. For example:
 
 The export includes the question definitions and interpretation guide, so the AI can read it without access to this browser's storage. Sharing the file is a manual action under the parent's control.
 
+### Level suggestions
+
+`node tools/level-report.cjs <export.json> [--from YYYY-MM-DD] [--json]` assigns each observed Aufgabe its current [Waldpost-Stufe](../design/LEVELS.md). It reports, per Rätsel and Stufe, the success rate (first try for choice Aufgaben, no wrong check for construction), median time, days and a suggestion: zu leicht?, passend, zu schwer? or zu wenig Daten. Nothing in the game or the reviews changes. Older exports are read too: a step into a rock that older versions logged as a wrong answer counts as a blocked step.
+
+Since Entwicklung 1.0.5:
+
+- **Blocked steps:** a step into a rock or off the board in «Schritte im Raum planen» is logged as `puzzle_action` `blocked_step`, not as a wrong answer.
+- **Clean-solve rate:** construction and tracing Aufgaben get a `cleanSolveRate`.
+- **Route failures:** each `route_failure` records the tap (`x`, `z`), Fuchs' position, `nearWonder` and `cave`. Its `reason` is `blocked` (unreachable tap) or `stuck` (a walk that got wedged), and `summary.flow.routeFailureKinds` counts them.
+
 ## Persistence and limits
 
 The existing device-local key `farbtupf.friends.v1.log` is upgraded compatibly. Development/alternate-world namespaces remain separate. The log survives refresh/offline use in that browser. A different browser or deleting site data starts with a different local log; only an exported file remains after deleting local data.

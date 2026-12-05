@@ -1,0 +1,43 @@
+/* Waldpost-Stufen (design/LEVELS.md): every Aufgabe has a fixed level on one scale from 1.1 (1st grade, Aug–Oct)
+   to 3.4 (3rd grade, May–Jul), derived by a written rule per Rätsel from the Aufgabe's own features.
+   Levels are first estimates until the owner confirms them in the Rätsel-Prüfung: one level decision per Rätsel
+   (key «stufe:<id>»), separate from the Aufgaben approvals. Any change of a rule or of a single level gives the
+   Rätsel a new level revision and needs that confirmation again. Levels do not change play yet. */
+(function () {
+  'use strict';
+  const FK=window.FK,C=FK.puzzleCatalogue;
+  const VERSION=1,months=['August–Oktober','November–Januar','Februar–April','Mai–Juli'];
+  const SCALE=[1,2,3].flatMap(grade=>months.map((span,i)=>({id:grade+'.'+(i+1),grade,quarter:i+1,rank:(grade-1)*4+i,label:grade+'. Klasse, '+span})));
+  // Memory has no school grade; it climbs by the number of things to remember.
+  const MEMORY=[4,5,6].map((n,i)=>({id:'M'+(i+1),rank:i,label:'Merkstufe '+(i+1)+': '+n+' Dinge'}));
+  const SUBJECTS={zahlen:'Zahlen und Rechnen',formen:'Formen, Muster und Raum',laute:'Laute und Silben',lesen:'Lesen und Verstehen',merken:'Denken und Merken'};
+  const words=t=>String(t||'').trim().split(/\s+/).filter(Boolean).length;
+  // [subject, rule shown to the reviewer, level of one Aufgabe]
+  const RULES={
+    compare:['zahlen','Mengen bis 10 vergleichen: 1.1',()=>'1.1'],
+    count:['zahlen','Bis 10 Marienkäfer: 1.1; 11–15: 1.2',q=>q.count<=10?'1.1':'1.2'],
+    add:['zahlen','Summe bis 5: 1.1; Summe 6–10: 1.2',q=>q.answer<=5?'1.1':'1.2'],
+    neighbours:['zahlen','Nachbarn bis 10: 1.1; bis 20: 1.2',q=>q.n+1<=10?'1.1':'1.2'],
+    rocket:['zahlen','Ergänzen bis 7: 1.2; bis 8–10: 1.3',q=>q.total<=7?'1.2':'1.3'],
+    picnic:['zahlen','Bis 10 Beeren verteilen: 1.2; 11–20: 1.3',q=>q.total<=10?'1.2':'1.3'],
+    'friends-ibex':['formen','Muster mit Dreiereinheit (AAB, ABB, ABC): 1.1; Vierereinheit (ABAC, AABC): 1.2',q=>q.sequence.length<=7?'1.1':'1.2'], // 7 pictures: unit of three; 9: unit of four (content.js)
+    'friends-beaver':['formen','Zwei verschiedene Dinge je Reihe: 1.1; drei: 1.2',q=>new Set(q.matrix).size<=2?'1.1':'1.2'],
+    mirror:['formen','Drei Blätter spiegeln: 1.2; vier oder fünf: 1.3',q=>q.left.length<=3?'1.2':'1.3'],
+    robot:['formen','Zwei Felsen: 1.2; drei Felsen: 1.3',q=>q.obstacles.length<=2?'1.2':'1.3'],
+    'friends-bird':['laute','Reime hören: 1.1',()=>'1.1'],
+    syllable:['laute','Ein oder zwei Silben: 1.1; drei: 1.2; vier oder fünf: 1.3',q=>q.answer<=2?'1.1':q.answer===3?'1.2':'1.3'],
+    vowels:['laute','Wörter bis 4 Buchstaben: 1.2; 5–6: 1.3; länger: 1.4',q=>q.word.length<=4?'1.2':q.word.length<=6?'1.3':'1.4'],
+    'read-puzzle':['lesen','Zwei Silben: 1.2; drei Silben: 1.3',q=>q.parts.length<=2?'1.2':'1.3'],
+    'friends-badger':['lesen','Farbsätze: 1.2; Sätze und Fragen bis 5 Wörter: 1.3; längere Fragen: 1.4',q=>q.kind==='colours'?'1.2':words(q.text)<=5?'1.3':'1.4'],
+    treasure:['merken','Vier Dinge merken: Merkstufe 1',q=>'M'+Math.max(1,q.objects.length-3)]
+  };
+  const step=id=>SCALE.find(s=>s.id===id)||MEMORY.find(s=>s.id===id)||null;
+  const has=id=>!!RULES[id];
+  function level(id,item){const r=RULES[id];if(!r)return null;const l=r[2](item.question);if(!step(l))throw Error('Unknown level '+l+' for '+item.id);return l;}
+  const levels=id=>has(id)?C.iterations(id).map(it=>({id:it.id,level:level(id,it)})):[];
+  function distribution(id){const n=new Map();for(const {level:l}of levels(id))n.set(l,(n.get(l)||0)+1);return [...n].sort((a,b)=>step(a[0]).rank-step(b[0]).rank);}
+  function range(id){const d=distribution(id);if(!d.length)return null;const from=d[0][0],to=d.at(-1)[0];return {from,to,text:(from.startsWith('M')?'':'Stufe ')+(from===to?from:from+'–'+to).replace(/^M(\d)$/,'Merkstufe $1').replace(/^M(\d)–M(\d)$/,'Merkstufe $1–$2')};}
+  // The level revision covers the scale, the subject, the written rule and every Aufgabe's level.
+  const revision=id=>has(id)?C.hash({levels:VERSION,subject:RULES[id][0],rule:RULES[id][1],items:levels(id).map(l=>[l.id,l.level])}):null;
+  FK.puzzleLevels={VERSION,SCALE,MEMORY,SUBJECTS,has,step,level,levels,distribution,range,revision,subject:id=>RULES[id]?.[0]||null,rule:id=>RULES[id]?.[1]||null};
+})();

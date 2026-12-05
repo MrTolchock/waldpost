@@ -6,6 +6,7 @@
 - Host: fish
 - Related competence: **MA.1.A.3.a** — Sichtbare Gruppen addieren
 - Difficulty: Zwei positive Summanden; Summe höchstens 10
+- Waldpost-Stufe: Stufe 1.1–1.2 (Zahlen und Rechnen); Regel: Summe bis 5: 1.1; Summe 6–10: 1.2; Verteilung: 1.1 × 10, 1.2 × 35
 - Pool: 45 Aufgaben; eine Runde enthält fünf.
 - Review: solve every unconfirmed iteration to approve it; × rejects with an optional note. The puzzle is released when all current iterations passed. Exact per-iteration revisions gate release; only affected iterations require review after changes.
 
@@ -24,53 +25,53 @@
 
 ## Alle Aufgaben
 
-| Stabile Aufgaben-ID | Inhalt / Konfiguration | Expected answer or solution |
-| --- | --- | --- |
-| `add/1-1` | 1 + 1 — Wie viele Fische sind es zusammen? | 2 |
-| `add/1-2` | 1 + 2 — Wie viele Fische sind es zusammen? | 3 |
-| `add/1-3` | 1 + 3 — Wie viele Fische sind es zusammen? | 4 |
-| `add/1-4` | 1 + 4 — Wie viele Fische sind es zusammen? | 5 |
-| `add/1-5` | 1 + 5 — Wie viele Fische sind es zusammen? | 6 |
-| `add/1-6` | 1 + 6 — Wie viele Fische sind es zusammen? | 7 |
-| `add/1-7` | 1 + 7 — Wie viele Fische sind es zusammen? | 8 |
-| `add/1-8` | 1 + 8 — Wie viele Fische sind es zusammen? | 9 |
-| `add/1-9` | 1 + 9 — Wie viele Fische sind es zusammen? | 10 |
-| `add/2-1` | 2 + 1 — Wie viele Fische sind es zusammen? | 3 |
-| `add/2-2` | 2 + 2 — Wie viele Fische sind es zusammen? | 4 |
-| `add/2-3` | 2 + 3 — Wie viele Fische sind es zusammen? | 5 |
-| `add/2-4` | 2 + 4 — Wie viele Fische sind es zusammen? | 6 |
-| `add/2-5` | 2 + 5 — Wie viele Fische sind es zusammen? | 7 |
-| `add/2-6` | 2 + 6 — Wie viele Fische sind es zusammen? | 8 |
-| `add/2-7` | 2 + 7 — Wie viele Fische sind es zusammen? | 9 |
-| `add/2-8` | 2 + 8 — Wie viele Fische sind es zusammen? | 10 |
-| `add/3-1` | 3 + 1 — Wie viele Fische sind es zusammen? | 4 |
-| `add/3-2` | 3 + 2 — Wie viele Fische sind es zusammen? | 5 |
-| `add/3-3` | 3 + 3 — Wie viele Fische sind es zusammen? | 6 |
-| `add/3-4` | 3 + 4 — Wie viele Fische sind es zusammen? | 7 |
-| `add/3-5` | 3 + 5 — Wie viele Fische sind es zusammen? | 8 |
-| `add/3-6` | 3 + 6 — Wie viele Fische sind es zusammen? | 9 |
-| `add/3-7` | 3 + 7 — Wie viele Fische sind es zusammen? | 10 |
-| `add/4-1` | 4 + 1 — Wie viele Fische sind es zusammen? | 5 |
-| `add/4-2` | 4 + 2 — Wie viele Fische sind es zusammen? | 6 |
-| `add/4-3` | 4 + 3 — Wie viele Fische sind es zusammen? | 7 |
-| `add/4-4` | 4 + 4 — Wie viele Fische sind es zusammen? | 8 |
-| `add/4-5` | 4 + 5 — Wie viele Fische sind es zusammen? | 9 |
-| `add/4-6` | 4 + 6 — Wie viele Fische sind es zusammen? | 10 |
-| `add/5-1` | 5 + 1 — Wie viele Fische sind es zusammen? | 6 |
-| `add/5-2` | 5 + 2 — Wie viele Fische sind es zusammen? | 7 |
-| `add/5-3` | 5 + 3 — Wie viele Fische sind es zusammen? | 8 |
-| `add/5-4` | 5 + 4 — Wie viele Fische sind es zusammen? | 9 |
-| `add/5-5` | 5 + 5 — Wie viele Fische sind es zusammen? | 10 |
-| `add/6-1` | 6 + 1 — Wie viele Fische sind es zusammen? | 7 |
-| `add/6-2` | 6 + 2 — Wie viele Fische sind es zusammen? | 8 |
-| `add/6-3` | 6 + 3 — Wie viele Fische sind es zusammen? | 9 |
-| `add/6-4` | 6 + 4 — Wie viele Fische sind es zusammen? | 10 |
-| `add/7-1` | 7 + 1 — Wie viele Fische sind es zusammen? | 8 |
-| `add/7-2` | 7 + 2 — Wie viele Fische sind es zusammen? | 9 |
-| `add/7-3` | 7 + 3 — Wie viele Fische sind es zusammen? | 10 |
-| `add/8-1` | 8 + 1 — Wie viele Fische sind es zusammen? | 9 |
-| `add/8-2` | 8 + 2 — Wie viele Fische sind es zusammen? | 10 |
-| `add/9-1` | 9 + 1 — Wie viele Fische sind es zusammen? | 10 |
+| Stabile Aufgaben-ID | Inhalt / Konfiguration | Expected answer or solution | Stufe |
+| --- | --- | --- | --- |
+| `add/1-1` | 1 + 1 — Wie viele Fische sind es zusammen? | 2 | 1.1 |
+| `add/1-2` | 1 + 2 — Wie viele Fische sind es zusammen? | 3 | 1.1 |
+| `add/1-3` | 1 + 3 — Wie viele Fische sind es zusammen? | 4 | 1.1 |
+| `add/1-4` | 1 + 4 — Wie viele Fische sind es zusammen? | 5 | 1.1 |
+| `add/1-5` | 1 + 5 — Wie viele Fische sind es zusammen? | 6 | 1.2 |
+| `add/1-6` | 1 + 6 — Wie viele Fische sind es zusammen? | 7 | 1.2 |
+| `add/1-7` | 1 + 7 — Wie viele Fische sind es zusammen? | 8 | 1.2 |
+| `add/1-8` | 1 + 8 — Wie viele Fische sind es zusammen? | 9 | 1.2 |
+| `add/1-9` | 1 + 9 — Wie viele Fische sind es zusammen? | 10 | 1.2 |
+| `add/2-1` | 2 + 1 — Wie viele Fische sind es zusammen? | 3 | 1.1 |
+| `add/2-2` | 2 + 2 — Wie viele Fische sind es zusammen? | 4 | 1.1 |
+| `add/2-3` | 2 + 3 — Wie viele Fische sind es zusammen? | 5 | 1.1 |
+| `add/2-4` | 2 + 4 — Wie viele Fische sind es zusammen? | 6 | 1.2 |
+| `add/2-5` | 2 + 5 — Wie viele Fische sind es zusammen? | 7 | 1.2 |
+| `add/2-6` | 2 + 6 — Wie viele Fische sind es zusammen? | 8 | 1.2 |
+| `add/2-7` | 2 + 7 — Wie viele Fische sind es zusammen? | 9 | 1.2 |
+| `add/2-8` | 2 + 8 — Wie viele Fische sind es zusammen? | 10 | 1.2 |
+| `add/3-1` | 3 + 1 — Wie viele Fische sind es zusammen? | 4 | 1.1 |
+| `add/3-2` | 3 + 2 — Wie viele Fische sind es zusammen? | 5 | 1.1 |
+| `add/3-3` | 3 + 3 — Wie viele Fische sind es zusammen? | 6 | 1.2 |
+| `add/3-4` | 3 + 4 — Wie viele Fische sind es zusammen? | 7 | 1.2 |
+| `add/3-5` | 3 + 5 — Wie viele Fische sind es zusammen? | 8 | 1.2 |
+| `add/3-6` | 3 + 6 — Wie viele Fische sind es zusammen? | 9 | 1.2 |
+| `add/3-7` | 3 + 7 — Wie viele Fische sind es zusammen? | 10 | 1.2 |
+| `add/4-1` | 4 + 1 — Wie viele Fische sind es zusammen? | 5 | 1.1 |
+| `add/4-2` | 4 + 2 — Wie viele Fische sind es zusammen? | 6 | 1.2 |
+| `add/4-3` | 4 + 3 — Wie viele Fische sind es zusammen? | 7 | 1.2 |
+| `add/4-4` | 4 + 4 — Wie viele Fische sind es zusammen? | 8 | 1.2 |
+| `add/4-5` | 4 + 5 — Wie viele Fische sind es zusammen? | 9 | 1.2 |
+| `add/4-6` | 4 + 6 — Wie viele Fische sind es zusammen? | 10 | 1.2 |
+| `add/5-1` | 5 + 1 — Wie viele Fische sind es zusammen? | 6 | 1.2 |
+| `add/5-2` | 5 + 2 — Wie viele Fische sind es zusammen? | 7 | 1.2 |
+| `add/5-3` | 5 + 3 — Wie viele Fische sind es zusammen? | 8 | 1.2 |
+| `add/5-4` | 5 + 4 — Wie viele Fische sind es zusammen? | 9 | 1.2 |
+| `add/5-5` | 5 + 5 — Wie viele Fische sind es zusammen? | 10 | 1.2 |
+| `add/6-1` | 6 + 1 — Wie viele Fische sind es zusammen? | 7 | 1.2 |
+| `add/6-2` | 6 + 2 — Wie viele Fische sind es zusammen? | 8 | 1.2 |
+| `add/6-3` | 6 + 3 — Wie viele Fische sind es zusammen? | 9 | 1.2 |
+| `add/6-4` | 6 + 4 — Wie viele Fische sind es zusammen? | 10 | 1.2 |
+| `add/7-1` | 7 + 1 — Wie viele Fische sind es zusammen? | 8 | 1.2 |
+| `add/7-2` | 7 + 2 — Wie viele Fische sind es zusammen? | 9 | 1.2 |
+| `add/7-3` | 7 + 3 — Wie viele Fische sind es zusammen? | 10 | 1.2 |
+| `add/8-1` | 8 + 1 — Wie viele Fische sind es zusammen? | 9 | 1.2 |
+| `add/8-2` | 8 + 2 — Wie viele Fische sind es zusammen? | 10 | 1.2 |
+| `add/9-1` | 9 + 1 — Wie viele Fische sind es zusammen? | 10 | 1.2 |
 
 ## Exact definitions
 

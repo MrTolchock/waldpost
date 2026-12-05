@@ -6,6 +6,7 @@
 - Host: mouse
 - Related competence: **D.4.A.1.c (Unterstützung)** — Einen Vokal ergänzen
 - Difficulty: Bildwörter; keine Lücke innerhalb von au/ei/ie/eu/äu
+- Waldpost-Stufe: Stufe 1.2–1.4 (Laute und Silben); Regel: Wörter bis 4 Buchstaben: 1.2; 5–6: 1.3; länger: 1.4; Verteilung: 1.2 × 23, 1.3 × 46, 1.4 × 12
 - Pool: 81 Aufgaben; eine Runde enthält fünf.
 - Review: solve every unconfirmed iteration to approve it; × rejects with an optional note. The puzzle is released when all current iterations passed. Exact per-iteration revisions gate release; only affected iterations require review after changes.
 
@@ -24,89 +25,89 @@
 
 ## Alle Aufgaben
 
-| Stabile Aufgaben-ID | Inhalt / Konfiguration | Expected answer or solution |
-| --- | --- | --- |
-| `vowels/word-0-1` | Hase / Lücke 2 — Hase | "a" |
-| `vowels/word-0-3` | Hase / Lücke 4 — Hase | "e" |
-| `vowels/word-1-1` | Biber / Lücke 2 — Biber | "i" |
-| `vowels/word-1-3` | Biber / Lücke 4 — Biber | "e" |
-| `vowels/word-2-0` | Igel / Lücke 1 — Igel | "I" |
-| `vowels/word-2-2` | Igel / Lücke 3 — Igel | "e" |
-| `vowels/word-3-1` | Feder / Lücke 2 — Feder | "e" |
-| `vowels/word-3-3` | Feder / Lücke 4 — Feder | "e" |
-| `vowels/word-4-1` | Rose / Lücke 2 — Rose | "o" |
-| `vowels/word-4-3` | Rose / Lücke 4 — Rose | "e" |
-| `vowels/word-5-1` | Lupe / Lücke 2 — Lupe | "u" |
-| `vowels/word-5-3` | Lupe / Lücke 4 — Lupe | "e" |
-| `vowels/word-6-2` | Blume / Lücke 3 — Blume | "u" |
-| `vowels/word-6-4` | Blume / Lücke 5 — Blume | "e" |
-| `vowels/word-7-1` | Tanne / Lücke 2 — Tanne | "a" |
-| `vowels/word-7-4` | Tanne / Lücke 5 — Tanne | "e" |
-| `vowels/word-8-0` | Apfel / Lücke 1 — Apfel | "A" |
-| `vowels/word-8-3` | Apfel / Lücke 4 — Apfel | "e" |
-| `vowels/word-9-4` | Raupe / Lücke 5 — Raupe | "e" |
-| `vowels/word-10-1` | Beere / Lücke 2 — Beere | "e" |
-| `vowels/word-10-2` | Beere / Lücke 3 — Beere | "e" |
-| `vowels/word-10-4` | Beere / Lücke 5 — Beere | "e" |
-| `vowels/word-11-4` | Biene / Lücke 5 — Biene | "e" |
-| `vowels/word-14-1` | Pilz / Lücke 2 — Pilz | "i" |
-| `vowels/word-15-1` | Nuss / Lücke 2 — Nuss | "u" |
-| `vowels/word-16-1` | Fisch / Lücke 2 — Fisch | "i" |
-| `vowels/word-17-1` | Nest / Lücke 2 — Nest | "e" |
-| `vowels/word-18-2` | Blatt / Lücke 3 — Blatt | "a" |
-| `vowels/word-19-1` | Sonne / Lücke 2 — Sonne | "o" |
-| `vowels/word-19-4` | Sonne / Lücke 5 — Sonne | "e" |
-| `vowels/word-20-4` | Schmetterling / Lücke 5 — Schmetterling | "e" |
-| `vowels/word-20-7` | Schmetterling / Lücke 8 — Schmetterling | "e" |
-| `vowels/word-20-10` | Schmetterling / Lücke 11 — Schmetterling | "i" |
-| `vowels/word-21-0` | Ameise / Lücke 1 — Ameise | "A" |
-| `vowels/word-21-5` | Ameise / Lücke 6 — Ameise | "e" |
-| `vowels/word-22-1` | Banane / Lücke 2 — Banane | "a" |
-| `vowels/word-22-3` | Banane / Lücke 4 — Banane | "a" |
-| `vowels/word-22-5` | Banane / Lücke 6 — Banane | "e" |
-| `vowels/word-23-1` | Tomate / Lücke 2 — Tomate | "o" |
-| `vowels/word-23-3` | Tomate / Lücke 4 — Tomate | "a" |
-| `vowels/word-23-5` | Tomate / Lücke 6 — Tomate | "e" |
-| `vowels/word-24-1` | Kamera / Lücke 2 — Kamera | "a" |
-| `vowels/word-24-3` | Kamera / Lücke 4 — Kamera | "e" |
-| `vowels/word-24-5` | Kamera / Lücke 6 — Kamera | "a" |
-| `vowels/word-25-1` | Nadel / Lücke 2 — Nadel | "a" |
-| `vowels/word-25-3` | Nadel / Lücke 4 — Nadel | "e" |
-| `vowels/word-26-1` | Gabel / Lücke 2 — Gabel | "a" |
-| `vowels/word-26-3` | Gabel / Lücke 4 — Gabel | "e" |
-| `vowels/word-27-2` | Glocke / Lücke 3 — Glocke | "o" |
-| `vowels/word-27-5` | Glocke / Lücke 6 — Glocke | "e" |
-| `vowels/word-28-1` | Karotte / Lücke 2 — Karotte | "a" |
-| `vowels/word-28-3` | Karotte / Lücke 4 — Karotte | "o" |
-| `vowels/word-28-6` | Karotte / Lücke 7 — Karotte | "e" |
-| `vowels/word-29-1` | Wolke / Lücke 2 — Wolke | "o" |
-| `vowels/word-29-4` | Wolke / Lücke 5 — Wolke | "e" |
-| `vowels/word-30-6` | Schaufel / Lücke 7 — Schaufel | "e" |
-| `vowels/word-31-1` | Kuchen / Lücke 2 — Kuchen | "u" |
-| `vowels/word-31-4` | Kuchen / Lücke 5 — Kuchen | "e" |
-| `vowels/word-32-1` | Regen / Lücke 2 — Regen | "e" |
-| `vowels/word-32-3` | Regen / Lücke 4 — Regen | "e" |
-| `vowels/word-33-1` | Vogel / Lücke 2 — Vogel | "o" |
-| `vowels/word-33-3` | Vogel / Lücke 4 — Vogel | "e" |
-| `vowels/word-34-4` | Schnecke / Lücke 5 — Schnecke | "e" |
-| `vowels/word-34-7` | Schnecke / Lücke 8 — Schnecke | "e" |
-| `vowels/bild-hut-1` | Hut / Lücke 2 — Hut | "u" |
-| `vowels/bild-wurm-1` | Wurm / Lücke 2 — Wurm | "u" |
-| `vowels/bild-turm-1` | Turm / Lücke 2 — Turm | "u" |
-| `vowels/bild-hund-1` | Hund / Lücke 2 — Hund | "u" |
-| `vowels/bild-mund-1` | Mund / Lücke 2 — Mund | "u" |
-| `vowels/bild-buch-1` | Buch / Lücke 2 — Buch | "u" |
-| `vowels/bild-topf-1` | Topf / Lücke 2 — Topf | "o" |
-| `vowels/bild-hose-1` | Hose / Lücke 2 — Hose | "o" |
-| `vowels/bild-dose-1` | Dose / Lücke 2 — Dose | "o" |
-| `vowels/bild-kopf-1` | Kopf / Lücke 2 — Kopf | "o" |
-| `vowels/bild-ball-1` | Ball / Lücke 2 — Ball | "a" |
-| `vowels/bild-nase-1` | Nase / Lücke 2 — Nase | "a" |
-| `vowels/bild-tisch-1` | Tisch / Lücke 2 — Tisch | "i" |
-| `vowels/bild-birne-1` | Birne / Lücke 2 — Birne | "i" |
-| `vowels/bild-kirsche-1` | Kirsche / Lücke 2 — Kirsche | "i" |
-| `vowels/bild-zitrone-1` | Zitrone / Lücke 2 — Zitrone | "i" |
-| `vowels/bild-zitrone-4` | Zitrone / Lücke 5 — Zitrone | "o" |
+| Stabile Aufgaben-ID | Inhalt / Konfiguration | Expected answer or solution | Stufe |
+| --- | --- | --- | --- |
+| `vowels/word-0-1` | Hase / Lücke 2 — Hase | "a" | 1.2 |
+| `vowels/word-0-3` | Hase / Lücke 4 — Hase | "e" | 1.2 |
+| `vowels/word-1-1` | Biber / Lücke 2 — Biber | "i" | 1.3 |
+| `vowels/word-1-3` | Biber / Lücke 4 — Biber | "e" | 1.3 |
+| `vowels/word-2-0` | Igel / Lücke 1 — Igel | "I" | 1.2 |
+| `vowels/word-2-2` | Igel / Lücke 3 — Igel | "e" | 1.2 |
+| `vowels/word-3-1` | Feder / Lücke 2 — Feder | "e" | 1.3 |
+| `vowels/word-3-3` | Feder / Lücke 4 — Feder | "e" | 1.3 |
+| `vowels/word-4-1` | Rose / Lücke 2 — Rose | "o" | 1.2 |
+| `vowels/word-4-3` | Rose / Lücke 4 — Rose | "e" | 1.2 |
+| `vowels/word-5-1` | Lupe / Lücke 2 — Lupe | "u" | 1.2 |
+| `vowels/word-5-3` | Lupe / Lücke 4 — Lupe | "e" | 1.2 |
+| `vowels/word-6-2` | Blume / Lücke 3 — Blume | "u" | 1.3 |
+| `vowels/word-6-4` | Blume / Lücke 5 — Blume | "e" | 1.3 |
+| `vowels/word-7-1` | Tanne / Lücke 2 — Tanne | "a" | 1.3 |
+| `vowels/word-7-4` | Tanne / Lücke 5 — Tanne | "e" | 1.3 |
+| `vowels/word-8-0` | Apfel / Lücke 1 — Apfel | "A" | 1.3 |
+| `vowels/word-8-3` | Apfel / Lücke 4 — Apfel | "e" | 1.3 |
+| `vowels/word-9-4` | Raupe / Lücke 5 — Raupe | "e" | 1.3 |
+| `vowels/word-10-1` | Beere / Lücke 2 — Beere | "e" | 1.3 |
+| `vowels/word-10-2` | Beere / Lücke 3 — Beere | "e" | 1.3 |
+| `vowels/word-10-4` | Beere / Lücke 5 — Beere | "e" | 1.3 |
+| `vowels/word-11-4` | Biene / Lücke 5 — Biene | "e" | 1.3 |
+| `vowels/word-14-1` | Pilz / Lücke 2 — Pilz | "i" | 1.2 |
+| `vowels/word-15-1` | Nuss / Lücke 2 — Nuss | "u" | 1.2 |
+| `vowels/word-16-1` | Fisch / Lücke 2 — Fisch | "i" | 1.3 |
+| `vowels/word-17-1` | Nest / Lücke 2 — Nest | "e" | 1.2 |
+| `vowels/word-18-2` | Blatt / Lücke 3 — Blatt | "a" | 1.3 |
+| `vowels/word-19-1` | Sonne / Lücke 2 — Sonne | "o" | 1.3 |
+| `vowels/word-19-4` | Sonne / Lücke 5 — Sonne | "e" | 1.3 |
+| `vowels/word-20-4` | Schmetterling / Lücke 5 — Schmetterling | "e" | 1.4 |
+| `vowels/word-20-7` | Schmetterling / Lücke 8 — Schmetterling | "e" | 1.4 |
+| `vowels/word-20-10` | Schmetterling / Lücke 11 — Schmetterling | "i" | 1.4 |
+| `vowels/word-21-0` | Ameise / Lücke 1 — Ameise | "A" | 1.3 |
+| `vowels/word-21-5` | Ameise / Lücke 6 — Ameise | "e" | 1.3 |
+| `vowels/word-22-1` | Banane / Lücke 2 — Banane | "a" | 1.3 |
+| `vowels/word-22-3` | Banane / Lücke 4 — Banane | "a" | 1.3 |
+| `vowels/word-22-5` | Banane / Lücke 6 — Banane | "e" | 1.3 |
+| `vowels/word-23-1` | Tomate / Lücke 2 — Tomate | "o" | 1.3 |
+| `vowels/word-23-3` | Tomate / Lücke 4 — Tomate | "a" | 1.3 |
+| `vowels/word-23-5` | Tomate / Lücke 6 — Tomate | "e" | 1.3 |
+| `vowels/word-24-1` | Kamera / Lücke 2 — Kamera | "a" | 1.3 |
+| `vowels/word-24-3` | Kamera / Lücke 4 — Kamera | "e" | 1.3 |
+| `vowels/word-24-5` | Kamera / Lücke 6 — Kamera | "a" | 1.3 |
+| `vowels/word-25-1` | Nadel / Lücke 2 — Nadel | "a" | 1.3 |
+| `vowels/word-25-3` | Nadel / Lücke 4 — Nadel | "e" | 1.3 |
+| `vowels/word-26-1` | Gabel / Lücke 2 — Gabel | "a" | 1.3 |
+| `vowels/word-26-3` | Gabel / Lücke 4 — Gabel | "e" | 1.3 |
+| `vowels/word-27-2` | Glocke / Lücke 3 — Glocke | "o" | 1.3 |
+| `vowels/word-27-5` | Glocke / Lücke 6 — Glocke | "e" | 1.3 |
+| `vowels/word-28-1` | Karotte / Lücke 2 — Karotte | "a" | 1.4 |
+| `vowels/word-28-3` | Karotte / Lücke 4 — Karotte | "o" | 1.4 |
+| `vowels/word-28-6` | Karotte / Lücke 7 — Karotte | "e" | 1.4 |
+| `vowels/word-29-1` | Wolke / Lücke 2 — Wolke | "o" | 1.3 |
+| `vowels/word-29-4` | Wolke / Lücke 5 — Wolke | "e" | 1.3 |
+| `vowels/word-30-6` | Schaufel / Lücke 7 — Schaufel | "e" | 1.4 |
+| `vowels/word-31-1` | Kuchen / Lücke 2 — Kuchen | "u" | 1.3 |
+| `vowels/word-31-4` | Kuchen / Lücke 5 — Kuchen | "e" | 1.3 |
+| `vowels/word-32-1` | Regen / Lücke 2 — Regen | "e" | 1.3 |
+| `vowels/word-32-3` | Regen / Lücke 4 — Regen | "e" | 1.3 |
+| `vowels/word-33-1` | Vogel / Lücke 2 — Vogel | "o" | 1.3 |
+| `vowels/word-33-3` | Vogel / Lücke 4 — Vogel | "e" | 1.3 |
+| `vowels/word-34-4` | Schnecke / Lücke 5 — Schnecke | "e" | 1.4 |
+| `vowels/word-34-7` | Schnecke / Lücke 8 — Schnecke | "e" | 1.4 |
+| `vowels/bild-hut-1` | Hut / Lücke 2 — Hut | "u" | 1.2 |
+| `vowels/bild-wurm-1` | Wurm / Lücke 2 — Wurm | "u" | 1.2 |
+| `vowels/bild-turm-1` | Turm / Lücke 2 — Turm | "u" | 1.2 |
+| `vowels/bild-hund-1` | Hund / Lücke 2 — Hund | "u" | 1.2 |
+| `vowels/bild-mund-1` | Mund / Lücke 2 — Mund | "u" | 1.2 |
+| `vowels/bild-buch-1` | Buch / Lücke 2 — Buch | "u" | 1.2 |
+| `vowels/bild-topf-1` | Topf / Lücke 2 — Topf | "o" | 1.2 |
+| `vowels/bild-hose-1` | Hose / Lücke 2 — Hose | "o" | 1.2 |
+| `vowels/bild-dose-1` | Dose / Lücke 2 — Dose | "o" | 1.2 |
+| `vowels/bild-kopf-1` | Kopf / Lücke 2 — Kopf | "o" | 1.2 |
+| `vowels/bild-ball-1` | Ball / Lücke 2 — Ball | "a" | 1.2 |
+| `vowels/bild-nase-1` | Nase / Lücke 2 — Nase | "a" | 1.2 |
+| `vowels/bild-tisch-1` | Tisch / Lücke 2 — Tisch | "i" | 1.3 |
+| `vowels/bild-birne-1` | Birne / Lücke 2 — Birne | "i" | 1.3 |
+| `vowels/bild-kirsche-1` | Kirsche / Lücke 2 — Kirsche | "i" | 1.4 |
+| `vowels/bild-zitrone-1` | Zitrone / Lücke 2 — Zitrone | "i" | 1.4 |
+| `vowels/bild-zitrone-4` | Zitrone / Lücke 5 — Zitrone | "o" | 1.4 |
 
 ## Exact definitions
 

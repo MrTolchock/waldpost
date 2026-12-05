@@ -7,6 +7,8 @@ function environment({read=file=>fs.readFileSync(path.join(root,file)),saved,fie
  const ctx=vm.createContext({window:{FK},URLSearchParams,location:{search:''},localStorage:{getItem:k=>memory.get(k)||null,setItem:(k,v)=>memory.set(k,v)},console});
  const execute=(file,transform=s=>s)=>vm.runInContext(transform(read(file).toString()),ctx,{filename:file});
  for(const file of ['js/friends/content.js','js/learn/glyphs.js','js/learn/routes.js','js/friends/puzzles.js','js/friends/library.js','js/friends/puzzle-rounds.js','js/friends/puzzle-catalogue.js'])execute(file);
+ // Waldpost-Stufen exist since Entwicklung 1.0.5; historical release snapshots have no level file.
+ try{execute('js/friends/puzzle-levels.js');}catch(e){if(!/Missing review baseline|ENOENT/.test(e.message))throw e;}
  if(review)for(const file of ['js/friends/review-repository.js','js/ui/review-connection.js','js/friends/puzzle-review.js'])execute(file);
  return {FK,memory,ctx,execute};
 }

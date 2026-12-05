@@ -335,7 +335,14 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     const route = WORLD.plan(pos.x, pos.z, target.x, target.z); return route && route.map(([x, z]) => new THREE.Vector3(x, 0, z));
   }
   function nearestWalkable(p, ok = null) { const free = (x, z) => walkable(x, z) && (!ok || ok(x, z)); if (free(p.x, p.z)) return new THREE.Vector3(p.x, 0, p.z); for (let r = .3; r < (ok ? 14 : 6); r += .3) for (let i = 0; i < 16; i++) { const a = i / 16 * TAU, x = p.x + Math.cos(a) * r, z = p.z + Math.sin(a) * r; if (free(x, z)) return new THREE.Vector3(x, 0, z); } return pos.clone().setY(0); }
-  function walkTo(target, id = null) { target = besideFigures(nearestWalkable(target)); const route = plan(target); if (!route) { onMove({event: 'route_failure', reason: 'blocked', area: 'forest', destination: id}); return; } path = route; destination = path.shift(); arrival = id; stuck = 0; replans = 0; stuckAt.set(pos.x, pos.z); ring.position.set(target.x, groundY(target.x, target.z) + .05, target.z); ring.visible = true; onMove({event: 'movement_destination', destination: id, x: target.x, z: target.z, area: 'forest'}); }
+  // The log tells a tap on unreachable ground (water, rock, a wonder seen from afar) from a walk that got stuck:
+  // where was tapped, where Fuchs stood, the nearest wonder and whether he was in the cave (play log, 5 Dec 2026).
+  const r1 = v => Math.round(v * 10) / 10;
+  function routeFailure(reason, tap, id) {
+    const near = tap && spots.reduce((best, q) => { const d = Math.hypot(q.x - tap.x, q.z - tap.z); return d < 8 && (!best || d < best.d) ? {kind: q.kind, d} : best; }, null);
+    onMove({event: 'route_failure', reason, area: 'forest', destination: id, ...(tap ? {x: r1(tap.x), z: r1(tap.z)} : {}), foxX: r1(pos.x), foxZ: r1(pos.z), nearWonder: near ? near.kind : null, cave: caveK > .5});
+  }
+  function walkTo(target, id = null) { const tapped = target.clone(); target = besideFigures(nearestWalkable(target)); const route = plan(target); if (!route) { routeFailure('blocked', tapped, id); return; } path = route; destination = path.shift(); arrival = id; stuck = 0; replans = 0; stuckAt.set(pos.x, pos.z); ring.position.set(target.x, groundY(target.x, target.z) + .05, target.z); ring.visible = true; onMove({event: 'movement_destination', destination: id, x: target.x, z: target.z, area: 'forest'}); }
   // On the hills the camera follows the full height of the ground and never sinks into a slope.
   const lift = 1;
   function snapCamera() { caveCamera(-1); focus.set(pos.x, groundY(pos.x, pos.z) * lift, pos.z); placeCamera(1); }
@@ -518,7 +525,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
       if (destination && !manual && (stuck += dt) > .5) { stuck = 0; const moved = Math.hypot(pos.x - stuckAt.x, pos.z - stuckAt.y); stuckAt.set(pos.x, pos.z);
         if (moved > 1) replans = 0;
         if (moved < .15 && Math.hypot(destination.x - pos.x, destination.z - pos.z) > .3) { const goal = path.length ? path[path.length - 1] : destination, route = replans++ < 3 ? plan(goal.clone()) : null;
-          if (route) { path = route; destination = path.shift(); } else { destination = null; path = []; arrival = null; ring.visible = false; vel.set(0, 0); replans = 0; onMove({event: 'route_failure', reason: 'blocked', area: 'forest', destination: null}); } } }
+          if (route) { path = route; destination = path.shift(); } else { destination = null; path = []; arrival = null; ring.visible = false; vel.set(0, 0); replans = 0; routeFailure('stuck', goal, null); } } }
       if (speed > .2) { const target = Math.atan2(vel.x, vel.y); let diff = target - fox.rotation.y; diff = Math.atan2(Math.sin(diff), Math.cos(diff)); fox.rotation.y += diff * (1 - Math.exp(-dt * 12)); } }
     if (moving && time - lastSample > 1) { lastSample = time; onPosition(pos.x, pos.z, WORLD.regionAt(pos.x, pos.z)?.id); }
     let closest = null, best = 3.2; for (const [id, p] of Object.entries(forestPlaces)) { const d = Math.hypot(p.x - pos.x, p.z - pos.z); if (d < best) { closest = id; best = d; } } if (closest !== near) { near = closest; onNear(near); }

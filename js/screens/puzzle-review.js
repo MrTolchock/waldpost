@@ -45,6 +45,23 @@
   }
   function message(){return h('p',{class:'review-notice',role:'status','aria-live':'polite',text:V.error||notice,hidden:!(V.error||notice)});}
   const releasedPuzzles=()=>FK.friendsLibrary.catalogue().filter(g=>V.ready(g.id)).map(g=>g.id);
+  /* Waldpost-Stufen (design/LEVELS.md): one level decision per Rätsel, separate from the Aufgaben approvals. */
+  const levelText=st=>st.status==='approved'?'Stufe bestätigt':st.status==='improve'?'Stufe ändern':st.stale?'Stufe geändert · neu prüfen':'Stufe offen';
+  function levelLine(id){const L=FK.puzzleLevels;if(!L?.has(id))return null;const st=V.levelStatus(id);return h('small',{class:'review-level-line','data-level-status':st.status,text:L.range(id).text+' · '+levelText(st)});}
+  function levelSection(id){
+    const L=FK.puzzleLevels;if(!L?.has(id))return null;const st=V.levelStatus(id),r=L.range(id);
+    const why=h('textarea',{'aria-label':'Welche Stufe passt?',maxlength:4000,rows:2,placeholder:'Welche Stufe passt besser, und warum?'});
+    const confirm=btn('Stufe bestätigen',()=>{notice=V.decideLevel(id,'approved')?'Stufe von «'+C.puzzle(id).title+'» bestätigt.':(V.error||'Bestätigen fehlgeschlagen.');draw();});
+    confirm.disabled=st.status==='approved';
+    const change=btn('Stufe passt nicht',()=>{notice=V.decideLevel(id,'improve',why.value)?'Hinweis zur Stufe gespeichert.':(V.error||'Speichern fehlgeschlagen.');draw();});
+    return h('section',{class:'review-level','data-level-status':st.status},h('h3',{text:'Waldpost-Stufe'}),
+      h('p',{},h('b',{text:r.text}),' · '+L.SUBJECTS[L.subject(id)]),
+      h('p',{text:'Regel: '+L.rule(id)}),
+      h('p',{text:L.distribution(id).map(([l,n])=>(l.startsWith('M')?L.step(l).label:'Stufe '+l)+': '+n+' Aufgaben').join(' · ')}),
+      h('p',{class:'review-status '+(st.status==='approved'?'approved':'pending'),text:levelText(st)+(st.decision?.note&&st.status!=='approved'?' · '+st.decision.note:'')}),
+      h('p',{class:'review-flow-help',text:'Die Stufe wird einmal je Rätsel bestätigt, getrennt von den Aufgaben. Ändert sich eine Stufe, muss sie neu bestätigt werden; die Freigaben der Aufgaben bleiben. Die Stufe verändert das Spiel noch nicht.'}),
+      h('label',{},'Hinweis zur Stufe (für «Stufe passt nicht»)',why),h('div',{class:'review-start'},confirm,change));
+  }
   function draw(){
     const games=FK.friendsLibrary.catalogue().sort((a,b)=>a.title.localeCompare(b.title,'de-CH'));
     const total=games.reduce((a,g)=>a+C.iterations(g.id).length,0),ready=new Set(releasedPuzzles());
@@ -59,11 +76,11 @@
         const card=btn(g.title,()=>{selected=g.id;filter='all';draw();toTop();});card.classList.add('review-puzzle');card.dataset.puzzle=g.id;
         const state=V.status(g.id),released=ready.has(g.id);
         const label=released?'Freigegeben':state.status==='approved'?'Freigabe wartet auf GitHub':'Offen';
-        card.replaceChildren(FK.friendsLibrary.portrait(g.host),h('b',{text:g.title}),h('span',{class:'review-status '+(released?'approved':'pending'),text:label}),h('small',{text:progress.approved+' / '+progress.total+" Aufgaben · "+progress.improve+' verbessern'}));grid.append(card);
+        card.replaceChildren(FK.friendsLibrary.portrait(g.host),h('b',{text:g.title}),h('span',{class:'review-status '+(released?'approved':'pending'),text:label}),h('small',{text:progress.approved+' / '+progress.total+" Aufgaben · "+progress.improve+' verbessern'}),levelLine(g.id));grid.append(card);
       }body.append(grid);return;
     }
     const p=C.puzzle(selected),progress=V.progress(selected);
-    body.append(message(),h('h2',{text:p.title}),h('section',{class:'review-competence'},h('h3',{text:'Geübte Kompetenz'}),h('p',{text:competences[selected]}),h('p',{text:'Lehrplanbezug: '+p.reference})),h('p',{text:'Schwierigkeit: '+p.displayDifficulty}),h('p',{text:progress.approved+' / '+progress.total+' freigegeben · '+progress.improve+' verbessern · '+progress.pending+' offen'}),...(V.status(selected).status==='improve'?[h('p',{class:'review-status pending',text:"Rätsel offen · allgemeiner Hinweis"})]:[]),h('section',{class:'review-instruction'},h('h3',{text:'Spielerklärung'}),h('p',{text:p.instruction})));
+    body.append(message(),h('h2',{text:p.title}),h('section',{class:'review-competence'},h('h3',{text:'Geübte Kompetenz'}),h('p',{text:competences[selected]}),h('p',{text:'Lehrplanbezug: '+p.reference})),h('p',{text:'Schwierigkeit: '+p.displayDifficulty}),h('p',{text:progress.approved+' / '+progress.total+' freigegeben · '+progress.improve+' verbessern · '+progress.pending+' offen'}),...(V.status(selected).status==='improve'?[h('p',{class:'review-status pending',text:"Rätsel offen · allgemeiner Hinweis"})]:[]),h('section',{class:'review-instruction'},h('h3',{text:'Spielerklärung'}),h('p',{text:p.instruction})),levelSection(selected));
     const id=selected,note=h('textarea',{'aria-label':"Allgemeiner Kommentar zum Rätsel",maxlength:4000,rows:4,placeholder:"Was möchtest du zum gesamten Rätsel festhalten?",text:drafts.get(id)??''});
     const saved=h('p',{class:'review-notice',role:'status','aria-live':'polite'});
     note.addEventListener('input',()=>{drafts.set(id,note.value);saved.textContent='Noch nicht gespeichert.';});
@@ -94,7 +111,7 @@
     for(const it of C.iterations(selected)){
       const s=V.status(selected,it.id);if(filter!=='all'&&(filter==='stale'?!s.stale:s.status!==filter))continue;
       const b=btn('Prüfen: '+it.label,()=>V.preview(selected,it.id));b.dataset.iteration=it.id;
-      list.append(h('li',{},h('div',{},h('b',{text:it.label}),h('code',{text:it.id}),h('span',{class:'review-status '+s.status,text:statusText(s)}),s.decision?.note?h('small',{text:s.decision.note==='Alle Iterationen zusammen bestätigt'?'Alle Aufgaben zusammen bestätigt':s.decision.note}):null),b));
+      list.append(h('li',{},h('div',{},h('b',{text:it.label}),h('code',{text:it.id}),FK.puzzleLevels?.has(selected)?h('small',{class:'review-level-tag',text:'Stufe '+FK.puzzleLevels.level(selected,it)}):null,h('span',{class:'review-status '+s.status,text:statusText(s)}),s.decision?.note?h('small',{text:s.decision.note==='Alle Iterationen zusammen bestätigt'?'Alle Aufgaben zusammen bestätigt':s.decision.note}):null),b));
     }
     body.append(list,FK.reviewConnection.statusLine());
     const history=V.exportData().history.filter(d=>d.key==='puzzle:'+selected||d.key.startsWith(selected+'/'));

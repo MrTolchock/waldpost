@@ -6,6 +6,7 @@
 - Host: beaver
 - Related competence: **MA.2.A.1.a** — Reihen mit Waldgegenständen ergänzen
 - Difficulty: Zwei oder drei verschiedene Waldgegenstände je Reihe; jede Reihe enthält dieselben Dinge wie die erste
+- Waldpost-Stufe: Stufe 1.1–1.2 (Formen, Muster und Raum); Regel: Zwei verschiedene Dinge je Reihe: 1.1; drei: 1.2; Verteilung: 1.1 × 25, 1.2 × 18
 - Pool: 43 Aufgaben; eine Runde enthält fünf.
 - Review: solve every unconfirmed iteration to approve it; × rejects with an optional note. The puzzle is released when all current iterations passed. Exact per-iteration revisions gate release; only affected iterations require review after changes.
 
@@ -24,51 +25,51 @@
 
 ## Alle Aufgaben
 
-| Stabile Aufgaben-ID | Inhalt / Konfiguration | Expected answer or solution |
-| --- | --- | --- |
-| `friends-beaver/matrix-0` | Waldreihe 1 — Welcher Gegenstand fehlt? | "forest-nut" |
-| `friends-beaver/matrix-1` | Waldreihe 2 — Welcher Gegenstand fehlt? | "forest-feather" |
-| `friends-beaver/matrix-2` | Waldreihe 3 — Welcher Gegenstand fehlt? | "forest-leaf" |
-| `friends-beaver/matrix-3` | Waldreihe 4 — Welcher Gegenstand fehlt? | "forest-feather" |
-| `friends-beaver/matrix-4` | Waldreihe 5 — Welcher Gegenstand fehlt? | "forest-leaf" |
-| `friends-beaver/matrix-5` | Waldreihe 6 — Welcher Gegenstand fehlt? | "forest-nut" |
-| `friends-beaver/matrix-6` | Waldreihe 7 — Welcher Gegenstand fehlt? | "forest-nut" |
-| `friends-beaver/matrix-7` | Waldreihe 8 — Welcher Gegenstand fehlt? | "forest-feather" |
-| `friends-beaver/matrix-8` | Waldreihe 9 — Welcher Gegenstand fehlt? | "forest-leaf" |
-| `friends-beaver/matrix-9` | Waldreihe 10 — Welcher Gegenstand fehlt? | "forest-feather" |
-| `friends-beaver/matrix-10` | Waldreihe 11 — Welcher Gegenstand fehlt? | "forest-leaf" |
-| `friends-beaver/matrix-11` | Waldreihe 12 — Welcher Gegenstand fehlt? | "forest-nut" |
-| `friends-beaver/matrix-12` | Waldreihe 13 — Welcher Gegenstand fehlt? | "forest-nut" |
-| `friends-beaver/matrix-13` | Waldreihe 14 — Welcher Gegenstand fehlt? | "forest-feather" |
-| `friends-beaver/matrix-14` | Waldreihe 15 — Welcher Gegenstand fehlt? | "forest-leaf" |
-| `friends-beaver/matrix-15` | Waldreihe 16 — Welcher Gegenstand fehlt? | "forest-feather" |
-| `friends-beaver/matrix-16` | Waldreihe 17 — Welcher Gegenstand fehlt? | "forest-leaf" |
-| `friends-beaver/matrix-17` | Waldreihe 18 — Welcher Gegenstand fehlt? | "forest-nut" |
-| `friends-beaver/matrix-18` | Waldreihe 19 — Welcher Gegenstand fehlt? | "forest-nut" |
-| `friends-beaver/matrix-19` | Waldreihe 20 — Welcher Gegenstand fehlt? | "forest-feather" |
-| `friends-beaver/matrix-20` | Waldreihe 21 — Welcher Gegenstand fehlt? | "forest-leaf" |
-| `friends-beaver/matrix-21` | Waldreihe 22 — Welcher Gegenstand fehlt? | "forest-feather" |
-| `friends-beaver/matrix-22` | Waldreihe 23 — Welcher Gegenstand fehlt? | "forest-leaf" |
-| `friends-beaver/matrix-23` | Waldreihe 24 — Welcher Gegenstand fehlt? | "forest-nut" |
-| `friends-beaver/matrix-24` | Waldreihe 25 — Welcher Gegenstand fehlt? | "forest-nut" |
-| `friends-beaver/matrix-three-0-6` | Drei Gegenstände / Reihe 1 / Lücke 1 — Welcher Gegenstand fehlt? | "forest-feather" |
-| `friends-beaver/matrix-three-0-7` | Drei Gegenstände / Reihe 1 / Lücke 2 — Welcher Gegenstand fehlt? | "forest-leaf" |
-| `friends-beaver/matrix-three-0-8` | Drei Gegenstände / Reihe 1 / Lücke 3 — Welcher Gegenstand fehlt? | "forest-nut" |
-| `friends-beaver/matrix-three-1-6` | Drei Gegenstände / Reihe 2 / Lücke 1 — Welcher Gegenstand fehlt? | "forest-nut" |
-| `friends-beaver/matrix-three-1-7` | Drei Gegenstände / Reihe 2 / Lücke 2 — Welcher Gegenstand fehlt? | "forest-leaf" |
-| `friends-beaver/matrix-three-1-8` | Drei Gegenstände / Reihe 2 / Lücke 3 — Welcher Gegenstand fehlt? | "forest-feather" |
-| `friends-beaver/matrix-three-2-6` | Drei Gegenstände / Reihe 3 / Lücke 1 — Welcher Gegenstand fehlt? | "forest-feather" |
-| `friends-beaver/matrix-three-2-7` | Drei Gegenstände / Reihe 3 / Lücke 2 — Welcher Gegenstand fehlt? | "forest-nut" |
-| `friends-beaver/matrix-three-2-8` | Drei Gegenstände / Reihe 3 / Lücke 3 — Welcher Gegenstand fehlt? | "forest-leaf" |
-| `friends-beaver/matrix-three-3-6` | Drei Gegenstände / Reihe 4 / Lücke 1 — Welcher Gegenstand fehlt? | "forest-leaf" |
-| `friends-beaver/matrix-three-3-7` | Drei Gegenstände / Reihe 4 / Lücke 2 — Welcher Gegenstand fehlt? | "forest-nut" |
-| `friends-beaver/matrix-three-3-8` | Drei Gegenstände / Reihe 4 / Lücke 3 — Welcher Gegenstand fehlt? | "forest-feather" |
-| `friends-beaver/matrix-three-4-6` | Drei Gegenstände / Reihe 5 / Lücke 1 — Welcher Gegenstand fehlt? | "forest-nut" |
-| `friends-beaver/matrix-three-4-7` | Drei Gegenstände / Reihe 5 / Lücke 2 — Welcher Gegenstand fehlt? | "forest-feather" |
-| `friends-beaver/matrix-three-4-8` | Drei Gegenstände / Reihe 5 / Lücke 3 — Welcher Gegenstand fehlt? | "forest-leaf" |
-| `friends-beaver/matrix-three-5-6` | Drei Gegenstände / Reihe 6 / Lücke 1 — Welcher Gegenstand fehlt? | "forest-leaf" |
-| `friends-beaver/matrix-three-5-7` | Drei Gegenstände / Reihe 6 / Lücke 2 — Welcher Gegenstand fehlt? | "forest-feather" |
-| `friends-beaver/matrix-three-5-8` | Drei Gegenstände / Reihe 6 / Lücke 3 — Welcher Gegenstand fehlt? | "forest-nut" |
+| Stabile Aufgaben-ID | Inhalt / Konfiguration | Expected answer or solution | Stufe |
+| --- | --- | --- | --- |
+| `friends-beaver/matrix-0` | Waldreihe 1 — Welcher Gegenstand fehlt? | "forest-nut" | 1.1 |
+| `friends-beaver/matrix-1` | Waldreihe 2 — Welcher Gegenstand fehlt? | "forest-feather" | 1.1 |
+| `friends-beaver/matrix-2` | Waldreihe 3 — Welcher Gegenstand fehlt? | "forest-leaf" | 1.1 |
+| `friends-beaver/matrix-3` | Waldreihe 4 — Welcher Gegenstand fehlt? | "forest-feather" | 1.1 |
+| `friends-beaver/matrix-4` | Waldreihe 5 — Welcher Gegenstand fehlt? | "forest-leaf" | 1.1 |
+| `friends-beaver/matrix-5` | Waldreihe 6 — Welcher Gegenstand fehlt? | "forest-nut" | 1.1 |
+| `friends-beaver/matrix-6` | Waldreihe 7 — Welcher Gegenstand fehlt? | "forest-nut" | 1.1 |
+| `friends-beaver/matrix-7` | Waldreihe 8 — Welcher Gegenstand fehlt? | "forest-feather" | 1.1 |
+| `friends-beaver/matrix-8` | Waldreihe 9 — Welcher Gegenstand fehlt? | "forest-leaf" | 1.1 |
+| `friends-beaver/matrix-9` | Waldreihe 10 — Welcher Gegenstand fehlt? | "forest-feather" | 1.1 |
+| `friends-beaver/matrix-10` | Waldreihe 11 — Welcher Gegenstand fehlt? | "forest-leaf" | 1.1 |
+| `friends-beaver/matrix-11` | Waldreihe 12 — Welcher Gegenstand fehlt? | "forest-nut" | 1.1 |
+| `friends-beaver/matrix-12` | Waldreihe 13 — Welcher Gegenstand fehlt? | "forest-nut" | 1.1 |
+| `friends-beaver/matrix-13` | Waldreihe 14 — Welcher Gegenstand fehlt? | "forest-feather" | 1.1 |
+| `friends-beaver/matrix-14` | Waldreihe 15 — Welcher Gegenstand fehlt? | "forest-leaf" | 1.1 |
+| `friends-beaver/matrix-15` | Waldreihe 16 — Welcher Gegenstand fehlt? | "forest-feather" | 1.1 |
+| `friends-beaver/matrix-16` | Waldreihe 17 — Welcher Gegenstand fehlt? | "forest-leaf" | 1.1 |
+| `friends-beaver/matrix-17` | Waldreihe 18 — Welcher Gegenstand fehlt? | "forest-nut" | 1.1 |
+| `friends-beaver/matrix-18` | Waldreihe 19 — Welcher Gegenstand fehlt? | "forest-nut" | 1.1 |
+| `friends-beaver/matrix-19` | Waldreihe 20 — Welcher Gegenstand fehlt? | "forest-feather" | 1.1 |
+| `friends-beaver/matrix-20` | Waldreihe 21 — Welcher Gegenstand fehlt? | "forest-leaf" | 1.1 |
+| `friends-beaver/matrix-21` | Waldreihe 22 — Welcher Gegenstand fehlt? | "forest-feather" | 1.1 |
+| `friends-beaver/matrix-22` | Waldreihe 23 — Welcher Gegenstand fehlt? | "forest-leaf" | 1.1 |
+| `friends-beaver/matrix-23` | Waldreihe 24 — Welcher Gegenstand fehlt? | "forest-nut" | 1.1 |
+| `friends-beaver/matrix-24` | Waldreihe 25 — Welcher Gegenstand fehlt? | "forest-nut" | 1.1 |
+| `friends-beaver/matrix-three-0-6` | Drei Gegenstände / Reihe 1 / Lücke 1 — Welcher Gegenstand fehlt? | "forest-feather" | 1.2 |
+| `friends-beaver/matrix-three-0-7` | Drei Gegenstände / Reihe 1 / Lücke 2 — Welcher Gegenstand fehlt? | "forest-leaf" | 1.2 |
+| `friends-beaver/matrix-three-0-8` | Drei Gegenstände / Reihe 1 / Lücke 3 — Welcher Gegenstand fehlt? | "forest-nut" | 1.2 |
+| `friends-beaver/matrix-three-1-6` | Drei Gegenstände / Reihe 2 / Lücke 1 — Welcher Gegenstand fehlt? | "forest-nut" | 1.2 |
+| `friends-beaver/matrix-three-1-7` | Drei Gegenstände / Reihe 2 / Lücke 2 — Welcher Gegenstand fehlt? | "forest-leaf" | 1.2 |
+| `friends-beaver/matrix-three-1-8` | Drei Gegenstände / Reihe 2 / Lücke 3 — Welcher Gegenstand fehlt? | "forest-feather" | 1.2 |
+| `friends-beaver/matrix-three-2-6` | Drei Gegenstände / Reihe 3 / Lücke 1 — Welcher Gegenstand fehlt? | "forest-feather" | 1.2 |
+| `friends-beaver/matrix-three-2-7` | Drei Gegenstände / Reihe 3 / Lücke 2 — Welcher Gegenstand fehlt? | "forest-nut" | 1.2 |
+| `friends-beaver/matrix-three-2-8` | Drei Gegenstände / Reihe 3 / Lücke 3 — Welcher Gegenstand fehlt? | "forest-leaf" | 1.2 |
+| `friends-beaver/matrix-three-3-6` | Drei Gegenstände / Reihe 4 / Lücke 1 — Welcher Gegenstand fehlt? | "forest-leaf" | 1.2 |
+| `friends-beaver/matrix-three-3-7` | Drei Gegenstände / Reihe 4 / Lücke 2 — Welcher Gegenstand fehlt? | "forest-nut" | 1.2 |
+| `friends-beaver/matrix-three-3-8` | Drei Gegenstände / Reihe 4 / Lücke 3 — Welcher Gegenstand fehlt? | "forest-feather" | 1.2 |
+| `friends-beaver/matrix-three-4-6` | Drei Gegenstände / Reihe 5 / Lücke 1 — Welcher Gegenstand fehlt? | "forest-nut" | 1.2 |
+| `friends-beaver/matrix-three-4-7` | Drei Gegenstände / Reihe 5 / Lücke 2 — Welcher Gegenstand fehlt? | "forest-feather" | 1.2 |
+| `friends-beaver/matrix-three-4-8` | Drei Gegenstände / Reihe 5 / Lücke 3 — Welcher Gegenstand fehlt? | "forest-leaf" | 1.2 |
+| `friends-beaver/matrix-three-5-6` | Drei Gegenstände / Reihe 6 / Lücke 1 — Welcher Gegenstand fehlt? | "forest-leaf" | 1.2 |
+| `friends-beaver/matrix-three-5-7` | Drei Gegenstände / Reihe 6 / Lücke 2 — Welcher Gegenstand fehlt? | "forest-feather" | 1.2 |
+| `friends-beaver/matrix-three-5-8` | Drei Gegenstände / Reihe 6 / Lücke 3 — Welcher Gegenstand fehlt? | "forest-nut" | 1.2 |
 
 ## Exact definitions
 

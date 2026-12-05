@@ -6,6 +6,7 @@
 - Host: frog
 - Related competence: **MA.1.A.4.b** — Mengen ergänzen
 - Difficulty: Gesamtmenge 5–10; besetzte und freie Plätze
+- Waldpost-Stufe: Stufe 1.2–1.3 (Zahlen und Rechnen); Regel: Ergänzen bis 7: 1.2; bis 8–10: 1.3; Verteilung: 1.2 × 15, 1.3 × 24
 - Pool: 39 Aufgaben; eine Runde enthält fünf.
 - Review: solve every unconfirmed iteration to approve it; × rejects with an optional note. The puzzle is released when all current iterations passed. Exact per-iteration revisions gate release; only affected iterations require review after changes.
 
@@ -24,47 +25,47 @@
 
 ## Alle Aufgaben
 
-| Stabile Aufgaben-ID | Inhalt / Konfiguration | Expected answer or solution |
-| --- | --- | --- |
-| `rocket/5-1` | 5 insgesamt, 1 besetzt — Wie viele Fliegen fehlen noch? | 4 |
-| `rocket/5-2` | 5 insgesamt, 2 besetzt — Wie viele Fliegen fehlen noch? | 3 |
-| `rocket/5-3` | 5 insgesamt, 3 besetzt — Wie viele Fliegen fehlen noch? | 2 |
-| `rocket/5-4` | 5 insgesamt, 4 besetzt — Wie viele Fliegen fehlen noch? | 1 |
-| `rocket/6-1` | 6 insgesamt, 1 besetzt — Wie viele Fliegen fehlen noch? | 5 |
-| `rocket/6-2` | 6 insgesamt, 2 besetzt — Wie viele Fliegen fehlen noch? | 4 |
-| `rocket/6-3` | 6 insgesamt, 3 besetzt — Wie viele Fliegen fehlen noch? | 3 |
-| `rocket/6-4` | 6 insgesamt, 4 besetzt — Wie viele Fliegen fehlen noch? | 2 |
-| `rocket/6-5` | 6 insgesamt, 5 besetzt — Wie viele Fliegen fehlen noch? | 1 |
-| `rocket/7-1` | 7 insgesamt, 1 besetzt — Wie viele Fliegen fehlen noch? | 6 |
-| `rocket/7-2` | 7 insgesamt, 2 besetzt — Wie viele Fliegen fehlen noch? | 5 |
-| `rocket/7-3` | 7 insgesamt, 3 besetzt — Wie viele Fliegen fehlen noch? | 4 |
-| `rocket/7-4` | 7 insgesamt, 4 besetzt — Wie viele Fliegen fehlen noch? | 3 |
-| `rocket/7-5` | 7 insgesamt, 5 besetzt — Wie viele Fliegen fehlen noch? | 2 |
-| `rocket/7-6` | 7 insgesamt, 6 besetzt — Wie viele Fliegen fehlen noch? | 1 |
-| `rocket/8-1` | 8 insgesamt, 1 besetzt — Wie viele Fliegen fehlen noch? | 7 |
-| `rocket/8-2` | 8 insgesamt, 2 besetzt — Wie viele Fliegen fehlen noch? | 6 |
-| `rocket/8-3` | 8 insgesamt, 3 besetzt — Wie viele Fliegen fehlen noch? | 5 |
-| `rocket/8-4` | 8 insgesamt, 4 besetzt — Wie viele Fliegen fehlen noch? | 4 |
-| `rocket/8-5` | 8 insgesamt, 5 besetzt — Wie viele Fliegen fehlen noch? | 3 |
-| `rocket/8-6` | 8 insgesamt, 6 besetzt — Wie viele Fliegen fehlen noch? | 2 |
-| `rocket/8-7` | 8 insgesamt, 7 besetzt — Wie viele Fliegen fehlen noch? | 1 |
-| `rocket/9-1` | 9 insgesamt, 1 besetzt — Wie viele Fliegen fehlen noch? | 8 |
-| `rocket/9-2` | 9 insgesamt, 2 besetzt — Wie viele Fliegen fehlen noch? | 7 |
-| `rocket/9-3` | 9 insgesamt, 3 besetzt — Wie viele Fliegen fehlen noch? | 6 |
-| `rocket/9-4` | 9 insgesamt, 4 besetzt — Wie viele Fliegen fehlen noch? | 5 |
-| `rocket/9-5` | 9 insgesamt, 5 besetzt — Wie viele Fliegen fehlen noch? | 4 |
-| `rocket/9-6` | 9 insgesamt, 6 besetzt — Wie viele Fliegen fehlen noch? | 3 |
-| `rocket/9-7` | 9 insgesamt, 7 besetzt — Wie viele Fliegen fehlen noch? | 2 |
-| `rocket/9-8` | 9 insgesamt, 8 besetzt — Wie viele Fliegen fehlen noch? | 1 |
-| `rocket/10-1` | 10 insgesamt, 1 besetzt — Wie viele Fliegen fehlen noch? | 9 |
-| `rocket/10-2` | 10 insgesamt, 2 besetzt — Wie viele Fliegen fehlen noch? | 8 |
-| `rocket/10-3` | 10 insgesamt, 3 besetzt — Wie viele Fliegen fehlen noch? | 7 |
-| `rocket/10-4` | 10 insgesamt, 4 besetzt — Wie viele Fliegen fehlen noch? | 6 |
-| `rocket/10-5` | 10 insgesamt, 5 besetzt — Wie viele Fliegen fehlen noch? | 5 |
-| `rocket/10-6` | 10 insgesamt, 6 besetzt — Wie viele Fliegen fehlen noch? | 4 |
-| `rocket/10-7` | 10 insgesamt, 7 besetzt — Wie viele Fliegen fehlen noch? | 3 |
-| `rocket/10-8` | 10 insgesamt, 8 besetzt — Wie viele Fliegen fehlen noch? | 2 |
-| `rocket/10-9` | 10 insgesamt, 9 besetzt — Wie viele Fliegen fehlen noch? | 1 |
+| Stabile Aufgaben-ID | Inhalt / Konfiguration | Expected answer or solution | Stufe |
+| --- | --- | --- | --- |
+| `rocket/5-1` | 5 insgesamt, 1 besetzt — Wie viele Fliegen fehlen noch? | 4 | 1.2 |
+| `rocket/5-2` | 5 insgesamt, 2 besetzt — Wie viele Fliegen fehlen noch? | 3 | 1.2 |
+| `rocket/5-3` | 5 insgesamt, 3 besetzt — Wie viele Fliegen fehlen noch? | 2 | 1.2 |
+| `rocket/5-4` | 5 insgesamt, 4 besetzt — Wie viele Fliegen fehlen noch? | 1 | 1.2 |
+| `rocket/6-1` | 6 insgesamt, 1 besetzt — Wie viele Fliegen fehlen noch? | 5 | 1.2 |
+| `rocket/6-2` | 6 insgesamt, 2 besetzt — Wie viele Fliegen fehlen noch? | 4 | 1.2 |
+| `rocket/6-3` | 6 insgesamt, 3 besetzt — Wie viele Fliegen fehlen noch? | 3 | 1.2 |
+| `rocket/6-4` | 6 insgesamt, 4 besetzt — Wie viele Fliegen fehlen noch? | 2 | 1.2 |
+| `rocket/6-5` | 6 insgesamt, 5 besetzt — Wie viele Fliegen fehlen noch? | 1 | 1.2 |
+| `rocket/7-1` | 7 insgesamt, 1 besetzt — Wie viele Fliegen fehlen noch? | 6 | 1.2 |
+| `rocket/7-2` | 7 insgesamt, 2 besetzt — Wie viele Fliegen fehlen noch? | 5 | 1.2 |
+| `rocket/7-3` | 7 insgesamt, 3 besetzt — Wie viele Fliegen fehlen noch? | 4 | 1.2 |
+| `rocket/7-4` | 7 insgesamt, 4 besetzt — Wie viele Fliegen fehlen noch? | 3 | 1.2 |
+| `rocket/7-5` | 7 insgesamt, 5 besetzt — Wie viele Fliegen fehlen noch? | 2 | 1.2 |
+| `rocket/7-6` | 7 insgesamt, 6 besetzt — Wie viele Fliegen fehlen noch? | 1 | 1.2 |
+| `rocket/8-1` | 8 insgesamt, 1 besetzt — Wie viele Fliegen fehlen noch? | 7 | 1.3 |
+| `rocket/8-2` | 8 insgesamt, 2 besetzt — Wie viele Fliegen fehlen noch? | 6 | 1.3 |
+| `rocket/8-3` | 8 insgesamt, 3 besetzt — Wie viele Fliegen fehlen noch? | 5 | 1.3 |
+| `rocket/8-4` | 8 insgesamt, 4 besetzt — Wie viele Fliegen fehlen noch? | 4 | 1.3 |
+| `rocket/8-5` | 8 insgesamt, 5 besetzt — Wie viele Fliegen fehlen noch? | 3 | 1.3 |
+| `rocket/8-6` | 8 insgesamt, 6 besetzt — Wie viele Fliegen fehlen noch? | 2 | 1.3 |
+| `rocket/8-7` | 8 insgesamt, 7 besetzt — Wie viele Fliegen fehlen noch? | 1 | 1.3 |
+| `rocket/9-1` | 9 insgesamt, 1 besetzt — Wie viele Fliegen fehlen noch? | 8 | 1.3 |
+| `rocket/9-2` | 9 insgesamt, 2 besetzt — Wie viele Fliegen fehlen noch? | 7 | 1.3 |
+| `rocket/9-3` | 9 insgesamt, 3 besetzt — Wie viele Fliegen fehlen noch? | 6 | 1.3 |
+| `rocket/9-4` | 9 insgesamt, 4 besetzt — Wie viele Fliegen fehlen noch? | 5 | 1.3 |
+| `rocket/9-5` | 9 insgesamt, 5 besetzt — Wie viele Fliegen fehlen noch? | 4 | 1.3 |
+| `rocket/9-6` | 9 insgesamt, 6 besetzt — Wie viele Fliegen fehlen noch? | 3 | 1.3 |
+| `rocket/9-7` | 9 insgesamt, 7 besetzt — Wie viele Fliegen fehlen noch? | 2 | 1.3 |
+| `rocket/9-8` | 9 insgesamt, 8 besetzt — Wie viele Fliegen fehlen noch? | 1 | 1.3 |
+| `rocket/10-1` | 10 insgesamt, 1 besetzt — Wie viele Fliegen fehlen noch? | 9 | 1.3 |
+| `rocket/10-2` | 10 insgesamt, 2 besetzt — Wie viele Fliegen fehlen noch? | 8 | 1.3 |
+| `rocket/10-3` | 10 insgesamt, 3 besetzt — Wie viele Fliegen fehlen noch? | 7 | 1.3 |
+| `rocket/10-4` | 10 insgesamt, 4 besetzt — Wie viele Fliegen fehlen noch? | 6 | 1.3 |
+| `rocket/10-5` | 10 insgesamt, 5 besetzt — Wie viele Fliegen fehlen noch? | 5 | 1.3 |
+| `rocket/10-6` | 10 insgesamt, 6 besetzt — Wie viele Fliegen fehlen noch? | 4 | 1.3 |
+| `rocket/10-7` | 10 insgesamt, 7 besetzt — Wie viele Fliegen fehlen noch? | 3 | 1.3 |
+| `rocket/10-8` | 10 insgesamt, 8 besetzt — Wie viele Fliegen fehlen noch? | 2 | 1.3 |
+| `rocket/10-9` | 10 insgesamt, 9 besetzt — Wie viele Fliegen fehlen noch? | 1 | 1.3 |
 
 ## Exact definitions
 

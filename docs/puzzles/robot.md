@@ -6,6 +6,7 @@
 - Host: deer
 - Related competence: **MA.2.A.1.c (Unterstützung)** — Benachbarte Schritte im Raum planen
 - Difficulty: 4 × 4; sichtbares Waldziel; Felsen erzwingen immer einen Umweg
+- Waldpost-Stufe: Stufe 1.2–1.3 (Formen, Muster und Raum); Regel: Zwei Felsen: 1.2; drei Felsen: 1.3; Verteilung: 1.2 × 14, 1.3 × 16
 - Pool: 30 Aufgaben; eine Runde enthält fünf.
 - Review: solve every unconfirmed iteration to approve it; × rejects with an optional note. The puzzle is released when all current iterations passed. Exact per-iteration revisions gate release; only affected iterations require review after changes.
 
@@ -24,38 +25,38 @@
 
 ## Alle Aufgaben
 
-| Stabile Aufgaben-ID | Inhalt / Konfiguration | Expected answer or solution |
-| --- | --- | --- |
-| `robot/0-0` | Weg 1 / 1 — Führe das Reh zum Wald. | 0 → 3 (freie Nachbarschritte) |
-| `robot/0-1` | Weg 1 / 2 — Führe das Reh zum Wald. | 0 → 3 (freie Nachbarschritte) |
-| `robot/0-2` | Weg 1 / 3 — Führe das Reh zum Wald. | 0 → 3 (freie Nachbarschritte) |
-| `robot/0-3` | Weg 1 / 4 — Führe das Reh zum Wald. | 0 → 3 (freie Nachbarschritte) |
-| `robot/0-4` | Weg 1 / 5 — Führe das Reh zum Wald. | 0 → 3 (freie Nachbarschritte) |
-| `robot/0-5` | Weg 1 / 6 — Führe das Reh zum Wald. | 15 → 12 (freie Nachbarschritte) |
-| `robot/1-0` | Weg 2 / 1 — Führe das Reh zum Wald. | 15 → 12 (freie Nachbarschritte) |
-| `robot/1-1` | Weg 2 / 2 — Führe das Reh zum Wald. | 15 → 12 (freie Nachbarschritte) |
-| `robot/1-2` | Weg 2 / 3 — Führe das Reh zum Wald. | 15 → 12 (freie Nachbarschritte) |
-| `robot/1-3` | Weg 2 / 4 — Führe das Reh zum Wald. | 15 → 12 (freie Nachbarschritte) |
-| `robot/1-4` | Weg 2 / 5 — Führe das Reh zum Wald. | 0 → 12 (freie Nachbarschritte) |
-| `robot/1-5` | Weg 2 / 6 — Führe das Reh zum Wald. | 0 → 12 (freie Nachbarschritte) |
-| `robot/2-0` | Weg 3 / 1 — Führe das Reh zum Wald. | 0 → 12 (freie Nachbarschritte) |
-| `robot/2-1` | Weg 3 / 2 — Führe das Reh zum Wald. | 0 → 12 (freie Nachbarschritte) |
-| `robot/2-2` | Weg 3 / 3 — Führe das Reh zum Wald. | 0 → 12 (freie Nachbarschritte) |
-| `robot/2-3` | Weg 3 / 4 — Führe das Reh zum Wald. | 15 → 3 (freie Nachbarschritte) |
-| `robot/2-4` | Weg 3 / 5 — Führe das Reh zum Wald. | 15 → 3 (freie Nachbarschritte) |
-| `robot/2-5` | Weg 3 / 6 — Führe das Reh zum Wald. | 15 → 3 (freie Nachbarschritte) |
-| `robot/3-0` | Weg 4 / 1 — Führe das Reh zum Wald. | 15 → 3 (freie Nachbarschritte) |
-| `robot/3-1` | Weg 4 / 2 — Führe das Reh zum Wald. | 15 → 3 (freie Nachbarschritte) |
-| `robot/3-2` | Weg 4 / 3 — Führe das Reh zum Wald. | 4 → 7 (freie Nachbarschritte) |
-| `robot/3-3` | Weg 4 / 4 — Führe das Reh zum Wald. | 4 → 7 (freie Nachbarschritte) |
-| `robot/3-4` | Weg 4 / 5 — Führe das Reh zum Wald. | 4 → 7 (freie Nachbarschritte) |
-| `robot/3-5` | Weg 4 / 6 — Führe das Reh zum Wald. | 4 → 7 (freie Nachbarschritte) |
-| `robot/4-0` | Weg 5 / 1 — Führe das Reh zum Wald. | 14 → 2 (freie Nachbarschritte) |
-| `robot/4-1` | Weg 5 / 2 — Führe das Reh zum Wald. | 14 → 2 (freie Nachbarschritte) |
-| `robot/4-2` | Weg 5 / 3 — Führe das Reh zum Wald. | 14 → 2 (freie Nachbarschritte) |
-| `robot/4-3` | Weg 5 / 4 — Führe das Reh zum Wald. | 14 → 2 (freie Nachbarschritte) |
-| `robot/4-4` | Weg 5 / 5 — Führe das Reh zum Wald. | 4 → 11 (freie Nachbarschritte) |
-| `robot/4-5` | Weg 5 / 6 — Führe das Reh zum Wald. | 13 → 2 (freie Nachbarschritte) |
+| Stabile Aufgaben-ID | Inhalt / Konfiguration | Expected answer or solution | Stufe |
+| --- | --- | --- | --- |
+| `robot/0-0` | Weg 1 / 1 — Führe das Reh zum Wald. | 0 → 3 (freie Nachbarschritte) | 1.2 |
+| `robot/0-1` | Weg 1 / 2 — Führe das Reh zum Wald. | 0 → 3 (freie Nachbarschritte) | 1.2 |
+| `robot/0-2` | Weg 1 / 3 — Führe das Reh zum Wald. | 0 → 3 (freie Nachbarschritte) | 1.2 |
+| `robot/0-3` | Weg 1 / 4 — Führe das Reh zum Wald. | 0 → 3 (freie Nachbarschritte) | 1.3 |
+| `robot/0-4` | Weg 1 / 5 — Führe das Reh zum Wald. | 0 → 3 (freie Nachbarschritte) | 1.3 |
+| `robot/0-5` | Weg 1 / 6 — Führe das Reh zum Wald. | 15 → 12 (freie Nachbarschritte) | 1.2 |
+| `robot/1-0` | Weg 2 / 1 — Führe das Reh zum Wald. | 15 → 12 (freie Nachbarschritte) | 1.2 |
+| `robot/1-1` | Weg 2 / 2 — Führe das Reh zum Wald. | 15 → 12 (freie Nachbarschritte) | 1.2 |
+| `robot/1-2` | Weg 2 / 3 — Führe das Reh zum Wald. | 15 → 12 (freie Nachbarschritte) | 1.3 |
+| `robot/1-3` | Weg 2 / 4 — Führe das Reh zum Wald. | 15 → 12 (freie Nachbarschritte) | 1.3 |
+| `robot/1-4` | Weg 2 / 5 — Führe das Reh zum Wald. | 0 → 12 (freie Nachbarschritte) | 1.2 |
+| `robot/1-5` | Weg 2 / 6 — Führe das Reh zum Wald. | 0 → 12 (freie Nachbarschritte) | 1.2 |
+| `robot/2-0` | Weg 3 / 1 — Führe das Reh zum Wald. | 0 → 12 (freie Nachbarschritte) | 1.2 |
+| `robot/2-1` | Weg 3 / 2 — Führe das Reh zum Wald. | 0 → 12 (freie Nachbarschritte) | 1.3 |
+| `robot/2-2` | Weg 3 / 3 — Führe das Reh zum Wald. | 0 → 12 (freie Nachbarschritte) | 1.3 |
+| `robot/2-3` | Weg 3 / 4 — Führe das Reh zum Wald. | 15 → 3 (freie Nachbarschritte) | 1.2 |
+| `robot/2-4` | Weg 3 / 5 — Führe das Reh zum Wald. | 15 → 3 (freie Nachbarschritte) | 1.2 |
+| `robot/2-5` | Weg 3 / 6 — Führe das Reh zum Wald. | 15 → 3 (freie Nachbarschritte) | 1.2 |
+| `robot/3-0` | Weg 4 / 1 — Führe das Reh zum Wald. | 15 → 3 (freie Nachbarschritte) | 1.3 |
+| `robot/3-1` | Weg 4 / 2 — Führe das Reh zum Wald. | 15 → 3 (freie Nachbarschritte) | 1.3 |
+| `robot/3-2` | Weg 4 / 3 — Führe das Reh zum Wald. | 4 → 7 (freie Nachbarschritte) | 1.3 |
+| `robot/3-3` | Weg 4 / 4 — Führe das Reh zum Wald. | 4 → 7 (freie Nachbarschritte) | 1.3 |
+| `robot/3-4` | Weg 4 / 5 — Führe das Reh zum Wald. | 4 → 7 (freie Nachbarschritte) | 1.3 |
+| `robot/3-5` | Weg 4 / 6 — Führe das Reh zum Wald. | 4 → 7 (freie Nachbarschritte) | 1.3 |
+| `robot/4-0` | Weg 5 / 1 — Führe das Reh zum Wald. | 14 → 2 (freie Nachbarschritte) | 1.3 |
+| `robot/4-1` | Weg 5 / 2 — Führe das Reh zum Wald. | 14 → 2 (freie Nachbarschritte) | 1.3 |
+| `robot/4-2` | Weg 5 / 3 — Führe das Reh zum Wald. | 14 → 2 (freie Nachbarschritte) | 1.3 |
+| `robot/4-3` | Weg 5 / 4 — Führe das Reh zum Wald. | 14 → 2 (freie Nachbarschritte) | 1.3 |
+| `robot/4-4` | Weg 5 / 5 — Führe das Reh zum Wald. | 4 → 11 (freie Nachbarschritte) | 1.2 |
+| `robot/4-5` | Weg 5 / 6 — Führe das Reh zum Wald. | 13 → 2 (freie Nachbarschritte) | 1.2 |
 
 ## Exact definitions
 

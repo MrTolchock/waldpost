@@ -6,6 +6,7 @@
 - Host: hedgehog
 - Related competence: **MA.1.A.2.a** — Mengen gezielt zählen
 - Difficulty: 6–15 Marienkäfer zwischen Bienen und Schnecken
+- Waldpost-Stufe: Stufe 1.1–1.2 (Zahlen und Rechnen); Regel: Bis 10 Marienkäfer: 1.1; 11–15: 1.2; Verteilung: 1.1 × 15, 1.2 × 15
 - Pool: 30 Aufgaben; eine Runde enthält fünf.
 - Review: solve every unconfirmed iteration to approve it; × rejects with an optional note. The puzzle is released when all current iterations passed. Exact per-iteration revisions gate release; only affected iterations require review after changes.
 
@@ -24,38 +25,38 @@
 
 ## Alle Aufgaben
 
-| Stabile Aufgaben-ID | Inhalt / Konfiguration | Expected answer or solution |
-| --- | --- | --- |
-| `count/6-2` | 6 Käfer, 2 Bienen — Wie viele Marienkäfer sind hier? | 6 |
-| `count/6-3` | 6 Käfer, 3 Bienen — Wie viele Marienkäfer sind hier? | 6 |
-| `count/6-4` | 6 Käfer, 4 Bienen — Wie viele Marienkäfer sind hier? | 6 |
-| `count/7-2` | 7 Käfer, 2 Bienen — Wie viele Marienkäfer sind hier? | 7 |
-| `count/7-3` | 7 Käfer, 3 Bienen — Wie viele Marienkäfer sind hier? | 7 |
-| `count/7-4` | 7 Käfer, 4 Bienen — Wie viele Marienkäfer sind hier? | 7 |
-| `count/8-2` | 8 Käfer, 2 Bienen — Wie viele Marienkäfer sind hier? | 8 |
-| `count/8-3` | 8 Käfer, 3 Bienen — Wie viele Marienkäfer sind hier? | 8 |
-| `count/8-4` | 8 Käfer, 4 Bienen — Wie viele Marienkäfer sind hier? | 8 |
-| `count/9-2` | 9 Käfer, 2 Bienen — Wie viele Marienkäfer sind hier? | 9 |
-| `count/9-3` | 9 Käfer, 3 Bienen — Wie viele Marienkäfer sind hier? | 9 |
-| `count/9-4` | 9 Käfer, 4 Bienen — Wie viele Marienkäfer sind hier? | 9 |
-| `count/10-2` | 10 Käfer, 2 Bienen — Wie viele Marienkäfer sind hier? | 10 |
-| `count/10-3` | 10 Käfer, 3 Bienen — Wie viele Marienkäfer sind hier? | 10 |
-| `count/10-4` | 10 Käfer, 4 Bienen — Wie viele Marienkäfer sind hier? | 10 |
-| `count/11-2` | 11 Käfer, 2 Bienen — Wie viele Marienkäfer sind hier? | 11 |
-| `count/11-3` | 11 Käfer, 3 Bienen — Wie viele Marienkäfer sind hier? | 11 |
-| `count/11-4` | 11 Käfer, 4 Bienen — Wie viele Marienkäfer sind hier? | 11 |
-| `count/12-2` | 12 Käfer, 2 Bienen — Wie viele Marienkäfer sind hier? | 12 |
-| `count/12-3` | 12 Käfer, 3 Bienen — Wie viele Marienkäfer sind hier? | 12 |
-| `count/12-4` | 12 Käfer, 4 Bienen — Wie viele Marienkäfer sind hier? | 12 |
-| `count/13-2` | 13 Käfer, 2 Bienen — Wie viele Marienkäfer sind hier? | 13 |
-| `count/13-3` | 13 Käfer, 3 Bienen — Wie viele Marienkäfer sind hier? | 13 |
-| `count/13-4` | 13 Käfer, 4 Bienen — Wie viele Marienkäfer sind hier? | 13 |
-| `count/14-2` | 14 Käfer, 2 Bienen — Wie viele Marienkäfer sind hier? | 14 |
-| `count/14-3` | 14 Käfer, 3 Bienen — Wie viele Marienkäfer sind hier? | 14 |
-| `count/14-4` | 14 Käfer, 4 Bienen — Wie viele Marienkäfer sind hier? | 14 |
-| `count/15-2` | 15 Käfer, 2 Bienen — Wie viele Marienkäfer sind hier? | 15 |
-| `count/15-3` | 15 Käfer, 3 Bienen — Wie viele Marienkäfer sind hier? | 15 |
-| `count/15-4` | 15 Käfer, 4 Bienen — Wie viele Marienkäfer sind hier? | 15 |
+| Stabile Aufgaben-ID | Inhalt / Konfiguration | Expected answer or solution | Stufe |
+| --- | --- | --- | --- |
+| `count/6-2` | 6 Käfer, 2 Bienen — Wie viele Marienkäfer sind hier? | 6 | 1.1 |
+| `count/6-3` | 6 Käfer, 3 Bienen — Wie viele Marienkäfer sind hier? | 6 | 1.1 |
+| `count/6-4` | 6 Käfer, 4 Bienen — Wie viele Marienkäfer sind hier? | 6 | 1.1 |
+| `count/7-2` | 7 Käfer, 2 Bienen — Wie viele Marienkäfer sind hier? | 7 | 1.1 |
+| `count/7-3` | 7 Käfer, 3 Bienen — Wie viele Marienkäfer sind hier? | 7 | 1.1 |
+| `count/7-4` | 7 Käfer, 4 Bienen — Wie viele Marienkäfer sind hier? | 7 | 1.1 |
+| `count/8-2` | 8 Käfer, 2 Bienen — Wie viele Marienkäfer sind hier? | 8 | 1.1 |
+| `count/8-3` | 8 Käfer, 3 Bienen — Wie viele Marienkäfer sind hier? | 8 | 1.1 |
+| `count/8-4` | 8 Käfer, 4 Bienen — Wie viele Marienkäfer sind hier? | 8 | 1.1 |
+| `count/9-2` | 9 Käfer, 2 Bienen — Wie viele Marienkäfer sind hier? | 9 | 1.1 |
+| `count/9-3` | 9 Käfer, 3 Bienen — Wie viele Marienkäfer sind hier? | 9 | 1.1 |
+| `count/9-4` | 9 Käfer, 4 Bienen — Wie viele Marienkäfer sind hier? | 9 | 1.1 |
+| `count/10-2` | 10 Käfer, 2 Bienen — Wie viele Marienkäfer sind hier? | 10 | 1.1 |
+| `count/10-3` | 10 Käfer, 3 Bienen — Wie viele Marienkäfer sind hier? | 10 | 1.1 |
+| `count/10-4` | 10 Käfer, 4 Bienen — Wie viele Marienkäfer sind hier? | 10 | 1.1 |
+| `count/11-2` | 11 Käfer, 2 Bienen — Wie viele Marienkäfer sind hier? | 11 | 1.2 |
+| `count/11-3` | 11 Käfer, 3 Bienen — Wie viele Marienkäfer sind hier? | 11 | 1.2 |
+| `count/11-4` | 11 Käfer, 4 Bienen — Wie viele Marienkäfer sind hier? | 11 | 1.2 |
+| `count/12-2` | 12 Käfer, 2 Bienen — Wie viele Marienkäfer sind hier? | 12 | 1.2 |
+| `count/12-3` | 12 Käfer, 3 Bienen — Wie viele Marienkäfer sind hier? | 12 | 1.2 |
+| `count/12-4` | 12 Käfer, 4 Bienen — Wie viele Marienkäfer sind hier? | 12 | 1.2 |
+| `count/13-2` | 13 Käfer, 2 Bienen — Wie viele Marienkäfer sind hier? | 13 | 1.2 |
+| `count/13-3` | 13 Käfer, 3 Bienen — Wie viele Marienkäfer sind hier? | 13 | 1.2 |
+| `count/13-4` | 13 Käfer, 4 Bienen — Wie viele Marienkäfer sind hier? | 13 | 1.2 |
+| `count/14-2` | 14 Käfer, 2 Bienen — Wie viele Marienkäfer sind hier? | 14 | 1.2 |
+| `count/14-3` | 14 Käfer, 3 Bienen — Wie viele Marienkäfer sind hier? | 14 | 1.2 |
+| `count/14-4` | 14 Käfer, 4 Bienen — Wie viele Marienkäfer sind hier? | 14 | 1.2 |
+| `count/15-2` | 15 Käfer, 2 Bienen — Wie viele Marienkäfer sind hier? | 15 | 1.2 |
+| `count/15-3` | 15 Käfer, 3 Bienen — Wie viele Marienkäfer sind hier? | 15 | 1.2 |
+| `count/15-4` | 15 Käfer, 4 Bienen — Wie viele Marienkäfer sind hier? | 15 | 1.2 |
 
 ## Exact definitions
 

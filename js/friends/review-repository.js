@@ -84,6 +84,7 @@
       const ids=new Set();for(const game of catalogue.games()){
         for(const revision of revisions(game.id))ids.add('puzzle:'+game.id+'@'+revision);
         for(const item of catalogue.iterations(game.id))for(const revision of revisions(game.id,item))ids.add(item.id+'@'+revision);
+        const level=catalogue.levelRevision?.(game.id);if(level)ids.add('stufe:'+game.id+'@'+level);   // Waldpost-Stufe decision
       }return ids;
     }
     const revisions=(id,item)=>catalogue.revisions?catalogue.revisions(id,item):[item?catalogue.iterationRevision(id,item):catalogue.puzzleRevision(id)];

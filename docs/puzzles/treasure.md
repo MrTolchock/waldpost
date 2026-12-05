@@ -6,6 +6,7 @@
 - Host: squirrel
 - Related competence: **Optionale Gedächtnisübung** — Gegenstände wiedererkennen
 - Difficulty: Vier Dinge, eines fehlt; kein Zeitlimit
+- Waldpost-Stufe: Merkstufe 1 (Denken und Merken); Regel: Vier Dinge merken: Merkstufe 1; Verteilung: M1 × 32
 - Pool: 32 Aufgaben; eine Runde enthält fünf.
 - Review: solve every unconfirmed iteration to approve it; × rejects with an optional note. The puzzle is released when all current iterations passed. Exact per-iteration revisions gate release; only affected iterations require review after changes.
 
@@ -24,40 +25,40 @@
 
 ## Alle Aufgaben
 
-| Stabile Aufgaben-ID | Inhalt / Konfiguration | Expected answer or solution |
-| --- | --- | --- |
-| `treasure/0-0` | Korb 1, fehlt: forest-leaf — Merke dir die vier Gegenstände. | "forest-leaf" |
-| `treasure/0-1` | Korb 1, fehlt: forest-feather — Merke dir die vier Gegenstände. | "forest-feather" |
-| `treasure/0-2` | Korb 1, fehlt: forest-mushroom — Merke dir die vier Gegenstände. | "forest-mushroom" |
-| `treasure/0-3` | Korb 1, fehlt: forest-stone — Merke dir die vier Gegenstände. | "forest-stone" |
-| `treasure/1-0` | Korb 2, fehlt: forest-feather — Merke dir die vier Gegenstände. | "forest-feather" |
-| `treasure/1-1` | Korb 2, fehlt: forest-mushroom — Merke dir die vier Gegenstände. | "forest-mushroom" |
-| `treasure/1-2` | Korb 2, fehlt: forest-stone — Merke dir die vier Gegenstände. | "forest-stone" |
-| `treasure/1-3` | Korb 2, fehlt: forest-berry — Merke dir die vier Gegenstände. | "forest-berry" |
-| `treasure/2-0` | Korb 3, fehlt: forest-mushroom — Merke dir die vier Gegenstände. | "forest-mushroom" |
-| `treasure/2-1` | Korb 3, fehlt: forest-stone — Merke dir die vier Gegenstände. | "forest-stone" |
-| `treasure/2-2` | Korb 3, fehlt: forest-berry — Merke dir die vier Gegenstände. | "forest-berry" |
-| `treasure/2-3` | Korb 3, fehlt: forest-nut — Merke dir die vier Gegenstände. | "forest-nut" |
-| `treasure/3-0` | Korb 4, fehlt: forest-stone — Merke dir die vier Gegenstände. | "forest-stone" |
-| `treasure/3-1` | Korb 4, fehlt: forest-berry — Merke dir die vier Gegenstände. | "forest-berry" |
-| `treasure/3-2` | Korb 4, fehlt: forest-nut — Merke dir die vier Gegenstände. | "forest-nut" |
-| `treasure/3-3` | Korb 4, fehlt: forest-apple — Merke dir die vier Gegenstände. | "forest-apple" |
-| `treasure/4-0` | Korb 5, fehlt: forest-berry — Merke dir die vier Gegenstände. | "forest-berry" |
-| `treasure/4-1` | Korb 5, fehlt: forest-nut — Merke dir die vier Gegenstände. | "forest-nut" |
-| `treasure/4-2` | Korb 5, fehlt: forest-apple — Merke dir die vier Gegenstände. | "forest-apple" |
-| `treasure/4-3` | Korb 5, fehlt: forest-flower — Merke dir die vier Gegenstände. | "forest-flower" |
-| `treasure/5-0` | Korb 6, fehlt: forest-nut — Merke dir die vier Gegenstände. | "forest-nut" |
-| `treasure/5-1` | Korb 6, fehlt: forest-apple — Merke dir die vier Gegenstände. | "forest-apple" |
-| `treasure/5-2` | Korb 6, fehlt: forest-flower — Merke dir die vier Gegenstände. | "forest-flower" |
-| `treasure/5-3` | Korb 6, fehlt: forest-leaf — Merke dir die vier Gegenstände. | "forest-leaf" |
-| `treasure/6-0` | Korb 7, fehlt: forest-apple — Merke dir die vier Gegenstände. | "forest-apple" |
-| `treasure/6-1` | Korb 7, fehlt: forest-flower — Merke dir die vier Gegenstände. | "forest-flower" |
-| `treasure/6-2` | Korb 7, fehlt: forest-leaf — Merke dir die vier Gegenstände. | "forest-leaf" |
-| `treasure/6-3` | Korb 7, fehlt: forest-feather — Merke dir die vier Gegenstände. | "forest-feather" |
-| `treasure/7-0` | Korb 8, fehlt: forest-flower — Merke dir die vier Gegenstände. | "forest-flower" |
-| `treasure/7-1` | Korb 8, fehlt: forest-leaf — Merke dir die vier Gegenstände. | "forest-leaf" |
-| `treasure/7-2` | Korb 8, fehlt: forest-feather — Merke dir die vier Gegenstände. | "forest-feather" |
-| `treasure/7-3` | Korb 8, fehlt: forest-mushroom — Merke dir die vier Gegenstände. | "forest-mushroom" |
+| Stabile Aufgaben-ID | Inhalt / Konfiguration | Expected answer or solution | Stufe |
+| --- | --- | --- | --- |
+| `treasure/0-0` | Korb 1, fehlt: forest-leaf — Merke dir die vier Gegenstände. | "forest-leaf" | M1 |
+| `treasure/0-1` | Korb 1, fehlt: forest-feather — Merke dir die vier Gegenstände. | "forest-feather" | M1 |
+| `treasure/0-2` | Korb 1, fehlt: forest-mushroom — Merke dir die vier Gegenstände. | "forest-mushroom" | M1 |
+| `treasure/0-3` | Korb 1, fehlt: forest-stone — Merke dir die vier Gegenstände. | "forest-stone" | M1 |
+| `treasure/1-0` | Korb 2, fehlt: forest-feather — Merke dir die vier Gegenstände. | "forest-feather" | M1 |
+| `treasure/1-1` | Korb 2, fehlt: forest-mushroom — Merke dir die vier Gegenstände. | "forest-mushroom" | M1 |
+| `treasure/1-2` | Korb 2, fehlt: forest-stone — Merke dir die vier Gegenstände. | "forest-stone" | M1 |
+| `treasure/1-3` | Korb 2, fehlt: forest-berry — Merke dir die vier Gegenstände. | "forest-berry" | M1 |
+| `treasure/2-0` | Korb 3, fehlt: forest-mushroom — Merke dir die vier Gegenstände. | "forest-mushroom" | M1 |
+| `treasure/2-1` | Korb 3, fehlt: forest-stone — Merke dir die vier Gegenstände. | "forest-stone" | M1 |
+| `treasure/2-2` | Korb 3, fehlt: forest-berry — Merke dir die vier Gegenstände. | "forest-berry" | M1 |
+| `treasure/2-3` | Korb 3, fehlt: forest-nut — Merke dir die vier Gegenstände. | "forest-nut" | M1 |
+| `treasure/3-0` | Korb 4, fehlt: forest-stone — Merke dir die vier Gegenstände. | "forest-stone" | M1 |
+| `treasure/3-1` | Korb 4, fehlt: forest-berry — Merke dir die vier Gegenstände. | "forest-berry" | M1 |
+| `treasure/3-2` | Korb 4, fehlt: forest-nut — Merke dir die vier Gegenstände. | "forest-nut" | M1 |
+| `treasure/3-3` | Korb 4, fehlt: forest-apple — Merke dir die vier Gegenstände. | "forest-apple" | M1 |
+| `treasure/4-0` | Korb 5, fehlt: forest-berry — Merke dir die vier Gegenstände. | "forest-berry" | M1 |
+| `treasure/4-1` | Korb 5, fehlt: forest-nut — Merke dir die vier Gegenstände. | "forest-nut" | M1 |
+| `treasure/4-2` | Korb 5, fehlt: forest-apple — Merke dir die vier Gegenstände. | "forest-apple" | M1 |
+| `treasure/4-3` | Korb 5, fehlt: forest-flower — Merke dir die vier Gegenstände. | "forest-flower" | M1 |
+| `treasure/5-0` | Korb 6, fehlt: forest-nut — Merke dir die vier Gegenstände. | "forest-nut" | M1 |
+| `treasure/5-1` | Korb 6, fehlt: forest-apple — Merke dir die vier Gegenstände. | "forest-apple" | M1 |
+| `treasure/5-2` | Korb 6, fehlt: forest-flower — Merke dir die vier Gegenstände. | "forest-flower" | M1 |
+| `treasure/5-3` | Korb 6, fehlt: forest-leaf — Merke dir die vier Gegenstände. | "forest-leaf" | M1 |
+| `treasure/6-0` | Korb 7, fehlt: forest-apple — Merke dir die vier Gegenstände. | "forest-apple" | M1 |
+| `treasure/6-1` | Korb 7, fehlt: forest-flower — Merke dir die vier Gegenstände. | "forest-flower" | M1 |
+| `treasure/6-2` | Korb 7, fehlt: forest-leaf — Merke dir die vier Gegenstände. | "forest-leaf" | M1 |
+| `treasure/6-3` | Korb 7, fehlt: forest-feather — Merke dir die vier Gegenstände. | "forest-feather" | M1 |
+| `treasure/7-0` | Korb 8, fehlt: forest-flower — Merke dir die vier Gegenstände. | "forest-flower" | M1 |
+| `treasure/7-1` | Korb 8, fehlt: forest-leaf — Merke dir die vier Gegenstände. | "forest-leaf" | M1 |
+| `treasure/7-2` | Korb 8, fehlt: forest-feather — Merke dir die vier Gegenstände. | "forest-feather" | M1 |
+| `treasure/7-3` | Korb 8, fehlt: forest-mushroom — Merke dir die vier Gegenstände. | "forest-mushroom" | M1 |
 
 ## Exact definitions
 

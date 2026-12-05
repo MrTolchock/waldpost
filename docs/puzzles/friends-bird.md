@@ -6,6 +6,7 @@
 - Host: bird
 - Related competence: **D.2.A.1.b; D.1.A.1.b** — Reime erkennen
 - Difficulty: 25 verschiedene Reimpaare ohne vertauschte Doppelungen; eingeführte Buchstaben
+- Waldpost-Stufe: Stufe 1.1 (Laute und Silben); Regel: Reime hören: 1.1; Verteilung: 1.1 × 25
 - Pool: 25 Aufgaben; eine Runde enthält fünf.
 - Review: solve every unconfirmed iteration to approve it; × rejects with an optional note. The puzzle is released when all current iterations passed. Exact per-iteration revisions gate release; only affected iterations require review after changes.
 
@@ -24,33 +25,33 @@
 
 ## Alle Aufgaben
 
-| Stabile Aufgaben-ID | Inhalt / Konfiguration | Expected answer or solution |
-| --- | --- | --- |
-| `friends-bird/rhyme-0` | Tisch – Fisch — Tisch | "Fisch" |
-| `friends-bird/rhyme-1` | Bein – Stein — Bein | "Stein" |
-| `friends-bird/rhyme-2` | Kuh – Schuh — Kuh | "Schuh" |
-| `friends-bird/rhyme-3` | Hase – Nase — Hase | "Nase" |
-| `friends-bird/rhyme-4` | Rose – Dose — Rose | "Dose" |
-| `friends-bird/rhyme-5` | Buch – Tuch — Buch | "Tuch" |
-| `friends-bird/rhyme-6` | Hose – Rose — Hose | "Rose" |
-| `friends-bird/rhyme-7` | Turm – Wurm — Turm | "Wurm" |
-| `friends-bird/rhyme-8` | Topf – Kopf — Topf | "Kopf" |
-| `friends-bird/rhyme-9` | Hand – Sand — Hand | "Sand" |
-| `friends-bird/rhyme-10` | Schal – Wal — Schal | "Wal" |
-| `friends-bird/rhyme-11` | Seil – Pfeil — Seil | "Pfeil" |
-| `friends-bird/rhyme-12` | Tasse – Kasse — Tasse | "Kasse" |
-| `friends-bird/rhyme-13` | Bank – Schrank — Bank | "Schrank" |
-| `friends-bird/rhyme-14` | Stern – Kern — Stern | "Kern" |
-| `friends-bird/rhyme-15` | Maus – Haus — Maus | "Haus" |
-| `friends-bird/rhyme-16` | Nuss – Bus — Nuss | "Bus" |
-| `friends-bird/rhyme-17` | Boot – Brot — Boot | "Brot" |
-| `friends-bird/rhyme-18` | Biene – Schiene — Biene | "Schiene" |
-| `friends-bird/rhyme-19` | Schnecke – Decke — Schnecke | "Decke" |
-| `friends-bird/rhyme-20` | Sonne – Tonne — Sonne | "Tonne" |
-| `friends-bird/rhyme-21` | Kanne – Tanne — Kanne | "Tanne" |
-| `friends-bird/rhyme-22` | Mund – Hund — Mund | "Hund" |
-| `friends-bird/rhyme-23` | Dach – Bach — Dach | "Bach" |
-| `friends-bird/rhyme-24` | Ziege – Fliege — Ziege | "Fliege" |
+| Stabile Aufgaben-ID | Inhalt / Konfiguration | Expected answer or solution | Stufe |
+| --- | --- | --- | --- |
+| `friends-bird/rhyme-0` | Tisch – Fisch — Tisch | "Fisch" | 1.1 |
+| `friends-bird/rhyme-1` | Bein – Stein — Bein | "Stein" | 1.1 |
+| `friends-bird/rhyme-2` | Kuh – Schuh — Kuh | "Schuh" | 1.1 |
+| `friends-bird/rhyme-3` | Hase – Nase — Hase | "Nase" | 1.1 |
+| `friends-bird/rhyme-4` | Rose – Dose — Rose | "Dose" | 1.1 |
+| `friends-bird/rhyme-5` | Buch – Tuch — Buch | "Tuch" | 1.1 |
+| `friends-bird/rhyme-6` | Hose – Rose — Hose | "Rose" | 1.1 |
+| `friends-bird/rhyme-7` | Turm – Wurm — Turm | "Wurm" | 1.1 |
+| `friends-bird/rhyme-8` | Topf – Kopf — Topf | "Kopf" | 1.1 |
+| `friends-bird/rhyme-9` | Hand – Sand — Hand | "Sand" | 1.1 |
+| `friends-bird/rhyme-10` | Schal – Wal — Schal | "Wal" | 1.1 |
+| `friends-bird/rhyme-11` | Seil – Pfeil — Seil | "Pfeil" | 1.1 |
+| `friends-bird/rhyme-12` | Tasse – Kasse — Tasse | "Kasse" | 1.1 |
+| `friends-bird/rhyme-13` | Bank – Schrank — Bank | "Schrank" | 1.1 |
+| `friends-bird/rhyme-14` | Stern – Kern — Stern | "Kern" | 1.1 |
+| `friends-bird/rhyme-15` | Maus – Haus — Maus | "Haus" | 1.1 |
+| `friends-bird/rhyme-16` | Nuss – Bus — Nuss | "Bus" | 1.1 |
+| `friends-bird/rhyme-17` | Boot – Brot — Boot | "Brot" | 1.1 |
+| `friends-bird/rhyme-18` | Biene – Schiene — Biene | "Schiene" | 1.1 |
+| `friends-bird/rhyme-19` | Schnecke – Decke — Schnecke | "Decke" | 1.1 |
+| `friends-bird/rhyme-20` | Sonne – Tonne — Sonne | "Tonne" | 1.1 |
+| `friends-bird/rhyme-21` | Kanne – Tanne — Kanne | "Tanne" | 1.1 |
+| `friends-bird/rhyme-22` | Mund – Hund — Mund | "Hund" | 1.1 |
+| `friends-bird/rhyme-23` | Dach – Bach — Dach | "Bach" | 1.1 |
+| `friends-bird/rhyme-24` | Ziege – Fliege — Ziege | "Fliege" | 1.1 |
 
 ## Exact definitions
 

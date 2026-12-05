@@ -292,3 +292,7 @@ The [third collection of 150 illustrations](illustrations/EXPANSION-THREE-2026-1
 The counted groups contain exactly 2–6 separate buttons, acorns and leaves, checked in both source analysis and the exported atlas. A model test guards the actual rendered counts. Explicit source rectangles preserve complete material specimens, plant parts and outdoor props without repainting or changing any previous picture. Existing 540 image hashes, labels, cell coordinates and puzzle uses are unchanged; no existing task revision or editorial decision is altered.
 
 Validation: all 164 model tests and 581 browser PNG exports, including every new picture, plus source edge, phone/tablet, canonical-style, catalogue, generator-handoff and offline/design checks. [Preview and evidence](illustrations/EXPANSION-THREE-2026-11-19.md#verification) document the exported result.
+
+## Waldpost-Stufen in the Rätsel-Prüfung (Entwicklung 1.0.5, 5 Dec 2026)
+
+The adult Rätsel-Prüfung gains a **Waldpost-Stufe** box on each Rätsel page, using the same cream bordered panel as «Spielerklärung», the shared review buttons and Andika text. Each Rätsel card has one more small line («Stufe 1.1–1.2 · Stufe offen»), and each Aufgabe row has a small «Stufe …» tag. Child screens, puzzle pages and every puzzle presentation fingerprint are unchanged; no Aufgabe or Rätsel revision changed. The owner asked for the level review directly ([concept](LEVELS.md)), so there is no separate Heute/Vorschlag comparison for this adult-only addition.

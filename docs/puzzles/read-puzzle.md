@@ -6,6 +6,7 @@
 - Host: owl
 - Related competence: **D.2.A.1.b** — Silben zu Wörtern verbinden
 - Difficulty: 28 Bildwörter; zwei bis drei Silben; ein Ablenker
+- Waldpost-Stufe: Stufe 1.2–1.3 (Lesen und Verstehen); Regel: Zwei Silben: 1.2; drei Silben: 1.3; Verteilung: 1.2 × 22, 1.3 × 6
 - Pool: 28 Aufgaben; eine Runde enthält fünf.
 - Review: solve every unconfirmed iteration to approve it; × rejects with an optional note. The puzzle is released when all current iterations passed. Exact per-iteration revisions gate release; only affected iterations require review after changes.
 
@@ -24,36 +25,36 @@
 
 ## Alle Aufgaben
 
-| Stabile Aufgaben-ID | Inhalt / Konfiguration | Expected answer or solution |
-| --- | --- | --- |
-| `read-puzzle/word-0` | Hase — Hase | "Hase" |
-| `read-puzzle/word-1` | Biber — Biber | "Biber" |
-| `read-puzzle/word-2` | Igel — Igel | "Igel" |
-| `read-puzzle/word-3` | Feder — Feder | "Feder" |
-| `read-puzzle/word-4` | Rose — Rose | "Rose" |
-| `read-puzzle/word-5` | Lupe — Lupe | "Lupe" |
-| `read-puzzle/word-6` | Blume — Blume | "Blume" |
-| `read-puzzle/word-7` | Tanne — Tanne | "Tanne" |
-| `read-puzzle/word-8` | Apfel — Apfel | "Apfel" |
-| `read-puzzle/word-9` | Raupe — Raupe | "Raupe" |
-| `read-puzzle/word-10` | Beere — Beere | "Beere" |
-| `read-puzzle/word-11` | Biene — Biene | "Biene" |
-| `read-puzzle/word-19` | Sonne — Sonne | "Sonne" |
-| `read-puzzle/word-20` | Schmetterling — Schmetterling | "Schmetterling" |
-| `read-puzzle/word-21` | Ameise — Ameise | "Ameise" |
-| `read-puzzle/word-22` | Banane — Banane | "Banane" |
-| `read-puzzle/word-23` | Tomate — Tomate | "Tomate" |
-| `read-puzzle/word-24` | Kamera — Kamera | "Kamera" |
-| `read-puzzle/word-25` | Nadel — Nadel | "Nadel" |
-| `read-puzzle/word-26` | Gabel — Gabel | "Gabel" |
-| `read-puzzle/word-27` | Glocke — Glocke | "Glocke" |
-| `read-puzzle/word-28` | Karotte — Karotte | "Karotte" |
-| `read-puzzle/word-29` | Wolke — Wolke | "Wolke" |
-| `read-puzzle/word-30` | Schaufel — Schaufel | "Schaufel" |
-| `read-puzzle/word-31` | Kuchen — Kuchen | "Kuchen" |
-| `read-puzzle/word-32` | Regen — Regen | "Regen" |
-| `read-puzzle/word-33` | Vogel — Vogel | "Vogel" |
-| `read-puzzle/word-34` | Schnecke — Schnecke | "Schnecke" |
+| Stabile Aufgaben-ID | Inhalt / Konfiguration | Expected answer or solution | Stufe |
+| --- | --- | --- | --- |
+| `read-puzzle/word-0` | Hase — Hase | "Hase" | 1.2 |
+| `read-puzzle/word-1` | Biber — Biber | "Biber" | 1.2 |
+| `read-puzzle/word-2` | Igel — Igel | "Igel" | 1.2 |
+| `read-puzzle/word-3` | Feder — Feder | "Feder" | 1.2 |
+| `read-puzzle/word-4` | Rose — Rose | "Rose" | 1.2 |
+| `read-puzzle/word-5` | Lupe — Lupe | "Lupe" | 1.2 |
+| `read-puzzle/word-6` | Blume — Blume | "Blume" | 1.2 |
+| `read-puzzle/word-7` | Tanne — Tanne | "Tanne" | 1.2 |
+| `read-puzzle/word-8` | Apfel — Apfel | "Apfel" | 1.2 |
+| `read-puzzle/word-9` | Raupe — Raupe | "Raupe" | 1.2 |
+| `read-puzzle/word-10` | Beere — Beere | "Beere" | 1.2 |
+| `read-puzzle/word-11` | Biene — Biene | "Biene" | 1.2 |
+| `read-puzzle/word-19` | Sonne — Sonne | "Sonne" | 1.2 |
+| `read-puzzle/word-20` | Schmetterling — Schmetterling | "Schmetterling" | 1.3 |
+| `read-puzzle/word-21` | Ameise — Ameise | "Ameise" | 1.3 |
+| `read-puzzle/word-22` | Banane — Banane | "Banane" | 1.3 |
+| `read-puzzle/word-23` | Tomate — Tomate | "Tomate" | 1.3 |
+| `read-puzzle/word-24` | Kamera — Kamera | "Kamera" | 1.3 |
+| `read-puzzle/word-25` | Nadel — Nadel | "Nadel" | 1.2 |
+| `read-puzzle/word-26` | Gabel — Gabel | "Gabel" | 1.2 |
+| `read-puzzle/word-27` | Glocke — Glocke | "Glocke" | 1.2 |
+| `read-puzzle/word-28` | Karotte — Karotte | "Karotte" | 1.3 |
+| `read-puzzle/word-29` | Wolke — Wolke | "Wolke" | 1.2 |
+| `read-puzzle/word-30` | Schaufel — Schaufel | "Schaufel" | 1.2 |
+| `read-puzzle/word-31` | Kuchen — Kuchen | "Kuchen" | 1.2 |
+| `read-puzzle/word-32` | Regen — Regen | "Regen" | 1.2 |
+| `read-puzzle/word-33` | Vogel — Vogel | "Vogel" | 1.2 |
+| `read-puzzle/word-34` | Schnecke — Schnecke | "Schnecke" | 1.2 |
 
 ## Exact definitions
 
