@@ -33294,6 +33294,15 @@
       "at": "2026-12-05T20:28:23.229Z",
       "seen": true,
       "operation": "52d5d10f-532d-49fa-baab-760eaecc4594"
+    },
+    "stufe:neighbours@862f7c610b6f84f1": {
+      "key": "stufe:neighbours",
+      "revision": "862f7c610b6f84f1",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-05T20:28:32.494Z",
+      "seen": true,
+      "operation": "038a5ab3-a22e-4957-b45c-536ab913bfe8"
     }
   },
   "history": [
