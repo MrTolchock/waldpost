@@ -33186,6 +33186,15 @@
       "at": "2026-12-05T20:26:05.785Z",
       "seen": true,
       "operation": "2753ab90-30e4-441f-9fec-546e4f775dbe"
+    },
+    "stufe:add@7bd578e4e5d77dc8": {
+      "key": "stufe:add",
+      "revision": "7bd578e4e5d77dc8",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-05T20:26:17.107Z",
+      "seen": true,
+      "operation": "6e2ac3e4-4dea-42e7-8919-cf641b844d81"
     }
   },
   "history": [
