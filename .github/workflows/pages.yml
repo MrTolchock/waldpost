@@ -47,8 +47,10 @@ jobs:
             sed -i '1i window.WALDPOST_DEV_SITE = true;' site/dev/js/core/channel.js
           fi
           touch site/.nojekyll
-          # The published site is main + dev: name the build after both commits (see the deploy step).
-          echo "version=$(git -C main rev-parse --short=12 HEAD)-$(if [ -d dev ]; then git -C dev rev-parse --short=12 HEAD; else echo none; fi)" >> "$GITHUB_OUTPUT"
+          # Pages accepts only a real commit as the deployment name: use the commit whose push started this publish
+          # (a new main or dev commit each time), for a manual run the latest dev commit (see the deploy step).
+          echo "version=${{ github.event.workflow_run.head_sha }}" >> "$GITHUB_OUTPUT"
+          if [ -z "${{ github.event.workflow_run.head_sha }}" ]; then echo "version=$(git -C dev rev-parse HEAD 2>/dev/null || git -C main rev-parse HEAD)" >> "$GITHUB_OUTPUT"; fi
         id: assemble
       - id: artifact
         uses: actions/upload-pages-artifact@v3
@@ -57,14 +59,14 @@ jobs:
       # A workflow_run always runs on main's commit, and actions/deploy-pages names the deployment after that commit.
       # GitHub treats a second deployment with the same name as already done and keeps the old files while reporting
       # success, so dev pushes were never published while main stayed unchanged (5 Dec 2026: dev stuck at 1.0.3 of
-      # 26 Nov). Deploy through the Pages API instead, naming the build after the main and dev commits.
+      # 26 Nov). Deploy through the Pages API instead, named after the commit that started this publish.
       # The deploy sometimes cannot see the artifact it was just given ("No artifacts named github-pages",
       # 2026-11-25 and 2026-11-26): wait 30 s and try once more.
       - id: deployment
         uses: actions/github-script@v7
         env:
           ARTIFACT_ID: ${{ steps.artifact.outputs.artifact_id }}
-          BUILD_VERSION: ${{ steps.assemble.outputs.version }}-${{ github.run_id }}-${{ github.run_attempt }}
+          BUILD_VERSION: ${{ steps.assemble.outputs.version }}
         with:
           script: |
             const {owner, repo} = context.repo, oidc_token = await core.getIDToken();
