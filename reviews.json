@@ -33231,6 +33231,15 @@
       "at": "2026-12-05T20:27:07.615Z",
       "seen": true,
       "operation": "6c03f8be-4865-4f4d-ba6b-c06b41683e38"
+    },
+    "stufe:friends-ibex@77ebfed6046f9402": {
+      "key": "stufe:friends-ibex",
+      "revision": "77ebfed6046f9402",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-05T20:27:18.050Z",
+      "seen": true,
+      "operation": "3e1c8d6b-e08d-46f1-a56f-231831ad4f9e"
     }
   },
   "history": [
