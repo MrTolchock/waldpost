@@ -47,18 +47,36 @@ jobs:
             sed -i '1i window.WALDPOST_DEV_SITE = true;' site/dev/js/core/channel.js
           fi
           touch site/.nojekyll
-      - uses: actions/upload-pages-artifact@v3
+          # The published site is main + dev: name the build after both commits (see the deploy step).
+          echo "version=$(git -C main rev-parse --short=12 HEAD)-$(if [ -d dev ]; then git -C dev rev-parse --short=12 HEAD; else echo none; fi)" >> "$GITHUB_OUTPUT"
+        id: assemble
+      - id: artifact
+        uses: actions/upload-pages-artifact@v3
         with:
           path: site
+      # A workflow_run always runs on main's commit, and actions/deploy-pages names the deployment after that commit.
+      # GitHub treats a second deployment with the same name as already done and keeps the old files while reporting
+      # success, so dev pushes were never published while main stayed unchanged (5 Dec 2026: dev stuck at 1.0.3 of
+      # 26 Nov). Deploy through the Pages API instead, naming the build after the main and dev commits.
       # The deploy sometimes cannot see the artifact it was just given ("No artifacts named github-pages",
-      # 2026-11-25 and 2026-11-26). Wait and deploy the same artifact once more before giving up.
-      - id: first
-        uses: actions/deploy-pages@v4
-        continue-on-error: true
-      - if: steps.first.outcome == 'failure'
-        run: sleep 30
-      - id: retry
-        if: steps.first.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+      # 2026-11-25 and 2026-11-26): wait 30 s and try once more.
       - id: deployment
-        run: echo "page_url=${{ steps.first.outputs.page_url || steps.retry.outputs.page_url }}" >> "$GITHUB_OUTPUT"
+        uses: actions/github-script@v7
+        env:
+          ARTIFACT_ID: ${{ steps.artifact.outputs.artifact_id }}
+          BUILD_VERSION: ${{ steps.assemble.outputs.version }}-${{ github.run_id }}-${{ github.run_attempt }}
+        with:
+          script: |
+            const {owner, repo} = context.repo, oidc_token = await core.getIDToken();
+            const create = () => github.request('POST /repos/{owner}/{repo}/pages/deployments', {owner, repo, artifact_id: Number(process.env.ARTIFACT_ID), pages_build_version: process.env.BUILD_VERSION, oidc_token});
+            let created;
+            try { created = await create(); } catch (e) { core.warning('First deploy attempt failed: ' + e.message); await new Promise(r => setTimeout(r, 30000)); created = await create(); }
+            const id = created.data.id; core.info('Deployment ' + id + ' for ' + process.env.BUILD_VERSION);
+            for (let waited = 0; waited < 600000; waited += 5000) {
+              await new Promise(r => setTimeout(r, 5000));
+              const {data} = await github.request('GET /repos/{owner}/{repo}/pages/deployments/{id}', {owner, repo, id});
+              core.info('Status: ' + data.status);
+              if (data.status === 'succeed') { core.setOutput('page_url', created.data.page_url || 'https://' + owner.toLowerCase() + '.github.io/' + repo + '/'); return; }
+              if (/fail|error|cancel|lost/.test(data.status)) throw new Error('Pages deployment ' + data.status);
+            }
+            throw new Error('Pages deployment did not finish in 10 minutes');
