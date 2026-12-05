@@ -7,9 +7,9 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',out=process.en
  const context=await browser.newContext({viewport:{width:1080,height:810},hasTouch:true,reducedMotion:'reduce',serviceWorkers:'block',acceptDownloads:true,permissions:['clipboard-read','clipboard-write']}),page=await context.newPage(),errors=[];page.setDefaultTimeout(60000);page.on('pageerror',e=>errors.push(e.message));const remote=await installRemote(context);
  await page.goto(base+'/?software=1');await page.waitForFunction(()=>!!window.FK?.friendsView&&FK.current()==='friends',{},{timeout:120000});await releaseAll(page,remote);
  const exit=page.getByRole('button',{name:'Nach draussen',exact:true}),den=[];
- // No door while the first letter waits: open it, put it aside, and the door appears for the journey.
+ // No door while the first letter waits: open it, put it aside (Escape), and the door appears for the journey.
  assert.equal(await exit.count(),0,'the waiting letter is the only way out of the den');
- await page.getByRole('button',{name:'Brief öffnen',exact:true}).click();const paper=await page.getByRole('button',{name:'Zum Freund gehen',exact:true}).boundingBox();await page.touchscreen.tap(540,paper.y/2);await page.waitForFunction(()=>document.querySelector('.ff-overlay').hidden);
+ await page.getByRole('button',{name:'Brief öffnen',exact:true}).click();await page.getByRole('button',{name:'Zum Freund gehen',exact:true}).waitFor();await page.keyboard.press('Escape');await page.waitForFunction(()=>document.querySelector('.ff-overlay').hidden);
  for(const [width,height]of [[1080,810],[390,844],[844,390]]){
   await page.setViewportSize({width,height});await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
   assert.match(await exit.locator('[data-hud="door"]').evaluate(n=>getComputedStyle(n).backgroundImage),/exit-symbol.webp/);

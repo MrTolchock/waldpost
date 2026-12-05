@@ -412,13 +412,9 @@
  .ff-map-invitation{position:absolute;right:-6px;bottom:-5px;width:28px;height:28px;padding:2px;background:#fff6db;border:1px solid #a5b16c;border-radius:50%}.ff-map-invitation>.utility-icon{width:100%;height:100%}
 .ff-map-courier{margin:14px auto 0;gap:12px;padding:7px 20px;font:700 17px var(--read)}
 .ff-map-courier .ff-map-friend{width:48px;height:66px}
-/* Fuchs' own pin: where he is now (not a button). A sage teardrop with his portrait, its tip on the spot, and a slow pulse there. */
+/* Fuchs' own spot: where he is now (not a button). One steady sage dot, drawn above every pin (no pulse since 5 Dec 2026). */
 .ff-map-here{position:absolute;width:0;height:0;z-index:3;pointer-events:none}
-.ff-map-here-pulse{position:absolute;left:-14px;top:-7px;width:28px;height:14px;border-radius:50%;background:#5f7a3a55;border:2px solid #5f7a3a;animation:ff-here 1.8s ease-out infinite}
-@keyframes ff-here{0%{scale:.6;opacity:1}100%{scale:2.2;opacity:0}}
-/* A steady dot under the pulse, so the spot is visible at every moment of the animation and over any pin. */
 .ff-map-here::before{content:'';position:absolute;left:-9px;top:-9px;width:18px;height:18px;box-sizing:border-box;border-radius:50%;background:#5f7a3a;border:3px solid #fff8e6;box-shadow:0 0 0 1.5px #3f5226,0 2px 5px #2e240f80}
-@media(prefers-reduced-motion:reduce){.ff-map-here-pulse{animation:none}}
 .ff-map-storybook .ff-map-home .ff-hud-art{width:50px;height:50px;position:absolute;inset:0;margin:auto}
 .ff-map-scroll .ff-map-storybook .ff-map-home .ff-hud-art{width:42px;height:42px}
 .ff-settings-screen{background:#f7f1e5;color:#4e422f}

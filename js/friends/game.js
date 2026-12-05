@@ -127,9 +127,9 @@ function map(){
     if(invited&&id!=='home')b.append(h('span',{class:'ff-map-invitation'},FK.hudArt.element('letter')));
     b.style.left=(pin.x*100)+'%';b.style.top=(pin.y*100)+'%';board.append(b);
   }
-  // The pulse alone marks the exact current position (in the den: at home).
+  // One steady dot above every pin marks the exact current position (in the den: at home).
   const here=area==='forest'?world.position:places.home,[hx,hy]=mapPoint(here.x,here.z);
-  const me=h('div',{class:'ff-map-here',role:'img','aria-label':'Hier ist Fuchs'},h('span',{class:'ff-map-here-pulse'}));
+  const me=h('div',{class:'ff-map-here',role:'img','aria-label':'Hier ist Fuchs'});
   me.style.left=(hx*100)+'%';me.style.top=(hy*100)+'%';board.append(me);
   // Keep picture-only 64 px pins separated on phones; the map pans sideways. It opens so that Fuchs and the
   // current destination are both in view; when they are too far apart for a narrow screen, the destination wins.
@@ -177,7 +177,9 @@ FK.screen('friends',{
     overlay.addEventListener('pointerdown',e=>{backdropTap=e.isPrimary&&e.button===0&&e.target===overlay&&['map','letter'].includes(panel)?{id:e.pointerId,x:e.clientX,y:e.clientY,panel}:null;});
     overlay.addEventListener('pointermove',e=>{if(backdropTap&&Math.hypot(e.clientX-backdropTap.x,e.clientY-backdropTap.y)>8)backdropTap=null;});
     overlay.addEventListener('pointercancel',()=>{backdropTap=null;});
-    overlay.addEventListener('pointerup',e=>{const tap=backdropTap;backdropTap=null;if(tap&&tap.id===e.pointerId&&tap.panel===panel&&e.target===overlay&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<=8){e.preventDefault();e.stopPropagation();close();}});
+    overlay.addEventListener('pointerup',e=>{const tap=backdropTap;backdropTap=null;if(tap&&tap.id===e.pointerId&&tap.panel===panel&&e.target===overlay&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<=8){e.preventDefault();e.stopPropagation();
+      // In the den, a tap anywhere around the opened letter also sets off: the letter leads out of the den (owner, 5 Dec 2026).
+      if(tap.panel==='letter'&&area==='den')go('forest');else close();}});
     doorScene=h('div',{class:'ff-den-door',html:doorSVG,'aria-hidden':'true'});
     denEnvelope=button('Brief öffnen','letter',()=>showLetter(false),'ff-den-envelope');
     fader=h('div',{class:'ff-fader','aria-hidden':'true'});
