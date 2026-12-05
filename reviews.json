@@ -33168,6 +33168,15 @@
       "at": "2026-12-05T20:24:56.496Z",
       "seen": true,
       "operation": "12bbd5cc-c1fe-40fc-bb5a-098d95c15997"
+    },
+    "stufe:treasure@b394f35f99d04487": {
+      "key": "stufe:treasure",
+      "revision": "b394f35f99d04487",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-05T20:25:40.750Z",
+      "seen": true,
+      "operation": "691a0050-e936-4aa3-bf04-a05f927288f6"
     }
   },
   "history": [
