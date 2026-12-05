@@ -33195,6 +33195,15 @@
       "at": "2026-12-05T20:26:17.107Z",
       "seen": true,
       "operation": "6e2ac3e4-4dea-42e7-8919-cf641b844d81"
+    },
+    "stufe:rocket@6294cee8ab7d9d44": {
+      "key": "stufe:rocket",
+      "revision": "6294cee8ab7d9d44",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-05T20:26:28.304Z",
+      "seen": true,
+      "operation": "c8c457b5-511b-4820-b834-772f4c7b66d2"
     }
   },
   "history": [
