@@ -90,16 +90,16 @@ function renderNav(){nav.replaceChildren();if(state.development||FK.playLog.deve
   if(!['sleeping','finished'].includes(state.mail().phase)){
     const {completed,limit}=state.mail().session;
     letterStatus=h('span',{class:'ff-letter-status',role:'status','aria-live':'polite',text:completed+'/'+limit,'data-compact':String((completed+'/'+limit).length>4),'aria-label':completed+' von '+limit+' Briefen geschafft'});
-    // While no Rätsel is released there is no letter to open yet (release review R-1).
-    const destination=state.mail().phase==='den-letter'
-      ? state.waiting()?null:button('Einladungsbrief öffnen','letter',()=>showLetter(false))
-      : button('Bildkarte','map',map);
+    // In the den the letter itself (through the mail flap) is the only way on; the toolbar needs no letter button.
+    const destination=state.mail().phase==='den-letter'&&area==='den'?null:button('Bildkarte','map',map);
     nav.append(letterStatus);if(destination)nav.append(destination);
   }
   nav.append(button('Einstellungen für Erwachsene','gear',()=>FK.ui.parentGate(settings)));
 }
 function renderHotspots(){if(panel)return;hotspots.replaceChildren();if(['sleeping','finished'].includes(state.mail().phase))return;
-  const ids=area==='forest'?Object.keys(places):['outside'];
+  // The den is left by opening the letter. The door appears only when Fuchs comes home in the middle of a journey
+  // (letters still open), or while no letter can come yet, so the forest stays reachable.
+  const ids=area==='forest'?Object.keys(places):state.mail().phase!=='den-letter'||state.waiting()?['outside']:[];
   for(const id of ids){const p=places[id],m=state.mail();if(id==='mailman'&&m.phase!=='to-mailman')continue;
     const b=button(area==='forest'?p.name:actionNames[id],area==='forest'?p.picture:actionPictures[id],()=>act(id),'ff-hotspot');b.dataset.place=id;
     b.classList.toggle('ff-invited',area==='forest'&&((m.phase==='to-friend'&&m.host===id)||(m.phase==='to-mailman'&&id==='mailman')||(m.phase==='return-home'&&id==='home')));hotspots.append(b);
@@ -188,7 +188,7 @@ FK.screen('friends',{
     FK.on('settings',event=>{if(event.key==='developerMode')renderNav();});
     // Released Rätsel can change while playing (review data loads or is withdrawn): keep the open letter playable.
     // While no Rätsel is released the den has no letter; it comes through the flap as soon as the review data arrives.
-    FK.on('puzzle-review-change',()=>{const held=letterHeld;state.retarget();letterHeld=state.waiting();syncMail();if(!panel)renderNav();if(held&&!letterHeld&&area==='den'&&!panel)say(letterArrived);});
+    FK.on('puzzle-review-change',()=>{const held=letterHeld;state.retarget();letterHeld=state.waiting();syncMail();if(!panel){renderNav();renderHotspots();}if(held&&!letterHeld&&area==='den'&&!panel)say(letterArrived);});
     audio=createAudio(()=>state.audioSettings(),()=>world?.soundscape);FK.friendsAudio=audio;
     world=createWorld(canvas,{position:()=>state.get().world,onPosition:(x,z,region)=>state.position(x,z,region),onMove:e=>state.record(e.event,e),onNear:()=>{},onAction:act,onAnimationEnd:()=>endSequence(false),onProject:items=>{positionDoor();const bar=menuArea();for(const p of items){const b=hotspots.querySelector(`[data-place="${p.id}"]`);if(b){b.hidden=!p.visible;b.style.left=p.x+'px';b.style.top=clearOfMenu(p.x,p.y,bar)+'px';}}}});
     FK.friendsView=()=>({...world.diagnostics,soundscape:world.soundscape});renderNav();renderHotspots();saveStatus();

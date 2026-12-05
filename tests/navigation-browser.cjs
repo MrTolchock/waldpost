@@ -11,10 +11,10 @@ const BASE=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
   await page.goto(BASE+'/?software=1&dev=1');await page.waitForFunction(()=>window.FK?.friendsView&&FK.current()==='friends',null,{timeout:120000});await releaseAll(page,remote);
   const current=()=>page.evaluate(()=>FK.current()),gameCount=await page.evaluate(()=>FK.friendsLibrary.catalogue().length);
   const appearance=button=>button.evaluate(n=>{const s=getComputedStyle(n),icon=n.querySelector('[data-hud="back"]'),i=icon&&getComputedStyle(icon);return {width:s.width,height:s.height,background:s.background,border:s.border,borderRadius:s.borderRadius,boxShadow:s.boxShadow,icon:i&&{width:i.width,height:i.height,image:i.backgroundImage,position:i.backgroundPosition,filter:i.filter}};});
-  const invitation=page.getByRole('button',{name:'Einladungsbrief öffnen',exact:true});
-  assert.equal(await invitation.locator('[data-hud="letter"]').count(),1);
-  const toolbarFrame=await appearance(invitation);
-  await invitation.click();
+  // The den has no toolbar letter and no door at the start: the letter through the flap is the way out.
+  assert.equal(await page.getByRole('button',{name:'Einladungsbrief öffnen',exact:true}).count(),0);assert.equal(await page.getByRole('button',{name:'Nach draussen',exact:true}).count(),0);
+  const toolbarFrame=await appearance(page.locator('.ff-nav').getByRole('button',{name:'Einstellungen für Erwachsene',exact:true}));
+  await page.getByRole('button',{name:'Brief öffnen',exact:true}).click();
   await page.getByRole('button',{name:'Zum Freund gehen',exact:true}).click();
   await page.getByRole('button',{name:'Bildkarte',exact:true}).click();await page.locator('.ff-map-storybook').waitFor();assert.equal(await page.locator('.ff-map-card .ff-card-top').count(),0);assert.equal(await page.locator('.ff-map [data-place]').evaluateAll(nodes=>nodes.every(n=>!n.textContent.trim()&&!n.hasAttribute('title')&&n.getAttribute('aria-label'))),true,'map has picture-only pins with accessible names');await page.keyboard.press('Escape');await page.waitForFunction(()=>document.querySelector('.ff-overlay').hidden);let reference;
   const checked=[];
