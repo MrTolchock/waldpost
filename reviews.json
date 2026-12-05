@@ -33213,6 +33213,15 @@
       "at": "2026-12-05T20:26:42.218Z",
       "seen": true,
       "operation": "f8a9adde-699f-41d4-8f35-4b64d82fcc1f"
+    },
+    "stufe:compare@00e000495a9cfb15": {
+      "key": "stufe:compare",
+      "revision": "00e000495a9cfb15",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-05T20:26:54.016Z",
+      "seen": true,
+      "operation": "90bbfb78-c6f8-4d77-af95-8b9085f09a2d"
     }
   },
   "history": [
