@@ -33240,6 +33240,15 @@
       "at": "2026-12-05T20:27:18.050Z",
       "seen": true,
       "operation": "3e1c8d6b-e08d-46f1-a56f-231831ad4f9e"
+    },
+    "stufe:mirror@d9e0772f5774220f": {
+      "key": "stufe:mirror",
+      "revision": "d9e0772f5774220f",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-05T20:27:27.197Z",
+      "seen": true,
+      "operation": "6421bc1c-4ddd-415d-b4e1-e7cb8f5906a5"
     }
   },
   "history": [
