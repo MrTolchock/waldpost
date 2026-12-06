@@ -33663,6 +33663,15 @@
       "at": "2026-12-06T06:58:01.114Z",
       "seen": true,
       "operation": "039e6d05-b97c-4032-afb5-28ec1cff7466"
+    },
+    "subtract/10-4@6df473098464a5d7": {
+      "key": "subtract/10-4",
+      "revision": "6df473098464a5d7",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-06T06:58:03.353Z",
+      "seen": true,
+      "operation": "0f0e390b-90da-4c48-9099-3404ad3c73c4"
     }
   },
   "history": [
