@@ -1,6 +1,6 @@
 /* «Wer spielt?» (owner request 6 Dec 2026): the start of the children's version. Three cards with just a name and a
-   picture: the child (a painted mushroom, not an animal, named on this device), Gast (a backpack) and Entwicklung (a magnifier; asks the
-   parent question first). Below them the installed and published versions of both copies, and one update button.
+   picture, one set of painted forest finds (owner choice 6 Dec 2026): the child (Ahornblatt, named on this device),
+   Gast (Tannenzapfen) and Entwicklung (Eichel; asks the parent question first). No animal: the fox is the game's character. Below them the installed and published versions of both copies, and one update button.
    Who is playing is kept in js/core/player.js. */
 (function(){
 'use strict';
@@ -80,9 +80,9 @@ FK.screen('players',{
   enter(){
     paper.replaceChildren(h('h1',{class:'pl-title',text:'Wer spielt?'}),
       h('div',{class:'pl-cards'},
-        card('child',P.label(),picture('forest-mushroom'),()=>pick('child'),'is-child'),
-        card('guest','Gast',picture('backpack'),()=>pick('guest')),
-        card('dev','Entwicklung',picture('magnifier'),()=>pick('dev'))),
+        card('child',P.label(),picture('maple-leaf'),()=>pick('child'),'is-child'),
+        card('guest','Gast',picture('pine-cone'),()=>pick('guest')),
+        card('dev','Entwicklung',picture('acorn'),()=>pick('dev'))),
       versionBox);
     drawVersions();check();
   },
