@@ -15,9 +15,15 @@ Since **10.0.0** Waldpost exists twice on the same site:
 
 `FK.CHANNEL` (`js/core/channel.js`) is `'main'` on every real host. The site deploy marks only the published development copy (`window.WALDPOST_DEV_SITE = true`, which sets `FK.DEV_SITE` and the `'dev'` channel). A local test server defaults to `'dev'`; use `?channel=main` to see the children's version locally.
 
-## Entwicklermodus
+## «Wer spielt?»
 
-**Einstellungen → Spielprotokoll und Entwicklermodus → Entwicklermodus** opens the development copy in the same app, after checking that it is published and reachable. Switching it off there returns to the children's version. It is never remembered: tapping the app icon always starts the children's version, and the development copy returns to the children's version by itself after **two minutes in the background** or in any fresh app session that did not enter it from Settings. Both copies share one origin, so they use separate storage keys and separate offline caches; the children's service worker neither answers nor deletes anything under `dev/`.
+Every fresh app start shows **«Wer spielt?»** (`js/friends/players.js`, `js/core/player.js`): three cards with only a picture and a name.
+
+- **The child** (the painted Fuchs, with the name typed once in **Einstellungen → Spieler** and kept only on this device; «Kind» until then): the children's version with the existing save and play log.
+- **Gast** (backpack): the children's version with its own save (`farbtupf.friends.guest.v1`, `farbtupf.puzzles.guest.v1`) and no play log. **Einstellungen → Spieler → Gast neu starten** clears only that save.
+- **Entwicklung** (magnifier): after the parent question, the development copy, once it is checked to be published and reachable. Its own save, no play log.
+
+Below the cards the screen shows the installed and published versions of both copies with one update button, so updates are done here. **Einstellungen → Spieler → Spieler wechseln** returns to the screen. The choice lasts one app session and is never remembered: the development copy returns to the children's version by itself after **two minutes in the background** or in any fresh app session that did not enter it from «Wer spielt?». A local test server shows the screen only with `?players=1`. Both copies share one origin, so they use separate storage keys and separate offline caches; the children's service worker neither answers nor deletes anything under `dev/`.
 
 ## Working on the development version
 

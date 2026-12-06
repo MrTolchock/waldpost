@@ -86,7 +86,7 @@ function go(next,restore=false){
   if(state.mail().phase==='finished'){showSessionEnd();return;}
   say(next==='den'?'Dein Zuhause. Schau, ob ein Brief für dich da ist.':state.mail().phase==='to-mailman'?'Der Briefträger ist ganz in deiner Nähe. Folge dem Pfeil.':'Folge dem Pfeil zum Freund auf deinem Brief. Tippe auf den Boden, um zu gehen.');
 }
-function renderNav(){nav.replaceChildren();if(state.development||FK.playLog.development())nav.append(h('strong',{class:'ff-dev',text:'ENTWICKLUNG '+FK.DEV_VERSION}));
+function renderNav(){nav.replaceChildren();if(state.development||FK.playLog.development())nav.append(h('strong',{class:'ff-dev',text:'ENTWICKLUNG '+FK.DEV_VERSION}));else if(FK.player?.guest())nav.append(h('strong',{class:'ff-dev ff-guest',text:'GAST'}));
   if(!['sleeping','finished'].includes(state.mail().phase)){
     const {completed,limit}=state.mail().session;
     letterStatus=h('span',{class:'ff-letter-status',role:'status','aria-live':'polite',text:completed+'/'+limit,'data-compact':String((completed+'/'+limit).length>4),'aria-label':completed+' von '+limit+' Briefen geschafft'});
@@ -185,7 +185,7 @@ FK.screen('friends',{
     fader=h('div',{class:'ff-fader','aria-hidden':'true'});
     root.append(canvas,doorScene,denEnvelope,hotspots,nav,nearButton,caption,fader,overlay,statusBar);
     let storage;try{storage=window.localStorage;}catch{storage={getItem(){throw new Error('storage blocked');},setItem(){throw new Error('storage blocked');},removeItem(){}};}
-    state=window.FriendsState.create({storage,content:C,puzzleHosts:()=>FK.friendsLibrary.catalogue().map(g=>g.host),eligible:host=>!FK.puzzleReview||FK.friendsLibrary.catalogue().some(g=>g.host===host&&FK.puzzleReview.ready(g.id)),development:FK.DEV_SITE===true||new URLSearchParams(location.search).get('dev')==='1',onStatus:()=>queueMicrotask(saveStatus),appVersion:()=>FK.VERSION,logContext:()=>({screen:FK.current(),viewport:{width:innerWidth,height:innerHeight},textCase:FK.text.mode()})});
+    state=window.FriendsState.create({storage,content:C,puzzleHosts:()=>FK.friendsLibrary.catalogue().map(g=>g.host),eligible:host=>!FK.puzzleReview||FK.friendsLibrary.catalogue().some(g=>g.host===host&&FK.puzzleReview.ready(g.id)),development:FK.DEV_SITE===true||new URLSearchParams(location.search).get('dev')==='1',namespace:FK.player?.namespace()||'',onStatus:()=>queueMicrotask(saveStatus),appVersion:()=>FK.VERSION,logContext:()=>({screen:FK.current(),viewport:{width:innerWidth,height:innerHeight},textCase:FK.text.mode()})});
     FK.friends=state;letterHeld=state.waiting();
     FK.on('settings',event=>{if(event.key==='developerMode')renderNav();});
     // Released Rätsel can change while playing (review data loads or is withdrawn): keep the open letter playable.

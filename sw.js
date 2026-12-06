@@ -3,7 +3,7 @@ const SCOPE=self.registration.scope;
 // The development copy lives inside the children's site (…/dev/). Each copy keeps its own cache, and the children's
 // worker leaves everything under dev/ alone: it neither answers those requests nor removes their cached files.
 const NESTED=new URL('dev/',SCOPE).href,DEV=/\/dev\/$/.test(new URL(SCOPE).pathname);
-const CACHE = 'farbtupf-v10.1-d10.1.2-waldpost'+(DEV?'-dev':'');
+const CACHE = 'farbtupf-v10.1-d10.1.3-waldpost'+(DEV?'-dev':'');
 const own=url=>url.startsWith(SCOPE)&&(DEV||!url.startsWith(NESTED));
 const INDEX=new URL('index.html',SCOPE).href;
 const ACTIVE_MARKER=new URL('.farbtupf-active-cache',SCOPE).href;
@@ -31,10 +31,12 @@ const ASSETS = [
   './assets/interface/exit-symbol.webp',
   './assets/interface/letter-paper.webp',
   './js/core/channel.js',
+  './js/core/player.js',
   './js/friends/released.js',
   './js/friends/review-repository.js',
   './js/ui/review-connection.js',
   './js/core/updates.js',
+  './css/players.css',
   './css/typography.css',
   './js/friends/puzzle-rounds.js',
   './js/friends/puzzle-implementation.js',
@@ -107,6 +109,7 @@ const ASSETS = [
   './js/friends/interface.js',
   './js/friends/hud-art.js',
   './js/friends/settings.js',
+  './js/friends/players.js',
   './assets/forest-friends/world-map.webp',
   './assets/forest-friends/den-v2.webp',
   './css/friends.css',

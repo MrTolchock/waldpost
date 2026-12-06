@@ -23,7 +23,7 @@
   const MARK = 'waldpost.dev-entered', IDLE = 2 * 60 * 1000;
   FK.devSite = {
     MARK, IDLE,
-    home(){ try { sessionStorage.removeItem(MARK); } catch { /* the address still leads home */ } location.replace(new URL('../', location.href).href); },
+    home(){ try { sessionStorage.removeItem(MARK); sessionStorage.removeItem('waldpost.player'); } catch { /* the address still leads home */ } location.replace(new URL('../', location.href).href); },
   };
   if (!devSite) return;
   let entered = null; try { entered = sessionStorage.getItem(MARK); } catch { /* no session storage: go home */ }

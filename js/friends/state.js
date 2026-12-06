@@ -5,7 +5,7 @@
   const clone=x=>JSON.parse(JSON.stringify(x));
   const SCHEMA=1;
   const Logging=typeof module!=='undefined'?require('./play-log.js'):root.PlayLog;
-  function create({storage,content,eligible=null,puzzleHosts=()=>root.FK?.friendsLibrary?.catalogue().map(g=>g.host)||Object.keys(content.hosts),development=false,namespace='',now=()=>Date.now(),random=Math.random,onStatus=()=>{},appVersion=()=>root.FK?.VERSION||'unknown',logContext=()=>({}),loggingEnabled=()=>!root.FK?.playLog?.development()}){
+  function create({storage,content,eligible=null,puzzleHosts=()=>root.FK?.friendsLibrary?.catalogue().map(g=>g.host)||Object.keys(content.hosts),development=false,namespace='',now=()=>Date.now(),random=Math.random,onStatus=()=>{},appVersion=()=>root.FK?.VERSION||'unknown',logContext=()=>({}),loggingEnabled=()=>root.FK?.playLog?.recording?root.FK.playLog.recording():!root.FK?.playLog?.development()}){
     const key='farbtupf.friends.'+(namespace?namespace+'.':development?'development.':'')+'v1', backup=key+'.backup', logKey=key+'.log';
     let state,blocked=false,readFailed=false,expected=null,error='';
     const uid=()=>now().toString(36)+'-'+random().toString(36).slice(2,12);

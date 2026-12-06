@@ -1,0 +1,93 @@
+/* «Wer spielt?» (owner request 6 Dec 2026): the start of the children's version. Three cards with just a name and a
+   picture: the child (the painted fox, named on this device), Gast (a backpack) and Entwicklung (a magnifier; asks the
+   parent question first). Below them the installed and published versions of both copies, and one update button.
+   Who is playing is kept in js/core/player.js. */
+(function(){
+'use strict';
+const FK=window.FK,h=FK.h,P=FK.player;
+let screenRoot,paper,versionBox,chosen=null,asked=false;
+const versionPattern=/FK\.VERSION = '([^']+)'[\s\S]*?FK\.DEV_VERSION = '([^']+)'/;
+const state={main:{installed:null,online:null},dev:{installed:null,online:null},offline:false,checking:false,message:''};
+function picture(id){const node=FK.visual.art(id,'pl-symbol');node.classList.add('pl-symbol');return node;}
+function card(id,name,art,onClick,cls=''){
+  const b=h('button',{type:'button',class:'pl-card '+cls,'data-player':id,onclick:onClick},art,h('b',{class:'pl-name',text:name}));
+  return b;
+}
+// Installed versions: this copy's own numbers, the other copy's from its offline cache (same origin, own cache name).
+async function installed(){
+  let names=[];try{names=await caches.keys();}catch{/* no cache access: unknown */}
+  const mainCache=names.map(n=>n.match(/^farbtupf-v([\d.]+)-d[\d.]+-waldpost$/)).find(Boolean),devCache=names.map(n=>n.match(/^farbtupf-v[\d.]+-d([\d.]+)-waldpost-dev$/)).find(Boolean);
+  state.main.installed=FK.DEV_SITE?(mainCache?.[1]||null):FK.VERSION;
+  state.dev.installed=FK.DEV_SITE?FK.DEV_VERSION:(devCache?.[1]||null);
+}
+async function published(path){
+  const res=await fetch(new URL(path,P.root()),{cache:'no-store'});if(!res.ok)throw new Error(res.status);
+  const m=(await res.text()).match(versionPattern);if(!m)throw new Error('no version');return {app:m[1],dev:m[2]};
+}
+async function check(){
+  state.checking=true;state.message='';drawVersions();await installed();
+  try{
+    const [main,dev]=await Promise.all([published('js/core/util.js'),published('dev/js/core/util.js').catch(()=>null)]);
+    state.main.online=main.app;state.dev.online=dev?.dev||null;state.offline=false;
+  }catch{state.offline=true;}
+  state.checking=false;drawVersions();
+}
+const newer=v=>!!(v.online&&v.installed&&v.online!==v.installed);
+// Updates both copies: this copy through its own update path, the other copy's service worker directly.
+async function update(){
+  asked=true;
+  if(state.offline||(!newer(state.main)&&!newer(state.dev))){check();return;}
+  state.message='Die neue Version wird geladen …';drawVersions();
+  const here=FK.DEV_SITE?state.dev:state.main,other=FK.DEV_SITE?'':'dev/';
+  try{
+    if(!FK.DEV_SITE&&newer(state.dev)||FK.DEV_SITE&&newer(state.main)){const reg=await navigator.serviceWorker?.getRegistration(new URL(other,P.root()).href);await reg?.update();}
+  }catch{/* the other copy updates when it is opened */}
+  if(newer(here))FK.updates?.check();else setTimeout(check,4000);
+}
+function versionRow(label,v){
+  const text=state.offline?'offline – nicht geprüft':state.checking&&!v.online?'wird geprüft …':!v.installed?(v.online?'online: '+v.online:'–'):newer(v)?'neu: '+v.online:'aktuell';
+  return h('div',{class:'pl-version'+(newer(v)?' is-new':'')},h('span',{class:'pl-version-label',text:label}),h('b',{text:v.installed||'–'}),h('span',{class:'pl-version-state',text}));
+}
+function drawVersions(){
+  if(!versionBox)return;
+  const busy=state.checking||['checking','downloading','reloading'].includes(FK.updates?.get().status);
+  const label=state.offline?'Nochmals prüfen':newer(state.main)||newer(state.dev)?'Jetzt aktualisieren':'Nach Updates suchen';
+  const button=FK.ui.btn({label,onClick:update});button.disabled=busy;
+  // The app's own update messages appear here only after the button was used.
+  const status=state.message||(asked&&['downloading','reloading','error','offline','current'].includes(FK.updates?.get().status)?FK.updates.get().message:'');
+  versionBox.replaceChildren(versionRow('Kinderversion',state.main),versionRow('Entwicklung',state.dev),button,h('p',{class:'pl-version-message',role:'status','aria-live':'polite',text:status}));
+}
+function pick(id){
+  if(id==='dev'){
+    const open=async()=>{
+      if(FK.DEV_SITE){P.choose('dev');done();return;}
+      const message=await FK.playLog.setDevelopment(true);if(message){state.message=message;drawVersions();}
+    };
+    if(FK.DEV_SITE)open();else FK.ui.parentGate(open);
+    return;
+  }
+  // In the development copy the child and the guest play the children's version.
+  if(FK.DEV_SITE){try{sessionStorage.removeItem(FK.devSite.MARK);}catch{}location.replace(new URL('?player='+id,P.root()).href);return;}
+  P.choose(id);done();
+}
+function done(){const resolve=chosen;chosen=null;resolve?.();}
+FK.screen('players',{
+  build(root){
+    screenRoot=root;root.classList.add('pl-screen');
+    paper=h('div',{class:'pl-paper'});versionBox=h('section',{class:'pl-versions','aria-label':'Versionen'});
+    root.append(paper);FK.on('updates',drawVersions);
+  },
+  enter(){
+    paper.replaceChildren(h('h1',{class:'pl-title',text:'Wer spielt?'}),
+      h('div',{class:'pl-cards'},
+        card('child',P.label(),FK.friendsArt.portrait('fox'),()=>pick('child'),'is-child'),
+        card('guest','Gast',picture('backpack'),()=>pick('guest')),
+        card('dev','Entwicklung',picture('magnifier'),()=>pick('dev'))),
+      versionBox);
+    drawVersions();check();
+  },
+  leave(){}
+});
+// Shows the screen and resolves once the child or a guest was chosen (Entwicklung leaves this page).
+P.ask=()=>new Promise(resolve=>{chosen=resolve;FK.go('players');});
+})();

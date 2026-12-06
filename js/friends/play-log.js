@@ -213,6 +213,8 @@
     // Development means the published development copy (…/dev/) or the older ?dev=1 route. It is never remembered:
     // the children's version always starts with recording on. A setting left by an earlier version is cleared.
     const development=()=>FK.DEV_SITE===true||new URLSearchParams(location.search).get('dev')==='1';
+    // Only the child's own play is recorded: never a guest (js/core/player.js) or the development copy.
+    const recording=()=>!development()&&(!FK.player||FK.player.records());
     if(FK.settings.get('developerMode')!==undefined)safe(()=>FK.settings.set('developerMode',undefined));
     // Opens the development copy next to this version (…/dev/), after checking that it is published and reachable.
     async function enterDevelopment(){
@@ -220,12 +222,12 @@
       try{const res=await fetch(new URL('index.html',target),{cache:'no-store'});if(!res.ok)return 'Die Entwicklerversion ist noch nicht veröffentlicht.';}
       catch{return 'Die Entwicklerversion braucht eine Internetverbindung.';}
       FK.friends?.flushLog();active?.stop('developer_mode');active=null;activeSession=null;
-      try{sessionStorage.setItem(FK.devSite?.MARK||'waldpost.dev-entered',String(Date.now()));}catch{return 'Die Entwicklerversion kann in diesem Browser nicht geöffnet werden.';}
+      try{sessionStorage.setItem(FK.devSite?.MARK||'waldpost.dev-entered',(FK.player?.FROM_SCREEN||'')+Date.now());}catch{return 'Die Entwicklerversion kann in diesem Browser nicht geöffnet werden.';}
       location.assign(target.href);return '';
     }
     function markTested(session){delete session.logRunId;session.logTested=true;FK.puzzleRounds.save(session);}
     FK.playLog={
-      development,
+      development,recording,
       // On: open the development copy. Off: back to the children's version. Resolves to a message when it cannot.
       async setDevelopment(value){
         FK.friends?.flushLog();
@@ -236,7 +238,7 @@
       },
       begin(session){safe(()=>{
         active?.stop();active=null;activeSession=null;if(!session||session.review||session.gallery||session.blocked)return;   // reviews and adult gallery rounds are not observed
-        if(development()){markTested(session);return;}
+        if(!recording()){markTested(session);return;}
         if(session.logTested)delete session.logRunId;
         activeSession=session;
         const C=FK.puzzleCatalogue,puzzle=C.puzzle(session.id);

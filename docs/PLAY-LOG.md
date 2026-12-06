@@ -1,6 +1,6 @@
 # Local gameplay log for AI analysis
 
-Open **Einstellungen → Spielprotokoll und Entwicklermodus → Protokoll für KI exportieren**. This downloads a JSON file for analysis in an AI tool of your choice. The game does not send gameplay records to GitHub or an AI service. The separate [editorial review ledger](REVIEW-STORAGE.md) still uses GitHub.
+Open **Einstellungen → Spielprotokoll → Protokoll für KI exportieren** (while the child is playing). This downloads a JSON file for analysis in an AI tool of your choice. The game does not send gameplay records to GitHub or an AI service. The separate [editorial review ledger](REVIEW-STORAGE.md) still uses GitHub.
 
 There is no manual **Spielstand sichern** control. The small automatic journey state retains the current letter, remaining parent allowance, shuffled order, unfinished questions and settings. It prevents a refresh from granting extra letters or discarding an interrupted task. Historical storage keys/data remain intact. This operational state is separate from the analysis log.
 
@@ -15,9 +15,9 @@ There is no manual **Spielstand sichern** control. The small automatic journey s
 
 Owner review previews never produce child puzzle observations. Developer mode adds no usage events or task definitions. Old log records remain readable but records without an attributable run/task do not enter new puzzle statistics; historical development records remain excluded from summaries. No child name, age, account, physical location, image or sound recording is collected.
 
-## Developer mode
+## Players
 
-**Einstellungen → Spielprotokoll und Entwicklermodus → Entwicklermodus** opens the separate development version ([children's and development version](CHANNELS.md)). It has its own save and records nothing, so the children's play log and journey stay exactly as they were. The switch is never remembered: the app always starts in the children's version, which records normally. A setting `developerMode` left by an earlier version is cleared.
+Only the child records. On **«Wer spielt?»** ([children's and development version](CHANNELS.md)) **Gast** plays the children's version with its own save and no play log, and **Entwicklung** opens the separate development version, which has its own save and records nothing. The children's play log and journey stay exactly as they were. The choice is never remembered: every fresh app start asks again. A setting `developerMode` left by an earlier version is cleared.
 
 The older `?dev=1` route still uses its isolated save/review namespaces and records no new events. Switching its checkbox off removes the URL flag and reloads the normal profile. No saved journey or editorial decision is deleted by changing modes.
 

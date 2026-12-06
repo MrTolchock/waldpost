@@ -45,8 +45,11 @@
   FK.reviewRepository?.start();
   setInterval(()=>{if(!document.hidden)FK.reviewRepository?.resume();},60000);
   const entry = new URLSearchParams(location.search).get('screen');
+  // «Wer spielt?» first (js/friends/players.js): the forest opens with the chosen player's save.
+  const choice = FK.player?.needsChoice() ? FK.player.ask() : Promise.resolve();
+  const shown = FK.player?.needsChoice() ? Promise.resolve() : null;
   let started = Promise.resolve();
-  started = import('./friends/game.js').catch(error => {
+  started = choice.then(() => import('./friends/game.js')).catch(error => {
     console.error(error);
     document.getElementById('screens').textContent = 'Der Wald konnte nicht geöffnet werden. Bitte lade die Seite neu.';
   });
@@ -55,6 +58,6 @@
   if(entry==='puzzle-review'||entry==='hub')started.then(()=>FK.puzzleReview.open());
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-    FK.updates.start(started);
+    FK.updates.start(shown || started);
   }
 })();
