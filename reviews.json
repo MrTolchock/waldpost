@@ -33546,6 +33546,51 @@
       "at": "2026-12-06T06:57:32.420Z",
       "seen": true,
       "operation": "46feb643-0d66-4de6-8835-e632f6b2c652"
+    },
+    "subtract/8-6@65024abebe9e4092": {
+      "key": "subtract/8-6",
+      "revision": "65024abebe9e4092",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-06T06:57:34.671Z",
+      "seen": true,
+      "operation": "dba0a07b-7a77-4890-a5c7-d09fffaaf9a7"
+    },
+    "subtract/8-7@b6edc31e7ee07634": {
+      "key": "subtract/8-7",
+      "revision": "b6edc31e7ee07634",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-06T06:57:36.338Z",
+      "seen": true,
+      "operation": "d9a846b0-3123-47d9-9fe4-1f6cd30612d6"
+    },
+    "subtract/9-1@874177826f5124f4": {
+      "key": "subtract/9-1",
+      "revision": "874177826f5124f4",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-06T06:57:38.922Z",
+      "seen": true,
+      "operation": "2f74587f-901d-41b3-834b-6ddc3d802e6c"
+    },
+    "subtract/9-2@2786ed7625209d56": {
+      "key": "subtract/9-2",
+      "revision": "2786ed7625209d56",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-06T06:57:42.203Z",
+      "seen": true,
+      "operation": "9883027a-e0ab-4cd5-8d42-66b0d919c0e0"
+    },
+    "subtract/9-3@d9f37b2dc5b9b717": {
+      "key": "subtract/9-3",
+      "revision": "d9f37b2dc5b9b717",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-06T06:57:44.252Z",
+      "seen": true,
+      "operation": "71d63fde-1541-4d27-9f94-abac81896a28"
     }
   },
   "history": [
