@@ -33312,6 +33312,15 @@
       "at": "2026-12-06T06:55:41.980Z",
       "seen": true,
       "operation": "98e18670-1d18-4d4c-98d5-85a682c6abbb"
+    },
+    "subtract/2-1@1a7bcaf210fc9474": {
+      "key": "subtract/2-1",
+      "revision": "1a7bcaf210fc9474",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-06T06:56:27.630Z",
+      "seen": true,
+      "operation": "7990ff90-6596-445b-8edd-9e7738b8819d"
     }
   },
   "history": [
