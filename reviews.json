@@ -33303,6 +33303,15 @@
       "at": "2026-12-05T20:28:32.494Z",
       "seen": true,
       "operation": "038a5ab3-a22e-4957-b45c-536ab913bfe8"
+    },
+    "stufe:subtract@b4cb7ddb31d72a51": {
+      "key": "stufe:subtract",
+      "revision": "b4cb7ddb31d72a51",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-06T06:55:41.980Z",
+      "seen": true,
+      "operation": "98e18670-1d18-4d4c-98d5-85a682c6abbb"
     }
   },
   "history": [
