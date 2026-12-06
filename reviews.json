@@ -33708,6 +33708,24 @@
       "at": "2026-12-06T06:58:11.935Z",
       "seen": true,
       "operation": "9fd809a0-3de1-4a6f-911d-da3283f6a776"
+    },
+    "subtract/10-9@207fc3b5f7023357": {
+      "key": "subtract/10-9",
+      "revision": "207fc3b5f7023357",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-06T10:20:57.183Z",
+      "seen": true,
+      "operation": "9a3d16f6-6f75-4359-9197-82b7bc9d65e2"
+    },
+    "puzzle:subtract@77af942ffce3ae03": {
+      "key": "puzzle:subtract",
+      "revision": "77af942ffce3ae03",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-06T10:21:00.366Z",
+      "seen": true,
+      "operation": "24459fb9-e2cc-4f5e-8235-e1369ba1ee16"
     }
   },
   "history": [
