@@ -300,3 +300,7 @@ The adult Rätsel-Prüfung gains a **Waldpost-Stufe** box on each Rätsel page, 
 ## Mengen abziehen (Entwicklung 10.1.1, 5 Dec 2026)
 
 Fisch gets a third Rätsel, **Mengen abziehen** («Wie viele Fische bleiben?»), 45 Aufgaben from 2 − 1 to 10 − 9. The owner chose variant B of the Heute/Vorschlag comparison (tablet, phone, 320 px phone; first, most, fewest, wrong and right states): one group of fish in the frame of «Mengen addieren», in rows of five; fish that swim away are crossed out with a sepia diagonal stroke and slightly faded; the equation stands below; three ascending number cards. It uses the shared renderer pieces, feedback and celebration, the Fisch habitat and the canonical fish picture. Its CSS rules are separate (`[data-game=subtract]`, `.puzzle-subtraction`), so every existing Aufgabe and Rätsel revision is identical before and after (checked across all 627 Aufgaben and 16 Rätsel). The new Rätsel starts unreviewed, with Waldpost-Stufen 1.2 (from up to 5 fish) and 1.3 (from 6–10), and is not in the children's version until it is reviewed and released.
+
+## Waldpost-Stufe without confirmation (Entwicklung 10.1.2, 6 Dec 2026)
+
+On the owner's request the Waldpost-Stufe box in the Rätsel-Prüfung keeps the range, subject, rule and counts but loses its status line, note field and the buttons «Stufe bestätigen» / «Stufe passt nicht»; the Rätsel cards show only the range («Stufe 1.2–1.3»). Adult-only change; child screens and every puzzle fingerprint are unchanged.

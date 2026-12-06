@@ -21,7 +21,7 @@ Only puzzles whose current iterations are **all approved and confirmed on GitHub
 
 ## Waldpost-Stufe
 
-Every Rätsel page in the Rätsel-Prüfung has a **Waldpost-Stufe** section: the level range (1.1–3.4, memory in Merkstufen), the subject, the written rule and how many Aufgaben each Stufe has. Each Aufgabe in the list shows its Stufe. Confirm with **Stufe bestätigen**, or use **Stufe passt nicht** with a note. This is one decision per Rätsel (key `stufe:<id>`), synced to the GitHub ledger like the others. It is separate from the Aufgaben approvals: a changed rule or level reopens only this decision, and the Aufgaben keep their approvals and the Rätsel its release. Levels do not change play yet. See [Waldpost-Stufen](../design/LEVELS.md).
+Every Rätsel page in the Rätsel-Prüfung has a **Waldpost-Stufe** section: the level range (1.1–3.4, memory in Merkstufen), the subject, the written rule and how many Aufgaben each Stufe has. Each Aufgabe in the list shows its Stufe. Since 6 Dec 2026 (owner request) this is information only: the level follows the written rule and needs no separate confirmation. The earlier level decisions (key `stufe:<id>`) stay in the GitHub ledger as history. Levels never affect the Aufgaben approvals or the release, and do not change play yet. See [Waldpost-Stufen](../design/LEVELS.md).
 
 ## Save, restore and revisit
 

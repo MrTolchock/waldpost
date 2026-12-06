@@ -46,22 +46,16 @@
   }
   function message(){return h('p',{class:'review-notice',role:'status','aria-live':'polite',text:V.error||notice,hidden:!(V.error||notice)});}
   const releasedPuzzles=()=>FK.friendsLibrary.catalogue().filter(g=>V.ready(g.id)).map(g=>g.id);
-  /* Waldpost-Stufen (design/LEVELS.md): one level decision per Rätsel, separate from the Aufgaben approvals. */
-  const levelText=st=>st.status==='approved'?'Stufe bestätigt':st.status==='improve'?'Stufe ändern':st.stale?'Stufe geändert · neu prüfen':'Stufe offen';
-  function levelLine(id){const L=FK.puzzleLevels;if(!L?.has(id))return null;const st=V.levelStatus(id);return h('small',{class:'review-level-line','data-level-status':st.status,text:L.range(id).text+' · '+levelText(st)});}
+  /* Waldpost-Stufen (design/LEVELS.md): set by the written rule of each Rätsel, shown for information only.
+     Since 6 Dec 2026 (owner request) levels need no separate confirmation; earlier «stufe:» decisions stay in the ledger. */
+  function levelLine(id){const L=FK.puzzleLevels;if(!L?.has(id))return null;return h('small',{class:'review-level-line',text:L.range(id).text});}
   function levelSection(id){
-    const L=FK.puzzleLevels;if(!L?.has(id))return null;const st=V.levelStatus(id),r=L.range(id);
-    const why=h('textarea',{'aria-label':'Welche Stufe passt?',maxlength:4000,rows:2,placeholder:'Welche Stufe passt besser, und warum?'});
-    const confirm=btn('Stufe bestätigen',()=>{notice=V.decideLevel(id,'approved')?'Stufe von «'+C.puzzle(id).title+'» bestätigt.':(V.error||'Bestätigen fehlgeschlagen.');draw();});
-    confirm.disabled=st.status==='approved';
-    const change=btn('Stufe passt nicht',()=>{notice=V.decideLevel(id,'improve',why.value)?'Hinweis zur Stufe gespeichert.':(V.error||'Speichern fehlgeschlagen.');draw();});
-    return h('section',{class:'review-level','data-level-status':st.status},h('h3',{text:'Waldpost-Stufe'}),
+    const L=FK.puzzleLevels;if(!L?.has(id))return null;const r=L.range(id);
+    return h('section',{class:'review-level'},h('h3',{text:'Waldpost-Stufe'}),
       h('p',{},h('b',{text:r.text}),' · '+L.SUBJECTS[L.subject(id)]),
       h('p',{text:'Regel: '+L.rule(id)}),
       h('p',{text:L.distribution(id).map(([l,n])=>(l.startsWith('M')?L.step(l).label:'Stufe '+l)+': '+n+' Aufgaben').join(' · ')}),
-      h('p',{class:'review-status '+(st.status==='approved'?'approved':'pending'),text:levelText(st)+(st.decision?.note&&st.status!=='approved'?' · '+st.decision.note:'')}),
-      h('p',{class:'review-flow-help',text:'Die Stufe wird einmal je Rätsel bestätigt, getrennt von den Aufgaben. Ändert sich eine Stufe, muss sie neu bestätigt werden; die Freigaben der Aufgaben bleiben. Die Stufe verändert das Spiel noch nicht.'}),
-      h('label',{},'Hinweis zur Stufe (für «Stufe passt nicht»)',why),h('div',{class:'review-start'},confirm,change));
+      h('p',{class:'review-flow-help',text:'Die Stufe ergibt sich aus der Regel und braucht keine eigene Bestätigung. Sie verändert das Spiel noch nicht.'}));
   }
   function draw(){
     const games=FK.friendsLibrary.catalogue().sort((a,b)=>a.title.localeCompare(b.title,'de-CH'));

@@ -50,7 +50,7 @@ Each friend keeps its subject. Its Rätsel become the stages of that path, so th
 1. **Curriculum anchor:** each Rätsel's Lehrplan reference and the usual grade for it.
 2. **Written rule from the Aufgabe's features:** for example number range, crossing ten, syllables, word length, things per row, rocks on the route. The rule is code in [`js/friends/puzzle-levels.js`](../js/friends/puzzle-levels.js) and is shown to the reviewer word for word.
 3. **Calibration from play logs:** [`tools/level-report.cjs`](../tools/level-report.cjs) produces suggestions only.
-4. **The owner confirms.** Nothing changes automatically.
+4. **Claude sets the level by the rule** (since 6 Dec 2026, no separate confirmation). Play-log suggestions are applied by changing the rule, never automatically in the game.
 
 First estimates (all current content lies in 1.1–1.4):
 
@@ -76,15 +76,17 @@ First estimates (all current content lies in 1.1–1.4):
 
 The [puzzle catalogue](../docs/PUZZLE-CATALOGUE.md) shows each Rätsel's range, and every Rätsel page lists the level of each Aufgabe.
 
-## Review of levels (owner decision 2)
+## Review of levels (owner decision 2, changed on 6 Dec 2026)
 
-A level change needs a new review. The owner checks every Rätsel's levels once.
+**Since 6 Dec 2026 levels are set without a separate confirmation.** The owner asked that Claude set the Waldpost-Stufe itself from now on. New and changed Rätsel get their level from the written rule in `js/friends/puzzle-levels.js`; the Rätsel-Prüfung shows the range, rule and counts for information only. The play-log report can still suggest corrections, which are made in the rule.
+
+Until then (5 Dec 2026) the owner confirmed every Rätsel's levels once; those 16 decisions stay in the ledger as history. The original arrangement was:
 
 - Each Rätsel has **one level decision**, key `stufe:<id>`, in the same review ledger on GitHub. Its revision covers the scale version, the subject, the written rule and the level of every Aufgabe.
 - Any change to a rule or to one Aufgabe's level reopens that decision.
 - The decision is **separate from the Aufgaben approvals**. A level change does not reopen the 627 Aufgaben approvals, does not change the Rätsel revision and does not affect the children's release list.
 - In the Rätsel-Prüfung, every Rätsel card shows its range and «Stufe offen / bestätigt». The Rätsel page has a **Waldpost-Stufe** section with the rule, the count per Stufe and «Stufe bestätigen» / «Stufe passt nicht» (with a note). Each Aufgabe in the list shows its Stufe.
-- Levels do not change play until phase 3. From then on, only confirmed levels steer letters.
+- Levels do not change play until phase 3. From then on, the levels as set by the rules steer letters.
 
 ## Per child: active, resting, library
 
