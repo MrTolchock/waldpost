@@ -2,7 +2,7 @@
    exact released revision. Do not edit by hand. The dev channel ignores this file and reviews live. */
 window.FK = window.FK || {};
 FK.RELEASED = {
- "source": "puzzle-review-data@4fad867360d1",
+ "source": "puzzle-review-data@e022c5fdec75",
  "puzzles": {
   "friends-bird": "d8b12b6807cb07e8",
   "friends-beaver": "cfa6d5d99674b9b9",
@@ -16,6 +16,7 @@ FK.RELEASED = {
   "robot": "93279497ba7e00c5",
   "treasure": "c36e0a7d7472acff",
   "neighbours": "3cbd66f07d77e866",
+  "subtract": "77af942ffce3ae03",
   "compare": "8062ddf5f525d1f7",
   "mirror": "3c9c002db7efd6c9",
   "vowels": "21984abd0791b20f",
