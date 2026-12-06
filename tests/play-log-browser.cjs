@@ -52,6 +52,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
  // A guest: own save, no play log, the child's journey and log untouched.
  await page.locator('[data-player=guest]').click();await ready();
  assert.deepEqual(await page.evaluate(()=>({player:FK.player.id(),key:FK.friends.key,recording:FK.friends.exportLog().recording.enabled,marker:document.querySelector('.ff-guest')?.textContent})),{player:'guest',key:'farbtupf.friends.guest.v1',recording:false,marker:'GAST'});
+ assert.deepEqual(await page.evaluate(()=>({area:FK.friendsView().area,map:[...document.querySelectorAll('.screen:not([hidden]) .ff-nav button')].some(b=>b.getAttribute('aria-label')==='Bildkarte')})),{area:'den',map:false},'the den has no map, for every player');
  await page.evaluate(()=>{FK.friends.openLetter();FK.friends.start(FK.friends.mail().host);});
  assert.equal(await page.evaluate(()=>localStorage.getItem('farbtupf.friends.guest.v1.log')),null,'a guest never writes a play log');assert.ok(await page.evaluate(()=>localStorage.getItem('farbtupf.friends.guest.v1')),'a guest has its own save');
  await page.reload();await ready();assert.equal(await page.evaluate(()=>FK.player.id()),'guest','a reload in the same session keeps the guest');

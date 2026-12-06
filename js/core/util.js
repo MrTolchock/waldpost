@@ -9,7 +9,7 @@
   // children's version plus a build number, 10.1.0, 10.1.1, … Bumped with every change pushed to dev
   // (node tools/dev-version.cjs patch), shown in the ENTWICKLUNG marker and part of the offline cache name, so
   // installed copies update. A release (node tools/dev-version.cjs release) makes main 10.2 and dev 10.2.0.
-  FK.DEV_VERSION = '10.2.0';
+  FK.DEV_VERSION = '10.2.1';
   FK.TAU = Math.PI * 2;
   FK.$ = (sel, root) => (root || document).querySelector(sel);
   FK.$$ = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));

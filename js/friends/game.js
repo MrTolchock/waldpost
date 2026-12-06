@@ -90,8 +90,8 @@ function renderNav(){nav.replaceChildren();if(state.development||FK.playLog.deve
   if(!['sleeping','finished'].includes(state.mail().phase)){
     const {completed,limit}=state.mail().session;
     letterStatus=h('span',{class:'ff-letter-status',role:'status','aria-live':'polite',text:completed+'/'+limit,'data-compact':String((completed+'/'+limit).length>4),'aria-label':completed+' von '+limit+' Briefen geschafft'});
-    // In the den the letter itself (through the mail flap) is the only way on; the toolbar needs no letter button.
-    const destination=state.mail().phase==='den-letter'&&area==='den'?null:button('Bildkarte','map',map);
+    // The map is for the forest only (owner request 6 Dec 2026): in the den, for every player, the toolbar has no map.
+    const destination=area==='den'?null:button('Bildkarte','map',map);
     nav.append(letterStatus);if(destination)nav.append(destination);
   }
   nav.append(button('Einstellungen für Erwachsene','gear',()=>FK.ui.parentGate(settings)));
