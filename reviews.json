@@ -33591,6 +33591,24 @@
       "at": "2026-12-06T06:57:44.252Z",
       "seen": true,
       "operation": "71d63fde-1541-4d27-9f94-abac81896a28"
+    },
+    "subtract/9-4@a3009fbee1b70512": {
+      "key": "subtract/9-4",
+      "revision": "a3009fbee1b70512",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-06T06:57:46.455Z",
+      "seen": true,
+      "operation": "f449731f-c5e7-46f2-8d8d-da6c027a6392"
+    },
+    "subtract/9-5@baf67ce1969c5dd3": {
+      "key": "subtract/9-5",
+      "revision": "baf67ce1969c5dd3",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-06T06:57:48.336Z",
+      "seen": true,
+      "operation": "b8df9eb4-8469-469c-b6a9-fade76d8cef5"
     }
   },
   "history": [
