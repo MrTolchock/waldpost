@@ -1,5 +1,5 @@
 /* «Wer spielt?» (owner request 6 Dec 2026): the start of the children's version. Three cards with just a name and a
-   picture: the child (the painted fox, named on this device), Gast (a backpack) and Entwicklung (a magnifier; asks the
+   picture: the child (a painted mushroom, not an animal, named on this device), Gast (a backpack) and Entwicklung (a magnifier; asks the
    parent question first). Below them the installed and published versions of both copies, and one update button.
    Who is playing is kept in js/core/player.js. */
 (function(){
@@ -80,7 +80,7 @@ FK.screen('players',{
   enter(){
     paper.replaceChildren(h('h1',{class:'pl-title',text:'Wer spielt?'}),
       h('div',{class:'pl-cards'},
-        card('child',P.label(),FK.friendsArt.portrait('fox'),()=>pick('child'),'is-child'),
+        card('child',P.label(),picture('forest-mushroom'),()=>pick('child'),'is-child'),
         card('guest','Gast',picture('backpack'),()=>pick('guest')),
         card('dev','Entwicklung',picture('magnifier'),()=>pick('dev'))),
       versionBox);

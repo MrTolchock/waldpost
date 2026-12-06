@@ -19,7 +19,7 @@ Since **10.0.0** Waldpost exists twice on the same site:
 
 Every fresh app start shows **«Wer spielt?»** (`js/friends/players.js`, `js/core/player.js`): three cards with only a picture and a name.
 
-- **The child** (the painted Fuchs, with the name typed once in **Einstellungen → Spieler** and kept only on this device; «Kind» until then): the children's version with the existing save and play log.
+- **The child** (a painted Pilz: the fox is the game's own character, so no player card uses an animal; with the name typed once in **Einstellungen → Spieler** and kept only on this device; «Kind» until then): the children's version with the existing save and play log.
 - **Gast** (backpack): the children's version with its own save (`farbtupf.friends.guest.v1`, `farbtupf.puzzles.guest.v1`) and no play log. **Einstellungen → Spieler → Gast neu starten** clears only that save.
 - **Entwicklung** (magnifier): after the parent question, the development copy, once it is checked to be published and reachable. Its own save, no play log.
 

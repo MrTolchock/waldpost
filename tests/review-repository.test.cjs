@@ -99,6 +99,16 @@ test('an expired editing token does not stop public review restoration',async()=
  const ledger=server.ledger;ledger.entries['add/0@r-add/0']={...ledger.entries['add/0@r-add/0'],status:'improve',operation:'other-device'};server.ledger=ledger;server.denyAuth=true;
  await a.repo.refresh();assert.equal(a.data.decisions['add/0'].status,'improve');assert.equal(a.repo.state.connected,false);assert.equal(a.session.size,0);assert.equal(a.repo.state.phase,'saved');a.repo.stop();
 });
+test('a single refused request keeps a valid editing token; only GitHub rejecting the token itself ends the connection',async()=>{
+ const server=remoteServer(),a=client(server);await a.repo.start();await a.repo.connect('test-review-token');server.refuseWrite=1;a.decide('add/0','improve');await a.repo.refresh();
+ assert.equal(a.repo.state.connected,true);assert.equal(a.session.get('farbtupf.github-review-session.v1'),'test-review-token');assert.equal(a.repo.state.pending,1);assert.match(a.repo.state.message,/Verbindung bleibt/);
+ await a.repo.refresh();assert.equal(a.repo.state.pending,0);assert.equal(server.ledger.entries['add/0@r-add/0'].status,'improve');a.repo.stop();
+});
+test('a stored editing token reconnects a new app session without asking again',async()=>{
+ const server=remoteServer(),a=client(server);await a.repo.start();await a.repo.connect('test-review-token');a.repo.stop();
+ const storage=a.session,data=a.data,repo=R.create({vault:{read:()=>data,write:()=>true},catalogue,fetch:server.fetch,tokenStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},debounce:60000});
+ await repo.start();assert.equal(repo.state.connected,true);assert.equal(repo.state.phase,'saved');repo.stop();
+});
 test('automatic saves batch quick decisions without making a commit for every tap',async()=>{
  const server=remoteServer(),a=client(server,null,{debounce:1,minWriteGap:80});await a.repo.start();await a.repo.connect('test-review-token');a.decide('add/0','approved');await a.repo.refresh();
  a.decide('add/1','improve');a.repo.schedule();a.decide('add/2','approved');a.repo.schedule();await new Promise(resolve=>setTimeout(resolve,10));assert.equal(server.writes.length,1);

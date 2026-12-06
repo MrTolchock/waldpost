@@ -138,6 +138,12 @@
     }
     function headers(auth=false){return {Accept:'application/vnd.github+json',...(auth?{Authorization:'Bearer '+token}:{}),'X-GitHub-Api-Version':'2022-11-28'};}
     function forgetToken(){token='';try{tokenStorage?.removeItem(tokenKey);}catch{}}
+    // A single 401/403 is not proof that the token is gone: GitHub also refuses single requests (secondary limits,
+    // a short outage of its token service, a branch rule). Only its own account check answering 401 ends the connection.
+    async function tokenRejected(){
+      try{const response=await request('https://api.github.com/user',{headers:headers(true),cache:'no-store',credentials:'omit'});return response.status===401;}
+      catch{return false;}
+    }
     async function json(response){
       if(!response.ok){
         const detail=await response.json().catch(()=>({}));
@@ -176,17 +182,17 @@
       if(stopped)return false;
       if(busy){await busy;if(write&&token&&pendingCount())return run(true);return true;}
       busy=(async()=>{
-        let lostConnection=false;
+        let lostConnection=false,held=false;
         try{
           initialise();publish('loading',write?'Änderungen werden auf GitHub gespeichert.':'Prüfung wird von GitHub geladen.');
           for(let attempt=0;attempt<3;attempt++){
             let remote;
             try{remote=await load(!!token);}catch(error){
-              if(token&&(error.status===401||error.status===403)){forgetToken();lostConnection=true;remote=await load(false);}else throw error;
+              if(token&&(error.status===401||error.status===403)){if(await tokenRejected()){forgetToken();lostConnection=true;}else held=true;remote=await load(false);}else throw error;
             }
             apply(remote.ledger);lastPull=Date.now();
             const pending=clone(meta(read()).pending),result=merge(remote.ledger,pending,read().deletedNotes||[]);
-            if(!write||!token||!pendingCount())break;
+            if(!write||!token||held||!pendingCount())break;
             if(same(result.ledger,remote.ledger))break;
             lastWrite=Date.now();
             const response=await request(fileURL,{method:'PUT',headers:{...headers(true),'Content-Type':'application/json'},credentials:'omit',body:JSON.stringify({message:'Update puzzle review decisions',branch:config.branch,sha:remote.sha,content:encode(result.ledger)})});
@@ -195,11 +201,18 @@
             break; // Any edit made during this request already has its own durable, throttled schedule.
           }
           const count=pendingCount(),conflicts=state.conflicts;
-          if(Object.keys(conflicts).length)publish('conflict','Änderungen auf einem anderen Gerät gefunden. Bitte die Entscheidung auswählen.',{conflicts});
+          if(held)publish('error','GitHub hat die Anfrage gerade abgelehnt. Die Verbindung bleibt bestehen; Änderungen werden beim nächsten Synchronisieren übertragen.');
+          else if(Object.keys(conflicts).length)publish('conflict','Änderungen auf einem anderen Gerät gefunden. Bitte die Entscheidung auswählen.',{conflicts});
           else if(count)publish('pending',token?'Weitere Änderungen warten auf GitHub.':'Nur lokal gesichert. Zum Speichern auf GitHub verbinden.');
           else publish('saved',lostConnection?'Prüfung geladen. GitHub zum Bearbeiten erneut verbinden.':'Auf GitHub gespeichert. Auf anderen Geräten wieder verfügbar.',{conflicts:{}});
           return true;
-        }catch(error){if(error.status===401||error.status===403)forgetToken();publish('error',error instanceof TypeError?'GitHub ist nicht erreichbar. Änderungen bleiben lokal gesichert und werden später übertragen.':error.message||'GitHub ist nicht erreichbar. Die lokale Sicherung bleibt erhalten.');return false;}
+        }catch(error){
+          if(token&&(error.status===401||error.status===403)){
+            if(await tokenRejected()){forgetToken();publish('error','GitHub kennt diesen Zugriffstoken nicht mehr. Bitte einen neuen Token verbinden. Änderungen bleiben lokal gesichert.');}
+            else publish('error','GitHub hat die Anfrage gerade abgelehnt. Die Verbindung bleibt bestehen; Änderungen werden beim nächsten Synchronisieren übertragen.');
+            return false;
+          }
+          publish('error',error instanceof TypeError?'GitHub ist nicht erreichbar. Änderungen bleiben lokal gesichert und werden später übertragen.':error.message||'GitHub ist nicht erreichbar. Die lokale Sicherung bleibt erhalten.');return false;}
       })();
       try{return await busy;}finally{busy=null;}
     }

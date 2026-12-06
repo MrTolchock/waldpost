@@ -154,7 +154,9 @@
   }
   FK.puzzleReview={levelStatus,decideLevel,levelKey,key,status,seen,progress,feedback,deleteFeedback,ready,released,decide,comment,approveAll,exportData,importData,open,openGallery,gallerySession,play,preview,start,previewSession,visit,sessionDecision,finishSession,get authorized(){return authorized;},get error(){return error;}};
   if(FK.CHANNEL!=='main'&&FK.ReviewRepository&&window.fetch&&window.document&&new URLSearchParams(location.search).get('dev')!=='1'){
-    let tokenStorage;try{tokenStorage=window.sessionStorage;}catch{/* A temporary connection still works. */}
+    // The editing token stays on this device until «GitHub trennen» (it used to last one browser session only, so the
+    // connection broke whenever iOS ended the app). A token from that older session storage is carried over once.
+    let tokenStorage;try{tokenStorage=window.localStorage;const key='farbtupf.github-review-session.v1',old=sessionStorage.getItem(key);if(old&&!tokenStorage.getItem(key))tokenStorage.setItem(key,old);sessionStorage.removeItem(key);}catch{/* A temporary connection still works. */}
     FK.reviewRepository=FK.ReviewRepository.create({
       vault:{read:()=>data,write:next=>valid(next)&&persist(next,true)},
       catalogue:{games:()=>FK.friendsLibrary.catalogue(),iterations:C.iterations,puzzleRevision:C.puzzleRevision,iterationRevision:C.iterationRevision,revisions:(id,it)=>it?C.iterationRevisions(id,it):C.puzzleRevisions(id),levelRevision:id=>FK.puzzleLevels?.revision(id)||null},
