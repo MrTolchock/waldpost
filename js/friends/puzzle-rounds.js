@@ -144,22 +144,64 @@
   }
   // Separate from historical save keys and the transactional FriendsState records.
   const key='farbtupf.puzzles.'+(FK.DEV_SITE===true||new URLSearchParams(location.search).get('dev')==='1'?'development.':FK.player?.guest()?'guest.':'')+'v1';
-  let sessions={},previous={},legacy={};try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&saved.version===1){sessions=saved.sessions||{};previous=saved.previous||{};legacy=saved.legacy||{};}}catch{}
+  let sessions={},previous={},legacy={},growth={},missed={};try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&saved.version===1){sessions=saved.sessions||{};previous=saved.previous||{};legacy=saved.legacy||{};growth=saved.growth||{};missed=saved.missed||{};}}catch{}
+  const store=()=>localStorage.setItem(key,JSON.stringify({version:1,sessions,previous,legacy,growth,missed}));
   const valid=(s,id)=>s&&s.id===id&&Number.isInteger(s.seed)&&s.seed>=0&&s.seed<=0xffffffff&&Number.isInteger(s.round)&&s.round>=0&&s.round<=5&&typeof s.solved==='boolean'&&s.work&&typeof s.work==='object'&&!Array.isArray(s.work);
-  function save(session){if(session.review||session.gallery||!valid(session,session.id)||!instructions[session.id])return false;sessions[session.id]=JSON.parse(JSON.stringify(session));try{localStorage.setItem(key,JSON.stringify({version:1,sessions,previous,legacy}));}catch{FK.friends?.record('storage_error',{scope:'puzzle_round',puzzleId:session.id});return false;}return true;}
+  function save(session){if(session.review||session.gallery||!valid(session,session.id)||!instructions[session.id])return false;grow(session);sessions[session.id]=JSON.parse(JSON.stringify(session));try{store();}catch{FK.friends?.record('storage_error',{scope:'puzzle_round',puzzleId:session.id});return false;}return true;}
   function start(id){
     const old=sessions[id],catalogue=FK.puzzleCatalogue;
     if(valid(old,id)&&(!catalogue||old.questions&&catalogue.acceptsRevision(id,null,old.catalogueRevision)&&catalogue.matchesSession(old)))return JSON.parse(JSON.stringify(old));
     // Keep earlier snapshots verbatim; changed content starts a separately reviewed round.
     if(old)legacy[id]=JSON.parse(JSON.stringify(old));
     const session={id,seed:Math.floor(Math.random()*0x100000000),round:0,solved:false,work:{}};
-    if(catalogue){const items=catalogue.select(id,session.seed,previous[id]||[]);session.questions=items.map(i=>i.question);session.iterationIds=items.map(i=>i.id);session.catalogueRevision=catalogue.puzzleRevision(id);}
+    if(catalogue){const items=catalogue.select(id,session.seed,previous[id]||[]);session.questions=items.map(i=>i.question);session.iterationIds=items.map(i=>i.id);session.catalogueRevision=catalogue.puzzleRevision(id);try{begin(session);}catch{}}
     save(session);return session;
   }
   function current(session){return session.questions?JSON.parse(JSON.stringify(session.questions[session.round])):question(session.id,session.round,session.seed);}
   function complete(id){const s=sessions[id];if(s?.iterationIds)previous[id]=s.iterationIds.slice();clear(id);}
 
-  function clear(id){delete sessions[id];try{localStorage.setItem(key,JSON.stringify({version:1,sessions,previous,legacy}));}catch{}}
+  function clear(id){delete sessions[id];try{store();}catch{}}
+  /* Rounds that grow with the child (owner's pick 22, 21 Dec 2026). Child play only; galleries and reviews are untouched.
+     The Aufgaben of a Rätsel have fixed Waldpost-Stufen (puzzle-levels.js). Two Aufgaben in a row solved without a
+     wrong answer: the next one comes from one Stufe higher. A wrong answer: the next one from one Stufe lower. The
+     Stufe is remembered per Rätsel, so the next round starts where this one ended. Only Aufgaben not yet shown are
+     chosen; once chosen, an Aufgabe stays (reload and return keep it). No timer: only right and wrong count. */
+  let missedNow=false,watching=null;
+  FK.on?.('puzzle-answer',({correct}={})=>{if(!correct)missedNow=true;});
+  const steps=id=>FK.puzzleLevels?.has(id)?FK.puzzleLevels.distribution(id).map(([level])=>level):[];
+  function pickAt(session,index,level){
+    const C=FK.puzzleCatalogue,L=FK.puzzleLevels,used=new Set(session.iterationIds),recent=new Set(previous[session.id]||[]);
+    const fits=C.iterations(session.id).filter(it=>!used.has(it.id)&&L.level(session.id,it)===level);
+    if(!fits.length)return;
+    const r=mix(fits,rng((session.seed+Math.imul(index+7,2654435761))>>>0)).sort((a,b)=>Number(recent.has(a.id))-Number(recent.has(b.id)));
+    const [chosen]=C.prepare([r[0]],(session.seed^(index*40503))>>>0);
+    session.iterationIds[index]=chosen.id;session.questions[index]=chosen.question;
+  }
+  function grow(session){
+    const id=session.id,levels=steps(id);
+    if(!session.iterationIds||levels.length<2){watching=null;return;}
+    if(!watching||watching.id!==id||watching.seed!==session.seed){watching={id,seed:session.seed,round:session.round};missedNow=false;return;}
+    if(session.round===watching.round+1&&session.round<session.questions.length){
+      const g=growth[id]||{level:null,streak:0},at=levels.indexOf(g.level??FK.puzzleLevels.level(id,{question:session.questions[session.round-1]}));
+      let next=at<0?0:at;
+      if(missedNow){next=Math.max(0,next-1);g.streak=0;}
+      else if(++g.streak>=2){next=Math.min(levels.length-1,next+1);g.streak=0;}
+      g.level=levels[next];growth[id]=g;
+      if(missedNow&&returnGuesses())(missed[id]||=[]).push(session.iterationIds[session.round-1]);
+      pickAt(session,session.round,g.level);
+    }
+    if(session.round!==watching.round)missedNow=false;
+    watching.round=session.round;
+  }
+  // A guessed Aufgabe comes back early in the next round with this friend (proposal, off until the owner agrees).
+  const returnGuesses=()=>FK.settings?.get('puzzles.returnGuesses')===true;
+  function begin(session){
+    const id=session.id,levels=steps(id),g=growth[id];
+    if(levels.length>1&&g?.level&&levels.includes(g.level))pickAt(session,0,g.level);
+    const back=(missed[id]||[]).filter(it=>!session.iterationIds.includes(it)&&FK.puzzleCatalogue.iterations(id).some(x=>x.id===it)).slice(0,2);
+    back.forEach((iteration,k)=>{const item=FK.puzzleCatalogue.iterations(id).find(x=>x.id===iteration),[chosen]=FK.puzzleCatalogue.prepare([item],(session.seed^(k*7919))>>>0);session.iterationIds[k+1]=chosen.id;session.questions[k+1]=chosen.question;});
+    delete missed[id];watching={id,seed:session.seed,round:0};missedNow=false;
+  }
   function pending(id){return !!valid(sessions[id],id);}
-  FK.puzzleRounds={base,instructions,title,wordArt,words,shapes,shapeNames,rng,mix,question,current,start,save,clear,complete,pending};
+  FK.puzzleRounds={base,instructions,title,wordArt,words,shapes,shapeNames,rng,mix,question,current,start,save,clear,complete,pending,growth:id=>growth[id]?{...growth[id]}:null};
 })();

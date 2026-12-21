@@ -3,10 +3,17 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const {setup}=require('../tools/puzzle-catalogue.cjs');
 function released(){const ctx={};ctx.window=ctx;vm.runInNewContext(fs.readFileSync('js/friends/released.js','utf8'),ctx);return ctx.FK.RELEASED;}
+// At a release (development build 0, e.g. 10.2.0) every released Rätsel must be at its released revision. Later
+// development builds may change a released Rätsel on purpose (10.2.2: Silben hüpfen and Reh planen); it needs a new
+// review and a new release list before the next release, which starts again at build 0 (docs/CHANNELS.md).
+const {versions}=require('../tools/dev-version.cjs'),releaseBuild=versions().dev[2]===0;
 test('every released Rätsel exists at exactly its released revision',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue,R=released(),ids=new Set(FK.friendsLibrary.catalogue().map(g=>g.id));
  assert.ok(Object.keys(R.puzzles).length>0,'a release ships at least one Rätsel');assert.match(R.source,/^puzzle-review-data@[0-9a-f]{12}$|\.json$/);
- for(const [id,revision] of Object.entries(R.puzzles)){assert.ok(ids.has(id),id+' is in the catalogue');assert.equal(revision,C.puzzleRevision(id),id+' changed since its release: review it in the dev version and run tools/release-manifest.cjs');}
+ const reopened=[];
+ for(const [id,revision] of Object.entries(R.puzzles)){assert.ok(ids.has(id),id+' is in the catalogue');if(revision!==C.puzzleRevision(id))reopened.push(id);}
+ if(releaseBuild)assert.deepEqual(reopened,[],'changed since their release: review them in the dev version and run tools/release-manifest.cjs');
+ else if(reopened.length)console.log('# released Rätsel to review again before the next release: '+reopened.join(', '));
 });
 test('the main channel releases exactly the listed revisions and nothing else',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue,V=FK.puzzleReview,R=released(),games=FK.friendsLibrary.catalogue();

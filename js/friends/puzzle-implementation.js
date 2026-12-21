@@ -9,15 +9,19 @@ window.FK.puzzleImplementations = {
   "add": "b8f5543d8746554eef51d88f55962bf65c33df4a3222e7a17cfa6ccf5ff604d4",
   "rocket": "9530a9ae57c0a1ec10c3b33a4cc9fecea400d191244d68d5ac24303a82d10dcb",
   "picnic": "034c29bd8daf8692928501180950ba358cb1dd76597598cbb9e558b5c3b6f846",
-  "syllable": "a9636685ad8ca599f2bc95a4b3c43a0e1f94f1a0845fd39f602854e5344aff3e",
-  "robot": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
+  "syllable": "f6f3d13c51236f93e3f1043e90a439ad79d23e629c9e26f58464b249b7abef1b",
+  "robot": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
   "treasure": "fbac485ef68070f9a541598480e963e76c76bed5cbd393030bf5765afee403a6",
   "neighbours": "43259f6464506be3890783c29058c65db7f81244cffdc21f3369340a5e1c1ad2",
   "subtract": "51ab48442323cfeb9249323d1f8d4fcf99290b425a2463927e8d85242a18653a",
   "compare": "0e1115740281a704a976eab15b8081a7c3f8fcc5560b871f06293b4ab126d6e5",
   "mirror": "bb64b09ea0e418290b14543291e09f24790bd7ee16a8cc489084f0acbdd1f301",
   "vowels": "30953e8d5d5f2cb4e4033f220afe55e13824bcfdf0eee947b916ee4ffb03f845",
-  "read-puzzle": "2149bae17a50bb823006c40a9d16822790d117987c9d7fedc900a89eb301d55d"
+  "read-puzzle": "2149bae17a50bb823006c40a9d16822790d117987c9d7fedc900a89eb301d55d",
+  "hide": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "read-do": "f7581c9de2330d04008480d862d00133b0a890519ac5ddaa8d3e86d258894ba6",
+  "bridge": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "dam": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58"
 };
 window.FK.puzzleIterationImplementations = {
   "friends-bird/rhyme-0": "f1301a32ddd9254e390369867763eaa53d68d3a73b3a32d804262d059ae952b3",
@@ -335,83 +339,107 @@ window.FK.puzzleIterationImplementations = {
   "picnic/started-2-4": "034c29bd8daf8692928501180950ba358cb1dd76597598cbb9e558b5c3b6f846",
   "picnic/started-3-2": "034c29bd8daf8692928501180950ba358cb1dd76597598cbb9e558b5c3b6f846",
   "picnic/started-4-2": "034c29bd8daf8692928501180950ba358cb1dd76597598cbb9e558b5c3b6f846",
-  "syllable/word-0": "0dde86be4f214b5e62f63ec9a18e06d05352acd6630f9dcbf87345d2cff09320",
-  "syllable/word-1": "7e061505e1b9b6639c2d123a5bed0349f7abb650ebc9f9013cec999689c9bdff",
-  "syllable/word-2": "0a22d8fc9a563c422199be58270acda65054f751bc52ce84526e0e3fca814511",
-  "syllable/word-3": "cb868e63b809a4645892b89129e634c8c946c6e9047ea2a99e610c1d0b7fdd4a",
-  "syllable/word-4": "375cdda16df8c8268cef1976e846f22c2fea23b0b83e287bbcadb0d5fb2f25d5",
-  "syllable/word-5": "10688832dcfcc592dc0e543cf9bb06563f679cea3a29d810e420424e5dd03d22",
-  "syllable/word-6": "93c954535ccf83d15f2ce16e979c445ff3d542997a07c01df827be396e0f548d",
-  "syllable/word-7": "3c92f4b55d655715f222f2cf4ed4c6e37e98604860661c509224a9709aa9d6ee",
-  "syllable/word-8": "b928973900f8ce02b5a140dee230a512d66697cf2c3e43134c1ab328736c2354",
-  "syllable/word-9": "ccaacbdce12ba26b4ea1a60df0a523dca6aedf8b9d3afda920a31f3a56cf0790",
-  "syllable/word-10": "a125db85f0b112f890c89924a575a39210b4120da8249053a42eda29dec07878",
-  "syllable/word-11": "922970a264c0c1b007ae8ffa8d7292586664878b9f859ae0b36e9986b78f566d",
-  "syllable/word-12": "3e1a1ffd2f18ceb148e264aba885e8482e0866539d6716fec36accbc222e1f31",
-  "syllable/word-13": "d5f0c607e5b6877047082578e731030d0ff0f10f8656f5adfe82953d4dada1e7",
-  "syllable/word-14": "6faef2c8fc5fc3a1b56b55af643cc6892247d9454109acf1a6d717c6accbe3e6",
-  "syllable/word-15": "d33e5cb2753e6943f8d3a2d0b97f5e7399d2e6530478111a553c2f0bab2ee41a",
-  "syllable/word-16": "0ed938985ade01e29e3b75d2c4709e20aa02b21933ee1145d8249e076c90a69c",
-  "syllable/word-17": "2caec12a016e9977fc7e64c16c78751d6472443a7a1e02e85b500d3edb1c2f2e",
-  "syllable/word-18": "93c954535ccf83d15f2ce16e979c445ff3d542997a07c01df827be396e0f548d",
-  "syllable/word-19": "b41d5479efe6298eccbbeebd94af648798d169339ca687faf7388e85d8ccc793",
-  "syllable/word-20": "672ef0d0fe1d07f343164e58491d85d2069f432bd33f4c72a1e72ff6d7bb5b5e",
-  "syllable/word-21": "eb49afb47f5414d5606e765ee1a4eaa8e0afd524ea20cd90faedcf2d20b222a2",
-  "syllable/word-22": "11e7e2f5246cfc825d10c857f44f1769a0c71afceba0b067b74fce4a5cd72cb9",
-  "syllable/word-23": "584533be29c37fce41121fc067e5c8981656a63973a9dc2f1a5f336094702498",
-  "syllable/word-24": "937548e92cddd46c178004bf76cf65b2e9262ae244cdc0608bd2fadfb6be4d86",
-  "syllable/word-25": "b524100ce88bbcb5020312bd928e4de8f97f34df9fccf68c06de2c293bacd5a2",
-  "syllable/word-26": "72421fed29696173bc6c51dca939b462637fa777ec6fe39464d1d31350cfb29c",
-  "syllable/word-27": "9f3aff2901bb21fcdd1191558ef1747094b8095dfedbc5f02654dcc966ab9e3d",
-  "syllable/word-28": "ae96d2ae9a13bed12c8501f8eebffd5afd5259079ab96bbdd3cff21f2172e3de",
-  "syllable/word-29": "1966dec82bfca74324615f9181234ec0b1bee0265546e7fc823b154844c4b3d6",
-  "syllable/word-30": "612a445d5a44116a0a00171c22db5333d254f657340ee25e4272061604a6b755",
-  "syllable/word-31": "fd82a4f838dfa277bec28f5f3b2cc21000f85855c979630b6cf64f1d5cb5ca9d",
-  "syllable/word-32": "9d3846a2cb927ad9983a9eb0aae5fcd565dace5d6a99f1ac5bf9426d7480c8ee",
-  "syllable/word-33": "603f1258e70b9e2d1e48788455fbc6b462c6af1b3ecbc862c7f75b08ff2062ce",
-  "syllable/word-34": "a10c038251ae65ba5e7562e9209ed1fb68f16693c8a88e2c38af848b4d44b0ee",
-  "syllable/word-35": "eafcb1e58706d36e3b70bb00cf476be5ad0dd9d262d3d68e397e43cddf4fb622",
-  "syllable/word-36": "fed264c99af998cd0e6c2c47127a2e1edf0bf9e0b31c32d4761e3843ba90fc0b",
-  "syllable/word-37": "48024e362222602a63f4cb5b28646ff1308c651c77cefc4aba41c7ad56008fc9",
-  "syllable/word-38": "b6e2da8d3ff96b379618a525136200ae07fd0ad1128c742bd3d4e7f264231cf5",
-  "syllable/word-39": "9f4f2b01185d9695c859d783b610087750d361ea49644f50e55e431acc69efdf",
-  "syllable/word-40": "2d1f6ef1e5f3788f9de885dcbe65f506f8cb1c124414fad7e83e695b14d000ab",
-  "syllable/word-41": "add8577deff70a78037bae81c7ec86f1063d60a1b262cb2105f0d4feff904491",
-  "syllable/word-42": "bf75a88919aa0b28dc605ca4e53dd2819d02632ea5d577f2c058540c6bb024f8",
-  "syllable/word-43": "4ff4f7a10d32d1205089d0f88d48600625ab94dfa5f7c3bc8e82342f6feaea3e",
-  "syllable/word-44": "57d3b4282338bc07fb4ac5996ca63a0b92f40b80d1a10bc97a36fa6d43400f57",
-  "syllable/word-45": "9c082a89f3f33561d2a9be73d98486631f5d3c197a19cb19a9ab4d747f0ffbc4",
-  "syllable/word-46": "1502090451d793241231cb9523f93f55eeee48dd1d7f5938861e98df1251ca87",
-  "robot/0-0": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
-  "robot/0-1": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
-  "robot/0-2": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
-  "robot/0-3": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
-  "robot/0-4": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
-  "robot/0-5": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
-  "robot/1-0": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
-  "robot/1-1": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
-  "robot/1-2": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
-  "robot/1-3": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
-  "robot/1-4": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
-  "robot/1-5": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
-  "robot/2-0": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
-  "robot/2-1": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
-  "robot/2-2": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
-  "robot/2-3": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
-  "robot/2-4": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
-  "robot/2-5": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
-  "robot/3-0": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
-  "robot/3-1": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
-  "robot/3-2": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
-  "robot/3-3": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
-  "robot/3-4": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
-  "robot/3-5": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
-  "robot/4-0": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
-  "robot/4-1": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
-  "robot/4-2": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
-  "robot/4-3": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
-  "robot/4-4": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
-  "robot/4-5": "5b9ddf8812a228417bce51bea6702c761638175921a2577c1cf3c35913280bc2",
+  "syllable/word-0": "7b6635a6b5f9edbdab7dd5e808a0d39d54d0c5fff3ded6c40a9d7f32cbfe2f4a",
+  "syllable/word-1": "b65180064f2ceca2a7f39db3c579fbb2f93113ee6f6356b2d5bfba5d8ff24c09",
+  "syllable/word-2": "c95f2b9708d14656ff22bd1ce96a65f5f16c5a2d055c523361a746744e29d775",
+  "syllable/word-3": "c99e7d59a532fd7aa7444bd2528ebde6fe1f6107c234d5c9987fd2ecc0574e01",
+  "syllable/word-4": "534b32c870fbbe30b4c8bdd31000ee669b6bb88b41d37590893893a1060345f4",
+  "syllable/word-5": "01f122e1c92724895f54274e61bed9b0fc4d05eb4897a360202464f35e955cdc",
+  "syllable/word-6": "e37207f40ecf54eb96d1e68f55abd32d0100003a289e067e1b7ad32a4093754b",
+  "syllable/word-7": "8f11e432dcfd71b3808e1bb2011d1af385e7a750ce7f8ac713af8a4d336268ed",
+  "syllable/word-8": "5fa0e939ff5078d6b6a9fe97b6db94c621cee76f5b09f5766b6976218ce36dff",
+  "syllable/word-9": "4807d589140fe816105a7d7c2726f5b95679492b2cbc7776f628675076febdd1",
+  "syllable/word-10": "3211fb153f19ee5e28c58390428301ccbca86fc6b3dd664ec451c2925937a5bb",
+  "syllable/word-11": "79e0442449c4d1992c008ce61bb26706a6510365f282ab3dbfe2933838991fe2",
+  "syllable/word-12": "7ced366eb7c8b52d9a63ce38b464b4fa067a5b6d094d6c858826ad2fafb8473a",
+  "syllable/word-13": "696bfa773752a7a9c203f3db80402b3d2ac952989b45e777d9e395824f644179",
+  "syllable/word-14": "053af71a620d29f699170cd5936db391b1d4c868e0801ec8b4c41f9bc3fca203",
+  "syllable/word-15": "4ac016fd58136452530686e5368e82cc50c00dca8b5c32e11d59fdbb29083e89",
+  "syllable/word-16": "bce16c426220ff10f16fa91368a61bf0c8de6692c2fa043876fdc722cc287b1f",
+  "syllable/word-17": "0568efe91a9b86d9bb09a9d67bc399daf92a29305fe1aed2eb8f92bbf53c14a1",
+  "syllable/word-18": "e37207f40ecf54eb96d1e68f55abd32d0100003a289e067e1b7ad32a4093754b",
+  "syllable/word-19": "df807e12d20bc597d3cb5da6194c29f6fdef10250bbb10be66eb91ef59660762",
+  "syllable/word-20": "0cfbb8090c7c07ec6d97540ebc511db576a3860d5850dfe9db201079567d1b7d",
+  "syllable/word-21": "a92644b86ca1d1e6e5b8d414dcbba084f4922a701cb50bb0a7d0c3723020cc95",
+  "syllable/word-22": "16c076291b914a7b9fc577b03429ef37a2be268c567e1c03237425cd89deeb1e",
+  "syllable/word-23": "562a9f743bd75f85577a7b6f8b7ad1a8262b367b93c03467f269fcb4f1a884ee",
+  "syllable/word-24": "d05625b081f4c78f68f93be129d1e972c3326984f98010477cce9c80745d711f",
+  "syllable/word-25": "369d4c343ef9cfcb741207ec27388c64f62e976350f77454cd34c4fdb842984a",
+  "syllable/word-26": "830eda1e8e33324db2bb72b24593ee456bdf0e53d193cf36cebe89752bead250",
+  "syllable/word-27": "1cce4b1aa38e5f18041573d88b41c53683d79c3dd7c6ffa1418592a85d2d6216",
+  "syllable/word-28": "44da36aaf5f8d6771033411a78154f445a4b69f7871bc68129ceb9bfb985f769",
+  "syllable/word-29": "84aa1d705986724b55cbb7148dafbd28028e4d8413f083d8b21107ef490dcdf6",
+  "syllable/word-30": "d61ad3c19c133ad97ea246a83348d869f9167235fec2be5d19cec766a2963935",
+  "syllable/word-31": "fb6d35265c90ee911a35e7c9f0932762518a81d8a4d887c962fa63fd3a314674",
+  "syllable/word-32": "f8ccc40d3ed17681e26a01deebee68292bd1a9792905dc8e4cae8b1b06325693",
+  "syllable/word-33": "9e1af3f2c17c176641f4151a41afcee7700497dac293b0bcdeb8b6cf3fde7fcf",
+  "syllable/word-34": "952868b210f4fe93bc3dc5f6fdcc1ed99c99bf5006d68d1775e1c228bae2bea8",
+  "syllable/word-35": "15d542e9251b48e997f06fb1f6e12cc054657fdfb217850c534ee12443182d84",
+  "syllable/word-36": "031ba2f0e9068fe4aa93b05e59cb2201b5542841ddefef89c85cb2ec858262ed",
+  "syllable/word-37": "b6415710a7e754bb9196815be80fea7ab39a0d01676eedc9535557628508bbb2",
+  "syllable/word-38": "09f3c7beb3fcd85a7cba8bf63d9cca4bb8ce20e0437907b7ddba8fe4007cb85d",
+  "syllable/word-39": "628f3766dc865c0f485d85181ba5e8f477acd61236af24e21a3514996a38c41e",
+  "syllable/word-40": "01f42110ed1d4d10d5261c595421e42007c21960109abb6e22b272193ccb7e7a",
+  "syllable/word-41": "d6231c19cfded35fc1bad2f6fe09722c872adf6b7db9999cc62cb2d482d57343",
+  "syllable/word-42": "56d48ff79d27a27770db84bd5af6352a633cacca322d17731d46a09a197d8702",
+  "syllable/word-43": "c0b36534589d8ae659d8a2e7dc58ad03e3f4fad101e44c5217dac1ae85cdc3e2",
+  "syllable/word-44": "771bb19c748c706e565b9b38c88ef8a1ac1262569f0e080be6968f6c795f4593",
+  "syllable/word-45": "ba452da4cd2fdc7b422fba0911c553f831b6025835d614c678a8187d2100ca6c",
+  "syllable/word-46": "73e9a58a92c8417c0063b2241f6104b0f9d828d3d78dc2f8c9a67857ddb8c387",
+  "robot/0-0": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/0-1": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/0-2": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/0-3": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/0-4": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/0-5": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/1-0": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/1-1": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/1-2": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/1-3": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/1-4": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/1-5": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/2-0": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/2-1": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/2-2": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/2-3": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/2-4": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/2-5": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/3-0": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/3-1": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/3-2": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/3-3": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/3-4": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/3-5": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/4-0": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/4-1": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/4-2": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/4-3": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/4-4": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/4-5": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/kurz-0": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/kurz-1": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/kurz-2": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/kurz-3": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/kurz-4": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/kurz-5": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/kurz-6": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/kurz-7": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/eichel-0": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/eichel-1": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/eichel-2": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/eichel-3": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/eichel-4": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/eichel-5": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/eichel-6": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/eichel-7": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/eichel-8": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/eichel-9": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/eichel-10": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/eichel-11": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/eichel-12": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/eichel-13": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/eichel-14": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/eichel-15": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
   "treasure/0-0": "bc5f8fd29abf3556706895392a47c1bfa1d046131878502c6972b9fc57d4eba8",
   "treasure/0-1": "d7ac67d196fbd9006292b1a40df944082af1c2a3dfd1f831acc383c62136d316",
   "treasure/0-2": "8514594bfa01a76e47ded83e394995890829965b6f93a3c347b7c952a0a09805",
@@ -691,7 +719,133 @@ window.FK.puzzleIterationImplementations = {
   "read-puzzle/word-31": "6cf91bc6917e9b92430ace5a6758e59fe8e5f0a21e99aff66255920a9bdafb02",
   "read-puzzle/word-32": "9a550e2fa98c69f8e15bb1d11592ef1cd42c41868b2868670ad9b64abcef7201",
   "read-puzzle/word-33": "b6ec6b29752d3ef04f591c575a625c3ac4af2d3e941b6708a41c2e1ccedc22b7",
-  "read-puzzle/word-34": "a63daea760baa14f4af9aa68ecac70476b18a39ac8549ae0289b321b5d10807f"
+  "read-puzzle/word-34": "a63daea760baa14f4af9aa68ecac70476b18a39ac8549ae0289b321b5d10807f",
+  "hide/nest-0": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "hide/nest-1": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "hide/nest-2": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "hide/nest-3": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "hide/nest-4": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "hide/nest-5": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "hide/nest-6": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "hide/nest-7": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "hide/nest-8": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "hide/nest-9": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "hide/nest-10": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "hide/nest-11": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "hide/nest-12": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "hide/nest-13": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "hide/nest-14": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "hide/nest-15": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "hide/nest-16": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "hide/nest-17": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "hide/nest-18": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "hide/nest-19": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "hide/nest-20": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "hide/nest-21": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "hide/nest-22": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "hide/nest-23": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "hide/nest-24": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "hide/nest-25": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "hide/nest-26": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "hide/nest-27": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "hide/nest-28": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "hide/nest-29": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
+  "read-do/auftrag-0": "8c98a32890ea8b94009b16ee6ebf5f301e5aa984ec60571ca760aba84fc3d9c7",
+  "read-do/auftrag-1": "8c98a32890ea8b94009b16ee6ebf5f301e5aa984ec60571ca760aba84fc3d9c7",
+  "read-do/auftrag-2": "c23337728708bc57b5939e0d0f8c1f6be6f71b2455a3634617347c98cbbd74bf",
+  "read-do/auftrag-3": "8c98a32890ea8b94009b16ee6ebf5f301e5aa984ec60571ca760aba84fc3d9c7",
+  "read-do/auftrag-4": "52c96513be97d2b0e90c27e37e0b5da0fd86f4201b377d10d1782259b473eb7a",
+  "read-do/auftrag-5": "8c98a32890ea8b94009b16ee6ebf5f301e5aa984ec60571ca760aba84fc3d9c7",
+  "read-do/auftrag-6": "c23337728708bc57b5939e0d0f8c1f6be6f71b2455a3634617347c98cbbd74bf",
+  "read-do/auftrag-7": "c23337728708bc57b5939e0d0f8c1f6be6f71b2455a3634617347c98cbbd74bf",
+  "read-do/auftrag-8": "8c98a32890ea8b94009b16ee6ebf5f301e5aa984ec60571ca760aba84fc3d9c7",
+  "read-do/auftrag-9": "52c96513be97d2b0e90c27e37e0b5da0fd86f4201b377d10d1782259b473eb7a",
+  "read-do/auftrag-10": "52c96513be97d2b0e90c27e37e0b5da0fd86f4201b377d10d1782259b473eb7a",
+  "read-do/auftrag-11": "8c98a32890ea8b94009b16ee6ebf5f301e5aa984ec60571ca760aba84fc3d9c7",
+  "read-do/auftrag-12": "8c98a32890ea8b94009b16ee6ebf5f301e5aa984ec60571ca760aba84fc3d9c7",
+  "read-do/auftrag-13": "8c98a32890ea8b94009b16ee6ebf5f301e5aa984ec60571ca760aba84fc3d9c7",
+  "read-do/auftrag-14": "c23337728708bc57b5939e0d0f8c1f6be6f71b2455a3634617347c98cbbd74bf",
+  "read-do/auftrag-15": "52c96513be97d2b0e90c27e37e0b5da0fd86f4201b377d10d1782259b473eb7a",
+  "read-do/auftrag-16": "52c96513be97d2b0e90c27e37e0b5da0fd86f4201b377d10d1782259b473eb7a",
+  "read-do/auftrag-17": "8c98a32890ea8b94009b16ee6ebf5f301e5aa984ec60571ca760aba84fc3d9c7",
+  "read-do/auftrag-18": "c23337728708bc57b5939e0d0f8c1f6be6f71b2455a3634617347c98cbbd74bf",
+  "read-do/auftrag-19": "c23337728708bc57b5939e0d0f8c1f6be6f71b2455a3634617347c98cbbd74bf",
+  "read-do/auftrag-20": "f7581c9de2330d04008480d862d00133b0a890519ac5ddaa8d3e86d258894ba6",
+  "read-do/auftrag-21": "f7581c9de2330d04008480d862d00133b0a890519ac5ddaa8d3e86d258894ba6",
+  "read-do/auftrag-22": "f7581c9de2330d04008480d862d00133b0a890519ac5ddaa8d3e86d258894ba6",
+  "read-do/auftrag-23": "f7581c9de2330d04008480d862d00133b0a890519ac5ddaa8d3e86d258894ba6",
+  "read-do/auftrag-24": "f7581c9de2330d04008480d862d00133b0a890519ac5ddaa8d3e86d258894ba6",
+  "read-do/auftrag-25": "f7581c9de2330d04008480d862d00133b0a890519ac5ddaa8d3e86d258894ba6",
+  "read-do/auftrag-26": "f7581c9de2330d04008480d862d00133b0a890519ac5ddaa8d3e86d258894ba6",
+  "read-do/auftrag-27": "f7581c9de2330d04008480d862d00133b0a890519ac5ddaa8d3e86d258894ba6",
+  "read-do/auftrag-28": "f7581c9de2330d04008480d862d00133b0a890519ac5ddaa8d3e86d258894ba6",
+  "read-do/auftrag-29": "f7581c9de2330d04008480d862d00133b0a890519ac5ddaa8d3e86d258894ba6",
+  "read-do/auftrag-30": "f7581c9de2330d04008480d862d00133b0a890519ac5ddaa8d3e86d258894ba6",
+  "read-do/auftrag-31": "f7581c9de2330d04008480d862d00133b0a890519ac5ddaa8d3e86d258894ba6",
+  "bridge/luecke-0": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-1": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-2": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-3": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-4": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-5": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-6": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-7": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-8": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-9": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-10": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-11": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-12": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-13": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-14": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-15": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-16": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-17": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-18": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-19": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-20": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-21": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-22": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-23": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-24": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-25": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-26": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-27": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-28": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-29": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-30": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "bridge/luecke-31": "d230d5c07529bc41007773bac58d1145ba8bf8331b89bccbbd668d20f698f3bf",
+  "dam/damm-0": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-1": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-2": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-3": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-4": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-5": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-6": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-7": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-8": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-9": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-10": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-11": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-12": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-13": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-14": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-15": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-16": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-17": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-18": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-19": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-20": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-21": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-22": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-23": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-24": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-25": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-26": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-27": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-28": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-29": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-30": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58",
+  "dam/damm-31": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58"
 };
 window.FK.puzzleReviewCompatibility = {
   "puzzles": {
@@ -788,33 +942,12 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "syllable": {
-      "current": "64af89fb2bb5ac7f",
-      "former": [
-        "e510360474e2dec0",
-        "537b2801aca21e75",
-        "e952ff480818615c",
-        "8b2dad5d40875ba5",
-        "47cd37f04028ec1c",
-        "d9a06985f6449c0b",
-        "996fda03d568e727",
-        "d929be135b665d45",
-        "9f78cc27d565ec6b",
-        "64af89fb2bb5ac7f"
-      ]
+      "current": "bc01da16cf9d600c",
+      "former": []
     },
     "robot": {
-      "current": "93279497ba7e00c5",
-      "former": [
-        "35f38e8827c46044",
-        "2d85913243ab024e",
-        "31cf10e62d98d9e8",
-        "bbdf8f58f07571ba",
-        "0d91b1b6a53f69a4",
-        "40d9dd9621b5f2d6",
-        "9953d390553c1032",
-        "987cabe078f323a2",
-        "93279497ba7e00c5"
-      ]
+      "current": "41ee8bdf0c9546bf",
+      "former": []
     },
     "treasure": {
       "current": "c36e0a7d7472acff",
@@ -886,6 +1019,22 @@ window.FK.puzzleReviewCompatibility = {
         "481756a8b79db90c",
         "b97a7a7e9d46b30e"
       ]
+    },
+    "hide": {
+      "current": "64972732fa5f5e82",
+      "former": []
+    },
+    "read-do": {
+      "current": "3bb7b889e1ee7c15",
+      "former": []
+    },
+    "bridge": {
+      "current": "f88b1cd4921eb998",
+      "former": []
+    },
+    "dam": {
+      "current": "bbbaed69a62cff6b",
+      "former": []
     }
   },
   "iterations": {
@@ -4299,1287 +4448,408 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "syllable/word-0": {
-      "current": "52ea784f1d4bb2f5",
-      "former": [
-        "b376f5b6f2c3296a",
-        "deaf97310b377db3",
-        "c12e0c37457b4883",
-        "ca77cf5a3af4e658",
-        "52c77244fb3fbf4e",
-        "50902cfa8eeed980",
-        "497a4d265d0a2e00",
-        "7bd231f81e84b61a",
-        "52ea784f1d4bb2f5"
-      ]
+      "current": "4e74b550984fbb34",
+      "former": []
     },
     "syllable/word-1": {
-      "current": "7b98e455ab249745",
-      "former": [
-        "35ec825bbbf22c7d",
-        "022088663af10a94",
-        "acc1a1f85748a7ac",
-        "0e6723e4d068e568",
-        "7ae6d6e434988b6c",
-        "60f47fe8b9f0b830",
-        "26530225cc58a667",
-        "d5974edd28dec43f",
-        "95562073ff3c9e13",
-        "36be355445e5150a",
-        "b96ff04e27feacf6",
-        "628d8ae505588d37",
-        "f6cf7485e06fdaf3",
-        "1f601b16550c2232",
-        "b02b8d4e0ea892ea",
-        "496b313a50f835c0",
-        "7b98e455ab249745"
-      ]
+      "current": "cb10f199964d86e7",
+      "former": []
     },
     "syllable/word-2": {
-      "current": "b30e42844aedc18e",
-      "former": [
-        "aa6167d68a95536a",
-        "e9418fef77303617",
-        "ab717a29364cb555",
-        "640fc8c5345627d9",
-        "a1360a49809e5859",
-        "65031546b6a844ba",
-        "6cc26e56def91cfe",
-        "cc3766ca07df7ef6",
-        "b30e42844aedc18e"
-      ]
+      "current": "a0e92bc033aaa342",
+      "former": []
     },
     "syllable/word-3": {
-      "current": "f3e2cfd3d7b5c053",
-      "former": [
-        "b9a3784f482341a9",
-        "83c91692f15286a2",
-        "16ce3592e58bbb84",
-        "cc4283dd6b9518c1",
-        "d6dfa0e124a4ff09",
-        "25855e4e5add54ea",
-        "c44cc8860654b032",
-        "5ec1dc7f312b4153",
-        "aacf222a80325c36",
-        "e904f3f04ff89bc2",
-        "faa8c06d8383fe81",
-        "c56b5752768b6404",
-        "62d189ac254ca0e8",
-        "5c78f71a4c24d5fa",
-        "128d7e3311e3562d",
-        "17a8d35ef4a0d814",
-        "f3e2cfd3d7b5c053"
-      ]
+      "current": "cc30fef3332a8997",
+      "former": []
     },
     "syllable/word-4": {
-      "current": "8bb00d9e508785bc",
-      "former": [
-        "c0068ae7f4dbbde3",
-        "f4a0b0190910cd8f",
-        "598314af24fe67ff",
-        "b85a06d56aba6e21",
-        "aecc7bbf31a9245d",
-        "7b4f66f826adb422",
-        "f3028c8b444b32d1",
-        "28071879534d0253",
-        "8bb00d9e508785bc"
-      ]
+      "current": "be7122530d77763b",
+      "former": []
     },
     "syllable/word-5": {
-      "current": "552748facc6791e8",
-      "former": [
-        "5fe9be3e8f34de60",
-        "08f32fce7fe5f58e",
-        "438d0cc4bf0adde2",
-        "0024dbdb8fc95585",
-        "88fdd56c9215fad4",
-        "b316c783e0c89901",
-        "35dd1b29d701e169",
-        "66aeedf2ff2ebd24",
-        "3f34b86ad88c09f0",
-        "2c4f931751fa7ed5",
-        "76bd990a6929f59a",
-        "e8514fc0a67f9a32",
-        "0b9aec8aa0687d9e",
-        "82cba04ba132709d",
-        "c7ff1298e071648c",
-        "40e6c416a9b06dbc",
-        "552748facc6791e8"
-      ]
+      "current": "9e203d951ad02e3d",
+      "former": []
     },
     "syllable/word-6": {
-      "current": "b9a46eae0eb8d278",
-      "former": [
-        "666d01d481603d1c",
-        "838bfd5da0c7e893",
-        "f0de1bbc3327e540",
-        "cef959dfb95ac615",
-        "510b123dcce5bb69",
-        "e839dcb6d5ca68bc",
-        "18008d76f9c80f20",
-        "fe8241dbd0c9d7ef",
-        "b9a46eae0eb8d278"
-      ]
+      "current": "8f3ffa5ae8ada238",
+      "former": []
     },
     "syllable/word-7": {
-      "current": "dd555f8eefc9b322",
-      "former": [
-        "58dc012095385d20",
-        "8c847e6f116f18b5",
-        "7c48d4ffe6aed7f1",
-        "f58f164ea2dd6ffa",
-        "2be11b21e2626f7b",
-        "d911c3769aba3bae",
-        "29d289a86e6b2202",
-        "7e8009112955d945",
-        "6a2def34907d5e86",
-        "6223390575f16c3b",
-        "c41e6290e1f8ce1a",
-        "b8aedecbddede435",
-        "6e8a3248010fdbf8",
-        "f4291db2c0274598",
-        "ef1e7c4fcf689047",
-        "6c13394911794fbb",
-        "dd555f8eefc9b322"
-      ]
+      "current": "954da034c518eb64",
+      "former": []
     },
     "syllable/word-8": {
-      "current": "9077a20256291b00",
-      "former": [
-        "dc181c638e3ac3b9",
-        "a0f969b80dcfa3ce",
-        "bad48150d4f67fc6",
-        "c9e205fe09edbb22",
-        "985a8e2c4bf20d70",
-        "f1058349d73f5851",
-        "c4d4a8d78d8663d3",
-        "0fea3cc7c0b0cdcf",
-        "9077a20256291b00"
-      ]
+      "current": "7afa4a66934ec83e",
+      "former": []
     },
     "syllable/word-9": {
-      "current": "081fcf81552cd48b",
-      "former": [
-        "f467be02e25f9ae4",
-        "a3ff2e79728c9de5",
-        "efb0997fbe12f52f",
-        "9b30a8307b4ab4ea",
-        "29f8d4ea13198560",
-        "ed0af35e0a866ee4",
-        "3a1f8e9e6c3be092",
-        "6177af4e40009ef0",
-        "77dd76f22ed7ef46",
-        "8699b006e6d843fc",
-        "2ec66a1bedf29b27",
-        "c2d7d37144215cc3",
-        "bf5f77be706882d6",
-        "b525cb6fb1f0e6bf",
-        "99bf4ef01c09d96e",
-        "9a3b28ce8ca4680e",
-        "081fcf81552cd48b"
-      ]
+      "current": "544440f73f809005",
+      "former": []
     },
     "syllable/word-10": {
-      "current": "c06b6b1904a14403",
-      "former": [
-        "d7b15496fff16502",
-        "a04868efca9caf77",
-        "347773df2a3578a7",
-        "2c47fcd8008161c8",
-        "fa6b7223a3fe650d",
-        "bf87a041b0322435",
-        "2b68a8b25daf5e38",
-        "c5e911f35fb46215",
-        "83657dbfe7d6c0bb",
-        "ffdc2120fc69a848",
-        "2e00657347a6a18d",
-        "862a0efcf6346b84",
-        "941b792dd6d0da93",
-        "c70e79ac48fa273a",
-        "12825f4a18944fe8",
-        "272e192eb5ef05f8",
-        "c06b6b1904a14403"
-      ]
+      "current": "1284078dd3d38aad",
+      "former": []
     },
     "syllable/word-11": {
-      "current": "9c46393245ed1700",
-      "former": [
-        "e7610a1cbde084d2",
-        "88d5f49ce293ae4e",
-        "982955f153f11699",
-        "15ba160d8f3e9b85",
-        "56633add1b488a15",
-        "5d8e014a19401318",
-        "ba2d75c71ffcd921",
-        "bada96cc93ee0a30",
-        "9c46393245ed1700"
-      ]
+      "current": "1adc8ccb0834173d",
+      "former": []
     },
     "syllable/word-12": {
-      "current": "924ef07874ec5676",
-      "former": [
-        "bf72c3b1f6e8c383",
-        "c68f12e2e6ef5892",
-        "4fa42fe19f9a3129",
-        "df13877dcc76d843",
-        "b0df8a45d0682d61",
-        "5a2a69142a2ad66a",
-        "2b7ffceeb16eb968",
-        "5a2a91a5a74180ed",
-        "8f75044ad1daa6f4",
-        "2565c22ef2bf65ca",
-        "68608bf43d2a0984",
-        "5b63e522441c018a",
-        "93d7ebd34eb796bf",
-        "98fe0c618a9f6bf1",
-        "27c6fd933d008bc9",
-        "098e78ef334cb959",
-        "924ef07874ec5676"
-      ]
+      "current": "d896a2662886054a",
+      "former": []
     },
     "syllable/word-13": {
-      "current": "4efdb5782c0c8af0",
-      "former": [
-        "fad0f573c9955571",
-        "5406fe9ecd5f4018",
-        "9bf25e9fbe47354f",
-        "4421f4cfc2e3855b",
-        "8291bc8e81892b0c",
-        "2b2461fa73eb1adc",
-        "7568c00593f2c3cd",
-        "af82f7838f957665",
-        "8de234093e43b5bf",
-        "036a23152e679327",
-        "e3f7e32ce85ea84a",
-        "80bc70053a6f0b81",
-        "029604195febdf2b",
-        "3fb4dc01e30e8773",
-        "279d3c23c7cb1f93",
-        "48b30cea62648210",
-        "4efdb5782c0c8af0"
-      ]
+      "current": "1f5c73a3e36a88f1",
+      "former": []
     },
     "syllable/word-14": {
-      "current": "2b72f98130e03083",
-      "former": [
-        "659b22d39fd29dd5",
-        "e166850033bcd666",
-        "869d563b23fd7e67",
-        "c248b2b2ef8216f8",
-        "77fd742a9bd2ae20",
-        "cabb89be6366a7b8",
-        "4de819627c48a960",
-        "78f40861435d8cd7",
-        "326423b21b8b36c2",
-        "289f4c224a891770",
-        "8614bf7e0db4ba74",
-        "758bb86de6c7f4d7",
-        "a9fe2cebc37deaf3",
-        "a0ba33db9abe7f4d",
-        "993efb274a3377fb",
-        "3ebfe7864649ec86",
-        "2b72f98130e03083"
-      ]
+      "current": "ed8e6114eb4a3326",
+      "former": []
     },
     "syllable/word-15": {
-      "current": "4cd58faf89b8a957",
-      "former": [
-        "00f771f16a22acd5",
-        "b26e26ad846d28d9",
-        "c917c966a3f4c732",
-        "8e4da7e4336eea68",
-        "4d7c7fda5c07f872",
-        "e37be0b5deaf9423",
-        "9e65af2f4d273c13",
-        "3654e4d98bf98209",
-        "4cd58faf89b8a957"
-      ]
+      "current": "cf3c1e5d6913155d",
+      "former": []
     },
     "syllable/word-16": {
-      "current": "29793e93ada03d55",
-      "former": [
-        "996e470b484e7bef",
-        "69b8765f4d0344f3",
-        "ed26555ca6bb74ba",
-        "28a951eacb7eecd2",
-        "ed836a6ec64c2e56",
-        "4f1e398b5dd8cfc1",
-        "a90cab62a1001cda",
-        "a0fed45075233788",
-        "e53f26f0df119ce6",
-        "21218b1fa89f9495",
-        "4729b7941a9a115c",
-        "4d3811e2ffc759f8",
-        "035e57c8bbe56832",
-        "87df5c4a9fceb168",
-        "a9a31535050e35c7",
-        "2950e4786d5aa758",
-        "29793e93ada03d55"
-      ]
+      "current": "38fad82226d6d6d6",
+      "former": []
     },
     "syllable/word-17": {
-      "current": "47f49499921f60bf",
-      "former": [
-        "186d968204395744",
-        "5648dc894bd18fe3",
-        "493b5952b8acea80",
-        "55192dc9be441615",
-        "47a32bdd37203fb3",
-        "585fcfde5dd4133e",
-        "648b9c965a7d3d2e",
-        "b7fd0779c4486c63",
-        "af208bb522eaeb11",
-        "6de8a878b536d8da",
-        "e01dbdbfaf35bf03",
-        "466576473419a021",
-        "1fa88cd5aebd5f7b",
-        "f18f576fbdb8533d",
-        "4a4c04da87f0c4c8",
-        "212692b16a352f55",
-        "47f49499921f60bf"
-      ]
+      "current": "e4f920578327858f",
+      "former": []
     },
     "syllable/word-18": {
-      "current": "eaa95b58a10c9566",
-      "former": [
-        "ccf7d17c6ab7b3b6",
-        "04f5adf411ef7300",
-        "5e458ee692067a7c",
-        "1c28a69bf93f57a7",
-        "0fb77aa4149745c8",
-        "bb2ef00a1a699774",
-        "7c5bc382ee00c356",
-        "cf3b2cc8557dc222",
-        "0921dd8a0a1ce582",
-        "832e60fb960f550d",
-        "43f8a662ce845ade",
-        "26f660e9949f0b0b",
-        "81d723db084cbcf7",
-        "dba141b044bfa8a2",
-        "a61b3670c842533e",
-        "bcb0aa6d148de2f1",
-        "eaa95b58a10c9566"
-      ]
+      "current": "eaa4f7e9737b4503",
+      "former": []
     },
     "syllable/word-19": {
-      "current": "421ada4938ebbe81",
-      "former": [
-        "8e021da8de89ba70",
-        "395fdf6c7838471a",
-        "b8ed4aa9d66cb76b",
-        "f6765356dc593088",
-        "30f3c12f425b5761",
-        "7a5689873e5b511b",
-        "f3795068df665134",
-        "b13042306824eb0a",
-        "421ada4938ebbe81"
-      ]
+      "current": "4f280a3dc0676ff3",
+      "former": []
     },
     "syllable/word-20": {
-      "current": "62c4aae7c311aca3",
-      "former": [
-        "94ffe65d9620a735",
-        "aaba7a7ca18256b6",
-        "26c6fe2254775bfc",
-        "59903c714ed0fa8b",
-        "198a3764e4064594",
-        "dd136cb930dc77f5",
-        "64bb29f6543d4ff8",
-        "896b2c7060c2d854",
-        "2df8840b44ecdc01",
-        "30046f08a30a38ee",
-        "2f4754e0292d9a54",
-        "17730cd4f08f9410",
-        "92ce2b699fa88843",
-        "70f00238b88fc69c",
-        "c6b24bccf2cff55c",
-        "45872926b534fa70",
-        "62c4aae7c311aca3"
-      ]
+      "current": "bc5219bd225917a5",
+      "former": []
     },
     "syllable/word-21": {
-      "current": "7153d2c078b47f50",
-      "former": [
-        "92cb5b2185e61f31",
-        "482ff66770cd6067",
-        "723699d64fa91cfc",
-        "cd8b832d7b904957",
-        "e0b4fef8933896f6",
-        "f5b75928a90e48e2",
-        "5576c7fbb76041b7",
-        "2fd4d9943cfb4322",
-        "7153d2c078b47f50"
-      ]
+      "current": "e4fb730f0ac0fef7",
+      "former": []
     },
     "syllable/word-22": {
-      "current": "7975cce77b8d9c13",
-      "former": [
-        "c87239d9c5ef8f05",
-        "117435684311f156",
-        "d22f39827f1a9dc8",
-        "4c9cb51676a8a15c",
-        "d9d2f89fd62af303",
-        "8f0d7812cd9529b6",
-        "edc36317904a216d",
-        "a75c5fe7e9e3460b",
-        "91b97cca3a1e71ee",
-        "7975cce77b8d9c13"
-      ]
+      "current": "584968b1562930d1",
+      "former": []
     },
     "syllable/word-23": {
-      "current": "d1f4c3f4bcb5cdec",
-      "former": [
-        "399a389b85dddd83",
-        "97280cc957dfd98d",
-        "380dc79ac05d96fa",
-        "1a7912d3b5d647a1",
-        "c8fe2580f54d67fc",
-        "c50923011ac6db0d",
-        "e8606c2e4a4d21ae",
-        "df8de5a533e8d0bf",
-        "d93aae2548ca709d",
-        "424b33f392a4b35b",
-        "8d2906914f7fd2bb",
-        "6eb44f76ca8f522a",
-        "74b0ab0fe8dab70f",
-        "cefba1d85b24b152",
-        "927cf7088a14c61a",
-        "4cdbd287ac6066ed",
-        "d4fd8051fd5c822b",
-        "d1f4c3f4bcb5cdec"
-      ]
+      "current": "5d1fe524cb4fa6e0",
+      "former": []
     },
     "syllable/word-24": {
-      "current": "215d98f02c6ef4b4",
-      "former": [
-        "d7e91c0a58962dfe",
-        "db5976cf0fc14575",
-        "9f057baacc5d3bd4",
-        "3b0482a686ffaa36",
-        "ec0d4414045e8202",
-        "0cf840fc490b3f64",
-        "2ca74652728362f2",
-        "ad0f999578e6b4eb",
-        "4cf0ac0693cb3358",
-        "215d98f02c6ef4b4"
-      ]
+      "current": "9eac22961a9a7026",
+      "former": []
     },
     "syllable/word-25": {
-      "current": "ac87ed0533b20bc3",
-      "former": [
-        "f326ed7dc17990c7",
-        "8ec3450d52a4c617",
-        "19007b72b98b74e8",
-        "3d73d1d15240f3bd",
-        "a62ee6f74d344e01",
-        "abaebc595fcedddb",
-        "dc643089edb122fd",
-        "91d965e7318fe7c5",
-        "2f0f1dc92a791d69",
-        "35bbad91f9e88cb1",
-        "2eb855abe865fb7f",
-        "692e055294c63dec",
-        "b80b6ae43eed25c4",
-        "aaf94acfb2a8e985",
-        "2ed965fb5a629dff",
-        "92190021f152560b",
-        "3f0ae761081fca57",
-        "ac87ed0533b20bc3"
-      ]
+      "current": "84a0312c38576ac0",
+      "former": []
     },
     "syllable/word-26": {
-      "current": "128ab2624e095a8a",
-      "former": [
-        "314545fbd0bc4e1d",
-        "817a68950f1f1ff9",
-        "327dda1bb669fec9",
-        "44a4b1b35e4b0359",
-        "4f8f5f6e1ce68586",
-        "125dc00f73d3d299",
-        "b5bf37f01e0b5b50",
-        "39ddd97e855fac68",
-        "6a8a4ac99f88569b",
-        "128ab2624e095a8a"
-      ]
+      "current": "fbf9b24909178a57",
+      "former": []
     },
     "syllable/word-27": {
-      "current": "26c69e428fd46f46",
-      "former": [
-        "33c4b8ac8e824d36",
-        "e264e9918b1e323d",
-        "b75d6204b152142e",
-        "7ab87701f38bb683",
-        "f2acfab170cd4d21",
-        "45b07ffcaa52de2e",
-        "c4c9cf96c1e48796",
-        "e2baecb949ed9efd",
-        "7e54dad775a4e955",
-        "d7f9fcaee90b733c",
-        "091d387072b21e22",
-        "45153814b4d0fc48",
-        "713371521f89f970",
-        "5371d970bb456ffe",
-        "a7b07ccd6ec90869",
-        "a8c2d734a1460350",
-        "6f99f984091019ee",
-        "26c69e428fd46f46"
-      ]
+      "current": "ae4b78ea032b72bc",
+      "former": []
     },
     "syllable/word-28": {
-      "current": "ad9e3e40dae07478",
-      "former": [
-        "7271a8593a961055",
-        "7f79b6d3b42bf425",
-        "8f48034410caa8f4",
-        "dc82444d16dfe5ef",
-        "21b2ce5ac4a62e54",
-        "87666f9968b53751",
-        "bb7447d893a60734",
-        "b53d82f62cb4cf40",
-        "6c31afe537cdd07f",
-        "ad9e3e40dae07478"
-      ]
+      "current": "1a74563a6e94167a",
+      "former": []
     },
     "syllable/word-29": {
-      "current": "2b57881806941992",
-      "former": [
-        "320fc8f737ec8387",
-        "1fa9f80b48ec799b",
-        "26691132c02163e6",
-        "50f51b619ddc802f",
-        "eb418e533bf4e4e1",
-        "03afcf99eb877d19",
-        "52be0e610ed2fe6f",
-        "9578bf81dc80dabf",
-        "0628fac6f8db5c32",
-        "9e39acc2986566be",
-        "434552ed10bd79a3",
-        "6d8347e5bc142463",
-        "4e1c79a90ae43cdd",
-        "267ed13474aa8568",
-        "3cf81c95d6c35a6b",
-        "2b5e62cd2533d919",
-        "65e66bcac590acdc",
-        "2b57881806941992"
-      ]
+      "current": "660be0e711868d39",
+      "former": []
     },
     "syllable/word-30": {
-      "current": "e9f43a541b4e128e",
-      "former": [
-        "ddfe409cad5c7134",
-        "ebd16ad1d0c796af",
-        "8f6ed63f1e482425",
-        "da4327a0f83829b4",
-        "8fb35042b79a284c",
-        "8f2e50131768b275",
-        "2fa37d71ef111a1d",
-        "3eb3defa4347b4ea",
-        "d557b5f03fd56256",
-        "89bb1e2a874d88e2",
-        "062f2d3e21b3ca0c",
-        "bbe5b50e043c0222",
-        "b973c4182efea7e8",
-        "bd3b7f77c614612d",
-        "14c09934e333126c",
-        "b26a0479bfc58181",
-        "07d41955d23da5f3",
-        "e9f43a541b4e128e"
-      ]
+      "current": "b387869469e69ef0",
+      "former": []
     },
     "syllable/word-31": {
-      "current": "87092e10ca63158c",
-      "former": [
-        "527ba4f860719fcc",
-        "862e89388f03aa6a",
-        "e91409f4fc9820c8",
-        "234667978982c80d",
-        "57328c479cbb5bbb",
-        "82fbec7269058ce4",
-        "ef32ab865f40db5e",
-        "32f757470a405045",
-        "1f45a8d530e452c7",
-        "87092e10ca63158c"
-      ]
+      "current": "297fc8411c390f1f",
+      "former": []
     },
     "syllable/word-32": {
-      "current": "3bb07ed84107858c",
-      "former": [
-        "154fe701310948b5",
-        "61e76025c5c39f29",
-        "8c550cd82059e772",
-        "d55bcfc82d85dc26",
-        "692c19b822643680",
-        "0118df5d1f46f631",
-        "a6e8e407cb6363bf",
-        "97a3b048a546ed84",
-        "cd881521079ce379",
-        "3a879bbf29980d33",
-        "387c1a26f8a3f2f4",
-        "78d6f727145cdadd",
-        "7462180d5a022c4f",
-        "330f110aca33c2b8",
-        "8bf1e7433466c477",
-        "18f59a4585ba7325",
-        "855e138070e1ec7a",
-        "3bb07ed84107858c"
-      ]
+      "current": "4e39aea617a392c2",
+      "former": []
     },
     "syllable/word-33": {
-      "current": "f2b9b0d04d3d1ffe",
-      "former": [
-        "150f8aad7feb28e1",
-        "1852be834132cd7b",
-        "8580ce745f0dc1fe",
-        "7342935b915c3115",
-        "3e2627058bdf7757",
-        "7c70464b1781aceb",
-        "9c75c539ca2e9447",
-        "0270d0615cfaad57",
-        "f2b9b0d04d3d1ffe"
-      ]
+      "current": "386cd78659a513fc",
+      "former": []
     },
     "syllable/word-34": {
-      "current": "38b031836213cded",
-      "former": [
-        "03c4b6648d55320a",
-        "b232f0384f16efd6",
-        "ce225c66a4128aba",
-        "777df2e1562cf433",
-        "6f5b82b2a103167a",
-        "a1dc5e59ccaf9085",
-        "cebb3a8a4bb71ed4",
-        "ad575ac2b8bd3b48",
-        "7781b6fbc9e80053",
-        "e03a8ca31892c54f",
-        "5e774848585264c2",
-        "21d5ab2404071882",
-        "afcf6635e2753b3f",
-        "39b915c2da4f45e2",
-        "be3ee5514294ba77",
-        "fb05b4da1fe895fa",
-        "38b031836213cded"
-      ]
+      "current": "2985e4a741f946e5",
+      "former": []
     },
     "syllable/word-35": {
-      "current": "2e893a244527b14e",
-      "former": [
-        "ae771462e3175a7e",
-        "d4fbfd79ddebc21d",
-        "1f34934daf775d3f",
-        "ba744144aec38720",
-        "d95f75151fe97981",
-        "732178cca7b7f6da",
-        "b0e40261584ebfb3",
-        "7fb452346742fef0",
-        "45dc58505b114282",
-        "06244d3b75b23a47",
-        "7d92967a1da0b41c",
-        "a1549a252b1645f7",
-        "3762b5f89079e9ca",
-        "41a5ad8fae7430ed",
-        "e5a91761930dff23",
-        "c21346185e0d0fda",
-        "45ec087952fa343b",
-        "2e893a244527b14e"
-      ]
+      "current": "6e453884c4df8a5a",
+      "former": []
     },
     "syllable/word-36": {
-      "current": "07e803a6f1734b92",
-      "former": [
-        "bcd1c59740fea273",
-        "fc357766ac1d3da8",
-        "6995af7446906dc4",
-        "f59f6544dc1374cc",
-        "65d953515b5dceb9",
-        "b28f43ea498357a4",
-        "1b8951c33d86b61d",
-        "a1ecfcd58f6d0603",
-        "4758c9c97e779925",
-        "07e803a6f1734b92"
-      ]
+      "current": "02c3c8b027536518",
+      "former": []
     },
     "syllable/word-37": {
-      "current": "e26c3ec8b72f6e0a",
-      "former": [
-        "41ba785a290ebf00",
-        "e3b2e206352d3a2a",
-        "06964a4b0bb5bf5b",
-        "ebc82010d8956af4",
-        "145152c6da491510",
-        "aaa14752643d353e",
-        "7710bb95fc197de3",
-        "d107cfd9c1858863",
-        "1bb2fffa4ce52b26",
-        "7e1bb105a395d5d5",
-        "4272d2e3fb7ca417",
-        "1b2d4195378f8f3f",
-        "005d5503921af321",
-        "546a887a73b475fe",
-        "983314c18c4200e7",
-        "37467bedb9ac0d45",
-        "eaa47461caad0311",
-        "e26c3ec8b72f6e0a"
-      ]
+      "current": "2e2a4d04109199b8",
+      "former": []
     },
     "syllable/word-38": {
-      "current": "d30da63c83e01c3e",
-      "former": [
-        "7a52fe2830be093a",
-        "33749f6dccb82829",
-        "17ad2de5397c1a47",
-        "7a50f60f79a19705",
-        "4ded5b59d3d92c5f",
-        "0d19d0ea419b52ce",
-        "bd10bfa8ca819a3a",
-        "8a5bd68cd8a91cd8",
-        "14cf923a336489b8",
-        "0df0e009977bc35f",
-        "9640ca8fd6435495",
-        "e21f75ab71381aeb",
-        "a86fd9f55dd5fd47",
-        "3932a0abc342e411",
-        "487139f050bf94f2",
-        "da0e7d19773d3621",
-        "8688e986ce8f296c",
-        "d30da63c83e01c3e"
-      ]
+      "current": "5992a339634d3f5f",
+      "former": []
     },
     "syllable/word-39": {
-      "current": "732eb5bb0f6fd81f",
-      "former": [
-        "4e6499e7eb6f304b",
-        "72554d161f4f007a",
-        "46799ad68db09c04",
-        "05454fe47c1fb8f0",
-        "bab4584f0c8b384b",
-        "1ff0ec563b2e6b58",
-        "65edfdf0ef25a678",
-        "c5a7484cb8482096",
-        "d8fe9ac7cba234e1",
-        "732eb5bb0f6fd81f"
-      ]
+      "current": "18966acfdf3a94db",
+      "former": []
     },
     "syllable/word-40": {
-      "current": "00a7364f7859b86d",
-      "former": [
-        "9f33f1f0d4a6585e",
-        "b573eb56a93b1304",
-        "9635daa32023a6cf",
-        "3a7cae82a3d84c7a",
-        "e24517cd20084b05",
-        "eac8cdd9f92d9609",
-        "e260d586f8b4c122",
-        "648830d7406c2831",
-        "e7f9d53ad9ccba90",
-        "00a7364f7859b86d"
-      ]
+      "current": "e66fdd14fd84fec6",
+      "former": []
     },
     "syllable/word-41": {
-      "current": "d10c3afd29675d01",
-      "former": [
-        "ce8585db93e844a1",
-        "05722f1bb6e101ad",
-        "adccf77f3f155ad7",
-        "e0cd1b19049a6199",
-        "781d62bae434824c",
-        "a46fb0d9681f33e3",
-        "0eac4ba9bf42b791",
-        "bafd6486d2ff9272",
-        "d10c3afd29675d01"
-      ]
+      "current": "14ce14c45554d628",
+      "former": []
     },
     "syllable/word-42": {
-      "current": "80f29d7a71508ed2",
-      "former": [
-        "4c0a71a53dd1095b",
-        "51e4c8bb2f412441",
-        "ba1f10d1d752dce1",
-        "b7b27946cb8a5f4a",
-        "06a6a04229e4fc02",
-        "ed582d28bbdb4598",
-        "992a083d56af8a29",
-        "21f362e853079f10",
-        "80f29d7a71508ed2"
-      ]
+      "current": "8b395592abc7cc24",
+      "former": []
     },
     "syllable/word-43": {
-      "current": "833a34a580a54b3b",
-      "former": [
-        "9c3b1422a1ffd122",
-        "f9a4a25c1e67e2a0",
-        "f54a3fafd7bf96bd",
-        "2dd83683a462c0f9",
-        "5dd268d98fc4dd27",
-        "fe8f09a3c6234aa5",
-        "fa03b8e8a7ab54e0",
-        "d3704176f8acbb6e",
-        "976ae6633a25a5b5",
-        "833a34a580a54b3b"
-      ]
+      "current": "5da25af063cbb9f8",
+      "former": []
     },
     "syllable/word-44": {
-      "current": "db615c7c58eed996",
-      "former": [
-        "39856e54a16998da",
-        "e0688a7a7077af04",
-        "8ff566f6b40dc914",
-        "507b21ac928efb02",
-        "f987755a7e726394",
-        "6ddc6c1d7527015d",
-        "08224f9b00f913d7",
-        "c54b1fda0e60e83a",
-        "11c2954bb77f34a1",
-        "db615c7c58eed996"
-      ]
+      "current": "c3988bb96cd723cd",
+      "former": []
     },
     "syllable/word-45": {
-      "current": "b9c9ba7301bb8c23",
-      "former": [
-        "4bcc1e36b0aca1e0",
-        "f5b1d057881aee91",
-        "608ce5a597aa477d",
-        "bbe3bdc435448e90",
-        "9d173591abab19e5",
-        "08743fa26b0df59a",
-        "d23195d94a6bbfb1",
-        "07757fea2c53290a",
-        "bbae07dbce2ee49d",
-        "b9c9ba7301bb8c23"
-      ]
+      "current": "7287e7c1ce0d619f",
+      "former": []
     },
     "syllable/word-46": {
-      "current": "710b023e8b7592f2",
-      "former": [
-        "02b6e369d3947c8d",
-        "e7351d749a375de4",
-        "d84f49e2bbd8b314",
-        "f49548c06042d3c6",
-        "8667b8c4e8e6d6de",
-        "0bdfad8cf00520f0",
-        "fec8976fd625061f",
-        "5319b967bd19ae7d",
-        "606177ccdbb12a52",
-        "710b023e8b7592f2"
-      ]
+      "current": "017e1050548bbea8",
+      "former": []
     },
     "robot/0-0": {
-      "current": "3f7bb56e32af6442",
-      "former": [
-        "2bcb1378afd2887a",
-        "b5dd1454f80c21a6",
-        "76567f468c44afe4",
-        "9f99d8ace3ef3df6",
-        "48266becbc720daa",
-        "e87f23f2db7c15b8",
-        "47bfc91c680fc8d0",
-        "066e1547527f635d",
-        "3f7bb56e32af6442"
-      ]
+      "current": "dd26ccf3b3ee1feb",
+      "former": []
     },
     "robot/0-1": {
-      "current": "3d47df9f903eb263",
-      "former": [
-        "1da75a49d00bfb9b",
-        "7c159025f3dc1fc7",
-        "890b24b7be18c005",
-        "87a6501d0428b117",
-        "7ed04a5d8e3207cb",
-        "8fbd38133626d6d9",
-        "35d48f8dd4111ff1",
-        "6dc6e0164425a0bc",
-        "3d47df9f903eb263"
-      ]
+      "current": "f68a38685bd26bea",
+      "former": []
     },
     "robot/0-2": {
-      "current": "51cf92e1453c6e83",
-      "former": [
-        "9c11096b76edb03b",
-        "3a082e3761d3b367",
-        "4efbaef9e29ea325",
-        "9a1a10afab0a65b7",
-        "0f4417ef26399f6b",
-        "09a531a5c77220f9",
-        "d1e03e5f23197991",
-        "56ba4de8e8a81e1c",
-        "51cf92e1453c6e83"
-      ]
+      "current": "bc5c71f6744a0e8a",
+      "former": []
     },
     "robot/0-3": {
-      "current": "f652264740ad304f",
-      "former": [
-        "abcc8f7df9a18037",
-        "6ea4d2c9b57d54eb",
-        "1c3e7b1f60565fe9",
-        "005a776164eec33b",
-        "8677d7211b0a5f67",
-        "f2eb809b56d2b635",
-        "9ef1a2f1a5f83c9d",
-        "e97e919867f54930",
-        "f652264740ad304f"
-      ]
+      "current": "a19fc100222e9746",
+      "former": []
     },
     "robot/0-4": {
-      "current": "64f3e77681db29c8",
-      "former": [
-        "346085d09055fcb0",
-        "4bf3d25494398e6c",
-        "59bb314ed5e4826e",
-        "8a0a744caf8869bc",
-        "6cf5af0c64822ce0",
-        "b9e693d2274b0bb2",
-        "a2fbb45c77ebbc1a",
-        "23f1804d4befae37",
-        "64f3e77681db29c8"
-      ]
+      "current": "15f5f04bfd598221",
+      "former": []
     },
     "robot/0-5": {
-      "current": "c32f1844135a31b8",
-      "former": [
-        "582dafe6dc7e1600",
-        "fb9f475ae35f50dc",
-        "7a1e4dbc5993205e",
-        "b0d29f5213b0800c",
-        "62ea75129497d250",
-        "f76cbc10a91a2582",
-        "0df6ea025a540e6a",
-        "051781231720ee07",
-        "c32f1844135a31b8"
-      ]
+      "current": "5bb09a4d9c486d91",
+      "former": []
     },
     "robot/1-0": {
-      "current": "618ebd2f4fa7bba3",
-      "former": [
-        "c90544210af0965b",
-        "568caaddf3465587",
-        "df237ba7b798f1c5",
-        "811e3bd543288bd7",
-        "b731b915897c5d8b",
-        "d522bdb353d13299",
-        "4d3bfa85229f7431",
-        "6393c76e2ba1eebc",
-        "618ebd2f4fa7bba3"
-      ]
+      "current": "669d2060fcf7b1aa",
+      "former": []
     },
     "robot/1-1": {
-      "current": "34bc8c34c833e65a",
-      "former": [
-        "ff923a7a4d065aa2",
-        "5fb63f9ee527b67e",
-        "bab9a6cc8c7ed37c",
-        "20d133b61b14ffae",
-        "6ed043764e153ef2",
-        "97fea320769479a0",
-        "d60fd1267895f888",
-        "a3866cbb97d1a3e5",
-        "34bc8c34c833e65a"
-      ]
+      "current": "dab441fdbce5d373",
+      "former": []
     },
     "robot/1-2": {
-      "current": "94eabc71f06df327",
-      "former": [
-        "6cbe7fa708769f9f",
-        "42272b23b99e7d43",
-        "c74da1b9c694e241",
-        "32d1976b3d590393",
-        "04965f2bd8d5e6cf",
-        "eb0833050d98c89d",
-        "7ce892bb7d905275",
-        "2912887271fff118",
-        "94eabc71f06df327"
-      ]
+      "current": "16f2c5cee1385cae",
+      "former": []
     },
     "robot/1-3": {
-      "current": "87774e018257847d",
-      "former": [
-        "18969e3f6fe83085",
-        "bdfba123770b13d9",
-        "86261b69175b8c1b",
-        "e314f58bafa04709",
-        "cb087bcbc0b21ad5",
-        "a083667de88f28c7",
-        "5aef255b140713ef",
-        "3c71c03055b1d6e2",
-        "87774e018257847d"
-      ]
+      "current": "b18e505e02f71034",
+      "former": []
     },
     "robot/1-4": {
-      "current": "ccede7e9e234015d",
-      "former": [
-        "38b7c0dbdc85d1a5",
-        "98c9c027e53cf079",
-        "f7645f2181429f7b",
-        "3ecd549f1c51cda9",
-        "a642e25fe46721f5",
-        "5a63bfdd5307d7a7",
-        "566ce30f9b0b8f8f",
-        "f99c18aeb165ca62",
-        "ccede7e9e234015d"
-      ]
+      "current": "95dc240eec6c3d14",
+      "former": []
     },
     "robot/1-5": {
-      "current": "3296d4fe65e97e9c",
-      "former": [
-        "8bd93fd83b4dafe4",
-        "63b2ce64fe8f73b8",
-        "c735f296a31dfbba",
-        "bb3e3c1c7b19abe8",
-        "30ca82dc3e2aa734",
-        "9c91ab5208589ce6",
-        "b4edd50c1addc4ce",
-        "098afd99fc150523",
-        "3296d4fe65e97e9c"
-      ]
+      "current": "43ad94c3831714f5",
+      "former": []
     },
     "robot/2-0": {
-      "current": "74dd90f46f299cd6",
-      "former": [
-        "d9beca9a5c02682e",
-        "8fa261467b278df2",
-        "430697dc633601f0",
-        "06f9edee4afd4822",
-        "c347eaae8272197e",
-        "493bc3c845acc32c",
-        "5766709e6241d704",
-        "3be9fc8f0ac508e9",
-        "74dd90f46f299cd6"
-      ]
+      "current": "4281f67d6acea2ff",
+      "former": []
     },
     "robot/2-1": {
-      "current": "0e2756d236162bda",
-      "former": [
-        "9d7988a4a0409762",
-        "bd6cb4c083c2f2be",
-        "1fc83bba8528d4fc",
-        "5fe8d4c8108dc1ee",
-        "4fd5fe0804e3a9b2",
-        "fdc3ac46987a36a0",
-        "52399258f6ed3448",
-        "6709b14ba6043805",
-        "0e2756d236162bda"
-      ]
+      "current": "bc29b4af2ce44173",
+      "former": []
     },
     "robot/2-2": {
-      "current": "06ed37491944e8f9",
-      "former": [
-        "2b9b8caf663a6f81",
-        "5293c33be9d5e9dd",
-        "447ec9f19c7dfd9f",
-        "4f52a8c3fe12f80d",
-        "1cdb4e03ba497ed1",
-        "0f3438fd020bc043",
-        "ee0d5f53d19467eb",
-        "f73b430085d321e6",
-        "06ed37491944e8f9"
-      ]
+      "current": "04dca22ea935dd30",
+      "former": []
     },
     "robot/2-3": {
-      "current": "7967b154a5734e66",
-      "former": [
-        "858cc4ae9bed891e",
-        "b3352ed2ffb58142",
-        "6728b9acdc9c2300",
-        "0c9e56aa195e6d92",
-        "4fb3b2ea7979bc4e",
-        "50366d102dfc5adc",
-        "c84c095ac9cb0774",
-        "e25d957964e53f39",
-        "7967b154a5734e66"
-      ]
+      "current": "561bc6ddc49cde8f",
+      "former": []
     },
     "robot/2-4": {
-      "current": "dcf5b56dc1a6cde1",
-      "former": [
-        "30d4de03cb07b499",
-        "831fbdef3ced13c5",
-        "dd810465632bf107",
-        "cfbacf870eb66015",
-        "196902c7892207c9",
-        "0fa787d126984bdb",
-        "ae9c5b777995b073",
-        "6602acfc1139893e",
-        "dcf5b56dc1a6cde1"
-      ]
+      "current": "96d35522e4aa9b28",
+      "former": []
     },
     "robot/2-5": {
-      "current": "140bcfcdb41e9fb7",
-      "former": [
-        "c4a870838f03b88f",
-        "890ab37fb9506753",
-        "6427c4755b0259d1",
-        "d614e4e707384183",
-        "44ac68a77ee26bdf",
-        "66a22ac17987b30d",
-        "428a82979a0c2165",
-        "4c35638a84e365c8",
-        "140bcfcdb41e9fb7"
-      ]
+      "current": "705df0c27db3a33e",
+      "former": []
     },
     "robot/3-0": {
-      "current": "1d5f36f93c40807d",
-      "former": [
-        "f94fa777c7b9d405",
-        "77be360b9dbdc959",
-        "9b750ec1a0ff801b",
-        "47bd88d3aede1889",
-        "99fc9a136666c455",
-        "85bac2752393c4c7",
-        "caa77ce3396fbf6f",
-        "3e457780e6b35f22",
-        "1d5f36f93c40807d"
-      ]
+      "current": "8e8bc666158ba234",
+      "former": []
     },
     "robot/3-1": {
-      "current": "91b37ee111be1ca7",
-      "former": [
-        "7a5560e73374ad9f",
-        "d0d79c93f6a2aa43",
-        "3aad6f2929effec1",
-        "694cd93b0bbcef93",
-        "e7d4cffb727435cf",
-        "abd4e025a9a50a1d",
-        "4928df0b2071ed75",
-        "40b4aaee9ada6658",
-        "91b37ee111be1ca7"
-      ]
+      "current": "9e39ee7ea5a1572e",
+      "former": []
     },
     "robot/3-2": {
-      "current": "7afb4560283d626c",
-      "former": [
-        "4ac0a74a3e79c654",
-        "23bc9a2699c83a08",
-        "a12b4978c509eb0a",
-        "cd4d8a3e6d943258",
-        "d8fab5fec4a9df84",
-        "fc9e7a641266d856",
-        "44fd828e5ae90fbe",
-        "b4a8aabba715de93",
-        "7afb4560283d626c"
-      ]
+      "current": "3799c4a9d5e57bc5",
+      "former": []
     },
     "robot/3-3": {
-      "current": "f9347dc9e648a16f",
-      "former": [
-        "ff1b80dfce41d457",
-        "4be3eb1b1a51440b",
-        "2c3cd78135ac7789",
-        "cd871533fd5c405b",
-        "ba38bcf34532e987",
-        "224b6c3d76a05ed5",
-        "29961e8375ac073d",
-        "0b89112a6d58f910",
-        "f9347dc9e648a16f"
-      ]
+      "current": "342d63060015c066",
+      "former": []
     },
     "robot/3-4": {
-      "current": "1616ff90fabe87f2",
-      "former": [
-        "ebdd0e72ae1f140a",
-        "6c21646e5d537956",
-        "8474536879723994",
-        "d8b4826609893886",
-        "276318a64a4bd25a",
-        "e93809a471d54748",
-        "2ba623369cf09860",
-        "6e751fa1800fb72d",
-        "1616ff90fabe87f2"
-      ]
+      "current": "109e4c19af4a691b",
+      "former": []
     },
     "robot/3-5": {
-      "current": "7a40f49ffbf81951",
-      "former": [
-        "f146c4ad2abdd0e9",
-        "120e1199869a0135",
-        "78d74b375f79ff77",
-        "66206c518627f565",
-        "4de5649173925a39",
-        "93f7fd231e32482b",
-        "3946506159a2aec3",
-        "8c3f911a2e8f23ce",
-        "7a40f49ffbf81951"
-      ]
+      "current": "e993eea0bb90f398",
+      "former": []
     },
     "robot/4-0": {
-      "current": "ceaba636d06f831a",
-      "former": [
-        "a23909186de7d3a2",
-        "d125a124326918fe",
-        "1ee8b1fe4b02a83c",
-        "5e5ab74c538b9f2e",
-        "e76f3a8cfc928cf2",
-        "4c2a7e6a672260e0",
-        "52b3129c1c099988",
-        "46a33ef704269f85",
-        "ceaba636d06f831a"
-      ]
+      "current": "9cba9a1bd7b38b33",
+      "former": []
     },
     "robot/4-1": {
-      "current": "294962a6be408b80",
-      "former": [
-        "3125f3c095af9c78",
-        "0aa8cad48effdc24",
-        "92e87aae21c0bfa6",
-        "2169281c00438874",
-        "d622c4dcc1367fa8",
-        "9e880a72ff9307fa",
-        "0431346cc440bf52",
-        "2e2dc1159c0c417f",
-        "294962a6be408b80"
-      ]
+      "current": "a043d98bdda70369",
+      "former": []
     },
     "robot/4-2": {
-      "current": "8cafc581ad6f162b",
-      "former": [
-        "9c307f1fdf049613",
-        "54927aa3861669cf",
-        "87f295193442c4cd",
-        "bb5d6d3be6d0a01f",
-        "3466fafb66b54b43",
-        "d6ddf31d70503311",
-        "206b6c8b2ed85579",
-        "3425990edde50054",
-        "8cafc581ad6f162b"
-      ]
+      "current": "50e6341eba89aba2",
+      "former": []
     },
     "robot/4-3": {
-      "current": "4595b1663c3fb362",
-      "former": [
-        "cd83f2ac437920da",
-        "3b1d3920bb56e586",
-        "3e0c658ef7d61684",
-        "8b8b33a8a3e5bad6",
-        "80418e6824b4790a",
-        "a1c870f2b43a0bd8",
-        "d2cf2678b5d95db0",
-        "17ad35017860aa9d",
-        "4595b1663c3fb362"
-      ]
+      "current": "431cae4bdb459d8b",
+      "former": []
     },
     "robot/4-4": {
-      "current": "eb8cdeb8a9eb3b26",
-      "former": [
-        "00e71ff275f7625e",
-        "0f59fb7610f74582",
-        "383714f0d2778bc0",
-        "3de917ae4f74c7d2",
-        "d25296ee279edf8e",
-        "7037bd64b874ad9c",
-        "463aebde1bbb47b4",
-        "cd39c571f94c4839",
-        "eb8cdeb8a9eb3b26"
-      ]
+      "current": "0602d4914198d04f",
+      "former": []
     },
     "robot/4-5": {
-      "current": "9f70dc5402ced7f0",
-      "former": [
-        "e09d367e233956c8",
-        "01e8e64208ea1c94",
-        "0bc7289c21243816",
-        "9a90336a2aeb5fc4",
-        "6e20212a690ea518",
-        "e47451700993ee4a",
-        "a44ffa9a93cdd5a2",
-        "28565b47701c2a0f",
-        "9f70dc5402ced7f0"
-      ]
+      "current": "d3c43c6d0104b959",
+      "former": []
+    },
+    "robot/kurz-0": {
+      "current": "cefa7c19f369dbf9",
+      "former": []
+    },
+    "robot/kurz-1": {
+      "current": "4f4321b27a779f4e",
+      "former": []
+    },
+    "robot/kurz-2": {
+      "current": "0e5b4b75ed5d9105",
+      "former": []
+    },
+    "robot/kurz-3": {
+      "current": "80d682b95772fa4d",
+      "former": []
+    },
+    "robot/kurz-4": {
+      "current": "01ef252c39daa942",
+      "former": []
+    },
+    "robot/kurz-5": {
+      "current": "e693ee64449b322c",
+      "former": []
+    },
+    "robot/kurz-6": {
+      "current": "922a951feea86ea7",
+      "former": []
+    },
+    "robot/kurz-7": {
+      "current": "fcf3d59dc0081b51",
+      "former": []
+    },
+    "robot/eichel-0": {
+      "current": "5fa49408e4b675b4",
+      "former": []
+    },
+    "robot/eichel-1": {
+      "current": "d586b3f352d1981f",
+      "former": []
+    },
+    "robot/eichel-2": {
+      "current": "b42a67f2a3791cd8",
+      "former": []
+    },
+    "robot/eichel-3": {
+      "current": "168668032ecec6d3",
+      "former": []
+    },
+    "robot/eichel-4": {
+      "current": "febe01e027fa73aa",
+      "former": []
+    },
+    "robot/eichel-5": {
+      "current": "abde630f05b50c97",
+      "former": []
+    },
+    "robot/eichel-6": {
+      "current": "b124d4a12d641167",
+      "former": []
+    },
+    "robot/eichel-7": {
+      "current": "ac5bf6d6e3897f98",
+      "former": []
+    },
+    "robot/eichel-8": {
+      "current": "9b3fc002d6c7fd14",
+      "former": []
+    },
+    "robot/eichel-9": {
+      "current": "f016b8588b060d52",
+      "former": []
+    },
+    "robot/eichel-10": {
+      "current": "6023b4d386e4a435",
+      "former": []
+    },
+    "robot/eichel-11": {
+      "current": "72a6763dfa9ba5a9",
+      "former": []
+    },
+    "robot/eichel-12": {
+      "current": "029dab8338f84411",
+      "former": []
+    },
+    "robot/eichel-13": {
+      "current": "57e9641ffc0532ef",
+      "former": []
+    },
+    "robot/eichel-14": {
+      "current": "c7bfa566215c6fb6",
+      "former": []
+    },
+    "robot/eichel-15": {
+      "current": "b0584e034afadb81",
+      "former": []
     },
     "treasure/0-0": {
       "current": "920f63d966fc94f5",
@@ -8775,6 +8045,510 @@ window.FK.puzzleReviewCompatibility = {
         "165836e8a19df516",
         "42e8821328cf131b"
       ]
+    },
+    "hide/nest-0": {
+      "current": "057aff141c435b24",
+      "former": []
+    },
+    "hide/nest-1": {
+      "current": "cb149a61ee0a1985",
+      "former": []
+    },
+    "hide/nest-2": {
+      "current": "19027e76da919e26",
+      "former": []
+    },
+    "hide/nest-3": {
+      "current": "8fa09f97c8dcae87",
+      "former": []
+    },
+    "hide/nest-4": {
+      "current": "8eb392c8add25b60",
+      "former": []
+    },
+    "hide/nest-5": {
+      "current": "305625f181583d41",
+      "former": []
+    },
+    "hide/nest-6": {
+      "current": "59c460ba857aeae2",
+      "former": []
+    },
+    "hide/nest-7": {
+      "current": "b797f0037c248b83",
+      "former": []
+    },
+    "hide/nest-8": {
+      "current": "e5ce8caac4aff40c",
+      "former": []
+    },
+    "hide/nest-9": {
+      "current": "29cd5379653a618d",
+      "former": []
+    },
+    "hide/nest-10": {
+      "current": "d7fba0e9be0fd9f5",
+      "former": []
+    },
+    "hide/nest-11": {
+      "current": "8e76981c7966c194",
+      "former": []
+    },
+    "hide/nest-12": {
+      "current": "14ea2d2b9c5f3837",
+      "former": []
+    },
+    "hide/nest-13": {
+      "current": "6ede556639306356",
+      "former": []
+    },
+    "hide/nest-14": {
+      "current": "0b5c98eb48617d91",
+      "former": []
+    },
+    "hide/nest-15": {
+      "current": "3884437884e5f4d0",
+      "former": []
+    },
+    "hide/nest-16": {
+      "current": "1194cb7d84291a93",
+      "former": []
+    },
+    "hide/nest-17": {
+      "current": "c6cb9322bba85d92",
+      "former": []
+    },
+    "hide/nest-18": {
+      "current": "65cb709930188e7d",
+      "former": []
+    },
+    "hide/nest-19": {
+      "current": "f7e003be14601b3c",
+      "former": []
+    },
+    "hide/nest-20": {
+      "current": "957345b75b9e990b",
+      "former": []
+    },
+    "hide/nest-21": {
+      "current": "273d69d671e66f2a",
+      "former": []
+    },
+    "hide/nest-22": {
+      "current": "2f4b5c0f15f84929",
+      "former": []
+    },
+    "hide/nest-23": {
+      "current": "ea3307e422d41b28",
+      "former": []
+    },
+    "hide/nest-24": {
+      "current": "d4af0e6924a8916f",
+      "former": []
+    },
+    "hide/nest-25": {
+      "current": "4235ab52c3e104ae",
+      "former": []
+    },
+    "hide/nest-26": {
+      "current": "7e22e76bc507c5ad",
+      "former": []
+    },
+    "hide/nest-27": {
+      "current": "5c975314ffbc8b6c",
+      "former": []
+    },
+    "hide/nest-28": {
+      "current": "13f680e125c947a3",
+      "former": []
+    },
+    "hide/nest-29": {
+      "current": "6bfac93eb8344b22",
+      "former": []
+    },
+    "read-do/auftrag-0": {
+      "current": "faf0edd7c997b16d",
+      "former": []
+    },
+    "read-do/auftrag-1": {
+      "current": "479515e64107085a",
+      "former": []
+    },
+    "read-do/auftrag-2": {
+      "current": "75cf150e77436796",
+      "former": []
+    },
+    "read-do/auftrag-3": {
+      "current": "205df87dc10cfec9",
+      "former": []
+    },
+    "read-do/auftrag-4": {
+      "current": "591ebffb4e007f17",
+      "former": []
+    },
+    "read-do/auftrag-5": {
+      "current": "1e8de75f4bc8d52b",
+      "former": []
+    },
+    "read-do/auftrag-6": {
+      "current": "b41ad868f02842f4",
+      "former": []
+    },
+    "read-do/auftrag-7": {
+      "current": "325557398a9c0e5f",
+      "former": []
+    },
+    "read-do/auftrag-8": {
+      "current": "958760f30480149f",
+      "former": []
+    },
+    "read-do/auftrag-9": {
+      "current": "f7d3bc59039b9a93",
+      "former": []
+    },
+    "read-do/auftrag-10": {
+      "current": "5ded6e847f24eeea",
+      "former": []
+    },
+    "read-do/auftrag-11": {
+      "current": "5ded164d42b5652d",
+      "former": []
+    },
+    "read-do/auftrag-12": {
+      "current": "d82224ce0941fc2e",
+      "former": []
+    },
+    "read-do/auftrag-13": {
+      "current": "e248f1693b141183",
+      "former": []
+    },
+    "read-do/auftrag-14": {
+      "current": "92c8278c636a65fc",
+      "former": []
+    },
+    "read-do/auftrag-15": {
+      "current": "f67a908a571d1480",
+      "former": []
+    },
+    "read-do/auftrag-16": {
+      "current": "9525c51194476317",
+      "former": []
+    },
+    "read-do/auftrag-17": {
+      "current": "b18f1e0a710011a0",
+      "former": []
+    },
+    "read-do/auftrag-18": {
+      "current": "bdeffe044422f31c",
+      "former": []
+    },
+    "read-do/auftrag-19": {
+      "current": "bbc15184aa1a70f6",
+      "former": []
+    },
+    "read-do/auftrag-20": {
+      "current": "30c5973eaa3f1ace",
+      "former": []
+    },
+    "read-do/auftrag-21": {
+      "current": "f4b5931f26061a6b",
+      "former": []
+    },
+    "read-do/auftrag-22": {
+      "current": "1ac099c00cefe376",
+      "former": []
+    },
+    "read-do/auftrag-23": {
+      "current": "4421b8754e0914cd",
+      "former": []
+    },
+    "read-do/auftrag-24": {
+      "current": "e1fac60bfb2e5a33",
+      "former": []
+    },
+    "read-do/auftrag-25": {
+      "current": "85622363ce005bfb",
+      "former": []
+    },
+    "read-do/auftrag-26": {
+      "current": "f3290f3894ca916e",
+      "former": []
+    },
+    "read-do/auftrag-27": {
+      "current": "4ba7c1836955a079",
+      "former": []
+    },
+    "read-do/auftrag-28": {
+      "current": "f99e4fc8e21a475a",
+      "former": []
+    },
+    "read-do/auftrag-29": {
+      "current": "0f2e794eb718b81e",
+      "former": []
+    },
+    "read-do/auftrag-30": {
+      "current": "155d2bf853f24498",
+      "former": []
+    },
+    "read-do/auftrag-31": {
+      "current": "a8e50b1da9f7cf35",
+      "former": []
+    },
+    "bridge/luecke-0": {
+      "current": "de7df34453134aea",
+      "former": []
+    },
+    "bridge/luecke-1": {
+      "current": "6350a5fa0042666c",
+      "former": []
+    },
+    "bridge/luecke-2": {
+      "current": "9668074bfde9dd63",
+      "former": []
+    },
+    "bridge/luecke-3": {
+      "current": "77e5bd905916fb2a",
+      "former": []
+    },
+    "bridge/luecke-4": {
+      "current": "eb10c5ccc005136a",
+      "former": []
+    },
+    "bridge/luecke-5": {
+      "current": "42a3db3da89f7dad",
+      "former": []
+    },
+    "bridge/luecke-6": {
+      "current": "c9057a58cd806f2e",
+      "former": []
+    },
+    "bridge/luecke-7": {
+      "current": "1a32db4d29b618e9",
+      "former": []
+    },
+    "bridge/luecke-8": {
+      "current": "698fb3a8512899e6",
+      "former": []
+    },
+    "bridge/luecke-9": {
+      "current": "2e1642bc8535ff62",
+      "former": []
+    },
+    "bridge/luecke-10": {
+      "current": "48f5e1b71857eb7d",
+      "former": []
+    },
+    "bridge/luecke-11": {
+      "current": "6b8fd4be3e9f68b6",
+      "former": []
+    },
+    "bridge/luecke-12": {
+      "current": "6e7d70b8c90e7f78",
+      "former": []
+    },
+    "bridge/luecke-13": {
+      "current": "87016842a5eee7b6",
+      "former": []
+    },
+    "bridge/luecke-14": {
+      "current": "53e8067b79a4cbd7",
+      "former": []
+    },
+    "bridge/luecke-15": {
+      "current": "3d51ebaa9c9f70b2",
+      "former": []
+    },
+    "bridge/luecke-16": {
+      "current": "4f89f631e29e307f",
+      "former": []
+    },
+    "bridge/luecke-17": {
+      "current": "99dcdfb8eefd8b5a",
+      "former": []
+    },
+    "bridge/luecke-18": {
+      "current": "ccbc9109a9398259",
+      "former": []
+    },
+    "bridge/luecke-19": {
+      "current": "a56230c9d6b86655",
+      "former": []
+    },
+    "bridge/luecke-20": {
+      "current": "a895cc1032735eb0",
+      "former": []
+    },
+    "bridge/luecke-21": {
+      "current": "2401c7ad8785def7",
+      "former": []
+    },
+    "bridge/luecke-22": {
+      "current": "90959de21ade6554",
+      "former": []
+    },
+    "bridge/luecke-23": {
+      "current": "3528ce703e8cd8f4",
+      "former": []
+    },
+    "bridge/luecke-24": {
+      "current": "274b01d1b24063bf",
+      "former": []
+    },
+    "bridge/luecke-25": {
+      "current": "f7a8700626a64f98",
+      "former": []
+    },
+    "bridge/luecke-26": {
+      "current": "bf8d304a504b273e",
+      "former": []
+    },
+    "bridge/luecke-27": {
+      "current": "17fb6117985ca9f9",
+      "former": []
+    },
+    "bridge/luecke-28": {
+      "current": "40430a04043d3ad6",
+      "former": []
+    },
+    "bridge/luecke-29": {
+      "current": "a115f1a6d409dbd4",
+      "former": []
+    },
+    "bridge/luecke-30": {
+      "current": "e0a6104d1b062ed5",
+      "former": []
+    },
+    "bridge/luecke-31": {
+      "current": "d2eca5f8523176bc",
+      "former": []
+    },
+    "dam/damm-0": {
+      "current": "2ab719f13fd2bfc9",
+      "former": []
+    },
+    "dam/damm-1": {
+      "current": "c697e74bd05dba87",
+      "former": []
+    },
+    "dam/damm-2": {
+      "current": "90db3aca05227704",
+      "former": []
+    },
+    "dam/damm-3": {
+      "current": "b553d82a36dd3882",
+      "former": []
+    },
+    "dam/damm-4": {
+      "current": "b384564961a9ac4d",
+      "former": []
+    },
+    "dam/damm-5": {
+      "current": "ed133952992586c6",
+      "former": []
+    },
+    "dam/damm-6": {
+      "current": "9e6d0f9321f20c4f",
+      "former": []
+    },
+    "dam/damm-7": {
+      "current": "6731c7741b9e4fd4",
+      "former": []
+    },
+    "dam/damm-8": {
+      "current": "6c7dac8424028c4e",
+      "former": []
+    },
+    "dam/damm-9": {
+      "current": "f9991e41a0d2303f",
+      "former": []
+    },
+    "dam/damm-10": {
+      "current": "941f026827c75cf0",
+      "former": []
+    },
+    "dam/damm-11": {
+      "current": "18add89d5c630bf3",
+      "former": []
+    },
+    "dam/damm-12": {
+      "current": "04aa451e16c94b4a",
+      "former": []
+    },
+    "dam/damm-13": {
+      "current": "92e5d8fb54b381fb",
+      "former": []
+    },
+    "dam/damm-14": {
+      "current": "3a4246be39ba3c7c",
+      "former": []
+    },
+    "dam/damm-15": {
+      "current": "84f3a08078de8650",
+      "former": []
+    },
+    "dam/damm-16": {
+      "current": "643148cd39a2303b",
+      "former": []
+    },
+    "dam/damm-17": {
+      "current": "a25eee2ec76976d2",
+      "former": []
+    },
+    "dam/damm-18": {
+      "current": "9e0a13aa4f29e3f0",
+      "former": []
+    },
+    "dam/damm-19": {
+      "current": "75f01c54e66892cc",
+      "former": []
+    },
+    "dam/damm-20": {
+      "current": "a96802bed15250cc",
+      "former": []
+    },
+    "dam/damm-21": {
+      "current": "6cf79c2eee551290",
+      "former": []
+    },
+    "dam/damm-22": {
+      "current": "3e1ed662394a4196",
+      "former": []
+    },
+    "dam/damm-23": {
+      "current": "5e951c5331185277",
+      "former": []
+    },
+    "dam/damm-24": {
+      "current": "1d37bbb5cbeae327",
+      "former": []
+    },
+    "dam/damm-25": {
+      "current": "a71e1c640c2b62b4",
+      "former": []
+    },
+    "dam/damm-26": {
+      "current": "471f0ec43bff5c40",
+      "former": []
+    },
+    "dam/damm-27": {
+      "current": "ea17cf7237387a04",
+      "former": []
+    },
+    "dam/damm-28": {
+      "current": "79e1fac177726d99",
+      "former": []
+    },
+    "dam/damm-29": {
+      "current": "ef05c4d1fd70f10f",
+      "former": []
+    },
+    "dam/damm-30": {
+      "current": "6744cf4c022941c8",
+      "former": []
+    },
+    "dam/damm-31": {
+      "current": "ce381ccfb68e4309",
+      "former": []
     }
   }
 };

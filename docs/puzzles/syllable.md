@@ -5,7 +5,7 @@
 - Stabile Rätsel-ID: `syllable`
 - Host: bird
 - Related competence: **D.1.A.1.b** — Wörter in Silben zerlegen
-- Difficulty: 1–5 Silben; vertraute Bildwörter
+- Difficulty: 1–5 Silben; vertraute Bildwörter; pro Silbe hüpft die Meise ein Blatt weiter, dann prüft das Häkchen
 - Waldpost-Stufe: Stufe 1.1–1.3 (Laute und Silben); Regel: Ein oder zwei Silben: 1.1; drei: 1.2; vier oder fünf: 1.3; Verteilung: 1.1 × 29, 1.2 × 10, 1.3 × 8
 - Pool: 47 Aufgaben; eine Runde enthält fünf.
 - Review: solve every unconfirmed iteration to approve it; × rejects with an optional note. The puzzle is released when all current iterations passed. Exact per-iteration revisions gate release; only affected iterations require review after changes.
@@ -86,7 +86,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Hase",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Hase",
       "picture": "hare-sit",
       "parts": [
@@ -94,11 +94,7 @@ These definitions are the same finite data used by the game and review previews.
         "se"
       ],
       "answer": 2,
-      "choices": [
-        2,
-        3,
-        4
-      ]
+      "pads": 5
     }
   },
   {
@@ -106,7 +102,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Biber",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Biber",
       "picture": "beaver",
       "parts": [
@@ -114,11 +110,7 @@ These definitions are the same finite data used by the game and review previews.
         "ber"
       ],
       "answer": 2,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "pads": 5
     }
   },
   {
@@ -126,7 +118,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Igel",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Igel",
       "picture": "hedgehog",
       "parts": [
@@ -134,11 +126,7 @@ These definitions are the same finite data used by the game and review previews.
         "gel"
       ],
       "answer": 2,
-      "choices": [
-        2,
-        3,
-        4
-      ]
+      "pads": 5
     }
   },
   {
@@ -146,7 +134,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Feder",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Feder",
       "picture": "forest-feather",
       "parts": [
@@ -154,11 +142,7 @@ These definitions are the same finite data used by the game and review previews.
         "der"
       ],
       "answer": 2,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "pads": 5
     }
   },
   {
@@ -166,7 +150,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Rose",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Rose",
       "picture": "forest-rose",
       "parts": [
@@ -174,11 +158,7 @@ These definitions are the same finite data used by the game and review previews.
         "se"
       ],
       "answer": 2,
-      "choices": [
-        2,
-        3,
-        4
-      ]
+      "pads": 5
     }
   },
   {
@@ -186,7 +166,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lupe",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Lupe",
       "picture": "magnifier",
       "parts": [
@@ -194,11 +174,7 @@ These definitions are the same finite data used by the game and review previews.
         "pe"
       ],
       "answer": 2,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "pads": 5
     }
   },
   {
@@ -206,7 +182,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Blume",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Blume",
       "picture": "forest-flower",
       "parts": [
@@ -214,11 +190,7 @@ These definitions are the same finite data used by the game and review previews.
         "me"
       ],
       "answer": 2,
-      "choices": [
-        2,
-        3,
-        4
-      ]
+      "pads": 5
     }
   },
   {
@@ -226,7 +198,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Tanne",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Tanne",
       "picture": "forest-fir",
       "parts": [
@@ -234,11 +206,7 @@ These definitions are the same finite data used by the game and review previews.
         "ne"
       ],
       "answer": 2,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "pads": 5
     }
   },
   {
@@ -246,7 +214,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Apfel",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Apfel",
       "picture": "forest-apple",
       "parts": [
@@ -254,11 +222,7 @@ These definitions are the same finite data used by the game and review previews.
         "fel"
       ],
       "answer": 2,
-      "choices": [
-        2,
-        3,
-        4
-      ]
+      "pads": 5
     }
   },
   {
@@ -266,7 +230,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Raupe",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Raupe",
       "picture": "caterpillar",
       "parts": [
@@ -274,11 +238,7 @@ These definitions are the same finite data used by the game and review previews.
         "pe"
       ],
       "answer": 2,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "pads": 5
     }
   },
   {
@@ -286,7 +246,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Beere",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Beere",
       "picture": "forest-berry",
       "parts": [
@@ -294,11 +254,7 @@ These definitions are the same finite data used by the game and review previews.
         "re"
       ],
       "answer": 2,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "pads": 5
     }
   },
   {
@@ -306,7 +262,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Biene",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Biene",
       "picture": "bee",
       "parts": [
@@ -314,11 +270,7 @@ These definitions are the same finite data used by the game and review previews.
         "ne"
       ],
       "answer": 2,
-      "choices": [
-        2,
-        3,
-        4
-      ]
+      "pads": 5
     }
   },
   {
@@ -326,18 +278,14 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Maus",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Maus",
       "picture": "mouse-sit",
       "parts": [
         "Maus"
       ],
       "answer": 1,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "pads": 5
     }
   },
   {
@@ -345,18 +293,14 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Baum",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Baum",
       "picture": "tree",
       "parts": [
         "Baum"
       ],
       "answer": 1,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "pads": 5
     }
   },
   {
@@ -364,18 +308,14 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Pilz",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Pilz",
       "picture": "forest-mushroom",
       "parts": [
         "Pilz"
       ],
       "answer": 1,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "pads": 5
     }
   },
   {
@@ -383,18 +323,14 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Nuss",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Nuss",
       "picture": "walnut",
       "parts": [
         "Nuss"
       ],
       "answer": 1,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "pads": 5
     }
   },
   {
@@ -402,18 +338,14 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Fisch",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Fisch",
       "picture": "fish-swim",
       "parts": [
         "Fisch"
       ],
       "answer": 1,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "pads": 5
     }
   },
   {
@@ -421,18 +353,14 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Nest",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Nest",
       "picture": "nest",
       "parts": [
         "Nest"
       ],
       "answer": 1,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "pads": 5
     }
   },
   {
@@ -440,18 +368,14 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Blatt",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Blatt",
       "picture": "forest-leaf",
       "parts": [
         "Blatt"
       ],
       "answer": 1,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "pads": 5
     }
   },
   {
@@ -459,7 +383,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Sonne",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Sonne",
       "picture": "sun",
       "parts": [
@@ -467,11 +391,7 @@ These definitions are the same finite data used by the game and review previews.
         "ne"
       ],
       "answer": 2,
-      "choices": [
-        2,
-        3,
-        4
-      ]
+      "pads": 5
     }
   },
   {
@@ -479,7 +399,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Schmetterling",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Schmetterling",
       "picture": "butterfly",
       "parts": [
@@ -488,11 +408,7 @@ These definitions are the same finite data used by the game and review previews.
         "ling"
       ],
       "answer": 3,
-      "choices": [
-        2,
-        3,
-        4
-      ]
+      "pads": 5
     }
   },
   {
@@ -500,7 +416,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Ameise",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Ameise",
       "picture": "ant",
       "parts": [
@@ -509,11 +425,7 @@ These definitions are the same finite data used by the game and review previews.
         "se"
       ],
       "answer": 3,
-      "choices": [
-        3,
-        4,
-        5
-      ]
+      "pads": 5
     }
   },
   {
@@ -521,7 +433,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Banane",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Banane",
       "picture": "banana",
       "parts": [
@@ -530,11 +442,7 @@ These definitions are the same finite data used by the game and review previews.
         "ne"
       ],
       "answer": 3,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "pads": 5
     }
   },
   {
@@ -542,7 +450,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Tomate",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Tomate",
       "picture": "tomato",
       "parts": [
@@ -551,11 +459,7 @@ These definitions are the same finite data used by the game and review previews.
         "te"
       ],
       "answer": 3,
-      "choices": [
-        2,
-        3,
-        4
-      ]
+      "pads": 5
     }
   },
   {
@@ -563,7 +467,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Kamera",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Kamera",
       "picture": "camera",
       "parts": [
@@ -572,11 +476,7 @@ These definitions are the same finite data used by the game and review previews.
         "ra"
       ],
       "answer": 3,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "pads": 5
     }
   },
   {
@@ -584,7 +484,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Nadel",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Nadel",
       "picture": "needle",
       "parts": [
@@ -592,11 +492,7 @@ These definitions are the same finite data used by the game and review previews.
         "del"
       ],
       "answer": 2,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "pads": 5
     }
   },
   {
@@ -604,7 +500,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Gabel",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Gabel",
       "picture": "fork",
       "parts": [
@@ -612,11 +508,7 @@ These definitions are the same finite data used by the game and review previews.
         "bel"
       ],
       "answer": 2,
-      "choices": [
-        2,
-        3,
-        4
-      ]
+      "pads": 5
     }
   },
   {
@@ -624,7 +516,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Glocke",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Glocke",
       "picture": "bell",
       "parts": [
@@ -632,11 +524,7 @@ These definitions are the same finite data used by the game and review previews.
         "cke"
       ],
       "answer": 2,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "pads": 5
     }
   },
   {
@@ -644,7 +532,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Karotte",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Karotte",
       "picture": "carrot",
       "parts": [
@@ -653,11 +541,7 @@ These definitions are the same finite data used by the game and review previews.
         "te"
       ],
       "answer": 3,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "pads": 5
     }
   },
   {
@@ -665,7 +549,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Wolke",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Wolke",
       "picture": "cloud",
       "parts": [
@@ -673,11 +557,7 @@ These definitions are the same finite data used by the game and review previews.
         "ke"
       ],
       "answer": 2,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "pads": 5
     }
   },
   {
@@ -685,7 +565,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Schaufel",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Schaufel",
       "picture": "spade",
       "parts": [
@@ -693,11 +573,7 @@ These definitions are the same finite data used by the game and review previews.
         "fel"
       ],
       "answer": 2,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "pads": 5
     }
   },
   {
@@ -705,7 +581,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Kuchen",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Kuchen",
       "picture": "cake",
       "parts": [
@@ -713,11 +589,7 @@ These definitions are the same finite data used by the game and review previews.
         "chen"
       ],
       "answer": 2,
-      "choices": [
-        2,
-        3,
-        4
-      ]
+      "pads": 5
     }
   },
   {
@@ -725,7 +597,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Regen",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Regen",
       "picture": "rain",
       "parts": [
@@ -733,11 +605,7 @@ These definitions are the same finite data used by the game and review previews.
         "gen"
       ],
       "answer": 2,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "pads": 5
     }
   },
   {
@@ -745,7 +613,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Vogel",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Vogel",
       "picture": "bird-sit",
       "parts": [
@@ -753,11 +621,7 @@ These definitions are the same finite data used by the game and review previews.
         "gel"
       ],
       "answer": 2,
-      "choices": [
-        2,
-        3,
-        4
-      ]
+      "pads": 5
     }
   },
   {
@@ -765,7 +629,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Schnecke",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Schnecke",
       "picture": "snail",
       "parts": [
@@ -773,11 +637,7 @@ These definitions are the same finite data used by the game and review previews.
         "cke"
       ],
       "answer": 2,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "pads": 5
     }
   },
   {
@@ -785,7 +645,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Schokolade",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Schokolade",
       "picture": "chocolate",
       "parts": [
@@ -795,11 +655,7 @@ These definitions are the same finite data used by the game and review previews.
         "de"
       ],
       "answer": 4,
-      "choices": [
-        3,
-        4,
-        5
-      ]
+      "pads": 5
     }
   },
   {
@@ -807,7 +663,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lokomotive",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Lokomotive",
       "picture": "steam-train",
       "parts": [
@@ -818,11 +674,7 @@ These definitions are the same finite data used by the game and review previews.
         "ve"
       ],
       "answer": 5,
-      "choices": [
-        3,
-        4,
-        5
-      ]
+      "pads": 5
     }
   },
   {
@@ -830,7 +682,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Wassermelone",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Wassermelone",
       "picture": "watermelon",
       "parts": [
@@ -841,11 +693,7 @@ These definitions are the same finite data used by the game and review previews.
         "ne"
       ],
       "answer": 5,
-      "choices": [
-        3,
-        4,
-        5
-      ]
+      "pads": 5
     }
   },
   {
@@ -853,7 +701,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Feuerwehrauto",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Feuerwehrauto",
       "picture": "fire-engine",
       "parts": [
@@ -864,11 +712,7 @@ These definitions are the same finite data used by the game and review previews.
         "to"
       ],
       "answer": 5,
-      "choices": [
-        3,
-        4,
-        5
-      ]
+      "pads": 5
     }
   },
   {
@@ -876,7 +720,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Sonnenblume",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Sonnenblume",
       "picture": "sunflower",
       "parts": [
@@ -886,11 +730,7 @@ These definitions are the same finite data used by the game and review previews.
         "me"
       ],
       "answer": 4,
-      "choices": [
-        3,
-        4,
-        5
-      ]
+      "pads": 5
     }
   },
   {
@@ -898,7 +738,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Marienkäfer",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Marienkäfer",
       "picture": "ladybird",
       "parts": [
@@ -909,11 +749,7 @@ These definitions are the same finite data used by the game and review previews.
         "fer"
       ],
       "answer": 5,
-      "choices": [
-        3,
-        4,
-        5
-      ]
+      "pads": 5
     }
   },
   {
@@ -921,7 +757,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Eichhörnchen",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Eichhörnchen",
       "picture": "squirrel-sit",
       "parts": [
@@ -930,11 +766,7 @@ These definitions are the same finite data used by the game and review previews.
         "chen"
       ],
       "answer": 3,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "pads": 5
     }
   },
   {
@@ -942,7 +774,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Murmeltier",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Murmeltier",
       "picture": "alpine-marmot",
       "parts": [
@@ -951,11 +783,7 @@ These definitions are the same finite data used by the game and review previews.
         "tier"
       ],
       "answer": 3,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "pads": 5
     }
   },
   {
@@ -963,7 +791,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Schildkröte",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Schildkröte",
       "picture": "tortoise",
       "parts": [
@@ -972,11 +800,7 @@ These definitions are the same finite data used by the game and review previews.
         "te"
       ],
       "answer": 3,
-      "choices": [
-        2,
-        3,
-        4
-      ]
+      "pads": 5
     }
   },
   {
@@ -984,7 +808,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Erdbeere",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Erdbeere",
       "picture": "strawberry",
       "parts": [
@@ -993,11 +817,7 @@ These definitions are the same finite data used by the game and review previews.
         "re"
       ],
       "answer": 3,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "pads": 5
     }
   },
   {
@@ -1005,7 +825,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Regenbogen",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Regenbogen",
       "picture": "rainbow-arch",
       "parts": [
@@ -1015,11 +835,7 @@ These definitions are the same finite data used by the game and review previews.
         "gen"
       ],
       "answer": 4,
-      "choices": [
-        2,
-        3,
-        4
-      ]
+      "pads": 5
     }
   },
   {
@@ -1027,7 +843,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Gänseblümchen",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Hüpfe für jede Silbe ein Blatt weiter.",
       "word": "Gänseblümchen",
       "picture": "daisy",
       "parts": [
@@ -1037,11 +853,7 @@ These definitions are the same finite data used by the game and review previews.
         "chen"
       ],
       "answer": 4,
-      "choices": [
-        3,
-        4,
-        5
-      ]
+      "pads": 5
     }
   }
 ]

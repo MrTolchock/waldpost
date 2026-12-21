@@ -29,7 +29,7 @@ test('every active puzzle has at least 25 unique finite definitions, competence 
    if(q.kind==='survey'&&q.task==='most'){const max=Math.max(...q.counts);assert.equal(q.counts.filter(n=>n===max).length,1);assert.equal(q.answer,q.fruit[q.counts.indexOf(max)]);}
   }
  }
- assert.equal(total,672); // Mengen zählen retired in 9.4.47; Mengen abziehen (45) added 5 Dec 2026
+ assert.equal(total,822); // Mengen zählen retired in 9.4.47; Mengen abziehen (45) added 5 Dec 2026; 10.2.2: 24 Reh boards and four new Rätsel (126)
 });
 test('rhyme pairs are distinct even when their word order is ignored',()=>{
  const pool=setup().FK.puzzleCatalogue.iterations('friends-bird'),pairs=pool.map(it=>[it.question.text,it.question.answer].map(w=>w.toLocaleLowerCase('de-CH')).sort().join('/'));
@@ -88,7 +88,8 @@ test('latest review fixes apply throughout the relevant pools and retire the req
  assert.equal(badger('riddle-16').text,'Was braucht eine Pflanze zum Wachsen?');
  assert.equal(badger('riddle-24').text,'Was ernten wir vom Birnbaum?');
  assert.equal(badger('riddle-22').answer,'watering-can');
- for(const it of C.iterations('syllable')){assert.equal(it.question.prompt,'Wie viele Silben hat das Wort?');assert.equal(it.question.answer,it.question.parts.length);assert.equal(it.question.choices.length,3);}
+ // 10.2.2: Blaumeise hops one leaf per syllable instead of choosing a number.
+ for(const it of C.iterations('syllable')){assert.equal(it.question.prompt,'Hüpfe für jede Silbe ein Blatt weiter.');assert.equal(it.question.answer,it.question.parts.length);assert.equal(it.question.choices,undefined);assert.ok(it.question.pads>=it.question.answer);}
  assert.ok(C.iterations('syllable').some(it=>it.question.answer===4));assert.ok(C.iterations('syllable').some(it=>it.question.answer===5));
  for(const {question} of C.iterations('treasure'))assert.ok(question.choices.every(choice=>choice===question.answer||!question.objects.includes(choice)));
  for(const {id,question:q} of C.iterations('neighbours')){assert.equal(q.choices.length>=3,true,id);assert.ok(q.choices.includes(q.answer[1]),id);if(q.given==='left')assert.equal(q.choices.includes(q.n-1),false,id+' never offers the given number again');else assert.ok(q.choices.includes(q.answer[0]),id);}

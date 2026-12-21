@@ -3433,7 +3433,7 @@
         },
         {
           "id": "bowl",
-          "label": "bowl",
+          "label": "Schüssel",
           "sheet": "alphabet",
           "index": 14,
           "column": 2,
@@ -3447,7 +3447,9 @@
           "tokens": [
             "🥣"
           ],
-          "usedBy": []
+          "usedBy": [
+            "read-do"
+          ]
         },
         {
           "id": "spade",
@@ -4412,7 +4414,9 @@
           "tokens": [
             "🪣"
           ],
-          "usedBy": []
+          "usedBy": [
+            "read-do"
+          ]
         },
         {
           "id": "letter",
@@ -13822,7 +13826,7 @@
         },
         {
           "id": "pine-cone",
-          "label": "Tannzapfen",
+          "label": "Tannenzapfen",
           "sheet": "expansion-woodland-finds",
           "index": 7,
           "column": 3,
@@ -14813,7 +14817,7 @@
         },
         {
           "id": "fallen-log",
-          "label": "Baumstamm",
+          "label": "Stamm",
           "sheet": "expansion-woodland-places",
           "index": 2,
           "column": 2,
@@ -14825,7 +14829,9 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": []
+          "usedBy": [
+            "dam"
+          ]
         },
         {
           "id": "tree-stump",
@@ -15303,7 +15309,10 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": []
+          "usedBy": [
+            "hide",
+            "dam"
+          ]
         },
         {
           "id": "ivy-sprig",
@@ -16306,7 +16315,10 @@
             "friends-beaver",
             "friends-badger",
             "friends-ibex",
-            "treasure"
+            "robot",
+            "treasure",
+            "hide",
+            "bridge"
           ]
         },
         {
@@ -16359,7 +16371,8 @@
             "subtract",
             "compare",
             "vowels",
-            "read-puzzle"
+            "read-puzzle",
+            "read-do"
           ]
         },
         {
@@ -16393,7 +16406,11 @@
             "compare",
             "mirror",
             "vowels",
-            "read-puzzle"
+            "read-puzzle",
+            "hide",
+            "read-do",
+            "bridge",
+            "dam"
           ]
         },
         {
@@ -16441,7 +16458,8 @@
             "syllable",
             "robot",
             "vowels",
-            "read-puzzle"
+            "read-puzzle",
+            "bridge"
           ]
         },
         {
@@ -16496,7 +16514,11 @@
             "compare",
             "mirror",
             "vowels",
-            "read-puzzle"
+            "read-puzzle",
+            "hide",
+            "read-do",
+            "bridge",
+            "dam"
           ]
         },
         {
@@ -16556,7 +16578,8 @@
           "usedBy": [
             "friends-ibex",
             "robot",
-            "treasure"
+            "treasure",
+            "dam"
           ]
         },
         {
@@ -16575,7 +16598,9 @@
           "tokens": [],
           "usedBy": [
             "friends-beaver",
-            "mirror"
+            "syllable",
+            "mirror",
+            "dam"
           ]
         },
         {
@@ -18602,7 +18627,9 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": []
+          "usedBy": [
+            "read-do"
+          ]
         },
         {
           "id": "habitat-pond",

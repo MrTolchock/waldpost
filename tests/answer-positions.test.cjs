@@ -11,7 +11,7 @@ test('across real rounds no answer position dominates in any Rätsel',()=>{
  for(const game of FK.friendsLibrary.catalogue()){
   const counts=new Map();let total=0,size=0;
   for(let seed=1;seed<=400;seed++)for(const it of C.select(game.id,seed*7919)){
-   const q=it.question;if(!q.choices||q.kind==='compare')continue; // compare cards are the two fish groups themselves
+   const q=it.question;if(!q.choices||q.kind==='compare'||q.kind==='dam')continue; // compare cards are the two fish groups themselves; the dam bank is every building block, used in sequence
    const slot=slotOf(q);counts.set(slot,(counts.get(slot)||0)+1);total++;size=Math.max(size,q.kind==='neighbours'?3:q.choices.length);
   }
   if(!total)continue;
@@ -21,7 +21,7 @@ test('across real rounds no answer position dominates in any Rätsel',()=>{
 });
 test('number choices are ascending windows whose answer is not always the middle value',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue;
- for(const id of ['count','add','subtract','rocket','syllable']){
+ for(const id of ['count','add','subtract','rocket']){
   const items=C.iterations(id),middle=items.filter(it=>it.question.choices[1]===it.question.answer).length;
   for(const it of items){const c=it.question.choices;assert.deepEqual([...c],[c[0],c[0]+1,c[0]+2],it.id);assert.ok(c.includes(it.question.answer),it.id);}
   assert.ok(middle/items.length<0.45,id+': middle value correct in '+middle+' of '+items.length);

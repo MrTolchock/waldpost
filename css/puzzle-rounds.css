@@ -593,3 +593,9 @@ body .screen-puzzle .puzzle-log.placed.is-correct .puzzle-log-wood{border-color:
 body .screen-puzzle .puzzle-dam .puzzle-pattern-cell.built{min-width:0 !important;min-height:0 !important;padding:0 !important;border-radius:14px}
 
 @media (prefers-reduced-motion:reduce){body .screen-puzzle :is(.puzzle-hop-bird.jump,.puzzle-route-cell.post.bump>.forest-portrait){animation:none !important}}
+
+/* Each Rätsel ends with its own little scene inside the shared celebration (js/friends/puzzle-endings.js). */
+.ending-stage{position:relative;width:min(460px,100%);height:170px;margin:0 auto 6px;container-type:size;overflow:hidden;border-radius:18px}
+.ending-sprite{position:absolute;left:0;top:0;display:block;aspect-ratio:1}
+.ending-sprite>*{display:block;width:100% !important;height:100% !important}
+@media(max-width:600px){.ending-stage{height:120px}}

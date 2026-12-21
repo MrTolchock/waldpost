@@ -5,15 +5,17 @@ function setup(saved){
  for(const path of ['js/learn/glyphs.js','js/learn/routes.js','js/friends/puzzles.js','js/friends/library.js','js/friends/puzzle-rounds.js','js/friends/puzzle-catalogue.js'])vm.runInContext(fs.readFileSync(path,'utf8'),ctx);
  return {FK,memory};
 }
-test('all 17 active riddles have one route, one instruction and five tasks; retired games are absent',()=>{
- // 9.4.43: six reading Rätsel are one Rätsel of Dachs; 9.4.47 retires Mengen zählen; Mengen abziehen is added on 5 Dec 2026.
- const {FK}=setup(),entries=FK.friendsLibrary.catalogue();assert.equal(entries.length,17);assert.equal(new Set(entries.map(g=>g.id)).size,17);
+test('all 21 active riddles have one route, one instruction and five tasks; retired games are absent',()=>{
+ // 9.4.43: six reading Rätsel are one Rätsel of Dachs; 9.4.47 retires Mengen zählen; Mengen abziehen is added on 5 Dec 2026;
+ // 10.2.2 (21 Dec 2026) adds Verstecke wiederfinden, Lesen und tun, Brücke bauen and Muster weiterbauen.
+ const {FK}=setup(),entries=FK.friendsLibrary.catalogue();assert.equal(entries.length,21);assert.equal(new Set(entries.map(g=>g.id)).size,21);
  for(const g of entries){assert.ok(FK.puzzleRounds.instructions[g.id],g.id);assert.ok(g.host);assert.ok(['puzzle','trace'].includes(g.screen));}
  assert.ok(!entries.some(g=>['rhyme','dots','double','shapes','survey'].includes(g.id)));assert.ok(!entries.some(g=>['trace', 'trace-numbers', 'friends-frog', 'friends-kingfisher', 'read-colours', 'read-leaves', 'read-word'].includes(g.id)));
 });
 test('generated questions stay deterministic, solvable and distinct in a five-task session',()=>{
  const {FK}=setup(),R=FK.puzzleRounds;
- for(let seed=0;seed<80;seed++)for(const {id}of FK.friendsLibrary.catalogue().filter(g=>!g.id.startsWith('friends-'))){
+ for(let seed=0;seed<80;seed++)// The Rätsel of 10.2.2 exist only as finite catalogue pools, without a legacy generator.
+ for(const {id}of FK.friendsLibrary.catalogue().filter(g=>!g.id.startsWith('friends-')&&!['hide','read-do','bridge','dam'].includes(g.id))){
   const questions=Array.from({length:5},(_,i)=>R.question(id,i,seed));
   for(const [i,q]of questions.entries()){
    assert.equal(JSON.stringify(q),JSON.stringify(R.question(id,i,seed)),id);

@@ -40,7 +40,7 @@ Release only when every Rätsel is approved in the development version.
 4. Run the checks in [Development](DEVELOPMENT.md), including `tests/release-channel.test.cjs` (every released Rätsel matches its current revision) and `tests/release-channel-browser.cjs`.
 5. Commit on `dev`, then fast-forward `main` to it and push both. The workflow publishes both copies; the children's app updates at its next idle update check, keeping save and play log.
 
-A code change to a released Rätsel without a new release list fails `tests/release-channel.test.cjs`, and would otherwise hide that Rätsel in the children's version until it is reviewed and released again.
+At a release (development build 0) a code change to a released Rätsel without a new release list fails `tests/release-channel.test.cjs`, because it would hide that Rätsel in the children's version until it is reviewed and released again. On later development builds (10.2.1, 10.2.2, …) a released Rätsel may change on purpose; the test then only lists it as one to review again, and `node tools/release-manifest.cjs` must include its new approved revision before the next release.
 
 ## One-time setup
 

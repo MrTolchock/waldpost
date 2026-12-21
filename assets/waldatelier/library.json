@@ -81,6 +81,22 @@
     "read-puzzle": {
       "title": "Silben zu Wörtern verbinden",
       "host": "owl"
+    },
+    "hide": {
+      "title": "Verstecke wiederfinden",
+      "host": "squirrel"
+    },
+    "read-do": {
+      "title": "Lesen und tun",
+      "host": "badger"
+    },
+    "bridge": {
+      "title": "Zahlen zerlegen",
+      "host": "ibex"
+    },
+    "dam": {
+      "title": "Muster weiterbauen",
+      "host": "beaver"
     }
   },
   "sheets": [
@@ -2186,7 +2202,7 @@
     },
     {
       "id": "bowl",
-      "label": "bowl",
+      "label": "Schüssel",
       "sheet": "alphabet",
       "index": 14,
       "column": 2,
@@ -2200,7 +2216,9 @@
       "tokens": [
         "🥣"
       ],
-      "usedBy": []
+      "usedBy": [
+        "read-do"
+      ]
     },
     {
       "id": "bracket-fungus",
@@ -2314,7 +2332,9 @@
       "tokens": [
         "🪣"
       ],
-      "usedBy": []
+      "usedBy": [
+        "read-do"
+      ]
     },
     {
       "id": "bumblebee",
@@ -4017,7 +4037,9 @@
         "height": 320
       },
       "tokens": [],
-      "usedBy": []
+      "usedBy": [
+        "read-do"
+      ]
     },
     {
       "id": "fabric-pouch",
@@ -4037,7 +4059,7 @@
     },
     {
       "id": "fallen-log",
-      "label": "Baumstamm",
+      "label": "Stamm",
       "sheet": "expansion-woodland-places",
       "index": 2,
       "column": 2,
@@ -4049,7 +4071,9 @@
         "height": 320
       },
       "tokens": [],
-      "usedBy": []
+      "usedBy": [
+        "dam"
+      ]
     },
     {
       "id": "feather",
@@ -4371,7 +4395,8 @@
         "subtract",
         "compare",
         "vowels",
-        "read-puzzle"
+        "read-puzzle",
+        "read-do"
       ]
     },
     {
@@ -4390,7 +4415,9 @@
       "tokens": [],
       "usedBy": [
         "friends-beaver",
-        "mirror"
+        "syllable",
+        "mirror",
+        "dam"
       ]
     },
     {
@@ -4438,7 +4465,8 @@
         "syllable",
         "robot",
         "vowels",
-        "read-puzzle"
+        "read-puzzle",
+        "bridge"
       ]
     },
     {
@@ -4472,7 +4500,11 @@
         "compare",
         "mirror",
         "vowels",
-        "read-puzzle"
+        "read-puzzle",
+        "hide",
+        "read-do",
+        "bridge",
+        "dam"
       ]
     },
     {
@@ -4558,7 +4590,11 @@
         "compare",
         "mirror",
         "vowels",
-        "read-puzzle"
+        "read-puzzle",
+        "hide",
+        "read-do",
+        "bridge",
+        "dam"
       ]
     },
     {
@@ -4637,7 +4673,10 @@
         "friends-beaver",
         "friends-badger",
         "friends-ibex",
-        "treasure"
+        "robot",
+        "treasure",
+        "hide",
+        "bridge"
       ]
     },
     {
@@ -4749,7 +4788,8 @@
       "usedBy": [
         "friends-ibex",
         "robot",
-        "treasure"
+        "treasure",
+        "dam"
       ]
     },
     {
@@ -7146,7 +7186,10 @@
         "height": 320
       },
       "tokens": [],
-      "usedBy": []
+      "usedBy": [
+        "hide",
+        "dam"
+      ]
     },
     {
       "id": "moth",
@@ -8321,7 +8364,7 @@
     },
     {
       "id": "pine-cone",
-      "label": "Tannzapfen",
+      "label": "Tannenzapfen",
       "sheet": "expansion-woodland-finds",
       "index": 7,
       "column": 3,
