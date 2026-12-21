@@ -82,6 +82,8 @@
     target:(id,index)=>engine.target(id,index),
     choose:(id,candidates,goal,rand,recent)=>engine.choose(id,candidates,goal,rand,recent,items(id)),
     expect:(id,item)=>engine.expect(id,item,items(id)),
+    // Stufen of which she has answered at least one Aufgabe.
+    played:id=>new Set(items(id).filter(it=>engine.state.items[it.id]?.n>0).map(it=>L().level(id,it))),
     item:itemId=>engine.state.items[itemId]?{...engine.state.items[itemId]}:null,
     // Summary for the parent settings and the Rätsel-Prüfung.
     summary(id){if(!L()?.has(id))return null;const c=engine.state.child[id],r=engine.childRating(id,items(id)),st=stufe(id,r);

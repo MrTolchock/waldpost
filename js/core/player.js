@@ -29,7 +29,7 @@
     if (['child', 'guest'].includes(session.get())) return false;
     return local ? params.get('players') === '1' : true;
   }
-  const guestKeys = ['farbtupf.friends.guest.v1', 'farbtupf.friends.guest.v1.backup', 'farbtupf.friends.guest.v1.log', 'farbtupf.puzzles.guest.v1'];
+  const guestKeys = ['farbtupf.friends.guest.v1', 'farbtupf.friends.guest.v1.backup', 'farbtupf.friends.guest.v1.log', 'farbtupf.puzzles.guest.v1', 'farbtupf.ratings.guest.v1'];
   FK.player = {
     FROM_SCREEN, guestKeys,
     id, needsChoice, root,

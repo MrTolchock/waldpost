@@ -6,8 +6,8 @@
 - Host: fish
 - Related competence: **MA.1.A.3.a** — Sichtbare Gruppen addieren
 - Difficulty: Zwei positive Summanden; Summe höchstens 10
-- Waldpost-Stufe: Stufe 1.1–1.2 (Zahlen und Rechnen); Regel: Summe bis 5: 1.1; Summe 6–10: 1.2; Verteilung: 1.1 × 10, 1.2 × 35
-- Pool: 45 Aufgaben; eine Runde enthält fünf.
+- Waldpost-Stufe: Stufe 1.1–1.4 (Zahlen und Rechnen); Regel: Summe bis 5: 1.1; Summe 6–10: 1.2; bis 20 ohne Zehnerübergang: 1.3; mit Zehnerübergang: 1.4; Verteilung: 1.1 × 10, 1.2 × 35, 1.3 × 45, 1.4 × 36
+- Pool: 126 Aufgaben; eine Runde enthält fünf.
 - Review: solve every unconfirmed iteration to approve it; × rejects with an optional note. The puzzle is released when all current iterations passed. Exact per-iteration revisions gate release; only affected iterations require review after changes.
 
 ## Mapping to the blueprint
@@ -72,6 +72,87 @@
 | `add/8-1` | 8 + 1 — Wie viele Fische sind es zusammen? | 9 | 1.2 |
 | `add/8-2` | 8 + 2 — Wie viele Fische sind es zusammen? | 10 | 1.2 |
 | `add/9-1` | 9 + 1 — Wie viele Fische sind es zusammen? | 10 | 1.2 |
+| `add/10-1` | 10 + 1 — Wie viele Fische sind es zusammen? | 11 | 1.3 |
+| `add/10-2` | 10 + 2 — Wie viele Fische sind es zusammen? | 12 | 1.3 |
+| `add/10-3` | 10 + 3 — Wie viele Fische sind es zusammen? | 13 | 1.3 |
+| `add/10-4` | 10 + 4 — Wie viele Fische sind es zusammen? | 14 | 1.3 |
+| `add/10-5` | 10 + 5 — Wie viele Fische sind es zusammen? | 15 | 1.3 |
+| `add/10-6` | 10 + 6 — Wie viele Fische sind es zusammen? | 16 | 1.3 |
+| `add/10-7` | 10 + 7 — Wie viele Fische sind es zusammen? | 17 | 1.3 |
+| `add/10-8` | 10 + 8 — Wie viele Fische sind es zusammen? | 18 | 1.3 |
+| `add/10-9` | 10 + 9 — Wie viele Fische sind es zusammen? | 19 | 1.3 |
+| `add/11-1` | 11 + 1 — Wie viele Fische sind es zusammen? | 12 | 1.3 |
+| `add/11-2` | 11 + 2 — Wie viele Fische sind es zusammen? | 13 | 1.3 |
+| `add/11-3` | 11 + 3 — Wie viele Fische sind es zusammen? | 14 | 1.3 |
+| `add/11-4` | 11 + 4 — Wie viele Fische sind es zusammen? | 15 | 1.3 |
+| `add/11-5` | 11 + 5 — Wie viele Fische sind es zusammen? | 16 | 1.3 |
+| `add/11-6` | 11 + 6 — Wie viele Fische sind es zusammen? | 17 | 1.3 |
+| `add/11-7` | 11 + 7 — Wie viele Fische sind es zusammen? | 18 | 1.3 |
+| `add/11-8` | 11 + 8 — Wie viele Fische sind es zusammen? | 19 | 1.3 |
+| `add/12-1` | 12 + 1 — Wie viele Fische sind es zusammen? | 13 | 1.3 |
+| `add/12-2` | 12 + 2 — Wie viele Fische sind es zusammen? | 14 | 1.3 |
+| `add/12-3` | 12 + 3 — Wie viele Fische sind es zusammen? | 15 | 1.3 |
+| `add/12-4` | 12 + 4 — Wie viele Fische sind es zusammen? | 16 | 1.3 |
+| `add/12-5` | 12 + 5 — Wie viele Fische sind es zusammen? | 17 | 1.3 |
+| `add/12-6` | 12 + 6 — Wie viele Fische sind es zusammen? | 18 | 1.3 |
+| `add/12-7` | 12 + 7 — Wie viele Fische sind es zusammen? | 19 | 1.3 |
+| `add/13-1` | 13 + 1 — Wie viele Fische sind es zusammen? | 14 | 1.3 |
+| `add/13-2` | 13 + 2 — Wie viele Fische sind es zusammen? | 15 | 1.3 |
+| `add/13-3` | 13 + 3 — Wie viele Fische sind es zusammen? | 16 | 1.3 |
+| `add/13-4` | 13 + 4 — Wie viele Fische sind es zusammen? | 17 | 1.3 |
+| `add/13-5` | 13 + 5 — Wie viele Fische sind es zusammen? | 18 | 1.3 |
+| `add/13-6` | 13 + 6 — Wie viele Fische sind es zusammen? | 19 | 1.3 |
+| `add/14-1` | 14 + 1 — Wie viele Fische sind es zusammen? | 15 | 1.3 |
+| `add/14-2` | 14 + 2 — Wie viele Fische sind es zusammen? | 16 | 1.3 |
+| `add/14-3` | 14 + 3 — Wie viele Fische sind es zusammen? | 17 | 1.3 |
+| `add/14-4` | 14 + 4 — Wie viele Fische sind es zusammen? | 18 | 1.3 |
+| `add/14-5` | 14 + 5 — Wie viele Fische sind es zusammen? | 19 | 1.3 |
+| `add/15-1` | 15 + 1 — Wie viele Fische sind es zusammen? | 16 | 1.3 |
+| `add/15-2` | 15 + 2 — Wie viele Fische sind es zusammen? | 17 | 1.3 |
+| `add/15-3` | 15 + 3 — Wie viele Fische sind es zusammen? | 18 | 1.3 |
+| `add/15-4` | 15 + 4 — Wie viele Fische sind es zusammen? | 19 | 1.3 |
+| `add/16-1` | 16 + 1 — Wie viele Fische sind es zusammen? | 17 | 1.3 |
+| `add/16-2` | 16 + 2 — Wie viele Fische sind es zusammen? | 18 | 1.3 |
+| `add/16-3` | 16 + 3 — Wie viele Fische sind es zusammen? | 19 | 1.3 |
+| `add/17-1` | 17 + 1 — Wie viele Fische sind es zusammen? | 18 | 1.3 |
+| `add/17-2` | 17 + 2 — Wie viele Fische sind es zusammen? | 19 | 1.3 |
+| `add/18-1` | 18 + 1 — Wie viele Fische sind es zusammen? | 19 | 1.3 |
+| `add/2-9` | 2 + 9 — Wie viele Fische sind es zusammen? | 11 | 1.4 |
+| `add/3-8` | 3 + 8 — Wie viele Fische sind es zusammen? | 11 | 1.4 |
+| `add/3-9` | 3 + 9 — Wie viele Fische sind es zusammen? | 12 | 1.4 |
+| `add/4-7` | 4 + 7 — Wie viele Fische sind es zusammen? | 11 | 1.4 |
+| `add/4-8` | 4 + 8 — Wie viele Fische sind es zusammen? | 12 | 1.4 |
+| `add/4-9` | 4 + 9 — Wie viele Fische sind es zusammen? | 13 | 1.4 |
+| `add/5-6` | 5 + 6 — Wie viele Fische sind es zusammen? | 11 | 1.4 |
+| `add/5-7` | 5 + 7 — Wie viele Fische sind es zusammen? | 12 | 1.4 |
+| `add/5-8` | 5 + 8 — Wie viele Fische sind es zusammen? | 13 | 1.4 |
+| `add/5-9` | 5 + 9 — Wie viele Fische sind es zusammen? | 14 | 1.4 |
+| `add/6-5` | 6 + 5 — Wie viele Fische sind es zusammen? | 11 | 1.4 |
+| `add/6-6` | 6 + 6 — Wie viele Fische sind es zusammen? | 12 | 1.4 |
+| `add/6-7` | 6 + 7 — Wie viele Fische sind es zusammen? | 13 | 1.4 |
+| `add/6-8` | 6 + 8 — Wie viele Fische sind es zusammen? | 14 | 1.4 |
+| `add/6-9` | 6 + 9 — Wie viele Fische sind es zusammen? | 15 | 1.4 |
+| `add/7-4` | 7 + 4 — Wie viele Fische sind es zusammen? | 11 | 1.4 |
+| `add/7-5` | 7 + 5 — Wie viele Fische sind es zusammen? | 12 | 1.4 |
+| `add/7-6` | 7 + 6 — Wie viele Fische sind es zusammen? | 13 | 1.4 |
+| `add/7-7` | 7 + 7 — Wie viele Fische sind es zusammen? | 14 | 1.4 |
+| `add/7-8` | 7 + 8 — Wie viele Fische sind es zusammen? | 15 | 1.4 |
+| `add/7-9` | 7 + 9 — Wie viele Fische sind es zusammen? | 16 | 1.4 |
+| `add/8-3` | 8 + 3 — Wie viele Fische sind es zusammen? | 11 | 1.4 |
+| `add/8-4` | 8 + 4 — Wie viele Fische sind es zusammen? | 12 | 1.4 |
+| `add/8-5` | 8 + 5 — Wie viele Fische sind es zusammen? | 13 | 1.4 |
+| `add/8-6` | 8 + 6 — Wie viele Fische sind es zusammen? | 14 | 1.4 |
+| `add/8-7` | 8 + 7 — Wie viele Fische sind es zusammen? | 15 | 1.4 |
+| `add/8-8` | 8 + 8 — Wie viele Fische sind es zusammen? | 16 | 1.4 |
+| `add/8-9` | 8 + 9 — Wie viele Fische sind es zusammen? | 17 | 1.4 |
+| `add/9-2` | 9 + 2 — Wie viele Fische sind es zusammen? | 11 | 1.4 |
+| `add/9-3` | 9 + 3 — Wie viele Fische sind es zusammen? | 12 | 1.4 |
+| `add/9-4` | 9 + 4 — Wie viele Fische sind es zusammen? | 13 | 1.4 |
+| `add/9-5` | 9 + 5 — Wie viele Fische sind es zusammen? | 14 | 1.4 |
+| `add/9-6` | 9 + 6 — Wie viele Fische sind es zusammen? | 15 | 1.4 |
+| `add/9-7` | 9 + 7 — Wie viele Fische sind es zusammen? | 16 | 1.4 |
+| `add/9-8` | 9 + 8 — Wie viele Fische sind es zusammen? | 17 | 1.4 |
+| `add/9-9` | 9 + 9 — Wie viele Fische sind es zusammen? | 18 | 1.4 |
 
 ## Exact definitions
 
@@ -841,6 +922,1383 @@ These definitions are the same finite data used by the game and review previews.
         8,
         9,
         10
+      ]
+    }
+  },
+  {
+    "id": "add/10-1",
+    "label": "10 + 1",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 10,
+      "b": 1,
+      "answer": 11,
+      "choices": [
+        10,
+        11,
+        12
+      ]
+    }
+  },
+  {
+    "id": "add/10-2",
+    "label": "10 + 2",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 10,
+      "b": 2,
+      "answer": 12,
+      "choices": [
+        11,
+        12,
+        13
+      ]
+    }
+  },
+  {
+    "id": "add/10-3",
+    "label": "10 + 3",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 10,
+      "b": 3,
+      "answer": 13,
+      "choices": [
+        11,
+        12,
+        13
+      ]
+    }
+  },
+  {
+    "id": "add/10-4",
+    "label": "10 + 4",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 10,
+      "b": 4,
+      "answer": 14,
+      "choices": [
+        13,
+        14,
+        15
+      ]
+    }
+  },
+  {
+    "id": "add/10-5",
+    "label": "10 + 5",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 10,
+      "b": 5,
+      "answer": 15,
+      "choices": [
+        13,
+        14,
+        15
+      ]
+    }
+  },
+  {
+    "id": "add/10-6",
+    "label": "10 + 6",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 10,
+      "b": 6,
+      "answer": 16,
+      "choices": [
+        14,
+        15,
+        16
+      ]
+    }
+  },
+  {
+    "id": "add/10-7",
+    "label": "10 + 7",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 10,
+      "b": 7,
+      "answer": 17,
+      "choices": [
+        17,
+        18,
+        19
+      ]
+    }
+  },
+  {
+    "id": "add/10-8",
+    "label": "10 + 8",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 10,
+      "b": 8,
+      "answer": 18,
+      "choices": [
+        16,
+        17,
+        18
+      ]
+    }
+  },
+  {
+    "id": "add/10-9",
+    "label": "10 + 9",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 10,
+      "b": 9,
+      "answer": 19,
+      "choices": [
+        18,
+        19,
+        20
+      ]
+    }
+  },
+  {
+    "id": "add/11-1",
+    "label": "11 + 1",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 11,
+      "b": 1,
+      "answer": 12,
+      "choices": [
+        12,
+        13,
+        14
+      ]
+    }
+  },
+  {
+    "id": "add/11-2",
+    "label": "11 + 2",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 11,
+      "b": 2,
+      "answer": 13,
+      "choices": [
+        11,
+        12,
+        13
+      ]
+    }
+  },
+  {
+    "id": "add/11-3",
+    "label": "11 + 3",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 11,
+      "b": 3,
+      "answer": 14,
+      "choices": [
+        13,
+        14,
+        15
+      ]
+    }
+  },
+  {
+    "id": "add/11-4",
+    "label": "11 + 4",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 11,
+      "b": 4,
+      "answer": 15,
+      "choices": [
+        15,
+        16,
+        17
+      ]
+    }
+  },
+  {
+    "id": "add/11-5",
+    "label": "11 + 5",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 11,
+      "b": 5,
+      "answer": 16,
+      "choices": [
+        14,
+        15,
+        16
+      ]
+    }
+  },
+  {
+    "id": "add/11-6",
+    "label": "11 + 6",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 11,
+      "b": 6,
+      "answer": 17,
+      "choices": [
+        16,
+        17,
+        18
+      ]
+    }
+  },
+  {
+    "id": "add/11-7",
+    "label": "11 + 7",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 11,
+      "b": 7,
+      "answer": 18,
+      "choices": [
+        18,
+        19,
+        20
+      ]
+    }
+  },
+  {
+    "id": "add/11-8",
+    "label": "11 + 8",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 11,
+      "b": 8,
+      "answer": 19,
+      "choices": [
+        18,
+        19,
+        20
+      ]
+    }
+  },
+  {
+    "id": "add/12-1",
+    "label": "12 + 1",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 12,
+      "b": 1,
+      "answer": 13,
+      "choices": [
+        11,
+        12,
+        13
+      ]
+    }
+  },
+  {
+    "id": "add/12-2",
+    "label": "12 + 2",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 12,
+      "b": 2,
+      "answer": 14,
+      "choices": [
+        14,
+        15,
+        16
+      ]
+    }
+  },
+  {
+    "id": "add/12-3",
+    "label": "12 + 3",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 12,
+      "b": 3,
+      "answer": 15,
+      "choices": [
+        14,
+        15,
+        16
+      ]
+    }
+  },
+  {
+    "id": "add/12-4",
+    "label": "12 + 4",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 12,
+      "b": 4,
+      "answer": 16,
+      "choices": [
+        16,
+        17,
+        18
+      ]
+    }
+  },
+  {
+    "id": "add/12-5",
+    "label": "12 + 5",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 12,
+      "b": 5,
+      "answer": 17,
+      "choices": [
+        16,
+        17,
+        18
+      ]
+    }
+  },
+  {
+    "id": "add/12-6",
+    "label": "12 + 6",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 12,
+      "b": 6,
+      "answer": 18,
+      "choices": [
+        16,
+        17,
+        18
+      ]
+    }
+  },
+  {
+    "id": "add/12-7",
+    "label": "12 + 7",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 12,
+      "b": 7,
+      "answer": 19,
+      "choices": [
+        18,
+        19,
+        20
+      ]
+    }
+  },
+  {
+    "id": "add/13-1",
+    "label": "13 + 1",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 13,
+      "b": 1,
+      "answer": 14,
+      "choices": [
+        14,
+        15,
+        16
+      ]
+    }
+  },
+  {
+    "id": "add/13-2",
+    "label": "13 + 2",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 13,
+      "b": 2,
+      "answer": 15,
+      "choices": [
+        15,
+        16,
+        17
+      ]
+    }
+  },
+  {
+    "id": "add/13-3",
+    "label": "13 + 3",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 13,
+      "b": 3,
+      "answer": 16,
+      "choices": [
+        14,
+        15,
+        16
+      ]
+    }
+  },
+  {
+    "id": "add/13-4",
+    "label": "13 + 4",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 13,
+      "b": 4,
+      "answer": 17,
+      "choices": [
+        15,
+        16,
+        17
+      ]
+    }
+  },
+  {
+    "id": "add/13-5",
+    "label": "13 + 5",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 13,
+      "b": 5,
+      "answer": 18,
+      "choices": [
+        17,
+        18,
+        19
+      ]
+    }
+  },
+  {
+    "id": "add/13-6",
+    "label": "13 + 6",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 13,
+      "b": 6,
+      "answer": 19,
+      "choices": [
+        18,
+        19,
+        20
+      ]
+    }
+  },
+  {
+    "id": "add/14-1",
+    "label": "14 + 1",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 14,
+      "b": 1,
+      "answer": 15,
+      "choices": [
+        13,
+        14,
+        15
+      ]
+    }
+  },
+  {
+    "id": "add/14-2",
+    "label": "14 + 2",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 14,
+      "b": 2,
+      "answer": 16,
+      "choices": [
+        14,
+        15,
+        16
+      ]
+    }
+  },
+  {
+    "id": "add/14-3",
+    "label": "14 + 3",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 14,
+      "b": 3,
+      "answer": 17,
+      "choices": [
+        17,
+        18,
+        19
+      ]
+    }
+  },
+  {
+    "id": "add/14-4",
+    "label": "14 + 4",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 14,
+      "b": 4,
+      "answer": 18,
+      "choices": [
+        18,
+        19,
+        20
+      ]
+    }
+  },
+  {
+    "id": "add/14-5",
+    "label": "14 + 5",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 14,
+      "b": 5,
+      "answer": 19,
+      "choices": [
+        18,
+        19,
+        20
+      ]
+    }
+  },
+  {
+    "id": "add/15-1",
+    "label": "15 + 1",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 15,
+      "b": 1,
+      "answer": 16,
+      "choices": [
+        16,
+        17,
+        18
+      ]
+    }
+  },
+  {
+    "id": "add/15-2",
+    "label": "15 + 2",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 15,
+      "b": 2,
+      "answer": 17,
+      "choices": [
+        15,
+        16,
+        17
+      ]
+    }
+  },
+  {
+    "id": "add/15-3",
+    "label": "15 + 3",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 15,
+      "b": 3,
+      "answer": 18,
+      "choices": [
+        17,
+        18,
+        19
+      ]
+    }
+  },
+  {
+    "id": "add/15-4",
+    "label": "15 + 4",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 15,
+      "b": 4,
+      "answer": 19,
+      "choices": [
+        18,
+        19,
+        20
+      ]
+    }
+  },
+  {
+    "id": "add/16-1",
+    "label": "16 + 1",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 16,
+      "b": 1,
+      "answer": 17,
+      "choices": [
+        16,
+        17,
+        18
+      ]
+    }
+  },
+  {
+    "id": "add/16-2",
+    "label": "16 + 2",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 16,
+      "b": 2,
+      "answer": 18,
+      "choices": [
+        16,
+        17,
+        18
+      ]
+    }
+  },
+  {
+    "id": "add/16-3",
+    "label": "16 + 3",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 16,
+      "b": 3,
+      "answer": 19,
+      "choices": [
+        18,
+        19,
+        20
+      ]
+    }
+  },
+  {
+    "id": "add/17-1",
+    "label": "17 + 1",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 17,
+      "b": 1,
+      "answer": 18,
+      "choices": [
+        16,
+        17,
+        18
+      ]
+    }
+  },
+  {
+    "id": "add/17-2",
+    "label": "17 + 2",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 17,
+      "b": 2,
+      "answer": 19,
+      "choices": [
+        18,
+        19,
+        20
+      ]
+    }
+  },
+  {
+    "id": "add/18-1",
+    "label": "18 + 1",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 18,
+      "b": 1,
+      "answer": 19,
+      "choices": [
+        18,
+        19,
+        20
+      ]
+    }
+  },
+  {
+    "id": "add/2-9",
+    "label": "2 + 9",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 2,
+      "b": 9,
+      "answer": 11,
+      "choices": [
+        9,
+        10,
+        11
+      ]
+    }
+  },
+  {
+    "id": "add/3-8",
+    "label": "3 + 8",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 3,
+      "b": 8,
+      "answer": 11,
+      "choices": [
+        9,
+        10,
+        11
+      ]
+    }
+  },
+  {
+    "id": "add/3-9",
+    "label": "3 + 9",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 3,
+      "b": 9,
+      "answer": 12,
+      "choices": [
+        12,
+        13,
+        14
+      ]
+    }
+  },
+  {
+    "id": "add/4-7",
+    "label": "4 + 7",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 4,
+      "b": 7,
+      "answer": 11,
+      "choices": [
+        10,
+        11,
+        12
+      ]
+    }
+  },
+  {
+    "id": "add/4-8",
+    "label": "4 + 8",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 4,
+      "b": 8,
+      "answer": 12,
+      "choices": [
+        11,
+        12,
+        13
+      ]
+    }
+  },
+  {
+    "id": "add/4-9",
+    "label": "4 + 9",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 4,
+      "b": 9,
+      "answer": 13,
+      "choices": [
+        13,
+        14,
+        15
+      ]
+    }
+  },
+  {
+    "id": "add/5-6",
+    "label": "5 + 6",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 5,
+      "b": 6,
+      "answer": 11,
+      "choices": [
+        9,
+        10,
+        11
+      ]
+    }
+  },
+  {
+    "id": "add/5-7",
+    "label": "5 + 7",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 5,
+      "b": 7,
+      "answer": 12,
+      "choices": [
+        12,
+        13,
+        14
+      ]
+    }
+  },
+  {
+    "id": "add/5-8",
+    "label": "5 + 8",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 5,
+      "b": 8,
+      "answer": 13,
+      "choices": [
+        11,
+        12,
+        13
+      ]
+    }
+  },
+  {
+    "id": "add/5-9",
+    "label": "5 + 9",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 5,
+      "b": 9,
+      "answer": 14,
+      "choices": [
+        14,
+        15,
+        16
+      ]
+    }
+  },
+  {
+    "id": "add/6-5",
+    "label": "6 + 5",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 6,
+      "b": 5,
+      "answer": 11,
+      "choices": [
+        9,
+        10,
+        11
+      ]
+    }
+  },
+  {
+    "id": "add/6-6",
+    "label": "6 + 6",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 6,
+      "b": 6,
+      "answer": 12,
+      "choices": [
+        10,
+        11,
+        12
+      ]
+    }
+  },
+  {
+    "id": "add/6-7",
+    "label": "6 + 7",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 6,
+      "b": 7,
+      "answer": 13,
+      "choices": [
+        12,
+        13,
+        14
+      ]
+    }
+  },
+  {
+    "id": "add/6-8",
+    "label": "6 + 8",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 6,
+      "b": 8,
+      "answer": 14,
+      "choices": [
+        14,
+        15,
+        16
+      ]
+    }
+  },
+  {
+    "id": "add/6-9",
+    "label": "6 + 9",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 6,
+      "b": 9,
+      "answer": 15,
+      "choices": [
+        13,
+        14,
+        15
+      ]
+    }
+  },
+  {
+    "id": "add/7-4",
+    "label": "7 + 4",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 7,
+      "b": 4,
+      "answer": 11,
+      "choices": [
+        10,
+        11,
+        12
+      ]
+    }
+  },
+  {
+    "id": "add/7-5",
+    "label": "7 + 5",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 7,
+      "b": 5,
+      "answer": 12,
+      "choices": [
+        10,
+        11,
+        12
+      ]
+    }
+  },
+  {
+    "id": "add/7-6",
+    "label": "7 + 6",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 7,
+      "b": 6,
+      "answer": 13,
+      "choices": [
+        13,
+        14,
+        15
+      ]
+    }
+  },
+  {
+    "id": "add/7-7",
+    "label": "7 + 7",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 7,
+      "b": 7,
+      "answer": 14,
+      "choices": [
+        13,
+        14,
+        15
+      ]
+    }
+  },
+  {
+    "id": "add/7-8",
+    "label": "7 + 8",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 7,
+      "b": 8,
+      "answer": 15,
+      "choices": [
+        15,
+        16,
+        17
+      ]
+    }
+  },
+  {
+    "id": "add/7-9",
+    "label": "7 + 9",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 7,
+      "b": 9,
+      "answer": 16,
+      "choices": [
+        15,
+        16,
+        17
+      ]
+    }
+  },
+  {
+    "id": "add/8-3",
+    "label": "8 + 3",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 8,
+      "b": 3,
+      "answer": 11,
+      "choices": [
+        11,
+        12,
+        13
+      ]
+    }
+  },
+  {
+    "id": "add/8-4",
+    "label": "8 + 4",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 8,
+      "b": 4,
+      "answer": 12,
+      "choices": [
+        11,
+        12,
+        13
+      ]
+    }
+  },
+  {
+    "id": "add/8-5",
+    "label": "8 + 5",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 8,
+      "b": 5,
+      "answer": 13,
+      "choices": [
+        13,
+        14,
+        15
+      ]
+    }
+  },
+  {
+    "id": "add/8-6",
+    "label": "8 + 6",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 8,
+      "b": 6,
+      "answer": 14,
+      "choices": [
+        12,
+        13,
+        14
+      ]
+    }
+  },
+  {
+    "id": "add/8-7",
+    "label": "8 + 7",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 8,
+      "b": 7,
+      "answer": 15,
+      "choices": [
+        14,
+        15,
+        16
+      ]
+    }
+  },
+  {
+    "id": "add/8-8",
+    "label": "8 + 8",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 8,
+      "b": 8,
+      "answer": 16,
+      "choices": [
+        15,
+        16,
+        17
+      ]
+    }
+  },
+  {
+    "id": "add/8-9",
+    "label": "8 + 9",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 8,
+      "b": 9,
+      "answer": 17,
+      "choices": [
+        17,
+        18,
+        19
+      ]
+    }
+  },
+  {
+    "id": "add/9-2",
+    "label": "9 + 2",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 9,
+      "b": 2,
+      "answer": 11,
+      "choices": [
+        9,
+        10,
+        11
+      ]
+    }
+  },
+  {
+    "id": "add/9-3",
+    "label": "9 + 3",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 9,
+      "b": 3,
+      "answer": 12,
+      "choices": [
+        12,
+        13,
+        14
+      ]
+    }
+  },
+  {
+    "id": "add/9-4",
+    "label": "9 + 4",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 9,
+      "b": 4,
+      "answer": 13,
+      "choices": [
+        13,
+        14,
+        15
+      ]
+    }
+  },
+  {
+    "id": "add/9-5",
+    "label": "9 + 5",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 9,
+      "b": 5,
+      "answer": 14,
+      "choices": [
+        13,
+        14,
+        15
+      ]
+    }
+  },
+  {
+    "id": "add/9-6",
+    "label": "9 + 6",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 9,
+      "b": 6,
+      "answer": 15,
+      "choices": [
+        14,
+        15,
+        16
+      ]
+    }
+  },
+  {
+    "id": "add/9-7",
+    "label": "9 + 7",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 9,
+      "b": 7,
+      "answer": 16,
+      "choices": [
+        14,
+        15,
+        16
+      ]
+    }
+  },
+  {
+    "id": "add/9-8",
+    "label": "9 + 8",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 9,
+      "b": 8,
+      "answer": 17,
+      "choices": [
+        17,
+        18,
+        19
+      ]
+    }
+  },
+  {
+    "id": "add/9-9",
+    "label": "9 + 9",
+    "question": {
+      "kind": "add",
+      "item": "fish-swim",
+      "prompt": "Wie viele Fische sind es zusammen?",
+      "a": 9,
+      "b": 9,
+      "answer": 18,
+      "choices": [
+        17,
+        18,
+        19
       ]
     }
   }

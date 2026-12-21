@@ -24,15 +24,21 @@
       root.append(FK.ui.topbar({title:'Tonaufnahmen und Lizenzen',stars:false}),h('div',{class:'scroll'},cards));
     }
   });
+  // Lernstand: per Lernpfad and Rätsel what she can do (Lernweg, js/friends/lernweg.js), from the rating system.
   function ratingCard(){
-    const R=FK.puzzleRating,L=FK.puzzleLevels,lib=FK.friendsLibrary;if(!R||!L||!lib)return null;R.seed();
-    const card=h('section',{class:'setting-card ff-rating-settings'},heading('Lernstand',"Das Rating-System wählt jede Aufgabe so, dass etwa drei von vier gelingen. «Sicher» heisst: Diese Stufe gelingt drei von vier Mal."));
+    const R=FK.puzzleRating,L=FK.puzzleLevels,W=FK.lernweg,lib=FK.friendsLibrary;if(!R||!L||!W||!lib)return null;R.seed();
+    const card=h('section',{class:'setting-card ff-rating-settings'},heading('Lernstand',"Was sie kann. Das Rating-System wählt jede Aufgabe so, dass etwa drei von vier gelingen. «Kann» heisst: gelingt drei von vier Mal."));
     const games=lib.catalogue().filter(g=>R.has(g.id));
     for(const [subject,title]of Object.entries(L.SUBJECTS)){
-      const rows=games.filter(g=>L.subject(g.id)===subject).map(g=>({g,r:R.summary(g.id)})).filter(x=>x.r.played>0);
+      const rows=games.filter(g=>L.subject(g.id)===subject).map(g=>({g,r:R.summary(g.id)})).filter(x=>x.r.played>0).map(x=>({...x,w:W.where(x.g.id,x.r.rating,R.played(x.g.id))})).filter(x=>x.w);
       if(!rows.length)continue;
-      card.append(h('h3',{class:'ff-rating-subject',text:title}),h('ul',{class:'ff-rating-list'},...rows.map(({g,r})=>h('li',{class:r.exhausted||r.above?'is-exhausted':''},
-        h('span',{class:'ff-rating-name',text:g.title}),h('b',{text:'sicher: '+r.label}),h('small',{text:r.played+(r.played===1?' Aufgabe gespielt':' Aufgaben gespielt')+(r.exhausted?' · alles zu leicht, braucht schwerere Aufgaben':r.above?' · fast zu leicht: die schwersten Aufgaben sind Stufe '+r.top:'')})))));
+      card.append(h('h3',{class:'ff-rating-subject',text:title}),h('ul',{class:'ff-rating-list'},...rows.map(({g,r,w})=>{
+        const used=r.exhausted||r.above&&!w.next,first=W.where(g.id,-99).next||W.where(g.id,-99).can;
+        const note=used?'Alles gekonnt: braucht schwerere Aufgaben':w.next?'Als Nächstes: '+w.next.text:'';
+        return h('li',{class:used?'is-exhausted':''},h('span',{class:'ff-rating-name',text:g.title}),
+          h('b',{text:w.can?'kann: '+w.can.text:'übt: '+first.text}),
+          note?h('small',{class:'ff-rating-next',text:note}):null,
+          h('small',{text:r.played+(r.played===1?' Aufgabe gespielt':' Aufgaben gespielt')+(w.can&&w.can.time?' · typisch '+w.can.time:'')+(w.reference&&!/Gedächtnis/.test(w.reference)?' · Lehrplan 21: '+w.reference:'')}));})));
     }
     if(card.children.length===1)card.append(h('p',{class:'ff-setting-note',text:'Noch keine Rätsel gespielt.'}));
     return card;

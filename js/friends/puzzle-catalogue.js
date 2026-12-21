@@ -155,8 +155,14 @@
   for(let n=6;n<=15;n++)for(let b=2;b<=4;b++)add('count',n+'-'+b,n+' Käfer, '+b+' Bienen',{kind:'count',prompt:'Wie viele Marienkäfer sind hier?',count:n,answer:n,choices:numeric(n),bugs:[...Array(n).fill('ladybird'),...Array(b).fill('bee'),...Array(2).fill('snail')]});
   // Sums 2–10; the ten-partners (sum 10) were added on 23 Nov.
   for(let a=1;a<=9;a++)for(let b=1;b<=10-a;b++)add('add',a+'-'+b,a+' + '+b,{kind:'add',item:'fish-swim',prompt:'Wie viele Fische sind es zusammen?',a,b,answer:a+b,choices:numeric(a+b)});
+  // Harder maths (owner, 21 Dec 2026, M1/M2): sums to 20 without crossing ten (12 + 5), then crossing ten (8 + 5).
+  for(let a=10;a<=18;a++)for(let b=1;b<=9-a%10;b++)add('add',a+'-'+b,a+' + '+b,{kind:'add',item:'fish-swim',prompt:'Wie viele Fische sind es zusammen?',a,b,answer:a+b,choices:numeric(a+b)});
+  for(let a=2;a<=9;a++)for(let b=11-a;b<=9;b++)add('add',a+'-'+b,a+' + '+b,{kind:'add',item:'fish-swim',prompt:'Wie viele Fische sind es zusammen?',a,b,answer:a+b,choices:numeric(a+b)});
   // Mengen abziehen (5 Dec 2026, owner sign-off of variant B): fish that swim away are crossed out; at least one stays.
   for(let a=2;a<=10;a++)for(let b=1;b<a;b++)add('subtract',a+'-'+b,a+' − '+b,{kind:'subtract',item:'fish-swim',prompt:'Wie viele Fische bleiben?',a,b,answer:a-b,choices:numeric(a-b)});
+  // Harder maths (owner, 21 Dec 2026, M3): from 11–19 fish without crossing ten (17 − 4), then crossing ten (13 − 5).
+  for(let a=11;a<=19;a++)for(let b=1;b<=a-10;b++)add('subtract',a+'-'+b,a+' − '+b,{kind:'subtract',item:'fish-swim',prompt:'Wie viele Fische bleiben?',a,b,answer:a-b,choices:numeric(a-b)});
+  for(let a=11;a<=18;a++)for(let b=a-9;b<=9;b++)add('subtract',a+'-'+b,a+' − '+b,{kind:'subtract',item:'fish-swim',prompt:'Wie viele Fische bleiben?',a,b,answer:a-b,choices:numeric(a-b)});
   const animalQuestions=[
     // Retired after the 22 November review; null keeps later stable IDs.
     null,
@@ -187,6 +193,8 @@
     ["Wer baut einen Damm aus Ästen?","beaver","cat","bee"]
   ];
   animalQuestions.forEach((q,i)=>{if(!q)return;const [text,answer,wrong,other]=q;add('friends-hedgehog','nature-question-'+i,text,{kind:'reading',prompt:'Welches Tier passt?',text,answer,choices:[answer,wrong,other]});});
+  // Harder maths (owner, 21 Dec 2026, M5): up to 20 places; at most 8 still missing.
+  for(const total of [12,15,18,20])for(let filled=total-8;filled<total;filled++)add('rocket',total+'-'+filled,total+' insgesamt, '+filled+' besetzt',{kind:'fireflies',prompt:'Wie viele Fliegen fehlen noch?',total,filled,answer:total-filled,choices:numeric(total-filled,10)});
   for(let total=5;total<=10;total++)for(let filled=1;filled<total;filled++)add('rocket',total+'-'+filled,total+' insgesamt, '+filled+' besetzt',{kind:'fireflies',prompt:'Wie viele Fliegen fehlen noch?',total,filled,answer:total-filled,choices:numeric(total-filled,10)});
   for(let friends=2;friends<=4;friends++)for(let each=1;each<=Math.floor(20/friends);each++){
     add('picnic',friends+'-'+each,friends+' Freunde, '+(friends*each)+' Beeren',{kind:'picnic',prompt:'Teile alle Beeren gerecht auf.',friends,each,total:friends*each,answer:each});
@@ -333,10 +341,15 @@
   }
   // A given left neighbour is already on the card row, so it is never offered again (22 Nov review); three choices remain.
   const neighbourChoices=(n,given)=>{const c=Array.from(new Set([Math.max(0,n-2),n-1,n+1,n+2])).filter(v=>!(given==='left'&&v===n-1));if(c.length<3)c.push(n+3);return c;};
+  // Harder maths (owner, 21 Dec 2026, M4): neighbours to 100, a third of them across a ten (29 · 30 · 31).
+  [23,29,30,31,34,39,40,41,45,47,49,50,51,52,56,59,60,61,64,68,69,70,71,73,77,79,80,81,85,88,89,90,91,94,96,99].forEach((n,i)=>{const given=i%2?'left':null;
+    add('neighbours',n+'-'+(given||'both'),'Mitte '+n+(given?' / Vorgänger gegeben':''),{kind:'neighbours',prompt:given==='left'?'Welche Zahl kommt danach?':'Welche Zahlen kommen davor und danach?',n,given,answer:[n-1,n+1],choices:neighbourChoices(n,given)});});
   for(let n=1;n<=18;n++)for(const given of [null,'left'])add('neighbours',n+'-'+(given||'both'),'Mitte '+n+(given?' / Vorgänger gegeben':''),{kind:'neighbours',prompt:given==='left'?'Welche Zahl kommt danach?':'Welche Zahlen kommen davor und danach?',n,given,answer:[n-1,n+1],choices:neighbourChoices(n,given)});
   // 25 Nov (owner, release review C-6): either group can be bigger by 1, 2 or 3 fish (left 11, right 11, equal 6),
   // so no fixed difference gives the answer away. Kept pairs keep their IDs.
   const comparePairs=[[1,1],[2,1],[1,3],[2,4],[3,2],[3,3],[3,4],[4,3],[4,7],[5,3],[5,5],[5,6],[5,8],[6,3],[6,6],[6,8],[7,6],[7,9],[7,10],[8,5],[8,6],[8,8],[8,9],[9,7],[9,10],[10,7],[10,9],[10,10]];
+  // Harder maths (owner, 21 Dec 2026, M6): 11–20 fish, bigger by 1, 2 or 3 or equal.
+  comparePairs.push([12,11],[11,13],[14,12],[13,13],[15,12],[12,15],[16,16],[17,15],[14,17],[18,17],[16,19],[19,19],[20,18],[17,20],[11,11],[13,12],[15,16],[18,20],[17,19],[19,16]);
   for(const [a,b]of comparePairs)add('compare',a+'-'+b,a+' und '+b,{kind:'compare',item:'fish-swim',prompt:'Wo sind mehr Fische?',a,b,answer:a===b?'equal':a>b?'left':'right',choices:['left','equal','right']});
   const mirrorMasks=[7,56,448,73,146,292,273,84,15,30,60,120,240,480,31,62,124,248,496,91,182,364,341,170,85,340,325,387,457,199];
   mirrorMasks.forEach((mask,n)=>{const left=Array.from({length:9},(_,i)=>i).filter(i=>mask&(1<<i));add('mirror','grid-'+mask,'Blattmuster '+(n+1),{kind:'mirror',prompt:'Ergänze rechts das Spiegelbild.',width:3,rows:3,left,answer:left.map(i=>Math.floor(i/3)*3+2-i%3).sort((a,b)=>a-b)});});
@@ -346,15 +359,20 @@
   // Each Aufgabe's slot depends only on its own stable ID and a fixed per-pool salt, so adding or editing another Aufgabe never moves it
   // (and never reopens its review). The salts were chosen once so that every pool spreads its answers evenly (syllable words with one
   // or five syllables can only stand left or right).
-  const slotSalts={count:'39:',add:'24:',subtract:'949:',rocket:'39:',syllable:'2207:','neighbours-both':'25:','neighbours-left':'13:'};
+  const slotSalts={count:'39:',add:'24:',subtract:'949:',rocket:'39:',syllable:'2207:','neighbours-both':'25:','neighbours-left':'13:','neighbours-hundred-both':'10:','neighbours-hundred-left':'47:'};
   function balanceSlots(pool,items,slots,apply){for(const it of items){const allowed=slots(it);apply(it,allowed[spread(slotSalts[pool]+it.id)%allowed.length]);}}
   const numberWindows={count:[0,20],add:[0,20],subtract:[0,10],rocket:[0,10],syllable:[1,5]};
-  for(const [id,[min,max]]of Object.entries(numberWindows))balanceSlots(id,pools[id],it=>[0,1,2].filter(slot=>it.question.answer-slot>=min&&it.question.answer-slot+2<=max),(it,slot)=>{const start=it.question.answer-slot;it.question.choices=[start,start+1,start+2];});
+  // Subtraction from more than 10 fish (21 Dec 2026) may show cards up to 20; the window of every older Aufgabe stays as it was.
+  const windowMax=(id,max,q)=>id==='subtract'&&q.a>10?20:max;
+  for(const [id,[min,max]]of Object.entries(numberWindows))balanceSlots(id,pools[id],it=>[0,1,2].filter(slot=>it.question.answer-slot>=min&&it.question.answer-slot+2<=windowMax(id,max,it.question)),(it,slot)=>{const start=it.question.answer-slot;it.question.choices=[start,start+1,start+2];});
   // Zahlennachbarn: the right neighbours appear at the start, in the middle or at the end of the card row; the shown numbers never repeat.
   const neighbourRows={null:[n=>[n-1,n+1,n+2,n+3],n=>[n-2,n-1,n+1,n+2],n=>[n-3,n-2,n-1,n+1]],left:[n=>[n+1,n+2,n+3],n=>[n-2,n+1,n+2],n=>[n-3,n-2,n+1]]};
   for(const given of [null,'left']){
    const rows=neighbourRows[given],items=pools.neighbours.filter(it=>it.question.given===given);
-   balanceSlots('neighbours-'+(given||'both'),items,it=>[0,1,2].filter(slot=>rows[slot](it.question.n).every(v=>v>=0&&v<=20)),(it,slot)=>{it.question.choices=rows[slot](it.question.n);});
+   // Neighbours to 100 (10.2.3) spread with their own salt, so the earlier Aufgaben keep their card rows.
+   const fit=max=>it=>[0,1,2].filter(slot=>rows[slot](it.question.n).every(v=>v>=0&&v<=max)),put=(it,slot)=>{it.question.choices=rows[slot](it.question.n);};
+   balanceSlots('neighbours-'+(given||'both'),items.filter(it=>it.question.n<=20),fit(20),put);
+   balanceSlots('neighbours-hundred-'+(given||'both'),items.filter(it=>it.question.n>20),fit(100),put);
   }
   // Strip legacy generator bookkeeping: question identity belongs to the editorial item.
   for(const pool of Object.values(pools))for(const item of pool){delete item.question.id;delete item.question.round;}

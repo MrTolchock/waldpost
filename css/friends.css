@@ -476,8 +476,10 @@
 /* Lernstand (rating system): one line per Rätsel she has played, grouped by Lernpfad. */
 .ff-rating-settings h3.ff-rating-subject{margin:14px 0 6px;font:700 17px/1.25 var(--read);color:#5b4527}
 .ff-rating-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.ff-rating-list li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:8px 12px;border-radius:14px;background:#fff;border:1px solid #eadcc2;font-family:var(--read)}
-.ff-rating-list li b{font-weight:700;color:#4b6b3a;white-space:nowrap}
+.ff-rating-list li{display:grid;grid-template-columns:1fr;gap:2px 12px;padding:8px 12px;border-radius:14px;background:#fff;border:1px solid #eadcc2;font-family:var(--read)}
+.ff-rating-list li b{grid-column:1/-1;font-weight:700;color:#4b6b3a}
+.ff-rating-list li .ff-rating-name{grid-column:1/-1;color:#7a6a52;font-size:14px}
+.ff-rating-list li small.ff-rating-next{color:#5b4527;font-size:15px}
 .ff-rating-list li small{grid-column:1/-1;color:#7a6a52;font-size:14px}
 .ff-rating-list li.is-exhausted{background:#f6ead0;border-color:#bb9a54}
 .ff-rating-list li.is-exhausted small{color:#7a5a1c;font-weight:700}
