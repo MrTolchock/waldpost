@@ -77,7 +77,18 @@ First estimates (all current content lies in 1.1–1.4):
 | Gegenstände merken | M1 | four things |
 | Verstecke wiederfinden | M1–M3 | three / four acorns in 9 holes / five in 12 (new, 10.2.2) |
 
-**Rounds that grow (Entwicklung 10.2.2).** In child play the Stufen also steer the next Aufgabe of a round: two Aufgaben in a row without a wrong answer bring the next one from one Stufe higher, a wrong answer from one Stufe lower, and the Stufe is remembered per Rätsel for the next round. Only Aufgaben not yet shown are chosen. Reviews and the gallery are unchanged. Code: `grow` and `begin` in `js/friends/puzzle-rounds.js`.
+## Rating system (Entwicklung 10.2.3)
+
+The owner calls the difficulty system **the rating system**. Goal: challenge the child without frustrating her. It replaces «rounds that grow» (10.2.2).
+
+- **Ratings.** Every Aufgabe has a rating (difficulty); the child has a rating per Rätsel and per Lernpfad (skill), on one scale where one Waldpost-Stufe is one step. An Aufgabe starts at the rank of its written Stufe (1.1 = 0, 1.2 = 1 …; Merkstufe 1 = 0). Chance of a first-try success: P = 1 / (1 + e^(Aufgabe − child)).
+- **Updates.** Only the first answer counts. Both ratings move by the surprise (result − P), Elo/Math Garden style. One child's answers move an Aufgabe at most one Stufe from its written rule. A wrong answer under 2.5 s is a guess: the Aufgabe keeps its rating, the child's moves half as much. Speed never earns points; no timer.
+- **Rounds.** Positions aim at P ≈ 0.9 (warm-up), 0.75, 0.75, 0.75, 0.6 (stretch); after two misses in a row the next one aims at 0.95 (sure success). The open Aufgabe closest to the target is chosen; once chosen it stays. A guessed Aufgabe still returns early in the next round and keeps its place. No hints.
+- **Start.** A new Rätsel starts from the child's Lernpfad rating, otherwise so that its easiest Aufgabe is a 75 % chance. On first start the exported play log is replayed once (first answers of child play only).
+- **Ausgeschöpft.** When even the hardest Aufgabe is a 90 % chance (after five answers), the Rätsel is used up and needs harder Aufgaben.
+- **Where it shows.** Parent settings «Lernstand» (per Lernpfad and Rätsel) and the Rätsel-Prüfung (rating on this device, per Aufgabe once played). Ratings are per player and stored on the device (`farbtupf.ratings.*v1`). Reviews and the gallery never read or change them.
+
+Code: `js/friends/puzzle-rating.js`, `pickAt`/`grow`/`begin` in `js/friends/puzzle-rounds.js`. Written Stufen stay the starting values; changing them needs no re-approval.
 
 The [puzzle catalogue](../docs/PUZZLE-CATALOGUE.md) shows each Rätsel's range, and every Rätsel page lists the level of each Aufgabe.
 
