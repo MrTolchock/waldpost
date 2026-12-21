@@ -83,3 +83,10 @@ test('a guessed Aufgabe comes back early in the next round unless the setting tu
   assert.equal(next.iterationIds.slice(0,3).includes(guessed),on,on?'it returns early':'it stays away');
  }
 });
+test('the Lernweg names a Kann-Satz for every Stufe of every Rätsel and follows her rating',()=>{
+ const {FK}=setup(),L=FK.puzzleLevels,W=FK.lernweg;
+ for(const g of FK.friendsLibrary.catalogue())if(L.has(g.id))for(const [level]of L.distribution(g.id))assert.ok(W.step(g.id,level),g.id+' '+level+' has a Kann-Satz');
+ assert.equal(W.where('add',-5).can,null,'a beginner can nothing yet');assert.equal(W.where('add',-5).next.text,'Plus bis 5');
+ assert.equal(W.where('add',1+Math.log(3)).can.text,'Plus bis 10');assert.equal(W.where('add',1+Math.log(3)).next.text,'Plus bis 20 ohne Zehnerübergang');
+ assert.equal(W.where('add',9).next,null,'nothing harder after the last step');
+});

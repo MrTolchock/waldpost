@@ -43,6 +43,7 @@ const ASSETS = [
   './js/friends/puzzle-catalogue.js',
   './js/friends/puzzle-levels.js',
   './js/friends/puzzle-rating.js',
+  './js/friends/lernweg.js',
   './js/friends/puzzle-review.js',
   './js/screens/puzzle-review.js',
   './js/screens/puzzle-gallery.js',

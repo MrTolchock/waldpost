@@ -165,3 +165,11 @@ node tools/level-report.cjs waldpost-spielprotokoll-YYYY-MM-DD.json --from 2026-
 ```
 
 The report prints a table per Rätsel and Stufe, with Aufgaben, days, success, median time, mistakes and a suggestion, plus a suggested level per subject. `--json` prints the same as data. `--from` leaves out earlier days, for example adult test sessions.
+
+## Lernweg and Lernpfade (owner, 21 Dec 2026)
+
+**Lernweg (option C).** Adults no longer read «Stufe 1.3» in the Lernstand: every Stufe of a Rätsel has a short Kann-Satz (`js/friends/lernweg.js`), for example Plus bis 10 → Plus bis 20 ohne Zehnerübergang → Plus bis 20 mit Zehnerübergang. The Lernstand shows per Rätsel what she can do (three in four), what comes next, the usual school time and the Rätsel's Lehrplan 21 reference. The Stufen stay the rating system's starting values; a new Stufe needs a new Kann-Satz (tested).
+
+**Lernpfade.** The five stay (Zahlen und Rechnen ≈ MA.1, Formen, Muster und Raum ≈ MA.2, Laute und Silben ≈ D.1/D.5/D.4, Lesen und Verstehen ≈ D.2, Denken und Merken as a cross-subject extra). A sixth, **Grössen** (MA.3: clock, money, measuring), is planned as new Rätsel after a separate brainstorm.
+
+**Harder maths (10.2.4, owner picks M1–M6).** Plus and minus to 20 without and with crossing ten, Ergänzen to 20, Zahlennachbarn to 100 (half of them «danach» only), Mengen vergleichen with 11–20 fish. The new Aufgaben start unreviewed; every earlier Aufgabe keeps its decision.

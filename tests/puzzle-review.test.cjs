@@ -18,7 +18,7 @@ test('every active puzzle has at least 25 unique finite definitions, competence 
    if(q.picture)art(q.picture);if(q.item)art(q.item);if(q.quantity)art(q.quantity.item);if(q.bugs)q.bugs.forEach(art);if(q.sequence)q.sequence.forEach(art);if(q.objects)q.objects.forEach(art);if(q.fruit)q.fruit.forEach(art);if(q.items)q.items.forEach(([id])=>art(id));
    if(q.kind==='trace'){assert.ok(FK.glyphs.data[q.glyph]);if(q.quantity)assert.equal(q.quantity.count,Number(q.glyph),'pictured quantity matches the digit');}
    if(q.kind==='count')assert.equal(q.bugs.filter(v=>v==='ladybird').length,q.answer);
-   if(q.kind==='add')assert.ok(q.a+q.b===q.answer&&q.answer<=10);
+   if(q.kind==='add')assert.ok(q.a+q.b===q.answer&&q.answer<=20); // to 20 since 10.2.3
    if(q.kind==='fireflies')assert.equal(q.filled+q.answer,q.total);
    if(q.kind==='picnic')assert.ok(q.each*q.friends===q.total&&q.total<=20);
    if(q.kind==='double')assert.equal(q.n*2,q.answer);
@@ -29,7 +29,7 @@ test('every active puzzle has at least 25 unique finite definitions, competence 
    if(q.kind==='survey'&&q.task==='most'){const max=Math.max(...q.counts);assert.equal(q.counts.filter(n=>n===max).length,1);assert.equal(q.answer,q.fruit[q.counts.indexOf(max)]);}
   }
  }
- assert.equal(total,822); // Mengen zählen retired in 9.4.47; Mengen abziehen (45) added 5 Dec 2026; 10.2.2: 24 Reh boards and four new Rätsel (126)
+ assert.equal(total,1072); // Mengen zählen retired in 9.4.47; Mengen abziehen (45) added 5 Dec 2026; 10.2.2: 24 Reh boards and four new Rätsel (126); 10.2.3: harder maths (250)
 });
 test('rhyme pairs are distinct even when their word order is ignored',()=>{
  const pool=setup().FK.puzzleCatalogue.iterations('friends-bird'),pairs=pool.map(it=>[it.question.text,it.question.answer].map(w=>w.toLocaleLowerCase('de-CH')).sort().join('/'));
@@ -214,7 +214,8 @@ test('the expanded mouse reading pool keeps approval for all 25 original word ca
  for(const item of items)assert.equal(current.acceptsRevision(R25.owner(id),item.id,former.iterationRevision(id,item)),!R23.changed(item.id)&&!(R25.changed(item.id)||R26.changed(item.id)||R27.changed(item.id)||R28.changed(item.id)),item.id);
 });
 test('verified unchanged partial rounds resume verbatim; changed questions remain archived',()=>{
- const {FK,memory}=setup(),id='add',s=FK.puzzleRounds.start(id);s.round=2;s.work={};s.catalogueRevision=FK.puzzleCatalogue.formerPuzzleRevisions(id)[0];FK.puzzleRounds.save(s);
+ const {FK,memory}=setup(),id='count',s=FK.puzzleRounds.start(id);s.round=2; // add gained Aufgaben in 10.2.3, count is unchanged
+ s.work={};s.catalogueRevision=FK.puzzleCatalogue.formerPuzzleRevisions(id)[0];FK.puzzleRounds.save(s);
  assert.deepEqual(plain(setup(memory).FK.puzzleRounds.start(id)),plain(s));
  s.questions[0].a=99;FK.puzzleRounds.save(s);const restored=setup(memory),next=restored.FK.puzzleRounds.start(id);assert.equal(next.round,0);assert.equal(JSON.parse(restored.memory.get('farbtupf.puzzles.v1')).legacy[id].questions[0].a,99,'the earlier snapshot is archived');
 });
@@ -298,6 +299,6 @@ test('rhymes offer a third card that sounds close; fish comparisons vary their d
   for(const word of q.choices.filter(word=>word!==q.answer))assert.notEqual(ending(word),ending(q.text),id+' '+word+' does not rhyme');
  }
  const compare=C.iterations('compare'),count=answer=>compare.filter(it=>it.question.answer===answer).length;
- assert.equal(compare.length,28);assert.equal(count('left'),11);assert.equal(count('right'),11);assert.equal(count('equal'),6);
+ assert.equal(compare.length,48);assert.equal(count('left'),19);assert.equal(count('right'),19);assert.equal(count('equal'),10); // 10.2.3: 20 pairs with 11–20 fish
  for(const side of ['left','right']){const gaps=new Set(compare.filter(it=>it.question.answer===side).map(it=>Math.abs(it.question.a-it.question.b)));assert.deepEqual([...gaps].sort(),[1,2,3],side+' wins by 1, 2 or 3');}
 });
