@@ -160,48 +160,47 @@
   function complete(id){const s=sessions[id];if(s?.iterationIds)previous[id]=s.iterationIds.slice();clear(id);}
 
   function clear(id){delete sessions[id];try{store();}catch{}}
-  /* Rounds that grow with the child (owner's pick 22, 21 Dec 2026). Child play only; galleries and reviews are untouched.
-     The Aufgaben of a Rätsel have fixed Waldpost-Stufen (puzzle-levels.js). Two Aufgaben in a row solved without a
-     wrong answer: the next one comes from one Stufe higher. A wrong answer: the next one from one Stufe lower. The
-     Stufe is remembered per Rätsel, so the next round starts where this one ended. Only Aufgaben not yet shown are
-     chosen; once chosen, an Aufgabe stays (reload and return keep it). No timer: only right and wrong count. */
-  let missedNow=false,watching=null;
-  FK.on?.('puzzle-answer',({correct}={})=>{if(!correct)missedNow=true;});
-  const steps=id=>FK.puzzleLevels?.has(id)?FK.puzzleLevels.distribution(id).map(([level])=>level):[];
-  function pickAt(session,index,level){
-    const C=FK.puzzleCatalogue,L=FK.puzzleLevels,used=new Set(session.iterationIds),recent=new Set(previous[session.id]||[]);
-    const fits=C.iterations(session.id).filter(it=>!used.has(it.id)&&L.level(session.id,it)===level);
-    if(!fits.length)return;
-    const r=mix(fits,rng((session.seed+Math.imul(index+7,2654435761))>>>0)).sort((a,b)=>Number(recent.has(a.id))-Number(recent.has(b.id)));
-    const [chosen]=C.prepare([r[0]],(session.seed^(index*40503))>>>0);
+  /* Rounds chosen by the rating system (owner, 21 Dec 2026; js/friends/puzzle-rating.js, design/LEVELS.md).
+     After every Aufgabe her first answer updates her rating and the Aufgabe's rating; the next Aufgabe is the one not
+     yet shown whose chance comes closest to the round's target (warm-up, three at the edge, one stretch; a sure success
+     after two misses). Once chosen, an Aufgabe stays (reload and return keep it). Child play only: galleries and
+     reviews are untouched. No timer: speed only marks a very fast wrong answer as a guess. */
+  let missedNow=false,first=null,watching=null;
+  FK.on?.('puzzle-answer',({correct,ms}={})=>{if(!correct)missedNow=true;if(!first)first={correct:!!correct,ms};});
+  const rated=id=>!!FK.puzzleRating?.has(id)&&!!FK.puzzleCatalogue;
+  function pickAt(session,index){
+    const C=FK.puzzleCatalogue,R=FK.puzzleRating,id=session.id;
+    if((session.kept||[]).includes(index))return;   // a guessed Aufgabe that came back stays where it was put
+    const used=new Set(session.iterationIds.filter((_,k)=>k!==index)),recent=new Set(previous[id]||[]);
+    const open=C.iterations(id).filter(it=>!used.has(it.id));
+    const chosenItem=R.choose(id,open,R.target(id,index),rng((session.seed+Math.imul(index+7,2654435761))>>>0),recent);
+    if(!chosenItem)return;
+    const [chosen]=C.prepare([chosenItem],(session.seed^(index*40503))>>>0);
     session.iterationIds[index]=chosen.id;session.questions[index]=chosen.question;
   }
   function grow(session){
-    const id=session.id,levels=steps(id);
-    if(!session.iterationIds||levels.length<2){watching=null;return;}
-    if(!watching||watching.id!==id||watching.seed!==session.seed){watching={id,seed:session.seed,round:session.round};missedNow=false;return;}
-    if(session.round===watching.round+1&&session.round<session.questions.length){
-      const g=growth[id]||{level:null,streak:0},at=levels.indexOf(g.level??FK.puzzleLevels.level(id,{question:session.questions[session.round-1]}));
-      let next=at<0?0:at;
-      if(missedNow){next=Math.max(0,next-1);g.streak=0;}
-      else if(++g.streak>=2){next=Math.min(levels.length-1,next+1);g.streak=0;}
-      g.level=levels[next];growth[id]=g;
-      if(missedNow&&returnGuesses())(missed[id]||=[]).push(session.iterationIds[session.round-1]);
-      pickAt(session,session.round,g.level);
+    const id=session.id;
+    if(!session.iterationIds||!rated(id)){watching=null;return;}
+    if(!watching||watching.id!==id||watching.seed!==session.seed){watching={id,seed:session.seed,round:session.round};missedNow=false;first=null;return;}
+    if(session.round===watching.round+1){
+      const done=session.iterationIds[session.round-1];
+      if(first)FK.puzzleRating.record(id,done,first);
+      if(missedNow&&returnGuesses())(missed[id]||=[]).push(done);
+      if(session.round<session.questions.length)pickAt(session,session.round);
     }
-    if(session.round!==watching.round)missedNow=false;
+    if(session.round!==watching.round){missedNow=false;first=null;}
     watching.round=session.round;
   }
   // A guessed Aufgabe comes back early in the next round with this friend (owner, 21 Dec 2026: on; the setting
   // 'puzzles.returnGuesses' set to false turns it off).
   const returnGuesses=()=>FK.settings?.get('puzzles.returnGuesses')!==false;
   function begin(session){
-    const id=session.id,levels=steps(id),g=growth[id];
-    if(levels.length>1&&g?.level&&levels.includes(g.level))pickAt(session,0,g.level);
+    const id=session.id;
+    if(rated(id)){FK.puzzleRating.seed();pickAt(session,0);}
     const back=(missed[id]||[]).filter(it=>!session.iterationIds.includes(it)&&FK.puzzleCatalogue.iterations(id).some(x=>x.id===it)).slice(0,2);
-    back.forEach((iteration,k)=>{const item=FK.puzzleCatalogue.iterations(id).find(x=>x.id===iteration),[chosen]=FK.puzzleCatalogue.prepare([item],(session.seed^(k*7919))>>>0);session.iterationIds[k+1]=chosen.id;session.questions[k+1]=chosen.question;});
-    delete missed[id];watching={id,seed:session.seed,round:0};missedNow=false;
+    back.forEach((iteration,k)=>{const item=FK.puzzleCatalogue.iterations(id).find(x=>x.id===iteration),[chosen]=FK.puzzleCatalogue.prepare([item],(session.seed^(k*7919))>>>0);session.iterationIds[k+1]=chosen.id;session.questions[k+1]=chosen.question;(session.kept||=[]).push(k+1);});
+    delete missed[id];watching={id,seed:session.seed,round:0};missedNow=false;first=null;
   }
   function pending(id){return !!valid(sessions[id],id);}
-  FK.puzzleRounds={base,instructions,title,wordArt,words,shapes,shapeNames,rng,mix,question,current,start,save,clear,complete,pending,growth:id=>growth[id]?{...growth[id]}:null};
+  FK.puzzleRounds={base,instructions,title,wordArt,words,shapes,shapeNames,rng,mix,question,current,start,save,clear,complete,pending,rating:id=>FK.puzzleRating?.summary(id)||null};
 })();

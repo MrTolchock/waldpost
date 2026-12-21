@@ -24,6 +24,19 @@
       root.append(FK.ui.topbar({title:'Tonaufnahmen und Lizenzen',stars:false}),h('div',{class:'scroll'},cards));
     }
   });
+  function ratingCard(){
+    const R=FK.puzzleRating,L=FK.puzzleLevels,lib=FK.friendsLibrary;if(!R||!L||!lib)return null;R.seed();
+    const card=h('section',{class:'setting-card ff-rating-settings'},heading('Lernstand',"Das Rating-System wählt jede Aufgabe so, dass etwa drei von vier gelingen. «Sicher» heisst: Diese Stufe gelingt drei von vier Mal."));
+    const games=lib.catalogue().filter(g=>R.has(g.id));
+    for(const [subject,title]of Object.entries(L.SUBJECTS)){
+      const rows=games.filter(g=>L.subject(g.id)===subject).map(g=>({g,r:R.summary(g.id)})).filter(x=>x.r.played>0);
+      if(!rows.length)continue;
+      card.append(h('h3',{class:'ff-rating-subject',text:title}),h('ul',{class:'ff-rating-list'},...rows.map(({g,r})=>h('li',{class:r.exhausted||r.above?'is-exhausted':''},
+        h('span',{class:'ff-rating-name',text:g.title}),h('b',{text:'sicher: '+r.label}),h('small',{text:r.played+(r.played===1?' Aufgabe gespielt':' Aufgaben gespielt')+(r.exhausted?' · alles zu leicht, braucht schwerere Aufgaben':r.above?' · fast zu leicht: die schwersten Aufgaben sind Stufe '+r.top:'')})))));
+    }
+    if(card.children.length===1)card.append(h('p',{class:'ff-setting-note',text:'Noch keine Rätsel gespielt.'}));
+    return card;
+  }
   FK.screen('settings',{
     build(root){root.classList.add('ff-settings-screen');body=h('div',{class:'ff-settings-body'});root.append(FK.ui.topbar({title:'Einstellungen',stars:false}),h('div',{class:'scroll'},body));FK.on('updates',showUpdate);},
     enter(){
@@ -69,7 +82,9 @@
       const review=h('section',{class:'setting-card ff-puzzle-review-settings'},heading(reviewing?"Rätsel-Galerie und Rätsel-Prüfung":"Rätsel-Galerie"),h('p',{text:reviewing?"Galerie: freigegebene Rätsel nach Freund ansehen und eine Runde mit fünf Aufgaben spielen. Prüfung: jede Aufgabe vor dem Spielen prüfen und freigeben. Kinder rätseln nur beim Freund auf ihrem Brief.":"Freigegebene Rätsel nach Freund ansehen und eine Runde mit fünf Aufgaben spielen. Kinder rätseln nur beim Freund auf ihrem Brief. Geprüft und freigegeben wird in der Entwicklerversion."}),h('div',{class:'setting-buttons'},FK.ui.btn({label:"Rätsel-Galerie",onClick:()=>FK.puzzleReview.openGallery()}),...(reviewing?[FK.ui.btn({label:"Rätsel-Prüfung",onClick:()=>FK.puzzleReview.open()})]:[])));
       // Release review R-1: without any released Rätsel (usually the review data could not be loaded) the den has no letter.
       if(FK.puzzleReview&&!FK.friendsLibrary?.catalogue().some(g=>FK.puzzleReview.ready(g.id)))review.append(h('p',{class:'ff-setting-note ff-review-missing',role:'status',text:reviewing?"Noch ist kein Rätsel freigegeben, deshalb liegt kein Brief im Fuchsbau. Meist fehlen die Prüfdaten: Bitte das Gerät mit dem Internet verbinden. Sobald die Freigaben geladen sind, kommt der Brief.":"Diese Version enthält kein freigegebenes Rätsel, deshalb liegt kein Brief im Fuchsbau."}));
-      body.append(players,letters,sounds,review,records,updates);showUpdate();
+      // The rating system (js/friends/puzzle-rating.js): what she solves three times in four, per Lernpfad and Rätsel.
+      const rating=ratingCard();
+      body.append(players,letters,sounds,review,...(rating?[rating]:[]),records,updates);showUpdate();
     },
     leave(){}
   });

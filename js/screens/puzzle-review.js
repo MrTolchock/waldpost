@@ -49,13 +49,16 @@
   /* Waldpost-Stufen (design/LEVELS.md): set by the written rule of each Rätsel, shown for information only.
      Since 6 Dec 2026 (owner request) levels need no separate confirmation; earlier «stufe:» decisions stay in the ledger. */
   function levelLine(id){const L=FK.puzzleLevels;if(!L?.has(id))return null;return h('small',{class:'review-level-line',text:L.range(id).text});}
+  // The rating system on this device (development play has its own ratings, the child's stay on her device).
+  function ratingLine(id){const r=FK.puzzleRating?.summary(id);if(!r)return null;return h('p',{class:'review-rating-line',text:r.played?'Rating auf diesem Gerät: sicher '+r.label+' nach '+r.played+' Antworten'+(r.exhausted?' · ausgeschöpft, braucht schwerere Aufgaben':'')+'.':'Rating auf diesem Gerät: noch nicht gespielt.'});}
   function levelSection(id){
     const L=FK.puzzleLevels;if(!L?.has(id))return null;const r=L.range(id);
     return h('section',{class:'review-level'},h('h3',{text:'Waldpost-Stufe'}),
       h('p',{},h('b',{text:r.text}),' · '+L.SUBJECTS[L.subject(id)]),
       h('p',{text:'Regel: '+L.rule(id)}),
       h('p',{text:L.distribution(id).map(([l,n])=>(l.startsWith('M')?L.step(l).label:'Stufe '+l)+': '+n+' Aufgaben').join(' · ')}),
-      h('p',{class:'review-flow-help',text:'Die Stufe ergibt sich aus der Regel und braucht keine eigene Bestätigung. Sie verändert das Spiel noch nicht.'}));
+      ratingLine(id),
+      h('p',{class:'review-flow-help',text:'Die Stufe ergibt sich aus der Regel und braucht keine eigene Bestätigung. Sie ist der Startwert des Rating-Systems: Danach verschieben die ersten Antworten des Kindes jede Aufgabe um höchstens eine Stufe.'}));
   }
   function draw(){
     const games=FK.friendsLibrary.catalogue().sort((a,b)=>a.title.localeCompare(b.title,'de-CH'));
@@ -106,7 +109,7 @@
     for(const it of C.iterations(selected)){
       const s=V.status(selected,it.id);if(filter!=='all'&&(filter==='stale'?!s.stale:s.status!==filter))continue;
       const b=btn('Prüfen: '+it.label,()=>V.preview(selected,it.id));b.dataset.iteration=it.id;
-      list.append(h('li',{},h('div',{},h('b',{text:it.label}),h('code',{text:it.id}),FK.puzzleLevels?.has(selected)?h('small',{class:'review-level-tag',text:'Stufe '+FK.puzzleLevels.level(selected,it)}):null,h('span',{class:'review-status '+s.status,text:statusText(s)}),s.decision?.note?h('small',{text:s.decision.note==='Alle Iterationen zusammen bestätigt'?'Alle Aufgaben zusammen bestätigt':s.decision.note}):null),b));
+      list.append(h('li',{},h('div',{},h('b',{text:it.label}),h('code',{text:it.id}),FK.puzzleLevels?.has(selected)?h('small',{class:'review-level-tag',text:'Stufe '+FK.puzzleLevels.level(selected,it)+(FK.puzzleRating?.item(it.id)?' · Rating '+FK.puzzleRating.item(it.id).r.toFixed(1):'')}):null,h('span',{class:'review-status '+s.status,text:statusText(s)}),s.decision?.note?h('small',{text:s.decision.note==='Alle Iterationen zusammen bestätigt'?'Alle Aufgaben zusammen bestätigt':s.decision.note}):null),b));
     }
     body.append(list,FK.reviewConnection.statusLine());
     const history=V.exportData().history.filter(d=>d.key==='puzzle:'+selected||d.key.startsWith(selected+'/'));

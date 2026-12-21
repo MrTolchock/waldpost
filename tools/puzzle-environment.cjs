@@ -9,6 +9,8 @@ function environment({read=file=>fs.readFileSync(path.join(root,file)),saved,fie
  for(const file of ['js/friends/content.js','js/learn/glyphs.js','js/learn/routes.js','js/friends/puzzles.js','js/friends/library.js','js/friends/puzzle-rounds.js','js/friends/puzzle-catalogue.js'])execute(file);
  // Waldpost-Stufen exist since Entwicklung 1.0.5; historical release snapshots have no level file.
  try{execute('js/friends/puzzle-levels.js');}catch(e){if(!/Missing review baseline|ENOENT/.test(e.message))throw e;}
+ // The rating system exists since Entwicklung 10.2.3.
+ try{execute('js/friends/puzzle-rating.js');}catch(e){if(!/Missing review baseline|ENOENT/.test(e.message))throw e;}
  if(review)for(const file of ['js/friends/review-repository.js','js/ui/review-connection.js','js/friends/puzzle-review.js'])execute(file);
  return {FK,memory,ctx,execute};
 }

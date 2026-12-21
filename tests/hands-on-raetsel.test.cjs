@@ -1,4 +1,5 @@
-/* Entwicklung 10.2.2 (21 Dec 2026): hands-on Rätsel, planned Reh paths and rounds that grow with the child. */
+/* Entwicklung 10.2.2 (21 Dec 2026): hands-on Rätsel, planned Reh paths and rounds that grow with the child;
+   10.2.3: rounds chosen by the rating system. */
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
 const {environment}=require('../tools/puzzle-environment.cjs');
@@ -39,22 +40,39 @@ test('the new Rätsel and building Stufen have 30 or more distinct, solvable Auf
  // Muster fortsetzen builds its harder patterns (owner, 21 Dec 2026).
  for(const {question:q}of C.iterations('friends-ibex').filter(it=>it.question.kind==='dam'))assert.deepEqual([...q.answer],[...q.row.slice(q.shown)]);
 });
-function play(FK,id,answers){
- const R=FK.puzzleRounds,s=R.start(id),levels=[];
- for(const correct of answers){levels.push(FK.puzzleLevels.level(id,{question:s.questions[s.round]}));FK.emit('puzzle-answer',{correct});if(!correct)FK.emit('puzzle-answer',{correct:true});s.round++;R.save(s);}
- return {s,levels};
+function play(FK,id,answers,ms=4000){
+ const R=FK.puzzleRounds,s=R.start(id),chances=[];
+ for(const correct of answers){chances.push(FK.puzzleRating.expect(id,{id:s.iterationIds[s.round],question:s.questions[s.round]}));FK.emit('puzzle-answer',{correct,ms});if(!correct)FK.emit('puzzle-answer',{correct:true,ms});s.round++;R.save(s);}
+ return {s,chances};
 }
-test('two clean Aufgaben in a row raise the next Aufgabe one Stufe; a wrong answer lowers it',()=>{
- const {FK}=setup();
- const up=play(FK,'robot',[true,true,true,true]);
- const g=FK.puzzleRounds.growth('robot');assert.ok(g&&g.level,'the Stufe is remembered per Rätsel');
- const steps=FK.puzzleLevels.distribution('robot').map(([l])=>l);
- assert.ok(steps.indexOf(up.levels[2])>=steps.indexOf(up.levels[1]),'after two clean answers the Stufe does not fall');
- const before=steps.indexOf(FK.puzzleRounds.growth('robot').level);
+test('first answers move her rating per Rätsel and the Aufgabe rating; the last Aufgabe counts too',()=>{
+ const {FK}=setup(),before=FK.puzzleRating.summary('robot').rating;
+ play(FK,'robot',[true,true,true,true,true]);
+ const after=FK.puzzleRating.summary('robot');assert.ok(after.rating>before,'five clean answers raise her rating');assert.equal(after.played,5,'all five first answers count');
  FK.puzzleRounds.complete('robot');
- const down=play(FK,'robot',[false,true]);
- assert.ok(steps.indexOf(down.levels[1])<=Math.max(before,0),'a wrong answer never raises the next Stufe');
+ const down=play(FK,'robot',[false,false,false]);
+ assert.ok(FK.puzzleRating.summary('robot').rating<after.rating,'misses lower it');
  assert.equal(new Set(down.s.iterationIds).size,down.s.iterationIds.length,'no Aufgabe repeats within a round');
+});
+test('a very fast wrong answer is a guess: the Aufgabe keeps its rating and hers moves less',()=>{
+ const slow=setup().FK,fast=setup().FK;
+ const a=play(slow,'add',[false],5000).s.iterationIds[0],b=play(fast,'add',[false],900).s.iterationIds[0];
+ assert.ok(slow.puzzleRating.item(a),'a considered wrong answer rates the Aufgabe');assert.equal(fast.puzzleRating.item(b),null,'a guess leaves the Aufgabe alone');
+ assert.ok(fast.puzzleRating.summary('add').rating>slow.puzzleRating.summary('add').rating,'a guess costs her less');
+});
+test('the rating engine aims rounds at warm-up, edge and stretch and spots an exhausted Rätsel',()=>{
+ const E=require('../js/friends/puzzle-rating.js');
+ const items=[0,1,2,3].map(r=>({id:'x/'+r,r})),e=E.create(null,{rank:(_,it)=>it.r,subject:()=>'zahlen'});
+ assert.deepEqual([0,1,2,3,4].map(i=>e.target('x',i)),[0.9,0.75,0.75,0.75,0.6]);
+ assert.ok(Math.abs(e.expect('x',items[0],items)-0.75)<0.01,'a new Rätsel starts at three in four on its easiest Aufgabe');
+ e.record('x',items[1],{correct:false,ms:4000},items);e.record('x',items[1],{correct:false,ms:4000},items);assert.equal(e.target('x',3),E.SURE,'two misses: a sure success next');
+ assert.equal(e.choose('x',items.slice(1),E.SURE,()=>0,new Set(),items).id,'x/1','and the easiest open Aufgabe is chosen');
+ for(let n=0;n<80;n++)e.record('x',items[2+n%2],{correct:true,ms:4000},items);
+ assert.ok(e.itemRating('x',items[3])>=2,'one child moves an Aufgabe at most one Stufe');
+ assert.ok(e.exhausted('x',items),'she solves even the hardest Aufgabe nine times in ten');
+ const seeded=E.create(null,{rank:(_,it)=>it.r,subject:()=>'zahlen'});
+ const used=seeded.replay([{event:'puzzle_attempt',puzzleId:'x',taskKey:'x/1@a',runId:'r',correct:true,activeMs:3000,timestamp:'1'},{event:'puzzle_attempt',puzzleId:'x',taskKey:'x/1@a',runId:'r',correct:false,timestamp:'2'},{event:'puzzle_attempt',development:true,puzzleId:'x',taskKey:'x/2@a',runId:'r',correct:true,timestamp:'3'}],(_,id)=>items.find(it=>it.id===id));
+ assert.equal(used,1,'only the first answer of child play seeds the ratings');assert.ok(seeded.state.seeded);
 });
 test('a guessed Aufgabe comes back early in the next round unless the setting turns it off',()=>{
  for(const on of [false,true]){
