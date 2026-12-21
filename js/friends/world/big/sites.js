@@ -17,6 +17,8 @@ import {settSteps} from './sett.js';
 /** Give a geometry one colour (the materials multiply their texture by it). */
 function tinted(g, r, gr, b) { const c = new Float32Array(g.attributes.position.count * 3); for (let k = 0; k < c.length; k += 3) { c[k] = r; c[k + 1] = gr; c[k + 2] = b; } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); return g; }
 
+/** Pixels per metre at one metre's distance, for points drawn by their own shaders (forest3d.js). */
+export const sprayScale = {value: 700};
 export function siteSteps(site, look, world, group, out) {
   if (site.kind) return wonderSteps(site, look, world, group);
   const T = world.terrain, L = world.layout, M = look.M, R = rng(site.x * 31 + site.z);
@@ -93,9 +95,12 @@ export function siteSteps(site, look, world, group, out) {
       }`});
     const m = new THREE.Mesh(g, mat); m.name = 'waterfall'; m.renderOrder = 3; group.add(m);
     const soft = canvasTex(64, 64, (c) => { const r = c.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,.75)'); r.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = r; c.fillRect(0, 0, 64, 64); });
-    const mist = []; for (let k = 0; k < 16; k++) { const a = R() * TAU, d = R() * 2.4; mist.push(fx + Math.cos(a) * d, F.level + .3 + R() * 2.4 * (1 - d / 2.6), fz + Math.sin(a) * d); }
-    const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.Float32BufferAttribute(mist, 3));
-    const pts = new THREE.Points(pg, new THREE.PointsMaterial({map: soft, size: 3.4, transparent: true, opacity: .34, depthWrite: false})); pts.name = 'mist'; pts.renderOrder = 4; group.add(pts); out.mist = pts;
+    // spray: soft clouds that well up where the water lands and drift off, and drops that leap out of them and fall back
+    const mist = [], seed = []; for (let k = 0; k < 110; k++) { const a = R() * TAU, d = R(); mist.push(fx + Math.cos(a) * d * .9, F.level + .1, fz + Math.sin(a) * d * .9); seed.push(k < 26 ? 1 : 0, R(), Math.cos(a) * (.4 + R()), Math.sin(a) * (.4 + R())); }
+    const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.Float32BufferAttribute(mist, 3)); pg.setAttribute('aSeed', new THREE.Float32BufferAttribute(seed, 4)); pg.boundingSphere = new THREE.Sphere(new THREE.Vector3(fx, F.level + 1.5, fz), 5);
+    const pts = new THREE.Points(pg, new THREE.ShaderMaterial({transparent: true, depthWrite: false, uniforms: {uTime: water.uniforms.uTime, uMap: {value: soft}, uScale: sprayScale, fogColor: {value: fog.color}, fogNear: {value: fog.near}, fogFar: {value: fog.far}},
+      vertexShader: 'attribute vec4 aSeed;uniform float uTime,uScale;varying float vA;varying float vFog;void main(){float cloud=aSeed.x,u=fract(uTime*mix(.95,.16,cloud)*(.75+.5*aSeed.y)+aSeed.y*7.);vec3 p=position;p.xz+=aSeed.zw*mix(.75,1.9,cloud)*u;p.y+=mix((2.6+aSeed.y*1.7)*u*(1.-u)*1.5,u*2.5,cloud);vA=mix((1.-u)*.95,sin(u*3.14159)*.3,cloud);vec4 mv=modelViewMatrix*vec4(p,1.);vFog=-mv.z;gl_PointSize=mix(.13,1.5+2.1*u,cloud)*uScale/-mv.z;gl_Position=projectionMatrix*mv;}',
+      fragmentShader: 'uniform sampler2D uMap;uniform vec3 fogColor;uniform float fogNear,fogFar;varying float vA,vFog;void main(){float a=texture2D(uMap,gl_PointCoord).a*vA;if(a<.004)discard;gl_FragColor=vec4(mix(vec3(.97,1.,.98),fogColor,smoothstep(fogNear,fogFar,vFog)*.7),a);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'})); pts.name = 'mist'; pts.renderOrder = 4; group.add(pts); out.mist = pts;
   }, () => { // boulders flank the fall and lie at the cliff's foot
     const rocks = new Buffer(), t = templates(), F = T.falls, [dx, dz] = F.dir, sx = -dz, sz = dx;
     for (let k = 0; k < 26; k++) { const s = -1 + R() * 7.5, side = (R() < .5 ? -1 : 1) * (1.5 + R() * R() * 7), x = F.lip[0] + dx * s + sx * side, z = F.lip[1] + dz * s + sz * side; if (T.slope(x, z) < .8 || world.walkable(x, z, .9) || T.stillDepth(x, z) > .25) continue; const sc = .45 + R() * .8, v = .8 + R() * .25;
