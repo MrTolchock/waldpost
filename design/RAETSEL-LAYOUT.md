@@ -68,6 +68,10 @@ Jede Ausnahme braucht einen fachlichen Grund und steht hier.
 | Muster fortsetzen | Musterfelder und «?» schrumpfen gemeinsam (Tablet 9 Felder zu 68 px, Handy 390 px zu 32 px) | Die Folge steht in einer Zeile, damit kein Umbruch eine Wiederholungseinheit zerschneidet (siehe «Folgen und Muster»). |
 | Mengen addieren, Mengen vergleichen | Fische in Fünferreihen; Tablet 56 px, auf Handys höchstens ein Fünftel der Rahmenbreite (bis 340 px: 34 px beim Addieren, 38 px beim Vergleichen); beim Vergleichen stehen die Gruppen auf Handys untereinander | Fünf Fische pro Reihe wie bei Eicheln, Marienkäfern und Fliegenplätzen: 7 ist auf einen Blick 5 + 2. Zwei Gruppen zu fünf Fischen passen so nebeneinander, und auf schmalen Handys bleiben die Antworten auf dem Bildschirm. |
 | Mengen verteilen | Beeren 34 px auf Handys bis 340 px | Auf 320 px breiten Handys bleiben alle Freunde und die Antworten auf dem Bildschirm. |
+| Schritte im Raum planen | Bilder 66 px auf dem Tablet; Planleiste mit zehn Feldern unter dem Brett | Brett, Planleiste, vier Pfeile und «Los!» müssen ohne Scrollen auf das iPad passen (Entwicklung 10.2.2). |
+| Lesen und tun | Bilder 60 px auf dem Tablet | Satz, bis zu neun Dinge und zwei oder drei Behälter müssen aufs Papier passen (10.2.2). |
+| Zahlen zerlegen (Brücke bauen) | Stämme in Feldeinheiten der Lücke (`--gap`), im Stapel gleich lang wie in der Lücke, mit Zahl | Die Länge muss vergleichbar sein; die Zahl macht die Zerlegung lesbar (10.2.2). |
+| Silben hüpfen | Ast und fünf Blätter in einer Reihe, die Meise sitzt auf dem aktuellen Blatt | Das Hüpfen ersetzt das Klatschen; die Reihe zeigt die gezählten Silben (10.2.2). |
 
 ## Ein neues Rätsel gestalten
 

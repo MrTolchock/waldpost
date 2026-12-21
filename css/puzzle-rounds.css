@@ -572,11 +572,16 @@ body .screen-puzzle .puzzle-act-container>.puzzle-picture{width:calc(var(--pv-pi
 body .screen-puzzle[data-game=read-do] .puzzle-scene>.puzzle-read-text{margin:0}
 
 /* Steinbock, close the gap: one field size for the gap and the logs, so lengths can be compared by eye. */
-body .screen-puzzle[data-game=bridge]{--pv-unit:min(44px,calc((100cqi - 2 * var(--pv-bank) - 16px) / var(--gap,10)));--pv-bank:56px}
+body .screen-puzzle[data-game=bridge]{--pv-bank:56px}
+/* Declared where --gap is set: var() in a custom property resolves on the declaring element; cqi resolves in the scene. */
+body .screen-puzzle[data-game=bridge] :is(.puzzle-bridge,.puzzle-bridge-pile){--pv-unit:min(44px,calc((100cqi - 2 * var(--pv-bank) - 16px) / var(--gap)))}
 @media(max-width:600px){body .screen-puzzle[data-game=bridge]{--pv-bank:36px}}
 body .screen-puzzle .puzzle-bridge{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
 body .screen-puzzle .puzzle-bridge-bank{flex:none;width:var(--pv-bank);height:var(--pv-bank);display:grid;place-items:center}
 body .screen-puzzle .puzzle-bridge-bank>*{width:100% !important;height:100% !important}
+body .screen-puzzle .puzzle-bridge-bank :is(.puzzle-picture,.wa-illustration){width:100% !important;height:100% !important;min-width:0 !important}
+/* The scene is the container, so the field unit of the gap and of the pile is measured in the frame itself. */
+body .screen-puzzle[data-game=bridge] .puzzle-scene{container-type:inline-size}
 body .screen-puzzle .puzzle-bridge-track{display:flex;align-items:stretch;height:56px;width:calc(var(--gap) * var(--pv-unit));flex:none;border-bottom:4px solid #8d6b45}
 body .screen-puzzle .puzzle-bridge-water{flex:none;width:var(--pv-unit);box-sizing:border-box;border:1px dashed #8fb1c4;border-radius:6px;background:#d9e8ee}
 body .screen-puzzle .puzzle-log{position:relative;flex:none;box-sizing:border-box;width:max(48px,calc(var(--length) * var(--pv-unit))) !important;height:56px !important;min-width:0 !important;min-height:0 !important;padding:0 !important;border:0 !important;background:transparent !important;box-shadow:none !important;border-radius:14px !important}

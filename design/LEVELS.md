@@ -68,11 +68,17 @@ First estimates (all current content lies in 1.1–1.4):
 | Mengen ergänzen | 1.2–1.3 | to 7 / to 8–10 |
 | Mengen verteilen | 1.2–1.3 | to 10 / 11–20 berries |
 | Muster spiegeln | 1.2–1.3 | three / four–five leaves |
-| Schritte im Raum planen | 1.2–1.3 | two / three rocks |
+| Schritte im Raum planen | 1.2–1.4 | plan up to 5 / 6–7 / 8+ steps or fetch an acorn first (plan-then-Los!, Entwicklung 10.2.2) |
+| Zahlen zerlegen (Brücke bauen) | 1.2–1.4 | two logs, gap to 10 / gap 11–15 / three logs (new, 10.2.2) |
+| Muster weiterbauen (Biber-Damm) | 1.2–1.4 | unit of three / four / five things (new, 10.2.2) |
+| Lesen und tun | 1.2–1.4 | one thing / several with a number word / two tasks in one sentence (new, 10.2.2) |
 | Silben zu Wörtern verbinden | 1.2–1.3 | two / three syllables |
 | Einen Vokal ergänzen | 1.2–1.4 | up to 4 / 5–6 / more letters |
 | Lesen und verstehen | 1.2–1.4 | colour sentences / up to 5 words / longer questions |
 | Gegenstände merken | M1 | four things |
+| Verstecke wiederfinden | M1–M3 | three / four acorns in 9 holes / five in 12 (new, 10.2.2) |
+
+**Rounds that grow (Entwicklung 10.2.2).** In child play the Stufen also steer the next Aufgabe of a round: two Aufgaben in a row without a wrong answer bring the next one from one Stufe higher, a wrong answer from one Stufe lower, and the Stufe is remembered per Rätsel for the next round. Only Aufgaben not yet shown are chosen. Reviews and the gallery are unchanged. Code: `grow` and `begin` in `js/friends/puzzle-rounds.js`.
 
 The [puzzle catalogue](../docs/PUZZLE-CATALOGUE.md) shows each Rätsel's range, and every Rätsel page lists the level of each Aufgabe.
 

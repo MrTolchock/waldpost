@@ -1,20 +1,20 @@
 # Rätsel bei den Waldfreunden
 
-Seit 9.4.43 sind die sechs Lese-Rätsel (Kurze Sätze, Lebensräume, Tiermerkmale, Wachstum, Farbwörter, Wörter mit Bildern) ein grosses Rätsel des Dachses: «Lesen und verstehen». Jeder Brief-Freund hat damit ein oder zwei Rätsel. Seit 9.4.45 hat «Lesen und verstehen» 78 Aufgaben, nur Sätze und Fragen: Jedes Tier und jedes Ding ist nur in einer Aufgabe die Antwort, und jeder Farbsatz kommt einmal vor. Seit 9.4.47 ist «Mengen zählen» nicht mehr im Spiel; das Eichhörnchen bietet «Gegenstände merken». Die aktuelle Sammlung umfasst 16 Rätsel mit 627 Aufgaben. Bei erneuten Besuchen wechseln sich die freigegebenen Rätsel eines Freundes ab. Begonnene Runden haben bei der Auswahl Vorrang.
+Seit 9.4.43 sind die sechs Lese-Rätsel (Kurze Sätze, Lebensräume, Tiermerkmale, Wachstum, Farbwörter, Wörter mit Bildern) ein grosses Rätsel des Dachses: «Lesen und verstehen». Jeder Brief-Freund hat damit ein bis drei Rätsel. Seit 9.4.45 hat «Lesen und verstehen» 78 Aufgaben, nur Sätze und Fragen: Jedes Tier und jedes Ding ist nur in einer Aufgabe die Antwort, und jeder Farbsatz kommt einmal vor. Seit 9.4.47 ist «Mengen zählen» nicht mehr im Spiel; das Eichhörnchen bietet «Gegenstände merken». Die aktuelle Sammlung umfasst 16 Rätsel mit 627 Aufgaben. Bei erneuten Besuchen wechseln sich die freigegebenen Rätsel eines Freundes ab. Begonnene Runden haben bei der Auswahl Vorrang.
 
 | Freund | Rätsel | Thematischer Bezug |
 | --- | --- | --- |
-| Eichhörnchen | [Gegenstände merken](puzzles/treasure.md) | Sich gesammelte Waldschätze merken |
+| Eichhörnchen | [Gegenstände merken](puzzles/treasure.md), [Verstecke wiederfinden](puzzles/hide.md) | Sich gesammelte Waldschätze und versteckte Eicheln merken |
 | Blaumeise | [Reime erkennen](puzzles/friends-bird.md), [Wörter in Silben zerlegen](puzzles/syllable.md) | Gesang, Sprachklang und Rhythmus |
 | Waldkauz | [Silben zu Wörtern verbinden](puzzles/read-puzzle.md) | Wörter aus Silben zusammensetzen |
-| Biber | [Reihen ergänzen](puzzles/friends-beaver.md), [Muster spiegeln](puzzles/mirror.md) | Reihen aus Waldgegenständen ergänzen und Formen beim Bauen vergleichen |
+| Biber | [Reihen ergänzen](puzzles/friends-beaver.md), [Muster spiegeln](puzzles/mirror.md), [Muster weiterbauen](puzzles/dam.md) | Reihen aus Waldgegenständen ergänzen, Formen beim Bauen vergleichen und den Damm im Muster weiterbauen |
 | Maus | [Einen Vokal ergänzen](puzzles/vowels.md) | Genau auf Buchstaben achten |
 | Igel | [Mengen gezielt zählen](puzzles/count.md) | Marienkäfer zwischen anderen Waldbewohnern gezielt zählen |
 | Fisch | [Mengen addieren](puzzles/add.md), [Mengen abziehen](puzzles/subtract.md), [Mengen vergleichen](puzzles/compare.md) | Fischgruppen zusammenzählen, wegschwimmende Fische abziehen und Gruppengrössen vergleichen |
 | Reh | [Schritte im Raum planen](puzzles/robot.md) | Den Weg zurück zum Wald finden |
 | Eisvogel | [Zahlennachbarn bestimmen](puzzles/neighbours.md) | Reihenfolgen am Bach üben |
 | Frosch | [Mengen ergänzen](puzzles/rocket.md), [Mengen verteilen](puzzles/picnic.md) | Fliegen am Teich und gemeinsames Picknick mit den Freunden |
-| Dachs | [Lesen und verstehen](puzzles/friends-badger.md) | Kurze Sätze und Naturfragen lesen und das passende Bild wählen: Tiere, Lebensräume, Wachstum, Wetter und Farben |
-| Steinbock | [Muster fortsetzen](puzzles/friends-ibex.md) | Wiederholungen mit Stein, Tanne und Blume |
+| Dachs | [Lesen und verstehen](puzzles/friends-badger.md), [Lesen und tun](puzzles/read-do.md) | Kurze Sätze und Naturfragen lesen und das passende Bild wählen; einen Auftrag lesen und Dinge in Korb, Eimer oder Schüssel legen |
+| Steinbock | [Muster fortsetzen](puzzles/friends-ibex.md), [Zahlen zerlegen](puzzles/bridge.md) | Wiederholungen mit Stein, Tanne und Blume; eine Brücke aus zwei oder drei Stämmen über die Schlucht bauen |
 
-Das Reh bewegt sich beim Weg-Rätsel mit den vier Pfeilen zum Wald. Felsen sperren einzelne Felder. Beim Fisch zeigen Addition, Subtraktion und Mengenvergleich gezeichnete Fischgruppen; beim Abziehen sind die wegschwimmenden Fische durchgestrichen.
+Seit Entwicklung 10.2.2 plant das Kind beim Weg-Rätsel zuerst den ganzen Weg mit den vier Pfeilen; «Los!» lässt das Reh den Plan gehen. Felsen sperren einzelne Felder, auf schwierigeren Brettern holt das Reh zuerst eine Eichel. Bei der Blaumeise hüpft die Meise für jede Silbe ein Blatt weiter (wie Klatschen) und das Kind prüft selbst. Jedes Rätsel endet mit einer eigenen kleinen Szene (`js/friends/puzzle-endings.js`). Beim Fisch zeigen Addition, Subtraktion und Mengenvergleich gezeichnete Fischgruppen; beim Abziehen sind die wegschwimmenden Fische durchgestrichen.

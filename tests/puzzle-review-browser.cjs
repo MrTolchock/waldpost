@@ -15,7 +15,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
  const entries=await page.evaluate(()=>FK.friendsLibrary.catalogue());
  // The gallery itself is now behind the adult gate; child access is covered by letter-sessions-browser.cjs.
  const task=await page.locator('.gate-task').textContent(),[a,b]=task.match(/\d+/g).map(Number);await page.getByLabel('Deine Antwort',{exact:true}).fill(String(a*b));await page.locator('.gate-submit').click();
- await page.waitForFunction(()=>FK.current()==='puzzle-review');await page.evaluate(()=>FK.reviewRepository.connect('test-review-token'));assert.equal(await page.locator('.review-puzzle').count(),17);await page.evaluate(()=>{window.menuSounds={tick:0,open:0};for(const name of ['tick','open']){const fn=FK.sound[name];FK.sound[name]=(...args)=>{menuSounds[name]++;return fn(...args);};}});
+ await page.waitForFunction(()=>FK.current()==='puzzle-review');await page.evaluate(()=>FK.reviewRepository.connect('test-review-token'));assert.equal(await page.locator('.review-puzzle').count(),21);await page.evaluate(()=>{window.menuSounds={tick:0,open:0};for(const name of ['tick','open']){const fn=FK.sound[name];FK.sound[name]=(...args)=>{menuSounds[name]++;return fn(...args);};}});
  assert.equal(await page.locator('.review-puzzle').evaluateAll(nodes=>nodes.some(n=>n.scrollWidth>n.clientWidth+2)),false,'review card contents fit');
  await page.screenshot({path:shots+'/review-catalogue-tablet.png'});
  // Each puzzle overview shows its rule as text; nothing is read aloud.
@@ -27,7 +27,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
   assert.equal(await page.locator('.screen:not([hidden]) .review-instruction p').textContent(),await page.evaluate(id=>FK.puzzleCatalogue.puzzle(id).instruction,g.id),g.id+' written rule');
   assert.equal(await page.getByRole('button',{name:'Spielerklärung anhören',exact:true}).count(),0,g.id+' has no read-aloud');
  }
- console.log('PASS written rule and no read-aloud on each of 17 riddle overviews');assert.deepEqual(await page.evaluate(()=>menuSounds),{tick:0,open:0},'menu navigation does not click');
+ console.log('PASS written rule and no read-aloud on each of 21 riddle overviews');assert.deepEqual(await page.evaluate(()=>menuSounds),{tick:0,open:0},'menu navigation does not click');
 
  const active=()=>page.locator('.screen:not([hidden])');
  const preview=async(id,iteration)=>page.evaluate(({id,iteration})=>FK.puzzleReview.preview(id,iteration),{id,iteration});
@@ -43,7 +43,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
   const result=await page.evaluate(inspected=>{const root=document.querySelector('.screen:not([hidden])'),decision=FK.puzzleReview.status(inspected.game,inspected.iteration).decision;return {status:decision?.status,at:decision?.at,current:root.dataset.reviewIteration,correct:!!root.querySelector('.is-correct'),pending:root.querySelectorAll('.tr-pip:not(.is-done)').length};},inspected);
   assert.equal(result.status,'approved',inspected.iteration+' completed: '+JSON.stringify(result));
   // Correct feedback advances after 900 ms, even when browser inspection is delayed.
-  if(result.current===inspected.iteration){if(writing)assert.equal(result.pending,0,'all stroke pips completed');else assert.equal(result.correct,true,'correct feedback is visible');}
+  if(result.current===inspected.iteration){if(writing)assert.equal(result.pending,0,'all stroke pips completed');else assert.equal(result.correct,true,inspected.iteration+' correct feedback is visible');}
  };
 
  const solve=async q=>{
@@ -69,11 +69,25 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
   }
   if(q.kind==='picnic'){for(let i=0;i<q.friends;i++)for(let n=(q.plates?.[i]||0);n<q.each;n++)await activate(page.locator('.puzzle-picnic-friend').nth(i));}
   else if(q.kind==='double'){while(await page.locator('.puzzle-partner:not(.filled)').count())await activate(page.locator('.puzzle-partner:not(.filled)').first());await answer(q.answer);}
-  else if(q.kind==='syllable')await answer(q.answer);
+  // 10.2.2 hands-on Rätsel: hop, plan, uncover, place, build.
+  else if(q.kind==='syllable'){for(let n=0;n<q.answer;n++)await activate(active().getByRole('button',{name:'Meise hüpft ein Blatt weiter',exact:true}));await activate(active().getByRole('button',{name:'Prüfen',exact:true}));}
+  else if(q.kind==='hide'){await activate(active().getByRole('button',{name:'Ich habe sie mir gemerkt',exact:true}));for(const i of q.acorns)await activate(active().getByRole('button',{name:'Moos '+(i+1)+' aufdecken',exact:true}));}
+  else if(q.kind==='act'){
+   for(const c of q.containers)for(const [item,n]of Object.entries(q.goal[c]))for(let k=0;k<n;k++){await activate(active().locator('.puzzle-act-bank .puzzle-act-thing:has([data-subject="'+item+'"])').first());await activate(active().locator('[data-act-target="'+c+'"] .puzzle-act-container'));}
+   await activate(active().getByRole('button',{name:'Prüfen',exact:true}));
+  }
+  else if(q.kind==='bridge'){
+   const pick=(from,left,need)=>need===0?(left===0?[]:null):q.logs.slice(from).map((v,j)=>{const rest=pick(from+j+1,left-v,need-1);return rest&&[from+j,...rest];}).find(Boolean)||null;
+   for(const i of pick(0,q.gap,q.count))await activate(active().locator('.puzzle-bridge-pile > :nth-child('+(i+1)+')'));
+  }
+  else if(q.kind==='dam'){for(const v of q.answer)await answer(v);}
   else if(q.kind==='build'){for(const target of q.holes){const p=q.parts[target];await activate(page.locator('.puzzle-answer[data-shape="'+p[0]+'"][data-rotation="'+p[5]+'"]'));}}
   else if(q.kind==='robot'){
-   const route=await page.evaluate(q=>{const queue=[[q.start]],seen=new Set([q.start]);for(const path of queue){const p=path.at(-1);if(p===q.goal)return path.slice(1);for(const [dx,dy]of [[0,-1],[-1,0],[0,1],[1,0]]){const x=p%q.size+dx,y=Math.floor(p/q.size)+dy,n=y*q.size+x;if(x<0||x>=q.size||y<0||y>=q.size||q.obstacles.includes(n)||seen.has(n))continue;seen.add(n);queue.push([...path,n]);}}},q);
+   const route=await page.evaluate(q=>{const bfs=(from,to)=>{const queue=[[from]],seen=new Set([from]);for(const path of queue){const p=path.at(-1);if(p===to)return path.slice(1);for(const [dx,dy]of [[0,-1],[-1,0],[0,1],[1,0]]){const x=p%q.size+dx,y=Math.floor(p/q.size)+dy,n=y*q.size+x;if(x<0||x>=q.size||y<0||y>=q.size||q.obstacles.includes(n)||seen.has(n))continue;seen.add(n);queue.push([...path,n]);}}};return q.collect===undefined?bfs(q.start,q.goal):[...bfs(q.start,q.collect),...bfs(q.collect,q.goal)];},q);
    let prev=q.start;for(const cell of route){const delta=cell-prev,label=delta===1?'Nach rechts':delta===-1?'Nach links':delta>0?'Nach unten':'Nach oben';await activate(page.getByRole('button',{name:label,exact:true}));prev=cell;}
+   // 10.2.2: the arrows only plan; «Los!» walks the plan.
+   await activate(active().getByRole('button',{name:'Los!',exact:true}));
+   await page.waitForFunction(i=>{const root=document.querySelector('.screen:not([hidden])');return root.dataset.reviewIteration!==i.iteration||!!root.querySelector('.puzzle-route.is-correct');},inspected,{timeout:20000}); // the walk ends with the solved board
   }else if(q.kind==='order'){for(const n of [0,1,2]){await activate(page.locator('.puzzle-story-card[data-order="'+n+'"]'));await activate(page.locator('[data-story-slot="'+n+'"]'));}}
   else if(q.kind==='treasure'){await activate(page.getByRole('button',{name:'Ich habe sie mir gemerkt',exact:true}));await answer(q.answer);}
   else if(q.kind==='neighbours'){for(const pos of q.given?[1]:[0,1])await active().locator('[data-answer="'+q.answer[pos]+'"]').click();}
@@ -128,7 +142,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
    }),false,it.id+' success has no check mark');checked++;
   }console.log('PASS every iteration:',g.id,pool.length);
  }
- if(!process.env.FARBTUPF_GAMES)assert.equal(checked,672);assert.deepEqual(await snapshot(),before,'review leaves child saves unchanged');
+ if(!process.env.FARBTUPF_GAMES)assert.equal(checked,822);assert.deepEqual(await snapshot(),before,'review leaves child saves unchanged');
  // All puzzle types accept real taps, including SVG/image descendants and redrawing controls.
  for(const width of [1080,390]){
   await page.setViewportSize({width,height:width===390?844:810});nativeInput=width===390?'mouse':true;
