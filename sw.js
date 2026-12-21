@@ -47,7 +47,6 @@ const ASSETS = [
   './js/screens/puzzle-gallery.js',
   './css/puzzle-review.css',
   './js/screens/puzzle.js',
-  './js/friends/puzzle-endings.js',
   './css/puzzle-rounds.css',
   './assets/waldatelier/puzzle-vocabulary.webp',
   './assets/waldatelier/puzzle-flowers.webp',

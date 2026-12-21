@@ -13,7 +13,7 @@
     subtract:['MA.1.A.3.a','Sichtbar wegnehmen und den Rest bestimmen','2–10 Fische; 1 bis alle ausser einem schwimmen weg; Rest 1–9'],
     rocket:['MA.1.A.4.b','Mengen ergänzen','Gesamtmenge 5–10; besetzte und freie Plätze'],
     picnic:['MA.1.A.4.a (Übung)','Eins zu eins gerecht verteilen','2–4 Freunde; 1–10 Beeren je Freund; insgesamt höchstens 20'],
-    syllable:['D.1.A.1.b','Wörter in Silben zerlegen','1–5 Silben; vertraute Bildwörter; pro Silbe hüpft die Meise ein Blatt weiter, dann prüft das Häkchen'],
+    syllable:['D.1.A.1.b','Wörter in Silben zerlegen','1–5 Silben; vertraute Bildwörter'],
     robot:['MA.2.A.1.c (Unterstützung)','Einen Weg im Raum vorausplanen','4 × 4; der ganze Weg wird zuerst mit Pfeilen geplant, dann läuft das Reh; Felsen erzwingen einen Umweg; bei Eichel-Aufgaben zuerst die Eichel holen'],
     treasure:['Optionale Gedächtnisübung','Gegenstände wiedererkennen','Vier Dinge, eines fehlt; kein Zeitlimit'],
     neighbours:['MA.1.A.2.a/b','Zahlennachbarn bestimmen','Mitte 1–18; Mengenrahmen bis 20; ein Nachbar kann vorgegeben sein'],
@@ -200,8 +200,7 @@
     ['Son-nen-blu-me','sunflower'],['Ma-ri-en-kä-fer','ladybird'],['Eich-hörn-chen','squirrel-sit'],['Mur-mel-tier','alpine-marmot'],['Schild-krö-te','tortoise'],['Erd-bee-re','strawberry'],['Re-gen-bo-gen','rainbow-arch'],['Gän-se-blüm-chen','daisy']]);
   syllableWords.forEach(([w,picture],i)=>{
     const word=w.replaceAll('-',''),parts=w.split('-');
-    // 21 Dec 2026 (owner): the Blaumeise hops one leaf per spoken syllable, like clapping in class; the check button answers.
-    add('syllable','word-'+i,word,{kind:'syllable',prompt:'Hüpfe für jede Silbe ein Blatt weiter.',word,picture,parts,answer:parts.length,pads:5});
+    add('syllable','word-'+i,word,{kind:'syllable',prompt:'Wie viele Silben hat das Wort?',word,picture,parts,answer:parts.length,choices:[0,1,2].map(i=>Math.max(1,Math.min(3,parts.length-1))+i)});
   });
   // Every eligible vowel position is a different spelling task. Distractors share the answer's case, so a capital never gives it away.
   // The wrong vowels rotate, so no vowel is offered only when it is the answer (23 Nov review).
@@ -349,7 +348,7 @@
   // or five syllables can only stand left or right).
   const slotSalts={count:'39:',add:'24:',subtract:'949:',rocket:'39:',syllable:'2207:','neighbours-both':'25:','neighbours-left':'13:'};
   function balanceSlots(pool,items,slots,apply){for(const it of items){const allowed=slots(it);apply(it,allowed[spread(slotSalts[pool]+it.id)%allowed.length]);}}
-  const numberWindows={count:[0,20],add:[0,20],subtract:[0,10],rocket:[0,10]};
+  const numberWindows={count:[0,20],add:[0,20],subtract:[0,10],rocket:[0,10],syllable:[1,5]};
   for(const [id,[min,max]]of Object.entries(numberWindows))balanceSlots(id,pools[id],it=>[0,1,2].filter(slot=>it.question.answer-slot>=min&&it.question.answer-slot+2<=max),(it,slot)=>{const start=it.question.answer-slot;it.question.choices=[start,start+1,start+2];});
   // Zahlennachbarn: the right neighbours appear at the start, in the middle or at the end of the card row; the shown numbers never repeat.
   const neighbourRows={null:[n=>[n-1,n+1,n+2,n+3],n=>[n-2,n-1,n+1,n+2],n=>[n-3,n-2,n-1,n+1]],left:[n=>[n+1,n+2,n+3],n=>[n-2,n+1,n+2],n=>[n-3,n-2,n+1]]};

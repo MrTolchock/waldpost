@@ -37,7 +37,6 @@ test('the four new Rätsel have 30 or more distinct, solvable Aufgaben with writ
  }
  for(const {question:q}of C.iterations('bridge')){assert.equal(q.answer,q.gap);const ok=(from,left,need)=>need===0?left===0:q.logs.slice(from).some((v,i)=>ok(from+i+1,left-v,need-1));assert.ok(ok(0,q.gap,q.count),'logs can build gap '+q.gap);}
  for(const {question:q}of C.iterations('dam'))assert.deepEqual([...q.answer],[...q.row.slice(q.shown)]);
- for(const {question:q}of C.iterations('syllable'))assert.ok(q.pads>=q.parts.length);
 });
 function play(FK,id,answers){
  const R=FK.puzzleRounds,s=R.start(id),levels=[];
@@ -56,9 +55,9 @@ test('two clean Aufgaben in a row raise the next Aufgabe one Stufe; a wrong answ
  assert.ok(steps.indexOf(down.levels[1])<=Math.max(before,0),'a wrong answer never raises the next Stufe');
  assert.equal(new Set(down.s.iterationIds).size,down.s.iterationIds.length,'no Aufgabe repeats within a round');
 });
-test('a guessed Aufgabe comes back only when the owner turns the setting on',()=>{
+test('a guessed Aufgabe comes back early in the next round unless the setting turns it off',()=>{
  for(const on of [false,true]){
-  const {FK}=setup();if(on)FK.settings.set('puzzles.returnGuesses',true);
+  const {FK}=setup();if(!on)FK.settings.set('puzzles.returnGuesses',false);
   const first=play(FK,'hide',[false,true,true,true,true]),guessed=first.s.iterationIds[0];
   FK.puzzleRounds.complete('hide');
   const next=FK.puzzleRounds.start('hide');

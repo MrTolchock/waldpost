@@ -71,7 +71,6 @@ Jede Ausnahme braucht einen fachlichen Grund und steht hier.
 | Schritte im Raum planen | Bilder 66 px auf dem Tablet; Planleiste mit zehn Feldern unter dem Brett | Brett, Planleiste, vier Pfeile und «Los!» müssen ohne Scrollen auf das iPad passen (Entwicklung 10.2.2). |
 | Lesen und tun | Bilder 60 px auf dem Tablet | Satz, bis zu neun Dinge und zwei oder drei Behälter müssen aufs Papier passen (10.2.2). |
 | Zahlen zerlegen (Brücke bauen) | Stämme in Feldeinheiten der Lücke (`--gap`), im Stapel gleich lang wie in der Lücke, mit Zahl | Die Länge muss vergleichbar sein; die Zahl macht die Zerlegung lesbar (10.2.2). |
-| Silben hüpfen | Ast und fünf Blätter in einer Reihe, die Meise sitzt auf dem aktuellen Blatt | Das Hüpfen ersetzt das Klatschen; die Reihe zeigt die gezählten Silben (10.2.2). |
 
 ## Ein neues Rätsel gestalten
 

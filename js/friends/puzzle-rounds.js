@@ -14,7 +14,7 @@
     subtract:'Ein paar Fische schwimmen weg. Zähle, wie viele bleiben. Wähle dann die Zahl.',
     rocket:'Jede Fliege hat einen Platz. Zähle die freien Plätze.',
     picnic:'Ziehe die Beeren zu den Freunden, bis alle gleich viele haben. Du kannst Beeren zurück oder zu einem anderen Freund ziehen.',
-    syllable:'Sprich das Bildwort langsam. Bei jeder Silbe tippst du einmal auf die Meise, und sie hüpft ein Blatt weiter. Tippe dann auf das Häkchen.',
+    syllable:'Sprich das Bildwort langsam. Zähle seine Silben und wähle die passende Zahl.',
     robot:'Plane zuerst den ganzen Weg: Tippe die Pfeile der Reihe nach. Tippe dann auf «Los!», und das Reh geht deinen Weg. Um die Felsen musst du herumgehen. Liegt eine Eichel da, holt das Reh zuerst die Eichel. Ein Pfeil im Plan lässt sich antippen und wegnehmen.',
     treasure:'Merke dir die vier Dinge. Tippe dann auf das Häkchen. Welches Ding fehlt?',
     neighbours:'Tippe zuerst auf die Zahl davor, dann auf die Zahl danach.',
@@ -193,8 +193,9 @@
     if(session.round!==watching.round)missedNow=false;
     watching.round=session.round;
   }
-  // A guessed Aufgabe comes back early in the next round with this friend (proposal, off until the owner agrees).
-  const returnGuesses=()=>FK.settings?.get('puzzles.returnGuesses')===true;
+  // A guessed Aufgabe comes back early in the next round with this friend (owner, 21 Dec 2026: on; the setting
+  // 'puzzles.returnGuesses' set to false turns it off).
+  const returnGuesses=()=>FK.settings?.get('puzzles.returnGuesses')!==false;
   function begin(session){
     const id=session.id,levels=steps(id),g=growth[id];
     if(levels.length>1&&g?.level&&levels.includes(g.level))pickAt(session,0,g.level);

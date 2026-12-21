@@ -228,23 +228,8 @@
     const start=button('Los!',go,'puzzle-plan-go','Los!');
     scene.append(board,strip);answerArea.append(arrows,h('div',{class:'puzzle-plan-actions'},undo,start));drawBoard();drawPlan();
   }
-  // 21 Dec 2026 (owner): the Blaumeise hops one leaf further for every spoken syllable, like clapping in class.
-  // The check button answers; a wrong count stays on the leaves so the child can hop back or further.
   function renderSyllable(q) {
-    const pads=q.pads||5;let hops=Number.isInteger(work().hops)&&work().hops>=0&&work().hops<=pads?work().hops:0;
-    const row=h('div',{class:'puzzle-hop',style:{'--pads':pads+1}});
-    function draw(jump=false){
-      row.replaceChildren(...Array.from({length:pads+1},(_,i)=>h('span',{class:'puzzle-hop-pad'+(i===0?' start':'')+(i&&i<=hops?' filled':''),role:'img','aria-label':i===0?(hops===0?'Die Meise sitzt auf dem Ast':'Ast'):(i===hops?'Blatt '+i+': hier ist die Meise':'Blatt '+i)},
-        i===hops?h('span',{class:'puzzle-hop-bird'+(jump?' jump':'')},FK.friendsLibrary.portrait('bird')):i===0?picture('forest-branch'):picture('forest-leaf'))));
-      row.setAttribute('aria-label',hops+(hops===1?' Silbe':' Silben'));
-    }
-    function set(n){if(locked||n<0||n>pads)return;const jump=n>hops;hops=n;body.querySelectorAll('.is-retry').forEach(el=>el.classList.remove('is-retry'));work().hops=hops;persist();draw(jump);}
-    scene.append(picture(q.picture,'Bild: '+pictureName(q.picture)),h('p',{class:'puzzle-read-text',text:FK.text.word(q.word)}),row);
-    answerArea.append(
-      button('Ein Blatt zurück',()=>set(hops-1),'puzzle-memory-button puzzle-hop-back',FK.icons.element('undo')),
-      button('Meise hüpft ein Blatt weiter',()=>set(hops+1),'puzzle-hop-go',FK.friendsLibrary.portrait('bird')),
-      button('Prüfen',()=>{if(locked)return;if(hops===q.answer)solved(row,hops);else fail(row,'Sprich das Wort noch einmal langsam.',hops);},'puzzle-memory-button puzzle-hop-check',FK.icons.element('check')));
-    draw();
+    scene.append(picture(q.picture),h('p',{class:'puzzle-read-text',text:FK.text.word(q.word)}));numeric();
   }
   // Verstecke wiederfinden: the child looks, covers the acorns with moss (check button) and taps where they are.
   function renderHide(q) {

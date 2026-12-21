@@ -40,7 +40,7 @@ The canonical question is stored once. An `iteration_presented` event includes i
 
 Active milliseconds use the monotonic foreground clock within a visit, excluding hidden-tab time, open dialogs, the 900 ms correct-feedback interval and celebration. Thinking or unattended time while the task remains visibly open is included. Partial visits are combined for an observed completed run/iteration; background wall-clock gaps are not response times. A paused visit is not proof that a child abandoned the game.
 
-First-try rates are offered only for choice questions whose beginning was observed. Construction/tracing completion does not imply a flawless first attempt; examine its actions and stroke issues. Use sample counts, exact revisions and input context before recommending changes. Logs support improvements to flow/content and fixed difficulty; they do not diagnose a child or automatically change difficulty. Any proposed puzzle/content/difficulty changes still follow the [adult review process](PUZZLE-REVIEW.md).
+First-try rates are offered only for choice questions whose beginning was observed. Construction/tracing completion does not imply a flawless first attempt; examine its actions and stroke issues. Use sample counts, exact revisions and input context before recommending changes. Logs support improvements to flow/content and fixed difficulty; they do not diagnose a child. Since Entwicklung 10.2.2 child rounds adapt only by the written Waldpost-Stufen (two clean answers: next Aufgabe one Stufe up; a wrong answer: one down; a wrong Aufgabe returns early in the next round), never by time ([levels](../design/LEVELS.md)). Any proposed puzzle/content/difficulty changes still follow the [adult review process](PUZZLE-REVIEW.md).
 
 ## Using the export
 
