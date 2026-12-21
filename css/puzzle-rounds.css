@@ -545,7 +545,8 @@ body .screen-puzzle .puzzle-hole{position:relative;box-sizing:border-box;width:v
 body .screen-puzzle .puzzle-hole>.puzzle-hole-layer{grid-area:1/1;position:relative;width:calc(var(--pv-cell) - 8px) !important;height:calc(var(--pv-cell) - 8px) !important}
 body .screen-puzzle .puzzle-hole>.puzzle-hole-layer.top{width:calc(var(--pv-cell) * .58) !important;height:calc(var(--pv-cell) * .58) !important;transform:translateY(-6%)}
 body .screen-puzzle .puzzle-hole.covered>.puzzle-hole-layer.top{width:calc(var(--pv-cell) * .78) !important;height:calc(var(--pv-cell) * .78) !important;transform:rotate(-18deg)}
-body .screen-puzzle .puzzle-hole.opened{background-color:#f6efe2 !important}
+/* Empty fields are plain white (owner, 21 Dec 2026), whether seen at the start or uncovered. */
+body .screen-puzzle .puzzle-hole:not(.filled):not(.covered){background:#fff !important}
 body .screen-puzzle[data-game=hide] .puzzle-paper>.puzzle-answers{min-height:calc(var(--pv-pic) + 28px) !important;align-items:center !important;align-content:center !important}
 
 /* Dachs, read it and do it: the things to take above, the containers below, the check button answers. */
