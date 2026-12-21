@@ -14829,9 +14829,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "dam"
-          ]
+          "usedBy": []
         },
         {
           "id": "tree-stump",
@@ -15309,9 +15307,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "dam"
-          ]
+          "usedBy": []
         },
         {
           "id": "ivy-sprig",
@@ -16408,8 +16404,7 @@
             "read-puzzle",
             "hide",
             "read-do",
-            "bridge",
-            "dam"
+            "bridge"
           ]
         },
         {
@@ -16516,8 +16511,7 @@
             "read-puzzle",
             "hide",
             "read-do",
-            "bridge",
-            "dam"
+            "bridge"
           ]
         },
         {
@@ -16577,8 +16571,7 @@
           "usedBy": [
             "friends-ibex",
             "robot",
-            "treasure",
-            "dam"
+            "treasure"
           ]
         },
         {
@@ -16597,8 +16590,7 @@
           "tokens": [],
           "usedBy": [
             "friends-beaver",
-            "mirror",
-            "dam"
+            "mirror"
           ]
         },
         {

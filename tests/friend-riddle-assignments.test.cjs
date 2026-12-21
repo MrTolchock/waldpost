@@ -6,11 +6,11 @@ const {create}=require('../js/friends/state.js');
 
 const assignments={
  // 9.4.47: Mengen zählen is retired; Eichhörnchen keeps Gegenstände merken.
- // 10.2.2 (21 Dec 2026): Eichhörnchen hides nuts, Dachs reads then does, Biber builds the dam pattern, Steinbock builds bridges.
+ // 10.2.2 (21 Dec 2026): Eichhörnchen hides nuts, Dachs reads then does, Steinbock builds bridges (and Muster fortsetzen gains building Stufen).
  squirrel:['treasure','hide'],
  bird:['friends-bird','syllable'],
  owl:['read-puzzle'],
- beaver:['friends-beaver','mirror','dam'],
+ beaver:['friends-beaver','mirror'],
  mouse:['vowels'],
  hedgehog:['count'],
  fish:['add','compare','subtract'],
@@ -24,7 +24,7 @@ const assignments={
 
 test('all twelve letter friends have their reviewed riddle assignments',()=>{
  const games=setup().FK.friendsLibrary.catalogue();
- assert.equal(games.length,21);
+ assert.equal(games.length,20);
  assert.deepEqual(Object.keys(assignments).sort(),Object.keys(content.hosts).sort());
  for(const [host,ids]of Object.entries(assignments)){
   const actual=Array.from(games.filter(game=>game.host===host),game=>game.id);
@@ -51,7 +51,7 @@ test('two complete invitation bags visit every friend and rotate both assigned r
   assert.ok(state.completeMail(host));
  }
  assert.equal(seen.size,12);
- // Two visits per friend: each visit brings another assigned Rätsel (Fisch and Biber have three, so two of them).
+ // Two visits per friend: each visit brings another assigned Rätsel (Fisch has three, so two of them).
  for(const [host,ids]of seen){assert.equal(new Set(ids).size,Math.min(ids.length,assignments[host].length),host);assert.ok(ids.every(id=>assignments[host].includes(id)),host);}
  assert.equal(state.mail().phase,'return-home');
  assert.deepEqual(create(options).mail(),state.mail(),'the completed journey survives reload');

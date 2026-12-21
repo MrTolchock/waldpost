@@ -27,16 +27,17 @@ test('a planned Reh path runs step by step, bumps into stones and must pick up t
  assert.equal(acorns,16);
  const q=C.iterations('robot')[0].question;assert.equal(R.run(q,[]).solved,false,'an empty plan never arrives');
 });
-test('the four new Rätsel have 30 or more distinct, solvable Aufgaben with written Waldpost-Stufen',()=>{
+test('the new Rätsel and building Stufen have 30 or more distinct, solvable Aufgaben with written Waldpost-Stufen',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue,L=FK.puzzleLevels;
- for(const [id,kind]of [['hide','hide'],['read-do','act'],['bridge','bridge'],['dam','dam']]){
-  const items=C.iterations(id);assert.ok(items.length>=30,id);
+ for(const [id,kind]of [['hide','hide'],['read-do','act'],['bridge','bridge'],['friends-ibex','dam']]){
+  const items=C.iterations(id).filter(it=>it.question.kind===kind);assert.ok(items.length>=30,id);
   assert.equal(new Set(items.map(it=>JSON.stringify(it.question))).size,items.length,id+' distinct');
   for(const it of items){assert.equal(it.question.kind,kind,it.id);assert.ok(L.level(id,it),it.id+' has a Stufe');}
   assert.ok(L.distribution(id).length>=2,id+' spans several Stufen');
  }
  for(const {question:q}of C.iterations('bridge')){assert.equal(q.answer,q.gap);const ok=(from,left,need)=>need===0?left===0:q.logs.slice(from).some((v,i)=>ok(from+i+1,left-v,need-1));assert.ok(ok(0,q.gap,q.count),'logs can build gap '+q.gap);}
- for(const {question:q}of C.iterations('dam'))assert.deepEqual([...q.answer],[...q.row.slice(q.shown)]);
+ // Muster fortsetzen builds its harder patterns (owner, 21 Dec 2026).
+ for(const {question:q}of C.iterations('friends-ibex').filter(it=>it.question.kind==='dam'))assert.deepEqual([...q.answer],[...q.row.slice(q.shown)]);
 });
 function play(FK,id,answers){
  const R=FK.puzzleRounds,s=R.start(id),levels=[];

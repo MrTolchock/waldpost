@@ -93,10 +93,6 @@
     "bridge": {
       "title": "Zahlen zerlegen",
       "host": "ibex"
-    },
-    "dam": {
-      "title": "Muster weiterbauen",
-      "host": "beaver"
     }
   },
   "sheets": [
@@ -4071,9 +4067,7 @@
         "height": 320
       },
       "tokens": [],
-      "usedBy": [
-        "dam"
-      ]
+      "usedBy": []
     },
     {
       "id": "feather",
@@ -4415,8 +4409,7 @@
       "tokens": [],
       "usedBy": [
         "friends-beaver",
-        "mirror",
-        "dam"
+        "mirror"
       ]
     },
     {
@@ -4502,8 +4495,7 @@
         "read-puzzle",
         "hide",
         "read-do",
-        "bridge",
-        "dam"
+        "bridge"
       ]
     },
     {
@@ -4592,8 +4584,7 @@
         "read-puzzle",
         "hide",
         "read-do",
-        "bridge",
-        "dam"
+        "bridge"
       ]
     },
     {
@@ -4787,8 +4778,7 @@
       "usedBy": [
         "friends-ibex",
         "robot",
-        "treasure",
-        "dam"
+        "treasure"
       ]
     },
     {
@@ -7185,9 +7175,7 @@
         "height": 320
       },
       "tokens": [],
-      "usedBy": [
-        "dam"
-      ]
+      "usedBy": []
     },
     {
       "id": "moth",

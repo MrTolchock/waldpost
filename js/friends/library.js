@@ -143,13 +143,6 @@ const games=[
     "picture": "fallen-log",
     "screen": "puzzle"
   },
-  {
-    "id": "dam",
-    "host": "beaver",
-    "title": "Muster weiterbauen",
-    "picture": "forest-branch",
-    "screen": "puzzle"
-  },
 ];
 const hosts=Object.fromEntries(games.map(g=>[g.id,g.host]));
 function catalogue(){return games.map(g=>({...g}));}

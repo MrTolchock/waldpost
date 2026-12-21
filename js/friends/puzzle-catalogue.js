@@ -25,7 +25,6 @@
     hide:['Optionale Gedächtnisübung','Verstecke wiederfinden','Drei bis fünf Eicheln in 9 oder 12 Löchern; das Kind deckt sie selbst zu; kein Zeitlimit'],
     'read-do':['D.2.B.1.b; D.2.A.1.b','Einen Auftrag lesen und ausführen','Ein oder zwei Aufträge mit Zahlwort, Ding und Behälter; erst das Häkchen prüft'],
     bridge:['MA.1.A.3.a; MA.1.A.4.a','Zahlen zerlegen','Lücke 6–15 Felder; zwei oder drei Stämme von 1 bis 9 Feldern; oft mehrere richtige Lösungen'],
-    dam:['MA.2.A.2.a','Wiederholungsmuster weiterbauen','Einheiten aus zwei bis fünf Dingen (Stamm, Ast, Stein, Moos); drei bis sechs leere Felder werden der Reihe nach gebaut'],
   };
   const pools={},clone=v=>JSON.parse(JSON.stringify(v));
   function add(id,key,label,q){(pools[id]||=[]).push({id:id+'/'+key,label,question:clone(q)});}
@@ -286,42 +285,43 @@
   // Zahlen zerlegen (Steinbock): close the gap with exactly two (or three) logs; often more than one pair is right.
   // [gap in fields, logs to use, lengths of the logs in the pile]
   [[9,2,[4,2,7,1,2]],[10,2,[1,4,4,6,2]],[9,2,[2,2,6,8,7]],[8,2,[6,3,5,4,5]],[9,2,[4,3,5,6,2]],[8,2,[1,6,1,3,5]],[8,2,[6,2,3,4,3]],[10,2,[8,9,2,1,4]],[10,2,[4,3,3,5,7]],[7,2,[6,6,4,4,3]],[8,2,[2,4,3,4,5]],[10,2,[8,3,6,7,4]],[12,2,[5,4,3,7,6]],[14,2,[1,2,9,3,5]],[13,2,[9,4,6,2,3]],[14,2,[7,5,8,3,7]],[12,2,[4,3,8,8,7]],[11,2,[5,2,6,7,2]],[13,2,[9,9,6,9,7]],[15,2,[8,6,7,5,9]],[11,2,[6,2,6,9,1]],[11,2,[6,9,4,5,2]],[12,2,[7,2,5,9,5]],[11,2,[8,2,9,9,7]],[14,3,[9,3,5,6,9,7]],[15,3,[8,2,5,1,7,8]],[14,3,[9,4,6,8,5,2]],[14,3,[9,9,5,4,2,1]],[9,3,[5,1,7,1,6,6]],[13,3,[9,4,7,1,2,8]],[10,3,[4,2,3,9,2,6]],[9,3,[5,2,7,7,6,1]]].forEach(([gap,count,logs],n)=>add('bridge','luecke-'+n,'Lücke '+gap+' aus '+count+' Stämmen: '+logs.join(', '),{kind:'bridge',prompt:'Baue die Brücke aus '+(count===2?'zwei':'drei')+' Stämmen.',gap,count,logs,answer:gap}));
-  // Muster weiterbauen (Biber): the dam repeats a unit; the child builds the next fields one after another.
+  // Muster fortsetzen, harder Stufen (owner, 21 Dec 2026: the pattern dam is a higher level of Muster fortsetzen, not a Rätsel
+  // of its own): the row repeats a unit of stone, fir, flower and leaf; the child builds the next fields one after another.
   // [unit, fields already built, fields to build]
   [
-    [["forest-stone","fallen-log","fallen-log"],5,3],
-    [["fallen-log","moss-cushion","moss-cushion"],5,3],
-    [["forest-stone","fallen-log","moss-cushion"],5,3],
-    [["fallen-log","forest-branch","forest-branch"],4,3],
-    [["forest-stone","forest-branch","fallen-log"],5,3],
-    [["forest-stone","forest-stone","fallen-log"],6,3],
-    [["forest-branch","forest-branch","fallen-log"],5,3],
-    [["fallen-log","fallen-log","forest-stone"],4,3],
-    [["forest-stone","forest-stone","moss-cushion"],5,3],
-    [["forest-stone","forest-stone","forest-branch"],4,3],
-    [["forest-stone","forest-branch","forest-branch"],4,3],
-    [["moss-cushion","forest-stone","forest-stone"],6,3],
-    [["moss-cushion","forest-stone","forest-branch","forest-stone"],7,4],
-    [["fallen-log","fallen-log","forest-branch","moss-cushion"],6,4],
-    [["forest-stone","forest-stone","forest-branch","moss-cushion"],6,4],
-    [["fallen-log","forest-stone","forest-stone","moss-cushion"],7,4],
-    [["forest-branch","fallen-log","moss-cushion","fallen-log"],6,4],
-    [["fallen-log","fallen-log","moss-cushion","moss-cushion"],7,4],
-    [["forest-stone","moss-cushion","moss-cushion","forest-branch"],6,4],
-    [["forest-stone","fallen-log","forest-stone","forest-branch"],6,4],
-    [["forest-branch","moss-cushion","forest-stone","moss-cushion"],6,4],
-    [["forest-branch","forest-branch","moss-cushion","moss-cushion"],6,4],
-    [["moss-cushion","fallen-log","fallen-log","forest-branch"],6,4],
-    [["fallen-log","forest-branch","moss-cushion","forest-branch"],5,4],
-    [["fallen-log","fallen-log","moss-cushion","moss-cushion","forest-stone"],6,5],
-    [["fallen-log","forest-stone","forest-branch","forest-branch","forest-stone"],6,5],
-    [["fallen-log","moss-cushion","forest-branch","forest-stone","moss-cushion"],6,5],
-    [["forest-branch","moss-cushion","fallen-log","forest-stone","moss-cushion"],6,5],
-    [["forest-stone","fallen-log","forest-branch","forest-branch","fallen-log"],6,5],
-    [["moss-cushion","fallen-log","forest-stone","forest-branch","fallen-log"],6,5],
-    [["fallen-log","forest-branch","fallen-log","forest-stone","moss-cushion"],6,5],
-    [["forest-branch","fallen-log","forest-branch","moss-cushion","forest-stone"],6,5]
-  ].forEach(([unit,shown,build],n)=>{const row=Array.from({length:shown+build},(_,i)=>unit[i%unit.length]);add('dam','damm-'+n,'Damm '+(n+1)+': Einheit '+unit.length+', '+build+' Felder bauen',{kind:'dam',prompt:'Baue das Muster weiter.',row,shown,choices:['fallen-log','forest-branch','forest-stone','moss-cushion'],answer:row.slice(shown)});});
+    [["forest-stone","forest-fir","forest-fir"],5,3],
+    [["forest-fir","forest-leaf","forest-leaf"],5,3],
+    [["forest-stone","forest-fir","forest-leaf"],5,3],
+    [["forest-fir","forest-flower","forest-flower"],4,3],
+    [["forest-stone","forest-flower","forest-fir"],5,3],
+    [["forest-stone","forest-stone","forest-fir"],6,3],
+    [["forest-flower","forest-flower","forest-fir"],5,3],
+    [["forest-fir","forest-fir","forest-stone"],4,3],
+    [["forest-stone","forest-stone","forest-leaf"],5,3],
+    [["forest-stone","forest-stone","forest-flower"],4,3],
+    [["forest-stone","forest-flower","forest-flower"],4,3],
+    [["forest-leaf","forest-stone","forest-stone"],6,3],
+    [["forest-leaf","forest-stone","forest-flower","forest-stone"],7,4],
+    [["forest-fir","forest-fir","forest-flower","forest-leaf"],6,4],
+    [["forest-stone","forest-stone","forest-flower","forest-leaf"],6,4],
+    [["forest-fir","forest-stone","forest-stone","forest-leaf"],7,4],
+    [["forest-flower","forest-fir","forest-leaf","forest-fir"],6,4],
+    [["forest-fir","forest-fir","forest-leaf","forest-leaf"],7,4],
+    [["forest-stone","forest-leaf","forest-leaf","forest-flower"],6,4],
+    [["forest-stone","forest-fir","forest-stone","forest-flower"],6,4],
+    [["forest-flower","forest-leaf","forest-stone","forest-leaf"],6,4],
+    [["forest-flower","forest-flower","forest-leaf","forest-leaf"],6,4],
+    [["forest-leaf","forest-fir","forest-fir","forest-flower"],6,4],
+    [["forest-fir","forest-flower","forest-leaf","forest-flower"],5,4],
+    [["forest-fir","forest-fir","forest-leaf","forest-leaf","forest-stone"],6,5],
+    [["forest-fir","forest-stone","forest-flower","forest-flower","forest-stone"],6,5],
+    [["forest-fir","forest-leaf","forest-flower","forest-stone","forest-leaf"],6,5],
+    [["forest-flower","forest-leaf","forest-fir","forest-stone","forest-leaf"],6,5],
+    [["forest-stone","forest-fir","forest-flower","forest-flower","forest-fir"],6,5],
+    [["forest-leaf","forest-fir","forest-stone","forest-flower","forest-fir"],6,5],
+    [["forest-fir","forest-flower","forest-fir","forest-stone","forest-leaf"],6,5],
+    [["forest-flower","forest-fir","forest-flower","forest-leaf","forest-stone"],6,5]
+  ].forEach(([unit,shown,build],n)=>{const row=Array.from({length:shown+build},(_,i)=>unit[i%unit.length]);add('friends-ibex','bauen-'+n,'Muster bauen '+(n+1)+': Einheit '+unit.length+', '+build+' Felder',{kind:'dam',prompt:'Baue das Muster weiter.',row,shown,choices:['forest-stone','forest-fir','forest-flower','forest-leaf'],answer:row.slice(shown)});});
   // «Zeitliche Abfolgen ordnen» (sequence) was retired after the 22 November review.
   const treasures=['forest-leaf','forest-feather','forest-mushroom','forest-stone','forest-berry','forest-nut','forest-apple','forest-flower'];
   for(let i=0;i<treasures.length;i++){

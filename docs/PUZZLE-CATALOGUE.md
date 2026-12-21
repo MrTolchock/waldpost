@@ -1,6 +1,6 @@
 # Rätselkatalog und Kompetenzübersicht
 
-Die aktive Sammlung enthält **21 Rätsel und 822 einzeln prüfbare Aufgaben**. Each play is five randomly selected, distinct iterations. Children start puzzles only at the friend on their current letter; the full gallery is in adult Settings. [Parent letter limits](LETTER-SESSIONS.md) end the journey at the den after sleeping.
+Die aktive Sammlung enthält **20 Rätsel und 822 einzeln prüfbare Aufgaben**. Each play is five randomly selected, distinct iterations. Children start puzzles only at the friend on their current letter; the full gallery is in adult Settings. [Parent letter limits](LETTER-SESSIONS.md) end the journey at the den after sleeping.
 
 Generated from the runtime catalogue with `node tools/puzzle-catalogue.cjs`. Every linked puzzle page lists all iteration IDs, content and expected solutions. No generated item is automatically approved.
 
@@ -15,7 +15,7 @@ Each Aufgabe also has a **Waldpost-Stufe** from 1.1 (1st grade, August–October
 | [Reime erkennen](puzzles/friends-bird.md) | Blaumeise | D.2.A.1.b; D.1.A.1.b — Reime erkennen | 25 verschiedene Reimpaare ohne vertauschte Doppelungen; eingeführte Buchstaben | Stufe 1.1 | 25 |
 | [Reihen ergänzen](puzzles/friends-beaver.md) | Biber | MA.2.A.1.a — Reihen mit Waldgegenständen ergänzen | Zwei oder drei verschiedene Waldgegenstände je Reihe; jede Reihe enthält dieselben Dinge wie die erste | Stufe 1.1–1.2 | 43 |
 | [Lesen und verstehen](puzzles/friends-badger.md) | Dachs | D.2.A.1.b; D.2.B.1.b; NMG.2.1.a; NMG.2.3.a; NMG.2.4.a — Lesen und verstehen | Kurze Sätze und Naturfragen lesen; zwei oder drei Bildantworten | Stufe 1.2–1.4 | 78 |
-| [Muster fortsetzen](puzzles/friends-ibex.md) | Steinbock | MA.2.A.2.a — Wiederholungsmuster fortsetzen und ergänzen | AAB, ABB, ABC, ABAC, AABC mit Stein, Tanne und Blume; Lücke am Ende oder in der zweiten Gruppe | Stufe 1.1–1.2 | 30 |
+| [Muster fortsetzen](puzzles/friends-ibex.md) | Steinbock | MA.2.A.2.a — Wiederholungsmuster fortsetzen und ergänzen | AAB, ABB, ABC, ABAC, AABC mit Stein, Tanne und Blume; Lücke am Ende oder in der zweiten Gruppe | Stufe 1.1–1.4 | 62 |
 | [Mengen gezielt zählen](puzzles/count.md) | Igel | MA.1.A.2.a — Mengen gezielt zählen | 6–15 Marienkäfer zwischen Bienen und Schnecken | Stufe 1.1–1.2 | 30 |
 | [Mengen addieren](puzzles/add.md) | Fisch | MA.1.A.3.a — Sichtbare Gruppen addieren | Zwei positive Summanden; Summe höchstens 10 | Stufe 1.1–1.2 | 45 |
 | [Mengen ergänzen](puzzles/rocket.md) | Frosch | MA.1.A.4.b — Mengen ergänzen | Gesamtmenge 5–10; besetzte und freie Plätze | Stufe 1.2–1.3 | 39 |
@@ -32,7 +32,6 @@ Each Aufgabe also has a **Waldpost-Stufe** from 1.1 (1st grade, August–October
 | [Verstecke wiederfinden](puzzles/hide.md) | Eichhörnchen | Optionale Gedächtnisübung — Verstecke wiederfinden | Drei bis fünf Eicheln in 9 oder 12 Löchern; das Kind deckt sie selbst zu; kein Zeitlimit | Merkstufe 1–3 | 30 |
 | [Lesen und tun](puzzles/read-do.md) | Dachs | D.2.B.1.b; D.2.A.1.b — Einen Auftrag lesen und ausführen | Ein oder zwei Aufträge mit Zahlwort, Ding und Behälter; erst das Häkchen prüft | Stufe 1.2–1.4 | 32 |
 | [Zahlen zerlegen](puzzles/bridge.md) | Steinbock | MA.1.A.3.a; MA.1.A.4.a — Zahlen zerlegen | Lücke 6–15 Felder; zwei oder drei Stämme von 1 bis 9 Feldern; oft mehrere richtige Lösungen | Stufe 1.2–1.4 | 32 |
-| [Muster weiterbauen](puzzles/dam.md) | Biber | MA.2.A.2.a — Wiederholungsmuster weiterbauen | Einheiten aus zwei bis fünf Dingen (Stamm, Ast, Stein, Moos); drei bis sechs leere Felder werden der Reihe nach gebaut | Stufe 1.2–1.4 | 32 |
 
 Existing historical Heart Tree activities remain archived/compatible and are not additional active Waldpost puzzles. Original FriendsState task snapshots remain untouched; newly started active puzzles use the shared finite catalogue. Older seeded sessions are retained in the puzzle save’s `legacy` field when the new catalogue starts a fresh round.
 

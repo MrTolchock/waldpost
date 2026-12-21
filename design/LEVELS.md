@@ -61,7 +61,7 @@ First estimates (all current content lies in 1.1–1.4):
 | Mengen gezielt zählen | 1.1–1.2 | to 10 / 11–15 |
 | Mengen addieren | 1.1–1.2 | sum to 5 / 6–10 |
 | Zahlennachbarn bestimmen | 1.1–1.2 | to 10 / to 20 |
-| Muster fortsetzen | 1.1–1.2 | unit of three / four |
+| Muster fortsetzen | 1.1–1.4 | unit of three / four; building the pattern on with a unit of three / four / five (1.2 / 1.3 / 1.4, since 10.2.2) |
 | Reihen ergänzen | 1.1–1.2 | two / three different things |
 | Wörter in Silben zerlegen | 1.1–1.3 | 1–2 / 3 / 4–5 syllables |
 | Mengen abziehen | 1.2–1.3 | from up to 5 / from 6–10 fish (new, Entwicklung 10.1.1) |
@@ -70,7 +70,6 @@ First estimates (all current content lies in 1.1–1.4):
 | Muster spiegeln | 1.2–1.3 | three / four–five leaves |
 | Schritte im Raum planen | 1.2–1.4 | plan up to 5 / 6–7 / 8+ steps or fetch an acorn first (plan-then-Los!, Entwicklung 10.2.2) |
 | Zahlen zerlegen (Brücke bauen) | 1.2–1.4 | two logs, gap to 10 / gap 11–15 / three logs (new, 10.2.2) |
-| Muster weiterbauen (Biber-Damm) | 1.2–1.4 | unit of three / four / five things (new, 10.2.2) |
 | Lesen und tun | 1.2–1.4 | one thing / several with a number word / two tasks in one sentence (new, 10.2.2) |
 | Silben zu Wörtern verbinden | 1.2–1.3 | two / three syllables |
 | Einen Vokal ergänzen | 1.2–1.4 | up to 4 / 5–6 / more letters |

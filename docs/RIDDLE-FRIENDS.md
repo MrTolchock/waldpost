@@ -7,7 +7,7 @@ Seit 9.4.43 sind die sechs Lese-Rätsel (Kurze Sätze, Lebensräume, Tiermerkmal
 | Eichhörnchen | [Gegenstände merken](puzzles/treasure.md), [Verstecke wiederfinden](puzzles/hide.md) | Sich gesammelte Waldschätze und versteckte Eicheln merken |
 | Blaumeise | [Reime erkennen](puzzles/friends-bird.md), [Wörter in Silben zerlegen](puzzles/syllable.md) | Gesang, Sprachklang und Rhythmus |
 | Waldkauz | [Silben zu Wörtern verbinden](puzzles/read-puzzle.md) | Wörter aus Silben zusammensetzen |
-| Biber | [Reihen ergänzen](puzzles/friends-beaver.md), [Muster spiegeln](puzzles/mirror.md), [Muster weiterbauen](puzzles/dam.md) | Reihen aus Waldgegenständen ergänzen, Formen beim Bauen vergleichen und den Damm im Muster weiterbauen |
+| Biber | [Reihen ergänzen](puzzles/friends-beaver.md), [Muster spiegeln](puzzles/mirror.md) | Reihen aus Waldgegenständen ergänzen und Formen beim Bauen vergleichen |
 | Maus | [Einen Vokal ergänzen](puzzles/vowels.md) | Genau auf Buchstaben achten |
 | Igel | [Mengen gezielt zählen](puzzles/count.md) | Marienkäfer zwischen anderen Waldbewohnern gezielt zählen |
 | Fisch | [Mengen addieren](puzzles/add.md), [Mengen abziehen](puzzles/subtract.md), [Mengen vergleichen](puzzles/compare.md) | Fischgruppen zusammenzählen, wegschwimmende Fische abziehen und Gruppengrössen vergleichen |
@@ -15,6 +15,6 @@ Seit 9.4.43 sind die sechs Lese-Rätsel (Kurze Sätze, Lebensräume, Tiermerkmal
 | Eisvogel | [Zahlennachbarn bestimmen](puzzles/neighbours.md) | Reihenfolgen am Bach üben |
 | Frosch | [Mengen ergänzen](puzzles/rocket.md), [Mengen verteilen](puzzles/picnic.md) | Fliegen am Teich und gemeinsames Picknick mit den Freunden |
 | Dachs | [Lesen und verstehen](puzzles/friends-badger.md), [Lesen und tun](puzzles/read-do.md) | Kurze Sätze und Naturfragen lesen und das passende Bild wählen; einen Auftrag lesen und Dinge in Korb, Eimer oder Schüssel legen |
-| Steinbock | [Muster fortsetzen](puzzles/friends-ibex.md), [Zahlen zerlegen](puzzles/bridge.md) | Wiederholungen mit Stein, Tanne und Blume; eine Brücke aus zwei oder drei Stämmen über die Schlucht bauen |
+| Steinbock | [Muster fortsetzen](puzzles/friends-ibex.md), [Zahlen zerlegen](puzzles/bridge.md) | Wiederholungen mit Stein, Tanne und Blume ergänzen und auf höheren Stufen weiterbauen; eine Brücke aus zwei oder drei Stämmen über die Schlucht bauen |
 
 Seit Entwicklung 10.2.2 plant das Kind beim Weg-Rätsel zuerst den ganzen Weg mit den vier Pfeilen; «Los!» lässt das Reh den Plan gehen. Felsen sperren einzelne Felder, auf schwierigeren Brettern holt das Reh zuerst eine Eichel. Beim Fisch zeigen Addition, Subtraktion und Mengenvergleich gezeichnete Fischgruppen; beim Abziehen sind die wegschwimmenden Fische durchgestrichen.
