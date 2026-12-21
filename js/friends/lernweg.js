@@ -29,12 +29,13 @@
   };
   const L=()=>FK.puzzleLevels;
   /* What she can do in one Rätsel: the highest step she solves three times in four, the next step, and whether the
-     Rätsel has nothing harder left. rating: her rating there (js/friends/puzzle-rating.js). */
-  function where(id,rating){
+     Rätsel has nothing harder left. rating: her rating there (js/friends/puzzle-rating.js). played: the Stufen of which
+     she has answered at least one Aufgabe; a step she has never met is «next», however high her rating. */
+  function where(id,rating,played=null){
     const steps=STEPS[id];if(!steps||!L()?.has(id))return null;
     const levels=L().distribution(id).map(([l])=>l).filter(l=>steps[l]),at=rating-Math.log(3);
-    let k=-1;levels.forEach((l,i)=>{if(L().step(l).rank<=at+0.25)k=i;});
-    const step=l=>l?{level:l,text:steps[l],time:L().step(l).label.replace(/^Merkstufe \d: /,'')}:null;
+    let k=-1;levels.forEach((l,i)=>{if(L().step(l).rank<=at+0.25&&(!played||played.has(l)))k=i;});
+    const step=l=>l?{level:l,text:steps[l],time:l.startsWith('M')?'':L().step(l).label}:null;
     return {can:step(levels[k]),next:step(levels[k+1]),reference:FK.puzzleCatalogue?.puzzle(id)?.reference||''};
   }
   FK.lernweg={STEPS,where,step:(id,level)=>STEPS[id]?.[level]||null};
