@@ -444,7 +444,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     // stepping into the cave Fuchs calls out, and the cave answers
     if ((sound.cave || 0) > .5 && !inCave) { inCave = true; sound.cues.push({type: 'echo', level: 1.2}); } else if ((sound.cave || 0) < .1) inCave = false;
     // the camera comes closer while he does something with his paws, and backs away softly when he walks on
-    const close = reaction && TAPPED[reaction.sp.kind] ? 1 : dressing ? .75 : hello ? .5 : sett.busy ? .6 : 0; closeK += (close - closeK) * (1 - Math.exp(-dt * (close > closeK ? 1.9 : 1.3)));
+    const close = reaction && TAPPED[reaction.sp.kind] ? 1 : dressing ? .75 : hello ? .85 : sett.busy ? .6 : 0; closeK += (close - closeK) * (1 - Math.exp(-dt * (close > closeK ? 1.9 : 1.3)));
     if (shot) { shot.t += dt; if (shot.t > shot.dur + .6) shot = null; }
   }
   const shotK = () => { if (!shot) return 0; const u = shot.t / shot.dur, e = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x); return e(u / .35) * (1 - e((shot.t - shot.dur) / .6)); };

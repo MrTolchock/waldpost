@@ -18,6 +18,8 @@ export function createSettVisit({scene, camera, groundY, onOut}) {
   const inside = () => phase === 'room' || phase === 'out';
   /** The nearest free spot on the floor to (x, z). */
   function free(x, z) { if (room.inside(x, z)) return {x, z}; const h = room.hall; let best = null, bd = Infinity; for (let r = .15; r < 5; r += .15) { for (let i = 0; i < 20; i++) { const a = i / 20 * Math.PI * 2, u = x + Math.cos(a) * r, w = z + Math.sin(a) * r, d = Math.hypot(u - x, w - z); if (d < bd && room.inside(u, w)) { bd = d; best = {x: u, z: w}; } } if (best) return best; } return {x: h.x, z: h.z}; }
+  /** Straight there, or past the furniture by way of the middle of the room. */
+  function aim(g) { if (!g) return null; for (let k = 1; k < 20; k++) { const u = k / 20; if (!room.inside(at.x + (g.x - at.x) * u, at.z + (g.z - at.z) * u, .4) && Math.hypot(at.x + (g.x - at.x) * u - g.x, at.z + (g.z - at.z) * u - g.z) > .3) return {...room.hall, then: g}; } return g; }
   function turn(to, k) { const d = Math.atan2(Math.sin(to - at.yaw), Math.cos(to - at.yaw)); at.yaw += d * Math.min(1, k); }
   function end() { phase = null; goal = null; speed = 0; if (room) room.group.visible = false; }
   return {
@@ -28,7 +30,7 @@ export function createSettVisit({scene, camera, groundY, onOut}) {
     /** Out through the tunnel; `now`: at once, without the way (a letter, a teleport). */
     leave(now = false) { if (!phase) return; if (now) { const was = inside(); end(); dark = 0; veil.visible = false; if (was) onOut(stand, SETT[2]); return; } if (phase === 'room') { phase = 'out'; t = 0; goal = null; } },
     /** A tap in the room, as a ray from the camera. */
-    tap(raycaster) { if (phase !== 'room') return null; const d = room.doorAt, m = room.mouth, near = raycaster.ray.distanceToPoint(d) < .75, p = raycaster.ray.intersectPlane(floor, new THREE.Vector3()); goal = near ? {x: m.x, z: m.z, out: true} : p ? free(p.x, p.z) : null; return goal; },
+    tap(raycaster) { if (phase !== 'room') return null; const d = room.doorAt, m = room.mouth, near = raycaster.ray.distanceToPoint(d) < .75, p = raycaster.ray.intersectPlane(floor, new THREE.Vector3()); const to = near ? {x: m.x, z: m.z, out: true} : p ? free(p.x, p.z) : null; goal = aim(to); return to; },
     get goal() { return goal; },
     /** Moves Fuchs on; returns where he is and what he does while the visit lasts, else null. */
     update(dt, time, {dx, dz, reduced}) {
@@ -42,7 +44,7 @@ export function createSettVisit({scene, camera, groundY, onOut}) {
       let vx = 0, vz = 0; const push = Math.hypot(dx, dz);
       if (phase === 'out') { const d = room.doorAt; vx = d.x - at.x; vz = d.z - at.z; const l = Math.hypot(vx, vz) || 1; vx /= l; vz /= l; if (l > .1) { at.x += vx * dt * 1.1; at.z += vz * dt * 1.1; } turn(Math.atan2(vx, vz), dt * 10); room.update(dt, time, at, reduced); return {x: at.x, y: ROOM_Y, z: at.z, yaw: at.yaw, moving: false, speed: 1.2, state: {action: 'trick', trick: 'crawl', u: Math.min(1, t / OUT)}}; }
       if (push > 0) { goal = null; vx = dx / Math.max(1, push) * SPEED; vz = dz / Math.max(1, push) * SPEED; }
-      else if (goal) { const gx = goal.x - at.x, gz = goal.z - at.z, l = Math.hypot(gx, gz); if (l < .08) { const out = goal.out; goal = null; if (out) { phase = 'out'; t = 0; } } else { const s = Math.min(SPEED, .5 + l * 2.6); vx = gx / l * s; vz = gz / l * s; } }
+      else if (goal) { const gx = goal.x - at.x, gz = goal.z - at.z, l = Math.hypot(gx, gz); if (l < (goal.then ? .3 : .08)) { const out = goal.out; goal = goal.then || null; if (out) { phase = 'out'; t = 0; } } else { const s = Math.min(SPEED, .5 + l * 2.6); vx = gx / l * s; vz = gz / l * s; } }
       const want = Math.hypot(vx, vz), step = Math.min(dt, .1);
       if (want > .05) { const nx = at.x + vx * step, nz = at.z + vz * step, ok = room.inside, toDoor = Math.hypot(nx - room.mouth.x, nz - room.mouth.z);
         // round the furniture: straight on, along one axis, or a step aside
