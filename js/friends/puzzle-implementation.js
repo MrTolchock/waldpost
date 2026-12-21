@@ -10,7 +10,7 @@ window.FK.puzzleImplementations = {
   "rocket": "9530a9ae57c0a1ec10c3b33a4cc9fecea400d191244d68d5ac24303a82d10dcb",
   "picnic": "034c29bd8daf8692928501180950ba358cb1dd76597598cbb9e558b5c3b6f846",
   "syllable": "f6f3d13c51236f93e3f1043e90a439ad79d23e629c9e26f58464b249b7abef1b",
-  "robot": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
   "treasure": "fbac485ef68070f9a541598480e963e76c76bed5cbd393030bf5765afee403a6",
   "neighbours": "43259f6464506be3890783c29058c65db7f81244cffdc21f3369340a5e1c1ad2",
   "subtract": "51ab48442323cfeb9249323d1f8d4fcf99290b425a2463927e8d85242a18653a",
@@ -19,7 +19,7 @@ window.FK.puzzleImplementations = {
   "vowels": "30953e8d5d5f2cb4e4033f220afe55e13824bcfdf0eee947b916ee4ffb03f845",
   "read-puzzle": "2149bae17a50bb823006c40a9d16822790d117987c9d7fedc900a89eb301d55d",
   "hide": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
-  "read-do": "f7581c9de2330d04008480d862d00133b0a890519ac5ddaa8d3e86d258894ba6",
+  "read-do": "56d0b41da7dfbefb083a1bc9e9c7975ca43a2636916d635632eac2df79598ff7",
   "bridge": "9e47ac475cbf746a6b9892f4560cc6960d8d06cee6f69905f0afbf7a2a9efe2c",
   "dam": "36c1970dc3775b7a37edd97a8860c5dc4f70427b6119bbd7bad24e1693ee5e58"
 };
@@ -386,60 +386,60 @@ window.FK.puzzleIterationImplementations = {
   "syllable/word-44": "771bb19c748c706e565b9b38c88ef8a1ac1262569f0e080be6968f6c795f4593",
   "syllable/word-45": "ba452da4cd2fdc7b422fba0911c553f831b6025835d614c678a8187d2100ca6c",
   "syllable/word-46": "73e9a58a92c8417c0063b2241f6104b0f9d828d3d78dc2f8c9a67857ddb8c387",
-  "robot/0-0": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/0-1": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/0-2": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/0-3": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/0-4": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/0-5": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/1-0": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/1-1": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/1-2": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/1-3": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/1-4": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/1-5": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/2-0": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/2-1": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/2-2": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/2-3": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/2-4": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/2-5": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/3-0": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/3-1": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/3-2": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/3-3": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/3-4": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/3-5": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/4-0": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/4-1": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/4-2": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/4-3": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/4-4": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/4-5": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/kurz-0": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/kurz-1": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/kurz-2": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/kurz-3": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/kurz-4": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/kurz-5": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/kurz-6": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/kurz-7": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/eichel-0": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/eichel-1": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/eichel-2": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/eichel-3": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/eichel-4": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/eichel-5": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/eichel-6": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/eichel-7": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/eichel-8": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/eichel-9": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/eichel-10": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/eichel-11": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/eichel-12": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/eichel-13": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/eichel-14": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
-  "robot/eichel-15": "95683fc6b1f7e9bd2e0ef1ee2b7ecd230bd39a8805ffcadaf02699dff074f899",
+  "robot/0-0": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/0-1": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/0-2": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/0-3": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/0-4": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/0-5": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/1-0": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/1-1": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/1-2": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/1-3": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/1-4": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/1-5": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/2-0": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/2-1": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/2-2": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/2-3": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/2-4": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/2-5": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/3-0": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/3-1": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/3-2": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/3-3": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/3-4": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/3-5": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/4-0": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/4-1": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/4-2": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/4-3": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/4-4": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/4-5": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/kurz-0": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/kurz-1": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/kurz-2": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/kurz-3": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/kurz-4": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/kurz-5": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/kurz-6": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/kurz-7": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/eichel-0": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/eichel-1": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/eichel-2": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/eichel-3": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/eichel-4": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/eichel-5": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/eichel-6": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/eichel-7": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/eichel-8": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/eichel-9": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/eichel-10": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/eichel-11": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/eichel-12": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/eichel-13": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/eichel-14": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
+  "robot/eichel-15": "7de2d5e14994bffd7477553e9c5af00c24d06baf728781596ee4573d2f51bc9a",
   "treasure/0-0": "bc5f8fd29abf3556706895392a47c1bfa1d046131878502c6972b9fc57d4eba8",
   "treasure/0-1": "d7ac67d196fbd9006292b1a40df944082af1c2a3dfd1f831acc383c62136d316",
   "treasure/0-2": "8514594bfa01a76e47ded83e394995890829965b6f93a3c347b7c952a0a09805",
@@ -750,38 +750,38 @@ window.FK.puzzleIterationImplementations = {
   "hide/nest-27": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
   "hide/nest-28": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
   "hide/nest-29": "d71a80c2f130a54f99985ea5c505c936493c92900fc97d8b13446cf3d01873b6",
-  "read-do/auftrag-0": "8c98a32890ea8b94009b16ee6ebf5f301e5aa984ec60571ca760aba84fc3d9c7",
-  "read-do/auftrag-1": "8c98a32890ea8b94009b16ee6ebf5f301e5aa984ec60571ca760aba84fc3d9c7",
-  "read-do/auftrag-2": "c23337728708bc57b5939e0d0f8c1f6be6f71b2455a3634617347c98cbbd74bf",
-  "read-do/auftrag-3": "8c98a32890ea8b94009b16ee6ebf5f301e5aa984ec60571ca760aba84fc3d9c7",
-  "read-do/auftrag-4": "52c96513be97d2b0e90c27e37e0b5da0fd86f4201b377d10d1782259b473eb7a",
-  "read-do/auftrag-5": "8c98a32890ea8b94009b16ee6ebf5f301e5aa984ec60571ca760aba84fc3d9c7",
-  "read-do/auftrag-6": "c23337728708bc57b5939e0d0f8c1f6be6f71b2455a3634617347c98cbbd74bf",
-  "read-do/auftrag-7": "c23337728708bc57b5939e0d0f8c1f6be6f71b2455a3634617347c98cbbd74bf",
-  "read-do/auftrag-8": "8c98a32890ea8b94009b16ee6ebf5f301e5aa984ec60571ca760aba84fc3d9c7",
-  "read-do/auftrag-9": "52c96513be97d2b0e90c27e37e0b5da0fd86f4201b377d10d1782259b473eb7a",
-  "read-do/auftrag-10": "52c96513be97d2b0e90c27e37e0b5da0fd86f4201b377d10d1782259b473eb7a",
-  "read-do/auftrag-11": "8c98a32890ea8b94009b16ee6ebf5f301e5aa984ec60571ca760aba84fc3d9c7",
-  "read-do/auftrag-12": "8c98a32890ea8b94009b16ee6ebf5f301e5aa984ec60571ca760aba84fc3d9c7",
-  "read-do/auftrag-13": "8c98a32890ea8b94009b16ee6ebf5f301e5aa984ec60571ca760aba84fc3d9c7",
-  "read-do/auftrag-14": "c23337728708bc57b5939e0d0f8c1f6be6f71b2455a3634617347c98cbbd74bf",
-  "read-do/auftrag-15": "52c96513be97d2b0e90c27e37e0b5da0fd86f4201b377d10d1782259b473eb7a",
-  "read-do/auftrag-16": "52c96513be97d2b0e90c27e37e0b5da0fd86f4201b377d10d1782259b473eb7a",
-  "read-do/auftrag-17": "8c98a32890ea8b94009b16ee6ebf5f301e5aa984ec60571ca760aba84fc3d9c7",
-  "read-do/auftrag-18": "c23337728708bc57b5939e0d0f8c1f6be6f71b2455a3634617347c98cbbd74bf",
-  "read-do/auftrag-19": "c23337728708bc57b5939e0d0f8c1f6be6f71b2455a3634617347c98cbbd74bf",
-  "read-do/auftrag-20": "f7581c9de2330d04008480d862d00133b0a890519ac5ddaa8d3e86d258894ba6",
-  "read-do/auftrag-21": "f7581c9de2330d04008480d862d00133b0a890519ac5ddaa8d3e86d258894ba6",
-  "read-do/auftrag-22": "f7581c9de2330d04008480d862d00133b0a890519ac5ddaa8d3e86d258894ba6",
-  "read-do/auftrag-23": "f7581c9de2330d04008480d862d00133b0a890519ac5ddaa8d3e86d258894ba6",
-  "read-do/auftrag-24": "f7581c9de2330d04008480d862d00133b0a890519ac5ddaa8d3e86d258894ba6",
-  "read-do/auftrag-25": "f7581c9de2330d04008480d862d00133b0a890519ac5ddaa8d3e86d258894ba6",
-  "read-do/auftrag-26": "f7581c9de2330d04008480d862d00133b0a890519ac5ddaa8d3e86d258894ba6",
-  "read-do/auftrag-27": "f7581c9de2330d04008480d862d00133b0a890519ac5ddaa8d3e86d258894ba6",
-  "read-do/auftrag-28": "f7581c9de2330d04008480d862d00133b0a890519ac5ddaa8d3e86d258894ba6",
-  "read-do/auftrag-29": "f7581c9de2330d04008480d862d00133b0a890519ac5ddaa8d3e86d258894ba6",
-  "read-do/auftrag-30": "f7581c9de2330d04008480d862d00133b0a890519ac5ddaa8d3e86d258894ba6",
-  "read-do/auftrag-31": "f7581c9de2330d04008480d862d00133b0a890519ac5ddaa8d3e86d258894ba6",
+  "read-do/auftrag-0": "eac6c7a95e068f05beb6f95a06844ffbd42f384b13d8bc2f5dd692afcee63bb8",
+  "read-do/auftrag-1": "eac6c7a95e068f05beb6f95a06844ffbd42f384b13d8bc2f5dd692afcee63bb8",
+  "read-do/auftrag-2": "5d2850a48d3e2c0004deda103be640587849fe1e81b6b43e2f6eeee3d6cf8c3c",
+  "read-do/auftrag-3": "eac6c7a95e068f05beb6f95a06844ffbd42f384b13d8bc2f5dd692afcee63bb8",
+  "read-do/auftrag-4": "042d1a745bb6965518306e45e6e8ea4ec8792a6f6e1e78c6b2192660eaccfa55",
+  "read-do/auftrag-5": "eac6c7a95e068f05beb6f95a06844ffbd42f384b13d8bc2f5dd692afcee63bb8",
+  "read-do/auftrag-6": "5d2850a48d3e2c0004deda103be640587849fe1e81b6b43e2f6eeee3d6cf8c3c",
+  "read-do/auftrag-7": "5d2850a48d3e2c0004deda103be640587849fe1e81b6b43e2f6eeee3d6cf8c3c",
+  "read-do/auftrag-8": "eac6c7a95e068f05beb6f95a06844ffbd42f384b13d8bc2f5dd692afcee63bb8",
+  "read-do/auftrag-9": "042d1a745bb6965518306e45e6e8ea4ec8792a6f6e1e78c6b2192660eaccfa55",
+  "read-do/auftrag-10": "042d1a745bb6965518306e45e6e8ea4ec8792a6f6e1e78c6b2192660eaccfa55",
+  "read-do/auftrag-11": "eac6c7a95e068f05beb6f95a06844ffbd42f384b13d8bc2f5dd692afcee63bb8",
+  "read-do/auftrag-12": "eac6c7a95e068f05beb6f95a06844ffbd42f384b13d8bc2f5dd692afcee63bb8",
+  "read-do/auftrag-13": "eac6c7a95e068f05beb6f95a06844ffbd42f384b13d8bc2f5dd692afcee63bb8",
+  "read-do/auftrag-14": "5d2850a48d3e2c0004deda103be640587849fe1e81b6b43e2f6eeee3d6cf8c3c",
+  "read-do/auftrag-15": "042d1a745bb6965518306e45e6e8ea4ec8792a6f6e1e78c6b2192660eaccfa55",
+  "read-do/auftrag-16": "042d1a745bb6965518306e45e6e8ea4ec8792a6f6e1e78c6b2192660eaccfa55",
+  "read-do/auftrag-17": "eac6c7a95e068f05beb6f95a06844ffbd42f384b13d8bc2f5dd692afcee63bb8",
+  "read-do/auftrag-18": "5d2850a48d3e2c0004deda103be640587849fe1e81b6b43e2f6eeee3d6cf8c3c",
+  "read-do/auftrag-19": "5d2850a48d3e2c0004deda103be640587849fe1e81b6b43e2f6eeee3d6cf8c3c",
+  "read-do/auftrag-20": "56d0b41da7dfbefb083a1bc9e9c7975ca43a2636916d635632eac2df79598ff7",
+  "read-do/auftrag-21": "56d0b41da7dfbefb083a1bc9e9c7975ca43a2636916d635632eac2df79598ff7",
+  "read-do/auftrag-22": "56d0b41da7dfbefb083a1bc9e9c7975ca43a2636916d635632eac2df79598ff7",
+  "read-do/auftrag-23": "56d0b41da7dfbefb083a1bc9e9c7975ca43a2636916d635632eac2df79598ff7",
+  "read-do/auftrag-24": "56d0b41da7dfbefb083a1bc9e9c7975ca43a2636916d635632eac2df79598ff7",
+  "read-do/auftrag-25": "56d0b41da7dfbefb083a1bc9e9c7975ca43a2636916d635632eac2df79598ff7",
+  "read-do/auftrag-26": "56d0b41da7dfbefb083a1bc9e9c7975ca43a2636916d635632eac2df79598ff7",
+  "read-do/auftrag-27": "56d0b41da7dfbefb083a1bc9e9c7975ca43a2636916d635632eac2df79598ff7",
+  "read-do/auftrag-28": "56d0b41da7dfbefb083a1bc9e9c7975ca43a2636916d635632eac2df79598ff7",
+  "read-do/auftrag-29": "56d0b41da7dfbefb083a1bc9e9c7975ca43a2636916d635632eac2df79598ff7",
+  "read-do/auftrag-30": "56d0b41da7dfbefb083a1bc9e9c7975ca43a2636916d635632eac2df79598ff7",
+  "read-do/auftrag-31": "56d0b41da7dfbefb083a1bc9e9c7975ca43a2636916d635632eac2df79598ff7",
   "bridge/luecke-0": "9e47ac475cbf746a6b9892f4560cc6960d8d06cee6f69905f0afbf7a2a9efe2c",
   "bridge/luecke-1": "9e47ac475cbf746a6b9892f4560cc6960d8d06cee6f69905f0afbf7a2a9efe2c",
   "bridge/luecke-2": "9e47ac475cbf746a6b9892f4560cc6960d8d06cee6f69905f0afbf7a2a9efe2c",
@@ -946,7 +946,7 @@ window.FK.puzzleReviewCompatibility = {
       "former": []
     },
     "robot": {
-      "current": "41ee8bdf0c9546bf",
+      "current": "0a74ea4b1f80c799",
       "former": []
     },
     "treasure": {
@@ -1025,7 +1025,7 @@ window.FK.puzzleReviewCompatibility = {
       "former": []
     },
     "read-do": {
-      "current": "3bb7b889e1ee7c15",
+      "current": "f1e5470ff3b0c92d",
       "former": []
     },
     "bridge": {
@@ -4636,219 +4636,219 @@ window.FK.puzzleReviewCompatibility = {
       "former": []
     },
     "robot/0-0": {
-      "current": "dd26ccf3b3ee1feb",
+      "current": "4ff96ac99e530d2d",
       "former": []
     },
     "robot/0-1": {
-      "current": "f68a38685bd26bea",
+      "current": "6a391dae2d4fcb2c",
       "former": []
     },
     "robot/0-2": {
-      "current": "bc5c71f6744a0e8a",
+      "current": "ce49ea1c95a8b54c",
       "former": []
     },
     "robot/0-3": {
-      "current": "a19fc100222e9746",
+      "current": "2dc8feda5032d940",
       "former": []
     },
     "robot/0-4": {
-      "current": "15f5f04bfd598221",
+      "current": "5a12cc31e96aa6a7",
       "former": []
     },
     "robot/0-5": {
-      "current": "5bb09a4d9c486d91",
+      "current": "a61f584b84e9e197",
       "former": []
     },
     "robot/1-0": {
-      "current": "669d2060fcf7b1aa",
+      "current": "4e0e6dbe9e6664ec",
       "former": []
     },
     "robot/1-1": {
-      "current": "dab441fdbce5d373",
+      "current": "e60c688712557175",
       "former": []
     },
     "robot/1-2": {
-      "current": "16f2c5cee1385cae",
+      "current": "15e85608da44d0a8",
       "former": []
     },
     "robot/1-3": {
-      "current": "b18e505e02f71034",
+      "current": "f7db66f0b7bd14f2",
       "former": []
     },
     "robot/1-4": {
-      "current": "95dc240eec6c3d14",
+      "current": "63a9d70c7a207b92",
       "former": []
     },
     "robot/1-5": {
-      "current": "43ad94c3831714f5",
+      "current": "eec106695303df73",
       "former": []
     },
     "robot/2-0": {
-      "current": "4281f67d6acea2ff",
+      "current": "d37614671c27c5f9",
       "former": []
     },
     "robot/2-1": {
-      "current": "bc29b4af2ce44173",
+      "current": "5ac644ad398063b5",
       "former": []
     },
     "robot/2-2": {
-      "current": "04dca22ea935dd30",
+      "current": "bb8b30b84ca24176",
       "former": []
     },
     "robot/2-3": {
-      "current": "561bc6ddc49cde8f",
+      "current": "e33c02c3226f0f49",
       "former": []
     },
     "robot/2-4": {
-      "current": "96d35522e4aa9b28",
+      "current": "0bc05e3c924998ee",
       "former": []
     },
     "robot/2-5": {
-      "current": "705df0c27db3a33e",
+      "current": "2f43863c6cdda2b8",
       "former": []
     },
     "robot/3-0": {
-      "current": "8e8bc666158ba234",
+      "current": "89452698e2269072",
       "former": []
     },
     "robot/3-1": {
-      "current": "9e39ee7ea5a1572e",
+      "current": "bbc914486af310a8",
       "former": []
     },
     "robot/3-2": {
-      "current": "3799c4a9d5e57bc5",
+      "current": "8974505fbc7d4c43",
       "former": []
     },
     "robot/3-3": {
-      "current": "342d63060015c066",
+      "current": "03138ee0263e7de0",
       "former": []
     },
     "robot/3-4": {
-      "current": "109e4c19af4a691b",
+      "current": "2aef2537224afb5d",
       "former": []
     },
     "robot/3-5": {
-      "current": "e993eea0bb90f398",
+      "current": "22ff7bf2cb24975e",
       "former": []
     },
     "robot/4-0": {
-      "current": "9cba9a1bd7b38b33",
+      "current": "480890797658f675",
       "former": []
     },
     "robot/4-1": {
-      "current": "a043d98bdda70369",
+      "current": "3418239126fd356f",
       "former": []
     },
     "robot/4-2": {
-      "current": "50e6341eba89aba2",
+      "current": "9c1be1105de5d0a4",
       "former": []
     },
     "robot/4-3": {
-      "current": "431cae4bdb459d8b",
+      "current": "67424595ebe09f8d",
       "former": []
     },
     "robot/4-4": {
-      "current": "0602d4914198d04f",
+      "current": "e99545b7b84ffb89",
       "former": []
     },
     "robot/4-5": {
-      "current": "d3c43c6d0104b959",
+      "current": "75c44e43ce5df85f",
       "former": []
     },
     "robot/kurz-0": {
-      "current": "cefa7c19f369dbf9",
+      "current": "bc955ffb37a02dbf",
       "former": []
     },
     "robot/kurz-1": {
-      "current": "4f4321b27a779f4e",
+      "current": "f011f320bdccc108",
       "former": []
     },
     "robot/kurz-2": {
-      "current": "0e5b4b75ed5d9105",
+      "current": "2c1eae33ff315e83",
       "former": []
     },
     "robot/kurz-3": {
-      "current": "80d682b95772fa4d",
+      "current": "286f1c1f4ddb94cb",
       "former": []
     },
     "robot/kurz-4": {
-      "current": "01ef252c39daa942",
+      "current": "68563f3eb904b344",
       "former": []
     },
     "robot/kurz-5": {
-      "current": "e693ee64449b322c",
+      "current": "48296dd22e5f4b2a",
       "former": []
     },
     "robot/kurz-6": {
-      "current": "922a951feea86ea7",
+      "current": "c14403c54426de61",
       "former": []
     },
     "robot/kurz-7": {
-      "current": "fcf3d59dc0081b51",
+      "current": "04c28523b19b88d7",
       "former": []
     },
     "robot/eichel-0": {
-      "current": "5fa49408e4b675b4",
+      "current": "36ab42da1a3a8af2",
       "former": []
     },
     "robot/eichel-1": {
-      "current": "d586b3f352d1981f",
+      "current": "b54a3e0973084ad9",
       "former": []
     },
     "robot/eichel-2": {
-      "current": "b42a67f2a3791cd8",
+      "current": "975853fca3ee909e",
       "former": []
     },
     "robot/eichel-3": {
-      "current": "168668032ecec6d3",
+      "current": "f0e8f159e9dcd515",
       "former": []
     },
     "robot/eichel-4": {
-      "current": "febe01e027fa73aa",
+      "current": "da9d8eeaed99c5ac",
       "former": []
     },
     "robot/eichel-5": {
-      "current": "abde630f05b50c97",
+      "current": "cf02e6e5c2925151",
       "former": []
     },
     "robot/eichel-6": {
-      "current": "b124d4a12d641167",
+      "current": "8dcb55b739feaea1",
       "former": []
     },
     "robot/eichel-7": {
-      "current": "ac5bf6d6e3897f98",
+      "current": "bd307c70b2c575de",
       "former": []
     },
     "robot/eichel-8": {
-      "current": "9b3fc002d6c7fd14",
+      "current": "65c8f9840309b8d2",
       "former": []
     },
     "robot/eichel-9": {
-      "current": "f016b8588b060d52",
+      "current": "71e98ea67115d514",
       "former": []
     },
     "robot/eichel-10": {
-      "current": "6023b4d386e4a435",
+      "current": "20fb85ada06602f3",
       "former": []
     },
     "robot/eichel-11": {
-      "current": "72a6763dfa9ba5a9",
+      "current": "d2952e23f2452c2f",
       "former": []
     },
     "robot/eichel-12": {
-      "current": "029dab8338f84411",
+      "current": "971bcc5197f04197",
       "former": []
     },
     "robot/eichel-13": {
-      "current": "57e9641ffc0532ef",
+      "current": "d867e3519a769469",
       "former": []
     },
     "robot/eichel-14": {
-      "current": "c7bfa566215c6fb6",
+      "current": "b4de6f241a5e0bf0",
       "former": []
     },
     "robot/eichel-15": {
-      "current": "b0584e034afadb81",
+      "current": "b40217398779a007",
       "former": []
     },
     "treasure/0-0": {
@@ -8167,131 +8167,131 @@ window.FK.puzzleReviewCompatibility = {
       "former": []
     },
     "read-do/auftrag-0": {
-      "current": "faf0edd7c997b16d",
+      "current": "d1cf2fb07a84737c",
       "former": []
     },
     "read-do/auftrag-1": {
-      "current": "479515e64107085a",
+      "current": "6e8878cf18aa706b",
       "former": []
     },
     "read-do/auftrag-2": {
-      "current": "75cf150e77436796",
+      "current": "1ffdbcee0f2820b0",
       "former": []
     },
     "read-do/auftrag-3": {
-      "current": "205df87dc10cfec9",
+      "current": "b113fab2060b2998",
       "former": []
     },
     "read-do/auftrag-4": {
-      "current": "591ebffb4e007f17",
+      "current": "fdf9efb0e1c50bca",
       "former": []
     },
     "read-do/auftrag-5": {
-      "current": "1e8de75f4bc8d52b",
+      "current": "0866e65258eb0d1a",
       "former": []
     },
     "read-do/auftrag-6": {
-      "current": "b41ad868f02842f4",
+      "current": "ba846248f2b51f12",
       "former": []
     },
     "read-do/auftrag-7": {
-      "current": "325557398a9c0e5f",
+      "current": "396c49994123cc79",
       "former": []
     },
     "read-do/auftrag-8": {
-      "current": "958760f30480149f",
+      "current": "0e549a30a8e6d50e",
       "former": []
     },
     "read-do/auftrag-9": {
-      "current": "f7d3bc59039b9a93",
+      "current": "ab2e00c09a81caae",
       "former": []
     },
     "read-do/auftrag-10": {
-      "current": "5ded6e847f24eeea",
+      "current": "60ee76654ce8e997",
       "former": []
     },
     "read-do/auftrag-11": {
-      "current": "5ded164d42b5652d",
+      "current": "70a58b740e355b9c",
       "former": []
     },
     "read-do/auftrag-12": {
-      "current": "d82224ce0941fc2e",
+      "current": "e95eb59931ab7e7f",
       "former": []
     },
     "read-do/auftrag-13": {
-      "current": "e248f1693b141183",
+      "current": "4d4164a0a8d5a932",
       "former": []
     },
     "read-do/auftrag-14": {
-      "current": "92c8278c636a65fc",
+      "current": "96efaeece123ca9a",
       "former": []
     },
     "read-do/auftrag-15": {
-      "current": "f67a908a571d1480",
+      "current": "36edbe41f6d284dd",
       "former": []
     },
     "read-do/auftrag-16": {
-      "current": "9525c51194476317",
+      "current": "00fc57484c8b44aa",
       "former": []
     },
     "read-do/auftrag-17": {
-      "current": "b18f1e0a710011a0",
+      "current": "1a40469b0b3d7691",
       "former": []
     },
     "read-do/auftrag-18": {
-      "current": "bdeffe044422f31c",
+      "current": "dad46964b0ffacba",
       "former": []
     },
     "read-do/auftrag-19": {
-      "current": "bbc15184aa1a70f6",
+      "current": "138679e45bb23e90",
       "former": []
     },
     "read-do/auftrag-20": {
-      "current": "30c5973eaa3f1ace",
+      "current": "f28e08b5cedce365",
       "former": []
     },
     "read-do/auftrag-21": {
-      "current": "f4b5931f26061a6b",
+      "current": "6403cd10935b1bc0",
       "former": []
     },
     "read-do/auftrag-22": {
-      "current": "1ac099c00cefe376",
+      "current": "b3e9fb9326c5a4dd",
       "former": []
     },
     "read-do/auftrag-23": {
-      "current": "4421b8754e0914cd",
+      "current": "1612dbd4d99ff546",
       "former": []
     },
     "read-do/auftrag-24": {
-      "current": "e1fac60bfb2e5a33",
+      "current": "83ceadb4ce3cf3d8",
       "former": []
     },
     "read-do/auftrag-25": {
-      "current": "85622363ce005bfb",
+      "current": "3526eedcf7ad4990",
       "former": []
     },
     "read-do/auftrag-26": {
-      "current": "f3290f3894ca916e",
+      "current": "10387c7382d91645",
       "former": []
     },
     "read-do/auftrag-27": {
-      "current": "4ba7c1836955a079",
+      "current": "df589d0a13696b72",
       "former": []
     },
     "read-do/auftrag-28": {
-      "current": "f99e4fc8e21a475a",
+      "current": "484415b5c1c92fd1",
       "former": []
     },
     "read-do/auftrag-29": {
-      "current": "0f2e794eb718b81e",
+      "current": "bc8d84ad15fc2735",
       "former": []
     },
     "read-do/auftrag-30": {
-      "current": "155d2bf853f24498",
+      "current": "0f159e7f76abb2f3",
       "former": []
     },
     "read-do/auftrag-31": {
-      "current": "a8e50b1da9f7cf35",
+      "current": "fba0caa22cd0f1de",
       "former": []
     },
     "bridge/luecke-0": {

@@ -526,11 +526,11 @@ body .screen-puzzle .puzzle-plan{display:grid;grid-template-columns:repeat(10,va
 @media(max-width:600px){body .screen-puzzle .puzzle-plan{grid-template-columns:repeat(5,var(--pv-plan))}}
 body .screen-puzzle .puzzle-plan-slot{box-sizing:border-box;width:var(--pv-plan);height:var(--pv-plan);border:2px dashed #b39a70;border-radius:12px;background:var(--pv-card)}
 body .screen-puzzle .puzzle-scene .puzzle-plan-card{box-sizing:border-box;width:var(--pv-plan) !important;height:var(--pv-plan) !important;min-width:0 !important;min-height:0 !important;padding:6px !important;border-radius:12px !important;box-shadow:none !important;background:var(--pv-card) !important;border:1px solid var(--pv-card-line) !important}
-body .screen-puzzle .puzzle-scene .puzzle-plan-card.active{background:#e7edcf !important;border:2px solid #7c9555 !important}
+body .screen-puzzle .puzzle-scene .puzzle-plan-card.active{background:#f6ead0 !important;border:2px solid #bb9a54 !important}
 body .screen-puzzle .puzzle-plan-card>span{display:block;width:100%;height:100%}
 body .screen-puzzle .puzzle-plan-card svg{display:block;width:100%;height:100%}
 body .screen-puzzle .puzzle-plan-actions{display:flex;flex-basis:100%;justify-content:center;align-items:center;gap:12px;margin-top:4px}
-body .screen-puzzle .puzzle-answers .puzzle-plan-go{font-size:var(--pv-prompt) !important;min-height:64px;padding:8px 32px;background:#e7edcf;border-color:#7c9555}
+body .screen-puzzle .puzzle-answers .puzzle-plan-go{font-size:var(--pv-prompt) !important;min-height:64px;padding:8px 32px;background:#f6ead0;border-color:#bb9a54}
 body .screen-puzzle .puzzle-answers.walking .puzzle-button{pointer-events:none;opacity:.6}
 body .screen-puzzle .puzzle-route-cell.post.bump>.forest-portrait{animation:puzzle-plan-bump .5s ease-in-out}
 @keyframes puzzle-plan-bump{30%{transform:translateX(10%) rotate(6deg)}60%{transform:translateX(-6%)}}
@@ -562,10 +562,10 @@ body .screen-puzzle[data-game=hide] .puzzle-paper>.puzzle-answers{min-height:cal
 body .screen-puzzle .puzzle-act-bank{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;min-height:calc(var(--pv-pic) + 14px);margin:10px 0 10px;padding:6px;border:1px solid var(--pv-card-line);border-radius:16px;background:var(--pv-card)}
 body .screen-puzzle .puzzle-act-containers{display:grid;grid-template-columns:repeat(var(--containers),minmax(0,1fr));gap:8px;width:100%}
 body .screen-puzzle .puzzle-act-box{min-width:0;padding:6px;border:1px solid var(--pv-card-line);border-radius:16px;background:var(--pv-card);display:flex;flex-direction:column;align-items:center;gap:4px}
-body .screen-puzzle .puzzle-act-box.is-drop-target{outline:3px solid #7c9555;outline-offset:2px;background:#e7edcf}
+body .screen-puzzle .puzzle-act-box.is-drop-target{outline:3px solid #bb9a54;outline-offset:2px;background:#f6ead0}
 body .screen-puzzle .puzzle-act-content{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;min-height:calc(var(--pv-pic) + 4px)}
 body .screen-puzzle .puzzle-scene .puzzle-act-thing{width:calc(var(--pv-pic) + 4px) !important;height:calc(var(--pv-pic) + 4px) !important;min-width:48px !important;min-height:48px !important;padding:2px !important;border:1px solid transparent !important;background:transparent !important;box-shadow:none !important;border-radius:12px !important}
-body .screen-puzzle .puzzle-scene .puzzle-act-thing.active{background:#e7edcf !important;border-color:#7c9555 !important}
+body .screen-puzzle .puzzle-scene .puzzle-act-thing.active{background:#f6ead0 !important;border:2px solid #bb9a54 !important} /* selection is honey, green only marks solved parts */
 body .screen-puzzle .puzzle-act-thing>.puzzle-picture{width:var(--pv-pic) !important;height:var(--pv-pic) !important}
 body .screen-puzzle .puzzle-scene .puzzle-act-container{width:calc(var(--pv-pic) + 20px) !important;height:calc(var(--pv-pic) + 20px) !important;padding:4px !important;border:0 !important;background:transparent !important;box-shadow:none !important}
 body .screen-puzzle .puzzle-act-container>.puzzle-picture{width:calc(var(--pv-pic) + 12px) !important;height:calc(var(--pv-pic) + 12px) !important}
