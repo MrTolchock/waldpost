@@ -4,9 +4,10 @@
    what he has found simply looks out of his backpack. Red toadstools are never picked. */
 import {THREE} from '../../scene/materials.js';
 import {rng} from './noise.js';
+import {reach} from './textures.js';
 import {mushroomPieces} from '../fox-gear.js';
 
-const HEIGHT = .3, SPACING = 17, SEEN = 42;
+const HEIGHT = .4, SPACING = 17, SEEN = 42;
 
 /** Where they stand: beside the trails, on open, level ground, away from friends and landmarks. */
 export function findPlaces(world) {
@@ -21,14 +22,14 @@ export function findPlaces(world) {
   return out;
 }
 
-export function createFinds({scene, world, look}) {
+export function createFinds({scene, world, software}) {
   const places = findPlaces(world).map(p => ({...p, y: world.ground(p.x, p.z), gone: false, grow: 1})), kinds = {}, m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), v = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
-  const material = new THREE.MeshLambertMaterial({vertexColors: true}); let dirty = true, lookAt = 0;
+  const material = reach(new THREE.MeshLambertMaterial({vertexColors: true})); let dirty = true, lookAt = 0;
   for (const kind of ['brown', 'yellow']) { const list = places.filter(p => p.kind === kind), pos = [], nor = [], col = [];
     // a big one with a small one leaning beside it
     for (const [scale, dx, dz, tilt] of [[1, 0, 0, .06], [.55, .13, .07, -.3]]) for (const [g0, colour] of mushroomPieces(kind, HEIGHT * scale)) { const g = (g0.index ? g0.toNonIndexed() : g0).rotateZ(tilt).translate(dx, -.01, dz), p = g.attributes.position, c = new THREE.Color(); pos.push(...p.array); nor.push(...g.attributes.normal.array); for (let i = 0; i < p.count; i++) { c.set(typeof colour === 'function' ? colour(p.getX(i), p.getY(i) / scale, p.getZ(i)) : colour); col.push(c.r, c.g, c.b); } }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-    const mesh = new THREE.InstancedMesh(g, material, Math.max(1, list.length)); mesh.name = 'mushrooms ' + kind; mesh.frustumCulled = false; mesh.receiveShadow = !!look.M.shadows; mesh.count = 0; scene.add(mesh); kinds[kind] = {mesh, list}; }
+    const mesh = new THREE.InstancedMesh(g, material, Math.max(1, list.length)); mesh.name = 'mushrooms ' + kind; mesh.frustumCulled = false; mesh.receiveShadow = !software; mesh.count = 0; scene.add(mesh); kinds[kind] = {mesh, list}; }
   return {
     places,
     /** The nearest one still standing within `reach` metres. */
