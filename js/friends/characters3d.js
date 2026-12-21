@@ -4,6 +4,8 @@
    characters. Every rig shares one update(dt,state) with procedural idle, walk and interaction
    poses, and normalises its height to `height`. */
 import {THREE} from '../scene/materials.js';
+import {createLiveliness} from './liveliness.js';
+import {FOX_TRICKS} from './fox-gear.js';
 
 const TAU=Math.PI*2,SPHERE=new THREE.SphereGeometry(1,32,22);
 const smooth=(a,b,x)=>THREE.MathUtils.smoothstep(x,a,b);
@@ -68,13 +70,14 @@ function animator(parts){
   return function update(dt,{moving=false,speed=0,action='',reduced=false}={}){
     time+=dt;const t=reduced?0:time;phase+=dt*(moving?Math.max(4,speed*3.2):0);
     const walk=moving&&!reduced?1:0,s=Math.sin(phase),c=Math.cos(phase);
-    blink-=dt;if(blink<0){blinkT=.14;blink=2.4+Math.random()*3.2;}blinkT=Math.max(0,blinkT-dt);
-    const closed=action==='sleep'||blinkT>0,happyEyes=action==='happy'&&!reduced;for(const e of parts.eyes||[])e.scale.y=closed?.1:happyEyes?.55+Math.abs(Math.sin(t*6))*.1:1;
-    const sit=action==='sleep'&&parts.legs?.length?1:0,body=parts.body;if(body){const breathe=reduced?0:Math.sin(t*(sit?1.2:2.1))*(sit?.022:.012);body.position.y=parts.bodyY-sit*.2+(walk?Math.abs(s)*.035:0)+(action==='happy'||action==='wave'?Math.abs(Math.sin(t*6))*.045:0);
-      body.rotation.z=walk?s*.045:0;body.rotation.x=walk?.07:0;body.scale.set(1-breathe*.5+squash*.5,1+breathe-squash,1-breathe*.5+squash*.5);}
-    if(parts.head){parts.head.rotation.z=walk?-s*.05:Math.sin(t*.7)*.07+(action==='sleep'?.25:0)+(action==='wave'?.12:0);parts.head.rotation.x=action==='sleep'?.22:action==='eat'?Math.sin(t*9)*.08:walk?c*.04-.05:Math.sin(t*.45)*.04;parts.head.rotation.y=walk?0:Math.sin(t*.33)*.18;}
-    const legs=parts.legs||[];legs.forEach((l,i)=>{l.rotation.x=walk?(i?-s:s)*.7:action==='bath'?-.9:sit?-1.45:0;l.rotation.z=sit?(i?-1:1)*.18:0;});
-    const arms=parts.arms||[];arms.forEach((a,i)=>{let x=walk?(i?s:-s)*.6:Math.sin(t*1.4+i)*.04,z=(i?-1:1)*.1;
+    blink-=dt;if(blink<0){blinkT=.16;blink=Math.random()<.22?.24:2.2+Math.random()*3.2;}blinkT=Math.max(0,blinkT-dt);
+    const closed=action==='sleep'||blinkT>0,happyEyes=action==='happy'&&!reduced;for(const e of parts.eyes||[])e.scale.y=blinkT>0&&action!=='sleep'?1-.92*Math.sin(Math.min(1,blinkT/.16)*Math.PI):closed?.1:happyEyes?.55+Math.abs(Math.sin(t*6))*.1:1;
+    const sit=action==='sleep'&&parts.legs?.length?1:0,body=parts.body;if(body){const breathe=reduced?0:Math.sin(t*(sit?1.2:2.1))*(sit?.03:.02);body.position.y=parts.bodyY-sit*.2+(walk?Math.abs(c)*.05:0)+(action==='happy'||action==='wave'?Math.abs(Math.sin(t*6))*.045:0);
+      const step=walk?(.45-Math.abs(c))*.075:0,sq=squash+step;   // the body gives as each foot takes the weight
+      body.rotation.z=walk?s*.07:0;body.rotation.y=walk?s*.13:0;body.rotation.x=walk?.09:0;body.scale.set(1-breathe*.5+sq*.5,1+breathe-sq,1-breathe*.5+sq*.5);}
+    if(parts.head){parts.head.rotation.z=walk?-s*.09:Math.sin(t*.7)*.07+(action==='sleep'?.25:0)+(action==='wave'?.12:0);parts.head.rotation.x=action==='sleep'?.22:action==='eat'?Math.sin(t*9)*.08:walk?c*.04-.05:Math.sin(t*.45)*.04;parts.head.rotation.y=walk?-s*.1:Math.sin(t*.33)*.18;}
+    const legs=parts.legs||[];legs.forEach((l,i)=>{l.rotation.x=walk?(i?-s:s)*.82:action==='bath'?-.9:sit?-1.45:0;l.rotation.z=sit?(i?-1:1)*.18:0;});
+    const arms=parts.arms||[];arms.forEach((a,i)=>{let x=walk?(i?s:-s)*.95:Math.sin(t*1.4+i)*.04,z=(i?-1:1)*.1;
       if(action==='wave'&&i===1){x=-2.4;z=-.3+Math.sin(t*9)*.35;}
       if(action==='happy'){x=-2.2;z=(i?-1:1)*(.35+Math.sin(t*8)*.1);}
       if(action==='eat'&&i===1){x=-2.1;z=.35;}
@@ -360,19 +363,17 @@ const TRICKS={
   // Fuchs at the things to discover (forest3d.js): sniffing a berry bush, warming his paws at the fire, leaning over
   // the well to listen, poking his head into the hollow log, looking up into an apple tree.
   sniff(p,u,t){const e=bell(u,.15,.8),wag=ease((u-.7)/.1);if(p.body)p.body.rotation.x+=e*.3;if(p.head)p.head.rotation.x+=e*(.38+Math.sin(t*23)*.07)+Math.sin(t*2.5)*.05*e;if(p.tail)p.tail.rotation.y+=Math.sin(t*13)*.45*wag*(1-ease((u-.95)/.05));},
-  warm(p,u,t){const e=bell(u,.12,.88);p.arms.forEach((a,i)=>{a.rotation.x=-1.3*e+Math.sin(t*6+i*Math.PI)*.1*e;a.rotation.z=(i?1:-1)*.22*e+Math.sin(t*6.5+i*Math.PI)*.1*e;});if(p.body)p.body.rotation.z+=Math.sin(t*1.6)*.05*e;if(p.head)p.head.rotation.z+=Math.sin(t*1.6)*.06*e;for(const y of p.eyes)y.scale.y*=1-.42*e;},
   lean(p,u,t){const e=bell(u,.15,.85),listen=bell((u-.35)/.5,.2,.8);if(p.body)p.body.rotation.x+=e*.62;if(p.head){p.head.rotation.x+=e*.32;p.head.rotation.z+=listen*.28;}p.arms.forEach(a=>{a.rotation.x=-.95*e;});(p.ears||[]).forEach((r,i)=>{r.rotation.z+=listen*(i?-.18:.18)*Math.sin(t*2);});},
   poke(p,u,t){const e=bell(u,.18,.72),shake=bell((u-.74)/.24,.2,.8);if(p.body)p.body.rotation.x+=e*.78;if(p.head){p.head.rotation.x+=e*.25;p.head.rotation.y+=Math.sin(t*26)*.32*shake;}p.arms.forEach(a=>{a.rotation.x=-.6*e;});},
   lookup(p,u){const e=bell(u,.2,.8);if(p.head)p.head.rotation.x-=e*.55;if(p.body)p.body.rotation.x-=e*.08;},
   // Fuchs shaking himself dry after rain or wading: a quick shiver from head to tail
   shake(p,u,t){const e=bell(u,.1,.78),w=Math.sin(t*38);if(p.body)p.body.rotation.z+=w*.3*e;if(p.head){p.head.rotation.z+=Math.sin(t*38+1.2)*.42*e;p.head.rotation.y+=Math.sin(t*19)*.2*e;}if(p.tail)p.tail.rotation.y+=Math.sin(t*38+2.4)*.7*e;(p.ears||[]).forEach((r,i)=>{r.rotation.z+=Math.sin(t*40+i*2)*.35*e;});for(const y of p.eyes)y.scale.y*=1-.75*e;},
-  // sliding down the snow: leaning back, hind paws together in front, arms out for balance
-  slide(p){if(p.body)p.body.rotation.x-=.16;p.legs.forEach(l=>{l.rotation.x=-.55;});p.arms.forEach((a,i)=>{a.rotation.x=-1.05;a.rotation.z=(i?-1:1)*.55;});if(p.tail)p.tail.rotation.x-=.2;},
   // the Steinbock lowers his horns, tosses his head high and jumps on the spot
   butt(p,u){const down=bell(u,.12,.55),toss=bell((u-.5)/.42,.15,.6),j=Math.min(1,Math.max(0,(u-.56)/.3));if(p.body)p.body.rotation.x+=down*.5-toss*.12;if(p.head)p.head.rotation.x+=down*.8-toss*.5;p.arms.forEach((a,i)=>{a.rotation.x=-.5*down-1.9*toss;a.rotation.z=(i?-1:1)*.3*toss;});p.root.position.y=Math.sin(j*Math.PI)*.2;},
   jump(p,u){const j=Math.min(1,Math.max(0,(u-.2)/.55));p.root.position.y=Math.sin(j*Math.PI)*.55;p.root.rotation.x=(j-.5)*2.2*(j>0&&j<1?1:0);if(p.tail)p.tail.rotation.y+=Math.sin(u*40)*.4;},
 };
-function pointPose(p,e){const a=p.legs.length?p.arms[1]:null;if(a){a.rotation.x=-1.5*e;a.rotation.z=-.15*e;}if(p.head)p.head.rotation.x-=.08*e;}
+Object.assign(TRICKS,FOX_TRICKS);
+function pointPose(p,e){const a=p.legs.length?p.arms[1]:null;if(a){a.rotation.x=-1.62*e;a.rotation.z=-.1*e;a.scale.y*=1+.35*e;}if(p.body){p.body.rotation.x+=.1*e;p.body.rotation.y+=-.18*e;}if(p.head){p.head.rotation.x-=.1*e;p.head.rotation.y+=.18*e;}}
 export const TRICK_OF={squirrel:'dig',badger:'dig',beaver:'slap',owl:'headturn',mouse:'spin',bird:'flutter',kingfisher:'flutter',hedgehog:'curl',deer:'leap',frog:'leap',fish:'jump',ibex:'butt'};
 function plushModel(id,height){
   const model=cloneSkinned(baked[id]),bones={},meshes=[];
@@ -390,17 +391,19 @@ function plushModel(id,height){
   model.updateMatrixWorld(true);const box=new THREE.Box3();for(const m of meshes)if(m.visible){m.skeleton.update();m.computeBoundingBox();box.union(m.boundingBox.clone().applyMatrix4(m.matrixWorld));}
   root.scale.setScalar(height/((box.max.y-box.min.y)||1));
   const rest=new Map();model.traverse(o=>{if(o.isBone)rest.set(o,{p:o.position.clone(),q:o.quaternion.clone()});});
-  const animate=animator(parts),manner=MANNERS[id]?.(parts);let clock=0;
+  const animate=animator(parts),lively=createLiveliness(parts,id),manner=MANNERS[id]?.(parts);let clock=0;
   function update(dt,state={}){
+    lively.reset();
     for(const [b,r]of rest){if(b===parts.body||b===parts.head||b===parts.tail||parts.arms.includes(b)||parts.legs.includes(b)){b.position.copy(r.p);}}
     if(parts.body){parts.body.rotation.set(0,0,0);parts.body.scale.set(1,1,1);}parts.root.rotation.set(0,0,0);
     if(parts.tail)parts.tail.rotation.setFromQuaternion(rest.get(parts.tail).q);
-    const showing=state.action==='trick'||state.action==='point',own=manner&&!state.reduced&&!showing,shared=(own&&(state.action==='greet'||state.action==='look'))||showing?{...state,action:''}:state;
+    const showing=state.action==='trick'||state.action==='point',own=manner&&!state.reduced&&!showing,shared=(own&&(state.action==='greet'||state.action==='look'))||showing||state.action==='hello'?{...state,action:''}:state;
     animate(dt,shared);if(state.action==='sleep'&&id==='fox')plushSleep(parts);if(own)manner(dt,state);
     if(state.action==='trick'&&!state.reduced&&TRICKS[state.trick]){clock+=dt;TRICKS[state.trick](parts,state.u||0,clock);}
     // a happy squint at the end of a trick and while greeting Fuchs
     {const happy=state.action==='trick'&&id!=='fox'?THREE.MathUtils.smoothstep(state.u||0,.72,.85)*(1-THREE.MathUtils.smoothstep(state.u||0,.96,1)):(state.action==='greet'||state.action==='hop')?1:0;if(happy&&!state.reduced)for(const e of parts.eyes)e.scale.y=Math.min(e.scale.y,1-.45*happy);}
     if(state.action==='point')pointPose(parts,state.reduced?1:Math.min(1,state.u??1));
+    if(!state.reduced&&root.parent)lively.apply(dt,state,root.parent);
   }
   return {root,parts,update,lod,meshes,paw:parts.arms[1]||parts.body};
 }
