@@ -71,7 +71,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
   else if(q.kind==='double'){while(await page.locator('.puzzle-partner:not(.filled)').count())await activate(page.locator('.puzzle-partner:not(.filled)').first());await answer(q.answer);}
   else if(q.kind==='syllable')await answer(q.answer);
   // 10.2.2 hands-on Rätsel: plan, uncover, place, build.
-  else if(q.kind==='hide'){await activate(active().getByRole('button',{name:'Ich habe sie mir gemerkt',exact:true}));for(const i of q.acorns)await activate(active().getByRole('button',{name:'Moos '+(i+1)+' aufdecken',exact:true}));}
+  else if(q.kind==='hide'){await activate(active().getByRole('button',{name:'Ich habe sie mir gemerkt',exact:true}));for(const i of q.acorns)await activate(active().getByRole('button',{name:'Versteck '+(i+1)+' aufdecken',exact:true}));}
   else if(q.kind==='act'){
    for(const c of q.containers)for(const [item,n]of Object.entries(q.goal[c]))for(let k=0;k<n;k++){await activate(active().locator('.puzzle-act-bank .puzzle-act-thing:has([data-subject="'+item+'"])').first());await activate(active().locator('[data-act-target="'+c+'"] .puzzle-act-container'));}
    await activate(active().getByRole('button',{name:'Prüfen',exact:true}));

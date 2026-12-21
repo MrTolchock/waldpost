@@ -231,8 +231,11 @@
   function renderSyllable(q) {
     scene.append(picture(q.picture),h('p',{class:'puzzle-read-text',text:FK.text.word(q.word)}));numeric();
   }
-  // Verstecke wiederfinden: the child looks, covers the acorns with moss (check button) and taps where they are.
+  // Verstecke wiederfinden: the child looks, covers the hiding places with leaves (check button) and taps where they are.
+  // Pictures of the hiding places (owner, 21 Dec 2026: the first ones did not look good).
+  const hideArt={spot:null,nut:'acorn',cover:'oak-leaf'};
   function renderHide(q) {
+    const layers=(...ids)=>ids.filter(Boolean).map((id,k)=>{const n=picture(id);n.classList.add('puzzle-hole-layer',k?'top':'base');return n;});
     const covered=!!work().covered,found=new Set((work().found||[]).filter(i=>q.acorns.includes(i))),opened=new Set((work().opened||[]).filter(i=>!q.acorns.includes(i)));
     const grid=h('div',{class:'puzzle-holes',style:{'--columns':q.columns}});
     const hole=(i,cls,label,...content)=>{const n=h('span',{class:'puzzle-hole'+cls,role:'img','aria-label':label},...content);n.dataset.cell=i;return n;};
@@ -240,15 +243,15 @@
     const cell=i=>scene.querySelector('.puzzle-holes [data-cell="'+i+'"]');
     for(let i=0;i<q.holes;i++){
       const acorn=q.acorns.includes(i);
-      if(!covered){grid.append(acorn?hole(i,' filled','Loch mit Eichel',picture('forest-nut')):hole(i,'','Leeres Loch'));continue;}
-      if(found.has(i)){grid.append(hole(i,' filled found','Gefundene Eichel',picture('forest-nut')));continue;}
-      if(opened.has(i)){grid.append(hole(i,' opened','Leeres Loch'));continue;}
-      const node=button('Moos '+(i+1)+' aufdecken',()=>{
+      if(!covered){grid.append(acorn?hole(i,' filled','Versteck mit Eichel',...layers(hideArt.spot,hideArt.nut)):hole(i,'','Leeres Versteck',...layers(hideArt.spot)));continue;}
+      if(found.has(i)){grid.append(hole(i,' filled found','Gefundene Eichel',...layers(hideArt.spot,hideArt.nut)));continue;}
+      if(opened.has(i)){grid.append(hole(i,' opened','Leeres Versteck',...layers(hideArt.spot)));continue;}
+      const node=button('Versteck '+(i+1)+' aufdecken',()=>{
         if(locked)return;
         if(acorn){found.add(i);work().found=[...found];persist();FK.playLog?.place?.('acorn',{hole:i,found:found.size});draw();
           if(found.size===q.acorns.length){scene.querySelectorAll('.puzzle-hole.found').forEach(n=>n.classList.add('is-correct'));solved(scene.querySelector('.puzzle-holes'),[...found].sort((a,b)=>a-b));}return;}
         opened.add(i);work().opened=[...opened];persist();draw();fail(cell(i),'Hier ist keine Eichel.',{hole:i});
-      },'puzzle-hole covered',picture('moss-cushion'));node.dataset.cell=i;grid.append(node);
+      },'puzzle-hole covered',layers(hideArt.spot,hideArt.cover));node.dataset.cell=i;grid.append(node);
     }
     scene.append(grid);
     if(!covered)answerArea.append(button('Ich habe sie mir gemerkt',()=>{if(locked)return;work().covered=true;persist();draw();},'puzzle-memory-ready puzzle-memory-button',FK.icons.element('check')));

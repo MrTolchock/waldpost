@@ -540,8 +540,11 @@ body .screen-puzzle[data-game=robot] .puzzle-arrows{flex-wrap:nowrap}
 
 /* Eichhörnchen, find the hidden acorns: holes in a 3 × 3 or 4 × 3 grid; moss covers them after the check. */
 body .screen-puzzle .puzzle-holes{display:grid;grid-template-columns:repeat(var(--columns),var(--pv-cell));justify-content:center;gap:var(--pv-gap);--pv-cell:min(calc(var(--pv-pic) + 10px),calc((100cqi - (var(--columns) - 1) * var(--pv-gap)) / var(--columns)))}
-body .screen-puzzle .puzzle-hole{position:relative;box-sizing:border-box;width:var(--pv-cell) !important;height:var(--pv-cell) !important;min-width:0 !important;min-height:0 !important;padding:4px !important;border-radius:14px !important;border:1px solid var(--pv-card-line) !important;background:var(--pv-card) radial-gradient(ellipse 34% 22% at 50% 62%,#cdb48d 0 96%,transparent 100%) !important;box-shadow:none !important;display:grid;place-items:center}
-body .screen-puzzle .puzzle-hole>.puzzle-picture{position:relative;width:calc(var(--pv-cell) - 14px) !important;height:calc(var(--pv-cell) - 14px) !important}
+body .screen-puzzle .puzzle-hole{position:relative;box-sizing:border-box;width:var(--pv-cell) !important;height:var(--pv-cell) !important;min-width:0 !important;min-height:0 !important;padding:0 !important;border-radius:14px !important;border:1px solid var(--pv-card-line) !important;background:var(--pv-card) !important;display:grid !important;place-items:center;overflow:hidden}
+/* A hiding place is one painted picture; the acorn or the leaf lies on top of it. */
+body .screen-puzzle .puzzle-hole>.puzzle-hole-layer{grid-area:1/1;position:relative;width:calc(var(--pv-cell) - 8px) !important;height:calc(var(--pv-cell) - 8px) !important}
+body .screen-puzzle .puzzle-hole>.puzzle-hole-layer.top{width:calc(var(--pv-cell) * .58) !important;height:calc(var(--pv-cell) * .58) !important;transform:translateY(-6%)}
+body .screen-puzzle .puzzle-hole.covered>.puzzle-hole-layer.top{width:calc(var(--pv-cell) * .78) !important;height:calc(var(--pv-cell) * .78) !important;transform:rotate(-18deg)}
 body .screen-puzzle .puzzle-hole.opened{background-color:#f6efe2 !important}
 body .screen-puzzle[data-game=hide] .puzzle-paper>.puzzle-answers{min-height:calc(var(--pv-pic) + 28px) !important;align-items:center !important;align-content:center !important}
 
