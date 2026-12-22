@@ -23,7 +23,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
   const fish=page.getByRole('button',{name:'Fisch (1)',exact:true});assert.equal(await fish.count(),1);assert.equal(await fish.isDisabled(),false);assert.equal(await fish.locator('.forest-portrait').count(),1);assert.deepEqual(await font(page.locator('.gallery-puzzle>b').first()),heading);
   await page.screenshot({path:shots+'/gallery-'+width+'.png'});
   await page.locator('.screen:not([hidden]) .btn-back').click();await page.getByRole('button',{name:"Rätsel-Prüfung",exact:true}).click();assert.deepEqual(await frame(),settings);
-  assert.doesNotMatch(await page.locator('.screen:not([hidden]) .review-grid').innerText(),/MA\.\d|D\.\d|NMG\.|[Ff]ür Kinder freigegeben/);
+  assert.doesNotMatch((await page.locator('.screen:not([hidden]) .review-grid').allInnerTexts()).join('\n'),/MA\.\d|D\.\d|NMG\.|[Ff]ür Kinder freigegeben/);
   assert.equal(await page.locator('.screen:not([hidden]) .review-body').evaluate(el=>el.scrollWidth>el.clientWidth+1),false);
   await page.screenshot({path:shots+'/review-'+width+'.png'});
   await page.locator('.screen:not([hidden]) [data-puzzle="add"]').click();const field=page.getByLabel("Allgemeiner Kommentar zum Rätsel",{exact:true});assert.equal(await field.inputValue(),'');assert.match(await page.locator('.review-competence').innerText(),/Lehrplanbezug: MA\./);assert.deepEqual(await font(page.locator('.review-body>h2')),heading);
