@@ -36534,6 +36534,15 @@
       "at": "2026-12-22T20:13:06.499Z",
       "seen": true,
       "operation": "4c31bff5-850a-4abd-b892-403f8aeef34f"
+    },
+    "friends-ibex/bauen-10@0d5ba38a3736e3fe": {
+      "key": "friends-ibex/bauen-10",
+      "revision": "0d5ba38a3736e3fe",
+      "status": "improve",
+      "note": "Hat einen bug beim tippen gehen manchmal gleich zwei karten gleichzeitig in feld rein obwohl nur eines geklickt",
+      "at": "2026-12-22T20:14:01.489Z",
+      "seen": true,
+      "operation": "03380272-9b9f-42d0-80c5-bb3a64e02b9d"
     }
   },
   "history": [
