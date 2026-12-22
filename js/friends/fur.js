@@ -6,17 +6,18 @@
    The number of layers follows the distance and how well the device keeps up. */
 import {THREE} from '../scene/materials.js';
 
-/** Longest hair in model units (a friend is about one unit tall). */
-export const LONGEST = .14;
+/** Longest hair in model units (a friend is about one unit tall): most wear a short coat, the fluffy ones a long one with
+    loose hairs in the outline. */
+const SHORT = .085, LONG = .14, FLUFFY = new Set(['squirrel', 'badger', 'mailman', 'ibex', 'owl', 'bird', 'kingfisher']);
 const MOST = 11, LOCKS = 7000;
 
 const VERTEX = `
-attribute vec3 comb;uniform float coLayers,coUnit,coHat,coGrown;varying float vCoH,vCoLen;varying vec3 vCoP,vCoN;`;
+attribute vec3 comb;uniform float coLayers,coUnit,coHat,coGrown,coLongest,coFluffy;varying float vCoH,vCoLen;varying vec3 vCoP,vCoN;`;
 const GROW = `
- float coH=(float(gl_InstanceID)+1.)/coLayers,coL=color.a*${LONGEST.toFixed(4)}*coGrown;coL*=1.-vFc.w*smoothstep(coHat-.035,coHat,vFc.y);vCoH=coH;vCoLen=coL;vCoP=position*coUnit;vCoN=normal;
- transformed+=(normal*coL*coH*(1.-.38*coH)+comb*coL*(.3*coH+.85*coH*coH))/coUnit;`;
+ float coH=(float(gl_InstanceID)+1.)/coLayers,coL=color.a*coLongest*coGrown;coL*=1.-vFc.w*smoothstep(coHat-.035,coHat,vFc.y);vCoH=coH;vCoLen=coL;vCoP=position*coUnit;vCoN=normal;
+ transformed+=(normal*coL*coH*(1.-.38*coH)+comb*coL*(mix(.35,.3,coFluffy)*coH+mix(.75,.85,coFluffy)*coH*coH))/coUnit;`;
 const FRAGMENT = `
-varying float vCoH,vCoLen;varying vec3 vCoP,vCoN;uniform float coFine,coSoft;uniform vec3 plSun;uniform float plDusk;
+varying float vCoH,vCoLen;varying vec3 vCoP,vCoN;uniform float coFine,coSoft,coFluffy;uniform vec3 plSun;uniform float plDusk;
 vec3 coHash(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.xxy+p.yxx)*p.zyx);}
 float coHair;`;
 /* One hair per small cell of space; it stands on the skin, so every layer finds it at the same place. */
@@ -26,7 +27,7 @@ const HAIR = `
  float coTall=.55+.45*coR.y,coU=vCoH/coTall,coW=length(fwidth(coQ))*.6;
  float coThick=.62*sqrt(max(0.,1.-coU)),coA=coU>=1.?0.:smoothstep(coThick+coW*.5,coThick-coW*.5-.12,length(coD));
  coA=mix(coA,smoothstep(1.,.35,vCoH)*.8,smoothstep(.55,1.5,coW))*coSoft;
- coA*=mix(1.,smoothstep(.02,.4,abs(dot(normalize(vNormal),normalize(vViewPosition)))),smoothstep(.15,.6,vCoH));
+ coA*=mix(1.,smoothstep(.02,.4,abs(dot(normalize(vNormal),normalize(vViewPosition)))),smoothstep(.15,.6,vCoH)*coFluffy);
  if(coA<.16)discard;coHair=coR.z;`;
 
 /* Which way the hair lies at p (in the space of its joint). */
@@ -72,7 +73,7 @@ function locksGeometry(id, shared, unit) {
     const want = (k + rnd()) / LOCKS * total; while (t < sum.length - 1 && sum[t] < want) t++;
     let u = rnd(), v = rnd(); if (u + v > 1) { u = 1 - u; v = 1 - v; } const w = 1 - u - v, i = t * 3, at = (attr, get) => mixed(attr, i, u, v, w, get), hair = at(col, 'getW'); if (hair < .06) continue;
     n.set(at(A.normal, 'getX'), at(A.normal, 'getY'), at(A.normal, 'getZ')).normalize(); d.set(at(A.comb, 'getX'), at(A.comb, 'getY'), at(A.comb, 'getZ')); side.crossVectors(n, d); if (side.lengthSq() < 1e-6) side.set(1, 0, 0); side.normalize().applyAxisAngle(n, (rnd() - .5) * 1.6);
-    const len = hair * LONGEST * (.72 + .36 * rnd()), half = wide * (.6 + .4 * Math.min(1, hair * 3)), tone = .9 + .28 * rnd(), first = P.length / 3;
+    const len = hair * LONG * (.72 + .36 * rnd()), half = wide * (.6 + .4 * Math.min(1, hair * 3)), tone = .9 + .28 * rnd(), first = P.length / 3;
     for (const [h, s] of [[0, -1], [0, 1], [.55, -.7], [.55, .7], [1, 0]]) { reach.copy(n).multiplyScalar(len * h * (1 - .42 * h)).addScaledVector(d, len * (.35 * h + 1.05 * h * h)).addScaledVector(side, s * half).divideScalar(unit);
       P.push(at(pos, 'getX'), at(pos, 'getY'), at(pos, 'getZ')); N.push(n.x, n.y, n.z); const shade = tone * (.7 + .42 * h); K.push(at(col, 'getX') * shade, at(col, 'getY') * shade, at(col, 'getZ') * shade); J.push(A.skinIndex.getX(ix[i]), 0, 0, 0); R.push(reach.x, reach.y, reach.z); }
     I.push(first, first + 1, first + 2, first + 1, first + 3, first + 2, first + 2, first + 3, first + 4);
@@ -82,11 +83,28 @@ function locksGeometry(id, shared, unit) {
   g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(J, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(weight, 4)); g.setIndex(I); g.boundingSphere = shared.boundingSphere; loose.set(id, g); return g;
 }
 
+function looseHairs(id, mesh, face, shared, uniforms) {
+  const lm = new THREE.MeshLambertMaterial({name: 'coat', vertexColors: true, side: THREE.DoubleSide});
+  lm.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, uniforms);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 reach;uniform float coHat,coGrown;varying float vCoBare;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvCoBare=vFc.w*smoothstep(coHat-.035,coHat,vFc.y);transformed+=reach*coGrown*(1.-vCoBare);');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vCoBare;uniform vec3 plSun;uniform float plDusk;').replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nif(vCoBare>.5)discard;')
+      .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal=normalize(vNormal);')   // lit like the coat it stands in, on both sides
+      .replace('#include <opaque_fragment>', `if(fcIn>.5)discard;float coRim=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),2.2);
+        outgoingLight+=diffuseColor.rgb*(.07+coRim*(vec3(1.,.9,.78)*.6+vec3(1.,.8,.52)*(max(0.,dot(normal,plSun))+max(0.,-plSun.z)*.6)))+vec3(1.,.58,.28)*coRim*coRim*plDusk*.3;\n#include <opaque_fragment>`);
+    face.fur(sh);
+  };
+  lm.customProgramCacheKey = () => 'plush-locks';
+  const locks = new THREE.SkinnedMesh(locksGeometry(id, shared, uniforms.coUnit.value), lm); locks.name = 'coat'; locks.bind(mesh.skeleton, mesh.bindMatrix); locks.frustumCulled = false; locks.castShadow = locks.receiveShadow = false;
+  locks.position.copy(mesh.position); locks.quaternion.copy(mesh.quaternion); locks.scale.copy(mesh.scale); mesh.parent.add(locks); return locks;
+}
+
 /** The coat over `mesh` (the near fur of a friend); null where the model has no hair. */
 export function createCoat(id, mesh, face, {dusk, sun}) {
   const shared = face && coatGeometry(id, mesh, face.frame, face.at); if (!shared) return null;
   const g = new THREE.InstancedBufferGeometry(); Object.assign(g.attributes, shared.attributes); g.setIndex(shared.index); g.boundingSphere = shared.boundingSphere;
-  const small = id === 'bird' || id === 'kingfisher', uniforms = {coLayers: {value: MOST}, coUnit: {value: face.frame(mesh.skeleton.bones.find(b => b.name === 'body')).s}, coFine: {value: small ? 420 : 150}, coSoft: {value: 1}, coHat: {value: 9}, coGrown: {value: 1}, plDusk: dusk, plSun: sun};
+  const small = id === 'bird' || id === 'kingfisher', fluffy = FLUFFY.has(id), uniforms = {coLongest: {value: fluffy ? LONG : SHORT}, coFluffy: {value: fluffy ? 1 : 0}, coLayers: {value: MOST}, coUnit: {value: face.frame(mesh.skeleton.bones.find(b => b.name === 'body')).s}, coFine: {value: small ? 420 : 150}, coSoft: {value: 1}, coHat: {value: 9}, coGrown: {value: 1}, plDusk: dusk, plSun: sun};
   const m = new THREE.MeshLambertMaterial({name: 'coat', vertexColors: true, transparent: true});
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, uniforms);
@@ -101,22 +119,9 @@ export function createCoat(id, mesh, face, {dusk, sun}) {
   m.customProgramCacheKey = () => 'plush-coat';
   const coat = new THREE.SkinnedMesh(g, m); coat.name = 'coat'; coat.bind(mesh.skeleton, mesh.bindMatrix); coat.frustumCulled = false; coat.castShadow = coat.receiveShadow = false;
   coat.position.copy(mesh.position); coat.quaternion.copy(mesh.quaternion); coat.scale.copy(mesh.scale); mesh.parent.add(coat);
-  const lm = new THREE.MeshLambertMaterial({name: 'coat', vertexColors: true, side: THREE.DoubleSide});
-  lm.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, uniforms);
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 reach;uniform float coHat,coGrown;varying float vCoBare;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvCoBare=vFc.w*smoothstep(coHat-.035,coHat,vFc.y);transformed+=reach*coGrown*(1.-vCoBare);');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vCoBare;uniform vec3 plSun;uniform float plDusk;').replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nif(vCoBare>.5)discard;')
-      .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal=normalize(vNormal);')   // lit like the coat it stands in, on both sides
-      .replace('#include <opaque_fragment>', `if(fcIn>.5)discard;float coRim=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),2.2);
-        outgoingLight+=diffuseColor.rgb*(.07+coRim*(vec3(1.,.9,.78)*.6+vec3(1.,.8,.52)*(max(0.,dot(normal,plSun))+max(0.,-plSun.z)*.6)))+vec3(1.,.58,.28)*coRim*coRim*plDusk*.3;\n#include <opaque_fragment>`);
-    face.fur(sh);
-  };
-  lm.customProgramCacheKey = () => 'plush-locks';
-  const locks = new THREE.SkinnedMesh(locksGeometry(id, shared, uniforms.coUnit.value), lm); locks.name = 'coat'; locks.bind(mesh.skeleton, mesh.bindMatrix); locks.frustumCulled = false; locks.castShadow = locks.receiveShadow = false;
-  locks.position.copy(mesh.position); locks.quaternion.copy(mesh.quaternion); locks.scale.copy(mesh.scale); mesh.parent.add(locks);
+  const locks = fluffy && looseHairs(id, mesh, face, shared, uniforms);
   return {mesh: coat, /** Under a hat the hair lies flat: from height y of the head upwards (null: no hat). */
     hat(y) { uniforms.coHat.value = y ?? 9; },
     /** How full the coat is, 0 (none) … 1: fewer layers, and at last shorter hair, so that it goes without a jump. */
-    layers(k) { const n = Math.min(MOST, Math.max(4, Math.round(MOST * k))); coat.visible = locks.visible = k > .02; g.instanceCount = n; uniforms.coLayers.value = n; uniforms.coGrown.value = Math.min(1, k * 2.2); }};
+    layers(k) { const n = Math.min(MOST, Math.max(4, Math.round(MOST * k))); coat.visible = k > .02; if (locks) locks.visible = coat.visible; g.instanceCount = n; uniforms.coLayers.value = n; uniforms.coGrown.value = Math.min(1, k * 2.2); }};
 }
