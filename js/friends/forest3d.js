@@ -221,7 +221,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   const foxRig = noCast(characters.fox(FOX_H)), fox = foxRig.group, foxShadow = contact(.42), pos = new THREE.Vector3(forestPlaces.home.x, 0, forestPlaces.home.z), vel = new THREE.Vector2();
   fox.name = 'fox'; scene.add(fox);
   const gear = createFoxGear(foxRig), finds = createFinds({scene, world: WORLD, software});   // his backpack, hat and mittens; mushrooms beside the trails
-  const visits = createVisits({scene, camera, groundY, onIn() { moodSnap = visits.open; }, onOut(p, yaw) { moodSnap = true; const q = nearestWalkable(new THREE.Vector3(p.x, 0, p.z), (a, b) => !crowding(a, b, FOX_BODY, 'fox')); pos.set(q.x, 0, q.z); vel.set(0, 0); fox.rotation.y = yaw; snapCamera(); }});
+  const visits = createVisits({scene, camera, groundY, onIn() { moodSnap = visits.open; }, onOut(p, yaw) { moodSnap = true; const q = nearestWalkable(new THREE.Vector3(p.x, 0, p.z), (a, b) => !crowding(a, b, FOX_BODY, 'fox')); pos.set(q.x, 0, q.z); vel.set(0, 0); fox.rotation.y = yaw; snapCamera(); }, water: WORLD.layout.POOLS?.find(p => p.id === 'pond')?.level ?? .9, cue: k => cue(k)});
   const courierRig = noCast(characters.mailman(1.72)), courier = courierRig.group, mailPos = new THREE.Vector3(forestPlaces.mailman.x, 0, forestPlaces.mailman.z), courierShadow = contact(.48, software ? .85 : .5);
   courier.name = 'rabbit-mailman'; scene.add(courier); let courierGoal = null, courierWait = 2, courierPath = [], round = 0;
   /* Personal space: figures on the ground stand next to each other, never inside each other. Each has a body
@@ -381,13 +381,16 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   function drop(g) { if (g.m) { g.m.removeFromParent(); g.m.geometry.dispose(); g.m = null; } }
   /** High on the snow he takes his hat and mittens out of the backpack; down in the wood they go back. */
   function dress(dt, reduced) {
-    const cold = sound.snow || 0, want = cold > .35 ? 1 : cold < .04 ? -1 : 0;
+    const cold = sound.snow || 0, want = cold > .35 && !gear.coated ? 1 : cold < .04 ? -1 : 0, rains = weather.state.rain, coat = rains > .12 && cold < .04 && !gear.wearing ? 1 : rains < .05 || cold > .3 ? -1 : 0;
+    // the first drops: into the yellow raincoat; when it is over he shakes the water off and packs it away
+    if (!dressing && coat && (coat > 0) !== !!gear.coated) { if (reduced) gear.rain(coat > 0); else dressing = {dir: coat, t: 0, rain: true}; }
+    if (dressing?.rain) { dressing.t += dt; const {dir} = dressing, u = Math.min(1, dressing.t / (dir > 0 ? 3 : 2.6)), at = fox.position; gear.raincoat(dir, u); if (dir < 0 && u > .05 && u < .36 && R() < dt * 30) visits.spray.burst(at.x, at.y + .5 + R() * .5, at.z, 3, {out: 2, up: 1.2, wide: .3, floor: at.y, drop: .05}); if (u >= 1) dressing = null; return {action: 'trick', trick: dir > 0 ? 'raincoat' : 'coatoff', u}; }
     if (!dressing && want && (want > 0) !== gear.wearing) { if (reduced) gear.wear(want > 0); else dressing = {dir: want, t: 0}; }
     if (!dressing) return null; const dur = dressing.dir > 0 ? 2.7 : 1.9; dressing.t += dt; const u = Math.min(1, dressing.t / dur), dir = dressing.dir; gear.dress(dir, u); if (u >= 1) dressing = null;
     return {action: 'trick', trick: dir > 0 ? 'dress' : 'undress', u};
   }
   /** At once, after a jump to another place. */
-  function settle() { errand = null; endReaction(); dressing = null; hello = null; duet = null; sound.at = -1; listen(); gear.wear((sound.snow || 0) > .35); }
+  function settle() { errand = null; endReaction(); dressing = null; hello = null; duet = null; sound.at = -1; listen(); gear.wear((sound.snow || 0) > .35); gear.rain(weather.state.rain > .12 && !gear.wearing); }
   const facing = (dx, dz, yaw) => { const to = Math.atan2(dx, dz) - yaw; return Math.atan2(Math.sin(to), Math.cos(to)); };
   /** What Fuchs looks at: a mushroom close by, else whoever is near him. */
   function foxGaze(others) {
@@ -429,7 +432,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   }
   const HUGS = new Set(['squirrel', 'mouse', 'beaver', 'deer', 'hedgehog', 'badger', 'ibex']);
   /** How Fuchs feels when nothing in particular happens. */
-  const foxRest = others => noticed ? 'curious' : others[0]?.d < 4.5 ? 'friendly' : weather.state.rain > .4 && clock % 13 < 4.5 ? 'cross' : caveK > .5 ? 'surprised' : dusk() > .8 ? 'sleepy' : (sound.snow || 0) > .4 ? 'friendly' : 'calm';
+  const foxRest = others => noticed ? 'curious' : others[0]?.d < 4.5 ? 'friendly' : weather.state.rain > .4 ? 'friendly' : caveK > .5 ? 'surprised' : dusk() > .8 ? 'sleepy' : (sound.snow || 0) > .4 ? 'friendly' : 'calm';
 
   /** A friend says hello: Fuchs, once he stands still, waves back. */
   function answer(dt, moving, others, time) {
@@ -438,7 +441,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     const o = others[0]; if (o?.f && o.d < 4.2 && o.f.metAt != null && o.f.metAt !== o.f.answered && time - o.f.metAt < HELLO + 2) { o.f.answered = o.f.metAt; hello = {t: 0}; return {action: 'hello'}; } return null;
   }
   function moods(dt, time, moving, base, reduced) {
-    if (weather.state.rain > .3 || sound.wade) soaked = Math.min(1, soaked + dt * .25);
+    if ((weather.state.rain > .3 && !gear.coated) || sound.wade) soaked = Math.min(1, soaked + dt * .25);
     stillFor = moving ? 0 : stillFor + dt;
     if (sound.wade && moving && !reduced && time - lastSplash > .22) { lastSplash = time; const p = puffs.find(q => q.life <= 0); if (p) { p.life = .5; p.s.visible = true; p.s.material.color.set('#e8f2ff'); p.s.position.set(pos.x + (R() - .5) * .4, base + .08, pos.z + (R() - .5) * .3); } }
     if (shaking < 0 && soaked > .5 && !sound.wade && weather.state.rain < .05 && stillFor > .5 && !reduced) { shaking = 0; soaked = 0; }
@@ -490,7 +493,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     // stepping into the cave Fuchs calls out, and the cave answers
     if ((sound.cave || 0) > .5 && !inCave) { inCave = true; sound.cues.push({type: 'echo', level: 1.2}); } else if ((sound.cave || 0) < .1) inCave = false;
     // the camera comes closer while he does something with his paws, and backs away softly when he walks on
-    const close = reaction && TAPPED[reaction.sp.kind] ? 1 : dressing ? .75 : hello ? .85 : duet ? .8 : visits.busy && (visits.inside || visits.kind === 'sett') ? .6 : 0; closeK += (close - closeK) * (1 - Math.exp(-dt * (close > closeK ? 1.9 : 1.3)));
+    const close = reaction && TAPPED[reaction.sp.kind] ? 1 : dressing || visits.diving ? .75 : hello ? .85 : duet ? .8 : visits.busy && (visits.inside || visits.kind === 'sett') ? .6 : 0; closeK += (close - closeK) * (1 - Math.exp(-dt * (close > closeK ? 1.9 : 1.3)));
     // while two are talking it comes down to them, near enough to read their faces, and stays for the pause in between
     { const o = nearestFriend, on = !visits.busy && !window.FK.reduced && vel.length() < .15 && !destination && o && o.d < 5 && (hello || duet || o.f.show || o.f.gift); if (on) { talkTo = o.f; talkLeft = 1.6; } else talkLeft = vel.length() > .15 || destination || visits.busy ? 0 : talkLeft - dt;
       const want = talkLeft > 0 && !shot ? 1 : 0; talkK += (want - talkK) * (1 - Math.exp(-dt * (want ? 1.7 : 1.9))); if (talkK < .002) talkK = 0; }
@@ -671,12 +674,12 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     if (moving && time - lastSample > 1) { lastSample = time; onPosition(pos.x, pos.z, WORLD.regionAt(pos.x, pos.z)?.id); }
     let closest = null, best = 3.2; if (!visits.busy) for (const [id, p] of Object.entries(forestPlaces)) { const d = Math.hypot(p.x - pos.x, p.z - pos.z); if (d < best) { closest = id; best = d; } } if (closest !== near) { near = closest; onNear(near); }
     const base = feetY(pos.x, pos.z, .2), others = [...Object.entries(friends).map(([id, f]) => ({id, f, d: Math.hypot(f.x - pos.x, f.z - pos.z)})), {id: 'mailman', d: mailPos.distanceTo(pos)}].sort((a, b) => a.d - b.d); nearestFriend = others.find(o => o.f) || null;
-    if (visit) { sound.moving = visit.moving; sound.speed = visit.speed; fox.position.set(visit.x, visit.y + .01, visit.z); fox.rotation.y = visit.yaw; foxRig.update(dt, {moving: visit.moving, speed: visit.speed, reduced, ...visit.state}); foxShadow.position.set(visit.x, visit.y + .05, visit.z); }
+    if (visit) { sound.moving = visit.moving; sound.speed = visit.speed; fox.position.set(visit.x, visit.y + .01, visit.z); fox.rotation.y = visit.yaw; foxRig.update(dt, {moving: visit.moving, speed: visit.speed, reduced, ...visit.state}); foxShadow.position.set(visit.x, (visit.floor ?? visit.y) + .05, visit.z); }
     else {
       const doing = react(dt, moving, reduced) || dress(dt, reduced) || moods(dt, time, moving, base, reduced) || answer(dt, moving, others, time) || (reduced ? null : applaud(dt, moving, others)) || together(dt, moving, others, time, reduced);
       fox.position.set(pos.x, base + hopY(dt, time, moving, reduced), pos.z); foxRig.lod(0, coatShare()); foxRig.update(dt, {moving, speed, reduced, lookAt: foxGaze(others), rest: foxRest(others), ...(doing || {})}); foxShadow.position.set(pos.x, base + .04, pos.z);
     }
-    gear.update(dt); finds.update(time, pos, reaction ? null : noticed, reduced);
+    visits.spray.update(dt); gear.update(dt); finds.update(time, pos, reaction ? null : noticed, reduced);
     { const g = sound.ground, soft = g === 'earth' || g === 'grass' || g === 'meadow' || g === 'needles', where = g === 'snow' ? 'snow' : g === 'wet' || (sound.bank && soft) ? 'mud' : soft && weather.state.wet > .25 ? 'wet' : null;
       prints.update(dt, pos, fox.rotation.y, moving ? where : null, reduced, sliding && where === 'snow'); }
     // Only characters in the near ring are drawn; at most six are animated (Fuchs always).
@@ -722,7 +725,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     if (sf) aim.lerp(new THREE.Vector3((pos.x + sf.x) / 2, (base + groundY(sf.x, sf.z)) / 2, (pos.z + sf.z) / 2 + 1), e);
     if (reaction && closeK > .01) aim.lerp(corner.set((pos.x + reaction.sp.x) / 2, base * lift, (pos.z + reaction.sp.z) / 2), closeK);
     if (talkK > .01 && talkTo && !reaction) aim.lerp(corner.set((pos.x + talkTo.x) / 2, lerp(base * lift, (base + Math.min(talkTo.rig.group.position.y, base + 1.6)) / 2, talkK), (pos.z + talkTo.z) / 2), talkK);
-    if (visit && !visits.inside) aim.set(visit.x, lerp(base, visit.y, .5), visit.z);   // over the stones, up the ladder
+    if (visit && !visits.inside) aim.set(visit.x, lerp(base, Math.max(visit.y, visit.floor ?? visit.y), .5), visit.z);   // in the leap, up the ladder
     if (visits.inside) roomFocus(); else if (reduced) { focus.copy(aim); focusV.set(0, 0, 0); } else follow(aim, dt, .52); placeCamera(1);
     // stream tiles around Fuchs and ahead of him (≤ 4 ms per frame; 8 ms while ground near him is missing or plain,
     // which shows more than a slower frame); move the static shadow with him
@@ -780,7 +783,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     get closeUp() { return visits.open || caveK > .2 ? 0 : nearK(); },
     get life() { return life.counts; },
     /** Development and tests: what Fuchs is doing, carrying and wearing, and which secret place he is in. */
-    get fox() { return {doing: reaction ? reaction.sp.trick : dressing ? 'dress' : hello ? 'hello' : duet ? 'together' : null, duet: duet ? {with: duet.f.id, step: duet.step} : null, mushrooms: gear.count, hat: gear.wearing, inside: visits.inside, where: visits.busy ? visits.kind : null, place: visits.inside ? visits.place : null}; },
+    get fox() { return {doing: reaction ? reaction.sp.trick : dressing ? 'dress' : hello ? 'hello' : duet ? 'together' : null, duet: duet ? {with: duet.f.id, step: duet.step} : null, mushrooms: gear.count, hat: gear.wearing, raincoat: !!gear.coated, inside: visits.inside, where: visits.busy ? visits.kind : null, place: visits.inside ? visits.place : null}; },
     /** Tests: the room Fuchs is in, or null. */
     get secret() { return visits.inside ? visits.room : null; },
     get finds() { return finds.places.map(p => ({x: p.x, z: p.z, kind: p.kind, gone: p.gone})); },

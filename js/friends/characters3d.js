@@ -281,13 +281,13 @@ const SKIN={scales:`
 frog:`
  {vec3 q=vPl*plUnit.w+plUnit.xyz;float back=smoothstep(.02,.12,diffuseColor.g-diffuseColor.r);float n=plNoise(q*46.),f=plNoise(q*24.+9.);
  diffuseColor.rgb*=mix(1.,mix(.72,1.12,smoothstep(.25,.75,f))*mix(1.,.8,smoothstep(.62,.8,n)),back);}`};
-function plushFur(source,face,{fuzz=1,rim=.5,rough=.92,skin='',unit=null}={}){const m=source.clone();m.vertexColors=true;m.roughness=rough;m.metalness=0;
-  m.onBeforeCompile=sh=>{sh.uniforms.plDusk=plushDusk;sh.uniforms.plSun=plushSun;if(skin)sh.uniforms.plUnit={value:new THREE.Vector4(unit.x,unit.y,unit.z,unit.s)};sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vPl;').replace('#include <begin_vertex>','#include <begin_vertex>\nvPl=position;');
+function plushFur(source,face,{fuzz=1,rim=.5,rough=.92,skin='',unit=null,over=null}={}){const m=source.clone();m.vertexColors=true;m.roughness=rough;m.metalness=0;
+  m.onBeforeCompile=sh=>{if(over){sh.uniforms.coCloak=over.cloak;sh.uniforms.coUnit=over.unit;sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 comb;uniform float coCloak,coUnit;').replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed-=normal*coCloak*comb.w*.022/coUnit;');}sh.uniforms.plDusk=plushDusk;sh.uniforms.plSun=plushSun;if(skin)sh.uniforms.plUnit={value:new THREE.Vector4(unit.x,unit.y,unit.z,unit.s)};sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vPl;').replace('#include <begin_vertex>','#include <begin_vertex>\nvPl=position;');
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vPl;uniform vec4 plUnit;uniform float plDusk;uniform vec3 plSun;'+NOISE)
       .replace('#include <color_fragment>',`#include <color_fragment>\n float plFw=length(fwidth(vPl)),plFine=clamp(1.4-plFw*300.,0.,1.),plCoarse=clamp(1.4-plFw*90.,0.,1.);\n float fz=mix(.5,plNoise(vPl*vec3(330.,62.,330.)),plFine)*.6+mix(.5,plNoise(vPl*95.+7.),plCoarse)*.4; diffuseColor.rgb*=mix(1.,.87+.24*fz,${fuzz.toFixed(2)});${SKIN[skin]||''}`)
       .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>\n${skin==='frog'?' {vec3 q=vPl*plUnit.w*46.;float n=plNoise(q);normal=normalize(normal+(vec3(plNoise(q+vec3(.35,0.,0.)),plNoise(q+vec3(0.,.35,0.)),plNoise(q+vec3(0.,0.,.35)))-n)*.5*smoothstep(.02,.12,diffuseColor.g-diffuseColor.r)*clamp(1.4-length(fwidth(q)),0.,1.));}\n':''} vec3 fzN=vec3(plNoise(vPl*vec3(280.,70.,280.)),plNoise(vPl*vec3(280.,70.,280.)+3.1),plNoise(vPl*vec3(280.,70.,280.)+5.7))-.5; normal=normalize(normal+fzN*plFine*${(.34*fuzz).toFixed(2)});`)
       .replace('#include <opaque_fragment>',`float plUnder=.2+.8*smoothstep(-.75,.1,dot(normal,(viewMatrix*vec4(0.,1.,0.,0.)).xyz)),plRim=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),2.4)*plUnder;\n outgoingLight+=diffuseColor.rgb*vec3(1.,.9,.78)*plRim*${(rim*1.25).toFixed(2)}+vec3(1.,.95,.84)*pow(plRim,1.7)*.1+diffuseColor.rgb*.07+vec3(1.,.58,.28)*plRim*plRim*plDusk*.55;\n float plSr=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),2.6)*plUnder;\n outgoingLight+=diffuseColor.rgb*vec3(1.,.8,.52)*plSr*(max(0.,dot(normal,plSun))*1.15+max(0.,-plSun.z)*.7);\n #include <opaque_fragment>`);face?.fur(sh);};
-  m.customProgramCacheKey=()=>'plush-fur-'+fuzz+'-'+rim+'-'+rough+skin+(face?'-face':'');return m;}
+  m.customProgramCacheKey=()=>'plush-fur-'+fuzz+'-'+rim+'-'+rough+skin+(face?'-face':'')+(over?'-clothed':'');return m;}
 // Shiny parts: the eyes are drawn by faces.js (their catchlights glow a little, so they look wet and alive in any light);
 // noses, teeth and buttons take their colour from the vertices. The plain map only keeps the coordinates that tell them apart.
 let plainMap=null;
@@ -384,13 +384,13 @@ function plushModel(id,height){
   // Characters stay out of the static shadow map (it is not redrawn as they move); each has a soft contact shadow.
   model.traverse(o=>{if(o.isBone)bones[o.name]=o;if(o.isSkinnedMesh){meshes.push(o);o.castShadow=false;o.frustumCulled=false;}});
   const list=prefix=>Object.keys(bones).filter(n=>n.startsWith(prefix+'_')).sort((a,b)=>+a.split('_')[1]-+b.split('_')[1]).map(n=>bones[n]);
-  const face=createFace(id,{bones,meshes,eyes:list('eye')}),own=new Map();for(const m of meshes){if(!own.has(m.material))own.set(m.material,m.material.name==='fur'?plushFur(m.material,face,face&&(id==='frog'||id==='fish')?{fuzz:.3,rim:.5,rough:.38,skin:id==='fish'?'scales':'frog',unit:face.frame(bones.body)}:{}):plushGloss(m.material,face));m.material=own.get(m.material);}
+  const face=createFace(id,{bones,meshes,eyes:list('eye')}),own=new Map(),clothes=id==='fox'&&face?{cloak:{value:0},unit:{value:face.frame(bones.body).s}}:null;for(const m of meshes){if(!own.has(m.material))own.set(m.material,m.material.name==='fur'?plushFur(m.material,face,face&&(id==='frog'||id==='fish')?{fuzz:.3,rim:.5,rough:.38,skin:id==='fish'?'scales':'frog',unit:face.frame(bones.body)}:{over:clothes}):plushGloss(m.material,face));m.material=own.get(m.material);}
   const root=new THREE.Group();root.add(model);
   const parts={root,body:bones.body,bodyY:bones.body?bones.body.position.y:0,head:bones.head,eyes:list('eye'),ears:list('ear'),arms:list('arm'),legs:list('leg'),tail:bones.tail,tailTip:null,wings:list('wing')};
   for(const e of parts.ears)e.userData.z=e.rotation.z;
   // Levels of detail: per material, the mesh with more triangles is the near one (gltfpack renames nodes).
   for(const name of ['fur','gloss'])meshes.filter(m=>m.material.name===name).sort((a,b)=>b.geometry.index.count-a.geometry.index.count).forEach((m,i)=>m.userData.lod=i);
-  const near=meshes.find(m=>m.material.name==='fur'&&m.userData.lod===0),coat=near&&createCoat(id,near,face,{dusk:plushDusk,sun:plushSun});
+  const near=meshes.find(m=>m.material.name==='fur'&&m.userData.lod===0),coat=near&&createCoat(id,near,face,{dusk:plushDusk,sun:plushSun,cloak:clothes?.cloak});if(clothes&&coat)near.geometry.setAttribute('comb',coat.mesh.geometry.attributes.comb);
   // `hair`: how full the coat is (0 none … 1), by distance and by how well the device keeps up
   let level=0,hair=1;const dress=()=>{for(const m of meshes)m.visible=m.userData.lod===level;if(coat)coat.layers(level===0?hair:0);},lod=(to,full=hair)=>{if(to===level&&full===hair)return;level=to;hair=full;dress();};dress();
   // height normalisation on the near level, measured in the posed (skinned, dequantised) shape
@@ -411,12 +411,12 @@ function plushModel(id,height){
     if(!state.reduced&&root.parent)lively.apply(dt,state,root.parent);
     gestures.settle();face?.update(dt,gestures.face?{...state,...gestures.face}:state);
   }
-  return {root,parts,update,lod,meshes,face,hat:y=>coat?.hat(y),paw:parts.arms[1]||parts.body};
+  return {root,parts,update,lod,meshes,face,hat:y=>coat?.hat(y),cloak:k=>coat?.cloak(k),paw:parts.arms[1]||parts.body};
 }
 // A rig shows the procedural model at once and becomes the baked plush model when it has loaded.
 function rig(id,height){
   const made=procedural[id]?procedural[id](height):{group:new THREE.Group(),parts:{},update(){}},group=made.group;
-  const out={group,height,get parts(){return current.parts;},update:(dt,s)=>current.update(dt,s),lod:(level,hair)=>current.lod?.(level,hair),hat:y=>current.hat?.(y),get face(){return current.face;},plush:false,paw:made.paw||made.parts.arms?.[1]||made.parts.body};
+  const out={group,height,get parts(){return current.parts;},update:(dt,s)=>current.update(dt,s),lod:(level,hair)=>current.lod?.(level,hair),hat:y=>current.hat?.(y),cloak:k=>current.cloak?.(k),get face(){return current.face;},plush:false,paw:made.paw||made.parts.arms?.[1]||made.parts.body};
   let current=made;
   function upgrade(){if(!baked[id])return;const p=plushModel(id,height);group.clear();group.add(p.root);current=p;out.paw=p.paw;out.plush=true;}
   if(baked[id])upgrade();
