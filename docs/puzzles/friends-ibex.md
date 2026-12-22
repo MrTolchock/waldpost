@@ -5,7 +5,7 @@
 - Stabile Rätsel-ID: `friends-ibex`
 - Host: ibex
 - Related competence: **MA.2.A.2.a** — Wiederholungsmuster fortsetzen und ergänzen
-- Difficulty: AAB, ABB, ABC, ABAC, AABC mit Stein, Tanne und Blume; Lücke am Ende oder in der zweiten Gruppe
+- Difficulty: Muster aus drei bis fünf Dingen; ein Bild ergänzen oder das Muster weiterbauen
 - Waldpost-Stufe: Stufe 1.1–1.4 (Formen, Muster und Raum); Regel: Muster mit Dreiereinheit (AAB, ABB, ABC): 1.1; Vierereinheit (ABAC, AABC): 1.2; Muster weiterbauen mit Einheit aus drei Dingen: 1.2, vier: 1.3, fünf: 1.4; Verteilung: 1.1 × 18, 1.2 × 24, 1.3 × 12, 1.4 × 8
 - Pool: 62 Aufgaben; eine Runde enthält fünf.
 - Review: solve every unconfirmed iteration to approve it; × rejects with an optional note. The puzzle is released when all current iterations passed. Exact per-iteration revisions gate release; only affected iterations require review after changes.

@@ -52,7 +52,7 @@ const output=process.env.FARBTUPF_SHOTS||'/tmp/waldpost-friend-assignments';
    await page.screenshot({path:output+'/gallery-tiles-'+width+'.png',fullPage:true});
    await page.evaluate(()=>FK.go('puzzle-review'));
    assert.deepEqual(await cardSize(),gallerySize,'gallery and review use the same tile dimensions');
-   await active().locator('.review-grid').evaluate(grid=>grid.scrollIntoView({block:'start'}));
+   await active().locator('.review-grid').first().evaluate(grid=>grid.scrollIntoView({block:'start'}));
    await page.screenshot({path:output+'/review-tiles-'+width+'.png',fullPage:true});
    await page.evaluate(()=>FK.go('puzzle-gallery'));
    for(const [host,name]of Object.entries(hosts)){

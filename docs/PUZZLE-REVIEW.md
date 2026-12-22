@@ -19,9 +19,11 @@ Use **Allgemeiner Kommentar zum Rätsel** and **Kommentar speichern** to reopen 
 
 Only puzzles whose current iterations are **all approved and confirmed on GitHub** enter play. A changed iteration keeps that puzzle open until it passes; unchanged iterations retain their decisions. A separate repeat of the whole-puzzle sign-off is unnecessary. Explicit iteration or puzzle rejections still block release. Filters show pending, improvement, approved and changed items. The overview omits curriculum codes; the selected puzzle retains its detailed curriculum reference and a general competence heading.
 
-## Waldpost-Stufe
+## Categories and Lernweg
 
-Every Rätsel page in the Rätsel-Prüfung has a **Waldpost-Stufe** section: the level range (1.1–3.4, memory in Merkstufen), the subject, the written rule and how many Aufgaben each Stufe has. Each Aufgabe in the list shows its Stufe. Since 6 Dec 2026 (owner request) this is information only: the level follows the written rule and needs no separate confirmation. The earlier level decisions (key `stufe:<id>`) stay in the GitHub ledger as history. Levels never affect the Aufgaben approvals or the release, and do not change play yet. See [Waldpost-Stufen](../design/LEVELS.md).
+The overview groups the Rätsel by Lernpfad (Zahlen, Formen, Laute, Lesen, Merken), easiest first. A single category also shows **Von leicht zu schwer**: every step of its Rätsel, with steps of equal starting difficulty side by side and the number of open Aufgaben. Tapping a step opens its Rätsel with only those Aufgaben.
+
+Since 22 Dec 2026 (owner) adults read Kann-Sätze such as «Plus bis 10» (`js/friends/lernweg.js`), never a Stufe number. The [Waldpost-Stufen](../design/LEVELS.md) stay the internal starting values of the rating system; they need no confirmation and never affect approvals or the release. Earlier level decisions (key `stufe:<id>`) stay in the GitHub ledger as history. Check: `node tests/review-categories-browser.cjs`.
 
 ## Save, restore and revisit
 

@@ -2,7 +2,7 @@
 (function(){
   'use strict';
   const FK=window.FK,h=FK.h,C=FK.puzzleCatalogue,V=FK.puzzleReview;
-  let body,backButton,selected=null,filter='all',notice='',displayedNotes='',displayedRelease='';
+  let body,backButton,selected=null,filter='all',notice='',displayedNotes='',displayedRelease='',category='alle',step=null;
   const drafts=new Map();
   // Describe the bounded practice in this puzzle; these are explanations, not curriculum quotations.
   const competences={
@@ -11,20 +11,20 @@
     'friends-beaver':'Das Kind vergleicht die ersten zwei Reihen mit zwei oder drei verschiedenen Waldgegenständen. Es ergänzt die dritte Reihe, sodass sie dieselben Dinge enthält wie die erste.',
     'friends-kingfisher':'Das Kind zählt unterschiedliche Gegenstände am Bach und bestimmt ihre Anzahl bis 20.',
     'friends-frog':'Das Kind liest Tiernamen und erkennt, welches Tierbild zum gelesenen Wort gehört.',
-    'friends-ibex':'Das Kind erkennt wiederkehrende Gruppen aus Stein, Tanne und Blume und ergänzt ein fehlendes Bild innerhalb oder am Ende des Musters.',
+    'friends-ibex':'Das Kind erkennt wiederkehrende Gruppen aus Stein, Tanne und Blume und ergänzt ein fehlendes Bild innerhalb oder am Ende des Musters oder baut das Muster weiter.',
     'friends-badger':'Das Kind liest einen kurzen Satz oder eine Naturfrage und wählt das passende Bild: Tiere und ihre Handlungen, Merkmale, Lebensräume und Nahrung, Wachstum und Wetter sowie Farbwörter.',
     count:'Das Kind unterscheidet Marienkäfer von anderen kleinen Tieren und zählt gezielt nur die gesuchte Menge.',
-    add:'Das Kind fasst zwei sichtbare Gruppen zu einer Gesamtmenge zusammen und bestimmt ihre Summe bis 10.',
-    subtract:'Das Kind nimmt von einer sichtbaren Menge bis 10 einen Teil weg und bestimmt, wie viele bleiben.',
+    add:'Das Kind fasst zwei sichtbare Gruppen zu einer Gesamtmenge zusammen und bestimmt ihre Summe bis 20.',
+    subtract:'Das Kind nimmt von einer sichtbaren Menge bis 19 einen Teil weg und bestimmt, wie viele bleiben.',
     pattern:'Das Kind erkennt die wiederkehrende Einheit eines Musters und setzt die Folge nach derselben Regel fort.',
     nature:'Das Kind liest einen kurzen Hinweis und findet das passende Tierbild.',
-    rocket:'Das Kind vergleicht besetzte mit freien Plätzen und bestimmt, wie viele bis zur Gesamtmenge von 5 bis 10 fehlen.',
+    rocket:'Das Kind vergleicht besetzte mit freien Plätzen und bestimmt, wie viele bis zur Gesamtmenge von 5 bis 20 fehlen.',
     picnic:'Das Kind verteilt Beeren einzeln auf zwei bis vier Freunde, bis alle gleich viele erhalten haben.',
     syllable:'Das Kind erkennt die Sprechsilben eines vertrauten Bildworts und bestimmt, ob das Wort eine bis fünf Silben hat.',
     robot:'Das Kind plant eine Folge benachbarter Schritte auf einem Raster und umgeht dabei Felsen, die den direkten Weg zum sichtbaren Ziel versperren.',
     treasure:'Das Kind merkt sich vier abgebildete Gegenstände und erkennt nach dem Vergleich, welcher Gegenstand fehlt. Dies ist eine ergänzende Gedächtnisübung ohne Lehrplancode.',
-    neighbours:'Das Kind orientiert sich in der Zahlenfolge und bestimmt die Zahl unmittelbar vor oder nach einer gegebenen Zahl.',
-    compare:'Das Kind vergleicht zwei sichtbare Mengen bis 10 und entscheidet, wo mehr oder ob gleich viele Fische schwimmen.',
+    neighbours:'Das Kind orientiert sich in der Zahlenfolge und bestimmt die Zahl unmittelbar vor oder nach einer gegebenen Zahl bis 100.',
+    compare:'Das Kind vergleicht zwei sichtbare Mengen bis 20 und entscheidet, wo mehr oder ob gleich viele Fische schwimmen.',
     mirror:'Das Kind erkennt die Lage von Blättern zur senkrechten Spiegelachse und überträgt das Muster spiegelbildlich auf die andere Seite.',
     vowels:'Das Kind verbindet ein Bild mit seinem Wort und ergänzt den fehlenden Vokal an der passenden Stelle.',
     'read-puzzle':'Das Kind liest einzelne Silben und setzt sie in der richtigen Reihenfolge zu einem passenden Bildwort zusammen.',
@@ -46,22 +46,47 @@
   }
   function message(){return h('p',{class:'review-notice',role:'status','aria-live':'polite',text:V.error||notice,hidden:!(V.error||notice)});}
   const releasedPuzzles=()=>FK.friendsLibrary.catalogue().filter(g=>V.ready(g.id)).map(g=>g.id);
-  /* Waldpost-Stufen (design/LEVELS.md): set by the written rule of each Rätsel, shown for information only.
-     Since 6 Dec 2026 (owner request) levels need no separate confirmation; earlier «stufe:» decisions stay in the ledger. */
-  function levelLine(id){const L=FK.puzzleLevels;if(!L?.has(id))return null;return h('small',{class:'review-level-line',text:L.range(id).text});}
+  /* Lernweg (owner, 21 and 22 Dec 2026): adults read what a Rätsel practises («Plus bis 10»), never a Stufe number.
+     The Rätsel are grouped by Lernpfad, so similar ones are judged side by side. The numbers stay internal starting
+     values of the rating system (design/LEVELS.md); earlier «stufe:» decisions stay in the ledger. */
+  const L=FK.puzzleLevels,W=FK.lernweg,OTHER='weitere';
+  const subjectOf=id=>L?.subject(id)||OTHER;
+  const subjects=()=>({...L?.SUBJECTS,[OTHER]:'Weitere Rätsel'});
+  const stepText=(id,level)=>W?.step(id,level)||'';
+  const stepsOf=id=>L?.has(id)?L.distribution(id).map(([level,count])=>({id,level,count,text:stepText(id,level)})):[];
+  const plural=n=>n+(n===1?' Aufgabe':' Aufgaben');
+  // Easiest Rätsel first: by the average starting difficulty of its Aufgaben.
+  const weight=id=>{const d=stepsOf(id),n=d.reduce((a,s)=>a+s.count,0);return n?d.reduce((a,s)=>a+L.step(s.level).rank*s.count,0)/n:99;};
+  const easiestFirst=(a,b)=>weight(a.id)-weight(b.id)||a.title.localeCompare(b.title,'de-CH');
+  function stepLine(id){const d=stepsOf(id);if(!d.length)return null;return h('small',{class:'review-step-line',text:d.length===1?d[0].text:'Von «'+d[0].text+'» bis «'+d.at(-1).text+'»'});}
+  const openOf=(id,level)=>C.iterations(id).filter(it=>L.level(id,it)===level&&V.status(id,it.id).status!=='approved').length;
+  // All steps of one Lernpfad from easy to hard; steps of equal starting difficulty stand side by side.
+  function comparison(games){
+    const rows=new Map();for(const g of games)for(const s of stepsOf(g.id)){if(!rows.has(s.level))rows.set(s.level,[]);rows.get(s.level).push({...s,title:g.title});}
+    if(!rows.size)return null;
+    const list=h('ol',{class:'review-compare-rows'});
+    for(const [level,steps]of [...rows].sort((a,b)=>L.step(a[0]).rank-L.step(b[0]).rank))
+      list.append(h('li',{},h('span',{class:'review-compare-time',text:level.startsWith('M')?L.step(level).label.replace(/^Merkstufe \d: /,''):'typisch '+L.step(level).label}),
+        h('div',{class:'review-compare-steps'},...steps.map(s=>{const open=openOf(s.id,level);
+          const b=btn(s.title+': '+s.text,()=>{selected=s.id;filter='all';step=level;draw();requestAnimationFrame(()=>body.querySelector('.review-actions')?.scrollIntoView({block:'start'}));});b.classList.add('review-compare-step');
+          b.replaceChildren(h('small',{text:s.title}),h('b',{text:s.text}),h('small',{text:plural(s.count)+(open?' · '+open+' offen':' · alle freigegeben')}));return b;}))));
+    return h('section',{class:'review-compare'},h('h3',{text:'Von leicht zu schwer'}),h('p',{class:'review-flow-help',text:'Was nebeneinander steht, gilt als gleich schwer. Antippen zeigt die Aufgaben dazu.'}),list);
+  }
   // The rating system on this device (development play has its own ratings, the child's stay on her device).
-  function ratingLine(id){const r=FK.puzzleRating?.summary(id);if(!r)return null;return h('p',{class:'review-rating-line',text:r.played?'Rating auf diesem Gerät: sicher '+r.label+' nach '+r.played+' Antworten'+(r.exhausted?' · ausgeschöpft, braucht schwerere Aufgaben':'')+'.':'Rating auf diesem Gerät: noch nicht gespielt.'});}
-  function levelSection(id){
-    const L=FK.puzzleLevels;if(!L?.has(id))return null;const r=L.range(id);
-    return h('section',{class:'review-level'},h('h3',{text:'Waldpost-Stufe'}),
-      h('p',{},h('b',{text:r.text}),' · '+L.SUBJECTS[L.subject(id)]),
-      h('p',{text:'Regel: '+L.rule(id)}),
-      h('p',{text:L.distribution(id).map(([l,n])=>(l.startsWith('M')?L.step(l).label:'Stufe '+l)+': '+n+' Aufgaben').join(' · ')}),
+  function ratingLine(id){
+    const r=FK.puzzleRating?.summary(id);if(!r)return null;
+    const can=r.played?W?.where(id,r.rating,FK.puzzleRating.played(id))?.can:null;
+    return h('p',{class:'review-rating-line',text:!r.played?'Auf diesem Gerät noch nicht gespielt.':'Auf diesem Gerät '+plural(r.played)+' gespielt'+(can?' · kann: '+can.text:'')+(r.exhausted?' · alles gekonnt, braucht schwerere Aufgaben':'')+'.'});
+  }
+  function stepSection(id){
+    const steps=stepsOf(id);if(!steps.length)return null;
+    return h('section',{class:'review-level'},h('h3',{text:'Lernweg'}),h('p',{text:'Kategorie: '+subjects()[subjectOf(id)]}),
+      h('ol',{class:'review-steps'},...steps.map(s=>h('li',{},h('b',{text:s.text}),h('small',{text:plural(s.count)})))),
       ratingLine(id),
-      h('p',{class:'review-flow-help',text:'Die Stufe ergibt sich aus der Regel und braucht keine eigene Bestätigung. Sie ist der Startwert des Rating-Systems: Danach verschieben die ersten Antworten des Kindes jede Aufgabe um höchstens eine Stufe.'}));
+      h('p',{class:'review-flow-help',text:'Von leicht zu schwer. Die Reihenfolge braucht keine eigene Bestätigung: Beim Spielen passt sich die Schwierigkeit an die Antworten des Kindes an.'}));
   }
   function draw(){
-    const games=FK.friendsLibrary.catalogue().sort((a,b)=>a.title.localeCompare(b.title,'de-CH'));
+    const games=FK.friendsLibrary.catalogue().sort(easiestFirst);
     const total=games.reduce((a,g)=>a+C.iterations(g.id).length,0),ready=new Set(releasedPuzzles());
     displayedRelease=[...ready].join();
     backButton.setAttribute('aria-label',selected?"Zur Rätsel-Übersicht":'Zurück zu Einstellungen');
@@ -69,16 +94,23 @@
     if(!selected){
       displayedNotes='';
       body.append(h('p',{class:'review-intro',text:ready.size+' / '+games.length+" Rätsel freigegeben · "+total+" einzelne Aufgaben. Nur auf GitHub gespeicherte Freigaben sind spielbar. Vorschauen verändern keinen Spielstand."}),FK.reviewConnection.panel(),message());
-      const grid=h('div',{class:'review-grid'});
-      for(const g of games){const p=C.puzzle(g.id),progress=V.progress(g.id);
-        const card=btn(g.title,()=>{selected=g.id;filter='all';draw();toTop();});card.classList.add('review-puzzle');card.dataset.puzzle=g.id;
+      const groups=Object.entries(subjects()).map(([id,title])=>({id,title,games:games.filter(g=>subjectOf(g.id)===id)})).filter(g=>g.games.length);
+      const tabs=h('nav',{class:'review-actions review-categories','aria-label':'Kategorien'});
+      const short={zahlen:'Zahlen',formen:'Formen',laute:'Laute',lesen:'Lesen',merken:'Merken',[OTHER]:'Weitere'};
+      for(const g of [{id:'alle',title:'Alle'},...groups]){const b=btn(short[g.id]||g.title,()=>{category=g.id;draw();body.querySelector('.review-categories [aria-pressed=true]')?.focus();});b.setAttribute('aria-pressed',String(category===g.id));tabs.append(b);}
+      body.append(tabs);
+      for(const group of groups){if(category!=='alle'&&category!==group.id)continue;
+      const grid=h('div',{class:'review-grid'}),free=group.games.filter(g=>ready.has(g.id)).length;
+      body.append(h('section',{class:'review-category','data-category':group.id},h('h2',{text:group.title}),h('p',{class:'review-flow-help',text:free+' / '+group.games.length+' Rätsel freigegeben'}),category===group.id?comparison(group.games):null,grid));
+      for(const g of group.games){const progress=V.progress(g.id);
+        const card=btn(g.title,()=>{selected=g.id;filter='all';step=null;draw();toTop();});card.classList.add('review-puzzle');card.dataset.puzzle=g.id;
         const state=V.status(g.id),released=ready.has(g.id);
         const label=released?'Freigegeben':state.status==='approved'?'Freigabe wartet auf GitHub':'Offen';
-        card.replaceChildren(FK.friendsLibrary.portrait(g.host),h('b',{text:g.title}),h('span',{class:'review-status '+(released?'approved':'pending'),text:label}),h('small',{text:progress.approved+' / '+progress.total+" Aufgaben · "+progress.improve+' verbessern'}),levelLine(g.id));grid.append(card);
-      }body.append(grid);return;
+        card.replaceChildren(FK.friendsLibrary.portrait(g.host),h('b',{text:g.title}),h('span',{class:'review-status '+(released?'approved':'pending'),text:label}),h('small',{text:progress.approved+' / '+progress.total+" Aufgaben · "+progress.improve+' verbessern'}),stepLine(g.id));grid.append(card);
+      }}return;
     }
     const p=C.puzzle(selected),progress=V.progress(selected);
-    body.append(message(),h('h2',{text:p.title}),h('section',{class:'review-competence'},h('h3',{text:'Geübte Kompetenz'}),h('p',{text:competences[selected]}),h('p',{text:'Lehrplanbezug: '+p.reference})),h('p',{text:'Schwierigkeit: '+p.displayDifficulty}),h('p',{text:progress.approved+' / '+progress.total+' freigegeben · '+progress.improve+' verbessern · '+progress.pending+' offen'}),...(V.status(selected).status==='improve'?[h('p',{class:'review-status pending',text:"Rätsel offen · allgemeiner Hinweis"})]:[]),h('section',{class:'review-instruction'},h('h3',{text:'Spielerklärung'}),h('p',{text:p.instruction})),levelSection(selected));
+    body.append(message(),h('h2',{text:p.title}),h('section',{class:'review-competence'},h('h3',{text:'Geübte Kompetenz'}),h('p',{text:competences[selected]}),h('p',{text:'Lehrplanbezug: '+p.reference})),h('p',{text:'Schwierigkeit: '+p.displayDifficulty}),h('p',{text:progress.approved+' / '+progress.total+' freigegeben · '+progress.improve+' verbessern · '+progress.pending+' offen'}),...(V.status(selected).status==='improve'?[h('p',{class:'review-status pending',text:"Rätsel offen · allgemeiner Hinweis"})]:[]),h('section',{class:'review-instruction'},h('h3',{text:'Spielerklärung'}),h('p',{text:p.instruction})),stepSection(selected));
     const id=selected,note=h('textarea',{'aria-label':"Allgemeiner Kommentar zum Rätsel",maxlength:4000,rows:4,placeholder:"Was möchtest du zum gesamten Rätsel festhalten?",text:drafts.get(id)??''});
     const saved=h('p',{class:'review-notice',role:'status','aria-live':'polite'});
     note.addEventListener('input',()=>{drafts.set(id,note.value);saved.textContent='Noch nicht gespeichert.';});
@@ -105,12 +137,17 @@
     const all=btn('Alle bestätigen',()=>approveAll(selected));all.classList.add('review-approve-all');all.disabled=V.ready(selected)||(progress.approved===progress.total&&V.status(selected).status==='approved');
     const open=progress.total-progress.approved;
     body.append(h('div',{class:'review-start'},open?btn("Offene Aufgaben prüfen ("+open+')',()=>V.start(selected)):null,all),h('p',{class:'review-flow-help',text:"Richtig lösen gibt die Aufgabe frei und führt automatisch weiter. Mit × lehnst du die Aufgabe ab. Ein allgemeiner Kommentar öffnet das Rätsel wieder. «Alle bestätigen» gibt alle Aufgaben dieses Rätsels auf einmal frei."}),tabs);
+    // One step of the Lernweg at a time, for example only «Plus bis 20 mit Zehnerübergang».
+    const steps=stepsOf(selected);if(!steps.some(s=>s.level===step))step=null;
+    if(steps.length>1){const nav=h('nav',{class:'review-actions review-step-filter','aria-label':'Schritt wählen'});
+      for(const s of [{level:null,text:'Alle Schritte'},...steps]){const b=btn(s.text,()=>{step=s.level;draw();requestAnimationFrame(()=>{const n=body.querySelector('.review-step-filter [aria-pressed=true]');n?.focus({preventScroll:true});n?.scrollIntoView({block:'center'});});});b.setAttribute('aria-pressed',String(s.level===step));nav.append(b);}body.append(nav);}
     const list=h('ol',{class:'review-iterations'});
     for(const it of C.iterations(selected)){
-      const s=V.status(selected,it.id);if(filter!=='all'&&(filter==='stale'?!s.stale:s.status!==filter))continue;
+      const s=V.status(selected,it.id);if(filter!=='all'&&(filter==='stale'?!s.stale:s.status!==filter))continue;if(step&&L.level(selected,it)!==step)continue;
       const b=btn('Prüfen: '+it.label,()=>V.preview(selected,it.id));b.dataset.iteration=it.id;
-      list.append(h('li',{},h('div',{},h('b',{text:it.label}),h('code',{text:it.id}),FK.puzzleLevels?.has(selected)?h('small',{class:'review-level-tag',text:'Stufe '+FK.puzzleLevels.level(selected,it)+(FK.puzzleRating?.item(it.id)?' · Rating '+FK.puzzleRating.item(it.id).r.toFixed(1):'')}):null,h('span',{class:'review-status '+s.status,text:statusText(s)}),s.decision?.note?h('small',{text:s.decision.note==='Alle Iterationen zusammen bestätigt'?'Alle Aufgaben zusammen bestätigt':s.decision.note}):null),b));
+      list.append(h('li',{},h('div',{},h('b',{text:it.label}),h('code',{text:it.id}),L?.has(selected)?h('small',{class:'review-level-tag',text:stepText(selected,L.level(selected,it))}):null,h('span',{class:'review-status '+s.status,text:statusText(s)}),s.decision?.note?h('small',{text:s.decision.note==='Alle Iterationen zusammen bestätigt'?'Alle Aufgaben zusammen bestätigt':s.decision.note}):null),b));
     }
+    if(!list.children.length)list.append(h('li',{text:'Keine Aufgaben in dieser Auswahl.'}));
     body.append(list,FK.reviewConnection.statusLine());
     const history=V.exportData().history.filter(d=>d.key==='puzzle:'+selected||d.key.startsWith(selected+'/'));
     if(history.length)body.append(h('details',{},h('summary',{text:'Bisherige Entscheidungen ('+history.length+')'}),history.slice().reverse().map(d=>h('p',{text:d.key+' · '+names[d.status]+' · '+d.at}))));
@@ -161,10 +198,10 @@
   FK.screen('puzzle-review',{
     build(root){root.classList.add('ff-settings-screen');body=h('div',{class:'ff-settings-body review-body'});
       const bar=FK.ui.topbar({title:"Rätsel-Prüfung",stars:false,onBack:()=>{
-        if(selected){selected=null;filter='all';notice='';draw();toTop();}else FK.go('settings',{},{isBack:true});
+        if(selected){selected=null;filter='all';step=null;notice='';draw();toTop();}else FK.go('settings',{},{isBack:true});
       }});backButton=bar.querySelector('.btn-back');root.append(bar,h('div',{class:'scroll'},body));
     },
-    enter(params){if(!V.authorized){V.open();return;}selected=C.puzzle(params.reviewPuzzle)?params.reviewPuzzle:null;filter='all';draw();toTop();},
+    enter(params){if(!V.authorized){V.open();return;}selected=C.puzzle(params.reviewPuzzle)?params.reviewPuzzle:null;filter='all';if(!selected)step=null;draw();toTop();},
     leave(){notice='';}
   });
 })();

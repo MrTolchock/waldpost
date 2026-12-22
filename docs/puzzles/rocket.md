@@ -5,7 +5,7 @@
 - Stabile Rätsel-ID: `rocket`
 - Host: frog
 - Related competence: **MA.1.A.4.b** — Mengen ergänzen
-- Difficulty: Gesamtmenge 5–10; besetzte und freie Plätze
+- Difficulty: Gesamtmenge 5–20; höchstens 9 fehlen
 - Waldpost-Stufe: Stufe 1.2–1.4 (Zahlen und Rechnen); Regel: Ergänzen bis 7: 1.2; bis 8–10: 1.3; bis 11–20: 1.4; Verteilung: 1.2 × 15, 1.3 × 24, 1.4 × 32
 - Pool: 71 Aufgaben; eine Runde enthält fünf.
 - Review: solve every unconfirmed iteration to approve it; × rejects with an optional note. The puzzle is released when all current iterations passed. Exact per-iteration revisions gate release; only affected iterations require review after changes.

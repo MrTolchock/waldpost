@@ -5,7 +5,7 @@
 - Stabile Rätsel-ID: `neighbours`
 - Host: kingfisher
 - Related competence: **MA.1.A.2.a/b** — Zahlennachbarn bestimmen
-- Difficulty: Mitte 1–18; Mengenrahmen bis 20; ein Nachbar kann vorgegeben sein
+- Difficulty: Zahlen bis 100; ein Nachbar kann vorgegeben sein
 - Waldpost-Stufe: Stufe 1.1–2.1 (Zahlen und Rechnen); Regel: Nachbarn bis 10: 1.1; bis 20: 1.2; bis 100: 2.1; Verteilung: 1.1 × 18, 1.2 × 18, 2.1 × 36
 - Pool: 72 Aufgaben; eine Runde enthält fünf.
 - Review: solve every unconfirmed iteration to approve it; × rejects with an optional note. The puzzle is released when all current iterations passed. Exact per-iteration revisions gate release; only affected iterations require review after changes.

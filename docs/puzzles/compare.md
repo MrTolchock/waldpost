@@ -5,7 +5,7 @@
 - Stabile Rätsel-ID: `compare`
 - Host: fish
 - Related competence: **MA.1.A.1.a (Übung)** — Mengen vergleichen
-- Difficulty: 1–10 Fische; mehr oder gleich viele
+- Difficulty: 1–20 Fische; mehr oder gleich viele
 - Waldpost-Stufe: Stufe 1.1–1.2 (Zahlen und Rechnen); Regel: Mengen bis 10 vergleichen: 1.1; 11–20 Fische: 1.2; Verteilung: 1.1 × 28, 1.2 × 20
 - Pool: 48 Aufgaben; eine Runde enthält fünf.
 - Review: solve every unconfirmed iteration to approve it; × rejects with an optional note. The puzzle is released when all current iterations passed. Exact per-iteration revisions gate release; only affected iterations require review after changes.

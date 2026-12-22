@@ -5,7 +5,7 @@
 - Stabile Rätsel-ID: `subtract`
 - Host: fish
 - Related competence: **MA.1.A.3.a** — Sichtbar wegnehmen und den Rest bestimmen
-- Difficulty: 2–10 Fische; 1 bis alle ausser einem schwimmen weg; Rest 1–9
+- Difficulty: 2–19 Fische; ohne und mit Zehnerübergang
 - Waldpost-Stufe: Stufe 1.2–2.1 (Zahlen und Rechnen); Regel: Wegnehmen von bis zu 5 Fischen: 1.2; von 6–10 Fischen: 1.3; von 11–19 Fischen ohne Zehnerübergang: 1.4; mit Zehnerübergang: 2.1; Verteilung: 1.2 × 10, 1.3 × 35, 1.4 × 45, 2.1 × 36
 - Pool: 126 Aufgaben; eine Runde enthält fünf.
 - Review: solve every unconfirmed iteration to approve it; × rejects with an optional note. The puzzle is released when all current iterations passed. Exact per-iteration revisions gate release; only affected iterations require review after changes.

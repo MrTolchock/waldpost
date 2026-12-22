@@ -5,7 +5,7 @@
 - Stabile Rätsel-ID: `add`
 - Host: fish
 - Related competence: **MA.1.A.3.a** — Sichtbare Gruppen addieren
-- Difficulty: Zwei positive Summanden; Summe höchstens 10
+- Difficulty: Zwei Gruppen Fische; Summe bis 20, ohne und mit Zehnerübergang
 - Waldpost-Stufe: Stufe 1.1–1.4 (Zahlen und Rechnen); Regel: Summe bis 5: 1.1; Summe 6–10: 1.2; bis 20 ohne Zehnerübergang: 1.3; mit Zehnerübergang: 1.4; Verteilung: 1.1 × 10, 1.2 × 35, 1.3 × 45, 1.4 × 36
 - Pool: 126 Aufgaben; eine Runde enthält fünf.
 - Review: solve every unconfirmed iteration to approve it; × rejects with an optional note. The puzzle is released when all current iterations passed. Exact per-iteration revisions gate release; only affected iterations require review after changes.
