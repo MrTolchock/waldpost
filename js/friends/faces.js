@@ -79,10 +79,12 @@ varying vec4 vFc;uniform vec4 fcAt;uniform vec4 fcMouth;uniform vec4 fcLine;unif
 ${glsl}
 float fcIn;
 void fcPaint(inout vec3 col){
- fcIn=0.;if(vFc.w<.5||vFc.z<fcAt.z)return;vec2 q=vFc.xy;float aa=length(fwidth(q))*.75+1e-5;
+ // The softness of an edge comes from the neighbouring pixels, so it is worked out before anything returns: after the
+ // return a phone's graphics chip leaves it undefined along the border, which drew a dotted line down the side of the head.
+ vec2 q=vFc.xy;float aa=min(length(fwidth(q))*.75+1e-5,.03);fcIn=0.;if(vFc.w<.5||vFc.z<fcAt.z)return;float near=smoothstep(fcAt.z,fcAt.z+.05,vFc.z);
  // blush, soft, under the eyes
  vec2 ch=vec2(abs(q.x)-fcEye.x*1.38,(q.y-mix(fcEye.y,fcMouth.y,.62))*1.35);float cr=fcEye.w*1.05;
- col=mix(col,fc_blush,exp(-dot(ch,ch)/(cr*cr*.55))*fcBlush*.55);
+ col=mix(col,fc_blush,exp(-dot(ch,ch)/(cr*cr*.55))*fcBlush*.55*near);
  // brows: thick arcs, higher in the middle, each at its own height and lean
  if(fcBrow.w>0.){float s=sign(q.x),up=s<0.?fcBrowUp.x:fcBrowUp.y;float t=(abs(q.x)-fcBrow.x)/(fcBrow.z*.5),k=clamp(t,-1.,1.);
   float by=fcBrow.y+up+fcBrowAt.x+fcBrowAt.y*k+fcBrowAt.z*(1.-k*k)-fcBrowUp.z*k;float slope=(fcBrowAt.y-2.*fcBrowAt.z*k-fcBrowUp.z)/(fcBrow.z*.5);
@@ -114,9 +116,9 @@ void fcPaint(inout vec3 col){
 const EYE_FRAGMENT = `
 varying vec4 vFc;uniform vec4 fcLidL;uniform vec4 fcLidR;uniform vec4 fcLook;uniform vec3 fcFur;uniform vec3 fcFurLow;
 ${glsl}
-float fcGlow,fcLid;
+float fcGlow,fcLid,fcSoft;
 vec3 fcEyeball(vec2 uv){
- float s=vFc.x<0.?-1.:1.;vec4 L=s<0.?fcLidL:fcLidR;vec2 e=uv*2.-1.;float d=length(e),aa=length(fwidth(e))*.75+1e-4;
+ float s=vFc.x<0.?-1.:1.;vec4 L=s<0.?fcLidL:fcLidR;vec2 e=uv*2.-1.;float d=length(e),aa=fcSoft;
  vec3 c=mix(fc_ball,fc_white,smoothstep(.47,.8,d));c=mix(c,fc_edge,smoothstep(.75,1.,d));
  vec2 i=e-vec2(0.,-.075)-fcLook.xy;float ir=length(i);
  vec3 iris=mix(fc_low,fc_iris,smoothstep(.05,.42,length(i+vec2(0.,.3))));iris=mix(iris,fc_rim,smoothstep(.5,.66,ir)*.85+smoothstep(-.2,.6,i.y)*.35);
@@ -199,6 +201,6 @@ export function createFace(id, {bones, meshes, eyes}) {
     fur(sh) { bind(sh); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>' + FUR_VERTEX).replace('#include <begin_vertex>', '#include <begin_vertex>' + FUR_MOVE);
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>' + FUR_FRAGMENT).replace('#include <normal_fragment_begin>', 'fcPaint(diffuseColor.rgb);\n#include <normal_fragment_begin>'); },
     gloss(sh) { bind(sh); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform vec4 fcQ;varying vec4 vFc;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvFc=vec4(position*fcQ.w+fcQ.xyz,1.);');
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>' + EYE_FRAGMENT).replace('#include <color_fragment>', '#include <color_fragment>\nfcGlow=0.;fcLid=0.;if(vMapUv.x<.5)diffuseColor.rgb=fcEyeball(vec2(vMapUv.x*2.,vMapUv.y));')
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>' + EYE_FRAGMENT).replace('#include <color_fragment>', '#include <color_fragment>\nfcGlow=0.;fcLid=0.;fcSoft=min(length(fwidth(vec2(vMapUv.x*4.,vMapUv.y*2.)))*.75+1e-4,.3);if(vMapUv.x<.5)diffuseColor.rgb=fcEyeball(vec2(vMapUv.x*2.,vMapUv.y));')
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.92,fcLid);').replace('#include <opaque_fragment>', 'outgoingLight+=vec3(fcGlow*.75)+diffuseColor.rgb*fcLid*.07;\n#include <opaque_fragment>'); }};
 }
