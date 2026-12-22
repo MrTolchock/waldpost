@@ -1,5 +1,5 @@
 /* What Fuchs does in the forest when something is tapped (tests/forest-preview.html, stepped at 30 fps): he picks a
-   mushroom into his backpack, eats berries, sits at the fire until he is sent on, refuses the toadstool, puts on hat
+   mushroom into his backpack, eats berries, sits at the fire and at both picnic tables until he is sent on, shakes and climbs the apple tree, refuses the toadstool, puts on hat
    and mittens on the snow and takes them off below it, and visits the badger's den and comes out again (a letter's
    route leads him out at once), Biber's lodge with a dive, wears his raincoat while it rains, and the hollow of the Eule's tree; he gives
    the hedgehog his mushroom. */
@@ -17,6 +17,10 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
    const m=F.finds.find(p=>Math.hypot(p.x-8.4,p.z+4.7)<1);at(m.x+3,m.z+2.4);tap(m.x,m.z,.15);out.picks=step(6,()=>F.fox.doing==='pick');out.stored=step(4,()=>F.fox.mushrooms===1);out.gone=F.finds.find(p=>p.x===m.x&&p.z===m.z).gone;
    const b=wonder('berries');at(b.x+3.5,b.z+2.5);tap(b.x,b.z,.7);out.eats=step(6,()=>F.fox.doing==='munch');out.done=step(7,()=>!F.fox.doing);
    const [fx,fz]=wonder('picnic').fire;at(fx+4,fz+3);tap(fx,fz,.3);out.warms=step(7,()=>F.fox.doing==='warm');step(12);out.stays=F.fox.doing==='warm';F.walkTo(fx+5,fz+4);step(1);out.leaves=F.fox.doing!=='warm';
+   const w=wonder('picnic');at(w.x-2,w.z+4.5);tap(w.x,w.z,.75);out.sitsAtTheTable=step(12,()=>F.fox.doing==='table');step(4.4);out.drinks=!F.scene.getObjectByName('picnic cup').visible;step(20);out.staysAtTheTable=F.fox.doing==='table'&&W.walkable(F.position.x,F.position.z);F.walkTo(w.x-2,w.z+4.5);step(1);out.getsUp=F.fox.doing!=='table'&&F.scene.getObjectByName('picnic cup').visible;
+   const st=wonder('table');at(st.x-2,st.z+4.5);tap(st.x,st.z,.7);out.eatsHoney=step(12,()=>F.fox.doing==='honey');step(20);out.sitsOnTheStool=F.fox.doing==='honey'&&F.fox.high>.2;F.walkTo(st.x-2,st.z+4.5);step(1.2);out.hopsDown=F.fox.doing!=='honey'&&F.fox.high<.1;
+   const ap=wonder('apple'),crown=F.scene.getObjectByName('landmarks '+ap.id).children.find(o=>o.name==='apple leaves');at(ap.x+1.8,ap.z+1.6);let swayed=0;out.goesToTheTree=step(8,()=>F.fox.doing==='apple');out.eatsTheApple=step(12,()=>{swayed=Math.max(swayed,Math.abs(crown.quaternion.w-1));return !F.fox.doing;});out.shakes=swayed>1e-5&&crown.quaternion.w===1;step(3);out.once=!F.fox.doing;
+   let high=0;tap(ap.x,ap.z,1.1);out.goesAgain=step(8,()=>F.fox.doing==='apple');step(12,()=>{high=Math.max(high,F.fox.high);return !F.fox.doing;});step(.6);out.climbs=high>.8&&F.fox.high<.1&&W.walkable(F.position.x,F.position.z);
    const r=wonder('ring');at(r.x,r.z+4);tap(r.x+Math.cos(1)*1.35,r.z+Math.sin(1)*1.35,.15);out.refuses=step(6,()=>F.fox.doing==='no');out.stillOne=F.fox.mushrooms===1;
    at(62,-84);out.bare=!F.fox.hat;F.walkTo(79,-93);out.dresses=step(8,()=>F.fox.doing==='dress');step(4);out.hat=F.fox.hat;F.walkTo(62,-84);out.undressed=step(20,()=>!F.fox.hat);
    const [sx,sz,yaw]=W.layout.SETT,hx=sx+Math.sin(yaw)*2.5,hz=sz+Math.cos(yaw)*2.5,enter=()=>{at(-50.5,-50.5);tap(hx,hz,.3);return step(8,()=>F.fox.inside);};
@@ -32,6 +36,6 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
    F.enter({x:2,z:-2});out.emptied=F.fox.mushrooms===0;out.regrown=!F.finds.some(q=>q.gone);
    return out;});
   console.log(JSON.stringify(s));for(const [k,v]of Object.entries(s))assert.equal(v,true,k);assert.deepEqual(errors,[]);
-  console.log('PASS mushrooms, berries, fire, toadstool, hat and mittens, the badger\'s den, the dive into the lodge, the raincoat, the hollow tree and a mushroom for a friend');
+  console.log('PASS mushrooms, berries, fire, the picnic table, honey at the stump, the apple tree, toadstool, hat and mittens, the badger\'s den, the dive into the lodge, the raincoat, the hollow tree and a mushroom for a friend');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exit(1);});

@@ -55,6 +55,8 @@ const TRICK = {   // [until u, mood] …
   sniff: [[.55, 'curious'], [1, 'happy']], lean: [[.45, 'curious'], [.75, 'surprised'], [1, 'friendly']], poke: [[.6, 'curious'], [.74, 'surprised'], [1, 'giggle']], lookup: [[.7, 'surprised'], [1, 'friendly']], shake: [[.85, 'effort'], [1, 'friendly']],
   munch: [[.18, 'curious'], [.85, 'chew'], [1, 'bliss']], warm: [[.15, 'friendly'], [1, 'bliss']], dress: [[.7, 'thinking'], [1, 'proud']], undress: [[1, 'friendly']], raincoat: [[.3, 'curious'], [.75, 'delighted'], [1, 'proud']], coatoff: [[.35, 'effort'], [1, 'friendly']], divein: [[.22, 'sly'], [1, 'delighted']], surface: [[.5, 'effort'], [1, 'surprised']], gather: [[.35, 'curious'], [.7, 'delighted'], [1, 'proud']],
   refuse: [[.35, 'curious'], [.8, 'disgust'], [1, 'sly']], slide: [[1, 'laugh']], give: [[1, 'friendly']], climb: [[1, 'effort']],
+  perch: [[1, 'delighted']], table: [[.1, 'happy'], [.17, 'curious'], [.42, 'bliss'], [.48, 'happy'], [.74, 'friendly'], [1, 'bliss']], honey: [[.1, 'delighted'], [.17, 'curious'], [.28, 'bliss'], [.34, 'curious'], [.48, 'bliss'], [.74, 'friendly'], [1, 'bliss']],
+  shaketree: [[1, 'effort']], bonk: [[.1, 'happy'], [.45, 'surprised'], [1, 'curious']], fetch: [[.6, 'curious'], [1, 'delighted']], pluck: [[.35, 'curious'], [1, 'delighted']], apple: [[.12, 'delighted'], [.9, 'chew'], [1, 'bliss']],
 };
 export function moodOf(state = {}) {
   if (state.mood && MOODS[state.mood]) return state.mood;
