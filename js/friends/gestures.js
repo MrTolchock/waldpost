@@ -37,7 +37,7 @@ export const GESTURES = {
 
   /* ---- as long as it lasts (the den and the branch): a wave, joy, a bite to eat ---- */
   waving: [1, (g, u, t) => { g.arm(1, -.25, 2.45 + sin(t * 12) * .4, 1); g.body.rotation.z -= .09; g.head.rotation.z += .13 + sin(t * 6) * .04; g.wag(13, .35); g.flap(12, 1); return 'happy'; }],
-  bite: [1, (g, u, t) => { const b = .5 + .5 * sin(t * 4.2); g.reach(1, 'mouth', .72 + .28 * b, .05 - .02 * b, -.05, .07); g.head.rotation.x += .08 + .1 * b + sin(t * 17) * .03; g.head.rotation.z += sin(t * 2.1) * .07; g.body.rotation.x += .04 * b; g.wag(9, .3); return 'chew'; }],
+  bite: [1, (g, u, t) => { const b = .5 + .5 * sin(t * 4.2); g.reach(1, 'mouth', .72 + .28 * b, .05 - .02 * b, -.015, .07); g.head.rotation.x += .08 + .1 * b + sin(t * 17) * .03; g.head.rotation.z += sin(t * 2.1) * .07; g.body.rotation.x += .04 * b; g.wag(9, .3); return 'chew'; }],
   joy: [1, (g, u, t) => { for (const i of [0, 1]) g.arm(i, -.3, 2.4 + sin(t * 13 + i * 2) * .22, 1); g.root.position.y += abs(sin(t * 6)) * .09; g.legs.forEach(l => { l.rotation.x -= .3 * abs(sin(t * 6)); }); g.head.rotation.x -= .12; g.head.rotation.z += sin(t * 6) * .12; g.wag(15, .45); g.flap(22, 1); return 'laugh'; }],
 
   /* ---- what goes on in a head ---- */
