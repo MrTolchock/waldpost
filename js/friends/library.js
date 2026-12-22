@@ -146,38 +146,43 @@ const games=[
 ];
 const hosts=Object.fromEntries(games.map(g=>[g.id,g.host]));
 function catalogue(){return games.map(g=>({...g}));}
+// The Rätsel for whoever plays now: the kindergarten child has her own selection (js/friends/kindergarten.js).
+const kindergarten=()=>FK.player?.young?.()?FK.kindergarten:null;
+function forPlayer(){const K=kindergarten();return catalogue().filter(g=>!K||K.has(g.id));}
 function portrait(id){const pic=FK.friendsArt.portrait(id);pic.classList.add('forest-portrait');return pic;}
   let permit=null;
+  // Which Rätsel comes next is remembered per player; the child keeps the original keys.
+  const own=key=>{const name=FK.player?.namespace?.();return 'friends.'+(name?name+'.':'')+key;};
   function canPlay(id){const m=FK.friends?.mail();return !!(permit&&permit.game===id&&m?.session?.id===permit.session&&m.index===permit.index&&FK.friends.canPuzzle(permit.host));}
   function visit(g){if(!g||!FK.friends?.canPuzzle(g.host))return false;const m=FK.friends.mail();permit={game:g.id,host:g.host,index:m.index,session:m.session.id};return launch(g,'friends');}
   function launch(g,returnTo=FK.current()==='forest-book'?'forest-book':'friends'){
     if(!g||!canPlay(g.id)){if(FK.screenExists?.('friends'))FK.go('friends');return false;}
     returnTo='friends';
     if(returnTo==='friends'){
-      const queue=FK.settings.get('friends.queue.'+g.host);
-      if(Array.isArray(queue))FK.settings.set('friends.queue.'+g.host,queue.filter(id=>id!==g.id));
-      FK.settings.set('friends.rotation.'+g.host,g.id);
-      FK.settings.set('friends.active.'+g.host,g.id);
-      FK.settings.set('friends.lastPuzzle',g.id);
+      const queue=FK.settings.get(own('queue.'+g.host));
+      if(Array.isArray(queue))FK.settings.set(own('queue.'+g.host),queue.filter(id=>id!==g.id));
+      FK.settings.set(own('rotation.'+g.host),g.id);
+      FK.settings.set(own('active.'+g.host),g.id);
+      FK.settings.set(own('lastPuzzle'),g.id);
     }
     FK.go(g.screen,{game:g.id,stage:1,lvl:1,level:1,returnTo});return true;
   }
   function pick(host){
-    const pool=catalogue().filter(g=>g.host===host&&(!FK.puzzleReview||FK.puzzleReview.ready(g.id))),active=FK.settings.get('friends.active.'+host);
+    const pool=forPlayer().filter(g=>g.host===host&&(!FK.puzzleReview||FK.puzzleReview.ready(g.id))),active=FK.settings.get(own('active.'+host));
     const unfinished=pool.find(g=>g.id===active&&FK.puzzleRounds.pending(g.id));
     if(unfinished)return unfinished;
     if(!pool.length)return null;
-    const saved=FK.settings.get('friends.queue.'+host),ids=new Set(pool.map(g=>g.id));
+    const saved=FK.settings.get(own('queue.'+host)),ids=new Set(pool.map(g=>g.id));
     let queue=Array.isArray(saved)?[...new Set(saved.filter(id=>ids.has(id)))]:[];
     if(!queue.length)queue=FK.shuffle(pool.map(g=>g.id));
-    const last=FK.settings.get('friends.rotation.'+host),kind=id=>FK.puzzleCatalogue?.iterations(id)[0]?.question.kind||FK.puzzleRounds.question(id,0,0).kind;
-    const previous=FK.settings.get('friends.lastPuzzle'),previousKind=previous&&games.some(g=>g.id===previous)?kind(previous):null;
+    const last=FK.settings.get(own('rotation.'+host)),kind=id=>FK.puzzleCatalogue?.iterations(id)[0]?.question.kind||FK.puzzleRounds.question(id,0,0).kind;
+    const previous=FK.settings.get(own('lastPuzzle')),previousKind=previous&&games.some(g=>g.id===previous)?kind(previous):null;
     // Prefer another interaction when this friend's remaining bag offers one.
     let next=queue.findIndex(id=>id!==last&&(!previousKind||kind(id)!==previousKind));
     if(next<0)next=queue.findIndex(id=>id!==last);if(next>0)queue.unshift(...queue.splice(next,1));
-    FK.settings.set('friends.queue.'+host,queue);
+    FK.settings.set(own('queue.'+host),queue);
     return pool.find(g=>g.id===queue[0]);
   }
-  function complete(host,game){if(!game||FK.settings.get('friends.active.'+host)===game)FK.settings.set('friends.active.'+host,null);}
-FK.friendsLibrary={active:false,hosts,portrait,catalogue,launch,visit,canPlay,pick,complete};
+  function complete(host,game){if(!game||FK.settings.get(own('active.'+host))===game)FK.settings.set(own('active.'+host),null);}
+FK.friendsLibrary={active:false,hosts,portrait,catalogue,launch,visit,canPlay,pick,complete,forPlayer};
 })();

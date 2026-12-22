@@ -27,12 +27,12 @@
     treasure:{M1:'Vier Dinge merken'},
     hide:{M1:'Drei Verstecke merken',M2:'Vier Verstecke merken',M3:'Fünf Verstecke merken'}
   };
-  const L=()=>FK.puzzleLevels;
+  const K=()=>FK.player?.young?.()&&FK.kindergarten||null,L=()=>K()||FK.puzzleLevels;
   /* What she can do in one Rätsel: the highest step she solves three times in four, the next step, and whether the
      Rätsel has nothing harder left. rating: her rating there (js/friends/puzzle-rating.js). played: the Stufen of which
      she has answered at least one Aufgabe; a step she has never met is «next», however high her rating. */
   function where(id,rating,played=null){
-    const steps=STEPS[id];if(!steps||!L()?.has(id))return null;
+    const steps={...STEPS[id],...K()?.STEPS[id]};if(!STEPS[id]||!L()?.has(id))return null;
     const levels=L().distribution(id).map(([l])=>l).filter(l=>steps[l]),at=rating-Math.log(3);
     let k=-1;levels.forEach((l,i)=>{if(L().step(l).rank<=at+0.25&&(!played||played.has(l)))k=i;});
     const step=l=>l?{level:l,text:steps[l],time:l.startsWith('M')?'':L().step(l).label}:null;
