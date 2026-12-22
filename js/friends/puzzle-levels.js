@@ -25,7 +25,7 @@
     'friends-beaver':['formen','Zwei verschiedene Dinge je Reihe: 1.1; drei: 1.2',q=>new Set(q.matrix).size<=2?'1.1':'1.2'],
     mirror:['formen','Drei Blätter spiegeln: 1.2; vier oder fünf: 1.3',q=>q.left.length<=3?'1.2':'1.3'],
     // Since 21 Dec 2026 the whole route is planned before the Reh walks, so the length of the plan sets the level.
-    robot:['formen','Plan bis 5 Schritte: 1.2; 6–7 Schritte: 1.3; 8 und mehr Schritte oder zuerst eine Eichel holen: 1.4',q=>{const n=FK.routes.shortest(q);return q.collect!==undefined||n>=8?'1.4':n<=5?'1.2':'1.3';}],
+    robot:['formen','Schritt für Schritt führen: 1.1; Plan bis 5 Schritte: 1.2; 6–7 Schritte: 1.3; 8 und mehr Schritte oder zuerst eine Eichel holen: 1.4',q=>{if(!q.plan)return '1.1';const n=FK.routes.shortest(q);return q.collect!==undefined||n>=8?'1.4':n<=5?'1.2':'1.3';}],
     bridge:['zahlen','Zwei Stämme, Lücke bis 10: 1.2; zwei Stämme, Lücke 11–15 (über den Zehner): 1.3; drei Stämme: 1.4',q=>q.count===3?'1.4':q.gap<=10?'1.2':'1.3'],
     'read-do':['lesen','Ein Ding: 1.2; mehrere gleiche Dinge mit Zahlwort: 1.3; zwei Aufträge in einem Satz: 1.4',q=>Object.values(q.goal).filter(g=>Object.keys(g).length).length>1?'1.4':Object.values(q.goal).some(g=>Object.values(g).some(n=>n>1))?'1.3':'1.2'],
     hide:['merken','Drei Eicheln in 9 Löchern: Merkstufe 1; vier in 9: Merkstufe 2; fünf in 12: Merkstufe 3',q=>'M'+(q.acorns.length-2)],

@@ -5,11 +5,17 @@ const FK=window.FK;
   // One shared button gesture for the whole app, including the world, books,
   // settings and popovers. Suppress only the compatibility click of that gesture.
   const presses=new Map(), consumed=new Set();
-  let compatibility=null,lastDown=null,inputMethod='unknown';
+  // A touch acts once, on pointerup. Its native click can arrive late, even after the next tap has begun (iOS on a
+  // busy page), so every touch keeps its own record until that click has come. [review comments, 22 Dec 2026]
+  let pending=[],acted=null,compatibility=null,lastDown=null,inputMethod='unknown';
+  const LATE=1500,SAME=700;
   const buttonAt=target=>target?.closest?.('button');
-  function suppressCompatibility(event){compatibility={id:event.pointerId,type:event.pointerType,x:event.clientX,y:event.clientY};}
+  function suppressCompatibility(event,button=null){
+    compatibility={id:event.pointerId,type:event.pointerType,x:event.clientX,y:event.clientY,button,at:performance.now()};
+    if(event.pointerType==='touch')pending.push(compatibility);
+  }
   document.addEventListener('pointerdown',event=>{
-    compatibility=null;consumed.delete(event.pointerId);lastDown=event;inputMethod=event.pointerType||'unknown';
+    const now=performance.now();compatibility=acted=null;pending=pending.filter(p=>now-p.at<LATE);consumed.delete(event.pointerId);lastDown=event;inputMethod=event.pointerType||'unknown';
     if(event.pointerType!=='touch')return;
     if(!event.isPrimary){presses.forEach(p=>p.moved=true);return;}
     presses.set(event.pointerId,{button:buttonAt(event.target),x:event.clientX,y:event.clientY,moved:false});
@@ -30,21 +36,29 @@ const FK=window.FK;
       FK.playLog?.issue(press.moved?'drag_or_scroll':!button.isConnected?'control_replaced':button.disabled?'disabled':'released_outside',button,event.pointerType);
       suppressCompatibility(event);return;
     }
-    suppressCompatibility(event);
+    suppressCompatibility(event,button);acted={button,at:performance.now()};
     button.click(); // detail=0: keyboard and programmatic activation stay native.
   });
   document.addEventListener('click',event=>{
-    if(!compatibility||event.detail===0)return;
-    // A busy render can delay this click. Match its gesture regardless of time;
-    // the next pointerdown clears the record, so fresh input is never blocked.
-    const samePointer=event.pointerId===compatibility.id;
-    const convertedTouch=compatibility.type==='touch'&&(event.pointerType==='touch'||event.sourceCapabilities?.firesTouchEvents||!event.pointerType);
-    const legacyMouse=!event.pointerType&&compatibility.type==='mouse';
-    if((samePointer||convertedTouch||legacyMouse)&&Math.hypot(event.clientX-compatibility.x,event.clientY-compatibility.y)<26){
-      compatibility=null;event.preventDefault();event.stopImmediatePropagation();
-    }
+    if(event.detail===0)return;
+    // Match the click to its own gesture, however late it comes. An earlier touch may only take back a button press:
+    // form controls and links live from their native click, so for them only the current gesture counts.
+    const button=buttonAt(event.target),matches=p=>{
+      const near=Math.hypot(event.clientX-p.x,event.clientY-p.y)<26;
+      const convertedTouch=p.type==='touch'&&(event.pointerType==='touch'||event.sourceCapabilities?.firesTouchEvents||!event.pointerType);
+      const legacyMouse=!event.pointerType&&p.type==='mouse';
+      return near&&(event.pointerId===p.id||convertedTouch||legacyMouse)||
+        !!button&&p.button===button&&performance.now()-p.at<SAME;
+    };
+    const records=button?[...pending,...(compatibility&&!pending.includes(compatibility)?[compatibility]:[])]:compatibility?[compatibility]:[];
+    const record=records.find(p=>event.pointerId===p.id&&matches(p))||records.find(matches);
+    // One gesture, one action: some browsers add a second native click without a new press.
+    const repeated=!record&&button&&acted?.button===button&&performance.now()-acted.at<SAME;
+    if(!record&&!repeated){if(button)acted={button,at:performance.now()};return;}
+    pending=pending.filter(p=>p!==record);if(compatibility===record)compatibility=null;
+    event.preventDefault();event.stopImmediatePropagation();
   },true);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){presses.clear();consumed.clear();compatibility=null;lastDown=null;}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){presses.clear();consumed.clear();compatibility=null;pending=[];acted=null;lastDown=null;}});
   function consumeGesture(event=lastDown){if(event)consumed.add(event.pointerId);}
   // Kept for existing activities; the document delegate already includes them.
   function bindTouch(root){return root;}

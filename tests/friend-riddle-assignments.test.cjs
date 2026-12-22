@@ -102,7 +102,7 @@ test('Fisch tasks count fish and the wayfinding prompt guides Reh to the forest'
   assert.equal(q.item,'fish-swim');
   assert.match(q.prompt,/Fische/);
  }
- for(const {question:q}of catalogue.iterations('robot'))assert.match(q.prompt,/^(Plane den Weg zum Wald\.|Hol die Eichel\. Dann geh zum Wald\.)$/);
+ for(const {question:q}of catalogue.iterations('robot'))assert.match(q.prompt,/^(Führe das Reh zum Wald\.|Plane den Weg zum Wald\.|Hol die Eichel\. Dann geh zum Wald\.)$/);
  assert.match(FK.puzzleRounds.question('robot',0,1).prompt,/zum Wald\.$/);
 });
 

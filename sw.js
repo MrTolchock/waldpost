@@ -3,7 +3,7 @@ const SCOPE=self.registration.scope;
 // The development copy lives inside the children's site (…/dev/). Each copy keeps its own cache, and the children's
 // worker leaves everything under dev/ alone: it neither answers those requests nor removes their cached files.
 const NESTED=new URL('dev/',SCOPE).href,DEV=/\/dev\/$/.test(new URL(SCOPE).pathname);
-const CACHE = 'farbtupf-v10.2-d10.2.16-waldpost'+(DEV?'-dev':'');
+const CACHE = 'farbtupf-v10.2-d10.2.17-waldpost'+(DEV?'-dev':'');
 const own=url=>url.startsWith(SCOPE)&&(DEV||!url.startsWith(NESTED));
 const INDEX=new URL('index.html',SCOPE).href;
 const ACTIVE_MARKER=new URL('.farbtupf-active-cache',SCOPE).href;
@@ -258,24 +258,24 @@ const HASHES = {
   './assets/interface/letter-paper.webp':'1890da11074d1871',
   './js/core/channel.js':'8c2e86dabf28876e',
   './js/core/player.js':'fb4cf61731c85a5d',
-  './js/friends/released.js':'9e5fa5f55800e064',
+  './js/friends/released.js':'8a883aeeaa3635e7',
   './js/friends/review-repository.js':'19890051cb8274f4',
   './js/ui/review-connection.js':'14224abb23c44634',
   './js/core/updates.js':'10f05398c7b077e1',
   './css/players.css':'60d41663bbb3afef',
   './css/typography.css':'63d3e2aec684ee76',
-  './js/friends/puzzle-rounds.js':'d3bab641d13378cc',
-  './js/friends/puzzle-implementation.js':'d886510f36963b68',
-  './js/friends/puzzle-catalogue.js':'45aa8e96e1dcdca2',
-  './js/friends/puzzle-levels.js':'6a3180f5f494c801',
+  './js/friends/puzzle-rounds.js':'66b288dc4595ba9b',
+  './js/friends/puzzle-implementation.js':'9ab04f36578e7e7e',
+  './js/friends/puzzle-catalogue.js':'7c7e692998297599',
+  './js/friends/puzzle-levels.js':'2c9abee441dafd68',
   './js/friends/kindergarten.js':'4c92e68a740f9d73',
   './js/friends/puzzle-rating.js':'b120ecc35066c457',
-  './js/friends/lernweg.js':'b38738bac289f8d1',
+  './js/friends/lernweg.js':'f5c39ab0ed0f948e',
   './js/friends/puzzle-review.js':'66bd74e43c90eafe',
-  './js/screens/puzzle-review.js':'6429dde8d1fa81e1',
+  './js/screens/puzzle-review.js':'ebdc280bcdd2cbf6',
   './js/screens/puzzle-gallery.js':'6d85d1b5e43ae520',
   './css/puzzle-review.css':'68a5400809e91605',
-  './js/screens/puzzle.js':'ca74d43b7a032e36',
+  './js/screens/puzzle.js':'855af467a114c2f4',
   './css/puzzle-rounds.css':'8b64b46b85c0a59e',
   './assets/waldatelier/puzzle-vocabulary.webp':'f60a27e0c270e405',
   './assets/waldatelier/puzzle-flowers.webp':'78baf1dcf9409af9',
@@ -435,7 +435,7 @@ const HASHES = {
   './assets/waldatelier/discovery.webp':'41b72e4e03b70976',
   './assets/waldatelier/people.webp':'f718a68c558c538d',
   './assets/waldatelier/alphabet.webp':'0d6613bbf5c54cbc',
-  './js/core/util.js':'327fc7c6485df0ac',
+  './js/core/util.js':'f8828e4e90776628',
   './js/core/store.js':'3b34e0a8b53de9e6',
   './js/core/sound.js':'9285b43ed456a155',
   './js/learn/glyphs.js':'ab725f1136abe9b5',
@@ -452,7 +452,7 @@ const HASHES = {
   './icons/icon-512.png':'d025959eea9a1d2b',
   './icons/icon-maskable-512.png':'31d9fc47f5be2240',
   './icons/apple-touch-icon.png':'ff16c4143eed30f2',
-  './js/ui/gestures.js':'be2b60e5a47fe08b',
+  './js/ui/gestures.js':'175c2afdce6abc91',
   './js/scene/materials.js':'2089e1466e993c9e',
   './assets/forest-friends/character-portraits.webp':'de4f63ab4d88b2d8',
 };

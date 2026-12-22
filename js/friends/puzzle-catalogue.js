@@ -14,7 +14,7 @@
     rocket:['MA.1.A.4.b','Mengen ergänzen','Gesamtmenge 5–10; besetzte und freie Plätze','Gesamtmenge 5–20; höchstens 9 fehlen'],
     picnic:['MA.1.A.4.a (Übung)','Eins zu eins gerecht verteilen','2–4 Freunde; 1–10 Beeren je Freund; insgesamt höchstens 20'],
     syllable:['D.1.A.1.b','Wörter in Silben zerlegen','1–5 Silben; vertraute Bildwörter'],
-    robot:['MA.2.A.1.c (Unterstützung)','Einen Weg im Raum vorausplanen','4 × 4; der ganze Weg wird zuerst mit Pfeilen geplant, dann läuft das Reh; Felsen erzwingen einen Umweg; bei Eichel-Aufgaben zuerst die Eichel holen'],
+    robot:['MA.2.A.1.c (Unterstützung)','Einen Weg im Raum vorausplanen','4 × 4; der ganze Weg wird zuerst mit Pfeilen geplant, dann läuft das Reh; Felsen erzwingen einen Umweg; bei Eichel-Aufgaben zuerst die Eichel holen','4 × 4; Felsen erzwingen einen Umweg. Leicht: jeder Pfeil ist sofort ein Schritt. Danach: den ganzen Weg zuerst planen, dann läuft das Reh; bei Eichel-Aufgaben zuerst die Eichel holen'],
     treasure:['Optionale Gedächtnisübung','Gegenstände wiedererkennen','Vier Dinge, eines fehlt; kein Zeitlimit'],
     neighbours:['MA.1.A.2.a/b','Zahlennachbarn bestimmen','Mitte 1–18; Mengenrahmen bis 20; ein Nachbar kann vorgegeben sein','Zahlen bis 100; ein Nachbar kann vorgegeben sein'],
     compare:['MA.1.A.1.a (Übung)','Mengen vergleichen','1–10 Fische; mehr oder gleich viele','1–20 Fische; mehr oder gleich viele'],
@@ -241,15 +241,17 @@
     [4,11,[5,10]],[13,2,[1,6]]
   ];
   // Keep the stable IDs «set-pair»; the five × six grid of IDs now names 30 individually authored routes.
-  // 21 Dec 2026 (owner): plan first, then Los! The child lays out the whole route as arrow cards, then the Reh walks it.
-  routes.forEach(([start,goal,obstacles],n)=>{const i=Math.floor(n/6),j=n%6;add('robot',i+'-'+j,'Weg '+(i+1)+' / '+(j+1),{kind:'robot',mode:'route',prompt:'Plane den Weg zum Wald.',size:4,start,goal,obstacles});});
+  // 22 Dec 2026 (owner): these 30 lead the Reh one step per arrow, as before 21 Dec. They are the easy way in; the
+  // Aufgaben with plan:true (21 Dec, owner) lay out the whole route first and then walk it.
+  routes.forEach(([start,goal,obstacles],n)=>{const i=Math.floor(n/6),j=n%6;add('robot',i+'-'+j,'Weg '+(i+1)+' / '+(j+1),{kind:'robot',mode:'route',prompt:'Führe das Reh zum Wald.',size:4,start,goal,obstacles});});
+  routes.forEach(([start,goal,obstacles],n)=>add('robot','plan-'+n,'Weg planen '+(n+1),{kind:'robot',mode:'route',plan:true,prompt:'Plane den Weg zum Wald.',size:4,start,goal,obstacles}));
   // Short first plans: one or two rocks, four or five steps.
   [[5,7,[6,15]],[13,1,[9]],[3,15,[9,11]],[6,14,[5,10]],[4,6,[5,8]],[6,13,[5,10]],[12,14,[13]],[0,2,[1]]]
-    .forEach(([start,goal,obstacles],n)=>add('robot','kurz-'+n,'Kurzer Weg '+(n+1),{kind:'robot',mode:'route',prompt:'Plane den Weg zum Wald.',size:4,start,goal,obstacles}));
+    .forEach(([start,goal,obstacles],n)=>add('robot','kurz-'+n,'Kurzer Weg '+(n+1),{kind:'robot',mode:'route',plan:true,prompt:'Plane den Weg zum Wald.',size:4,start,goal,obstacles}));
   // Pick something up on the way: first the acorn, then the forest. Every acorn lies off the shortest way (two or more extra steps).
   [[14,1,[4,6,15],3],[3,0,[1,8,10],11],[4,14,[0,9,15],3],[14,4,[2,5,12],0],[8,2,[5,6,10],3],[2,11,[3,4,6],15],[4,11,[7,9],13],[1,15,[6,8,10],0],
    [14,2,[7,9,15],4],[8,15,[2,4,12],7],[1,12,[3,13,15],6],[0,3,[4,11,13],9],[8,7,[0,10],14],[8,1,[0,6,13],14],[7,8,[1,9,12],2],[2,12,[0,7,14],3]]
-    .forEach(([start,goal,obstacles,collect],n)=>add('robot','eichel-'+n,'Eichel-Weg '+(n+1),{kind:'robot',mode:'route',prompt:'Hol die Eichel. Dann geh zum Wald.',size:4,start,goal,obstacles,collect}));
+    .forEach(([start,goal,obstacles,collect],n)=>add('robot','eichel-'+n,'Eichel-Weg '+(n+1),{kind:'robot',mode:'route',plan:true,prompt:'Hol die Eichel. Dann geh zum Wald.',size:4,start,goal,obstacles,collect}));
   // ── 21 Dec 2026 (owner's picks from the ideas board): Rätsel where the child acts and the forest answers. ──
   // Verstecke wiederfinden (Eichhörnchen): acorns lie in 9 (3 × 3) or 12 (4 × 3) holes; the child covers them with moss,
   // then finds them again. [holes, acorn holes]

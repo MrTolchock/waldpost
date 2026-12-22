@@ -5,15 +5,17 @@
    Three Rätsel are new (hide, read-do, bridge) and start unreviewed; Muster fortsetzen gains 32 building
    Aufgaben at higher Stufen, and its 30 earlier Aufgaben keep their decisions.
    Entwicklung 10.2.3 (owner picks M1–M6): harder maths Aufgaben are added to Mengen addieren, abziehen, ergänzen,
-   vergleichen and Zahlennachbarn (numbers to 20 and to 100). Their earlier Aufgaben keep their decisions. */
+   vergleichen and Zahlennachbarn (numbers to 20 and to 100). Their earlier Aufgaben keep their decisions.
+   Entwicklung 10.2.17 (owner, 22 Dec 2026): the 30 step-by-step Reh Aufgaben return under their own IDs, exactly as in 10.2,
+   and keep the decisions of that release; planning the same boards is robot/plan-0 … plan-29. */
 'use strict';
 const home=key=>key.split('/')[0],puzzles=new Set(['robot']),maths=new Set(['add','subtract','rocket','compare','neighbours']);
 // 10.2.3: numbers above ten in these Rätsel are the harder maths Aufgaben.
 const harder=key=>{const [id,rest]=key.split('/'),n=(rest||'').split('-').map(Number);
  if(id==='add')return n[0]+n[1]>10;if(id==='subtract'||id==='compare')return Math.max(n[0],n[1])>10;if(id==='rocket')return n[0]>10;if(id==='neighbours')return n[0]>18;return false;};
 // Muster fortsetzen as a whole reopens for its new Aufgaben; its earlier Aufgaben keep their decisions.
-module.exports={changed:key=>puzzles.has(home(key)),puzzles,puzzleChanged:id=>puzzles.has(id)||id==='friends-ibex'||maths.has(id),
+module.exports={changed:key=>puzzles.has(home(key))&&!/^robot\/\d-\d$/.test(key),puzzles,puzzleChanged:id=>puzzles.has(id)||id==='friends-ibex'||maths.has(id),
  added:new Set(['hide','read-do','bridge']),
  // Reh's new short and acorn boards and the building Aufgaben of Muster fortsetzen had no decisions before; earlier releases are compared without them.
- newItem:key=>/^robot\/(kurz|eichel)-|^friends-ibex\/bauen-/.test(key)||harder(key)};
+ newItem:key=>/^robot\/(kurz|eichel|plan)-|^friends-ibex\/bauen-/.test(key)||harder(key)};
 module.exports.iterations=(C,id)=>C.iterations(id).filter(it=>!module.exports.newItem(it.id));
