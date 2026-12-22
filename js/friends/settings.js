@@ -66,18 +66,24 @@
       const showLog=()=>{const log=s.logStatus;logStatus.textContent=(log.enabled?'':who==='guest'?'Gast: es wird kein Spielprotokoll geführt. ':'Entwicklung: Spielprotokoll pausiert. ')+(log.error||(log.events+' Ereignisse auf diesem Gerät.'+(log.droppedPuzzleEvents?' Ältere Rätseldaten wurden gekürzt.':log.droppedWorldEvents||log.summarizedMovementEvents?' Ältere Wege im Wald wurden zusammengefasst.':log.truncated?' Einträge älter als 45 Tage wurden entfernt.':'')));};
       const records=h('section',{class:'setting-card ff-data-settings'},heading('Spielprotokoll'),h('p',{text:'Aufgaben, Antworten, Versuche, aktive Bearbeitungszeiten und Wege helfen, Ablauf und Schwierigkeit zu verbessern. Das Protokoll bleibt auf diesem Gerät. Keine Namen, Bilder, Tonaufnahmen oder automatischen Uploads.'}),
         logStatus,h('p',{class:'ff-setting-note',text:'Der JSON-Export enthält Aufgabenbeschreibungen und Zusammenfassungen für eine KI-Auswertung. Aufbewahrung: bis zu 45 Tage. Wird der Speicher knapp, werden zuerst ältere Wege im Wald zusammengefasst und gekürzt; Rätseldaten werden zuletzt gekürzt.'}),h('div',{class:'setting-buttons'},
-        FK.ui.btn({label:'Protokoll für KI exportieren',onClick:()=>{download('waldpost-spielprotokoll-'+new Date().toISOString().slice(0,10)+'.json',s.exportLog());showLog();}}),
+        FK.ui.btn({label:'Protokoll für KI exportieren',onClick:()=>{download('waldpost-spielprotokoll-'+(who==='child2'?'kindergarten-':'')+new Date().toISOString().slice(0,10)+'.json',s.exportLog());showLog();}}),
         FK.ui.btn({label:'Protokoll löschen',onClick:async()=>{if(await FK.ui.confirm('Lokales Spielprotokoll löschen?','Protokoll löschen','Behalten',{danger:true})){s.clearLog();showLog();}}})),
         h('p',{class:'ff-setting-note',text:"Das Löschen betrifft nur das Protokoll. Briefreise, Aufgaben, Einstellungen und Rätsel-Freigaben bleiben erhalten."}));showLog();
       // Who is playing (js/core/player.js): the child's name for the start screen, a fresh guest game, back to «Wer spielt?».
-      const players=h('section',{class:'setting-card ff-player-settings'},heading('Spieler',who==='guest'?'Gerade spielt ein Gast: eigener Spielstand, kein Spielprotokoll.':who==='dev'?'Gerade ist die Entwicklung offen: Rätsel-Prüfung, eigener Spielstand, kein Spielprotokoll.':'Gerade spielt '+(P?.name()||'das Kind')+'.'));
+      const players=h('section',{class:'setting-card ff-player-settings'},heading('Spieler',who==='guest'?'Gerade spielt ein Gast: eigener Spielstand, kein Spielprotokoll.':who==='dev'?'Gerade ist die Entwicklung offen: Rätsel-Prüfung, eigener Spielstand, kein Spielprotokoll.':who==='child2'?'Gerade spielt '+(P.name('child2')||'das Kindergartenkind')+': eigener Spielstand, eigenes Spielprotokoll und Rätsel ohne Lesen.':'Gerade spielt '+(P?.name()||'das Kind')+'.'));
       if(P&&!FK.DEV_SITE){
-        const name=h('input',{type:'text',class:'ff-player-name',maxlength:24,autocomplete:'off',autocapitalize:'words',spellcheck:'false',value:P.name(),placeholder:'Kind'}),nameStatus=h('p',{class:'ff-setting-note',role:'status','aria-live':'polite'});
-        name.addEventListener('change',()=>{nameStatus.textContent=P.setName(name.value)?'Gespeichert: «'+P.label()+'» auf dem Startbildschirm.':'Der Name konnte nicht gespeichert werden.';name.value=P.name();});
-        players.append(h('label',{class:'ff-letter-range ff-player-name-field'},h('span',{text:'Name des Kindes auf dem Startbildschirm'}),name),h('p',{class:'ff-setting-note',text:'Der Name bleibt nur auf diesem Gerät.'}),nameStatus);
+        const nameStatus=h('p',{class:'ff-setting-note',role:'status','aria-live':'polite'});
+        const nameField=(id,label,placeholder)=>{
+          const name=h('input',{type:'text',class:'ff-player-name','data-player-name':id,maxlength:24,autocomplete:'off',autocapitalize:'words',spellcheck:'false',value:P.name(id),placeholder});
+          name.addEventListener('change',()=>{nameStatus.textContent=P.setName(name.value,id)?'Gespeichert: «'+P.label(id)+'» auf dem Startbildschirm.':'Der Name konnte nicht gespeichert werden.';name.value=P.name(id);});
+          return h('label',{class:'ff-letter-range ff-player-name-field'},h('span',{text:label}),name);
+        };
+        players.append(nameField('child','Name des Kindes auf dem Startbildschirm','Kind'),nameField('child2','Name des Kindergartenkindes auf dem Startbildschirm','Kind 2'),h('p',{class:'ff-setting-note',text:'Die Namen bleiben nur auf diesem Gerät. Das Kindergartenkind bekommt nur leichte Rätsel, die ohne Lesen gehen, und einen eigenen Spielstand.'}),nameStatus);
       }
       const playerButtons=h('div',{class:'setting-buttons'});
       if(who==='guest')playerButtons.append(FK.ui.btn({label:'Gast neu starten',onClick:async()=>{if(await FK.ui.confirm('Das Spiel des Gastes neu beginnen?','Neu starten','Behalten',{danger:true})){FK.friends?.flushLog?.();P.resetGuest();location.reload();}}}));
+      // The development copy has no player cards: an adult tries the kindergarten game here, with its own development save.
+      if(P&&FK.DEV_SITE)playerButtons.append(FK.ui.btn({label:P.young()?'Zurück zu allen Rätseln':'Als Kindergartenkind ausprobieren',onClick:()=>{FK.friends?.flushLog?.();P.tryYoung(!P.young());}}));
       if(P)playerButtons.append(FK.ui.btn({label:'Spieler wechseln',onClick:()=>P.change()}));
       players.append(playerButtons);
       updateButton=FK.ui.btn({label:'Nach Updates suchen',onClick:()=>FK.updates.check()});

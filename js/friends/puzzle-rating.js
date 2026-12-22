@@ -63,13 +63,15 @@
   const api={create,blank,P,GUESS_MS,TARGETS,SURE,EXHAUSTED};
   if(typeof module!=='undefined'){module.exports=api;return;}
   const FK=root.FK;
-  const key='farbtupf.ratings.'+(FK.DEV_SITE===true||new URLSearchParams(location.search).get('dev')==='1'?'development.':FK.player?.guest()?'guest.':'')+'v1';
+  const key='farbtupf.ratings.'+(FK.player?.young?.()?FK.player.namespace()+'.':FK.DEV_SITE===true||new URLSearchParams(location.search).get('dev')==='1'?'development.':FK.player?.guest()?'guest.':'')+'v1';
   let saved=null;try{saved=JSON.parse(localStorage.getItem(key));}catch{}
-  const L=()=>FK.puzzleLevels,C=()=>FK.puzzleCatalogue;
+  // The kindergarten child has her own Stufen and Aufgaben (js/friends/kindergarten.js) on the same scale.
+  const K=()=>FK.player?.young?.()&&FK.kindergarten||null;
+  const L=()=>K()||FK.puzzleLevels,C=()=>FK.puzzleCatalogue;
   const rank=(id,item)=>{const l=L().level(id,item);return L().step(l).rank;};
   const engine=create(saved,{rank,subject:id=>L()?.subject(id)||id});
   const store=()=>{try{localStorage.setItem(key,JSON.stringify(engine.state));}catch{}};
-  const items=id=>C()?.iterations(id)||[];
+  const items=id=>K()?.items(id)||C()?.iterations(id)||[];
   const find=(id,itemId)=>L()?.has(id)?items(id).find(it=>it.id===itemId):null;
   function seed(){if(engine.state.seeded)return;try{const data=FK.friends?.exportLog?.();if(!data)return;engine.replay(data.events,find);store();}catch{}}
   // A Stufe label for a rating: the hardest Stufe at which she solves three in four.

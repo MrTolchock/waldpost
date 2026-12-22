@@ -142,18 +142,20 @@
     throw new Error('Unknown woodland puzzle: '+id);
   }
   // Separate from historical save keys and the transactional FriendsState records.
-  const key='farbtupf.puzzles.'+(FK.DEV_SITE===true||new URLSearchParams(location.search).get('dev')==='1'?'development.':FK.player?.guest()?'guest.':'')+'v1';
+  const key='farbtupf.puzzles.'+(FK.player?.young?.()?FK.player.namespace()+'.':FK.DEV_SITE===true||new URLSearchParams(location.search).get('dev')==='1'?'development.':FK.player?.guest()?'guest.':'')+'v1';
   let sessions={},previous={},legacy={},growth={},missed={};try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&saved.version===1){sessions=saved.sessions||{};previous=saved.previous||{};legacy=saved.legacy||{};growth=saved.growth||{};missed=saved.missed||{};}}catch{}
   const store=()=>localStorage.setItem(key,JSON.stringify({version:1,sessions,previous,legacy,growth,missed}));
   const valid=(s,id)=>s&&s.id===id&&Number.isInteger(s.seed)&&s.seed>=0&&s.seed<=0xffffffff&&Number.isInteger(s.round)&&s.round>=0&&s.round<=5&&typeof s.solved==='boolean'&&s.work&&typeof s.work==='object'&&!Array.isArray(s.work);
   function save(session){if(session.review||session.gallery||!valid(session,session.id)||!instructions[session.id])return false;grow(session);sessions[session.id]=JSON.parse(JSON.stringify(session));try{store();}catch{FK.friends?.record('storage_error',{scope:'puzzle_round',puzzleId:session.id});return false;}return true;}
+  // The kindergarten child's rounds use only her Aufgaben (js/friends/kindergarten.js).
+  const young=()=>FK.player?.young?.()&&FK.kindergarten||null;
   function start(id){
     const old=sessions[id],catalogue=FK.puzzleCatalogue;
     if(valid(old,id)&&(!catalogue||old.questions&&catalogue.acceptsRevision(id,null,old.catalogueRevision)&&catalogue.matchesSession(old)))return JSON.parse(JSON.stringify(old));
     // Keep earlier snapshots verbatim; changed content starts a separately reviewed round.
     if(old)legacy[id]=JSON.parse(JSON.stringify(old));
     const session={id,seed:Math.floor(Math.random()*0x100000000),round:0,solved:false,work:{}};
-    if(catalogue){const items=catalogue.select(id,session.seed,previous[id]||[]);session.questions=items.map(i=>i.question);session.iterationIds=items.map(i=>i.id);session.catalogueRevision=catalogue.puzzleRevision(id);try{begin(session);}catch{}}
+    if(catalogue){const items=(young()||catalogue).select(id,session.seed,previous[id]||[]);session.questions=items.map(i=>i.question);session.iterationIds=items.map(i=>i.id);session.catalogueRevision=catalogue.puzzleRevision(id);try{begin(session);}catch{}}
     save(session);return session;
   }
   function current(session){return session.questions?JSON.parse(JSON.stringify(session.questions[session.round])):question(session.id,session.round,session.seed);}
@@ -172,7 +174,7 @@
     const C=FK.puzzleCatalogue,R=FK.puzzleRating,id=session.id;
     if((session.kept||[]).includes(index))return;   // a guessed Aufgabe that came back stays where it was put
     const used=new Set(session.iterationIds.filter((_,k)=>k!==index)),recent=new Set(previous[id]||[]);
-    const open=C.iterations(id).filter(it=>!used.has(it.id));
+    const open=(young()?.items(id)||C.iterations(id)).filter(it=>!used.has(it.id));
     const chosenItem=R.choose(id,open,R.target(id,index),rng((session.seed+Math.imul(index+7,2654435761))>>>0),recent);
     if(!chosenItem)return;
     const [chosen]=C.prepare([chosenItem],(session.seed^(index*40503))>>>0);

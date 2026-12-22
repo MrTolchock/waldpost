@@ -25,6 +25,7 @@ node tests/review-seen-browser.cjs   # an answered review task is approved even 
 node tests/play-log-browser.cjs
 node tests/review-categories-browser.cjs   # Rätsel-Prüfung: categories, steps side by side, no Stufe numbers
 node tests/release-channel-browser.cjs   # children's version: released Rätsel only, no review, no GitHub traffic
+node tests/kindergarten-browser.cjs   # second child: name, own save and play log, only her Rätsel, the older child's save untouched
 node tests/puzzle-review-browser.cjs
 node tests/review-sync-browser.cjs
 node tests/review-comments-browser.cjs   # comment X controls, historical duplicates, offline outbox, other devices and unchanged decisions
