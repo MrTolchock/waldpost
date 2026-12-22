@@ -51,7 +51,7 @@ function rigOf(group) {
 
 /* Merge the meshes of one class into a skinned geometry in model space (bind pose). */
 function mergeClass(items, bones, gloss) {
-  const pos = [], nor = [], col = [], uv = [], ji = [], idx = []; let base = 0;
+  const pos = [], nor = [], col = [], hair = [], uv = [], ji = [], idx = []; let base = 0;
   const m = new THREE.Matrix4(), nm = new THREE.Matrix3(), v = new THREE.Vector3(), n = new THREE.Vector3();
   for (const {mesh, bone} of items) {
     const g = mesh.geometry, p = g.attributes.position, nr = g.attributes.normal, c = g.attributes.color, u = g.attributes.uv, k = bones.indexOf(bone);
@@ -61,13 +61,14 @@ function mergeClass(items, bones, gloss) {
       v.fromBufferAttribute(p, i).applyMatrix4(m); pos.push(v.x, v.y, v.z);
       n.fromBufferAttribute(nr, i).applyMatrix3(nm).normalize(); nor.push(n.x, n.y, n.z);
       if (c && !gloss) col.push(c.getX(i) * color.r, c.getY(i) * color.g, c.getZ(i) * color.b); else if (eye) col.push(1, 1, 1); else col.push(color.r, color.g, color.b);
+      if (!gloss) hair.push(g.attributes.hair ? g.attributes.hair.getX(i) : 0);
       if (gloss) uv.push(eye && u ? u.getX(i) * .5 : .75, eye && u ? u.getY(i) : .5);
       ji.push(k, 0, 0, 0);
     }
     if (g.index) for (const q of g.index.array) idx.push(base + q); else for (let i = 0; i < p.count; i++) idx.push(base + i);
     base += p.count;
   }
-  return {pos: new Float32Array(pos), nor: new Float32Array(nor), col: new Float32Array(col), uv: gloss ? new Float32Array(uv) : null, ji: new Uint16Array(ji), idx: new Uint32Array(idx)};
+  return {pos: new Float32Array(pos), nor: new Float32Array(nor), col: new Float32Array(col), hair: gloss ? null : new Float32Array(hair), uv: gloss ? new Float32Array(uv) : null, ji: new Uint16Array(ji), idx: new Uint32Array(idx)};
 }
 /* Simplify to a triangle budget, keeping colour regions, then drop unused vertices. */
 function simplify(d, triangles, error) {
@@ -79,11 +80,25 @@ function simplify(d, triangles, error) {
   idx = new Uint32Array(idx);
   const [remap, count] = MeshoptSimplifier.compactMesh(idx);
   const pick = (src, size) => { if (!src) return null; const out = new src.constructor(count * size); for (let i = 0; i < remap.length; i++) if (remap[i] !== 0xffffffff) for (let k = 0; k < size; k++) out[remap[i] * size + k] = src[i * size + k]; return out; };
-  return {pos: pick(d.pos, 3), nor: pick(d.nor, 3), col: pick(d.col, 3), uv: pick(d.uv, 2), ji: pick(d.ji, 4), idx};
+  return {pos: pick(d.pos, 3), nor: pick(d.nor, 3), col: pick(d.col, 3), hair: pick(d.hair, 1), uv: pick(d.uv, 2), ji: pick(d.ji, 4), idx};
 }
+/* Soft shade where parts meet (under the chin, between arm and belly, in the ear): how much of the space above each
+   point is filled by the character itself, at rest. */
+function shade(d, group) {
+  const parts = []; group.updateMatrixWorld(true); group.traverse(o => { if (o.userData.f) parts.push({f: o.userData.f, m: o.matrixWorld.clone().invert(), limb: /^(arm|wing|tail)$/.test(o.name) ? .55 : 1}); });
+  const v = new THREE.Vector3();
+  for (let i = 0; i < d.pos.length; i += 3) {
+    let dark = 0;
+    for (const [h, w] of [[.018, .3], [.05, .4], [.11, .3]]) { let near = h; for (const {f, m, limb} of parts) { v.set(d.pos[i] + d.nor[i] * h, d.pos[i + 1] + d.nor[i + 1] * h, d.pos[i + 2] + d.nor[i + 2] * h).applyMatrix4(m); const out = f([v.x, v.y, v.z]); near = Math.min(near, h - (h - Math.max(0, out)) * limb); } dark += w * (1 - near / h); }
+    dark = Math.min(1, dark * 1.15); for (const [k, keep] of [[0, .5], [1, .4], [2, .36]]) d.col[i + k] *= 1 - dark * (1 - keep);
+  }
+}
+function join(a, b) { const n = a.pos.length / 3; for (const k of ['pos', 'nor', 'col', 'uv', 'ji']) { const both = new a[k].constructor(a[k].length + b[k].length); both.set(a[k]); both.set(b[k], a[k].length); a[k] = both; } const idx = new Uint32Array(a.idx.length + b.idx.length); idx.set(a.idx); b.idx.forEach((q, i) => { idx[a.idx.length + i] = q + n; }); a.idx = idx; }
 function skinned(d, material, name, skeleton) {
   const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(d.pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(d.nor, 3)); g.setAttribute('color', new THREE.BufferAttribute(d.col, 3));
+  g.setAttribute('position', new THREE.BufferAttribute(d.pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(d.nor, 3)); 
+  if (d.hair) { const c = new Float32Array(d.hair.length * 4); for (let i = 0; i < d.hair.length; i++) c.set([d.col[i * 3], d.col[i * 3 + 1], d.col[i * 3 + 2], d.hair[i]], i * 4); g.setAttribute('color', new THREE.BufferAttribute(c, 4)); }   // alpha: how long the hair is
+  else g.setAttribute('color', new THREE.BufferAttribute(d.col, 3));
   if (d.uv) g.setAttribute('uv', new THREE.BufferAttribute(d.uv, 2));
   g.setAttribute('skinIndex', new THREE.BufferAttribute(d.ji, 4)); const w = new Float32Array(d.ji.length); for (let i = 0; i < w.length; i += 4) w[i] = 1; g.setAttribute('skinWeight', new THREE.BufferAttribute(w, 4));
   g.setIndex(new THREE.BufferAttribute(d.idx.length / 3 > 65535 ? d.idx : new Uint16Array(d.idx), 1));
@@ -101,12 +116,14 @@ export async function bake(id) {
   for (const [lod, budget, d] of [[0, lod0, detail], [1, lod1, detail * .55]]) {
     const c = plush[builder]({detail: d}), {bones, meshes} = rigOf(c.group);
     if (!skeleton) { rootBone = bones[0]; model.add(rootBone); model.updateMatrixWorld(true); skeleton = new THREE.Skeleton(bones); }
-    const glossItems = meshes.filter(({mesh}) => mesh.material.roughness < .5), furItems = meshes.filter(({mesh}) => mesh.material.roughness >= .5);
+    const fine = meshes.filter(({mesh}) => mesh.userData.fine), glossItems = meshes.filter(({mesh}) => mesh.material.roughness < .5 && !mesh.userData.fine), furItems = meshes.filter(({mesh}) => mesh.material.roughness >= .5);
     // both levels bind to the first level's bones (same joints, same rest pose)
     const remapBones = items => items.map(({mesh, bone}) => ({mesh, bone: skeleton.bones.find(b => b.name === bone.name)}));
     const gData = mergeClass(remapBones(glossItems), skeleton.bones, true), fData = mergeClass(remapBones(furItems), skeleton.bones, false);
     const gBudget = Math.min(gData.idx.length / 3, lod ? 500 : 2600), fBudget = budget - gBudget;
     const gs = simplify(gData, gBudget, lod ? .03 : .004), fs = simplify(fData, fBudget, lod ? .05 : .006);
+    if (!lod && fine.length) join(gs, mergeClass(remapBones(fine), skeleton.bones, true));   // whiskers: near only, as they are
+    shade(fs, c.group);
     model.add(skinned(fs, fur, 'fur_lod' + lod, skeleton), skinned(gs, gloss, 'gloss_lod' + lod, skeleton));
     report['lod' + lod] = {fur: fs.idx.length / 3, gloss: gs.idx.length / 3, source: (fData.idx.length + gData.idx.length) / 3};
   }

@@ -195,7 +195,7 @@ export function createFace(id, {bones, meshes, eyes}) {
   }
   update(0);
   const bind = sh => { for (const k in uniforms) sh.uniforms[k] = uniforms[k]; };
-  return {uniforms, update, spots, paw, get now() { return now; },
+  return {uniforms, update, spots, paw, at, frame: local, get now() { return now; },
     fur(sh) { bind(sh); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>' + FUR_VERTEX).replace('#include <begin_vertex>', '#include <begin_vertex>' + FUR_MOVE);
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>' + FUR_FRAGMENT).replace('#include <normal_fragment_begin>', 'fcPaint(diffuseColor.rgb);\n#include <normal_fragment_begin>'); },
     gloss(sh) { bind(sh); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform vec4 fcQ;varying vec4 vFc;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvFc=vec4(position*fcQ.w+fcQ.xyz,1.);');

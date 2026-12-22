@@ -43,7 +43,7 @@ export function createPaintedWorld(canvas,{position,onPosition,onNear,onAction,o
   const denH=heightAt(ground(denSpot.u,denSpot.v),denFrac),sleepH=heightAt(ground(bedSpot.u,bedSpot.v),.22);
   // The den's 3D fox, lit like the painting (warm daylight from the door, soft fill from the window).
   scene.add(new THREE.HemisphereLight('#ffe6c4','#7a4a2c',1.3));{const key=new THREE.DirectionalLight('#ffd49a',2.3);key.position.set(40,60,30);scene.add(key);const rim=new THREE.DirectionalLight('#ffb98a',.7);rim.position.set(-40,30,10);scene.add(rim);}
-  const foxRig=characters.fox(denH),fox=foxRig.group,foxPos=new THREE.Vector3();scene.add(fox);
+  const foxRig=characters.fox(denH);if(software)foxRig.ready.then(()=>foxRig.lod(0,0));const fox=foxRig.group,foxPos=new THREE.Vector3();scene.add(fox);
   // The den fox gets its own copies of the shared fur materials: a material drawn by both the den
   // (no shadows) and the forest (shadows) on one renderer left the forest fox undrawn.
   fox.traverse(o=>{if(!o.isMesh)return;const m=o.material.clone();m.onBeforeCompile=o.material.onBeforeCompile;if(Object.prototype.hasOwnProperty.call(o.material,'customProgramCacheKey'))m.customProgramCacheKey=o.material.customProgramCacheKey;o.material=m;});
@@ -115,7 +115,7 @@ export function createPaintedWorld(canvas,{position,onPosition,onNear,onAction,o
     fox.updateMatrixWorld(true);const points=[];
     fox.traverse(o=>{if(!o.isMesh||!o.visible)return;for(let parent=o.parent;parent&&parent!==fox;parent=parent.parent)if(!parent.visible)return;
       // skinned plush parts are measured in their posed shape, not the bind pose
-      let b;if(o.isSkinnedMesh){o.skeleton.update();o.computeBoundingBox();b=o.boundingBox;}else{if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();b=o.geometry.boundingBox;}
+      let b;if(o.name==='coat')return;if(o.isSkinnedMesh){o.skeleton.update();o.computeBoundingBox();b=o.boundingBox;}else{if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();b=o.geometry.boundingBox;}
       for(const x of [b.min.x,b.max.x])for(const y of [b.min.y,b.max.y])for(const z of [b.min.z,b.max.z])points.push(project(new THREE.Vector3(x,y,z).applyMatrix4(o.matrixWorld)));
     });
     const left=Math.min(...points.map(p=>p.x)),top=Math.min(...points.map(p=>p.y));
