@@ -58,6 +58,8 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
  assert.deepEqual(await page.evaluate(()=>({area:FK.friendsView().area,map:[...document.querySelectorAll('.screen:not([hidden]) .ff-nav button')].some(b=>b.getAttribute('aria-label')==='Bildkarte')})),{area:'den',map:false},'the den has no map, for every player');
  await page.evaluate(()=>{FK.friends.openLetter();FK.friends.start(FK.friends.mail().host);});
  assert.equal(await page.evaluate(()=>localStorage.getItem('farbtupf.friends.guest.v1.log')),null,'a guest never writes a play log');assert.ok(await page.evaluate(()=>localStorage.getItem('farbtupf.friends.guest.v1')),'a guest has its own save');
+ // A guest's Rätsel memory stays out of the child's (the keys are fixed when the page loads).
+ assert.deepEqual(await page.evaluate(()=>{const kid=localStorage.getItem('farbtupf.puzzles.v1');FK.puzzleRounds.start('count');return [!!localStorage.getItem('farbtupf.puzzles.guest.v1'),localStorage.getItem('farbtupf.puzzles.v1')===kid];}),[true,true],'a guest never changes the child\'s Rätsel memory');
  await page.reload();await ready();assert.equal(await page.evaluate(()=>FK.player.id()),'guest','a reload in the same session keeps the guest');
  await page.evaluate(()=>FK.player.change());await page.waitForFunction(()=>window.FK?.current?.()==='players');await page.locator('[data-player=child]').click();await ready();
  data=await log();assert.equal(data.recording.enabled,true);assert.deepEqual(data.events.filter(e=>e.event==='puzzle_attempt'),history.events.filter(e=>e.event==='puzzle_attempt'),'no guest answers in the child\'s log');assert.deepEqual(await page.evaluate(()=>FK.friends.get().mail),journey.mail,'the child\'s journey is untouched');
