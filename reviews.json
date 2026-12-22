@@ -37110,6 +37110,24 @@
       "at": "2026-12-22T21:05:01.429Z",
       "seen": true,
       "operation": "2a8de5f1-2044-4050-ad24-0996d01033dd"
+    },
+    "robot/plan-1@1014c5da725583be": {
+      "key": "robot/plan-1",
+      "revision": "1014c5da725583be",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T21:05:10.097Z",
+      "seen": true,
+      "operation": "76b007b9-c90e-4295-9a90-46f735f71693"
+    },
+    "robot/plan-2@25d128a88a39545e": {
+      "key": "robot/plan-2",
+      "revision": "25d128a88a39545e",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T21:05:17.976Z",
+      "seen": true,
+      "operation": "2a5f4e95-40a7-4ec6-ad4d-b43c66d35b80"
     }
   },
   "history": [
