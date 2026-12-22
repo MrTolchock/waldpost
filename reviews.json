@@ -36921,6 +36921,15 @@
       "at": "2026-12-22T20:22:40.481Z",
       "seen": true,
       "operation": "b8db9bcf-70e0-4657-917d-9f8664f060c6"
+    },
+    "puzzle:hide@3e720e331f1a64f3": {
+      "key": "puzzle:hide",
+      "revision": "3e720e331f1a64f3",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T20:22:43.652Z",
+      "seen": true,
+      "operation": "fb785a7a-fc8d-4b45-8fed-e49e924f8acf"
     }
   },
   "history": [
