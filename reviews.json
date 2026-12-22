@@ -33915,6 +33915,24 @@
       "at": "2026-12-22T19:55:32.958Z",
       "seen": true,
       "operation": "4df4af4e-f9cc-4ba6-b9f0-c2b4159e0140"
+    },
+    "compare/17-15@0a972393352d043b": {
+      "key": "compare/17-15",
+      "revision": "0a972393352d043b",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T19:55:35.356Z",
+      "seen": true,
+      "operation": "3528f32c-1f62-43c0-80b0-bd6eece535cc"
+    },
+    "compare/14-17@3b19d48a0e474000": {
+      "key": "compare/14-17",
+      "revision": "3b19d48a0e474000",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T19:55:37.739Z",
+      "seen": true,
+      "operation": "e02f171e-234b-4bac-808a-40e59d9e6950"
     }
   },
   "history": [
