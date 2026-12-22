@@ -24,6 +24,7 @@ import {sprayScale} from './world/big/sites.js';
 import {createVisits} from './world/visits.js';
 import {createFoxGear} from './fox-gear.js';
 import {HELLO} from './liveliness.js';
+import {NATURE, lasts} from './gestures.js';
 
 const WORLD = createWorld();
 const FOX_H = 1.6, SPEED = 3.6, MAX_ANIMATED = 6;
@@ -213,7 +214,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     if (!characters[id]) continue;
     const rig = noCast(characters[id](f.h)), [x, z] = f.at, y = (f.y === 0 ? feetY(x, z, f.h * .15) : groundY(x, z)) + f.y;
     rig.group.position.set(x, y, z); rig.group.rotation.y = f.yaw; scene.add(rig.group);
-    friends[id] = {...f, rig, x, z, y, hx: x, hz: z, shadow: f.y === 0 ? contact(f.h * .42) : null, body: f.y === 0 && !f.onWater ? Math.max(.3, f.h * .36) : 0,
+    friends[id] = {...f, id, rig, x, z, y, hx: x, hz: z, shadow: f.y === 0 ? contact(f.h * .42) : null, body: f.y === 0 && !f.onWater ? Math.max(.3, f.h * .36) : 0,
       roam: f.y === 0 && !f.onWater ? (id === 'deer' ? 3.4 : id === 'hedgehog' || id === 'badger' ? 1.8 : 1.3) : 0, wait: 2 + R() * 6, to: null, moving: false};
     if (friends[id].shadow) friends[id].shadow.position.set(x, y + .03, z);
   }
@@ -256,7 +257,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   function stroll(f, id, dt) {
     const dF = Math.hypot(pos.x - f.x, pos.z - f.z), turn = (to, k) => { const g = f.rig.group, d = Math.atan2(Math.sin(to - g.rotation.y), Math.cos(to - g.rotation.y)); g.rotation.y += d * Math.min(1, dt * k); };
     f.moving = false; if (f.show) return; if (f.startled > 0) f.startled -= dt; if (clock < (f.alertUntil || 0)) { f.to = null; return; }
-    if (dF < 4.2 && !(f.startled > 0)) { f.to = null; f.wait = Math.max(f.wait, 2.5); turn(Math.atan2(pos.x - f.x, pos.z - f.z), 4); return; }
+    if (dF < 4.2 && !(f.startled > 0)) { f.to = null; f.wait = Math.max(f.wait, 2.5); if (duet?.f !== f) turn(Math.atan2(pos.x - f.x, pos.z - f.z), 4); return; }
     if (!f.to) { if ((f.wait -= dt) > 0) return;
       for (let k = 0; k < 6 && !f.to; k++) { const a = Math.random() * Math.PI * 2, r = f.roam * (.35 + .65 * Math.random()), x = f.hx + Math.sin(a) * r, z = f.hz + Math.cos(a) * r; if (walkable(x, z) && !WORLD.terrain.onCrossing(x, z) && WORLD.terrain.pathAt(x, z).d > .9) f.to = [x, z]; }
       if (!f.to) { f.wait = 2; return; } }
@@ -273,7 +274,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     const dF = Math.hypot(pos.x - f.x, pos.z - f.z), near = dF < 4.2 || !!f.show; f.sv = (f.sv ?? 1) + ((near ? 0 : 1) - (f.sv ?? 1)) * Math.min(1, dt * 1.5);
     f.sa = (f.sa ?? 0) + dt * .28 * f.sv; const [rx, rz] = f.swim, x = f.hx + Math.sin(f.sa) * rx, z = f.hz + (Math.cos(f.sa) - 1) * rz * .5 + Math.sin(f.sa * 2) * rz * .35;
     const vx = x - f.x, vz = z - f.z; f.x = x; f.z = z; const g = f.rig.group, yaw = near || Math.hypot(vx, vz) < 1e-5 ? Math.atan2(pos.x - f.x, pos.z - f.z) : Math.atan2(vx, vz), d = Math.atan2(Math.sin(yaw - g.rotation.y), Math.cos(yaw - g.rotation.y));
-    if (!f.show) g.rotation.y += d * Math.min(1, dt * 3); g.position.set(f.x, f.y + Math.sin(time * 1.8 + f.hx) * .025, f.z); f.moving = f.sv > .3;
+    if (!f.show && duet?.f !== f) g.rotation.y += d * Math.min(1, dt * 3); g.position.set(f.x, f.y + Math.sin(time * 1.8 + f.hx) * .025, f.z); f.moving = f.sv > .3;
     const pin = pins.find(p => p.id === id); if (pin) pin.point.set(pin.x + f.x - f.hx, pin.point.y, pin.z + f.z - f.hz);
   }
   /* Little chains of cause and effect: birds flying up startle a squirrel close by, which dashes off a few steps,
@@ -364,14 +365,14 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     return {action: 'trick', trick: sp.trick, u: reduced ? .5 : u};
   }
   /* A mushroom for a friend: it flies the last bit from Fuchs' paw, the friend eats it in three bites and hops for joy. */
-  const FLY = .55, EATEN = 2.5, JOY = 4; const giftTo = new THREE.Vector3();
+  const FLY = .55, EATEN = 2.5, JOY = 5.4; const giftTo = new THREE.Vector3();
   function present(f, kind) { const m = gear.piece(kind), from = gear.paw(new THREE.Vector3()) || new THREE.Vector3(pos.x, groundY(pos.x, pos.z) + .8, pos.z); scene.add(m); f.gift = {t: 0, m, from}; m.position.copy(from); }
   /** What a friend with a present does now; the present goes with it. */
   function enjoy(f, dt, reduced) {
     const g = f.gift; g.t += dt; const yaw = f.rig.group.rotation.y, u = Math.min(1, g.t / FLY), bites = Math.floor(Math.max(0, g.t - 1) / .5);
     giftTo.set(f.x + Math.sin(yaw) * f.h * .3, f.rig.group.position.y + f.h * .5, f.z + Math.cos(yaw) * f.h * .3);
     if (g.m) { g.m.position.lerpVectors(g.from, giftTo, u); g.m.position.y += Math.sin(u * Math.PI) * .45; g.m.rotation.y = u * 5; g.m.scale.setScalar(FOX_H * (1 - .28 * Math.min(3, bites))); if (g.t > EATEN) { drop(g); if (!reduced) puff(f.x, f.rig.group.position.y, f.z, 2); } }
-    if (g.t > JOY) { f.gift = null; return 'look'; } return g.t < FLY ? 'look' : g.t < EATEN ? 'eat' : 'hop';
+    if (g.t > JOY) { f.gift = null; return 'look'; } if (reduced) return g.t < EATEN ? 'eat' : 'look'; const u2 = (g.t - EATEN) / (JOY - EATEN); return g.t < FLY ? {action: '', mood: 'surprised'} : g.t < EATEN ? 'eat' : {action: 'gesture', gesture: HUGS.has(f.id) ? 'hug' : 'cheer', u: u2};
   }
   function drop(g) { if (g.m) { g.m.removeFromParent(); g.m.geometry.dispose(); g.m = null; } }
   /** High on the snow he takes his hat and mittens out of the backpack; down in the wood they go back. */
@@ -382,7 +383,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     return {action: 'trick', trick: dir > 0 ? 'dress' : 'undress', u};
   }
   /** At once, after a jump to another place. */
-  function settle() { errand = null; endReaction(); dressing = null; hello = null; sound.at = -1; listen(); gear.wear((sound.snow || 0) > .35); }
+  function settle() { errand = null; endReaction(); dressing = null; hello = null; duet = null; sound.at = -1; listen(); gear.wear((sound.snow || 0) > .35); }
   const facing = (dx, dz, yaw) => { const to = Math.atan2(dx, dz) - yaw; return Math.atan2(Math.sin(to), Math.cos(to)); };
   /** What Fuchs looks at: a mushroom close by, else whoever is near him. */
   function foxGaze(others) {
@@ -400,9 +401,35 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     if (!reduced && moving && onStones && hop < 0 && (kind !== lastCross || (kind === 'stones' && time - lastHop > .5))) { hop = 0; lastHop = time; }
     lastCross = kind; if (hop < 0) return 0; hop += dt / .32; if (hop >= 1) { hop = -1; return 0; } return Math.sin(hop * Math.PI) * .22;
   }
+  /* Two who have met do something together: the friend begins (whispers a secret, hides behind his paws, croaks), Fuchs
+     answers, then both at once (they laugh, clap, dance, hug). Once per meeting, only while Fuchs stands still; a step
+     ends it. The pairs are in gestures.js (NATURE … duets). Both stand a little toward the child, so that she sees their faces. */
+  let duet = null, nearestFriend = null;
+  const stage = to => { const y = Math.atan2(Math.sin(to), Math.cos(to)); return Math.abs(y) <= .85 ? y : Math.sign(y || 1) * .85; };
+  const turnTo = (g, yaw, k) => { const d = Math.atan2(Math.sin(yaw - g.rotation.y), Math.cos(yaw - g.rotation.y)); g.rotation.y += d * Math.min(1, k); };
+  function together(dt, moving, others, time, reduced) {
+    const o = others[0], f = o?.f;
+    if (!duet) { const list = NATURE[o?.id]?.duets; if (reduced || moving || destination || errand || shot || visits.busy || stillFor < .8 || !list || o.d > 4.4 || f.metAt == null || f.show || f.gift || time - f.metAt < HELLO + .7 || time < (f.duetNext || 0)) return null;
+      f.duetN = ((f.duetN ?? Math.floor(R() * list.length)) + 1) % list.length; duet = {f, list: list[f.duetN], step: 0, t: 0}; }
+    const d = duet, g = d.f; if (moving || destination || shot || reduced || visits.busy || g.show || g.gift || Math.hypot(g.x - pos.x, g.z - pos.z) > 5.5) { g.duetNext = time + 12; duet = null; return null; }
+    d.t += dt; const [a, b, c, e] = d.list, parts = [[a, null], [null, b], [c, e]], long = p => Math.max(...p.map(n => n ? lasts(n) : 0)); if (d.t > long(parts[d.step]) + .15) { d.step++; d.t = 0; if (d.step > 2) { g.duetNext = time + 45; duet = null; return null; } }
+    const [his, ours] = parts[d.step], part = (n, rest) => n && d.t < lasts(n) ? {action: 'gesture', gesture: n, u: d.t / lasts(n)} : {action: '', rest, attend: true};
+    d.friend = part(his, 'happy'); turnTo(fox, stage(Math.atan2(g.x - pos.x, g.z - pos.z)), dt * 5); if (g.roam || g.swim) turnTo(g.rig.group, stage(Math.atan2(pos.x - g.x, pos.z - g.z)), dt * 5);
+    return part(ours, d.step ? 'happy' : 'curious');
+  }
+  /** While a friend shows his trick Fuchs watches, and claps at the end; after a present they hug. */
+  function applaud(dt, moving, others) {
+    const f = others[0]?.f; if (moving || !f || others[0].d > 5) return null;
+    const t = f.show ? (f.show.t - TRICK_TIME * .8) / lasts('clap') : f.gift ? (f.gift.t - EATEN) / (JOY - EATEN) : -1; if (t < 0 || t > 1) return f.show || f.gift ? {action: '', rest: f.show ? 'curious' : 'happy', attend: true} : null;
+    return {action: 'gesture', gesture: f.show ? 'clap' : HUGS.has(others[0].id) ? 'hug' : 'clap', u: t};
+  }
+  const HUGS = new Set(['squirrel', 'mouse', 'beaver', 'deer', 'hedgehog', 'badger', 'ibex']);
+  /** How Fuchs feels when nothing in particular happens. */
+  const foxRest = others => noticed ? 'curious' : others[0]?.d < 4.5 ? 'friendly' : weather.state.rain > .4 && clock % 13 < 4.5 ? 'cross' : caveK > .5 ? 'surprised' : dusk() > .8 ? 'sleepy' : (sound.snow || 0) > .4 ? 'friendly' : 'calm';
+
   /** A friend says hello: Fuchs, once he stands still, waves back. */
   function answer(dt, moving, others, time) {
-    if (hello) { hello.t += dt; if (moving || hello.t > HELLO) hello = null; else return {action: 'hello'}; }
+    if (hello) { hello.t += dt; if (moving || hello.t > HELLO) hello = null; else { const f = nearestFriend?.f; if (f) turnTo(fox, stage(Math.atan2(f.x - pos.x, f.z - pos.z)), dt * 5); return {action: 'hello'}; } }
     if (moving || stillFor < .2) return null;
     const o = others[0]; if (o?.f && o.d < 4.2 && o.f.metAt != null && o.f.metAt !== o.f.answered && time - o.f.metAt < HELLO + 2) { o.f.answered = o.f.metAt; hello = {t: 0}; return {action: 'hello'}; } return null;
   }
@@ -447,7 +474,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   /* How far the camera stands: the child's pinch (a narrow range), the place (further back where the view is wide:
      the meadow, the Rock and its peak, open water; closer in the dense wood) and a short close shot of Fuchs with the
      invited friend before a puzzle opens. */
-  let zoomUser = 1, zoomAuto = 1, shot = null, closeK = 0, inCave = false, caveK = 0;
+  let zoomUser = 1, zoomAuto = 1, shot = null, closeK = 0, talkK = 0, talkTo = null, talkLeft = 0, inCave = false, caveK = 0;
   /* In the cave the camera comes down and stands close behind Fuchs, inside the rock if need be: the cave's walls
      are drawn from within only, so the view is into the cave as into a diorama. It starts down in the approach, before the roof. */
   const buried = () => visits.inside && !visits.open;   // in a room under the ground (the hollow tree is open to the wood)
@@ -459,12 +486,15 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     // stepping into the cave Fuchs calls out, and the cave answers
     if ((sound.cave || 0) > .5 && !inCave) { inCave = true; sound.cues.push({type: 'echo', level: 1.2}); } else if ((sound.cave || 0) < .1) inCave = false;
     // the camera comes closer while he does something with his paws, and backs away softly when he walks on
-    const close = reaction && TAPPED[reaction.sp.kind] ? 1 : dressing ? .75 : hello ? .85 : visits.busy && (visits.inside || visits.kind === 'sett') ? .6 : 0; closeK += (close - closeK) * (1 - Math.exp(-dt * (close > closeK ? 1.9 : 1.3)));
+    const close = reaction && TAPPED[reaction.sp.kind] ? 1 : dressing ? .75 : hello ? .85 : duet ? .8 : visits.busy && (visits.inside || visits.kind === 'sett') ? .6 : 0; closeK += (close - closeK) * (1 - Math.exp(-dt * (close > closeK ? 1.9 : 1.3)));
+    // while two are talking it comes down to them, near enough to read their faces, and stays for the pause in between
+    { const o = nearestFriend, on = !visits.busy && !window.FK.reduced && vel.length() < .15 && !destination && o && o.d < 5 && (hello || duet || o.f.show || o.f.gift); if (on) { talkTo = o.f; talkLeft = 1.6; } else talkLeft = vel.length() > .15 || destination || visits.busy ? 0 : talkLeft - dt;
+      const want = talkLeft > 0 && !shot ? 1 : 0; talkK += (want - talkK) * (1 - Math.exp(-dt * (want ? 1.7 : 1.9))); if (talkK < .002) talkK = 0; }
     if (shot) { shot.t += dt; if (shot.t > shot.dur + .6) shot = null; }
   }
   const shotK = () => { if (!shot) return 0; const u = shot.t / shot.dur, e = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x); return e(u / .35) * (1 - e((shot.t - shot.dur) / .6)); };
   const nearK = () => Math.max(shotK(), closeK * .82);
-  function placeCamera(k) { const base = narrow ? [0, 10, 14.4] : [0, 9, 14], e = nearK(), z = zoomUser * zoomAuto * lerp(1, .58, e), ck = caveEase(), off = [0, lerp(base[1] * z * lerp(1, .82, e), 2.7 * zoomUser, ck), lerp(base[2] * z, (narrow ? 7.4 : 6.6) * zoomUser, ck)]; const view = visits.open ? visits.room.view : null; if (view) { off[1] = view.up; off[2] = view.back * lerp(1, zoomUser, .4); } else if (visits.inside) { off[1] = 2.75; off[2] = denBack() * zoomUser; } camera.position.lerp(new THREE.Vector3(focus.x + off[0], focus.y + off[1], focus.z + off[2]), k); if (ck < .98) camera.position.y = Math.max(camera.position.y, WORLD.ground(camera.position.x, camera.position.z) + lerp(3.5, 1.4, ck)); camera.lookAt(focus.x, focus.y + (view ? view.look : lerp(1.4, 1.25, ck)), focus.z - (view ? view.ahead : lerp(3.2, 2.4, ck))); camera.updateMatrixWorld(); { const p = visits.inside ? visits.place : null; if (p) foxView.value.set(p.x, p.y + .9, p.z); else foxView.value.set(pos.x, groundY(pos.x, pos.z) + .9, pos.z); } foxView.value.applyMatrix4(camera.matrixWorldInverse); fill.position.copy(camera.position).add(new THREE.Vector3(0, 4, 0)); fill.target.position.copy(focus); fill.target.updateMatrixWorld(); horizon.position.set(camera.position.x, camera.position.y - 4, camera.position.z - 20); valley.position.set(horizon.position.x, horizon.position.y - 14.9, horizon.position.z); }
+  function placeCamera(k) { const base = narrow ? [0, 10, 14.4] : [0, 9, 14], e = nearK(), z = zoomUser * zoomAuto * lerp(1, .58, e) * lerp(1, narrow ? .72 : .64, talkK), ck = caveEase(), off = [0, lerp(base[1] * z * lerp(1, .82, e) * lerp(1, .68, talkK), 2.7 * zoomUser, ck), lerp(base[2] * z, (narrow ? 7.4 : 6.6) * zoomUser, ck)]; const view = visits.open ? visits.room.view : null; if (view) { off[1] = view.up; off[2] = view.back * lerp(1, zoomUser, .4); } else if (visits.inside) { off[1] = 2.75; off[2] = denBack() * zoomUser; } camera.position.lerp(new THREE.Vector3(focus.x + off[0], focus.y + off[1], focus.z + off[2]), k); if (ck < .98) camera.position.y = Math.max(camera.position.y, WORLD.ground(camera.position.x, camera.position.z) + lerp(3.5, 1.4, ck)); camera.lookAt(focus.x, focus.y + (view ? view.look : lerp(lerp(1.4, .95, talkK), 1.25, ck)), focus.z - (view ? view.ahead : lerp(lerp(3.2, .4, talkK), 2.4, ck))); camera.updateMatrixWorld(); { const p = visits.inside ? visits.place : null; if (p) foxView.value.set(p.x, p.y + .9, p.z); else foxView.value.set(pos.x, groundY(pos.x, pos.z) + .9, pos.z); } foxView.value.applyMatrix4(camera.matrixWorldInverse); fill.position.copy(camera.position).add(new THREE.Vector3(0, 4, 0)); fill.target.position.copy(focus); fill.target.updateMatrixWorld(); horizon.position.set(camera.position.x, camera.position.y - 4, camera.position.z - 20); valley.position.set(horizon.position.x, horizon.position.y - 14.9, horizon.position.z); }
   function publishMailPosition() { const p = forestPlaces.mailman; p.x = mailPos.x; p.z = mailPos.z; p.pu = THREE.MathUtils.clamp(.5 + mailPos.x * .023, .07, .93); p.pv = THREE.MathUtils.clamp(.49 + mailPos.z * .025, .1, .9); }
   function summonMailman() {
     // He stands a long walk away (28–34 m), preferably ahead of Fuchs where the camera sees him (north), on a straight
@@ -636,11 +666,11 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
       if (speed > .2) { const target = Math.atan2(vel.x, vel.y); let diff = target - fox.rotation.y; diff = Math.atan2(Math.sin(diff), Math.cos(diff)); fox.rotation.y += diff * (1 - Math.exp(-dt * 12)); } }
     if (moving && time - lastSample > 1) { lastSample = time; onPosition(pos.x, pos.z, WORLD.regionAt(pos.x, pos.z)?.id); }
     let closest = null, best = 3.2; if (!visits.busy) for (const [id, p] of Object.entries(forestPlaces)) { const d = Math.hypot(p.x - pos.x, p.z - pos.z); if (d < best) { closest = id; best = d; } } if (closest !== near) { near = closest; onNear(near); }
-    const base = feetY(pos.x, pos.z, .2), others = [...Object.entries(friends).map(([id, f]) => ({id, f, d: Math.hypot(f.x - pos.x, f.z - pos.z)})), {id: 'mailman', d: mailPos.distanceTo(pos)}].sort((a, b) => a.d - b.d);
+    const base = feetY(pos.x, pos.z, .2), others = [...Object.entries(friends).map(([id, f]) => ({id, f, d: Math.hypot(f.x - pos.x, f.z - pos.z)})), {id: 'mailman', d: mailPos.distanceTo(pos)}].sort((a, b) => a.d - b.d); nearestFriend = others.find(o => o.f) || null;
     if (visit) { sound.moving = visit.moving; sound.speed = visit.speed; fox.position.set(visit.x, visit.y + .01, visit.z); fox.rotation.y = visit.yaw; foxRig.update(dt, {moving: visit.moving, speed: visit.speed, reduced, ...visit.state}); foxShadow.position.set(visit.x, visit.y + .05, visit.z); }
     else {
-      const doing = react(dt, moving, reduced) || dress(dt, reduced) || moods(dt, time, moving, base, reduced) || answer(dt, moving, others, time);
-      fox.position.set(pos.x, base + hopY(dt, time, moving, reduced), pos.z); foxRig.update(dt, {moving, speed, reduced, lookAt: foxGaze(others), ...(doing || {})}); foxShadow.position.set(pos.x, base + .04, pos.z);
+      const doing = react(dt, moving, reduced) || dress(dt, reduced) || moods(dt, time, moving, base, reduced) || answer(dt, moving, others, time) || (reduced ? null : applaud(dt, moving, others)) || together(dt, moving, others, time, reduced);
+      fox.position.set(pos.x, base + hopY(dt, time, moving, reduced), pos.z); foxRig.update(dt, {moving, speed, reduced, lookAt: foxGaze(others), rest: foxRest(others), ...(doing || {})}); foxShadow.position.set(pos.x, base + .04, pos.z);
     }
     gear.update(dt); finds.update(time, pos, reaction ? null : noticed, reduced);
     { const g = sound.ground, soft = g === 'earth' || g === 'grass' || g === 'meadow' || g === 'needles', where = g === 'snow' ? 'snow' : g === 'wet' || (sound.bank && soft) ? 'mud' : soft && weather.state.wet > .25 ? 'wet' : null;
@@ -649,7 +679,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     let animated = 1;
     for (const o of others) { const show = o.d < NEAR, anim = show && animated < MAX_ANIMATED; if (anim) animated++;
       if (o.id === 'mailman') { courier.visible = courierShadow.visible = show; courierRig.lod(o.d < 8 ? 0 : 1); updateMailman(dt, reduced, anim); }
-      else { o.f.rig.group.visible = show; if (o.f.shadow) o.f.shadow.visible = show; o.f.rig.lod(o.d < 8 ? 0 : 1); if (!anim && o.f.gift) { drop(o.f.gift); o.f.gift = null; } if (anim && o.f.roam && !reduced && !o.f.gift && !(reaction?.sp.f === o.f)) stroll(o.f, o.id, dt); if (anim && o.f.swim && !reduced) swim(o.f, o.id, dt, time); if (anim) { const st = o.f.gift ? enjoy(o.f, dt, reduced) : o.f.show ? perform(o.f, o.id, dt, time) : {action: visits.busy ? '' : greeting(o.f, o.id, o.d, time)}; o.f.rig.update(dt, {lookAt: towardFox(o.f.x, o.f.rig.group.position.y, o.f.z, o.f.h * .75, o.f.rig.group.rotation.y, o.d), moving: o.f.moving && !o.f.show, speed: o.id === 'squirrel' ? 1.6 : o.id === 'deer' ? .75 : .9, reduced, ...(typeof st === 'string' ? {action: st} : st)}); } } }
+      else { o.f.rig.group.visible = show; if (o.f.shadow) o.f.shadow.visible = show; o.f.rig.lod(o.d < 8 ? 0 : 1); if (!anim && o.f.gift) { drop(o.f.gift); o.f.gift = null; } if (anim && o.f.roam && !reduced && !o.f.gift && !(reaction?.sp.f === o.f)) stroll(o.f, o.id, dt); if (anim && o.f.swim && !reduced) swim(o.f, o.id, dt, time); if (anim) { const st = o.f.gift ? enjoy(o.f, dt, reduced) : o.f.show ? perform(o.f, o.id, dt, time) : duet?.f === o.f && duet.friend ? duet.friend : {action: visits.busy ? '' : greeting(o.f, o.id, o.d, time)}; o.f.rig.update(dt, {rest: o.d < 4.4 ? 'friendly' : dusk() > .75 ? 'sleepy' : clock < (o.f.alertUntil || 0) ? 'curious' : 'calm', lookAt: towardFox(o.f.x, o.f.rig.group.position.y, o.f.z, o.f.h * .75, o.f.rig.group.rotation.y, o.d), moving: o.f.moving && !o.f.show, speed: o.id === 'squirrel' ? 1.6 : o.id === 'deer' ? .75 : .9, reduced, ...(typeof st === 'string' ? {action: st} : st)}); } } }
     animatedCount = animated;
     if (cast) { const who = [{group: fox, x: pos.x, y: fox.position.y, z: pos.z, h: FOX_H}]; for (const o of others) { if (who.length > 3 || o.d > 15) break; if (o.id === 'mailman') who.push({group: courier, x: mailPos.x, y: courier.position.y, z: mailPos.z, h: 1.72}); else if (!o.f.onWater && o.f.y < 1.2) who.push({group: o.f.rig.group, x: o.f.x, y: o.f.rig.group.position.y, z: o.f.z, h: o.f.h}); }
       // at dusk on the way home the low sun no longer throws long, sharp shadows: they fade out with the light
@@ -687,6 +717,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     framing(dt); caveCamera(dt); const sf = shot && friends[shot.id], e = shotK(), aim = swing.set(pos.x + vel.x * .5, base * lift, pos.z + vel.y * .5);
     if (sf) aim.lerp(new THREE.Vector3((pos.x + sf.x) / 2, (base + groundY(sf.x, sf.z)) / 2, (pos.z + sf.z) / 2 + 1), e);
     if (reaction && closeK > .01) aim.lerp(corner.set((pos.x + reaction.sp.x) / 2, base * lift, (pos.z + reaction.sp.z) / 2), closeK);
+    if (talkK > .01 && talkTo && !reaction) aim.lerp(corner.set((pos.x + talkTo.x) / 2, lerp(base * lift, (base + Math.min(talkTo.rig.group.position.y, base + 1.6)) / 2, talkK), (pos.z + talkTo.z) / 2), talkK);
     if (visit && !visits.inside) aim.set(visit.x, lerp(base, visit.y, .5), visit.z);   // over the stones, up the ladder
     if (visits.inside) roomFocus(); else if (reduced) { focus.copy(aim); focusV.set(0, 0, 0); } else follow(aim, dt, .52); placeCamera(1);
     // stream tiles around Fuchs and ahead of him (≤ 4 ms per frame; 8 ms while ground near him is missing or plain,
@@ -745,7 +776,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     get closeUp() { return visits.open || caveK > .2 ? 0 : nearK(); },
     get life() { return life.counts; },
     /** Development and tests: what Fuchs is doing, carrying and wearing, and which secret place he is in. */
-    get fox() { return {doing: reaction ? reaction.sp.trick : dressing ? 'dress' : hello ? 'hello' : null, mushrooms: gear.count, hat: gear.wearing, inside: visits.inside, where: visits.busy ? visits.kind : null, place: visits.inside ? visits.place : null}; },
+    get fox() { return {doing: reaction ? reaction.sp.trick : dressing ? 'dress' : hello ? 'hello' : duet ? 'together' : null, duet: duet ? {with: duet.f.id, step: duet.step} : null, mushrooms: gear.count, hat: gear.wearing, inside: visits.inside, where: visits.busy ? visits.kind : null, place: visits.inside ? visits.place : null}; },
     /** Tests: the room Fuchs is in, or null. */
     get secret() { return visits.inside ? visits.room : null; },
     get finds() { return finds.places.map(p => ({x: p.x, z: p.z, kind: p.kind, gone: p.gone})); },

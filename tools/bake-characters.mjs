@@ -15,7 +15,7 @@ import {readFile, writeFile, mkdir, stat, rm} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {createRequire} from 'node:module';
 import path from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MODULES = path.join(ROOT, 'tools', 'node_modules');
@@ -45,10 +45,11 @@ try {
   await page.waitForFunction(() => window.bakeReady, null, {timeout: 60000});
   await mkdir(OUT, {recursive: true});
   const ids = only.length ? only : ['fox', 'squirrel', 'bird', 'owl', 'mouse', 'beaver', 'mailman', 'deer', 'frog', 'hedgehog', 'fish', 'kingfisher', 'badger', 'ibex'];
-  let total = 0;
+  let total = 0; const faces = {};
   for (const id of ids) {
     const t0 = Date.now();
     const {report, base64} = await page.evaluate(id => window.bake(id), id);
+    faces[id] = report.face;
     const raw = path.join(OUT, id + '.raw.glb'), out = path.join(OUT, id + '.glb');
     await writeFile(raw, Buffer.from(base64, 'base64'));
     // quantise and compress; keep named nodes (the joints) and the two named materials
@@ -57,5 +58,9 @@ try {
     const size = (await stat(out)).size; total += size;
     console.log(`${id.padEnd(9)} ${(size / 1024).toFixed(1).padStart(6)} KB  lod0 ${report.lod0.fur + report.lod0.gloss} tris (from ${report.lod0.source})  lod1 ${report.lod1.fur + report.lod1.gloss}  ${Date.now() - t0} ms`);
   }
+  // the places of brows, mouth and eyes, for the faces the game draws (js/friends/faces.js)
+  const DATA = path.join(ROOT, 'js', 'friends', 'face-data.js'), before = await import(pathToFileURL(DATA).href).then(m => m.FACE, () => ({}));
+  await writeFile(DATA, '/* Written by tools/bake-characters.mjs from the look-dev characters (tools/characters/plush.js). Do not edit. */\nexport const FACE = {\n' +
+    Object.entries({...before, ...faces}).map(([id, f]) => `  ${id}: ${JSON.stringify(f)},\n`).join('') + '};\n');
   console.log(`total     ${(total / 1024).toFixed(1).padStart(6)} KB`);
 } finally { await browser.close(); server.close(); }
