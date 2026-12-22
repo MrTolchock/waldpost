@@ -33807,6 +33807,33 @@
       "at": "2026-12-22T19:06:56.676Z",
       "seen": true,
       "operation": "c060461d-5200-4630-bed7-07bf576cc7d6"
+    },
+    "read-do/auftrag-9@219207a021280bea": {
+      "key": "read-do/auftrag-9",
+      "revision": "219207a021280bea",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T19:07:03.273Z",
+      "seen": true,
+      "operation": "9b6ac925-38cd-4b24-ab82-5b02b90223b9"
+    },
+    "read-do/auftrag-10@e0de7cc5d28fe253": {
+      "key": "read-do/auftrag-10",
+      "revision": "e0de7cc5d28fe253",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T19:07:11.142Z",
+      "seen": true,
+      "operation": "536588cb-3471-48cb-bbed-55d4604da1ad"
+    },
+    "read-do/auftrag-11@5fc86e72de0d2686": {
+      "key": "read-do/auftrag-11",
+      "revision": "5fc86e72de0d2686",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T19:07:17.439Z",
+      "seen": true,
+      "operation": "f1ab9ba1-e1ef-4229-b51c-592ad4242bc0"
     }
   },
   "history": [
