@@ -397,12 +397,12 @@ function plushModel(id,height){
     if(!state.reduced&&root.parent)lively.apply(dt,state,root.parent);
     gestures.settle();face?.update(dt,gestures.face?{...state,...gestures.face}:state);
   }
-  return {root,parts,update,lod,meshes,face,takeVoice:gestures.takeVoice,paw:parts.arms[1]||parts.body};
+  return {root,parts,update,lod,meshes,face,paw:parts.arms[1]||parts.body};
 }
 // A rig shows the procedural model at once and becomes the baked plush model when it has loaded.
 function rig(id,height){
   const made=procedural[id]?procedural[id](height):{group:new THREE.Group(),parts:{},update(){}},group=made.group;
-  const out={group,height,get parts(){return current.parts;},update:(dt,s)=>current.update(dt,s),lod:level=>current.lod?.(level),takeVoice:()=>current.takeVoice?.()||null,get face(){return current.face;},plush:false,paw:made.paw||made.parts.arms?.[1]||made.parts.body};
+  const out={group,height,get parts(){return current.parts;},update:(dt,s)=>current.update(dt,s),lod:level=>current.lod?.(level),get face(){return current.face;},plush:false,paw:made.paw||made.parts.arms?.[1]||made.parts.body};
   let current=made;
   function upgrade(){if(!baked[id])return;const p=plushModel(id,height);group.clear();group.add(p.root);current=p;out.paw=p.paw;out.plush=true;}
   if(baked[id])upgrade();

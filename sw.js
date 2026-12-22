@@ -180,7 +180,6 @@ const ASSETS = [
   './js/friends/faces.js',
   './js/friends/face-data.js',
   './js/friends/gestures.js',
-  './js/friends/small-voices.js',
   './js/friends/fox-gear.js',
   './js/friends/audio.js',
   './js/friends/weather.js',

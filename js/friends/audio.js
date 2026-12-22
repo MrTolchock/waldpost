@@ -2,7 +2,6 @@
    weather, terrain footsteps and discovery sounds made with Web Audio. soundscape.js
    schedules each source. Recording credits and licences are in assets/audio/credits.html. */
 import {createDirector} from './soundscape.js';
-import {smallVoices, WHO} from './small-voices.js';
 
 const r = (a, b) => a + (b - a) * Math.random(), pick = list => list[Math.floor(Math.random() * list.length)];
 
@@ -301,9 +300,8 @@ export function createAudio(settings, environment = () => null) {
     else details[e.type]?.(ctx, place(e.pan || 0, e.far ?? .2, e.lasts || 1.5, e.near && inside() ? near : room), noise, t, e.level);
   }
   // A single sound right now (the letter flap, the door, what Fuchs does): clear in the den, placed outside in the forest.
-  function cue(c) { if (!ctx || ctx.state !== 'running' || document.hidden || !settings().ambience) return false;
-    const small = smallVoices[c.type], who = WHO[c.who]; if (small ? !who : !details[c.type]) return false;   // small voices belong to someone
-    (small || details[c.type])(ctx, place(c.pan || 0, c.far ?? 0, c.lasts || (small ? 4.5 : 3.5), inside() ? near : room), noise, ctx.currentTime + .02, c.level ?? 1, who); cues++; return true; }
+  function cue(c) { if (!ctx || ctx.state !== 'running' || document.hidden || !settings().ambience || !details[c.type]) return false;
+    details[c.type](ctx, place(c.pan || 0, c.far ?? 0, c.lasts || 3.5, inside() ? near : room), noise, ctx.currentTime + .02, c.level ?? 1); cues++; return true; }
   // A context that says "running" but whose clock stands still makes no sound (WebKit after an interruption): replace it on the next tap.
   function watchClock(now) { if (ctx.currentTime !== lastClock) { lastClock = ctx.currentTime; clockMoved = now; } stalled = (now - clockMoved) / 1000; }
   function tick() {

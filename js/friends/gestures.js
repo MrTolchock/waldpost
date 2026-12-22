@@ -104,8 +104,6 @@ export const NATURE = {
   kingfisher: {hello: 'flutterhello', idle: ['preen', 'hopabout', 'sing'], duets: [['hopabout', 'clap', 'sing', 'sing']]},
   fish: {hello: 'finwave', idle: ['bubbles'], duets: [['bubbles', 'giggle', 'finwave', 'cheer']]},
 };
-/* Gestures with a small voice (small-voices.js): [when it begins, which one, how often]. */
-export const VOICED = {giggle: [.1, 'giggle', 1], laugh: [.08, 'giggle', 1], yawn: [.16, 'yawn', 1], sneeze: [.06, 'sneeze', 1], sing: [.1, 'hum', 1], belly: [.12, 'hum', .6], wash: [.12, 'hum', .35], wipe: [.1, 'hum', .5]};
 export const lasts = name => GESTURES[name]?.[0] || 0;
 
 /** The gestures of one friend: `play` poses him (after the shared poses), `settle` lays the paws where they belong (last). */
@@ -113,7 +111,7 @@ export function createGestures(parts, face, id) {
   const none = () => ({rotation: new THREE.Euler(), position: new THREE.Vector3()}), ghost = none(), p = parts, arms = p.arms || [], queue = [], held = new Map(), at = new THREE.Vector3(), q = new THREE.Quaternion();
   // where a paw is, seen from its shoulder: the far end of what hangs on the arm
   const paws = arms.map(a => face?.paw(a) || new THREE.Vector3(0, -.2, .03)), spots = face?.spots || {}, body = p.body;
-  let expression = null, voice = null, played = null, playedU = 0;
+  let expression = null;
   const g = {root: p.root, body, tail: p.tail || null, ears: p.ears || [], legs: p.legs || [], wings: p.wings || [], head: p.head || ghost,
     squash(k) { body.scale.y *= 1 + k; body.scale.x *= 1 - k * .55; body.scale.z *= 1 - k * .55; },
     bow(a) { body.rotation.x += a; body.position.y += .2 * (1 - Math.cos(a)); body.position.z -= .2 * sin(a); g.legs.forEach(l => { l.rotation.x -= a; }); },
@@ -128,7 +126,6 @@ export function createGestures(parts, face, id) {
     /** Before the shared poses: the arms go back to where these left them. */
     reset() { for (const [a, r] of held) a.rotation.copy(r); held.clear(); queue.length = 0; expression = null; },
     play(name, u, t) { const d = GESTURES[name]; if (!d || !body) return; clock = t; ghost.rotation.set(0, 0, 0); ghost.position.set(0, 0, 0); const m = d[1](g, clamp(u, 0, 1), t); expression = typeof m === 'string' ? {mood: m} : m;
-      const v = VOICED[name]; if (name !== played || u < playedU) { played = name; playedU = 0; } if (v && playedU < v[0] && u >= v[0] && Math.random() < v[2]) voice = v[1]; playedU = u;
       if (!p.head) { body.rotation.x += ghost.rotation.x * .5; body.rotation.y += ghost.rotation.y * .7; body.rotation.z += ghost.rotation.z * .6; } },
     /** After everything else: the paws find their places on the turned head. */
     settle() {
@@ -140,8 +137,6 @@ export function createGestures(parts, face, id) {
       }
       queue.length = 0;
     },
-    /** The small voice that is due now, once. */
-    takeVoice() { const v = voice; voice = null; return v; },
     /** What the face shows meanwhile (faces.js), or null. */
     get face() { return expression; },
   };
