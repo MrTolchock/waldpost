@@ -36660,6 +36660,33 @@
       "at": "2026-12-22T20:20:46.794Z",
       "seen": true,
       "operation": "1a817bf2-5924-48d4-8c6d-40895e528e23"
+    },
+    "hide/nest-1@d99911985079faa8": {
+      "key": "hide/nest-1",
+      "revision": "d99911985079faa8",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T20:20:51.826Z",
+      "seen": true,
+      "operation": "fae70912-7439-4338-a8a0-2b2d88b8f637"
+    },
+    "hide/nest-2@6bd58e1f2035f28b": {
+      "key": "hide/nest-2",
+      "revision": "6bd58e1f2035f28b",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T20:20:55.323Z",
+      "seen": true,
+      "operation": "0d6172d3-69b3-484b-bebf-3bc8c76af179"
+    },
+    "hide/nest-3@2870c48a05e57e2a": {
+      "key": "hide/nest-3",
+      "revision": "2870c48a05e57e2a",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T20:20:59.040Z",
+      "seen": true,
+      "operation": "c136fed8-d5bd-45a8-ac64-d58987854135"
     }
   },
   "history": [
