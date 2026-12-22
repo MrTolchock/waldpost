@@ -140,7 +140,7 @@ function eye(r, {depth = .6} = {}) {
 const HAIR = .3;
 function part(parent, name, at, prims, paint, {cell = .009, mat, hair = mat?.userData.fuzz === 1 ? HAIR : 0} = {}) {
   const joint = new THREE.Group(); joint.name = name; joint.position.set(...at); parent.add(joint);
-  const f = sdf(prims), g = polygonize(f, {cell, paint}); { const p = g.attributes.position, h = new Float32Array(p.count); for (let i = 0; i < p.count; i++) h[i] = clamp(typeof hair === 'function' ? hair([p.getX(i), p.getY(i), p.getZ(i)]) : hair, 0, 1); g.setAttribute('hair', new THREE.BufferAttribute(h, 1)); } const m = new THREE.Mesh(g, mat); m.castShadow = true; joint.add(m); joint.userData.mesh = m; joint.userData.f = f; return joint;
+  const f = sdf(prims), g = polygonize(f, {cell, paint}); { const p = g.attributes.position, h = new Float32Array(p.count); for (let i = 0; i < p.count; i++) h[i] = clamp(typeof hair === 'function' ? hair([p.getX(i), p.getY(i), p.getZ(i)]) : hair, 0, 1); g.setAttribute('hair', new THREE.BufferAttribute(h, 1)); } const m = new THREE.Mesh(g, mat); m.castShadow = true; joint.add(m); joint.userData.mesh = m; joint.userData.f = f; joint.userData.coat = {paint, hair: typeof hair === 'function' ? hair : () => hair}; return joint;
 }
 /* Fingers and toes: three soft digits at the end of a paw at c with radius r, hanging down (a hand at rest), held
    forward (holding something) or resting on the ground (a foot of half-widths [x, y, z]). */
