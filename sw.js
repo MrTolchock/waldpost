@@ -337,7 +337,7 @@ const HASHES = {
   './js/friends/interface.js':'a0e1433fde38e94d',
   './js/friends/hud-art.js':'94a73bfaf53e1179',
   './js/friends/settings.js':'4069a244127eadce',
-  './js/friends/players.js':'95dc860fd15ff4a8',
+  './js/friends/players.js':'ca2bbde3ca9e9374',
   './assets/forest-friends/world-map.webp':'2fbe94066849dabb',
   './assets/forest-friends/den-v2.webp':'64d409b3ec6da974',
   './css/friends.css':'b9295a171d129f41',
