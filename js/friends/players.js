@@ -15,8 +15,10 @@ function card(id,name,art,onClick,cls=''){
 }
 // Installed versions: this copy's own numbers, the other copy's from its offline cache (same origin, own cache name).
 async function installed(){
-  let names=[];try{names=await caches.keys();}catch{/* no cache access: unknown */}
-  const mainCache=names.map(n=>n.match(/^farbtupf-v([\d.]+)-d[\d.]+-waldpost$/)).find(Boolean),devCache=names.map(n=>n.match(/^farbtupf-v[\d.]+-d([\d.]+)-waldpost-dev$/)).find(Boolean);
+  // Only the cache its worker marked as active counts: an empty leftover or a download under way is not installed.
+  const active=[];
+  try{for(const name of await caches.keys())if(name.startsWith('farbtupf-')&&(await (await caches.open(name)).keys()).some(r=>r.url.endsWith('/.farbtupf-active-cache')))active.push(name);}catch{/* no cache access: unknown */}
+  const mainCache=active.map(n=>n.match(/^farbtupf-v([\d.]+)-d[\d.]+-waldpost$/)).find(Boolean),devCache=active.map(n=>n.match(/^farbtupf-v[\d.]+-d([\d.]+)-waldpost-dev$/)).find(Boolean);
   state.main.installed=FK.DEV_SITE?(mainCache?.[1]||null):FK.VERSION;
   state.dev.installed=FK.DEV_SITE?FK.DEV_VERSION:(devCache?.[1]||null);
 }
@@ -40,9 +42,17 @@ async function update(){
   state.message='Die neue Version wird geladen …';drawVersions();
   const here=FK.DEV_SITE?state.dev:state.main,other=FK.DEV_SITE?'':'dev/';
   try{
-    if(!FK.DEV_SITE&&newer(state.dev)||FK.DEV_SITE&&newer(state.main)){const reg=await navigator.serviceWorker?.getRegistration(new URL(other,P.root()).href);await reg?.update();}
+    if(!FK.DEV_SITE&&newer(state.dev)||FK.DEV_SITE&&newer(state.main)){const reg=await navigator.serviceWorker?.getRegistration(new URL(other,P.root()).href);await reg?.update();await loaded(reg?.installing);}
   }catch{/* the other copy updates when it is opened */}
-  if(newer(here))FK.updates?.check();else setTimeout(check,4000);
+  if(newer(here))FK.updates?.check();else check();
+}
+// Until the other copy's download has ended, so that the version row then tells the truth.
+function loaded(worker){
+  return new Promise(resolve=>{
+    if(!worker){resolve();return;}
+    const inspect=()=>{if(['activated','redundant'].includes(worker.state)){worker.removeEventListener('statechange',inspect);resolve();}};
+    worker.addEventListener('statechange',inspect);inspect();
+  });
 }
 function versionRow(label,v){
   const text=state.offline?'offline – nicht geprüft':state.checking&&!v.online?'wird geprüft …':!v.installed?(v.online?'online: '+v.online:'–'):newer(v)?'neu: '+v.online:'aktuell';
