@@ -94,8 +94,8 @@ Code: `js/friends/puzzle-rating.js`, `pickAt`/`grow`/`begin` in `js/friends/puzz
 
 The younger child (kindergarten, 4 years old) is the second player on «Wer spielt?». She cannot read, and nothing is read aloud, so an adult says what to do the first time. Her selection is written in [`js/friends/kindergarten.js`](../js/friends/kindergarten.js):
 
-- **Rätsel whose pictures carry the task:** Mengen vergleichen, Mengen gezielt zählen, Mengen verteilen, Reihen ergänzen, Muster fortsetzen, Muster spiegeln, Schritte im Raum planen, Gegenstände merken, Verstecke wiederfinden, Wörter in Silben zerlegen, Reime erkennen. No reading, letters, written sums or missing numbers.
-- **Only their easy Aufgaben**, for example quantities to 10. The kindergarten Stufen 0.1–0.4 (ranks −4 to −1) refine what is one Stufe for the older child. Later Aufgaben keep their written Stufe.
+- **The owner's picks (22 Dec 2026):** Mengen vergleichen up to 5 fish, Mengen verteilen up to 10 berries, Verstecke wiederfinden with 3 acorns, Gegenstände merken, Muster fortsetzen with repeats of 3, Reihen ergänzen with 2 different things, Mengen gezielt zählen with 6 or 7 ladybirds. Everything else was judged too hard for now; a new step needs the owner's pick.
+- The kindergarten Stufen 0.1–0.4 (ranks −4 to −1) order these Aufgaben for the rating system. Memory keeps its Merkstufen.
 - The rating system, five Aufgaben per letter and the Lernstand work as for the older child.
 - No Aufgabe changes, so reviews and the release list stay as they are.
 

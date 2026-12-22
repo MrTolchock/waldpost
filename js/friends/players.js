@@ -1,6 +1,6 @@
 /* «Wer spielt?» (owner request 6 Dec 2026): the start of the children's version. Cards with just a name and a
    picture, one set of painted forest finds (owner choice 6 Dec 2026): the child (Ahornblatt, named on this device), the
-   kindergarten child (Eichenblatt, 22 Dec 2026, also named on this device),
+   kindergarten child (Birkenblatt, 22 Dec 2026, also named on this device),
    Gast (Tannenzapfen) and Entwicklung (Eichel; asks the parent question first). No animal: the fox is the game's character. Below them the installed and published versions of both copies, and one update button.
    Who is playing is kept in js/core/player.js. */
 (function(){
@@ -96,7 +96,7 @@ FK.screen('players',{
     paper.replaceChildren(h('h1',{class:'pl-title',text:'Wer spielt?'}),
       h('div',{class:'pl-cards'},
         card('child',P.label(),picture('maple-leaf'),()=>pick('child'),'is-child'),
-        card('child2',P.label('child2'),picture('oak-leaf'),()=>pick('child2'),'is-child'),
+        card('child2',P.label('child2'),picture('birch-leaf'),()=>pick('child2'),'is-child'),
         card('guest','Gast',picture('pine-cone'),()=>pick('guest')),
         card('dev','Entwicklung',picture('acorn'),()=>pick('dev'))),
       versionBox);

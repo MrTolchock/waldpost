@@ -1,18 +1,18 @@
 /* The kindergarten player (js/core/player.js, js/friends/kindergarten.js; design/LEVELS.md «Kindergarten»). */
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const {setup}=require('../tools/puzzle-catalogue.cjs');
-const root=path.join(__dirname,'..'),READING=['friends-badger','read-do','read-puzzle','vowels'];
+const root=path.join(__dirname,'..'),PICKS={compare:10,picnic:14,'friends-ibex':18,'friends-beaver':25,count:6,treasure:32,hide:10};
 
-test('her Rätsel need no reading, and every Stufe has enough Aufgaben and a Kann-Satz',()=>{
+test('she gets exactly the Rätsel and steps the owner picked, each with a Kann-Satz',()=>{
  const {FK}=setup(),K=FK.kindergarten;
- for(const id of READING)assert.equal(K.has(id),false,id);
- const hers=FK.friendsLibrary.catalogue().filter(g=>K.has(g.id));assert.equal(hers.length,11);
+ const hers=FK.friendsLibrary.catalogue().filter(g=>K.has(g.id));
+ assert.deepEqual(Object.fromEntries(hers.map(g=>[g.id,K.items(g.id).length]).sort()),Object.fromEntries(Object.entries(PICKS).sort()));
  assert.ok(new Set(hers.map(g=>g.host)).size>=6,'enough friends for letters');
  for(const g of hers){
-  assert.ok(K.items(g.id).length>=10,g.id+' can fill two rounds without repeating');assert.ok(K.rule(g.id));
+  assert.ok(K.rule(g.id));
   for(const [l] of K.distribution(g.id)){assert.ok(K.step(l),l);assert.ok(K.STEPS[g.id]?.[l]||FK.lernweg.step(g.id,l),g.id+' '+l+' has a Kann-Satz');}
  }
- assert.ok(K.items('count').every(it=>it.question.count<=10));assert.ok(K.items('compare').every(it=>Math.max(it.question.a,it.question.b)<=10));
+ assert.ok(K.items('count').every(it=>it.question.count<=7));assert.ok(K.items('compare').every(it=>Math.max(it.question.a,it.question.b)<=5));
 });
 
 function young(){
