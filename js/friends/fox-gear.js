@@ -13,6 +13,15 @@ export function bend(p, a) { if (!p.body) return; p.body.rotation.x += a; p.body
 const sit = (p, k) => { if (p.body) p.body.position.y -= .11 * k; p.legs.forEach((l, i) => { l.rotation.x += (-1.4 - l.rotation.x) * k; l.rotation.z += (i ? 1 : -1) * .16 * k; }); };
 const arm = (p, i, x, z, k) => { const a = p.arms[i]; if (!a) return; a.rotation.x += (x - a.rotation.x) * k; a.rotation.z += ((i ? 1 : -1) * z - a.rotation.z) * k; };
 
+/** On a bench: he shuffles into place, and after what he does there he looks about with swinging legs and rests his chin on his paws; then again from the start, for as long as he likes. */
+const seated = (p, u, t, busy) => {
+  const place = bell(u / .1, .3, .7), look = bell((u - .48) / .26, .15, .85), chin = bell((u - .73) / .27, .14, .9), swing = Math.max(look, busy);
+  sit(p, 1); for (const i of [0, 1]) { arm(p, i, -1.22, .02, 1); arm(p, i, -2.0, -.34, chin); } p.legs.forEach((l, i) => { l.rotation.x += Math.sin(t * 5.2 + i * Math.PI) * .3 * swing; });
+  if (p.body) { p.body.rotation.x += .1 + .13 * chin; p.body.rotation.z += Math.sin(t * 13) * .07 * place + Math.sin(t * 1.4) * .035 * look; }
+  if (p.head) { p.head.rotation.x += -.1 + .06 * chin; p.head.rotation.y += Math.sin((u - .48) / .26 * Math.PI * 2) * .55 * look; p.head.rotation.z += .13 * chin + Math.sin(t * 1.4 - .6) * .07 * look; }
+  p.eyes.forEach(e => { e.scale.y *= 1 - .35 * chin; }); if (p.tail) p.tail.rotation.y += Math.sin(t * (look > .5 ? 6 : 2.4)) * (.16 + .2 * look);
+};
+
 export const FOX_TRICKS = {
   // out of the backpack: the hat goes on with both paws, then the mittens, then a little hop because it is warm
   dress(p, u) { const back = bell(u / .3, .5, .7), up = bell((u - .2) / .4, .3, .75), rub = bell((u - .62) / .34, .2, .8);
@@ -35,6 +44,31 @@ export const FOX_TRICKS = {
   crawl(p, u, t) { const k = ease(u * 4); bend(p, .95 * k); for (const i of [0, 1]) arm(p, i, -1.0 + Math.sin(t * 12 + i * Math.PI) * .5, .1, k); p.legs.forEach((l, i) => { l.rotation.x += Math.sin(t * 12 + i * Math.PI) * .4 * k; }); if (p.head) p.head.rotation.x -= .55 * k; },
   // up the rope ladder, paw over paw
   climb(p, u, t) { const k = ease(u * 6); for (const i of [0, 1]) { const s = Math.sin(t * 9 + i * Math.PI); arm(p, i, -2.5 + s * .5, .12, k); p.legs[i] && (p.legs[i].rotation.x += (-.5 - s * .55) * k); } if (p.head) p.head.rotation.x -= .4 * k; if (p.body) p.body.rotation.z += Math.sin(t * 9) * .07 * k; if (p.tail) p.tail.rotation.y += Math.sin(t * 9) * .3 * k; },
+  // up onto the bench at the picnic table, with a little swing
+  perch(p, u) { const low = bell(u / .4, .5, .7), up = bell((u - .2) / .6, .3, .75); bend(p, .35 * low); for (const i of [0, 1]) arm(p, i, -.6, .7, up); sit(p, ease((u - .45) / .5)); if (p.tail) p.tail.rotation.x += .3 * up; },
+  // at the picnic table he takes the cup, drinks twice and sets it down
+  table(p, u, t) {
+    const take = bell((u - .1) / .09, .45, .7), drink = bell((u - .165) / .1, .25, .75) + bell((u - .285) / .1, .25, .75), hold = bell((u - .13) / .29, .1, .9), back = Math.max(take, bell((u - .4) / .08, .4, .6));
+    seated(p, u, t, .35 * hold); arm(p, 1, -1.38, .12, back); arm(p, 1, -1.5, -.12, hold); arm(p, 1, -1.98, -.4, drink);
+    if (p.body) p.body.rotation.x += .1 * back - .1 * drink; if (p.head) p.head.rotation.x += .14 * back - .24 * drink; p.eyes.forEach(e => { e.scale.y *= 1 - .75 * drink; });
+  },
+  // at the stump there is honey: a paw into the pot, and into the mouth, twice
+  honey(p, u, t) {
+    const dip = bell((u - .1) / .1, .45, .7) + bell((u - .28) / .1, .45, .7), lick = bell((u - .175) / .12, .2, .85) + bell((u - .355) / .12, .2, .85);
+    seated(p, u, t, .35 * lick); arm(p, 1, -1.12 + Math.sin(t * 9) * .06, .02, dip); arm(p, 1, -2.0 + Math.sin(t * 12) * .07, -.4, lick);
+    if (p.body) p.body.rotation.x += .2 * dip; if (p.head) { p.head.rotation.x += .16 * dip - .06 * lick + Math.sin(t * 12) * .04 * lick; p.head.rotation.z += .1 * lick; } p.eyes.forEach(e => { e.scale.y *= 1 - .6 * lick; });
+  },
+  // both paws on the trunk, and shake
+  shaketree(p, u, t) { const on = bell(u, .2, .94), k = bell((u - .16) / .8, .45, .9), w = Math.sin(t * 15); for (const i of [0, 1]) arm(p, i, -1.62 + w * .16 * k, .06, on); if (p.body) p.body.rotation.x += (.16 + w * .11 * k) * on; if (p.head) p.head.rotation.x += (-.2 - w * .12 * k) * on; p.legs.forEach((l, i) => { l.rotation.x += (i ? .22 : -.16) * on; }); p.ears.forEach(e => { e.rotation.x += w * .2 * k; }); if (p.tail) p.tail.rotation.y += w * .3 * k; },
+  // plop: the apple lands on his head; he ducks, rubs the place and sees where it went
+  bonk(p, u, t) { const hit = bell(u / .34, .3, .5), rub = bell((u - .22) / .6, .25, .75); if (p.body) { p.body.scale.y *= 1 - .13 * hit; p.body.scale.x *= 1 + .06 * hit; } if (p.head) { p.head.rotation.x += .22 * hit + .2 * ease((u - .55) / .3); p.head.rotation.z += .12 * rub; } arm(p, 0, -2.9 + Math.sin(t * 16) * .12, .1, rub); arm(p, 1, -.4, .7, hit); p.ears.forEach((e, i) => { e.rotation.z += (i ? -.5 : .5) * hit; }); p.eyes.forEach(e => { e.scale.y *= 1 - .8 * hit; }); },
+  // down to the apple and up with it
+  fetch(p, u) { const down = bell(u / .82, .5, .62); bend(p, .95 * down); arm(p, 1, -.75, .1, down); arm(p, 0, .5, .5, down); arm(p, 1, -1.5, -.05, ease((u - .7) / .3)); if (p.head) p.head.rotation.x -= .35 * down; },
+  // up on the trunk: one paw holds on, the other reaches into the crown for an apple
+  pluck(p, u, t) { const reach = bell(u / .66, .4, .9), slide = ease((u - .56) / .2); arm(p, 0, -2.35, .1, 1); arm(p, 1, -2.2, .1, 1); arm(p, 1, -.45, 2.5, reach); arm(p, 1, -1.2, .75, slide); p.legs.forEach((l, i) => { l.rotation.x += -.75 + (i ? .25 : 0); }); if (p.head) { p.head.rotation.x -= .5 * reach; p.head.rotation.y -= .5 * reach; } if (p.tail) p.tail.rotation.y += Math.sin(t * 9) * .3; },
+  // the apple: three hearty bites, chewing in between (u: .2, .46 and .72 are the bites, world/apple-tree.js)
+  apple(p, u, t) { const bite = [.2, .46, .72].reduce((k, a) => k + bell((u - a + .09) / .14, .55, .75), 0), chew = [.24, .5, .76].reduce((k, a) => k + bell((u - a) / .17, .15, .85), 0), all = 1 - ease((u - .92) / .08); arm(p, 1, -1.5, -.05, all); arm(p, 1, -2.0, -.42, bite); arm(p, 0, -.5, .3, all);
+    if (p.head) { p.head.rotation.x += .16 * bite + Math.sin(t * 17) * .075 * chew; p.head.rotation.z += Math.sin(t * 5) * .1 * chew; } p.eyes.forEach(e => { e.scale.y *= 1 - .55 * chew; }); if (p.tail) p.tail.rotation.y += Math.sin(t * 13) * .4 * chew; },
   // a present for a friend: over the shoulder into the backpack, hold it out, and let it fly the last bit
   give(p, u, t) { const back = bell(u / .34, .4, .7), out = bell((u - .28) / .34, .3, .72), joy = bell((u - .62) / .36, .3, .75); arm(p, 1, 1.35, .3, back); if (p.body) p.body.rotation.y -= .4 * back; bend(p, .18 * out); arm(p, 1, -1.65, .1, out);
     if (p.head) { p.head.rotation.x += .1 * out; p.head.rotation.z += Math.sin(t * 7) * .1 * joy; } if (p.tail) p.tail.rotation.y += Math.sin(t * 14) * .42 * Math.max(out, joy); p.eyes.forEach(e => { e.scale.y *= 1 - .5 * joy; }); },
@@ -95,6 +129,18 @@ export function mushroomPieces(kind, h = .2) {
     : [[new THREE.LatheGeometry([[0, 0], [.21, .02], [.25, .2], [.19, .45], [.15, .62], [0, .64]].map(([r, y]) => new THREE.Vector2(r * h, y * h)), 14), '#f1e2c4'], [new THREE.SphereGeometry(.44 * h, 18, 9, 0, Math.PI * 2, 0, Math.PI * .56).scale(1, .82, 1).translate(0, .6 * h, 0), (x, y) => y > h * .86 ? '#9a5c2c' : '#84491f'], [new THREE.CircleGeometry(.43 * h, 18).rotateX(Math.PI / 2).translate(0, .55 * h, 0), '#ecd9ac']];
 }
 
+/** The red enamel cup from the picnic table, its foot at the origin. */
+const cupPieces = () => [[new THREE.LatheGeometry([[0, .004], [.024, .004], [.028, 0], [.03, .012], [.036, .066], [.037, .07], [.033, .068], [.027, .014], [0, .012]].map(([r, y]) => new THREE.Vector2(r, y)), 20), (x, y, z) => y > .064 ? CREAM : Math.hypot(x, z) < .0325 && y > .013 && y < .064 ? '#e9dcc2' : '#c8362b'], [new THREE.CircleGeometry(.031, 18).rotateX(-Math.PI / 2).translate(0, .052, 0), '#8a4a26'], [new THREE.TorusGeometry(.018, .005, 7, 14, Math.PI).rotateZ(-Math.PI / 2).translate(.034, .036, 0), '#b52e24']];
+
+/** An apple with so many bites out of it (0…2), or its core (3); its middle at the origin. */
+const applePieces = bites => { const R = .05, g = new THREE.SphereGeometry(R, 30, 22), q = g.attributes.position, mouths = [[-.35, .1, .93], [.62, .12, .77], [-.95, -.05, .3]].slice(0, bites), eaten = [];
+  for (let i = 0; i < q.count; i++) { let x = q.getX(i), y = q.getY(i), z = q.getZ(i); const r = Math.hypot(x, z) / R; y -= .02 * Math.exp(-r * r * 9) * Math.sign(y); let bare = 0;
+    if (bites > 2) { const k = 1 - .62 * Math.exp(-((y / R) ** 2) * 3.2); x *= k; z *= k; bare = Math.abs(y / R) < .7 ? 1 : 0; }
+    else for (const [a, b, c] of mouths) { const d = Math.hypot(x - a * R * 1.12, y - b * R * 1.12, z - c * R * 1.12), m = R * .72; if (d < m) { const k = 1 - (m - d) / R * .85; x *= k; y *= k; z *= k; bare = 1; } }
+    q.setXYZ(i, x, y, z); eaten.push([x, y, z, bare]); }
+  const bareAt = (x, y, z) => eaten.reduce((n, e) => { const d = (e[0] - x) ** 2 + (e[1] - y) ** 2 + (e[2] - z) ** 2; return d < n[0] ? [d, e[3]] : n; }, [9, 0])[1];
+  return [[g, bites ? (x, y, z) => bareAt(x, y, z) ? '#f6e7b4' : '#c9281d' : (x, y) => y > R * .72 ? '#c98a2a' : '#c9281d'], [new THREE.CylinderGeometry(.0035, .0045, .03, 6).rotateZ(.25).translate(.003, R * .95, 0), '#5b3a20'], [ball(.012, 1.7, .3, .9, .02, R * 1.12, 0), '#5f8f2f']]; };
+
 export function createFoxGear(rig) {
   let on = false, hat, mitts, pack, flap, held, contents, store = [], shown = [], souwester = null, wear = 0, wearing = false, bounce = 1, hatOn = 0, held2 = null, coat = [], coatOn = 0, wet = false;
   function attach() {
@@ -125,7 +171,7 @@ export function createFoxGear(rig) {
     held = new THREE.Group(); held.position.set(.034, -.235, .075); p.arms[1].add(held);
     held2 = new THREE.Group(); held2.position.set(-.034, -.235, .075); p.arms[0].add(held2);
   }
-  const things = {}, thing = kind => things[kind] || (things[kind] = kind === 'red' || kind === 'blue' ? build([0, 1, 2].map(k => [new THREE.SphereGeometry(.021, 10, 8).translate(Math.cos(k * 2.1) * .019, Math.sin(k * 2.1) * .019, 0), kind === 'red' ? '#d32a2a' : '#4653b8']), 'berry') : build(mushroomPieces(kind, .15).map(([g, c]) => [g.rotateX(1.6), c]), 'mushroom'));
+  const laid = (m, f) => { f(m.geometry); return m; }, things = {}, thing = kind => things[kind] || (things[kind] = kind.startsWith('apple') ? laid(build(applePieces(+kind[5]), 'apple'), g => g.rotateX(1.3).translate(0, -.012, .02)) : kind === 'honey' ? build([[ball(.03, 1.15, .7, 1, 0, -.012, -.012), '#f0a21c'], [ball(.011, .8, 1.7, .8, .008, -.034, -.004), '#f0a21c']], 'honey') : kind === 'cup' ? laid(build(cupPieces(), 'cup'), g => g.translate(0, -.035, 0).rotateX(1.75).translate(0, 0, .018)) : kind === 'red' || kind === 'blue' ? build([0, 1, 2].map(k => [new THREE.SphereGeometry(.021, 10, 8).translate(Math.cos(k * 2.1) * .019, Math.sin(k * 2.1) * .019, 0), kind === 'red' ? '#d32a2a' : '#4653b8']), 'berry') : build(mushroomPieces(kind, .15).map(([g, c]) => [g.rotateX(1.6), c]), 'mushroom'));
   rig.ready.then(attach);
   return {
     /** Hold something in the right paw (`left`: the other one); null lets go. */
@@ -135,7 +181,7 @@ export function createFoxGear(rig) {
     /** The mushroom he put in last comes out again (its kind), or null. */
     take() { const kind = store.pop() || null; if (kind) { bounce = 0; if (shown.length > store.length) { const m = shown.pop(); m.removeFromParent(); m.geometry.dispose(); } } return kind; },
     /** One mushroom by itself, the size of the one in his paw (the caller scales it like him and lets go of it). */
-    piece(kind) { return build(mushroomPieces(kind, .15), 'present'); },
+    piece(kind) { return kind.startsWith('apple') ? build(applePieces(+kind[5]), 'present') : kind === 'cup' ? build(cupPieces(), 'cup') : build(mushroomPieces(kind, .15), 'present'); },
     /** Where the thing in his right paw is, in the world. */
     paw(out) { return on ? held.getWorldPosition(out) : null; },
     empty() { store = []; for (const m of shown) { m.removeFromParent(); m.geometry.dispose(); } shown = []; },
