@@ -36777,6 +36777,24 @@
       "at": "2026-12-22T20:21:32.592Z",
       "seen": true,
       "operation": "897375fe-0fb5-472d-857d-d52f7c917747"
+    },
+    "hide/nest-14@d484d5700c1e1c1c": {
+      "key": "hide/nest-14",
+      "revision": "d484d5700c1e1c1c",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T20:21:37.952Z",
+      "seen": true,
+      "operation": "b204d9e9-91f2-4822-870b-8bf106aa3e68"
+    },
+    "hide/nest-15@00e899430d6f82dd": {
+      "key": "hide/nest-15",
+      "revision": "00e899430d6f82dd",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T20:21:42.540Z",
+      "seen": true,
+      "operation": "974464ad-be2a-4c9d-9c6d-8c24934225e1"
     }
   },
   "history": [
