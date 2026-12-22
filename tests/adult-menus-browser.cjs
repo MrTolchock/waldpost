@@ -15,7 +15,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
   const font=locator=>locator.evaluate(el=>{const s=getComputedStyle(el);return [s.fontFamily,s.fontSize,s.fontWeight,s.color];});
   await page.evaluate(()=>FK.go('settings'));const settings=await frame(),heading=await font(page.locator('.setting-head h2').first());
   assert.ok(parseFloat(settings.borderRadius)>=26);assert.equal(settings.fontSize,'16px');assert.equal(await page.locator('.ff-developer-panel,input[aria-label="Entwicklermodus"]').count(),0,'the development copy opens from «Wer spielt?», not from Settings');assert.equal(await page.locator('.ff-player-settings').getByRole('button',{name:'Spieler wechseln',exact:true}).count(),1);assert.match(await page.locator('.ff-data-settings').innerText(),/45 Tage/);
-  const name=await page.locator('.ff-player-name').evaluate(el=>el.getBoundingClientRect().height);assert.ok(name>=48,'the name field is easy to tap');
+  const names=await page.locator('.ff-player-name').evaluateAll(els=>els.map(el=>el.getBoundingClientRect().height));assert.equal(names.length,2,'a name field per child');assert.ok(names.every(n=>n>=48),'the name field is easy to tap');
   await page.screenshot({path:shots+'/settings-'+width+'.png'});
   await page.locator('.ff-data-settings').scrollIntoViewIfNeeded();await page.screenshot({path:shots+'/settings-protocol-'+width+'.png'});
   await page.getByRole('button',{name:"Rätsel-Galerie",exact:true}).click();assert.deepEqual(await frame(),settings);
