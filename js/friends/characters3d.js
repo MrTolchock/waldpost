@@ -6,6 +6,8 @@
 import {THREE} from '../scene/materials.js';
 import {createLiveliness} from './liveliness.js';
 import {FOX_TRICKS} from './fox-gear.js';
+import {createFace} from './faces.js';
+import {createGestures} from './gestures.js';
 
 const TAU=Math.PI*2,SPHERE=new THREE.SphereGeometry(1,32,22);
 const smooth=(a,b,x)=>THREE.MathUtils.smoothstep(x,a,b);
@@ -267,29 +269,18 @@ export const plushDusk={value:0};
 // The sun as the fur sees it (view space, its length the strength; forest3d.js sets it, 0 elsewhere): the fur edges that
 // face the sun, and all edges when a friend stands against the light, glow golden.
 export const plushSun={value:new THREE.Vector3()};
-function plushFur(source,{fuzz=1,rim=.5}={}){const m=source.clone();m.vertexColors=true;m.roughness=.92;m.metalness=0;
+function plushFur(source,face,{fuzz=1,rim=.5}={}){const m=source.clone();m.vertexColors=true;m.roughness=.92;m.metalness=0;
   m.onBeforeCompile=sh=>{sh.uniforms.plDusk=plushDusk;sh.uniforms.plSun=plushSun;sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vPl;').replace('#include <begin_vertex>','#include <begin_vertex>\nvPl=position;');
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vPl;uniform float plDusk;uniform vec3 plSun;'+NOISE)
       .replace('#include <color_fragment>',`#include <color_fragment>\n float plFw=length(fwidth(vPl)),plFine=clamp(1.4-plFw*300.,0.,1.),plCoarse=clamp(1.4-plFw*90.,0.,1.);\n float fz=mix(.5,plNoise(vPl*vec3(330.,62.,330.)),plFine)*.6+mix(.5,plNoise(vPl*95.+7.),plCoarse)*.4; diffuseColor.rgb*=mix(1.,.87+.24*fz,${fuzz.toFixed(2)});`)
       .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>\n vec3 fzN=vec3(plNoise(vPl*vec3(280.,70.,280.)),plNoise(vPl*vec3(280.,70.,280.)+3.1),plNoise(vPl*vec3(280.,70.,280.)+5.7))-.5; normal=normalize(normal+fzN*plFine*${(.34*fuzz).toFixed(2)});`)
-      .replace('#include <opaque_fragment>',`float plRim=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),2.4);\n outgoingLight+=diffuseColor.rgb*vec3(1.,.9,.78)*plRim*${(rim*1.25).toFixed(2)}+vec3(1.,.95,.84)*pow(plRim,1.7)*.1+diffuseColor.rgb*.07+vec3(1.,.58,.28)*plRim*plRim*plDusk*.55;\n float plSr=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),2.6);\n outgoingLight+=diffuseColor.rgb*vec3(1.,.8,.52)*plSr*(max(0.,dot(normal,plSun))*1.15+max(0.,-plSun.z)*.7);\n #include <opaque_fragment>`);};
-  m.customProgramCacheKey=()=>'plush-fur-'+fuzz+'-'+rim;return m;}
-// Eyes: the painted catchlights glow a little, so the eyes look wet and alive in any light.
-function plushGloss(source){const m=Object.assign(source.clone(),{map:eyes(),roughness:.12});
-  m.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <opaque_fragment>','#ifdef USE_MAP\n float plC=step(vMapUv.x,.5)*smoothstep(.9,.99,min(diffuseColor.r,min(diffuseColor.g,diffuseColor.b)));\n outgoingLight+=vec3(plC)*.75;\n#endif\n#include <opaque_fragment>');};
-  m.customProgramCacheKey=()=>'plush-gloss';return m;}
-// The painted eye, as on the friends sheet (left half: cream eyeball shaded round its rim, thick dark upper lid,
-// big warm-brown iris lighter at the bottom, large pupil, two catchlights) next to plain white (right half) for
-// noses, teeth and buttons, which take their colour from the vertices. Drawn once, shared.
-let eyeAtlas=null;
-function eyes(){if(eyeAtlas)return eyeAtlas;const c=document.createElement('canvas');c.width=512;c.height=256;const g=c.getContext('2d');
-  g.fillStyle='#ffffff';g.fillRect(256,0,256,256);g.fillStyle='#2a1810';g.fillRect(0,0,256,256);
-  const ball=g.createRadialGradient(128,128,60,128,128,124);ball.addColorStop(0,'#fbf3e4');ball.addColorStop(.7,'#f4e6cf');ball.addColorStop(1,'#c9ac86');g.fillStyle=ball;g.beginPath();g.arc(128,128,121,0,TAU);g.fill();
-  const ir=g.createRadialGradient(128,168,8,128,138,84);ir.addColorStop(0,'#a5642e');ir.addColorStop(.55,'#6f3d1b');ir.addColorStop(.9,'#43220f');ir.addColorStop(1,'#2c160a');g.fillStyle=ir;g.beginPath();g.arc(128,138,84,0,TAU);g.fill();
-  g.fillStyle='#150b06';g.beginPath();g.arc(128,136,50,0,TAU);g.fill();
-  g.save();g.beginPath();g.rect(0,0,256,256);g.arc(128,163,134,0,TAU,true);g.clip('evenodd');g.fillStyle='#2a1810';g.fillRect(0,0,256,256);g.restore();
-  g.fillStyle='#fff';g.beginPath();g.ellipse(158,104,19,17,.4,0,TAU);g.fill();g.globalAlpha=.9;g.beginPath();g.arc(102,170,8,0,TAU);g.fill();g.globalAlpha=1;
-  eyeAtlas=new THREE.CanvasTexture(c);eyeAtlas.colorSpace=THREE.SRGBColorSpace;return eyeAtlas;}   // flipY stays on: the baked eye UVs run bottom to top
+      .replace('#include <opaque_fragment>',`float plRim=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),2.4);\n outgoingLight+=diffuseColor.rgb*vec3(1.,.9,.78)*plRim*${(rim*1.25).toFixed(2)}+vec3(1.,.95,.84)*pow(plRim,1.7)*.1+diffuseColor.rgb*.07+vec3(1.,.58,.28)*plRim*plRim*plDusk*.55;\n float plSr=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),2.6);\n outgoingLight+=diffuseColor.rgb*vec3(1.,.8,.52)*plSr*(max(0.,dot(normal,plSun))*1.15+max(0.,-plSun.z)*.7);\n #include <opaque_fragment>`);face?.fur(sh);};
+  m.customProgramCacheKey=()=>'plush-fur-'+fuzz+'-'+rim+(face?'-face':'');return m;}
+// Shiny parts: the eyes are drawn by faces.js (their catchlights glow a little, so they look wet and alive in any light);
+// noses, teeth and buttons take their colour from the vertices. The plain map only keeps the coordinates that tell them apart.
+let plainMap=null;
+function plushGloss(source,face){if(!plainMap){plainMap=new THREE.DataTexture(new Uint8Array([255,255,255,255]),1,1);plainMap.needsUpdate=true;}
+  const m=Object.assign(source.clone(),{map:plainMap,roughness:.12});m.onBeforeCompile=sh=>face?.gloss(sh);m.customProgramCacheKey=()=>'plush-gloss-face';return m;}
 const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 export const castReady=Promise.all(CAST.map(id=>loader.loadAsync(new URL('../../assets/characters/'+id+'.glb',import.meta.url).href).then(g=>{baked[id]=g.scene;}).catch(()=>{/* keep the procedural model */}))).then(()=>CAST.filter(id=>baked[id]));
 
@@ -375,12 +366,13 @@ const TRICKS={
 Object.assign(TRICKS,FOX_TRICKS);
 function pointPose(p,e){const a=p.legs.length?p.arms[1]:null;if(a){a.rotation.x=-1.62*e;a.rotation.z=-.1*e;a.scale.y*=1+.35*e;}if(p.body){p.body.rotation.x+=.1*e;p.body.rotation.y+=-.18*e;}if(p.head){p.head.rotation.x-=.1*e;p.head.rotation.y+=.18*e;}}
 export const TRICK_OF={squirrel:'dig',badger:'dig',beaver:'slap',owl:'headturn',mouse:'spin',bird:'flutter',kingfisher:'flutter',hedgehog:'curl',deer:'leap',frog:'leap',fish:'jump',ibex:'butt'};
+const LASTING={wave:'waving',happy:'joy',eat:'bite'};
 function plushModel(id,height){
   const model=cloneSkinned(baked[id]),bones={},meshes=[];
   // Characters stay out of the static shadow map (it is not redrawn as they move); each has a soft contact shadow.
   model.traverse(o=>{if(o.isBone)bones[o.name]=o;if(o.isSkinnedMesh){meshes.push(o);o.castShadow=false;o.frustumCulled=false;}});
-  const own=new Map();for(const m of meshes){if(!own.has(m.material))own.set(m.material,m.material.name==='fur'?plushFur(m.material):plushGloss(m.material));m.material=own.get(m.material);}
   const list=prefix=>Object.keys(bones).filter(n=>n.startsWith(prefix+'_')).sort((a,b)=>+a.split('_')[1]-+b.split('_')[1]).map(n=>bones[n]);
+  const face=createFace(id,{bones,meshes,eyes:list('eye')}),own=new Map();for(const m of meshes){if(!own.has(m.material))own.set(m.material,m.material.name==='fur'?plushFur(m.material,face):plushGloss(m.material,face));m.material=own.get(m.material);}
   const root=new THREE.Group();root.add(model);
   const parts={root,body:bones.body,bodyY:bones.body?bones.body.position.y:0,head:bones.head,eyes:list('eye'),ears:list('ear'),arms:list('arm'),legs:list('leg'),tail:bones.tail,tailTip:null,wings:list('wing')};
   for(const e of parts.ears)e.userData.z=e.rotation.z;
@@ -391,26 +383,26 @@ function plushModel(id,height){
   model.updateMatrixWorld(true);const box=new THREE.Box3();for(const m of meshes)if(m.visible){m.skeleton.update();m.computeBoundingBox();box.union(m.boundingBox.clone().applyMatrix4(m.matrixWorld));}
   root.scale.setScalar(height/((box.max.y-box.min.y)||1));
   const rest=new Map();model.traverse(o=>{if(o.isBone)rest.set(o,{p:o.position.clone(),q:o.quaternion.clone()});});
-  const animate=animator(parts),lively=createLiveliness(parts,id),manner=MANNERS[id]?.(parts);let clock=0;
+  const animate=animator(parts),gestures=createGestures(parts,face,id),lively=createLiveliness(parts,id,gestures),manner=MANNERS[id]?.(parts);let clock=0;
   function update(dt,state={}){
-    lively.reset();
+    lively.reset();gestures.reset();
     for(const [b,r]of rest){if(b===parts.body||b===parts.head||b===parts.tail||parts.arms.includes(b)||parts.legs.includes(b)){b.position.copy(r.p);}}
     if(parts.body){parts.body.rotation.set(0,0,0);parts.body.scale.set(1,1,1);}parts.root.rotation.set(0,0,0);
     if(parts.tail)parts.tail.rotation.setFromQuaternion(rest.get(parts.tail).q);
-    const showing=state.action==='trick'||state.action==='point',own=manner&&!state.reduced&&!showing,shared=(own&&(state.action==='greet'||state.action==='look'))||showing||state.action==='hello'?{...state,action:''}:state;
+    const showing=state.action in LASTING&&!state.reduced||state.action==='trick'||state.action==='point'||state.action==='gesture',own=manner&&!state.reduced&&!showing,shared=(own&&(state.action==='greet'||state.action==='look'))||showing||state.action==='hello'?{...state,action:''}:state;
     animate(dt,shared);if(state.action==='sleep'&&id==='fox')plushSleep(parts);if(own)manner(dt,state);
     if(state.action==='trick'&&!state.reduced&&TRICKS[state.trick]){clock+=dt;TRICKS[state.trick](parts,state.u||0,clock);}
-    // a happy squint at the end of a trick and while greeting Fuchs
-    {const happy=state.action==='trick'&&id!=='fox'?THREE.MathUtils.smoothstep(state.u||0,.72,.85)*(1-THREE.MathUtils.smoothstep(state.u||0,.96,1)):(state.action==='greet'||state.action==='hop')?1:0;if(happy&&!state.reduced)for(const e of parts.eyes)e.scale.y=Math.min(e.scale.y,1-.45*happy);}
+    if(!state.reduced){const lasting=LASTING[state.action];if(state.action==='gesture'||lasting){clock+=dt;gestures.play(lasting||state.gesture,state.u||0,clock);}}
     if(state.action==='point')pointPose(parts,state.reduced?1:Math.min(1,state.u??1));
     if(!state.reduced&&root.parent)lively.apply(dt,state,root.parent);
+    gestures.settle();face?.update(dt,gestures.face?{...state,...gestures.face}:state);
   }
-  return {root,parts,update,lod,meshes,paw:parts.arms[1]||parts.body};
+  return {root,parts,update,lod,meshes,face,paw:parts.arms[1]||parts.body};
 }
 // A rig shows the procedural model at once and becomes the baked plush model when it has loaded.
 function rig(id,height){
   const made=procedural[id]?procedural[id](height):{group:new THREE.Group(),parts:{},update(){}},group=made.group;
-  const out={group,height,get parts(){return current.parts;},update:(dt,s)=>current.update(dt,s),lod:level=>current.lod?.(level),plush:false,paw:made.paw||made.parts.arms?.[1]||made.parts.body};
+  const out={group,height,get parts(){return current.parts;},update:(dt,s)=>current.update(dt,s),lod:level=>current.lod?.(level),get face(){return current.face;},plush:false,paw:made.paw||made.parts.arms?.[1]||made.parts.body};
   let current=made;
   function upgrade(){if(!baked[id])return;const p=plushModel(id,height);group.clear();group.add(p.root);current=p;out.paw=p.paw;out.plush=true;}
   if(baked[id])upgrade();

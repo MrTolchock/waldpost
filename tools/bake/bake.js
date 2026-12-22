@@ -35,7 +35,7 @@ function rigOf(group) {
       bone = new THREE.Bone(); bone.name = o.name || 'eye'; bone.position.copy(o.position); bone.quaternion.copy(o.quaternion); bone.scale.copy(o.scale);
       parentBone.add(bone); bones.push(bone); byObject.set(o, bone); bone.userData.source = o;
     }
-    if (o.isMesh) meshes.push({mesh: o, bone});
+    if (o.isMesh && !o.userData.drawn) meshes.push({mesh: o, bone});
     for (const c of o.children) visit(c, bone);
   }
   for (const c of group.children) visit(c, root);
@@ -110,6 +110,11 @@ export async function bake(id) {
     model.add(skinned(fs, fur, 'fur_lod' + lod, skeleton), skinned(gs, gloss, 'gloss_lod' + lod, skeleton));
     report['lod' + lod] = {fur: fs.idx.length / 3, gloss: gs.idx.length / 3, source: (fData.idx.length + gData.idx.length) / 3};
   }
+  // where the drawn face lies, in the space of the joint that carries it (head, or body where there is no neck)
+  { const c = plush[builder]({detail: .3}).group; c.updateMatrixWorld(true); let at = null; c.traverse(o => { if (o.name === 'head') at = o; }); if (!at) c.traverse(o => { if (!at && o.name === 'body') at = o; });
+    const eyes = []; at.traverse(o => { if (o.isGroup && !o.name && o.children.some(q => q.isMesh && q.material.map)) eyes.push(o); });
+    const right = eyes.find(o => o.position.x > 0); right.children[0].geometry.computeBoundingSphere();
+    const n = v => +v.toFixed(4); report.face = {joint: at.name, eye: {x: n(right.position.x), y: n(right.position.y), z: n(right.position.z), r: n(right.children[0].geometry.boundingSphere.radius)}, ...at.userData.face}; }
   report.bones = skeleton.bones.map(b => b.name);
   const glb = await new GLTFExporter().parseAsync(scene, {binary: true, onlyVisible: false});
   let s = ''; const bytes = new Uint8Array(glb); for (let i = 0; i < bytes.length; i += 32768) s += String.fromCharCode(...bytes.subarray(i, i + 32768));

@@ -167,6 +167,9 @@ function stroke(joint, pts, r, color, mat, {flat = .5, seg = 16, ends = .35} = {
   const m = new THREE.Mesh(solid(g, color), mat); joint.add(m); return m;
 }
 const INK = C('#4a2a18');
+// The game draws brows and mouths itself, so that they can move (js/friends/faces.js): the kit notes where they lie, the
+// bake leaves these meshes out and writes the notes to js/friends/face-data.js.
+const note = (joint, key, value, ...meshes) => { (joint.userData.face ||= {})[key] = value; meshes.forEach(m => { m.userData.drawn = true; }); };
 /* Two eyes set into the head at (±x, y): size r, turned `yaw` outwards (less than the surface, so they look ahead). */
 function eyes(head, x, y, r, {yaw = .2, sink = .42, depth = .6, pitch = 0} = {}) {
   const f = head.userData.f;
@@ -174,7 +177,7 @@ function eyes(head, x, y, r, {yaw = .2, sink = .42, depth = .6, pitch = 0} = {})
 }
 /* Brows: short thick arcs above the eyes, higher towards the middle of each. */
 function brows(head, x, y, w, mat, {r = .011, tilt = .012, color = INK, arch = .012} = {}) {
-  for (const s of [-1, 1]) stroke(head, [[s * (x - w * .5), y + tilt * .4], [s * (x - w * .1), y + arch], [s * (x + w * .5), y - tilt]], r, color, mat);
+  note(head, 'brow', {x, y, w, r, tilt, arch, color: color.getHexString()}, ...[-1, 1].map(s => stroke(head, [[s * (x - w * .5), y + tilt * .4], [s * (x - w * .1), y + arch], [s * (x + w * .5), y - tilt]], r, color, mat)));
 }
 /* Nose: a rounded, slightly triangular button sitting on the muzzle tip at height y. */
 function nose(head, y, [w, h, d], color, {push = .35, x = 0} = {}) {
@@ -184,8 +187,9 @@ function nose(head, y, [w, h, d], color, {push = .35, x = 0} = {}) {
 }
 /* The friends' smile: a short line down from the nose and a soft curve to each side, turning up at the ends. */
 function smile(head, y, w, mat, {r = .0052, drop = .02, lift = .012, color = INK, top = null} = {}) {
-  if (top != null) stroke(head, [[0, top], [0, y - drop * .5]], r * .9, color, mat, {seg: 6, ends: .7});
-  for (const s of [-1, 1]) stroke(head, [[0, y - drop * .45], [s * w * .45, y - drop], [s * w * .85, y - drop * .4], [s * w, y + lift]], r, color, mat, {ends: .5});
+  const lines = top != null ? [stroke(head, [[0, top], [0, y - drop * .5]], r * .9, color, mat, {seg: 6, ends: .7})] : [];
+  for (const s of [-1, 1]) lines.push(stroke(head, [[0, y - drop * .45], [s * w * .45, y - drop], [s * w * .85, y - drop * .4], [s * w, y + lift]], r, color, mat, {ends: .5}));
+  note(head, 'mouth', {kind: 'smile', y, w, r, drop, lift, top, color: color.getHexString()}, ...lines);
 }
 
 /* ---------- Fuchs ---------- */
@@ -444,7 +448,8 @@ export function frog({detail = 1} = {}) {
     p => { const lip = sstep(.04, .015, p[1]) * sstep(-.02, .06, p[2]), blush = Math.max(inside(E([.15, .05, .11], [.04, .028, .04]), p, .02), inside(E([-.15, .05, .11], [.04, .028, .04]), p, .02)); return mixC([0, GR], [lip, CR], [p[2] < -.02 ? dots(p, 30, 28, .82) : 0, GRd], [blush * .55, PK]); }, {cell, mat: fur});
   const eyes_ = eyes(head, .112, .15, .056, {yaw: .2, sink: .3});
   // the wide frog smile, turning up at the corners; two small nostrils
-  stroke(head, [[-.15, .075], [-.12, .052], [-.06, .04], [0, .037], [.06, .04], [.12, .052], [.15, .075]], .0058, C('#2f5a20'), fur, {seg: 28, ends: .45});
+  note(head, 'mouth', {kind: 'wide', y: .055, w: .15, r: .0058, drop: .018, lift: .02, top: null, color: '2f5a20'},
+    stroke(head, [[-.15, .075], [-.12, .052], [-.06, .04], [0, .037], [.06, .04], [.12, .052], [.15, .075]], .0058, C('#2f5a20'), fur, {seg: 28, ends: .45}));
   [-1, 1].forEach(s => { const n = felt(new THREE.SphereGeometry(.0065, 8, 6), '#2f5a20', fur); n.position.set(s * .022, .092, (frontZ(head.userData.f, s * .022, .092) ?? .18) - .002); head.add(n); });
   const arms = [-1, 1].map(s => part(body, 'arm', [s * .15, .15, .09], [...chain([[0, 0, 0], [s * .02, -.06, .03], [s * .03, -.11, .05]], [.042, .036, .032]), ...toes(s * .034, -.128, .06, .018, s)], p => mixC([0, GR], [sstep(-.09, -.12, p[1]), YE]), {cell, mat: fur}));
   const legs = [-1, 1].map(s => part(body, 'leg', [s * .16, .1, -.03], [E([s * .03, 0, 0], [.095, .085, .125]), E([s * .07, -.072, .09], [.05, .026, .08], {k: .04}), ...toes(s * .075, -.078, .14, .022, s)], p => mixC([0, GR], [sstep(-.04, -.07, p[1]), YE]), {cell, mat: fur}));
@@ -485,7 +490,7 @@ export function fish({detail = 1} = {}) {
       return mixC([0, SV], [back, BL], [back * scales(p[1], p[2]) * (1 - face) * .6, BLd], [(1 - back) * scales(p[1], p[2]) * (1 - face) * .22, BL], [blush * .6, PK], [fin, OR], [fin * sstep(.6, 1, Math.abs(Math.sin(p[2] * 70))) * .5, ORd]); }, {cell, mat: fur});
   // the eyes sit on the sides of the face and look a little forward
   const eyes_ = [-1, 1].map(s => { const e = eye(.05); e.position.set(s * .1, .225, .135); e.rotation.y = s * .95; body.add(e); return e; });
-  const mouth = felt(new THREE.TorusGeometry(.02, .0075, 8, 18), '#c9604e', fur); mouth.position.set(0, .15, .247); mouth.rotation.x = .15; body.add(mouth);
+  const mouth = felt(new THREE.TorusGeometry(.02, .0075, 8, 18), '#c9604e', fur); mouth.position.set(0, .15, .247); mouth.rotation.x = .15; body.add(mouth); note(body, 'mouth', {kind: 'round', y: .15, w: .026, r: .006, drop: .0, lift: .0, top: null, color: 'c9604e'}, mouth);
   const arms = [-1, 1].map(s => part(body, 'arm', [s * .11, .13, .06], [E([s * .05, -.02, -.035], [.06, .018, .07], {rot: [0, 0, s * -.55]})], p => mixC([0, OR], [sstep(.5, 1, Math.abs(Math.sin(Math.atan2(p[2] + .1, Math.abs(p[0]) + .02) * 14))) * .45, ORd]), {cell, mat: fur}));
   const tail = part(body, 'tail', [0, .19, -.24], [T([0, 0, .02], [0, 0, -.07], .055, .032), E([0, .08, -.13], [.02, .105, .075], {rot: [-.5, 0, 0], k: .04}), E([0, -.08, -.13], [.02, .105, .075], {rot: [.5, 0, 0], k: .04})], p => mixC([0, BL], [sstep(-.03, -.08, p[2]), OR], [sstep(-.06, -.09, p[2]) * rays(p) * .5, ORd]), {cell, mat: fur});
   group.traverse(o => { if (o.isMesh) o.castShadow = true; });
