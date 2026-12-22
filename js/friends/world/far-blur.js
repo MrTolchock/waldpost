@@ -2,7 +2,7 @@
    (a strip across its upper part, softly masked), so the forest itself is drawn only once; it is gone entirely
    whenever the camera stands at its usual distance. */
 export function createFarBlur(canvas) {
-  const strips = [[2, '#000 0%,#000 26%,transparent 44%'], [5, '#000 0%,#000 12%,transparent 27%']].map(([px, mask]) => {
+  const strips = [[.8, '#000 0%,#000 26%,transparent 44%'], [1.8, '#000 0%,#000 12%,transparent 27%']].map(([px, mask]) => {
     const d = document.createElement('div'); d.setAttribute('aria-hidden', 'true'); d.className = 'ff-far-blur'; const m = 'linear-gradient(to bottom,' + mask + ')';
     Object.assign(d.style, {position: 'absolute', inset: '0', pointerEvents: 'none', display: 'none', maskImage: m, webkitMaskImage: m}); d.dataset.px = px; canvas.after(d); return d; });
   let was = -1;
