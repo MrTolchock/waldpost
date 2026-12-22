@@ -3447,9 +3447,7 @@
           "tokens": [
             "🥣"
           ],
-          "usedBy": [
-            "read-do"
-          ]
+          "usedBy": []
         },
         {
           "id": "spade",
@@ -3597,7 +3595,9 @@
             "height": 313.5
           },
           "tokens": [],
-          "usedBy": []
+          "usedBy": [
+            "picnic"
+          ]
         },
         {
           "id": "hedgehog",
@@ -4414,9 +4414,7 @@
           "tokens": [
             "🪣"
           ],
-          "usedBy": [
-            "read-do"
-          ]
+          "usedBy": []
         },
         {
           "id": "letter",
@@ -15879,6 +15877,7 @@
           "usedBy": [
             "friends-bird",
             "friends-badger",
+            "picnic",
             "syllable"
           ]
         },
@@ -15952,6 +15951,7 @@
           "tokens": [],
           "usedBy": [
             "friends-badger",
+            "picnic",
             "syllable",
             "vowels",
             "read-puzzle"
@@ -16366,8 +16366,7 @@
             "subtract",
             "compare",
             "vowels",
-            "read-puzzle",
-            "read-do"
+            "read-puzzle"
           ]
         },
         {
@@ -16403,7 +16402,6 @@
             "vowels",
             "read-puzzle",
             "hide",
-            "read-do",
             "bridge"
           ]
         },
@@ -16510,7 +16508,6 @@
             "vowels",
             "read-puzzle",
             "hide",
-            "read-do",
             "bridge"
           ]
         },
@@ -18617,9 +18614,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "read-do"
-          ]
+          "usedBy": []
         },
         {
           "id": "habitat-pond",

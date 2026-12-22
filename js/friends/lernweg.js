@@ -12,7 +12,7 @@
     subtract:{'1.2':'Minus bis 5','1.3':'Minus bis 10','1.4':'Minus bis 20 ohne Zehnerübergang','2.1':'Minus bis 20 mit Zehnerübergang'},
     neighbours:{'1.1':'Zahlennachbarn bis 10','1.2':'Zahlennachbarn bis 20','2.1':'Zahlennachbarn bis 100'},
     rocket:{'1.2':'Ergänzen bis 7','1.3':'Ergänzen bis 10','1.4':'Ergänzen bis 20'},
-    picnic:{'1.2':'Bis 10 gerecht verteilen','1.3':'Bis 20 gerecht verteilen'},
+    picnic:{'1.2':'Bis 10 gerecht verteilen','1.3':'Bis 20 gerecht verteilen','1.4':'«Mehr als» lesen und verteilen','2.1':'«Doppelt so viele» lesen und verteilen','2.2':'Für drei Freunde lesen und verteilen'},
     bridge:{'1.2':'Zahlen bis 10 zerlegen','1.3':'Zahlen bis 15 zerlegen','1.4':'In drei Teile zerlegen'},
     'friends-ibex':{'1.1':'Muster mit drei Dingen fortsetzen','1.2':'Muster mit vier Dingen fortsetzen','1.3':'Lange Muster weiterbauen','1.4':'Sehr lange Muster weiterbauen'},
     'friends-beaver':{'1.1':'Reihen mit zwei Dingen ergänzen','1.2':'Reihen mit drei Dingen ergänzen'},
@@ -23,7 +23,6 @@
     vowels:{'1.2':'Vokale in kurzen Wörtern','1.3':'Vokale in Wörtern bis 6 Buchstaben','1.4':'Vokale in langen Wörtern'},
     'read-puzzle':{'1.2':'Wörter aus zwei Silben lesen','1.3':'Wörter aus drei Silben lesen'},
     'friends-badger':{'1.2':'Farbsätze lesen','1.3':'Kurze Sätze und Fragen lesen','1.4':'Längere Fragen lesen'},
-    'read-do':{'1.2':'Einen Auftrag lesen und tun','1.3':'Aufträge mit Zahlwort lesen und tun','1.4':'Zwei Aufträge in einem Satz'},
     treasure:{M1:'Vier Dinge merken'},
     hide:{M1:'Drei Verstecke merken',M2:'Vier Verstecke merken',M3:'Fünf Verstecke merken'}
   };

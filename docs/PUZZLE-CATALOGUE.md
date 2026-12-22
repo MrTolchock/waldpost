@@ -1,6 +1,6 @@
 # Rätselkatalog und Kompetenzübersicht
 
-Die aktive Sammlung enthält **20 Rätsel und 1102 einzeln prüfbare Aufgaben**. Each play is five randomly selected, distinct iterations. Children start puzzles only at the friend on their current letter; the full gallery is in adult Settings. [Parent letter limits](LETTER-SESSIONS.md) end the journey at the den after sleeping.
+Die aktive Sammlung enthält **19 Rätsel und 1100 einzeln prüfbare Aufgaben**. Each play is five randomly selected, distinct iterations. Children start puzzles only at the friend on their current letter; the full gallery is in adult Settings. [Parent letter limits](LETTER-SESSIONS.md) end the journey at the den after sleeping.
 
 Generated from the runtime catalogue with `node tools/puzzle-catalogue.cjs`. Every linked puzzle page lists all iteration IDs, content and expected solutions. No generated item is automatically approved.
 
@@ -19,7 +19,7 @@ Each Aufgabe also has a **Waldpost-Stufe** from 1.1 (1st grade, August–October
 | [Mengen gezielt zählen](puzzles/count.md) | Igel | MA.1.A.2.a — Mengen gezielt zählen | 6–15 Marienkäfer zwischen Bienen und Schnecken | Stufe 1.1–1.2 | 30 |
 | [Mengen addieren](puzzles/add.md) | Fisch | MA.1.A.3.a — Sichtbare Gruppen addieren | Zwei Gruppen Fische; Summe bis 20, ohne und mit Zehnerübergang | Stufe 1.1–1.4 | 126 |
 | [Mengen ergänzen](puzzles/rocket.md) | Frosch | MA.1.A.4.b — Mengen ergänzen | Gesamtmenge 5–20; höchstens 9 fehlen | Stufe 1.2–1.4 | 71 |
-| [Mengen verteilen](puzzles/picnic.md) | Frosch | MA.1.A.4.a (Übung) — Eins zu eins gerecht verteilen | 2–4 Freunde; 1–10 Beeren je Freund; insgesamt höchstens 20 | Stufe 1.2–1.3 | 25 |
+| [Mengen verteilen](puzzles/picnic.md) | Frosch | MA.1.A.4.a (Übung) — Eins zu eins gerecht verteilen | 2–4 Freunde, höchstens 20 Beeren. Leicht: gerecht verteilen. Danach: lesen, wer wie viele bekommt («2 mehr als», «doppelt so viele», drei Freunde), und alle Beeren so verteilen; erst das Häkchen prüft | Stufe 1.2–2.2 | 55 |
 | [Wörter in Silben zerlegen](puzzles/syllable.md) | Blaumeise | D.1.A.1.b — Wörter in Silben zerlegen | 1–5 Silben; vertraute Bildwörter | Stufe 1.1–1.3 | 47 |
 | [Schritte im Raum planen](puzzles/robot.md) | Reh | MA.2.A.1.c (Unterstützung) — Einen Weg im Raum vorausplanen | 4 × 4; Felsen erzwingen einen Umweg. Leicht: jeder Pfeil ist sofort ein Schritt. Danach: den ganzen Weg zuerst planen, dann läuft das Reh; bei Eichel-Aufgaben zuerst die Eichel holen | Stufe 1.1–1.4 | 84 |
 | [Gegenstände merken](puzzles/treasure.md) | Eichhörnchen | Optionale Gedächtnisübung — Gegenstände wiedererkennen | Vier Dinge, eines fehlt; kein Zeitlimit | Merkstufe 1 | 32 |
@@ -30,7 +30,6 @@ Each Aufgabe also has a **Waldpost-Stufe** from 1.1 (1st grade, August–October
 | [Einen Vokal ergänzen](puzzles/vowels.md) | Maus | D.4.A.1.c (Unterstützung) — Einen Vokal ergänzen | Bildwörter; keine Lücke innerhalb von au/ei/ie/eu/äu | Stufe 1.2–1.4 | 81 |
 | [Silben zu Wörtern verbinden](puzzles/read-puzzle.md) | Waldkauz | D.2.A.1.b — Silben zu Wörtern verbinden | 28 Bildwörter; zwei bis drei Silben; ein Ablenker | Stufe 1.2–1.3 | 28 |
 | [Verstecke wiederfinden](puzzles/hide.md) | Eichhörnchen | Optionale Gedächtnisübung — Verstecke wiederfinden | Drei bis fünf Eicheln in 9 oder 12 Löchern; das Kind deckt sie selbst zu; kein Zeitlimit | Merkstufe 1–3 | 30 |
-| [Lesen und tun](puzzles/read-do.md) | Dachs | D.2.B.1.b; D.2.A.1.b — Einen Auftrag lesen und ausführen | Ein oder zwei Aufträge mit Zahlwort, Ding und Behälter; erst das Häkchen prüft | Stufe 1.2–1.4 | 32 |
 | [Zahlen zerlegen](puzzles/bridge.md) | Steinbock | MA.1.A.3.a; MA.1.A.4.a — Zahlen zerlegen | Lücke 6–15 Felder; zwei oder drei Stämme von 1 bis 9 Feldern; oft mehrere richtige Lösungen | Stufe 1.2–1.4 | 32 |
 
 Existing historical Heart Tree activities remain archived/compatible and are not additional active Waldpost puzzles. Original FriendsState task snapshots remain untouched; newly started active puzzles use the shared finite catalogue. Older seeded sessions are retained in the puzzle save’s `legacy` field when the new catalogue starts a fresh round.

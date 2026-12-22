@@ -515,8 +515,8 @@ body .screen-puzzle .puzzle-subtraction .puzzle-picture.is-leaving::after{conten
 
 /* ---- Entwicklung 10.2.2: Rätsel where the child acts and the forest answers (owner's picks, 21 Dec 2026) ---- */
 /* Groups never turn into a green band when solved; only their solved parts turn green (layout rule «Erfolg»). */
-body .screen-puzzle .puzzle-scene :is(.puzzle-holes,.puzzle-act-containers,.puzzle-bridge-track,.puzzle-dam).is-correct{background:transparent !important;border-color:transparent !important;box-shadow:none !important}
-body .screen-puzzle .puzzle-scene :is(.puzzle-hole.found.is-correct,.puzzle-act-box.is-correct,.puzzle-log.placed.is-correct,.puzzle-dam .puzzle-pattern-cell.built.is-correct){
+body .screen-puzzle .puzzle-scene :is(.puzzle-holes,.puzzle-bridge-track,.puzzle-dam).is-correct{background:transparent !important;border-color:transparent !important;box-shadow:none !important}
+body .screen-puzzle .puzzle-scene :is(.puzzle-hole.found.is-correct,.puzzle-log.placed.is-correct,.puzzle-dam .puzzle-pattern-cell.built.is-correct){
  background:var(--pv-ok-bg) !important;border:1px solid var(--pv-ok-line) !important;box-shadow:var(--pv-ok-ring) !important}
 
 /* Reh, plan first: the plan is a row of ten card places under the board; cards have the shape of the arrow keys. */
@@ -549,20 +549,6 @@ body .screen-puzzle .puzzle-hole.covered>.puzzle-hole-layer.top{width:calc(var(-
 body .screen-puzzle .puzzle-hole:not(.filled):not(.covered){background:#fff !important}
 body .screen-puzzle[data-game=hide] .puzzle-paper>.puzzle-answers{min-height:calc(var(--pv-pic) + 28px) !important;align-items:center !important;align-content:center !important}
 
-/* Dachs, read it and do it: the things to take above, the containers below, the check button answers. */
-@media(min-width:601px){body .screen-puzzle[data-game=read-do]{--pv-pic:60px}}
-body .screen-puzzle .puzzle-act-bank{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;min-height:calc(var(--pv-pic) + 14px);margin:10px 0 10px;padding:6px;border:1px solid var(--pv-card-line);border-radius:16px;background:var(--pv-card)}
-body .screen-puzzle .puzzle-act-containers{display:grid;grid-template-columns:repeat(var(--containers),minmax(0,1fr));gap:8px;width:100%}
-body .screen-puzzle .puzzle-act-box{min-width:0;padding:6px;border:1px solid var(--pv-card-line);border-radius:16px;background:var(--pv-card);display:flex;flex-direction:column;align-items:center;gap:4px}
-body .screen-puzzle .puzzle-act-box.is-drop-target{outline:3px solid #bb9a54;outline-offset:2px;background:#f6ead0}
-body .screen-puzzle .puzzle-act-content{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;min-height:calc(var(--pv-pic) + 4px)}
-body .screen-puzzle .puzzle-scene .puzzle-act-thing{width:calc(var(--pv-pic) + 4px) !important;height:calc(var(--pv-pic) + 4px) !important;min-width:48px !important;min-height:48px !important;padding:2px !important;border:1px solid transparent !important;background:transparent !important;box-shadow:none !important;border-radius:12px !important}
-body .screen-puzzle .puzzle-scene .puzzle-act-thing.active{background:#f6ead0 !important;border:2px solid #bb9a54 !important} /* selection is honey, green only marks solved parts */
-body .screen-puzzle .puzzle-act-thing>.puzzle-picture{width:var(--pv-pic) !important;height:var(--pv-pic) !important}
-body .screen-puzzle .puzzle-scene .puzzle-act-container{width:calc(var(--pv-pic) + 20px) !important;height:calc(var(--pv-pic) + 20px) !important;padding:4px !important;border:0 !important;background:transparent !important;box-shadow:none !important}
-body .screen-puzzle .puzzle-act-container>.puzzle-picture{width:calc(var(--pv-pic) + 12px) !important;height:calc(var(--pv-pic) + 12px) !important}
-body .screen-puzzle[data-game=read-do] .puzzle-scene>.puzzle-read-text{margin:0}
-
 /* Steinbock, close the gap: one field size for the gap and the logs, so lengths can be compared by eye. */
 body .screen-puzzle[data-game=bridge]{--pv-bank:56px}
 /* Declared where --gap is set: var() in a custom property resolves on the declaring element; cqi resolves in the scene. */
@@ -591,3 +577,30 @@ body .screen-puzzle .puzzle-dam .puzzle-pattern-cell.built{min-width:0 !importan
 
 @media (prefers-reduced-motion:reduce){body .screen-puzzle :is(.puzzle-route-cell.post.bump>.forest-portrait){animation:none !important}}
 
+/* Read and share (Mengen verteilen, 22 Dec 2026): three friends stand side by side; on phones every friend is one row. */
+body .screen-puzzle .puzzle-picnic-friends.is-told{grid-template-columns:repeat(var(--friends),minmax(0,1fr))}
+@media(max-width:600px){
+ body .screen-puzzle .puzzle-picnic-friends.is-told{grid-template-columns:minmax(0,1fr)}
+ body .screen-puzzle .puzzle-picnic-friends.is-told .puzzle-picnic-place{display:flex;align-items:center;gap:6px}
+ body .screen-puzzle .puzzle-picnic-friends.is-told .puzzle-picnic-berries{flex:1;justify-content:flex-start}
+ body .screen-puzzle .puzzle-picnic-friends.is-told .puzzle-picnic-friend{flex:none}
+ body .screen-puzzle .puzzle-scene:has(>.is-told){padding:8px !important}
+ body .screen-puzzle .puzzle-scene:has(>.is-told)>.puzzle-read-text{font-size:var(--pv-prompt) !important;line-height:1.25 !important;margin:0 0 8px}
+}
+/* Short phones: the paper cannot scroll, so sentence, berries, three friends and the check button move closer together. */
+@media(max-width:600px) and (max-height:740px){
+ body .screen-puzzle .puzzle-paper:has(.is-told){--pv-pic:42px;--pv-prompt:18px;padding-block:10px !important}
+ body .screen-puzzle .puzzle-paper:has(.is-told)>.puzzle-progress{margin:6px 0 4px !important}
+ body .screen-puzzle .puzzle-paper:has(.is-told)>.puzzle-prompt{margin:4px 0 6px !important}
+ body .screen-puzzle .puzzle-scene:has(>.is-told)>.puzzle-read-text{font-size:21px !important}
+ body .screen-puzzle .puzzle-paper:has(.is-told)>.puzzle-answers{margin-top:4px !important}
+ body .screen-puzzle .puzzle-paper:has(.is-told)>.puzzle-answers>.puzzle-button{width:56px;height:56px;min-height:0;padding:8px;margin-top:4px}
+ body .screen-puzzle .puzzle-picnic-friends.is-told{gap:5px !important}
+ body .screen-puzzle .puzzle-picnic-friends.is-told .puzzle-picnic-place{padding:2px 6px !important}
+ body .screen-puzzle .puzzle-scene:has(>.is-told)>.puzzle-picnic-bank{padding:3px !important;margin-bottom:6px !important}
+}
+@media(max-width:340px) and (max-height:740px){
+ body .screen-puzzle .puzzle-paper:has(.is-told){--pv-pic:34px}
+ body .screen-puzzle .puzzle-scene:has(>.is-told)>.puzzle-read-text{font-size:19px !important}
+ body .screen-puzzle .puzzle-scene:has(>.is-told) .puzzle-picnic-berry{min-width:0;min-height:0}
+}

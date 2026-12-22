@@ -10,7 +10,7 @@
   // The owner's picks for her (22 Dec 2026). [rule for adults, her Stufe for one Aufgabe (null: not for her)]
   const RULES={
     compare:['Bis 5 Fische: 0.1; auch gleich viele: 0.2',q=>Math.max(q.a,q.b)>5?null:q.a===q.b?'0.2':'0.1'],
-    picnic:['Bis 6 Beeren: 0.2; bis 10: 0.4',q=>q.total<=6?'0.2':q.total<=10?'0.4':null],
+    picnic:['Bis 6 Beeren: 0.2; bis 10: 0.4',q=>q.goal?null:q.total<=6?'0.2':q.total<=10?'0.4':null],
     'friends-ibex':['Muster mit drei Dingen: 0.3',(q,written)=>written==='1.1'?'0.3':null],
     'friends-beaver':['Zwei verschiedene Dinge: 0.3',(q,written)=>written==='1.1'?'0.3':null],
     count:['6–7 Marienkäfer: 0.3',q=>q.count<=7?'0.3':null],

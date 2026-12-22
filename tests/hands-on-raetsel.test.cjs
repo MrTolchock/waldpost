@@ -36,9 +36,24 @@ test('the Reh starts step by step and plans later; the 30 step Aufgaben keep the
  const release=require('../tools/puzzle-review-baselines.json').releases.find(r=>r.commit.startsWith('cbb951d'));
  for(const it of steps)assert.equal(C.acceptsRevision('robot',it.id,release.iterations[it.id].revision),true,it.id);
 });
+test('read and share: the sentence and the number of berries allow exactly one sharing',()=>{
+ const {FK}=setup(),C=FK.puzzleCatalogue,L=FK.puzzleLevels,items=C.iterations('picnic').filter(it=>it.question.goal);
+ const names={fox:'Der Fuchs',mouse:'Die Maus',bird:'Die Blaumeise',deer:'Das Reh'},low=id=>names[id][0].toLowerCase()+names[id].slice(1);
+ assert.equal(items.length,30);assert.equal(FK.friendsLibrary.catalogue().some(g=>g.id==='read-do'),false);
+ for(const {id,question:q}of items){
+  assert.equal(new Set(q.guests).size,q.friends,id);assert.ok(q.goal.every(n=>n>0)&&q.total<=14,id);
+  const n=k=>k+(k===1?' Beere':' Beeren'),told=(g,x,y,z)=>{   // every reading of the sentence, for one sharing
+   if(g.length===3)return q.text===names[x]+' bekommt '+n(g[0])+'. '+names[y]+' und '+low(z)+' bekommen gleich viele.'&&g[1]===g[2];
+   return [[g[0]-g[1]>0,names[x]+' bekommt '+n(g[0]-g[1])+' mehr als '+low(y)+'.'],[g[0]-g[1]>0,names[y]+' bekommt '+n(g[0]-g[1])+' weniger als '+low(x)+'.'],
+    [g[0]===2*g[1],names[x]+' bekommt doppelt so viele Beeren wie '+low(y)+'.'],[g[0]===2*g[1],names[y]+' bekommt halb so viele Beeren wie '+low(x)+'.']].some(([ok,text])=>ok&&q.text===text);};
+  const fits=[];for(let a=0;a<=q.total;a++)for(let b=0;a+b<=q.total;b++){const g=q.friends===3?[a,b,q.total-a-b]:a+b===q.total?[a,b]:null;if(g&&told(g,...q.guests))fits.push(g);}
+  assert.deepEqual(fits,[[...q.goal]],id+': '+q.text);
+ }
+ assert.deepEqual(L.distribution('picnic').map(([l,k])=>l+':'+(k.length??k)).join(' '),'1.2:14 1.3:11 1.4:10 2.1:10 2.2:10');
+});
 test('the new Rätsel and building Stufen have 30 or more distinct, solvable Aufgaben with written Waldpost-Stufen',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue,L=FK.puzzleLevels;
- for(const [id,kind]of [['hide','hide'],['read-do','act'],['bridge','bridge'],['friends-ibex','dam']]){
+ for(const [id,kind]of [['hide','hide'],['bridge','bridge'],['friends-ibex','dam']]){
   const items=C.iterations(id).filter(it=>it.question.kind===kind);assert.ok(items.length>=30,id);
   assert.equal(new Set(items.map(it=>JSON.stringify(it.question))).size,items.length,id+' distinct');
   for(const it of items){assert.equal(it.question.kind,kind,it.id);assert.ok(L.level(id,it),it.id+' has a Stufe');}

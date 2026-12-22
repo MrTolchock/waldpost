@@ -12,7 +12,7 @@
     add:['MA.1.A.3.a','Sichtbare Gruppen addieren','Zwei positive Summanden; Summe höchstens 10','Zwei Gruppen Fische; Summe bis 20, ohne und mit Zehnerübergang'],
     subtract:['MA.1.A.3.a','Sichtbar wegnehmen und den Rest bestimmen','2–10 Fische; 1 bis alle ausser einem schwimmen weg; Rest 1–9','2–19 Fische; ohne und mit Zehnerübergang'],
     rocket:['MA.1.A.4.b','Mengen ergänzen','Gesamtmenge 5–10; besetzte und freie Plätze','Gesamtmenge 5–20; höchstens 9 fehlen'],
-    picnic:['MA.1.A.4.a (Übung)','Eins zu eins gerecht verteilen','2–4 Freunde; 1–10 Beeren je Freund; insgesamt höchstens 20'],
+    picnic:['MA.1.A.4.a (Übung)','Eins zu eins gerecht verteilen','2–4 Freunde; 1–10 Beeren je Freund; insgesamt höchstens 20','2–4 Freunde, höchstens 20 Beeren. Leicht: gerecht verteilen. Danach: lesen, wer wie viele bekommt («2 mehr als», «doppelt so viele», drei Freunde), und alle Beeren so verteilen; erst das Häkchen prüft'],
     syllable:['D.1.A.1.b','Wörter in Silben zerlegen','1–5 Silben; vertraute Bildwörter'],
     robot:['MA.2.A.1.c (Unterstützung)','Einen Weg im Raum vorausplanen','4 × 4; der ganze Weg wird zuerst mit Pfeilen geplant, dann läuft das Reh; Felsen erzwingen einen Umweg; bei Eichel-Aufgaben zuerst die Eichel holen','4 × 4; Felsen erzwingen einen Umweg. Leicht: jeder Pfeil ist sofort ein Schritt. Danach: den ganzen Weg zuerst planen, dann läuft das Reh; bei Eichel-Aufgaben zuerst die Eichel holen'],
     treasure:['Optionale Gedächtnisübung','Gegenstände wiedererkennen','Vier Dinge, eines fehlt; kein Zeitlimit'],
@@ -23,7 +23,6 @@
     'read-puzzle':['D.2.A.1.b','Silben zu Wörtern verbinden','28 Bildwörter; zwei bis drei Silben; ein Ablenker'],
     // 21 Dec 2026 (owner's picks from the ideas board): four Rätsel where the child does something and the forest answers.
     hide:['Optionale Gedächtnisübung','Verstecke wiederfinden','Drei bis fünf Eicheln in 9 oder 12 Löchern; das Kind deckt sie selbst zu; kein Zeitlimit'],
-    'read-do':['D.2.B.1.b; D.2.A.1.b','Einen Auftrag lesen und ausführen','Ein oder zwei Aufträge mit Zahlwort, Ding und Behälter; erst das Häkchen prüft'],
     bridge:['MA.1.A.3.a; MA.1.A.4.a','Zahlen zerlegen','Lücke 6–15 Felder; zwei oder drei Stämme von 1 bis 9 Feldern; oft mehrere richtige Lösungen'],
   };
   const pools={},clone=v=>JSON.parse(JSON.stringify(v));
@@ -199,6 +198,16 @@
   for(let friends=2;friends<=4;friends++)for(let each=1;each<=Math.floor(20/friends);each++){
     add('picnic',friends+'-'+each,friends+' Freunde, '+(friends*each)+' Beeren',{kind:'picnic',prompt:'Teile alle Beeren gerecht auf.',friends,each,total:friends*each,answer:each});
   }
+  // Read and share (owner, 22 Dec 2026; replaces «Lesen und tun»): the sentence says who gets how many, all berries are
+  // shared out and only the check button answers. goal follows guests; every total allows exactly one sharing.
+  const guest={fox:'der Fuchs',mouse:'die Maus',bird:'die Blaumeise',deer:'das Reh'},first=t=>t[0].toUpperCase()+t.slice(1),berries=n=>n+(n===1?' Beere':' Beeren');
+  const share=(id,text,guests,goal)=>add('picnic',id,goal.reduce((a,b)=>a+b,0)+' Beeren: '+text,{kind:'picnic',prompt:'Lies und verteile alle Beeren.',text,guests,goal,friends:goal.length,total:goal.reduce((a,b)=>a+b,0),answer:goal});
+  [['fox','mouse',3,1],['deer','bird',3,2],['mouse','fox',4,2],['fox','deer',5,3],['bird','mouse',4,3],['deer','fox',5,2]].forEach(([x,y,a,b],n)=>share('mehr-'+n,first(guest[x])+' bekommt '+berries(a-b)+' mehr als '+guest[y]+'.',[x,y],[a,b]));
+  [['fox','mouse',4,2],['deer','bird',6,4],['mouse','deer',6,3],['bird','fox',6,2]].forEach(([x,y,a,b],n)=>share('weniger-'+n,first(guest[y])+' bekommt '+berries(a-b)+' weniger als '+guest[x]+'.',[x,y],[a,b]));
+  [['fox','mouse',2],['deer','fox',3],['mouse','bird',4],['bird','deer',1],['deer','mouse',4]].forEach(([x,y,b],n)=>share('doppelt-'+n,first(guest[x])+' bekommt doppelt so viele Beeren wie '+guest[y]+'.',[x,y],[2*b,b]));
+  [['deer','bird',2],['fox','deer',3],['mouse','fox',1],['bird','mouse',3],['fox','bird',4]].forEach(([x,y,b],n)=>share('halb-'+n,first(guest[y])+' bekommt halb so viele Beeren wie '+guest[x]+'.',[x,y],[2*b,b]));
+  [['fox','mouse','bird',4,3],['deer','fox','mouse',2,3],['mouse','bird','deer',5,2],['bird','fox','deer',1,3],['fox','mouse','deer',3,4],['deer','mouse','bird',6,2],['mouse','fox','deer',2,4],['bird','mouse','fox',5,3],['fox','bird','deer',1,4],['deer','fox','bird',4,2]]
+    .forEach(([x,y,z,a,b],n)=>share('rest-'+n,first(guest[x])+' bekommt '+berries(a)+'. '+first(guest[y])+' und '+guest[z]+' bekommen gleich viele.',[x,y,z],[a,b,b]));
   // Twenty-one different distributions plus four partially filled, editable plates.
   for(const [friends,each,plates]of [[2,3,[1,0]],[2,4,[0,2]],[3,2,[1,0,0]],[4,2,[0,1,0,1]]])add('picnic','started-'+friends+'-'+each,'Begonnenes Picknick: '+friends+' × '+each,{kind:'picnic',prompt:'Teile alle Beeren gerecht auf.',friends,each,total:friends*each,plates,answer:each});
   const words=R.words.concat([['Ba-na-ne','banana'],['To-ma-te','tomato'],['Ka-me-ra','camera'],['Na-del','needle'],['Ga-bel','fork'],['Glo-cke','bell'],['Ka-rot-te','carrot'],['Wol-ke','cloud'],['Schau-fel','spade'],['Ku-chen','cake'],['Re-gen','rain'],['Vo-gel','bird-sit'],['Schne-cke','snail']]);
@@ -256,42 +265,6 @@
   // Verstecke wiederfinden (Eichhörnchen): acorns lie in 9 (3 × 3) or 12 (4 × 3) holes; the child covers them with moss,
   // then finds them again. [holes, acorn holes]
   [[9,[3,7,8]],[9,[1,3,8]],[9,[5,7,8]],[9,[1,2,3]],[9,[0,2,4]],[9,[0,4,8]],[9,[5,6,7]],[9,[0,2,6]],[9,[0,1,8]],[9,[0,1,3]],[9,[0,2,3,7]],[9,[2,3,5,8]],[9,[0,5,7,8]],[9,[3,4,7,8]],[9,[1,2,4,8]],[9,[0,4,6,8]],[9,[0,1,2,6]],[9,[0,1,5,6]],[9,[0,1,3,8]],[9,[3,5,6,7]],[12,[1,3,4,6,9]],[12,[0,1,4,5,11]],[12,[1,2,3,6,10]],[12,[0,2,7,9,11]],[12,[3,7,8,9,10]],[12,[1,2,6,9,11]],[12,[0,3,4,6,11]],[12,[0,2,3,4,9]],[12,[0,1,6,9,10]],[12,[0,2,3,4,7]]].forEach(([holes,acorns],n)=>add('hide','nest-'+n,acorns.length+' Eicheln in '+holes+' Löchern',{kind:'hide',prompt:'Merke dir, wo die Eicheln liegen.',holes,columns:holes===9?3:4,acorns,answer:acorns}));
-  // Lesen und tun (Dachs): the sentence says what goes into which container; the check button answers, so guessing cannot.
-  // [sentence, containers in their order, things to take from and how many, expected content of every container]
-  [
-    ["Lege einen Tannenzapfen in den Eimer.",["bucket","empty-basket"],{"pine-cone":3,"forest-nut":3},{"bucket":{"pine-cone":1},"empty-basket":{}}],
-    ["Lege eine Beere in den Eimer.",["empty-basket","bucket"],{"forest-berry":3,"forest-apple":3},{"empty-basket":{},"bucket":{"forest-berry":1}}],
-    ["Lege eine Feder in die Schüssel.",["bowl","empty-basket"],{"forest-feather":3,"forest-leaf":3},{"bowl":{"forest-feather":1},"empty-basket":{}}],
-    ["Lege einen Pilz in den Eimer.",["empty-basket","bucket"],{"forest-mushroom":3,"forest-nut":3},{"empty-basket":{},"bucket":{"forest-mushroom":1}}],
-    ["Lege einen Stein in die Schüssel.",["bucket","bowl"],{"forest-stone":3,"forest-mushroom":3},{"bucket":{},"bowl":{"forest-stone":1}}],
-    ["Lege einen Pilz in den Korb.",["bucket","empty-basket"],{"forest-mushroom":3,"forest-feather":3},{"bucket":{},"empty-basket":{"forest-mushroom":1}}],
-    ["Lege eine Eichel in den Korb.",["bowl","empty-basket"],{"forest-nut":3,"forest-leaf":3},{"bowl":{},"empty-basket":{"forest-nut":1}}],
-    ["Lege eine Beere in den Korb.",["empty-basket","bowl"],{"forest-berry":3,"forest-leaf":3},{"empty-basket":{"forest-berry":1},"bowl":{}}],
-    ["Lege drei Federn in den Eimer.",["empty-basket","bucket"],{"forest-feather":5,"forest-stone":3},{"empty-basket":{},"bucket":{"forest-feather":3}}],
-    ["Lege fünf Beeren in die Schüssel.",["bowl","bucket"],{"forest-berry":6,"forest-apple":3},{"bowl":{"forest-berry":5},"bucket":{}}],
-    ["Lege drei Eicheln in die Schüssel.",["bowl","bucket"],{"forest-nut":5,"forest-apple":3},{"bowl":{"forest-nut":3},"bucket":{}}],
-    ["Lege vier Äpfel in den Korb.",["empty-basket","bucket"],{"forest-apple":6,"forest-berry":3},{"empty-basket":{"forest-apple":4},"bucket":{}}],
-    ["Lege vier Blätter in den Korb.",["bucket","empty-basket"],{"forest-leaf":6,"forest-berry":3},{"bucket":{},"empty-basket":{"forest-leaf":4}}],
-    ["Lege fünf Federn in den Korb.",["empty-basket","bucket"],{"forest-feather":6,"pine-cone":3},{"empty-basket":{"forest-feather":5},"bucket":{}}],
-    ["Lege zwei Steine in die Schüssel.",["empty-basket","bowl"],{"forest-stone":4,"forest-apple":3},{"empty-basket":{},"bowl":{"forest-stone":2}}],
-    ["Lege drei Pilze in die Schüssel.",["bowl","bucket"],{"forest-mushroom":5,"forest-berry":3},{"bowl":{"forest-mushroom":3},"bucket":{}}],
-    ["Lege zwei Blätter in den Eimer.",["bucket","bowl"],{"forest-leaf":4,"forest-feather":3},{"bucket":{"forest-leaf":2},"bowl":{}}],
-    ["Lege fünf Äpfel in den Korb.",["empty-basket","bucket"],{"forest-apple":6,"forest-nut":3},{"empty-basket":{"forest-apple":5},"bucket":{}}],
-    ["Lege vier Eicheln in die Schüssel.",["bowl","empty-basket"],{"forest-nut":6,"forest-stone":3},{"bowl":{"forest-nut":4},"empty-basket":{}}],
-    ["Lege vier Federn in den Korb.",["bowl","empty-basket"],{"forest-feather":6,"forest-leaf":3},{"bowl":{},"empty-basket":{"forest-feather":4}}],
-    ["Lege einen Tannenzapfen in den Korb und drei Beeren in den Eimer.",["bucket","bowl","empty-basket"],{"pine-cone":3,"forest-berry":5,"forest-stone":3},{"bucket":{"forest-berry":3},"bowl":{},"empty-basket":{"pine-cone":1}}],
-    ["Lege vier Federn in die Schüssel und einen Stein in den Eimer.",["bowl","empty-basket","bucket"],{"forest-feather":6,"forest-stone":3,"forest-apple":3},{"bowl":{"forest-feather":4},"empty-basket":{},"bucket":{"forest-stone":1}}],
-    ["Lege vier Beeren in den Eimer und einen Pilz in den Korb.",["bowl","bucket","empty-basket"],{"forest-berry":6,"forest-mushroom":3,"forest-nut":3},{"bowl":{},"bucket":{"forest-berry":4},"empty-basket":{"forest-mushroom":1}}],
-    ["Lege zwei Äpfel in die Schüssel und zwei Steine in den Eimer.",["bowl","bucket","empty-basket"],{"forest-apple":4,"forest-stone":4,"forest-feather":3},{"bowl":{"forest-apple":2},"bucket":{"forest-stone":2},"empty-basket":{}}],
-    ["Lege vier Blätter in den Eimer und zwei Federn in die Schüssel.",["empty-basket","bucket","bowl"],{"forest-leaf":6,"forest-feather":4,"forest-nut":3},{"empty-basket":{},"bucket":{"forest-leaf":4},"bowl":{"forest-feather":2}}],
-    ["Lege vier Pilze in den Eimer und zwei Beeren in den Korb.",["bucket","bowl","empty-basket"],{"forest-mushroom":6,"forest-berry":4,"forest-nut":3},{"bucket":{"forest-mushroom":4},"bowl":{},"empty-basket":{"forest-berry":2}}],
-    ["Lege drei Federn in die Schüssel und zwei Äpfel in den Korb.",["bowl","bucket","empty-basket"],{"forest-feather":5,"forest-apple":4,"forest-stone":3},{"bowl":{"forest-feather":3},"bucket":{},"empty-basket":{"forest-apple":2}}],
-    ["Lege einen Tannenzapfen in den Eimer und zwei Eicheln in den Korb.",["bucket","bowl","empty-basket"],{"pine-cone":3,"forest-nut":4,"forest-stone":3},{"bucket":{"pine-cone":1},"bowl":{},"empty-basket":{"forest-nut":2}}],
-    ["Lege drei Blätter in den Eimer und zwei Eicheln in die Schüssel.",["bucket","bowl","empty-basket"],{"forest-leaf":5,"forest-nut":4,"forest-stone":3},{"bucket":{"forest-leaf":3},"bowl":{"forest-nut":2},"empty-basket":{}}],
-    ["Lege drei Federn in den Korb und zwei Steine in die Schüssel.",["bowl","empty-basket","bucket"],{"forest-feather":5,"forest-stone":4,"pine-cone":3},{"bowl":{"forest-stone":2},"empty-basket":{"forest-feather":3},"bucket":{}}],
-    ["Lege drei Beeren in die Schüssel und drei Steine in den Eimer.",["empty-basket","bucket","bowl"],{"forest-berry":5,"forest-stone":5,"forest-apple":3},{"empty-basket":{},"bucket":{"forest-stone":3},"bowl":{"forest-berry":3}}],
-    ["Lege einen Tannenzapfen in den Eimer und ein Blatt in die Schüssel.",["bowl","bucket","empty-basket"],{"pine-cone":3,"forest-leaf":3,"forest-mushroom":3},{"bowl":{"forest-leaf":1},"bucket":{"pine-cone":1},"empty-basket":{}}]
-  ].forEach(([text,containers,supply,goal],n)=>add('read-do','auftrag-'+n,text,{kind:'act',prompt:'Lies und tu es.',text,containers,supply,goal,answer:goal}));
   // Zahlen zerlegen (Steinbock): close the gap with exactly two (or three) logs; often more than one pair is right.
   // [gap in fields, logs to use, lengths of the logs in the pile]
   [[9,2,[4,2,7,1,2]],[10,2,[1,4,4,6,2]],[9,2,[2,2,6,8,7]],[8,2,[6,3,5,4,5]],[9,2,[4,3,5,6,2]],[8,2,[1,6,1,3,5]],[8,2,[6,2,3,4,3]],[10,2,[8,9,2,1,4]],[10,2,[4,3,3,5,7]],[7,2,[6,6,4,4,3]],[8,2,[2,4,3,4,5]],[10,2,[8,3,6,7,4]],[12,2,[5,4,3,7,6]],[14,2,[1,2,9,3,5]],[13,2,[9,4,6,2,3]],[14,2,[7,5,8,3,7]],[12,2,[4,3,8,8,7]],[11,2,[5,2,6,7,2]],[13,2,[9,9,6,9,7]],[15,2,[8,6,7,5,9]],[11,2,[6,2,6,9,1]],[11,2,[6,9,4,5,2]],[12,2,[7,2,5,9,5]],[11,2,[8,2,9,9,7]],[14,3,[9,3,5,6,9,7]],[15,3,[8,2,5,1,7,8]],[14,3,[9,4,6,8,5,2]],[14,3,[9,9,5,4,2,1]],[9,3,[5,1,7,1,6,6]],[13,3,[9,4,7,1,2,8]],[10,3,[4,2,3,9,2,6]],[9,3,[5,2,7,7,6,1]]].forEach(([gap,count,logs],n)=>add('bridge','luecke-'+n,'Lücke '+gap+' aus '+count+' Stämmen: '+logs.join(', '),{kind:'bridge',prompt:'Baue die Brücke aus '+(count===2?'zwei':'drei')+' Stämmen.',gap,count,logs,answer:gap}));

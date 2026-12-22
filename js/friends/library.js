@@ -130,13 +130,6 @@ const games=[
     "screen": "puzzle"
   },
   {
-    "id": "read-do",
-    "host": "badger",
-    "title": "Lesen und tun",
-    "picture": "empty-basket",
-    "screen": "puzzle"
-  },
-  {
     "id": "bridge",
     "host": "ibex",
     "title": "Zahlen zerlegen",

@@ -67,15 +67,11 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
    }
    await verifyCompletion(inspected,true);return;
   }
-  if(q.kind==='picnic'){for(let i=0;i<q.friends;i++)for(let n=(q.plates?.[i]||0);n<q.each;n++)await activate(page.locator('.puzzle-picnic-friend').nth(i));}
+  if(q.kind==='picnic'){for(let i=0;i<q.friends;i++)for(let n=(q.plates?.[i]||0);n<(q.goal?.[i]??q.each);n++)await activate(page.locator('.puzzle-picnic-friend').nth(i));if(q.goal)await activate(active().getByRole('button',{name:'Prüfen',exact:true}));}
   else if(q.kind==='double'){while(await page.locator('.puzzle-partner:not(.filled)').count())await activate(page.locator('.puzzle-partner:not(.filled)').first());await answer(q.answer);}
   else if(q.kind==='syllable')await answer(q.answer);
   // 10.2.2 hands-on Rätsel: plan, uncover, place, build.
   else if(q.kind==='hide'){await activate(active().getByRole('button',{name:'Ich habe sie mir gemerkt',exact:true}));for(const i of q.acorns)await activate(active().getByRole('button',{name:'Versteck '+(i+1)+' aufdecken',exact:true}));}
-  else if(q.kind==='act'){
-   for(const c of q.containers)for(const [item,n]of Object.entries(q.goal[c]))for(let k=0;k<n;k++){await activate(active().locator('.puzzle-act-bank .puzzle-act-thing:has([data-subject="'+item+'"])').first());await activate(active().locator('[data-act-target="'+c+'"] .puzzle-act-container'));}
-   await activate(active().getByRole('button',{name:'Prüfen',exact:true}));
-  }
   else if(q.kind==='bridge'){
    const pick=(from,left,need)=>need===0?(left===0?[]:null):q.logs.slice(from).map((v,j)=>{const rest=pick(from+j+1,left-v,need-1);return rest&&[from+j,...rest];}).find(Boolean)||null;
    for(const i of pick(0,q.gap,q.count))await activate(active().locator('.puzzle-bridge-pile > :nth-child('+(i+1)+')'));

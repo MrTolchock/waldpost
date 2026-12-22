@@ -18,13 +18,13 @@ const assignments={
  kingfisher:['neighbours'],
  frog:['rocket','picnic'],
  // 9.4.43: the six reading Rätsel are one Rätsel of Dachs («Lesen und verstehen»).
- badger:['friends-badger','read-do'],
+ badger:['friends-badger'],
  ibex:['friends-ibex','bridge']
 };
 
 test('all twelve letter friends have their reviewed riddle assignments',()=>{
  const games=setup().FK.friendsLibrary.catalogue();
- assert.equal(games.length,20);
+ assert.equal(games.length,19);
  assert.deepEqual(Object.keys(assignments).sort(),Object.keys(content.hosts).sort());
  for(const [host,ids]of Object.entries(assignments)){
   const actual=Array.from(games.filter(game=>game.host===host),game=>game.id);
@@ -130,6 +130,8 @@ test('unchanged riddles retain approvals while reassigned and new riddles requir
  // Farbwörter is part of Dachs' reading Rätsel since 9.4.43: the merged Rätsel inherits no puzzle-level decision from
  // before the merge. 9.4.47 changes its rule (no single words); only the unchanged 9.4.47 «Lesen und verstehen» carries over to 9.4.48.
  const release47=require('../tools/puzzle-review-baselines.json').releases.find(release=>release.commit==='7d5bb0cad4d44ae2ea32056aa4b797d993525758');
- assert.equal(catalogue.puzzle('colour-words'),null);assert.deepEqual(Array.from(catalogue.formerPuzzleRevisions('friends-badger')),[release47.puzzles['friends-badger'].revision]);
+ // The bridges since 10.2.17 add their own, later releases.
+ const all=require('../tools/puzzle-review-baselines.json').releases,late=all.slice(all.indexOf(release47)+1).map(r=>r.puzzles['friends-badger'].revision).filter(r=>r!==release47.puzzles['friends-badger'].revision);
+ assert.equal(catalogue.puzzle('colour-words'),null);assert.deepEqual(Array.from(catalogue.formerPuzzleRevisions('friends-badger')).filter(r=>!late.includes(r)),[release47.puzzles['friends-badger'].revision]);
  assert.equal(catalogue.puzzle('friends-squirrel'),null,'Mengen zählen is retired (9.4.47)');
 });

@@ -13,7 +13,7 @@
     add:'Zähle die Fische in beiden Gruppen zusammen und wähle das Ergebnis.',
     subtract:'Ein paar Fische schwimmen weg. Zähle, wie viele bleiben. Wähle dann die Zahl.',
     rocket:'Jede Fliege hat einen Platz. Zähle die freien Plätze.',
-    picnic:'Ziehe die Beeren zu den Freunden, bis alle gleich viele haben. Du kannst Beeren zurück oder zu einem anderen Freund ziehen.',
+    picnic:'Ziehe die Beeren zu den Freunden, bis alle gleich viele haben. Du kannst Beeren zurück oder zu einem anderen Freund ziehen. Steht ein Satz da, dann lies zuerst, wer wie viele bekommt. Verteile alle Beeren und tippe auf das Häkchen.',
     syllable:'Sprich das Bildwort langsam. Zähle seine Silben und wähle die passende Zahl.',
     robot:'Bring das Reh zum Wald. Um die Felsen musst du herumgehen. Manchmal geht das Reh bei jedem Pfeil sofort einen Schritt. Siehst du «Los!», dann plane zuerst den ganzen Weg: Tippe die Pfeile der Reihe nach und dann auf «Los!». Liegt eine Eichel da, holt das Reh zuerst die Eichel. Ein Pfeil im Plan lässt sich antippen und wegnehmen.',
     treasure:'Merke dir die vier Dinge. Tippe dann auf das Häkchen. Welches Ding fehlt?',
@@ -23,7 +23,6 @@
     vowels:'Lies das Bildwort. Welcher Buchstabe fehlt in der Lücke?',
     'read-puzzle':'Das Bild zeigt ein Wort. Tippe seine Silben in der richtigen Reihenfolge an.',
     hide:'Merke dir, in welchen Löchern die Eicheln liegen. Tippe auf das Häkchen, dann deckt das Moos sie zu. Tippe auf die Löcher mit den Eicheln.',
-    'read-do':'Lies den Auftrag. Lege die Dinge in den richtigen Behälter: Tippe ein Ding an und dann den Behälter, oder ziehe es hinein. Tippe zum Schluss auf das Häkchen.',
     bridge:'Lege Stämme in die Lücke, bis die Brücke genau passt. Nimm so viele Stämme, wie die Frage sagt. Ein gelegter Stamm lässt sich antippen und zurücknehmen.',
   };
   const title=id=>FK.friendsLibrary?.catalogue().find(g=>g.id===id)?.title||(id.startsWith('friends-')?base[id.slice(8)]:id==='trace-numbers'?'Zahlenspuren':FK.puzzles.names[id]);

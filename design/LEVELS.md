@@ -66,11 +66,10 @@ First estimates (all current content lies in 1.1–1.4):
 | Wörter in Silben zerlegen | 1.1–1.3 | 1–2 / 3 / 4–5 syllables |
 | Mengen abziehen | 1.2–1.3 | from up to 5 / from 6–10 fish (new, Entwicklung 10.1.1) |
 | Mengen ergänzen | 1.2–1.3 | to 7 / to 8–10 |
-| Mengen verteilen | 1.2–1.3 | to 10 / 11–20 berries |
+| Mengen verteilen | 1.2–2.2 | to 10 / 11–20 berries shared fairly / read «mehr, weniger als» / «doppelt, halb so viele» / three friends |
 | Muster spiegeln | 1.2–1.3 | three / four–five leaves |
 | Schritte im Raum planen | 1.2–1.4 | plan up to 5 / 6–7 / 8+ steps or fetch an acorn first (plan-then-Los!, Entwicklung 10.2.2) |
 | Zahlen zerlegen (Brücke bauen) | 1.2–1.4 | two logs, gap to 10 / gap 11–15 / three logs (new, 10.2.2) |
-| Lesen und tun | 1.2–1.4 | one thing / several with a number word / two tasks in one sentence (new, 10.2.2) |
 | Silben zu Wörtern verbinden | 1.2–1.3 | two / three syllables |
 | Einen Vokal ergänzen | 1.2–1.4 | up to 4 / 5–6 / more letters |
 | Lesen und verstehen | 1.2–1.4 | colour sentences / up to 5 words / longer questions |

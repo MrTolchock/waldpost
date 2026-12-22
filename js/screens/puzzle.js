@@ -9,7 +9,7 @@
     'mouse-sit':'Maus sitzt','mouse-run':'Maus rennt','mouse-sleep':'Maus schläft','bird-fly':'Vogel fliegt','bird-sit':'Vogel sitzt','fish-swim':'Fisch schwimmt','hare-run':'Hase rennt','hare-sit':'Hase sitzt','fox-sleep':'Fuchs schläft','fox-run':'Fuchs rennt','cat-sleep':'Katze schläft','cat-sit':'Katze sitzt','dog-run':'Hund rennt','dog-sleep':'Hund schläft','duck-swim':'Ente schwimmt','duck-fly':'Ente fliegt','forest-stone':'Stein','forest-apple':'Apfel','forest-feather':'Feder','forest-flower':'Blume','forest-nut':'Eichel','forest-leaf':'Blatt','forest-berry':'Beere'};
   Object.assign(labels,{'squirrel-sit':'Eichhörnchen sitzt','squirrel-run':'Eichhörnchen rennt','hedgehog-walk':'Igel läuft','hedgehog-sleep':'Igel schläft','badger-walk':'Dachs läuft','badger-sleep':'Dachs schläft','roe-stand':'Reh steht','roe-run':'Reh rennt','frog-sit':'Frosch sitzt','frog-jump':'Frosch springt','forest-fox':'Fuchs','forest-woodpecker':'Buntspecht','forest-bat':'Fledermaus','forest-owl':'Waldkauz','forest-robin':'Rotkehlchen','forest-lynx':'Luchs','forest-marten':'Baummarder','alpine-ibex':'Steinbock','alpine-marmot':'Murmeltier','wild-boar':'Wildschwein','heron':'Reiher','otter':'Fischotter','dragonfly':'Libelle','stork':'Storch','mole':'Maulwurf'});
   Object.assign(labels,{'empty-basket':'Leerer Korb','habitat-pond':'Teich','squirrel-nut':'Eichhörnchen mit Eichel',firefly:'Glühwürmchen','watering-can':'Giesskanne'});
-  // Pictures of the Rätsel added on 21 Dec 2026 (Lesen und tun, Muster weiterbauen, Verstecke wiederfinden).
+  // Pictures of the Rätsel added on 21 Dec 2026 (Muster weiterbauen, Verstecke wiederfinden).
   Object.assign(labels,{'pine-cone':'Tannenzapfen',bowl:'Schüssel',bucket:'Eimer','moss-cushion':'Moos','forest-branch':'Ast','fallen-log':'Stamm'});
   // German names for every picture a Rätsel shows; screen readers announce them and the picture library lists them (23 Nov review).
   Object.assign(labels,{frog:'Frosch',sheep:'Schaf',cat:'Katze',pig:'Schwein',spider:'Spinne',bear:'Bär',ladybird:'Marienkäfer',tortoise:'Schildkröte',badger:'Dachs',tomato:'Tomate',fork:'Gabel',banana:'Banane',bell:'Glocke',carrot:'Karotte',camera:'Kamera',cloud:'Wolke',cake:'Kuchen',rain:'Regen',needle:'Nadel',spade:'Schaufel',rabbit:'Kaninchen',squirrel:'Eichhörnchen',egg:'Ei',apple:'Apfel',flower:'Blume',moon:'Mond',leaf:'Blatt',cheese:'Käse',seedling:'Keimling',chick:'Küken',snowman:'Schneemann',water:'Wasser',honey:'Honig',cocoon:'Schmetterlingspuppe',bucket:'Eimer',sunset:'Sonnenuntergang',sunflower:'Sonnenblume',fir:'Tanne',strawberry:'Erdbeere',pear:'Birne','beaver-lodge':'Biberburg','ant-hill':'Ameisenhaufen','badger-sett':'Dachsbau','fox-den-entrance':'Fuchsbau','hollow-tree':'Höhlenbaum','red-clover':'Rotklee','dandelion-flower':'Löwenzahn','rowan-sprig':'Vogelbeeren',icicle:'Eiszapfen','butterfly-eggs':'Schmetterlingseier',snowflake:'Schneeflocke',snowdrop:'Schneeglöckchen',chocolate:'Schokolade','steam-train':'Lokomotive',watermelon:'Wassermelone','fire-engine':'Feuerwehrauto','rainbow-arch':'Regenbogen',daisy:'Gänseblümchen',cherry:'Kirsche',lemon:'Zitrone'});
@@ -157,7 +157,7 @@
       FK.playLog?.place?.('berry',{from,to,counts:counts.slice()});
       selected='bank';update();
     };
-    const guests=['fox','mouse','bird','deer'],guestName=i=>({fox:'Fuchs',mouse:'Maus',bird:'Blaumeise',deer:'Reh'})[guests[i]];
+    const guests=q.guests||['fox','mouse','bird','deer'],guestName=i=>({fox:'Fuchs',mouse:'Maus',bird:'Blaumeise',deer:'Reh'})[guests[i]];
     const berry=from=>draggable(button(from==='bank'?'Beere auswählen':'Beere von '+guestName(from)+' zurücknehmen',()=>{if(from==='bank'){selected='bank';announcement('Wähle einen Freund.');}else move(from,'bank');},'puzzle-picnic-berry',picture('forest-berry')),'[data-picnic-target]',target=>move(from,target.dataset.picnicTarget==='bank'?'bank':Number(target.dataset.picnicTarget)));
     const redraw=()=>{
       basket.replaceChildren(...Array.from({length:q.total-counts.reduce((a,b)=>a+b,0)},()=>berry('bank')));
@@ -167,7 +167,17 @@
         places.append(h('section',{'data-picnic-target':i,class:'puzzle-picnic-place','aria-label':guestName(i)+': '+counts[i]+(counts[i]===1?' Beere':' Beeren')},friend,h('div',{class:'puzzle-picnic-berries'},Array.from({length:counts[i]},()=>berry(i)))));
       }
     };
-    const update=()=>{work().plates=counts;persist();redraw();if(counts.every(n=>n===q.each))solved(places);};
+    const update=()=>{work().plates=counts;persist();body.querySelectorAll('.is-retry').forEach(n=>n.classList.remove('is-retry'));redraw();if(!q.goal&&counts.every(n=>n===q.each))solved(places);};
+    // Read and share: only the check button answers, so a guess on the way cannot solve it.
+    function check(){
+      if(locked)return;const wrong=counts.map((n,i)=>n===q.goal[i]?-1:i).filter(i=>i>=0);
+      if(!wrong.length){solved(places,counts.slice());return;}
+      fail(places.children[wrong[0]],'Lies noch einmal.',{plates:counts.slice()});wrong.slice(1).forEach(i=>places.children[i].classList.add('is-retry'));
+    }
+    if(q.goal){
+      scene.classList.add('puzzle-reading');places.classList.add('is-told');scene.append(h('p',{class:'puzzle-read-text',text:FK.text.word(q.text)}));
+      answerArea.append(button('Prüfen',check,'puzzle-memory-button',FK.icons.element('check')));
+    }
     scene.append(basket,places,groupResult());redraw();
   }
   function renderMatrix(q) {
@@ -272,50 +282,6 @@
     scene.append(grid);
     if(!covered)answerArea.append(button('Ich habe sie mir gemerkt',()=>{if(locked)return;work().covered=true;persist();draw();},'puzzle-memory-ready puzzle-memory-button',FK.icons.element('check')));
     else body.querySelector('.puzzle-prompt').textContent='Wo liegen die Eicheln?';
-  }
-  // Lesen und tun: the sentence says what goes where. Things move by tap (thing, then container) or by dragging;
-  // a thing in a container goes back with a tap. Only the check button answers, so a quick guess cannot solve it.
-  function renderAct(q) {
-    const names={'empty-basket':'Korb',bowl:'Schüssel',bucket:'Eimer'};
-    const placed=Object.fromEntries(q.containers.map(c=>[c,[]])),saved=work().placed;
-    if(saved&&typeof saved==='object')for(const c of q.containers)if(Array.isArray(saved[c]))placed[c]=saved[c].filter(k=>Object.hasOwn(q.supply,k));
-    const left=k=>q.supply[k]-q.containers.reduce((n,c)=>n+placed[c].filter(x=>x===k).length,0);
-    for(const k of Object.keys(q.supply))while(left(k)<0)for(const c of q.containers){const i=placed[c].lastIndexOf(k);if(i>=0&&left(k)<0)placed[c].splice(i,1);}
-    let selected=null;
-    const bank=h('div',{class:'puzzle-act-bank','data-act-target':'bank','aria-label':'Dinge zum Verteilen'}),shelf=h('div',{class:'puzzle-act-containers',style:{'--containers':q.containers.length}});
-    function move(kind,from,to){
-      if(locked||from===to)return;
-      if(from==='bank'){if(left(kind)<=0)return;}else{const i=placed[from].lastIndexOf(kind);if(i<0)return;placed[from].splice(i,1);}
-      if(to!=='bank')placed[to].push(kind);
-      FK.playLog?.place?.('act',{kind,from,to,placed:JSON.parse(JSON.stringify(placed))});
-      if(from==='bank'&&left(kind)<=0)selected=null;
-      update();
-    }
-    function update(){body.querySelectorAll('.is-retry').forEach(n=>n.classList.remove('is-retry'));work().placed=JSON.parse(JSON.stringify(placed));persist();redraw();}
-    const thing=(kind,from)=>draggable(button(from==='bank'?pictureName(kind)+' auswählen':pictureName(kind)+' aus '+names[from]+' zurücknehmen',()=>{
-      if(locked)return;if(from!=='bank'){move(kind,from,'bank');return;}
-      selected=kind;redraw();announcement('Wähle einen Behälter.');
-    },'puzzle-act-thing'+(from==='bank'&&selected===kind?' active':''),picture(kind)),'[data-act-target]',target=>move(kind,from,target.dataset.actTarget));
-    function redraw(){
-      bank.replaceChildren(...Object.keys(q.supply).flatMap(k=>Array.from({length:left(k)},()=>{const t=thing(k,'bank');t.setAttribute('aria-pressed',String(selected===k));return t;})));
-      shelf.replaceChildren(...q.containers.map(c=>{
-        const box=h('section',{class:'puzzle-act-box','data-act-target':c,'aria-label':names[c]+': '+(placed[c].length?placed[c].map(pictureName).join(', '):'leer')},
-          button('In '+(c==='bowl'?'die ':'den ')+names[c]+' legen',()=>{if(selected)move(selected,'bank',c);},'puzzle-act-container',picture(c)),
-          h('div',{class:'puzzle-act-content'},placed[c].map(k=>thing(k,c))));
-        box.dataset.answer=c;return box;
-      }));
-    }
-    const same=(list,goal)=>{const n={};for(const k of list)n[k]=(n[k]||0)+1;const keys=new Set([...Object.keys(n),...Object.keys(goal)]);return [...keys].every(k=>(n[k]||0)===(goal[k]||0));};
-    function check(){
-      if(locked)return;
-      const wrong=q.containers.filter(c=>!same(placed[c],q.goal[c]));
-      if(!wrong.length){shelf.querySelectorAll('.puzzle-act-box').forEach(n=>{if(placed[n.dataset.answer].length)n.classList.add('is-correct');});solved(shelf,JSON.parse(JSON.stringify(placed)));return;}
-      const boxes=wrong.map(c=>shelf.querySelector('[data-act-target="'+c+'"]'));
-      fail(boxes[0],'Lies den Auftrag noch einmal.',{placed:JSON.parse(JSON.stringify(placed))});boxes.slice(1).forEach(n=>n?.classList.add('is-retry'));
-    }
-    scene.classList.add('puzzle-reading');
-    scene.append(h('p',{class:'puzzle-read-text',text:FK.text.word(q.text)}),bank,shelf);
-    answerArea.append(button('Prüfen',check,'puzzle-memory-button puzzle-act-check',FK.icons.element('check')));redraw();
   }
   // Zahlen zerlegen: logs close the gap. A log that is too long goes back; the gap must be filled with exactly the
   // number of logs the question names. Logs keep one field size in the pile and in the gap, so lengths can be compared.
@@ -495,7 +461,7 @@
     if(!session.review)FK.playLog?.show(question);
     body.replaceChildren(context(host,session.round,{total:session.questions.length,back:backButton,showTaskNumber:!!session.review,...(session.review?{taskNumber:FK.puzzleCatalogue.iterations(game).findIndex(it=>it.id===session.iterationIds[session.round])+1,taskTotal:FK.puzzleCatalogue.iterations(game).length}:{})}),progress(session.round,session.questions.length),h('h2',{class:'puzzle-prompt',text:question.prompt}));
     scene=h('div',{class:'puzzle-scene'});answerArea=h('div',{class:'puzzle-answers'});status=h('p',{class:'puzzle-status sr-only',role:'status','aria-live':'polite'});body.append(scene,answerArea,status);
-    const renderers={nuts:renderCount,count:renderCount,reading:renderReading,rhyme:renderReading,add:renderAdd,subtract:renderSubtract,pattern:renderPattern,fireflies:renderFireflies,picnic:renderPicnic,matrix:renderMatrix,syllable:renderSyllable,robot:renderRobot,order:renderOrder,treasure:renderTreasure,neighbours:renderNeighbours,compare:renderCompare,mirror:renderMirror,vowels:renderVowels,syllables:renderSyllables,colours:renderColours,'shape-match':renderShapeMatch,leaves:renderLeaves,hide:renderHide,act:renderAct,bridge:renderBridge,dam:renderDam};
+    const renderers={nuts:renderCount,count:renderCount,reading:renderReading,rhyme:renderReading,add:renderAdd,subtract:renderSubtract,pattern:renderPattern,fireflies:renderFireflies,picnic:renderPicnic,matrix:renderMatrix,syllable:renderSyllable,robot:renderRobot,order:renderOrder,treasure:renderTreasure,neighbours:renderNeighbours,compare:renderCompare,mirror:renderMirror,vowels:renderVowels,syllables:renderSyllables,colours:renderColours,'shape-match':renderShapeMatch,leaves:renderLeaves,hide:renderHide,bridge:renderBridge,dam:renderDam};
     renderers[question.kind](question);body.scrollTop=0;
     if(session.review)FK.puzzleReview.attachPreview(root,session,advance);
     // Restore a pending correct transition without accepting the same answer twice.

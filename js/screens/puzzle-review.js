@@ -19,7 +19,7 @@
     pattern:'Das Kind erkennt die wiederkehrende Einheit eines Musters und setzt die Folge nach derselben Regel fort.',
     nature:'Das Kind liest einen kurzen Hinweis und findet das passende Tierbild.',
     rocket:'Das Kind vergleicht besetzte mit freien Plätzen und bestimmt, wie viele bis zur Gesamtmenge von 5 bis 20 fehlen.',
-    picnic:'Das Kind verteilt Beeren einzeln auf zwei bis vier Freunde, bis alle gleich viele erhalten haben.',
+    picnic:'Das Kind verteilt Beeren einzeln auf zwei bis vier Freunde, bis alle gleich viele erhalten haben. Auf höheren Stufen liest es, wer wie viele bekommt, und verteilt danach.',
     syllable:'Das Kind erkennt die Sprechsilben eines vertrauten Bildworts und bestimmt, ob das Wort eine bis fünf Silben hat.',
     robot:'Das Kind führt das Reh Schritt für Schritt oder plant eine Folge benachbarter Schritte auf einem Raster und umgeht dabei Felsen, die den direkten Weg zum sichtbaren Ziel versperren.',
     treasure:'Das Kind merkt sich vier abgebildete Gegenstände und erkennt nach dem Vergleich, welcher Gegenstand fehlt. Dies ist eine ergänzende Gedächtnisübung ohne Lehrplancode.',

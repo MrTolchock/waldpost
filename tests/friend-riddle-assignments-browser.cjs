@@ -27,7 +27,7 @@ const output=process.env.FARBTUPF_SHOTS||'/tmp/waldpost-friend-assignments';
   await page.evaluate(()=>document.fonts.ready);
   const games=await page.evaluate(()=>FK.friendsLibrary.catalogue());
   const hosts=await page.evaluate(()=>Object.fromEntries(Object.entries(FriendsContent.hosts).map(([id,host])=>[id,host.name])));
-  assert.equal(games.length,20);
+  assert.equal(games.length,19);
   await seedFromPage(page,remote,games.map(game=>game.id));
   const snapshot=()=>page.evaluate(()=>Object.fromEntries(Object.entries(localStorage).filter(([key])=>!key.startsWith('farbtupf.puzzle-review.'))));
   const before=await snapshot();
