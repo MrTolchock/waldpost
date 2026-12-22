@@ -36651,6 +36651,15 @@
       "at": "2026-12-22T20:20:18.122Z",
       "seen": true,
       "operation": "3b2ef638-e292-4d27-b8d7-eca529f5b0dd"
+    },
+    "hide/nest-0@ad9f870909bbaa89": {
+      "key": "hide/nest-0",
+      "revision": "ad9f870909bbaa89",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T20:20:46.794Z",
+      "seen": true,
+      "operation": "1a817bf2-5924-48d4-8c6d-40895e528e23"
     }
   },
   "history": [
