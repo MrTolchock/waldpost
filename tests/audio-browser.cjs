@@ -16,6 +16,11 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
    assert.equal(await page.evaluate(type=>FK.friendsAudio.cue({type}),type),true,type);
   }
   await wait(()=>FK.friendsAudio.diagnostics.rms>.002);console.log('PASS den sounds play');
+  // the small voices belong to someone, fit the gestures and stay about as quiet as a bird
+  const small=await page.evaluate(async()=>{const V=await import('/js/friends/small-voices.js'),G=await import('/js/friends/gestures.js'),A=await import('/js/friends/audio.js'),a=FK.friendsAudio,out={nobody:a.cue({type:'giggle'}),bird:a.cue({type:'giggle',who:'bird'}),fox:Object.keys(V.smallVoices).map(type=>a.cue({type,who:'fox'})),missing:Object.entries(G.VOICED).filter(([g,v])=>!G.GESTURES[g]||!V.smallVoices[v[1]]).map(([g])=>g),loud:[]};
+   for(const [who,w] of Object.entries(V.WHO))for(const [type,sing] of Object.entries(V.smallVoices)){const c=new OfflineAudioContext(1,16000*5,16000);sing(c,c.destination,A.makeNoise(c,'white',5),.05,1,w);const d=(await c.startRendering()).getChannelData(0);let best=0;for(let i=0;i+1600<=d.length;i+=1600){let s=0;for(let j=i;j<i+1600;j++)s+=d[j]*d[j];best=Math.max(best,Math.sqrt(s/1600));}if(!(best>.012&&best<.08))out.loud.push([who,type,best]);}
+   return out;});
+  assert.deepEqual(small,{nobody:false,bird:false,fox:[true,true,true,true],missing:[],loud:[]});console.log('PASS small voices');
   // Fuchs potters about the den: the world reports his paws on the den floor
   await wait(()=>{const s=FK.friendsView().soundscape;return s.ground==='den'&&s.moving&&!s.sleeping;});await wait(()=>FK.friendsAudio.diagnostics.steps>0);console.log('PASS paws in the den');
   // the letter comes through the flap (shown again as on arrival), and the door is heard on the way out and back in

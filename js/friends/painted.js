@@ -137,7 +137,7 @@ export function createPaintedWorld(canvas,{position,onPosition,onNear,onAction,o
     anim.elapsed+=dt;const t=anim.elapsed,reduced=window.FK.reduced,h=anim.item==='sleep'?sleepH:denH,base=foxPos.clone();
     if(anim.item==='apple'){for(const at of [.5,1.9,2.9])denCue(at,'crunch');
       apple.visible=t<3.8;apple.scale.setScalar(t<2?1:t<3?.72:.42);fox.position.copy(base);foxRig.update(dt,{action:t<3.8?'eat':'happy',reduced});
-    }else if(anim.item==='bath'){for(const at of [.15,1.7,3.3])denCue(at,'splash');
+    }else if(anim.item==='bath'){for(const at of [.15,1.7,3.3])denCue(at,'splash');if(!reduced)denCue(2,'hum');
       tub.visible=true;tub.position.copy(base);fox.position.copy(base).addScaledVector(new THREE.Vector3(0,1,0),-h*.12);foxRig.update(dt,{action:'bath',reduced});
       bubbles.forEach((b,i)=>{const k=reduced?.4:((t*.32+i*.137)%1);b.userData.on=true;b.position.copy(base).addScaledVector(up,h*(.48+k*.55)).addScaledVector(side,h*(-.38+(i/8)*.76+Math.sin(t*1.6+i)*.03));size(b,h*(.05+(i%3)*.02));b.material.opacity=1-k*.8;});
     }else{
@@ -154,11 +154,12 @@ export function createPaintedWorld(canvas,{position,onPosition,onNear,onAction,o
     if(idle.target){const dx=idle.target.x-foxPos.x,dz=idle.target.z-foxPos.z,d=Math.hypot(dx,dz),step=Math.min(d,denH*.75*dt);
       if(d<.05){idle.target=null;idle.wait=6+Math.random()*7;}else{foxPos.x+=dx/d*step;foxPos.z+=dz/d*step;moving=true;speed=3;const want=Math.atan2(dx,dz);let diff=want-fox.rotation.y;diff=Math.atan2(Math.sin(diff),Math.cos(diff));fox.rotation.y+=diff*Math.min(1,dt*8);}}
     else{let diff=idle.turn-fox.rotation.y;diff=Math.atan2(Math.sin(diff),Math.cos(diff));fox.rotation.y+=diff*Math.min(1,dt*3);}
-    fox.position.copy(foxPos);foxRig.update(dt,{moving,speed,reduced});denSound.moving=moving;denSound.speed=speed;}
+    fox.position.copy(foxPos);foxRig.update(dt,{moving,speed,reduced});denVoice(foxRig.takeVoice());denSound.moving=moving;denSound.speed=speed;}
   let denFrame=0;
   // What the den sounds like (js/friends/audio.js): Fuchs' paws while he potters, what he does in a treat, his sleep.
   const denSound={dusk:0,cues:[],moving:false,speed:0};
-  function denCue(at,type){if(anim.elapsed>=at&&!anim.cued.has(at)){anim.cued.add(at);denSound.cues.push({type,pan:-.1});if(denSound.cues.length>4)denSound.cues.shift();}}
+  function denCue(at,type){if(anim.elapsed>=at&&!anim.cued.has(at)){anim.cued.add(at);denVoice(type);}}
+  function denVoice(type){if(!type)return;denSound.cues.push({type,who:'fox',pan:-.1});if(denSound.cues.length>4)denSound.cues.shift();}
   function frame(now){raf=requestAnimationFrame(frame);const elapsed=Math.max(0,(now-last)/1000),dt=Math.min(.25,elapsed);last=now;
     perf.frame(elapsed*1000,now,!document.hidden&&!lost&&(!paused||!!anim));
     if(document.hidden||lost)return;
