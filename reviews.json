@@ -36687,6 +36687,42 @@
       "at": "2026-12-22T20:20:59.040Z",
       "seen": true,
       "operation": "c136fed8-d5bd-45a8-ac64-d58987854135"
+    },
+    "hide/nest-4@6302c19927f2fa4d": {
+      "key": "hide/nest-4",
+      "revision": "6302c19927f2fa4d",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T20:21:02.229Z",
+      "seen": true,
+      "operation": "3a98d083-edeb-49ab-a6b7-4a0e7f8a89fc"
+    },
+    "hide/nest-5@428553740cbd8bec": {
+      "key": "hide/nest-5",
+      "revision": "428553740cbd8bec",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T20:21:05.409Z",
+      "seen": true,
+      "operation": "a6394e03-3aca-457a-a5f1-70961d1260a6"
+    },
+    "hide/nest-6@67441f07e63d50cf": {
+      "key": "hide/nest-6",
+      "revision": "67441f07e63d50cf",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T20:21:08.541Z",
+      "seen": true,
+      "operation": "088e2b8d-727e-4bce-95fc-c38a1dad5d8d"
+    },
+    "hide/nest-7@5339cc6ec6f3a22e": {
+      "key": "hide/nest-7",
+      "revision": "5339cc6ec6f3a22e",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T20:21:12.252Z",
+      "seen": true,
+      "operation": "d8a441f9-3daf-4945-85a5-60c28b2fa270"
     }
   },
   "history": [
