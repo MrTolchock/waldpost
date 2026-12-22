@@ -36849,6 +36849,33 @@
       "at": "2026-12-22T20:22:09.088Z",
       "seen": true,
       "operation": "0d48c10a-d1ff-4cce-bd54-0fef566afb5d"
+    },
+    "hide/nest-22@285d6e3edc925804": {
+      "key": "hide/nest-22",
+      "revision": "285d6e3edc925804",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T20:22:12.725Z",
+      "seen": true,
+      "operation": "67c47a9c-fc82-43e5-bbdb-f0bd3359d95a"
+    },
+    "hide/nest-23@15d96061f3743e85": {
+      "key": "hide/nest-23",
+      "revision": "15d96061f3743e85",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T20:22:16.748Z",
+      "seen": true,
+      "operation": "e4fa1e17-3de1-4401-bb70-87df340c37ea"
+    },
+    "hide/nest-24@eb79831c5e6decc2": {
+      "key": "hide/nest-24",
+      "revision": "eb79831c5e6decc2",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T20:22:20.867Z",
+      "seen": true,
+      "operation": "21eab72c-786c-463a-9bee-04da2ad5f5a3"
     }
   },
   "history": [
