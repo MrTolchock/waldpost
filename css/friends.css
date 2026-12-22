@@ -483,4 +483,3 @@
 .ff-rating-list li small{grid-column:1/-1;color:#7a6a52;font-size:14px}
 .ff-rating-list li.is-exhausted{background:#f6ead0;border-color:#bb9a54}
 .ff-rating-list li.is-exhausted small{color:#7a5a1c;font-weight:700}
-.ff-backup-last{font:700 16px/1.5 var(--read);color:#5b4527;margin:0 0 12px}

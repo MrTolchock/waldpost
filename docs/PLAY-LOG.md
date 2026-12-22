@@ -2,7 +2,7 @@
 
 Open **Einstellungen → Spielprotokoll → Protokoll für KI exportieren** (while the child is playing). This downloads a JSON file for analysis in an AI tool of your choice. The game does not send gameplay records to GitHub or an AI service. The separate [editorial review ledger](REVIEW-STORAGE.md) still uses GitHub.
 
-The child has no save control. Adults can keep the whole progress as one file under **Einstellungen → Sicherung** ([backup](BACKUP.md)). The small automatic journey state retains the current letter, remaining parent allowance, shuffled order, unfinished questions and settings. It prevents a refresh from granting extra letters or discarding an interrupted task. Historical storage keys/data remain intact. This operational state is separate from the analysis log.
+There is no manual **Spielstand sichern** control. The small automatic journey state retains the current letter, remaining parent allowance, shuffled order, unfinished questions and settings. It prevents a refresh from granting extra letters or discarding an interrupted task. Historical storage keys/data remain intact. This operational state is separate from the analysis log.
 
 ## What the log records
 

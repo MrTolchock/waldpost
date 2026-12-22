@@ -24,25 +24,6 @@
       root.append(FK.ui.topbar({title:'Tonaufnahmen und Lizenzen',stars:false}),h('div',{class:'scroll'},cards));
     }
   });
-  // Sicherung: one file with the child's whole progress (js/core/backup.js, docs/BACKUP.md).
-  function backupCard(){
-    const B=FK.backup;if(!B?.available())return null;
-    const date=iso=>new Date(iso).toLocaleString('de-CH',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
-    const status=h('p',{class:'ff-setting-note',role:'status','aria-live':'polite'}),last=h('p',{class:'ff-backup-last'});
-    const showLast=()=>{last.textContent=B.last()?'Letzte Sicherung: '+date(B.last())+' Uhr':'Noch keine Sicherung auf diesem Gerät gemacht.';};
-    const pick=h('input',{type:'file',accept:'.json,application/json',hidden:true,'aria-label':'Sicherungsdatei wählen'});
-    pick.addEventListener('change',async()=>{
-      const chosen=pick.files[0];pick.value='';if(!chosen)return;
-      const {file,error}=B.check(await chosen.text().catch(()=>''));if(error){status.textContent=error;return;}
-      if(await FK.ui.confirm('Sicherung vom '+date(file.savedAt)+' Uhr laden? Der jetzige Spielstand auf diesem Gerät wird ersetzt.','Laden','Abbrechen')&&!B.restore(file))status.textContent='Die Sicherung konnte nicht geladen werden. Der Spielstand ist unverändert.';
-    });
-    if(B.result())status.textContent=B.result()==='done'?'Die Sicherung ist geladen.':'Die Sicherung konnte nicht geladen werden. Der Spielstand ist unverändert.';
-    showLast();
-    return h('section',{class:'setting-card ff-backup-settings'},heading('Sicherung','Briefreise, Lernstand und Spielprotokoll liegen nur auf diesem Gerät. Eine Datei bewahrt alles auf, auch für ein neues Gerät.'),last,
-      h('div',{class:'setting-buttons'},
-        FK.ui.btn({label:'Sicherung speichern',onClick:async()=>{const r=await B.save();status.textContent=r==='saved'?'Die Sicherungsdatei ist erstellt. Am besten in iCloud oder auf einem anderen Gerät aufbewahren.':r==='cancelled'?'':r;showLast();}}),
-        FK.ui.btn({label:'Sicherung laden',onClick:()=>pick.click()})),pick,status);
-  }
   // Lernstand: per Lernpfad and Rätsel what she can do (Lernweg, js/friends/lernweg.js), from the rating system.
   function ratingCard(){
     const R=FK.puzzleRating,L=FK.puzzleLevels,W=FK.lernweg,lib=FK.friendsLibrary;if(!R||!L||!W||!lib)return null;R.seed();
@@ -108,8 +89,8 @@
       // Release review R-1: without any released Rätsel (usually the review data could not be loaded) the den has no letter.
       if(FK.puzzleReview&&!FK.friendsLibrary?.catalogue().some(g=>FK.puzzleReview.ready(g.id)))review.append(h('p',{class:'ff-setting-note ff-review-missing',role:'status',text:reviewing?"Noch ist kein Rätsel freigegeben, deshalb liegt kein Brief im Fuchsbau. Meist fehlen die Prüfdaten: Bitte das Gerät mit dem Internet verbinden. Sobald die Freigaben geladen sind, kommt der Brief.":"Diese Version enthält kein freigegebenes Rätsel, deshalb liegt kein Brief im Fuchsbau."}));
       // The rating system (js/friends/puzzle-rating.js): what she solves three times in four, per Lernpfad and Rätsel.
-      const rating=ratingCard(),backup=backupCard();
-      body.append(players,letters,sounds,review,...(rating?[rating]:[]),...(backup?[backup]:[]),records,updates);showUpdate();
+      const rating=ratingCard();
+      body.append(players,letters,sounds,review,...(rating?[rating]:[]),records,updates);showUpdate();
     },
     leave(){}
   });
