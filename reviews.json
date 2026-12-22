@@ -33852,6 +33852,15 @@
       "at": "2026-12-22T19:07:36.705Z",
       "seen": true,
       "operation": "4ad87606-797b-4d26-a288-e49880cf4b68"
+    },
+    "compare/12-11@77a3afa53e231f5b": {
+      "key": "compare/12-11",
+      "revision": "77a3afa53e231f5b",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T19:55:17.702Z",
+      "seen": true,
+      "operation": "9646f158-48c8-4090-9d46-cc5e6504c01b"
     }
   },
   "history": [
