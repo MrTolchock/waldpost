@@ -14,6 +14,9 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
    // faces
    for(const id in characters){const rig=characters[id](1),holder=new THREE.Group();holder.add(rig.group);await rig.ready;const run=(st,s)=>{for(let i=0;i<s*30;i++)rig.update(1/30,st);},face=()=>rig.face.uniforms;
     if(!rig.face){bad.push(id+' has no face');continue;}
+    // the coat: every friend but the frog and the fish has one near by, thinner further off, none on the far model
+    {let coat=null;rig.group.traverse(o=>{if(o.name==='coat')coat=o;});if(!coat!==['frog','fish'].includes(id))bad.push(id+(coat?' has hair':' has no hair'));
+     if(coat){rig.lod(0,1);const full=coat.geometry.instanceCount;rig.lod(0,.5);if(!coat.visible||!(coat.geometry.instanceCount<full))bad.push(id+' keeps all layers');rig.lod(1,1);if(coat.visible)bad.push(id+' has hair far away');rig.lod(0,1);}}
     run({mood:'surprised'},1);const wide=face().fcLidL.value.x,big=rig.parts.eyes[0].scale.x,mouth=face().fcSay.value.x;run({mood:'laugh'},1);const u=face();
     if(!(wide<.05&&big>1.05))bad.push(id+' does not open the eyes');if(!(u.fcLidL.value.x>.9&&u.fcLidR.value.w>.8))bad.push(id+' does not laugh with the eyes');if(u.fcLine.value.w<2.5&&!(mouth>.6&&u.fcSay.value.x>.8))bad.push(id+' keeps the mouth shut');
     run({action:'sleep'},1);if(!(face().fcLidL.value.x>.95))bad.push(id+' sleeps with open eyes');

@@ -107,7 +107,7 @@ export function createFoxGear(rig) {
       if (hat.visible && wearing) rig.parts.ears.forEach((e, i) => { e.rotation.z += (i ? -.16 : .16) * hatOn; }); },
   };
   function pose(dir) {
-    attach(); if (!on) return; const u = wear, h = dir > 0 ? span(u, .2, .52) : 1 - span(u, .25, .7), land = dir > 0 ? pop((u - .5) / .16) : 1; hatOn = h; hat.visible = h > .02;
+    attach(); if (!on) return; const u = wear, h = dir > 0 ? span(u, .2, .52) : 1 - span(u, .25, .7), land = dir > 0 ? pop((u - .5) / .16) : 1; hatOn = h; hat.visible = h > .02; rig.hat?.(h > .5 ? .24 : null);
     const arc = Math.sin(h * Math.PI); hat.position.set(.0, -.02 + .262 * h + arc * .36, -.2 * (1 - h) + .004); hat.rotation.x = -.05 - 1.6 * (1 - h); hat.scale.set(1, h >= 1 ? .8 + .2 * land : 1, 1).multiplyScalar(.45 + .55 * Math.min(1, h * 1.6));
     mitts.forEach((m, i) => { const k = dir > 0 ? pop((u - .62 - i * .12) / .14) : 1 - span(u, .1 + i * .1, .3 + i * .1); m.visible = k > .02; m.scale.setScalar(Math.max(.01, k)); });
   }
