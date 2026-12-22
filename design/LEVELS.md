@@ -23,7 +23,7 @@ Every Aufgabe has one fixed **Waldpost-Stufe**: school year, then quarter of the
 | 2. Klasse | 2.1 | 2.2 | 2.3 | 2.4 |
 | 3. Klasse | 3.1 | 3.2 | 3.3 | 3.4 |
 
-Memory has no school grade. **Gegenstände merken** uses its own **Merkstufen**: M1 (4 things), M2 (5), M3 (6). The kindergarten levels 0.1–0.4 are only for the younger child ([Kindergarten](#kindergarten-entwicklung-10214)).
+Memory has no school grade. **Gegenstände merken** uses its own **Merkstufen**: M1 (4 things), M2 (5), M3 (6). The kindergarten levels 0.1–0.4 are only for the younger child ([Kindergarten](#kindergarten-entwicklung-10215)).
 
 Orientation for the content, to be checked against the Zürich Lehrplan 21 and with a teacher:
 
@@ -90,7 +90,7 @@ The owner calls the difficulty system **the rating system**. Goal: challenge the
 
 Code: `js/friends/puzzle-rating.js`, `pickAt`/`grow`/`begin` in `js/friends/puzzle-rounds.js`. Written Stufen stay the starting values; changing them needs no re-approval.
 
-## Kindergarten (Entwicklung 10.2.14)
+## Kindergarten (Entwicklung 10.2.15)
 
 The younger child (kindergarten, 4 years old) is the second player on «Wer spielt?». She cannot read, and nothing is read aloud, so an adult says what to do the first time. Her selection is written in [`js/friends/kindergarten.js`](../js/friends/kindergarten.js):
 
@@ -130,7 +130,7 @@ Fluent median per Aufgabe: Zahlen 8 s, Formen 12 s, Laute 8 s, Lesen 25 s, Merke
 
 **Content is never removed.** Because the state is per child, everything the older child rests is still active for the younger child.
 
-**Child profiles (owner decision 4; built in Entwicklung 10.2.14).** The first child keeps the existing save and storage keys. The second child has her own save, ratings and play log.
+**Child profiles (owner decision 4; built in Entwicklung 10.2.15).** The first child keeps the existing save and storage keys. The second child has her own save, ratings and play log.
 
 ## Review of resting Rätsel (owner decision 3: delegated)
 
@@ -164,7 +164,7 @@ The adult library already exists (Settings → Rätsel-Galerie). A child-facing 
 | 1 | Better logging: blocked route steps are not wrong answers, construction tasks get a clean-solve rate, route failures record the tap, the nearest wonder and the cave | built, Entwicklung 1.0.5 |
 | 2 | Level module, catalogue column and per-Aufgabe levels, level decision in the Rätsel-Prüfung, level report tool | built, Entwicklung 1.0.5 |
 | 3 | Per-child level state; adult settings show the report's suggestions to confirm (resting / active); letter selection by level (mix above); review rounds of resting stages | planned |
-| 4 | Child profiles | built, Entwicklung 10.2.14 |
+| 4 | Child profiles | built, Entwicklung 10.2.15 |
 | 5 | New Rätsel stages for 1.3 → 3.4, maths first: subtraction to 10 and 20, crossing ten, numbers to 100; then reading of two-sentence texts | started: Mengen abziehen to 10 (Entwicklung 10.1.1, in review); the rest planned, each through the normal review |
 
 ## Using the report

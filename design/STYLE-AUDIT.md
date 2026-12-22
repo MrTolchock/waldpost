@@ -305,6 +305,6 @@ Fisch gets a third Rätsel, **Mengen abziehen** («Wie viele Fische bleiben?»),
 
 On the owner's request the Waldpost-Stufe box in the Rätsel-Prüfung keeps the range, subject, rule and counts but loses its status line, note field and the buttons «Stufe bestätigen» / «Stufe passt nicht»; the Rätsel cards show only the range («Stufe 1.2–1.3»). Adult-only change; child screens and every puzzle fingerprint are unchanged.
 
-## Second child on «Wer spielt?» (Entwicklung 10.2.14, 22 Dec 2026)
+## Second child on «Wer spielt?» (Entwicklung 10.2.15, 22 Dec 2026)
 
 A fourth card for the kindergarten child: Birkenblatt (owner: a leaf, not a berry) from the same woodland-finds sheet, with the first child's green frame. Four cards stand in one row from 901 px, two by two from 601 px, and in one column on phones. The paper is 940 px wide (was 860) and names are 22–28 px, so «Entwicklung» stays on one line. Settings → Spieler has a second name field in the existing style. Rätsel screens are unchanged.
