@@ -293,6 +293,10 @@ export function* buildBigTile(world, look, i, j, ring) {
     const r = tree.r * 1.04, y = y0 + 3.0, paint = (g, cr, cg, cb) => { const c = new Float32Array(g.attributes.position.count * 3); for (let k = 0; k < c.length; k += 3) { c[k] = cr; c[k + 1] = cg; c[k + 2] = cb; } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); trunkBuf.addGeometry(g); g.dispose(); };
     paint(new THREE.SphereGeometry(1, 16, 10).scale(.42, .56, .16).translate(tree.x + .1, y, tree.z + r - .02), .05, .035, .03);
     paint(new THREE.TorusGeometry(.5, .12, 8, 20).scale(.92, 1.2, .8).translate(tree.x + .1, y, tree.z + r + .02), .8, .68, .58);
+    // a rope ladder hangs out of it: this is where Fuchs climbs in (visits.js)
+    const foot = y0 + .3, top = y - .45, z = h => tree.z + r + .1 + .3 * clamp(1 - (h - foot) / 1.3, 0, 1) ** 2, px = s => tree.x + .1 + s * .24;
+    for (const s of [-1, 1]) paint(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([0, .25, .5, .75, 1].map(u => { const h = lerp(foot, top, u); return new THREE.Vector3(px(s) + Math.sin(u * 7 + s) * .012, h, z(h)); })), 14, .022, 6), 1.5, 1.35, 1.05);
+    for (let k = 0; k < 6; k++) { const h = lerp(foot + .12, top - .1, k / 5); paint(new THREE.CylinderGeometry(.034, .034, .62, 8).rotateZ(Math.PI / 2 + (k % 2 ? .04 : -.03)).translate(tree.x + .1, h, z(h) + .015), 1.35, 1.1, .75); }
   }
 
   /* ---------- trees of the "stand" kinds ---------- */

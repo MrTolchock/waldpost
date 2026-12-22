@@ -33,6 +33,11 @@ export const FOX_TRICKS = {
   no(p, u, t) { const look = bell(u / .4, .4, .7), no = bell((u - .36) / .6, .15, .82); bend(p, .5 * look); if (p.head) { p.head.rotation.x += .1 * look; p.head.rotation.y += Math.sin(t * 11) * .48 * no; } arm(p, 1, -1.5, .5 + Math.sin(t * 11) * .3, no); p.ears.forEach((e, i) => { e.rotation.z += (i ? -.35 : .35) * no; }); },
   // into the badger's hole on all fours
   crawl(p, u, t) { const k = ease(u * 4); bend(p, .95 * k); for (const i of [0, 1]) arm(p, i, -1.0 + Math.sin(t * 12 + i * Math.PI) * .5, .1, k); p.legs.forEach((l, i) => { l.rotation.x += Math.sin(t * 12 + i * Math.PI) * .4 * k; }); if (p.head) p.head.rotation.x -= .55 * k; },
+  // up the rope ladder, paw over paw
+  climb(p, u, t) { const k = ease(u * 6); for (const i of [0, 1]) { const s = Math.sin(t * 9 + i * Math.PI); arm(p, i, -2.5 + s * .5, .12, k); p.legs[i] && (p.legs[i].rotation.x += (-.5 - s * .55) * k); } if (p.head) p.head.rotation.x -= .4 * k; if (p.body) p.body.rotation.z += Math.sin(t * 9) * .07 * k; if (p.tail) p.tail.rotation.y += Math.sin(t * 9) * .3 * k; },
+  // a present for a friend: over the shoulder into the backpack, hold it out, and let it fly the last bit
+  give(p, u, t) { const back = bell(u / .34, .4, .7), out = bell((u - .28) / .34, .3, .72), joy = bell((u - .62) / .36, .3, .75); arm(p, 1, 1.35, .3, back); if (p.body) p.body.rotation.y -= .4 * back; bend(p, .18 * out); arm(p, 1, -1.65, .1, out);
+    if (p.head) { p.head.rotation.x += .1 * out; p.head.rotation.z += Math.sin(t * 7) * .1 * joy; } if (p.tail) p.tail.rotation.y += Math.sin(t * 14) * .42 * Math.max(out, joy); p.eyes.forEach(e => { e.scale.y *= 1 - .5 * joy; }); },
   // down the snow on his seat, paws thrown up
   slide(p, u, t) { sit(p, 1); if (p.body) { p.body.rotation.x -= .2; p.body.rotation.z += Math.sin(t * 5) * .1; } for (const i of [0, 1]) arm(p, i, -.3 + Math.sin(t * 11 + i) * .15, 2.35 + Math.sin(t * 9 + i * 2) * .25, 1); if (p.head) { p.head.rotation.x -= .14; p.head.rotation.z += Math.sin(t * 5 + 1) * .12; } if (p.tail) p.tail.rotation.x += .25; p.eyes.forEach(e => { e.scale.y *= .72; }); },
 };
@@ -85,6 +90,12 @@ export function createFoxGear(rig) {
     hold(kind, left = false) { attach(); if (!on) return; held.clear(); held2.clear(); if (kind) (left ? held2 : held).add(thing(kind)); },
     /** Put a mushroom into the backpack: it looks out from under the flap. */
     store(kind) { attach(); store.push(kind); bounce = 0; if (!on || shown.length > 2) return; const n = shown.length, m = build(mushroomPieces(kind, .165), 'packed mushroom'); m.position.set([-.055, .058, .002][n], [.02, .015, .04][n], [-.012, -.02, .012][n]); m.rotation.set(-.3, n, [.32, -.34, .02][n]); contents.add(m); shown.push(m); },
+    /** The mushroom he put in last comes out again (its kind), or null. */
+    take() { const kind = store.pop() || null; if (kind) { bounce = 0; if (shown.length > store.length) { const m = shown.pop(); m.removeFromParent(); m.geometry.dispose(); } } return kind; },
+    /** One mushroom by itself, the size of the one in his paw (the caller scales it like him and lets go of it). */
+    piece(kind) { return build(mushroomPieces(kind, .15), 'present'); },
+    /** Where the thing in his right paw is, in the world. */
+    paw(out) { return on ? held.getWorldPosition(out) : null; },
     empty() { store = []; for (const m of shown) { m.removeFromParent(); m.geometry.dispose(); } shown = []; },
     get count() { return store.length; }, get wearing() { return wearing; },
     /** Hat and mittens as far as the pose has come: `dir` +1 putting on, -1 taking off, u = 0…1. */
