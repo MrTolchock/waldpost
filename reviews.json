@@ -36201,6 +36201,24 @@
       "at": "2026-12-22T20:08:15.826Z",
       "seen": true,
       "operation": "34d326ce-b927-4cd1-83db-39c0c82d1a0b"
+    },
+    "bridge/luecke-6@7a8a00005f4729e6": {
+      "key": "bridge/luecke-6",
+      "revision": "7a8a00005f4729e6",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T20:08:22.939Z",
+      "seen": true,
+      "operation": "6008b3c8-54eb-4291-a745-216940054d1a"
+    },
+    "bridge/luecke-7@9d64c8d5366b49a1": {
+      "key": "bridge/luecke-7",
+      "revision": "9d64c8d5366b49a1",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T20:08:25.706Z",
+      "seen": true,
+      "operation": "41037346-2492-4786-99eb-03261b0a3580"
     }
   },
   "history": [
