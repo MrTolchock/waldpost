@@ -36246,6 +36246,24 @@
       "at": "2026-12-22T20:08:35.838Z",
       "seen": true,
       "operation": "7b5ceedd-7997-4e1b-9c44-6da3f7e62212"
+    },
+    "bridge/luecke-11@e665b226dfd7097e": {
+      "key": "bridge/luecke-11",
+      "revision": "e665b226dfd7097e",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T20:08:39.516Z",
+      "seen": true,
+      "operation": "4640ba9a-a4fd-4270-b178-c991d58fa3c7"
+    },
+    "bridge/luecke-12@552d6d7045d0da30": {
+      "key": "bridge/luecke-12",
+      "revision": "552d6d7045d0da30",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T20:08:50.674Z",
+      "seen": true,
+      "operation": "081cc562-9537-45b8-bcd9-e5aca87b37f4"
     }
   },
   "history": [
