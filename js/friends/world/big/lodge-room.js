@@ -1,4 +1,5 @@
-/* Inside Biber's lodge: a round chamber woven from branches and mud, reached over the stepping stones (visits.js). A
+/* Inside Biber's lodge: a round chamber woven from branches and mud, reached by
+   diving: the way in is a round hole full of water in the floor, as in a real lodge (visits.js). A
    floor of mud and wood shavings, a wet reed mat at the way in, a log gnawed half through that a small beaver is still
    working on, his little sister asleep in the shavings, Biber's plan of the dam on the wall, his cut sticks stacked by
    length, and a lantern. Like Dachs' sett it is only there to be found: nothing to win or to do. */
@@ -9,7 +10,7 @@ import {TAU, fbm, lerp} from '../noise.js';
 import {createBurrow, ROOM_Y, RX, RZ, WALL, LAMP} from './burrow.js';
 
 export function createLodgeRoom({x: cx, z: cz}) {
-  const {group, r, R, C, tmp, add, at, tube, lit, wall, door, lantern, finish, floorPlan, mouth, doorAt} = createBurrow({x: cx, z: cz, name: 'lodge', seed: 41, wallColour: '#7d6047', shade: '#46362a', floorColour: '#9c7d5c'});
+  const {group, r, R, C, tmp, add, at, tube, lit, wall, door, lantern, finish, floorPlan} = createBurrow({x: cx, z: cz, name: 'lodge', seed: 41, wallColour: '#7d6047', shade: '#46362a', floorColour: '#9c7d5c', tunnel: false});
   const BARK = ['#8a5a38', '#74492d', '#9b6b44', '#6b4a34'], PALE = ['#ecd3a0', '#dfbf86', '#f2dfb4'], UP = new THREE.Vector3(0, 1, 0), Q = new THREE.Quaternion(), A = new THREE.Vector3(), B = new THREE.Vector3();
   /** A stick from a to b; `ends`: its gnawed, pointed ends are pale. */
   function stick(a, b, rad, colour, ends = false) {
@@ -17,11 +18,10 @@ export function createLodgeRoom({x: cx, z: cz}) {
     add(new THREE.CylinderGeometry(rad * .85, rad, l, 7).translate(0, l / 2, 0).applyQuaternion(Q).translate(...a), colour);
     if (ends) for (const [y, turn] of [[l + rad * .7, 0], [-rad * .7, Math.PI]]) add(new THREE.ConeGeometry(rad * .9, rad * 1.5, 7).rotateX(turn).translate(0, y, 0).applyQuaternion(Q).translate(...a), PALE[0]);
   }
-  /* the walls: branches woven through each other, some peeled, none across the way in */
-  const on = (a, y, k = .95) => { const w = wall(y / WALL) * k; return [Math.cos(a) * RX * w, y, Math.sin(a) * RZ * w]; }, DOOR = -2.3;
+  /* the walls: branches woven through each other, some peeled */
+  const on = (a, y, k = .95) => { const w = wall(y / WALL) * k; return [Math.cos(a) * RX * w, y, Math.sin(a) * RZ * w]; };
   for (let k = 0; k < 330; k++) {
     const a = lerp(-Math.PI - .3, .3, R()), y = 2.7 * R() ** .85, lean = (k % 2 ? -1 : 1) * r(.22, .42), b = a + lean, y2 = Math.min(2.95, y + r(.1, .42)), pale = R() < .1;
-    if (y < 1.75 && Math.min(Math.abs(a - DOOR), Math.abs(b - DOOR), Math.abs((a + b) / 2 - DOOR)) < .4) continue;
     stick(on(a, y, r(.93, .97)), on(b, y2, r(.93, .97)), r(.028, .06), (pale ? PALE : BARK)[k % (pale ? 3 : 4)], pale);
   }
   // rafters that meet at the top, where the air goes out
@@ -29,9 +29,11 @@ export function createLodgeRoom({x: cx, z: cz}) {
 
   /* the floor: shavings everywhere, thickest round the log, and the wet mat at the way in */
   for (let k = 0; k < 150; k++) { const near = R() < .6, a = r(0, TAU), q = Math.sqrt(R()), x = near ? -.15 + Math.cos(a) * q * 1.1 : Math.cos(a) * q * 2.5, z = near ? -.6 + Math.sin(a) * q * .8 : Math.sin(a) * q * 1.75; add(at(new THREE.TorusGeometry(r(.03, .055), .012, 4, 8, r(2, 4.6)).rotateX(-Math.PI / 2 + r(-.4, .4)).rotateY(r(0, 6)), x, .055, z), PALE[k % 3]); }
-  { const [mx, , mz] = door(0, 0, -.62), g = new THREE.BoxGeometry(.95, .035, .62, 24, 1, 14), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) + Math.abs(Math.sin(p.getX(i) * 40)) * .012); g.computeVertexNormals(); at(g.rotateY(-.55), mx, .06, mz);
-    add(g, p => tmp.set((Math.floor(p.x * 13 + 60) + Math.floor(p.z * 13 + 60)) % 2 ? '#7f8a4e' : '#69733f').multiplyScalar(.75 + .4 * fbm(p.x * 5, p.z * 5)));
-    for (const [dx, dz, s] of [[.62, .2, .2], [.3, .48, .13], [-.5, .42, .1]]) add(at(new THREE.CircleGeometry(s, 20).rotateX(-Math.PI / 2).scale(1.3, 1, .8), mx + dx, .062, mz + dz), '#9fc6cf'); }
+  const [px, , pz] = door(0, 0, -.98), PR = .74;
+  {   // the hole: a trodden rim of mud and reeds, wet all round
+    add(at(new THREE.TorusGeometry(PR + .07, .125, 12, 56).rotateX(-Math.PI / 2).scale(1.06, .62, .9), px, .03, pz), p => tmp.set('#5d4a36').lerp(C('#8a7050'), fbm(p.x * 6, p.z * 6)));
+    for (let k = 0; k < 46; k++) { const a = k / 46 * TAU + r(-.05, .05), q = PR + r(.0, .16); stick([px + Math.cos(a) * q * 1.06, .07 + r(0, .035), pz + Math.sin(a) * q * .9], [px + Math.cos(a + .34) * (q + r(-.03, .06)) * 1.06, .075 + r(0, .04), pz + Math.sin(a + .34) * (q + r(-.03, .06)) * .9], r(.014, .026), ['#7f8a4e', '#9aa05f', '#69733f'][k % 3]); }
+    for (const [a, q, s] of [[.35, 1.12, .16], [1.0, 1.16, .2], [1.75, 1.1, .12]]) add(at(new THREE.CircleGeometry(s, 20).rotateX(-Math.PI / 2).scale(1.3, 1, .8), px + Math.cos(a) * q, .062, pz + Math.sin(a) * q * .95), '#9fc6cf'); }
 
   /* the log, gnawed half through in the middle like an hourglass */
   const LOG = [-.12, -.66];
@@ -50,6 +52,12 @@ export function createLodgeRoom({x: cx, z: cz}) {
 
   const {mesh, flicker} = finish();
 
+  let stir = 0; const water = new THREE.Mesh(new THREE.CircleGeometry(PR, 48).rotateX(-Math.PI / 2).scale(1.06, 1, .9), new THREE.ShaderMaterial({uniforms: {uTime: {value: 0}, uStir: {value: 0}},
+      vertexShader: 'varying vec2 vP;void main(){vP=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+      fragmentShader: `uniform float uTime,uStir;varying vec2 vP;void main(){float r=length(vP/vec2(.78,.67)),w=sin(vP.x*13.+uTime*1.3+sin(vP.y*9.+uTime))*sin(vP.y*15.-uTime*1.1+sin(vP.x*8.));
+        float rings=sin(r*24.-uTime*9.)*uStir*(1.-r*.6);vec3 c=mix(vec3(.13,.42,.46),vec3(.03,.13,.17),smoothstep(.0,1.,r));c+=vec3(.3,.5,.46)*smoothstep(.55,1.,w)*.5+vec3(.55,.75,.72)*smoothstep(.35,1.,rings)*.6;
+        c+=vec3(1.,.75,.38)*smoothstep(.3,.0,length(vP-vec2(.36,.0))+w*.05)*.35;gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}`})); water.position.set(px, .062, pz); water.name = 'way in'; group.add(water);
+
   /* Biber's plan: the dam and the lodge, drawn with a burnt stick on birch bark, pinned up beside the way in */
   { const plan = canvasTex(256, 180, (g, w, h) => { g.fillStyle = '#efe3c6'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(120,95,60,.28)'; for (let k = 0; k < 26; k++) g.fillRect((k * 71) % w, (k * 47) % h, 12 + (k * 13) % 26, 2.5);
       g.strokeStyle = '#4a3527'; g.lineCap = g.lineJoin = 'round'; g.lineWidth = 5; const line = (...p) => { g.beginPath(); p.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); };
@@ -61,14 +69,17 @@ export function createLodgeRoom({x: cx, z: cz}) {
   /* the children: one gnaws at the log and looks up when Fuchs comes, one sleeps */
   const kid = (h, x, y, z, yaw, roll = 0) => { const rig = characters.beaver(h); rig.group.position.set(x, y, z); rig.group.rotation.set(0, yaw, roll); group.add(rig.group); return rig; };
   const worker = kid(.84, LOG[0] - .12, .03, LOG[1] - .52, .1), sleeper = kid(.72, BED[0] + .05, .14, BED[1], -.45, .12);
-  let met = false, up = 0;
-  const solids = [[LOG[0] - .4, LOG[1], .28], [LOG[0] + .4, LOG[1], .28], [LOG[0], LOG[1] - .35, .45], [BED[0], BED[1], 1.0], [-2.3, -.15, .5], [2.12, .5, .16]];
+  let met = false, up = 0, laughing = false, laugh = 0;
+  const hall = {x: cx - .4, z: cz + .72}, pool = {x: cx + px, z: cz + pz}, toHall = Math.hypot(hall.x - pool.x, hall.z - pool.z), edge = {x: pool.x + (hall.x - pool.x) / toHall * 1.02, z: pool.z + (hall.z - pool.z) / toHall * 1.02};
+  const solids = [[px, pz, .62], [LOG[0] - .4, LOG[1], .28], [LOG[0] + .4, LOG[1], .28], [LOG[0], LOG[1] - .35, .45], [BED[0], BED[1], 1.0], [-2.3, -.15, .5], [2.12, .5, .16]];
   return {
-    group, y: ROOM_Y, mouth, hall: {x: cx - .95, z: cz + .72}, inside: floorPlan(solids), solids, kids: [worker, sleeper], doorAt, gazeAt: new THREE.Vector3(cx + LOG[0], ROOM_Y + .5, cz + LOG[1]),
+    group, y: ROOM_Y, mouth: edge, hall, pool, inside: floorPlan(solids), solids, kids: [worker, sleeper], doorAt: new THREE.Vector3(pool.x, ROOM_Y + .1, pool.z), /** Somebody splashes in the way in: the water rocks. */ splash() { stir = 1; }, /** He is shaking himself: the little one laughs. */ wet(v) { laughing = v; }, gazeAt: new THREE.Vector3(cx + LOG[0], ROOM_Y + .5, cz + LOG[1]),
     update(dt, time, fox, reduced) {
       flicker(time, reduced); const p = worker.group.position, dx = fox.x - cx - p.x, dz = fox.z - cz - p.z, d = Math.hypot(dx, dz);
       if (d < 2 && !met) { met = true; up = 4; } if (d > 2.7) met = false; up = Math.max(0, up - dt);
-      worker.update(dt, up > 0 ? {action: up > 3.6 ? 'look' : 'hello', lookAt: {yaw: Math.atan2(dx, dz) - worker.group.rotation.y, pitch: -.15}, reduced} : {action: 'eat', lookAt: {yaw: 0, pitch: .45}, reduced});
+      stir = Math.max(0, stir - dt / 2.6); water.material.uniforms.uTime.value = reduced ? 0 : time; water.material.uniforms.uStir.value = stir;
+      laugh = laughing ? Math.min(1, laugh + dt / 2.2) : laugh > 0 && laugh < 1 ? Math.min(1, laugh + dt / 2.2) : 0;
+      worker.update(dt, laugh > 0 && laugh < 1 ? {action: 'gesture', gesture: 'laugh', u: laugh, lookAt: {yaw: Math.atan2(dx, dz) - worker.group.rotation.y, pitch: -.15}, reduced} : up > 0 ? {action: up > 3.6 ? 'look' : 'hello', lookAt: {yaw: Math.atan2(dx, dz) - worker.group.rotation.y, pitch: -.15}, reduced} : {action: 'eat', lookAt: {yaw: 0, pitch: .45}, reduced});
       sleeper.update(dt, {action: 'sleep', reduced});
     },
   };

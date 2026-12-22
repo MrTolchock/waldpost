@@ -12,10 +12,10 @@ const SHORT = .085, LONG = .14, FLUFFY = new Set(['squirrel', 'badger', 'mailman
 const MOST = 11, LOCKS = 7000;
 
 const VERTEX = `
-attribute vec3 comb;uniform float coLayers,coUnit,coHat,coGrown,coLongest,coFluffy;varying float vCoH,vCoLen;varying vec3 vCoP,vCoN;`;
+attribute vec4 comb;uniform float coCloak,coLayers,coUnit,coHat,coGrown,coLongest,coFluffy;varying float vCoH,vCoLen;varying vec3 vCoP,vCoN;`;
 const GROW = `
- float coH=(float(gl_InstanceID)+1.)/coLayers,coL=color.a*coLongest*coGrown;coL*=1.-vFc.w*smoothstep(coHat-.035,coHat,vFc.y);vCoH=coH;vCoLen=coL;vCoP=position*coUnit;vCoN=normal;
- transformed+=(normal*coL*coH*(1.-.38*coH)+comb*coL*(mix(.35,.3,coFluffy)*coH+mix(.75,.85,coFluffy)*coH*coH))/coUnit;`;
+ float coH=(float(gl_InstanceID)+1.)/coLayers,coL=color.a*coLongest*coGrown;coL*=(1.-vFc.w*smoothstep(coHat-.035,coHat,vFc.y))*(1.-coCloak*comb.w);vCoH=coH;vCoLen=coL;vCoP=position*coUnit;vCoN=normal;
+ transformed+=(normal*coL*coH*(1.-.38*coH)+comb.xyz*coL*(mix(.35,.3,coFluffy)*coH+mix(.75,.85,coFluffy)*coH*coH))/coUnit;`;
 const FRAGMENT = `
 varying float vCoH,vCoLen;varying vec3 vCoP,vCoN;uniform float coFine,coSoft,coFluffy;uniform vec3 plSun;uniform float plDusk;
 vec3 coHash(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.xxy+p.yxx)*p.zyx);}
@@ -42,6 +42,8 @@ const s1 = new THREE.Vector3(), s2 = new THREE.Vector3(), s3 = new THREE.Vector3
 // slow waves through space: they part the coat into small tufts
 const wave = (x, y, z, f, o) => Math.sin(x * f + 1.7 * Math.sin(y * f * .8 + o)) * Math.cos(z * f * 1.1 + y * f + o * 2);
 
+// what the raincoat covers (fox-gear.js): there the hair lies flat under it
+const clothed = (name, p) => name === 'body' || (name.startsWith('arm') && p.y > -.15) || (name.startsWith('leg') && p.y > -.03);
 const combed = new Map();   // one geometry per friend, shared by all who look like it
 function coatGeometry(id, mesh, frame, face) {
   if (combed.has(id)) return combed.get(id);
@@ -52,7 +54,7 @@ function coatGeometry(id, mesh, frame, face) {
     if (col.getW(i) < .02) continue; const b = bones[joint.getX(i)], f = frame(b), p = s1.set(pos.getX(i) * f.s + f.x, pos.getY(i) * f.s + f.y, pos.getZ(i) * f.s + f.z), n = s2.set(nor.getX(i), nor.getY(i), nor.getZ(i)).normalize();
     const nx = n.x, ny = n.y, nz = n.z, d = lie(b.name, p, face, s3); d.x += wave(p.x, p.y, p.z, 34, 0) * .42; d.y += wave(p.y, p.z, p.x, 31, 1) * .3; d.z += wave(p.z, p.x, p.y, 34, 2) * .42;
     n.set(nx, ny, nz); d.addScaledVector(n, -d.dot(n)); const l = Math.min(1, d.length()); if (l > .001) d.normalize().multiplyScalar(l);
-    comb.set([d.x * 127, d.y * 127, d.z * 127, 0], i * 4);
+    comb.set([d.x * 127, d.y * 127, d.z * 127, id === 'fox' && clothed(b.name, p) ? 127 : 0], i * 4);
   }
   // only what has hair is drawn again
   const index = g.index.array, keep = []; for (let i = 0; i < index.length; i += 3) if (col.getW(index[i]) + col.getW(index[i + 1]) + col.getW(index[i + 2]) > .09) keep.push(index[i], index[i + 1], index[i + 2]);
@@ -102,10 +104,10 @@ function looseHairs(id, mesh, face, shared, uniforms) {
 }
 
 /** The coat over `mesh` (the near fur of a friend); null where the model has no hair. */
-export function createCoat(id, mesh, face, {dusk, sun}) {
+export function createCoat(id, mesh, face, {dusk, sun, cloak = {value: 0}}) {
   const shared = face && coatGeometry(id, mesh, face.frame, face.at); if (!shared) return null;
   const g = new THREE.InstancedBufferGeometry(); Object.assign(g.attributes, shared.attributes); g.setIndex(shared.index); g.boundingSphere = shared.boundingSphere;
-  const small = id === 'bird' || id === 'kingfisher', fluffy = FLUFFY.has(id), uniforms = {coLongest: {value: fluffy ? LONG : SHORT}, coFluffy: {value: fluffy ? 1 : 0}, coLayers: {value: MOST}, coUnit: {value: face.frame(mesh.skeleton.bones.find(b => b.name === 'body')).s}, coFine: {value: small ? 420 : 150}, coSoft: {value: 1}, coHat: {value: 9}, coGrown: {value: 1}, plDusk: dusk, plSun: sun};
+  const small = id === 'bird' || id === 'kingfisher', fluffy = FLUFFY.has(id), uniforms = {coLongest: {value: fluffy ? LONG : SHORT}, coFluffy: {value: fluffy ? 1 : 0}, coLayers: {value: MOST}, coUnit: {value: face.frame(mesh.skeleton.bones.find(b => b.name === 'body')).s}, coFine: {value: small ? 420 : 150}, coSoft: {value: 1}, coHat: {value: 9}, coCloak: cloak, coGrown: {value: 1}, plDusk: dusk, plSun: sun};
   const m = new THREE.MeshLambertMaterial({name: 'coat', vertexColors: true, transparent: true});
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, uniforms);
@@ -122,7 +124,7 @@ export function createCoat(id, mesh, face, {dusk, sun}) {
   coat.position.copy(mesh.position); coat.quaternion.copy(mesh.quaternion); coat.scale.copy(mesh.scale); mesh.parent.add(coat);
   const locks = fluffy && looseHairs(id, mesh, face, shared, uniforms);
   return {mesh: coat, /** Under a hat the hair lies flat: from height y of the head upwards (null: no hat). */
-    hat(y) { uniforms.coHat.value = y ?? 9; },
+    hat(y) { uniforms.coHat.value = y ?? 9; }, /** Under the raincoat, 0…1. */ cloak(k) { uniforms.coCloak.value = k; },
     /** How full the coat is, 0 (none) … 1: fewer layers, and at last shorter hair, so that it goes without a jump. */
     layers(k) { const n = Math.min(MOST, Math.max(4, Math.round(MOST * k))); coat.visible = k > .02; if (locks) locks.visible = coat.visible; g.instanceCount = n; uniforms.coLayers.value = n; uniforms.coGrown.value = Math.min(1, k * 2.2); }};
 }

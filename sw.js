@@ -3,7 +3,7 @@ const SCOPE=self.registration.scope;
 // The development copy lives inside the children's site (…/dev/). Each copy keeps its own cache, and the children's
 // worker leaves everything under dev/ alone: it neither answers those requests nor removes their cached files.
 const NESTED=new URL('dev/',SCOPE).href,DEV=/\/dev\/$/.test(new URL(SCOPE).pathname);
-const CACHE = 'farbtupf-v10.2-d10.2.12-waldpost'+(DEV?'-dev':'');
+const CACHE = 'farbtupf-v10.2-d10.2.13-waldpost'+(DEV?'-dev':'');
 const own=url=>url.startsWith(SCOPE)&&(DEV||!url.startsWith(NESTED));
 const INDEX=new URL('index.html',SCOPE).href;
 const ACTIVE_MARKER=new URL('.farbtupf-active-cache',SCOPE).href;
@@ -134,6 +134,7 @@ const ASSETS = [
   './js/friends/world/water-life.js',
   './js/friends/world/far-blur.js',
   './js/friends/world/visits.js',
+  './js/friends/world/spray.js',
   './js/friends/world/big/burrow.js',
   './js/friends/world/big/sett-room.js',
   './js/friends/world/big/lodge-room.js',
@@ -356,10 +357,11 @@ const HASHES = {
   './js/friends/world/near-grass.js':'a2dec90e05e9d4e7',
   './js/friends/world/water-life.js':'6b32d232caa8a8e1',
   './js/friends/world/far-blur.js':'bf24abade2183ac9',
-  './js/friends/world/visits.js':'6261bee83d9582a8',
-  './js/friends/world/big/burrow.js':'4db3bdf390e525f8',
+  './js/friends/world/visits.js':'ad73e3f6a6912178',
+  './js/friends/world/spray.js':'91bd7eb7504843b5',
+  './js/friends/world/big/burrow.js':'d773ae8938e8e094',
   './js/friends/world/big/sett-room.js':'209fd721a2622358',
-  './js/friends/world/big/lodge-room.js':'bf0eff945c6aba1b',
+  './js/friends/world/big/lodge-room.js':'8de57ae799b8aaf0',
   './js/friends/world/big/lookout.js':'fdbeea5e9606b137',
   './js/friends/world/shadows.js':'dbd1b2fcf996c5e2',
   './js/friends/world/ambience.js':'7578d10547bdc401',
@@ -367,7 +369,7 @@ const HASHES = {
   './js/friends/world/big/wonders.js':'c330a31585be21ed',
   './js/friends/world/tiles.js':'3da440762fa7f58a',
   './js/friends/world/landmarks.js':'6295eec00f97d6f5',
-  './js/friends/world/big/layout.js':'e7c7c8462f924262',
+  './js/friends/world/big/layout.js':'f3eda1ef37a03eaf',
   './js/friends/world/big/terrain.js':'650df952dc909d14',
   './js/friends/world/big/index.js':'792e30e2ba55ce9f',
   './js/friends/world/big/nav.js':'84d35efb35ca8888',
@@ -376,7 +378,7 @@ const HASHES = {
   './js/friends/world/big/decals.js':'e1c79728042f89c8',
   './js/friends/world/big/sites.js':'bf031606a12632a6',
   './js/friends/world/big/cave.js':'2024806f81f58c2c',
-  './js/friends/world/big/beaver.js':'addbfcd5cfdc38a4',
+  './js/friends/world/big/beaver.js':'7cdbc226c0981307',
   './js/friends/world/big/sett.js':'7d67bee879340264',
   './js/friends/world/big/bats.js':'a0c6cad6cb78e23f',
   './assets/characters/fox.glb':'e8724cdd6daf2435',
@@ -397,14 +399,14 @@ const HASHES = {
   './vendor/three/addons/BufferGeometryUtils.js':'1c65f27ba43725df',
   './vendor/three/addons/SkeletonUtils.js':'6ed06893a413aea6',
   './vendor/meshoptimizer/meshopt_decoder.js':'10b313edaa0e322b',
-  './js/friends/forest3d.js':'baa70127185d8e97',
-  './js/friends/characters3d.js':'e672cd39df021aba',
+  './js/friends/forest3d.js':'1da3db00a81a70e6',
+  './js/friends/characters3d.js':'95ed9cbff5e878ee',
   './js/friends/liveliness.js':'06429087ba15926a',
-  './js/friends/faces.js':'5a5fb39e7c912b5d',
+  './js/friends/faces.js':'b4104eb1aa4142cb',
   './js/friends/face-data.js':'97a146c6104765de',
-  './js/friends/fur.js':'ade728526db90040',
+  './js/friends/fur.js':'272fd7dfb0d5f7f0',
   './js/friends/gestures.js':'4311018db6bba203',
-  './js/friends/fox-gear.js':'6daf35f7eee19f7c',
+  './js/friends/fox-gear.js':'838c5757f2cd3637',
   './js/friends/audio.js':'3c3633ed836f6a22',
   './js/friends/weather.js':'42231638580dc7c6',
   './js/friends/soundscape.js':'fcb54154a6bf1838',
@@ -429,7 +431,7 @@ const HASHES = {
   './assets/waldatelier/discovery.webp':'41b72e4e03b70976',
   './assets/waldatelier/people.webp':'f718a68c558c538d',
   './assets/waldatelier/alphabet.webp':'0d6613bbf5c54cbc',
-  './js/core/util.js':'48731cb9653af6d5',
+  './js/core/util.js':'e20335dade8de343',
   './js/core/store.js':'3b34e0a8b53de9e6',
   './js/core/sound.js':'9285b43ed456a155',
   './js/learn/glyphs.js':'ab725f1136abe9b5',
