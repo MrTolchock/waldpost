@@ -33,6 +33,10 @@ export const POOLS = [
 ];
 export const SWAMP = {x: -18, z: 80, rx: 31, rz: 25, level: -1.2};
 
+/* Stepping stones from the pond's south bank to the door of Biber's lodge [x, z, height of their tops]. Only Fuchs' visit
+   to the lodge uses them (visits.js); for the way-finding the pond stays water. */
+export const STONES = [[37.3, -11.45, 1.02], [36.75, -12.6, 1.0], [37.25, -13.7, 1.02], [36.8, -14.75, 1.0], [37.0, -15.75, 1.04]];
+
 /* Running water, upstream first. `from`/`to` name the pool a stream leaves or enters; `drop` is
    the fall below the source pool (the beaver dam). */
 export const STREAMS = [

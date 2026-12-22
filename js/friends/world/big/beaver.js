@@ -153,6 +153,12 @@ export function beaverSteps(site, look, world, group, out, R) {
     const [rx, , rz] = onLodge(door - .75, 0, .75); for (let k = 0; k < 8; k++) { const a = yaw + Math.PI / 2 + (R() - .5) * .5; twig(pale, rx + (R() - .5) * .5 - Math.sin(a) * .35, ly + .02, rz + (R() - .5) * .5 - Math.cos(a) * .35, Math.sin(a), 0, Math.cos(a), .55 + R() * .3, .026 + R() * .012, peeled(), {tip: 'gnawed', bend: .02}); }
   });
 
+  /* ---------- stepping stones to his door (layout STONES): flat and a little mossy, wet at the waterline ---------- */
+  steps.push(() => { for (const [x, z, y] of L.STONES) { const g = new THREE.IcosahedronGeometry(1, 3), p = g.attributes.position, col = [], w = .46 + R() * .07, turn = R() * TAU;
+      for (let i = 0; i < p.count; i++) { const a = p.getX(i), b = p.getY(i), c = p.getZ(i), k = 1 + (fbm(a * 1.7 + x, c * 1.7 + b + z) - .5) * .35; p.setXYZ(i, a * w * k, Math.min(b, .55) / .55 * (b > 0 ? .13 : .5), c * w * .86 * k); }
+      g.rotateY(turn).translate(x, y - .13, z); g.computeVertexNormals(); for (let i = 0; i < p.count; i++) { const h = p.getY(i) - y; tone.setRGB(.66, .65, .6).multiplyScalar(.8 + .4 * fbm(p.getX(i) * 4, p.getZ(i) * 4)).lerp(tone2.setRGB(.42, .52, .24), sstep(.52, .72, fbm(p.getX(i) * 2.4 + 5, p.getZ(i) * 2.4)) * sstep(-.08, -.01, h) * .8).lerp(tone2.setRGB(.2, .2, .18), sstep(-.06, -.12, h) * .7); col.push(tone.r, tone.g, tone.b); }
+      g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); mud.addGeometry(g); g.dispose(); } });
+
   /* ---------- what he felled: stumps gnawed to a point, wood chips, trunks lying where they fell, a stack of cut poles ---------- */
   steps.push(() => { for (const [x, z, r] of L.STUMPS) { const y = T.ground(x, z), h = .26 + R() * .22, v = .6 + R() * .12;
     add(logs, new THREE.CylinderGeometry(r * .93, r * 1.16, h, 10, 1).translate(x, y + h / 2 - .06, z), v, v * .84, v * .7);
