@@ -35526,6 +35526,627 @@
       "at": "2026-12-22T20:06:44.048Z",
       "seen": true,
       "operation": "5b51a70e-5d48-46a1-9e7a-0d4514c386ef"
+    },
+    "subtract/15-4@d274d77e7b9590b4": {
+      "key": "subtract/15-4",
+      "revision": "d274d77e7b9590b4",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T20:06:46.794Z",
+      "seen": true,
+      "operation": "2df6fa10-0c86-432e-8e6e-8ef2aeb2018f"
+    },
+    "puzzle:subtract@03d8f3898d5af9b1": {
+      "key": "puzzle:subtract",
+      "revision": "03d8f3898d5af9b1",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "7dfd8072-61cf-4230-adc6-069d964f5c52"
+    },
+    "subtract/15-5@5fba89da1f19d78c": {
+      "key": "subtract/15-5",
+      "revision": "5fba89da1f19d78c",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "ddfbd2fe-958a-4e4d-a6e5-d5b41eb8df24"
+    },
+    "subtract/16-1@640b9d9b3c15a237": {
+      "key": "subtract/16-1",
+      "revision": "640b9d9b3c15a237",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "f8e1464c-e36c-4b19-b94f-a5f883d277cc"
+    },
+    "subtract/16-2@574f496da11eec13": {
+      "key": "subtract/16-2",
+      "revision": "574f496da11eec13",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "ff74cf91-365f-49f6-b6e8-8b6e42ab9fcb"
+    },
+    "subtract/16-3@8d34aee6e9489bb4": {
+      "key": "subtract/16-3",
+      "revision": "8d34aee6e9489bb4",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "74018a18-9e43-416d-8d95-7562431cd77d"
+    },
+    "subtract/16-4@5ad5de56f4141112": {
+      "key": "subtract/16-4",
+      "revision": "5ad5de56f4141112",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "7ba06937-3387-47dd-b289-c81990980b65"
+    },
+    "subtract/16-5@d5577dcd032c6f8d": {
+      "key": "subtract/16-5",
+      "revision": "d5577dcd032c6f8d",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "05d91184-d2a3-4085-9d67-5a54cefab08a"
+    },
+    "subtract/16-6@275ddcda99be4bb4": {
+      "key": "subtract/16-6",
+      "revision": "275ddcda99be4bb4",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "6ec09b14-fa43-40a1-8aed-9cab573769ee"
+    },
+    "subtract/17-1@4bb4bf5a08606bda": {
+      "key": "subtract/17-1",
+      "revision": "4bb4bf5a08606bda",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "190d3a34-4126-4b2f-b708-d3efdf231106"
+    },
+    "subtract/17-2@c7da894f43ef1877": {
+      "key": "subtract/17-2",
+      "revision": "c7da894f43ef1877",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "1412caf0-9ae2-4988-b633-795d6d568a83"
+    },
+    "subtract/17-3@e2f50f6c7b1a1794": {
+      "key": "subtract/17-3",
+      "revision": "e2f50f6c7b1a1794",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "95cc583c-072c-4631-ae18-362ef492d3cb"
+    },
+    "subtract/17-4@9d37b0632f96fbb3": {
+      "key": "subtract/17-4",
+      "revision": "9d37b0632f96fbb3",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "8c77dd88-d83d-4f77-85d3-a83e9d9c3d59"
+    },
+    "subtract/17-5@e501b85078252bd4": {
+      "key": "subtract/17-5",
+      "revision": "e501b85078252bd4",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "a075aac4-471c-4a95-9ac1-e2de6744540e"
+    },
+    "subtract/17-6@60d6d742ade191b4": {
+      "key": "subtract/17-6",
+      "revision": "60d6d742ade191b4",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "204b068c-9c19-4150-a6bf-660e2d24e82a"
+    },
+    "subtract/17-7@a8b037b651a9b88c": {
+      "key": "subtract/17-7",
+      "revision": "a8b037b651a9b88c",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "a8bbe5bc-4c85-41c5-82ab-4b8ffc85aa86"
+    },
+    "subtract/18-1@9c85e68aa1a61834": {
+      "key": "subtract/18-1",
+      "revision": "9c85e68aa1a61834",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "88c05fad-c5fb-4ed5-9be6-7da4e908519d"
+    },
+    "subtract/18-2@779e7ab8e3a84614": {
+      "key": "subtract/18-2",
+      "revision": "779e7ab8e3a84614",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "6268dcc2-bcc4-4b10-b68c-f6c7939dc1d1"
+    },
+    "subtract/18-3@dd9fa5df76778037": {
+      "key": "subtract/18-3",
+      "revision": "dd9fa5df76778037",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "435ef1e1-2800-4797-bb15-ddac50acccf1"
+    },
+    "subtract/18-4@62bf9e1452f25754": {
+      "key": "subtract/18-4",
+      "revision": "62bf9e1452f25754",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "6b6b91f0-53da-409c-bbc6-a0b7f2e05795"
+    },
+    "subtract/18-5@fe87eae306d21673": {
+      "key": "subtract/18-5",
+      "revision": "fe87eae306d21673",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "bebd6cf3-5424-42e0-9cab-d11d8e226a41"
+    },
+    "subtract/18-6@9a19eb0ae751a512": {
+      "key": "subtract/18-6",
+      "revision": "9a19eb0ae751a512",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "f523c3d0-bae2-4f66-9f89-9888cc2cb018"
+    },
+    "subtract/18-7@b4ff2019125dd58d": {
+      "key": "subtract/18-7",
+      "revision": "b4ff2019125dd58d",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "bf3068af-48b5-4b34-83b5-6bdca87f7d0a"
+    },
+    "subtract/18-8@4bb33c82b7159256": {
+      "key": "subtract/18-8",
+      "revision": "4bb33c82b7159256",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "2c5e347f-5d0d-4bbe-adc1-e217d6ba48cc"
+    },
+    "subtract/19-1@a5b79ed592ef54df": {
+      "key": "subtract/19-1",
+      "revision": "a5b79ed592ef54df",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "6f5ee2f0-134d-4d58-a8e6-d6b707203987"
+    },
+    "subtract/19-2@6922fff6f4071074": {
+      "key": "subtract/19-2",
+      "revision": "6922fff6f4071074",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "3c4fdb8d-b275-4add-8e83-9133fc01e7d4"
+    },
+    "subtract/19-3@0c298c6d130bd297": {
+      "key": "subtract/19-3",
+      "revision": "0c298c6d130bd297",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "7728d895-6300-461a-8378-3619c676f669"
+    },
+    "subtract/19-4@5c8e8eb3f1a03d77": {
+      "key": "subtract/19-4",
+      "revision": "5c8e8eb3f1a03d77",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "7f7f0224-7305-4f46-af6f-4e3fd816c628"
+    },
+    "subtract/19-5@edeafa006daabc94": {
+      "key": "subtract/19-5",
+      "revision": "edeafa006daabc94",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "c18868d0-7e84-478c-ae5e-984a7c12f646"
+    },
+    "subtract/19-6@7376f4981ca634f6": {
+      "key": "subtract/19-6",
+      "revision": "7376f4981ca634f6",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "0789b819-e2ce-4a37-8b38-2877cfb581f3"
+    },
+    "subtract/19-7@c711db2e13963752": {
+      "key": "subtract/19-7",
+      "revision": "c711db2e13963752",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "03e30c16-121a-4138-b554-7193c868b801"
+    },
+    "subtract/19-8@a3508a36922b54b4": {
+      "key": "subtract/19-8",
+      "revision": "a3508a36922b54b4",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "2f595683-cb61-4627-a6c1-c9663ace7984"
+    },
+    "subtract/19-9@80fb645275975b8c": {
+      "key": "subtract/19-9",
+      "revision": "80fb645275975b8c",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "1b6c62c7-4132-408e-8fc8-da90024b5013"
+    },
+    "subtract/11-2@b0b7ccb63a69171a": {
+      "key": "subtract/11-2",
+      "revision": "b0b7ccb63a69171a",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "9e92a207-2a49-4e5a-bd78-70b55b229484"
+    },
+    "subtract/11-3@9131bd9181bc6fcd": {
+      "key": "subtract/11-3",
+      "revision": "9131bd9181bc6fcd",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "abb13cd3-e7ee-4eb1-9be9-8e45002de5eb"
+    },
+    "subtract/11-4@bbf8cf18afa5c9d4": {
+      "key": "subtract/11-4",
+      "revision": "bbf8cf18afa5c9d4",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "433c07cb-96b7-4c68-817b-f01c104be643"
+    },
+    "subtract/11-5@dc7c38e7a1e2f737": {
+      "key": "subtract/11-5",
+      "revision": "dc7c38e7a1e2f737",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "9a2912f6-c5e4-4ad7-91ac-e95fac95faf2"
+    },
+    "subtract/11-6@b9a2855b85ac1537": {
+      "key": "subtract/11-6",
+      "revision": "b9a2855b85ac1537",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "fb95c787-41be-4013-bb9e-775cc9ecec15"
+    },
+    "subtract/11-7@8cb9483c78a0cad4": {
+      "key": "subtract/11-7",
+      "revision": "8cb9483c78a0cad4",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "186faea4-37e2-4b7d-bc06-7ba6c02ee2db"
+    },
+    "subtract/11-8@8baa2a289bad98d4": {
+      "key": "subtract/11-8",
+      "revision": "8baa2a289bad98d4",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "fb6f0dae-390e-4612-910c-98824cd6c405"
+    },
+    "subtract/11-9@91027de732830637": {
+      "key": "subtract/11-9",
+      "revision": "91027de732830637",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "fca3d287-950b-4e02-9128-251967b2980c"
+    },
+    "subtract/12-3@266cfcc00e6c34ec": {
+      "key": "subtract/12-3",
+      "revision": "266cfcc00e6c34ec",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "f09116e9-2160-4457-bdbe-bfd3d18c06bb"
+    },
+    "subtract/12-4@1a217c9ebab45eb4": {
+      "key": "subtract/12-4",
+      "revision": "1a217c9ebab45eb4",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "0cc53eee-b672-43ae-bd45-80e011954950"
+    },
+    "subtract/12-5@6ca3c6353139dd9b": {
+      "key": "subtract/12-5",
+      "revision": "6ca3c6353139dd9b",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "4058167a-2da8-4284-b32d-068172d86600"
+    },
+    "subtract/12-6@e664c1f9c55ae697": {
+      "key": "subtract/12-6",
+      "revision": "e664c1f9c55ae697",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "d541e3e6-36e8-45f6-b5e6-b57949d0ec34"
+    },
+    "subtract/12-7@70237a5e1e6c9934": {
+      "key": "subtract/12-7",
+      "revision": "70237a5e1e6c9934",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "20f527dd-bd36-44fe-8465-9a983b6f2b27"
+    },
+    "subtract/12-8@7e365fd5cf4e8613": {
+      "key": "subtract/12-8",
+      "revision": "7e365fd5cf4e8613",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "1c86a0de-0235-4255-a0e2-cfb2a90e7fa0"
+    },
+    "subtract/12-9@1b11f536e5234334": {
+      "key": "subtract/12-9",
+      "revision": "1b11f536e5234334",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "b257686c-54e7-4700-b95d-5e9a7aff4a0b"
+    },
+    "subtract/13-4@bfe427a637448eda": {
+      "key": "subtract/13-4",
+      "revision": "bfe427a637448eda",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "424636b6-9365-4632-97d0-90c4ca6c1792"
+    },
+    "subtract/13-5@b812411dae67108d": {
+      "key": "subtract/13-5",
+      "revision": "b812411dae67108d",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "f52ac2f1-5ed3-4741-a50e-768b32b11c2e"
+    },
+    "subtract/13-6@b58fb6abf344057b": {
+      "key": "subtract/13-6",
+      "revision": "b58fb6abf344057b",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "a9617e15-429b-436c-8e33-0a07ea86b772"
+    },
+    "subtract/13-7@377b765c94732b94": {
+      "key": "subtract/13-7",
+      "revision": "377b765c94732b94",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "a26bb3ea-4016-40bf-a7b3-be55099efb76"
+    },
+    "subtract/13-8@88b797dc0762b794": {
+      "key": "subtract/13-8",
+      "revision": "88b797dc0762b794",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "86c02d2f-d228-4c90-b9c5-a09d55af741a"
+    },
+    "subtract/13-9@1bc7d93bc22fdf73": {
+      "key": "subtract/13-9",
+      "revision": "1bc7d93bc22fdf73",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "4850c5b1-f279-4295-a7d8-3dbc814aaf34"
+    },
+    "subtract/14-5@56943390d8e19554": {
+      "key": "subtract/14-5",
+      "revision": "56943390d8e19554",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "19759f54-2348-4a69-86c5-d2ff79460c7a"
+    },
+    "subtract/14-6@67d71dc684b06674": {
+      "key": "subtract/14-6",
+      "revision": "67d71dc684b06674",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "25f6099b-3cc4-4ba0-b06e-9d528d5ebed6"
+    },
+    "subtract/14-7@ef7d5879c0f4835b": {
+      "key": "subtract/14-7",
+      "revision": "ef7d5879c0f4835b",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "685fbee2-f150-4497-84cc-20e000e1465a"
+    },
+    "subtract/14-8@e422bd844e58d6ba": {
+      "key": "subtract/14-8",
+      "revision": "e422bd844e58d6ba",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "6f4f6872-a668-44bd-b933-a7e8bb666673"
+    },
+    "subtract/14-9@e7c45e50353a9532": {
+      "key": "subtract/14-9",
+      "revision": "e7c45e50353a9532",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "1fb35a4f-e56d-4c91-bb82-f2358736f109"
+    },
+    "subtract/15-6@8aaec59a8506a8cc": {
+      "key": "subtract/15-6",
+      "revision": "8aaec59a8506a8cc",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "3d89100c-ab1d-4bc0-9cc5-c6279c1d0d18"
+    },
+    "subtract/15-7@2e663a941c7ac154": {
+      "key": "subtract/15-7",
+      "revision": "2e663a941c7ac154",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "62f76871-aab7-46f4-82e9-91317dd57239"
+    },
+    "subtract/15-8@6bd4f8f85b23dd54": {
+      "key": "subtract/15-8",
+      "revision": "6bd4f8f85b23dd54",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "b1fb3889-f98f-4663-aafd-fbdf753128f1"
+    },
+    "subtract/15-9@9e4eead7f412cab7": {
+      "key": "subtract/15-9",
+      "revision": "9e4eead7f412cab7",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "227c92df-cd2c-4b95-b6ef-f478af6f1378"
+    },
+    "subtract/16-7@cb935d80cb5c146c": {
+      "key": "subtract/16-7",
+      "revision": "cb935d80cb5c146c",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "af6a4562-aa5c-4f57-abe3-55919d76f585"
+    },
+    "subtract/16-8@461ac16d6cbf799b": {
+      "key": "subtract/16-8",
+      "revision": "461ac16d6cbf799b",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "3f2e9c0f-7e2d-4da4-960d-5e61d33bd427"
+    },
+    "subtract/16-9@e6b1c506474409b4": {
+      "key": "subtract/16-9",
+      "revision": "e6b1c506474409b4",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "6ae3b42b-0fd4-4135-b7b4-3f32c5452b2b"
+    },
+    "subtract/17-8@0244940a1e047e8c": {
+      "key": "subtract/17-8",
+      "revision": "0244940a1e047e8c",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "0a644547-809f-4d5f-92c6-38cf819e7ece"
+    },
+    "subtract/17-9@016369d03d0f6c14": {
+      "key": "subtract/17-9",
+      "revision": "016369d03d0f6c14",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "0637c30c-7a08-4410-b412-bc95ab68fc93"
+    },
+    "subtract/18-9@c5966e3010e83cba": {
+      "key": "subtract/18-9",
+      "revision": "c5966e3010e83cba",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-22T20:06:52.097Z",
+      "seen": true,
+      "operation": "2b502344-f10d-4097-a12b-cdbd083ff891"
     }
   },
   "history": [
