@@ -33753,6 +33753,15 @@
       "at": "2026-12-22T19:06:20.794Z",
       "seen": true,
       "operation": "7ef50fbb-d818-47a5-a908-aa4fd60994f9"
+    },
+    "read-do/auftrag-3@fd9e8e8c4e1ecfc2": {
+      "key": "read-do/auftrag-3",
+      "revision": "fd9e8e8c4e1ecfc2",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T19:06:25.178Z",
+      "seen": true,
+      "operation": "7be271db-6940-4ea1-9571-f21a18aacaa6"
     }
   },
   "history": [
