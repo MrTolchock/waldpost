@@ -36633,6 +36633,15 @@
       "at": "2026-12-22T20:17:26.671Z",
       "seen": true,
       "operation": "ea922127-63bc-4ecf-b0da-147b36677f9d"
+    },
+    "robot/0-5@80aa17cdbc4d65bf": {
+      "key": "robot/0-5",
+      "revision": "80aa17cdbc4d65bf",
+      "status": "improve",
+      "note": "Auch hier häufig gleich zwei pfeile werden gewählt obwohl nur einer geklickt",
+      "at": "2026-12-22T20:18:12.227Z",
+      "seen": true,
+      "operation": "0db03ba7-a34f-4d05-8ba5-c47fc07e3d81"
     }
   },
   "history": [
