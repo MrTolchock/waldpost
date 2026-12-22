@@ -6,6 +6,7 @@
 import {THREE} from '../../../scene/materials.js';
 import {TAU, clamp, lerp, sstep, fbm, rng, tileSeed} from '../noise.js';
 import {TILE, Buffer, quads, templates, trunkGeometry, rootGeometries, crownCards, instanced} from '../tiles.js';
+import {ringsAt, stonesAt} from '../textures.js';
 import {ATLAS} from './atlas.js';
 import {DECALS} from './decals.js';
 
@@ -41,31 +42,40 @@ export function waterMaterial(look, fog) {
   if (look.M.water) return look.M.water;
   return look.M.water = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, side: THREE.DoubleSide,
-    uniforms: {uTime: {value: 3.7}, uNoise: {value: look.T.noise}, uShallow: {value: C('#7fc3b0')}, uDeep: {value: C('#1d6476')}, uFoam: {value: C('#f6fbf2')}, uSky: {value: C('#e6f1df')}, uSun: {value: C('#fff1c8')}, uSunDir: {value: fog.sunDir}, fogColor: {value: fog.color}, fogNear: {value: fog.near}, fogFar: {value: fog.far}},
+    uniforms: {uTime: {value: 3.7}, uNoise: {value: look.T.noise}, uShallow: {value: C('#86cdbb')}, uMid: {value: C('#2f8a96')}, uDeep: {value: C('#0f4a5e')}, uFoam: {value: C('#f6fbf2')}, uSky: {value: C('#dcefe6')}, uLeaf: {value: C('#2d5a35')}, uSun: {value: C('#fff1c8')}, uDay: {value: C('#ffffff')}, uSunDir: {value: fog.sunDir}, uRings: ringsAt, uStones: stonesAt, fogColor: {value: fog.color}, fogNear: {value: fog.near}, fogFar: {value: fog.far}},
     vertexShader: 'attribute vec3 wa;varying vec2 vUv;varying vec3 vW,vA;varying float vFog;void main(){vUv=uv;vA=wa;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vec4 mv=viewMatrix*w;vFog=-mv.z;gl_Position=projectionMatrix*mv;}',
     // wa = (1 for a stream / 0 for still water, depth 0…1 of still water, fade: a stream's loose ends and where a pool gives way to its brook)
-    // Still water wears the streams' look: ripples of about the same size and strength, and only a little sky, as the
-    // camera sees open water from further back and at a flatter angle (with as much sky it washes out to a pale
-    // turquoise beside the blue brook). Only the streams' flow, streaks and edge foam set them apart.
-    fragmentShader: `uniform float uTime;uniform sampler2D uNoise;uniform vec3 uShallow,uDeep,uFoam,uSky,uSun,uSunDir,fogColor;uniform float fogNear,fogFar;varying vec2 vUv;varying vec3 vW,vA;varying float vFog;
+    // From the bank to the middle: a thin line of foam, clear shallows, blue-green, and dark deep water. The brook's
+    // ripples and streaks are drawn out along its flow (uv.y runs downstream); still water only stirs. On top lie the
+    // leaves above it, mirrored (soft dark green with the sky between), rings where someone steps in, and a collar of
+    // foam round the stones. Still water keeps the brook's colours, with little sky in it: as the camera sees open
+    // water at a flat angle, more sky would wash it out to a pale turquoise beside the brook.
+    fragmentShader: `uniform float uTime;uniform sampler2D uNoise;uniform vec3 uShallow,uMid,uDeep,uFoam,uSky,uLeaf,uSun,uDay,uSunDir,fogColor;uniform vec4 uRings[6],uStones[8];uniform float fogNear,fogFar;varying vec2 vUv;varying vec3 vW,vA;varying float vFog;
     void main(){
       float flow=vA.x;float across=mix(1.-smoothstep(0.,.5,vA.y),abs(vUv.x-.5)*2.,flow);float along=vUv.y;
       vec2 still=vW.xz*.22;
-      vec2 f1=mix(still+vec2(uTime*.008,uTime*.005),vec2(vUv.x*.6,along*.07-uTime*.12),flow),f2=mix(still*1.9+vec2(.37-uTime*.011,uTime*.007),vec2(vUv.x*1.1+.37,along*.12-uTime*.2),flow);
+      vec2 f1=mix(still+vec2(uTime*.008,uTime*.005),vec2(vUv.x*.5,along*.045-uTime*.1),flow),f2=mix(still*1.15+vec2(.37-uTime*.011,uTime*.007),vec2(vUv.x*.9+.37,along*.075-uTime*.17),flow);
       float n1=texture2D(uNoise,f1).r,n2=texture2D(uNoise,f2).r,n=(n1+n2)*.5;
       float e=.015;float nx=texture2D(uNoise,f2+vec2(e,0.)).r-n2,nz=texture2D(uNoise,f2+vec2(0.,e)).r-n2;
-      vec3 N=normalize(vec3(-nx*2.5,1.,-nz*2.5));vec3 V=normalize(cameraPosition-vW);
-      float depth=mix(vA.y,1.-across*across,flow);
-      vec3 c=mix(uShallow,uDeep,smoothstep(.0,.8,depth)*.92);
-      c*=.94+.12*n;
-      float fres=pow(1.-max(dot(N,V),0.),4.);c=mix(c,uSky,fres*mix(.18,.35,flow));
-      vec3 Hh=normalize(uSunDir+V);c+=uSun*smoothstep(.72,.92,n2)*pow(max(dot(N,Hh),0.),260.)*1.4;
-      float streak=smoothstep(.7,.82,n2)*(.2+.6*depth)*flow;c=mix(c,uFoam,streak*.08);
-      float foam=smoothstep(.84,.99,across)*smoothstep(.45,.7,n1+.18*sin(along*2.6+uTime*1.7))*mix(.0,1.,flow);
-      c=mix(c,uFoam,foam*.7);
-      float alpha=mix(.86,.35,smoothstep(.45,1.,across));alpha=max(alpha,foam*.8);
-      alpha*=mix(smoothstep(.0,.16,vA.y),1.,flow)*vA.z;
-      c=mix(c,fogColor,smoothstep(fogNear,fogFar,vFog));
+      vec2 push=vec2(0.);float crest=0.,collar=0.;
+      for(int i=0;i<6;i++){vec4 g=uRings[i];if(g.w>0.){vec2 d=vW.xz-g.xy;float l=length(d)+.001,q=l-g.z*.95,w=sin(q*15.)*exp(-q*q*9.)*g.w*max(0.,1.-g.z/2.2);push+=d/l*w;crest+=max(0.,w);}}
+      for(int i=0;i<8;i++){vec4 s=uStones[i];if(s.w>0.){float l=length(vW.xz-s.xy)-s.z;collar=max(collar,(1.-smoothstep(.02,.34,l+(n1-.5)*.3+.05*sin(uTime*2.3+l*9.)))*s.w);}}
+      vec3 N=normalize(vec3(-nx*1.7-push.x*.9,1.,-nz*1.7-push.y*.9));vec3 V=normalize(cameraPosition-vW);
+      float depth=mix(vA.y,1.-across*across,flow)+(n1-.5)*.16;
+      vec3 c=mix(uShallow,uMid,smoothstep(.02,.42,depth));c=mix(c,uDeep,smoothstep(.36,1.,depth)*.86);
+      c*=.9+.2*n;
+      float fres=pow(1.-max(dot(N,V),0.),3.);vec3 r=reflect(-V,normalize(vec3(N.x*.1,1.,N.z*.1)));
+      float leaf=smoothstep(.43,.57,texture2D(uNoise,(vW.xz+r.xz/max(r.y,.3)*6.)*vec2(.05,.032)+(n1-.5)*.035).r);
+      c=mix(c,mix(uSky,uLeaf,leaf),(.1+.5*fres)*mix(mix(.8,1.,leaf),1.,flow)*smoothstep(.0,.5,depth));
+      vec3 Hh=normalize(uSunDir+V);c+=uSun*smoothstep(.7,.9,n2)*pow(max(dot(N,Hh),0.),220.)*1.6;
+      c+=uSun*crest*.5;
+      float line=smoothstep(.64,.7,n2)*(1.-smoothstep(.72,.82,n2));c=mix(c,uFoam,line*mix(.07,.2,flow)*smoothstep(.1,.5,depth));
+      float edge=mix(1.-smoothstep(.015,.13,vA.y+(n1-.5)*.09),smoothstep(.8,.97,across+(n1-.5)*.2),flow);
+      float foam=max(edge*smoothstep(.36,.62,n2+.16*sin(along*3.1-uTime*1.9+n1*5.))*mix(.7,1.,flow),collar*smoothstep(.3,.5,n2+.12));
+      c=mix(c,uFoam,clamp(foam*.85+crest*.35,0.,1.));
+      float alpha=mix(.93,.4,smoothstep(.45,1.,across));alpha=max(alpha,max(foam*.85,min(crest,.6)));
+      alpha*=mix(smoothstep(.0,.1,vA.y),1.,flow)*vA.z;
+      c=mix(c*uDay,fogColor,smoothstep(fogNear,fogFar,vFog));
       gl_FragColor=vec4(c,alpha);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>

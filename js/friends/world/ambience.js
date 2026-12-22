@@ -2,9 +2,9 @@
    - dusk: the den's round window and the lanterns glow brighter, and fireflies dance round Fuchs in the wood
      and the meadow (not in the rain);
    - puddles gather in the dips of the paths while it rains and dry up slowly afterwards.
-   Everything is drawn from small pictures made here; with reduced motion it holds still. There is no morning mist
-   over the pond and the plunge pool any more: it made still water look pale beside the brook (the swamp keeps its
-   own mist, world/big/sites.js). */
+   Everything is drawn from small pictures made here; with reduced motion it holds still. - thin veils of mist drift over the swamp and the pond: hardly there by day, a little more in the morning and at
+     dusk. They stay thin and low on purpose: a thick mist makes still water look pale beside the brook (the swamp also
+     keeps its own mist, world/big/sites.js). */
 import {THREE} from '../../scene/materials.js';
 
 const TAU = Math.PI * 2, FLIES = 36, PUDDLES = 14;
@@ -25,6 +25,12 @@ export function createAmbience({scene, camera, canvasTex, terrain, groundY, rand
           vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=.38*uScale/-mv.z;gl_Position=projectionMatrix*mv;}`,
       fragmentShader: 'uniform sampler2D uMap;varying float vGlow;void main(){vec4 c=texture2D(uMap,gl_PointCoord);if(vGlow<.01)discard;gl_FragColor=vec4(c.rgb*c.a*vGlow,1.);}'}));
   flies.name = 'dusk fireflies'; flies.frustumCulled = false; flies.renderOrder = 6; flies.visible = false; scene.add(flies);
+
+  /* ---------- drifting mist over still water ---------- */
+  const veilTex = canvasTex(128, 64, g => { for (let k = 0; k < 9; k++) { const x = 24 + random() * 80, y = 26 + random() * 14, q = g.createRadialGradient(x, y, 0, x, y, 24); q.addColorStop(0, 'rgba(255,255,255,.3)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, 128, 64); } });
+  const veils = [], S = terrain.swamp; for (let k = 0; k < 900 && veils.length < 26; k++) { const pool = terrain.pools[k % (terrain.pools.length + 2)], big = pool || {x: S.x, z: S.z, rx: S.rx, rz: S.rz}, x = big.x + r(-1, 1) * big.rx, z = big.z + r(-1, 1) * (big.rz || big.rx); if (terrain.stillDepth(x, z) > .12 && veils.filter(v => Math.hypot(v.x - x, v.z - z) < 3.2).length === 0) veils.push({x, z, y: terrain.stillLevel ? terrain.site(x, z).still : 0, a: r(0, TAU), w: r(5, 8.5)}); }
+  const mist = veils.length ? new THREE.InstancedMesh(new THREE.PlaneGeometry(1, .34), new THREE.MeshBasicMaterial({map: veilTex, color: '#f3f7ef', transparent: true, opacity: .3, depthWrite: false}), veils.length) : null, vm = new THREE.Matrix4();
+  if (mist) { mist.name = 'drifting mist'; mist.frustumCulled = false; mist.renderOrder = 4; scene.add(mist); }
 
   /* ---------- the den window's glow and the lanterns ---------- */
   const windowGlow = new THREE.Sprite(new THREE.SpriteMaterial({map: soft, color: '#ffd27a', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, opacity: 0}));
@@ -48,11 +54,12 @@ export function createAmbience({scene, camera, canvasTex, terrain, groundY, rand
   }
 
   /** dusk 0…1, weather state, Fuchs' position. */
-  function update(dt, time, pos, {dusk = 0, weather, trees = 1, meadow = 0, swamp = 0, reduced = false, height = 800, fov = 42}) {
+  function update(dt, time, pos, {dusk = 0, weather, trees = 1, meadow = 0, swamp = 0, morning = 0, hidden = false, reduced = false, height = 800, fov = 42}) {
     const rain = weather.rain, wet = weather.wet;
     // fireflies
     const want = dusk * (1 - Math.min(1, rain * 3)) * Math.max(trees, meadow * .8, swamp);
     flies.visible = want > .02; if (flies.visible) { const u = flies.material.uniforms; u.uTime.value = reduced ? 0 : time; u.uAmount.value = want; u.uCentre.value.set(pos.x, groundY(pos.x, pos.z), pos.z - 3); u.uScale.value = height / (2 * Math.tan(THREE.MathUtils.degToRad(fov / 2))); }
+    if (mist) { const near = veils.some(v => Math.hypot(v.x - pos.x, v.z - pos.z) < 34); mist.visible = near && !hidden; if (mist.visible) { mist.material.opacity = (.42 + .5 * Math.max(morning, dusk)) * (1 - .6 * rain); veils.forEach((v, i) => { const t = reduced ? 0 : time, k = 1 + .15 * Math.sin(t * .21 + v.a); vm.makeScale(v.w * k, v.w * .55 * (2 - k), 1).setPosition(v.x + Math.sin(t * .09 + v.a) * 1.9, v.y + .55 + .12 * Math.sin(t * .3 + v.a * 2), v.z + Math.cos(t * .07 + v.a) * 1.1); mist.setMatrixAt(i, vm); }); mist.instanceMatrix.needsUpdate = true; } }
     // lanterns and the den window
     if (time > nextLook) { nextLook = time + 2; findLights(); }
     for (const o of lights) { const d = o.userData.day; o.material.opacity = Math.min(1, d.opacity * (1 + dusk * .9)); o.material.size = d.size * (1 + dusk * .7); }

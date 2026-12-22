@@ -3,7 +3,7 @@ const SCOPE=self.registration.scope;
 // The development copy lives inside the children's site (…/dev/). Each copy keeps its own cache, and the children's
 // worker leaves everything under dev/ alone: it neither answers those requests nor removes their cached files.
 const NESTED=new URL('dev/',SCOPE).href,DEV=/\/dev\/$/.test(new URL(SCOPE).pathname);
-const CACHE = 'farbtupf-v10.2-d10.2.5-waldpost'+(DEV?'-dev':'');
+const CACHE = 'farbtupf-v10.2-d10.2.6-waldpost'+(DEV?'-dev':'');
 const own=url=>url.startsWith(SCOPE)&&(DEV||!url.startsWith(NESTED));
 const INDEX=new URL('index.html',SCOPE).href;
 const ACTIVE_MARKER=new URL('.farbtupf-active-cache',SCOPE).href;
@@ -129,6 +129,12 @@ const ASSETS = [
   './js/friends/world/fade.js',
   './js/friends/world/life.js',
   './js/friends/world/footprints.js',
+  './js/friends/world/finds.js',
+  './js/friends/world/near-grass.js',
+  './js/friends/world/water-life.js',
+  './js/friends/world/far-blur.js',
+  './js/friends/world/sett-visit.js',
+  './js/friends/world/big/sett-room.js',
   './js/friends/world/shadows.js',
   './js/friends/world/ambience.js',
   './js/friends/world/rain.js',
@@ -167,6 +173,8 @@ const ASSETS = [
   './vendor/meshoptimizer/meshopt_decoder.js',
   './js/friends/forest3d.js',
   './js/friends/characters3d.js',
+  './js/friends/liveliness.js',
+  './js/friends/fox-gear.js',
   './js/friends/audio.js',
   './js/friends/weather.js',
   './js/friends/soundscape.js',
