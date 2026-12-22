@@ -133,7 +133,9 @@ export function wonderSteps(site, look, world, group) {
     table() { add('log', new THREE.CylinderGeometry(.85, 1, .55, 18), [1.3, 1.05, .8], x0, y0 + .27, z0);
       for (let k = 0; k < 3; k++) { const a = k * 2.1 + .5, x = x0 + Math.cos(a) * 1.35, z = z0 + Math.sin(a) * 1.35; add('log', new THREE.CylinderGeometry(.27, .32, .32, 12), [1.2, .98, .76], x, ground(x, z) + .16, z); }
       add('rock', new THREE.CylinderGeometry(.6, .6, .015, 20), [1.25, 1.2, 1.05], x0, y0 + .56, z0);
-      add('rock', new THREE.CylinderGeometry(.11, .11, .17, 10), [1.5, .95, .2], x0 + .28, y0 + .65, z0 - .12); add('rock', new THREE.CylinderGeometry(.12, .12, .03, 10), [.9, .7, .5], x0 + .28, y0 + .75, z0 - .12);
+      // an open pot of honey within reach of the stool behind, its lid beside it (Fuchs sits there: forest3d.js, `SEATS`)
+      add('rock', new THREE.LatheGeometry([[.085, 0], [.108, .03], [.112, .1], [.1, .145], [.108, .165], [.092, .165], [.088, .13]].map(([a, b]) => new THREE.Vector2(a, b)), 18), [1.25, .8, .42], x0 + .25, y0 + .56, z0 - .62); add('rock', new THREE.CircleGeometry(.092, 18).rotateX(-Math.PI / 2), [1.6, .8, .1], x0 + .25, y0 + .695, z0 - .62);
+      add('rock', new THREE.CylinderGeometry(.115, .115, .025, 16), [.9, .7, .5], x0 + .5, y0 + .58, z0 - .4); add('rock', new THREE.SphereGeometry(.025, 8, 6), [.9, .7, .5], x0 + .5, y0 + .605, z0 - .4);
       add('rock', new THREE.CylinderGeometry(.17, .18, .1, 12), [1.3, 1.15, .9], x0 - .2, y0 + .62, z0 + .1); add('rock', new THREE.SphereGeometry(.04, 7, 5), [.9, .12, .14], x0 - .2, y0 + .7, z0 + .1);
       for (let k = 0; k < 3; k++) { const a = k * 2.1 + .5; add('rock', new THREE.SphereGeometry(.07, 9, 5, 0, TAU, Math.PI / 2, Math.PI / 2), [.62, .42, .24], x0 + Math.cos(a) * .42, y0 + .64, z0 + Math.sin(a) * .42); } },
     // a picnic place as in many Swiss woods: a heavy timber table with fixed benches, and a fire place with a
@@ -144,8 +146,8 @@ export function wonderSteps(site, look, world, group) {
         for (const end of [-1, 1]) { put('wood', new THREE.BoxGeometry(.1, .9, .1).rotateX(sd * -.42), woodDark, end * .85, .4, sd * .34); put('wood', new THREE.BoxGeometry(.1, .09, .5), woodDark, end * .85, .4, sd * .72); } }
       for (const end of [-1, 1]) { put('wood', new THREE.BoxGeometry(.1, .09, .86), woodDark, end * .85, .72, 0); put('wood', new THREE.BoxGeometry(.1, .09, 1.9), woodDark, end * .85, .4, 0); }
       put('wood', new THREE.BoxGeometry(1.7, .08, .08), woodDark, 0, .4, 0);
-      // on the table: a loaf, a cup and an apple
-      put('rock', new THREE.SphereGeometry(.13, 10, 7).scale(1.5, .7, 1), [1.05, .7, .38], -.45, .88, .05); put('rock', new THREE.CylinderGeometry(.055, .045, .1, 9), [.85, .2, .16], .2, .865, -.12); put('rock', new THREE.SphereGeometry(.06, 8, 6), [1.25, .14, .1], .5, .875, .1);
+      // on the table: a loaf and an apple; the cup is the one Fuchs drinks from (forest3d.js, `bench`)
+      put('rock', new THREE.SphereGeometry(.13, 10, 7).scale(1.5, .7, 1), [1.05, .7, .38], -.45, .88, .05); put('rock', new THREE.SphereGeometry(.06, 8, 6), [1.25, .14, .1], .5, .875, .1);
       // the fire place
       const [fx, fz] = site.fire, fy = ground(fx, fz), greys = [[.7, .68, .64], [.6, .6, .58], [.76, .72, .66]];
       for (let k = 0; k < 11; k++) { const a = k / 11 * TAU + r(-.08, .08); add('rock', lump(R, r(.15, .2), 1, .14).scale(1.25, .85, 1).rotateY(-a), greys[k % 3], fx + Math.cos(a) * .66, fy + .1, fz + Math.sin(a) * .66); }

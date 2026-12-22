@@ -17,6 +17,7 @@ import {createWeather} from './weather.js';
 import {caveLight} from './world/big/cave.js';
 import {createBats} from './world/big/bats.js';
 import {createCastShadows} from './world/shadows.js';
+import {createAppleTree} from './world/apple-tree.js';
 import {createFinds} from './world/finds.js';
 import {createNearGrass} from './world/near-grass.js';
 import {createWaterLife} from './world/water-life.js';
@@ -306,9 +307,9 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
 
   /* Fuchs at the things to discover: when he stops close to one he faces it and reacts once (until he has walked
      away again): he sniffs a berry bush, warms his paws at the picnic fire, leans over the well and hears his call
-     come back, pokes his head into the hollow log, looks up into an apple tree. Walking on ends it at once. */
+     come back, pokes his head into the hollow log, goes to shake or climb an apple tree (world/apple-tree.js). Walking on ends it at once. */
   const REACT = {lake: ['lean', 3.4, 3.4, 'drip'], berries: ['sniff', 2.4, 2.3, 'sniff'], picnic: ['warm', 3.8, 2.8, 'crackle'], well: ['lean', 3.6, 2.2, 'echo'], log: ['poke', 3.2, 1.8, 'knock'], apple: ['lookup', 2.4, 2.6, null]};
-  const spots = WORLD.layout.WONDERS.flatMap(w => { const k = REACT[w.kind]; if (!k) return []; const base = {kind: w.kind, trick: k[0], dur: k[1], reach: k[2], cue: k[3], done: false};
+  const spots = WORLD.layout.WONDERS.flatMap(w => { const k = REACT[w.kind]; if (!k) return []; const base = {kind: w.kind, trick: k[0], dur: k[1], reach: k[2], cue: k[3], done: false, id: w.id};
     if (w.kind === 'picnic') return [{...base, x: w.fire[0], z: w.fire[1]}];
     if (w.kind === 'log') return [1.8, -1.8].map(t => ({...base, x: w.x + Math.cos(w.yaw) * t, z: w.z - Math.sin(w.yaw) * t}));
     return [{...base, x: w.x, z: w.z}]; });
@@ -321,50 +322,62 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   function cue(type, level) { sound.cues.push(level ? {type, level} : {type}); if (sound.cues.length > 4) sound.cues.shift(); }
   /* What a tap can send him to: the bushes (he eats a few berries), the fire (he sits down and warms his paws for as
      long as he likes), the mushrooms (he picks one for his backpack; a red toadstool is not for eating), the other
-     wonders, a friend (who gets a mushroom, if there is one in the backpack), and the secret places (visits.js). [trick, seconds, how far from it he stops, how big it is to the finger (m)] */
+     wonders, the seats, an apple tree (he shakes it or climbs it; he goes there by himself when he stops close by), a friend (who gets a mushroom, if there is one in the backpack), and the secret places (visits.js). [trick, seconds, how far from it he stops, how big it is to the finger (m)] */
   const TAPPED = {berries: ['munch', 5.4, 1.45, .95], picnic: ['warm', Infinity, 1.55, .7], ring: ['no', 2.6, 1.0, .4], mushroom: ['pick', 2.3, .62, .35], friend: ['give', 3, 1.35, .6]};
+  /* Where he sits down: at the picnic table (he drinks from the cup that stands there) and at the stump laid as a table (he
+     dips a paw into the honey). He climbs onto the seat behind it, so that the child sees his face over the table. `pos`
+     stays on the ground meanwhile; only the figure is on the seat, or up an apple tree (perch.k: 0 on the ground … 1).
+     held: [what, from, to, from, to …] in shares of the round he goes through until he is sent on (cycle, seconds). */
+  Object.assign(TAPPED, {bench: ['table', Infinity, .7, 1.05], stump: ['honey', Infinity, .7, .95], apple: ['apple', Infinity, .95, .9]});
+  const UP = .62, perch = {k: 0, x: 0, y: 0, z: 0, flat: false}, orchard = createAppleTree({scene, groundY, gear, size: FOX_H, cue}), seats = []; let cup = null;
+  { const seat = (kind, at, back, stand, high, rest) => { const w = WORLD.layout.WONDERS.find(q => q.kind === at), yaw = w.yaw || 0, y = groundY(w.x, w.z), on = (x, z) => ({x: w.x + x * Math.cos(yaw) + z * Math.sin(yaw), z: w.z - x * Math.sin(yaw) + z * Math.cos(yaw)}); seats.push({kind, x: w.x, z: w.z, up: .7, yaw, stand: on(0, -stand), seat: {...on(0, -back), y: y + high}, ...rest}); return {on, y, yaw}; };
+    const t = seat('bench', 'picnic', .8, 1.75, .5, {cycle: 17, held: ['cup', .145, .44]}), at = t.on(.24, -.3); seat('stump', 'table', 1.2, 1.95, .36, {cycle: 14, held: ['honey', .15, .27, .33, .45]});
+    cup = gear.piece('cup'); cup.position.set(at.x, t.y + .816, at.z); cup.rotation.y = t.yaw - .5; cup.scale.setScalar(FOX_H); cup.name = 'picnic cup'; scene.add(cup); }
   for (const [k, p] of Object.entries(visits.all)) TAPPED[k] = ['in', 0, 1.0, p.size];
-  const things = [...spots.filter(p => TAPPED[p.kind]).map(p => ({...p, berry: WORLD.layout.WONDERS.find(w => w.x === p.x && w.z === p.z)?.berry})), ...Object.entries(visits.all).map(([kind, p]) => ({kind, x: p.hole.x, z: p.hole.z, up: p.up, stand: p.stand}))];
+  const things = [...seats, ...spots.filter(p => TAPPED[p.kind]).map(p => ({...p, berry: WORLD.layout.WONDERS.find(w => w.x === p.x && w.z === p.z)?.berry})), ...Object.entries(visits.all).map(([kind, p]) => ({kind, x: p.hole.x, z: p.hole.z, up: p.up, stand: p.stand}))];
   { const w = WORLD.layout.WONDERS.find(q => q.kind === 'ring'); if (w) for (let k = 0; k < 12; k++) things.push({kind: 'ring', x: w.x + Math.cos(k / 12 * TAU) * 1.35, z: w.z + Math.sin(k / 12 * TAU) * 1.35}); }
   const seen = new THREE.Vector3();
   /** The thing under the finger at (x, y) in screen units, if Fuchs can see it from here. */
   function thingAt(x, y) {
     let best = null, bd = 1; const metre = height / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
     const test = (t, up, kind = t.kind, size = TAPPED[kind][3]) => { if (Math.hypot(t.x - pos.x, t.z - pos.z) > 24) return; seen.set(t.x, groundY(t.x, t.z) + up, t.z).project(camera); if (seen.z > 1) return; const dx = (seen.x - x) * width / 2, dy = (seen.y - y) * height / 2, away = Math.hypot(t.x - camera.position.x, t.z - camera.position.z, 6), d = Math.hypot(dx, dy) / Math.max(kind === 'mushroom' ? 34 : 30, size * metre / away); if (d < bd) { bd = d; best = t; } };
-    for (const t of things) test(t, t.kind === 'berries' ? .7 : t.kind === 'ring' ? .15 : t.up ?? .3);
+    for (const t of things) { test(t, t.kind === 'berries' ? .7 : t.kind === 'ring' ? .15 : t.kind === 'apple' ? 1.1 : t.up ?? .3); if (t.kind === 'apple') test(t, 3.3, 'apple', 1.7); }
     for (const p of finds.places) if (!p.gone) test(p, .15, 'mushroom');
     if (gear.count) for (const [id, f] of Object.entries(friends)) if (!f.show && !f.gift) test({kind: 'friend', id, f, x: f.x, z: f.z}, f.y - groundY(f.x, f.z) + f.h * .5, 'friend', f.h * .6);
     return best && (best.grow ? {kind: 'mushroom', x: best.x, z: best.z, find: best} : best);
   }
   /** Go there, stop beside it (on his side, a little behind it, so that the child sees his face) and do what one does there. */
   function goTo(t) {
-    const [, , stop] = TAPPED[t.kind], d = Math.hypot(pos.x - t.x, pos.z - t.z) || 1, near = pos.x < t.x ? -1 : 1, back = t.kind === 'picnic' ? .8 : .38, free = (x, z) => walkable(x, z) && !crowding(x, z, FOX_BODY + .05, 'fox');
-    if (t.stand || d > stop + .5 || pos.z > t.z + stop * .4) {
+    const [, , stop] = TAPPED[t.kind], d = Math.hypot(pos.x - t.x, pos.z - t.z) || 1, near = pos.x < t.x && t.kind !== 'apple' ? -1 : 1, back = t.kind === 'picnic' ? .8 : t.kind === 'apple' ? -.35 : .38, free = (x, z) => walkable(x, z) && !crowding(x, z, FOX_BODY + .05, 'fox');
+    if (t.stand || d > stop + .5 || (t.kind === 'apple' ? pos.z < t.z : pos.z > t.z + stop * .4)) {
       let goal = t.stand && new THREE.Vector3(t.stand.x, 0, t.stand.z);
       if (!t.stand) { goal = null; for (const [side, b] of [[near, back], [-near, back], [near, 0], [-near, 0], [near * .6, -.8]]) { const l = Math.hypot(side, b), x = t.x + side / l * stop, z = t.z - b / l * stop; if (free(x, z)) { goal = new THREE.Vector3(x, 0, z); break; } } goal ||= new THREE.Vector3(t.x + (pos.x - t.x) / d * stop, 0, t.z + (pos.z - t.z) / d * stop); }
       walkTo(goal); if (!destination) return; }
     else { destination = null; path = []; arrival = null; ring.visible = false; }
-    errand = t; reaction = null;
+    endReaction(); errand = t;
   }
   function begin(sp) {
-    if (sp.stand) { onMove({event: 'wonder_reaction', kind: sp.kind, area: 'forest'}); visits.enter(sp.kind, pos, fox.rotation.y); return; }
-    reaction = {sp, t: 0, cued: false}; sp.done = true; onMove({event: 'wonder_reaction', kind: sp.kind, area: 'forest'});
+    if (sp.stand && !sp.seat) { onMove({event: 'wonder_reaction', kind: sp.kind, area: 'forest'}); visits.enter(sp.kind, pos, fox.rotation.y); return; }
+    reaction = {sp, t: 0, cued: false}; sp.done = true; if (sp.trick === 'apple') orchard.start(sp, pos.x, pos.z); onMove({event: 'wonder_reaction', kind: sp.kind, area: 'forest'});
   }
   /** A deed that ends early still ends well: what he holds goes into the backpack. */
-  function endReaction() { if (reaction?.held) { if (reaction.sp.find || reaction.sp.f) gear.store(reaction.held); gear.hold(null); } reaction = null; }
+  function endReaction() { if (reaction?.held) { if (reaction.sp.find || reaction.sp.f) gear.store(reaction.held); gear.hold(null); } orchard.stop(); reaction = null; }
   const tapped = t => { const [trick, dur] = TAPPED[t.kind]; return {...t, trick, dur, reach: 4, cue: t.kind === 'berries' ? 'sniff' : t.kind === 'picnic' ? 'crackle' : null}; };
   function react(dt, moving, reduced) {
     if (moving || destination) { endReaction(); standing = 0; } else standing += dt;
     for (const sp of spots) if (sp.done && Math.hypot(sp.x - pos.x, sp.z - pos.z) > sp.reach + 3) sp.done = false;
     if (errand && !destination && !moving) { const t = errand; errand = null; if (t.f) { t.x = t.f.x; t.z = t.f.z; } const from = t.stand || t; if (Math.hypot(from.x - pos.x, from.z - pos.z) < (t.f ? 7 : TAPPED[t.kind][2] + 1.5) && (!t.f || gear.count) && !(t.find && t.find.gone)) { for (const q of spots) if (q.kind === t.kind && Math.hypot(q.x - t.x, q.z - t.z) < .1) q.done = true; begin(tapped(t)); } }
     if (!reaction && !visits.busy && standing > .35) {
-      const p = finds.near(pos.x, pos.z, 1.15), sp = p ? tapped({kind: 'mushroom', x: p.x, z: p.z, find: p}) : spots.find(q => !q.done && Math.hypot(q.x - pos.x, q.z - pos.z) < q.reach); if (sp) begin(sp.kind === 'picnic' ? Object.assign(sp, {dur: Infinity}) : sp); }
+      const p = finds.near(pos.x, pos.z, 1.15), sp = p ? tapped({kind: 'mushroom', x: p.x, z: p.z, find: p}) : spots.find(q => !q.done && Math.hypot(q.x - pos.x, q.z - pos.z) < q.reach); if (sp?.kind === 'apple' && !reduced) { sp.done = true; goTo(things.find(q => q.id === sp.id)); ring.visible = false; return null; } if (sp) begin(sp.kind === 'picnic' ? Object.assign(sp, {dur: Infinity}) : sp); }
     if (!reaction) return null;
     const r = reaction, sp = r.sp; r.t += dt; if (r.t >= sp.dur) { endReaction(); return null; }
-    const u = sp.dur === Infinity ? Math.min(1, r.t / 3.8) : r.t / sp.dur, yaw = Math.atan2(sp.x - pos.x, sp.z - pos.z), d = Math.atan2(Math.sin(yaw - fox.rotation.y), Math.cos(yaw - fox.rotation.y)); fox.rotation.y += d * Math.min(1, dt * 6);
+    const tree = sp.trick === 'apple' ? orchard.update(r.t, reduced) : null; if (sp.trick === 'apple' && !tree) { endReaction(); return null; } r.at = sp.seat || tree?.at || null; r.flat = !!tree?.flat;
+    const u = sp.dur === Infinity ? Math.min(1, r.t / 3.8) : r.t / sp.dur, yaw = tree ? tree.yaw : sp.seat ? sp.yaw : Math.atan2(sp.x - pos.x, sp.z - pos.z), d = Math.atan2(Math.sin(yaw - fox.rotation.y), Math.cos(yaw - fox.rotation.y)); fox.rotation.y += d * Math.min(1, dt * 6);
     if (sp.find) { if (!r.held && !r.stored && u > .3) { r.held = sp.find.kind; finds.take(sp.find); gear.hold(r.held); cue('sniff'); } if (r.held && u > .86) { gear.store(r.held); gear.hold(null); r.held = null; r.stored = true; } }
     if (sp.f) { sp.x = sp.f.x; sp.z = sp.f.z; if (!r.held && !r.given && u > .2) { r.held = gear.take(); gear.hold(r.held); } if (r.held && u > .56) { r.given = true; present(sp.f, r.held); gear.hold(null); r.held = null; } }
     if (sp.trick === 'munch') { const q = u * 3 % 1, i = Math.floor(u * 3) % 2, on = q > .2 && q < .55 ? (sp.berry || 'red') : null; if (on !== r.held) { r.held = on; gear.hold(null); if (on) gear.hold(on, i === 0); } }
+    if (tree) return tree.state;
+    if (sp.seat) { if (reduced) return {action: 'trick', trick: sp.trick, u: .05}; if (r.t < UP) return {action: 'trick', trick: 'perch', u: r.t / UP}; const q = (r.t - UP) % sp.cycle / sp.cycle, [what, ...when] = sp.held, on = when.some((from, i) => i % 2 === 0 && q > from && q < when[i + 1]) ? what : null; if (on !== (r.held || null)) { r.held = on; gear.hold(on); } return {action: 'trick', trick: sp.trick, u: q}; }
     if (sp.cue && !r.cued && r.t > Math.min(sp.dur, 3.8) * (sp.cue === 'echo' ? .38 : sp.cue === 'knock' ? .3 : .15)) { r.cued = true; cue(sp.cue); }
     return {action: 'trick', trick: sp.trick, u: reduced ? .5 : u};
   }
@@ -390,7 +403,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     return {action: 'trick', trick: dir > 0 ? 'dress' : 'undress', u};
   }
   /** At once, after a jump to another place. */
-  function settle() { errand = null; endReaction(); dressing = null; hello = null; duet = null; sound.at = -1; listen(); gear.wear((sound.snow || 0) > .35); gear.rain(weather.state.rain > .12 && !gear.wearing); }
+  function settle() { errand = null; endReaction(); perch.k = 0; dressing = null; hello = null; duet = null; sound.at = -1; listen(); gear.wear((sound.snow || 0) > .35); gear.rain(weather.state.rain > .12 && !gear.wearing); }
   const facing = (dx, dz, yaw) => { const to = Math.atan2(dx, dz) - yaw; return Math.atan2(Math.sin(to), Math.cos(to)); };
   /** What Fuchs looks at: a mushroom close by, else whoever is near him. */
   function foxGaze(others) {
@@ -677,7 +690,9 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     if (visit) { sound.moving = visit.moving; sound.speed = visit.speed; fox.position.set(visit.x, visit.y + .01, visit.z); fox.rotation.y = visit.yaw; foxRig.update(dt, {moving: visit.moving, speed: visit.speed, reduced, ...visit.state}); foxShadow.position.set(visit.x, (visit.floor ?? visit.y) + .05, visit.z); }
     else {
       const doing = react(dt, moving, reduced) || dress(dt, reduced) || moods(dt, time, moving, base, reduced) || answer(dt, moving, others, time) || (reduced ? null : applaud(dt, moving, others)) || together(dt, moving, others, time, reduced);
-      fox.position.set(pos.x, base + hopY(dt, time, moving, reduced), pos.z); foxRig.lod(0, coatShare()); foxRig.update(dt, {moving, speed, reduced, lookAt: foxGaze(others), rest: foxRest(others), ...(doing || {})}); foxShadow.position.set(pos.x, base + .04, pos.z);
+      const up = reaction?.at ? 1 : 0; if (up) Object.assign(perch, {x: reaction.at.x, y: reaction.at.y, z: reaction.at.z, flat: reaction.flat}); perch.k = reduced ? up : THREE.MathUtils.clamp(perch.k + Math.sign(up - perch.k) * dt / (up && reaction.sp.seat ? UP : .4), 0, 1); cup.visible = reaction?.held !== 'cup' && Math.hypot(cup.position.x - pos.x, cup.position.z - pos.z) < 45;
+      const k = THREE.MathUtils.smoothstep(perch.k, 0, 1), arc = perch.flat ? 0 : Math.sin(perch.k * Math.PI) * .32;
+      fox.position.set(lerp(pos.x, perch.x, k), lerp(base + hopY(dt, time, moving, reduced), perch.y, k) + arc, lerp(pos.z, perch.z, k)); foxRig.lod(0, coatShare()); foxRig.update(dt, {moving, speed, reduced, lookAt: foxGaze(others), rest: foxRest(others), ...(doing || {})}); foxShadow.position.set(fox.position.x, base + .04, fox.position.z);
     }
     visits.spray.update(dt); gear.update(dt); finds.update(time, pos, reaction ? null : noticed, reduced);
     { const g = sound.ground, soft = g === 'earth' || g === 'grass' || g === 'meadow' || g === 'needles', where = g === 'snow' ? 'snow' : g === 'wet' || (sound.bank && soft) ? 'mud' : soft && weather.state.wet > .25 ? 'wet' : null;
@@ -783,7 +798,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     get closeUp() { return visits.open || caveK > .2 ? 0 : nearK(); },
     get life() { return life.counts; },
     /** Development and tests: what Fuchs is doing, carrying and wearing, and which secret place he is in. */
-    get fox() { return {doing: reaction ? reaction.sp.trick : dressing ? 'dress' : hello ? 'hello' : duet ? 'together' : null, duet: duet ? {with: duet.f.id, step: duet.step} : null, mushrooms: gear.count, hat: gear.wearing, raincoat: !!gear.coated, inside: visits.inside, where: visits.busy ? visits.kind : null, place: visits.inside ? visits.place : null}; },
+    get fox() { return {high: fox.position.y - groundY(pos.x, pos.z), doing: reaction ? reaction.sp.trick : dressing ? 'dress' : hello ? 'hello' : duet ? 'together' : null, duet: duet ? {with: duet.f.id, step: duet.step} : null, mushrooms: gear.count, hat: gear.wearing, raincoat: !!gear.coated, inside: visits.inside, where: visits.busy ? visits.kind : null, place: visits.inside ? visits.place : null}; },
     /** Tests: the room Fuchs is in, or null. */
     get secret() { return visits.inside ? visits.room : null; },
     get finds() { return finds.places.map(p => ({x: p.x, z: p.z, kind: p.kind, gone: p.gone})); },
