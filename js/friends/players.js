@@ -78,7 +78,11 @@ function pick(id){
   }
   // In the development copy the child and the guest play the children's version.
   if(FK.DEV_SITE){try{sessionStorage.removeItem(FK.devSite.MARK);}catch{}location.replace(new URL('?player='+id,P.root()).href);return;}
-  P.choose(id);done();
+  P.choose(id);
+  // The page was loaded with the child's Rätsel memory and ratings (their storage keys are fixed at load), so a guest
+  // starts on a fresh page. The choice is kept for the app session, so the question is not asked twice.
+  if(id!=='child'){location.reload();return;}
+  done();
 }
 function done(){const resolve=chosen;chosen=null;resolve?.();}
 FK.screen('players',{
