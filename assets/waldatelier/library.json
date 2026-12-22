@@ -86,10 +86,6 @@
       "title": "Verstecke wiederfinden",
       "host": "squirrel"
     },
-    "read-do": {
-      "title": "Lesen und tun",
-      "host": "badger"
-    },
     "bridge": {
       "title": "Zahlen zerlegen",
       "host": "ibex"
@@ -1954,6 +1950,7 @@
       "tokens": [],
       "usedBy": [
         "friends-badger",
+        "picnic",
         "syllable",
         "vowels",
         "read-puzzle"
@@ -2212,9 +2209,7 @@
       "tokens": [
         "🥣"
       ],
-      "usedBy": [
-        "read-do"
-      ]
+      "usedBy": []
     },
     {
       "id": "bracket-fungus",
@@ -2328,9 +2323,7 @@
       "tokens": [
         "🪣"
       ],
-      "usedBy": [
-        "read-do"
-      ]
+      "usedBy": []
     },
     {
       "id": "bumblebee",
@@ -4033,9 +4026,7 @@
         "height": 320
       },
       "tokens": [],
-      "usedBy": [
-        "read-do"
-      ]
+      "usedBy": []
     },
     {
       "id": "fabric-pouch",
@@ -4389,8 +4380,7 @@
         "subtract",
         "compare",
         "vowels",
-        "read-puzzle",
-        "read-do"
+        "read-puzzle"
       ]
     },
     {
@@ -4494,7 +4484,6 @@
         "vowels",
         "read-puzzle",
         "hide",
-        "read-do",
         "bridge"
       ]
     },
@@ -4583,7 +4572,6 @@
         "vowels",
         "read-puzzle",
         "hide",
-        "read-do",
         "bridge"
       ]
     },
@@ -4854,7 +4842,9 @@
         "height": 313.5
       },
       "tokens": [],
-      "usedBy": []
+      "usedBy": [
+        "picnic"
+      ]
     },
     {
       "id": "fox-den-entrance",
@@ -7262,6 +7252,7 @@
       "usedBy": [
         "friends-bird",
         "friends-badger",
+        "picnic",
         "syllable"
       ]
     },
