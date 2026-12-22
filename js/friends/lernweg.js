@@ -17,7 +17,7 @@
     'friends-ibex':{'1.1':'Muster mit drei Dingen fortsetzen','1.2':'Muster mit vier Dingen fortsetzen','1.3':'Lange Muster weiterbauen','1.4':'Sehr lange Muster weiterbauen'},
     'friends-beaver':{'1.1':'Reihen mit zwei Dingen ergänzen','1.2':'Reihen mit drei Dingen ergänzen'},
     mirror:{'1.2':'Drei Blätter spiegeln','1.3':'Vier oder fünf Blätter spiegeln'},
-    robot:{'1.2':'Einen Weg bis 5 Schritte planen','1.3':'Einen Weg bis 7 Schritte planen','1.4':'Lange Wege mit Umweg planen'},
+    robot:{'1.1':'Das Reh Schritt für Schritt führen','1.2':'Einen Weg bis 5 Schritte planen','1.3':'Einen Weg bis 7 Schritte planen','1.4':'Lange Wege mit Umweg planen'},
     'friends-bird':{'1.1':'Reime hören'},
     syllable:{'1.1':'Silben bei kurzen Wörtern klatschen','1.2':'Drei Silben klatschen','1.3':'Vier oder fünf Silben klatschen'},
     vowels:{'1.2':'Vokale in kurzen Wörtern','1.3':'Vokale in Wörtern bis 6 Buchstaben','1.4':'Vokale in langen Wörtern'},

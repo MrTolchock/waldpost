@@ -1,6 +1,6 @@
 # Rätselkatalog und Kompetenzübersicht
 
-Die aktive Sammlung enthält **20 Rätsel und 1072 einzeln prüfbare Aufgaben**. Each play is five randomly selected, distinct iterations. Children start puzzles only at the friend on their current letter; the full gallery is in adult Settings. [Parent letter limits](LETTER-SESSIONS.md) end the journey at the den after sleeping.
+Die aktive Sammlung enthält **20 Rätsel und 1102 einzeln prüfbare Aufgaben**. Each play is five randomly selected, distinct iterations. Children start puzzles only at the friend on their current letter; the full gallery is in adult Settings. [Parent letter limits](LETTER-SESSIONS.md) end the journey at the den after sleeping.
 
 Generated from the runtime catalogue with `node tools/puzzle-catalogue.cjs`. Every linked puzzle page lists all iteration IDs, content and expected solutions. No generated item is automatically approved.
 
@@ -21,7 +21,7 @@ Each Aufgabe also has a **Waldpost-Stufe** from 1.1 (1st grade, August–October
 | [Mengen ergänzen](puzzles/rocket.md) | Frosch | MA.1.A.4.b — Mengen ergänzen | Gesamtmenge 5–20; höchstens 9 fehlen | Stufe 1.2–1.4 | 71 |
 | [Mengen verteilen](puzzles/picnic.md) | Frosch | MA.1.A.4.a (Übung) — Eins zu eins gerecht verteilen | 2–4 Freunde; 1–10 Beeren je Freund; insgesamt höchstens 20 | Stufe 1.2–1.3 | 25 |
 | [Wörter in Silben zerlegen](puzzles/syllable.md) | Blaumeise | D.1.A.1.b — Wörter in Silben zerlegen | 1–5 Silben; vertraute Bildwörter | Stufe 1.1–1.3 | 47 |
-| [Schritte im Raum planen](puzzles/robot.md) | Reh | MA.2.A.1.c (Unterstützung) — Einen Weg im Raum vorausplanen | 4 × 4; der ganze Weg wird zuerst mit Pfeilen geplant, dann läuft das Reh; Felsen erzwingen einen Umweg; bei Eichel-Aufgaben zuerst die Eichel holen | Stufe 1.2–1.4 | 54 |
+| [Schritte im Raum planen](puzzles/robot.md) | Reh | MA.2.A.1.c (Unterstützung) — Einen Weg im Raum vorausplanen | 4 × 4; Felsen erzwingen einen Umweg. Leicht: jeder Pfeil ist sofort ein Schritt. Danach: den ganzen Weg zuerst planen, dann läuft das Reh; bei Eichel-Aufgaben zuerst die Eichel holen | Stufe 1.1–1.4 | 84 |
 | [Gegenstände merken](puzzles/treasure.md) | Eichhörnchen | Optionale Gedächtnisübung — Gegenstände wiedererkennen | Vier Dinge, eines fehlt; kein Zeitlimit | Merkstufe 1 | 32 |
 | [Zahlennachbarn bestimmen](puzzles/neighbours.md) | Eisvogel | MA.1.A.2.a/b — Zahlennachbarn bestimmen | Zahlen bis 100; ein Nachbar kann vorgegeben sein | Stufe 1.1–2.1 | 72 |
 | [Mengen abziehen](puzzles/subtract.md) | Fisch | MA.1.A.3.a — Sichtbar wegnehmen und den Rest bestimmen | 2–19 Fische; ohne und mit Zehnerübergang | Stufe 1.2–2.1 | 126 |

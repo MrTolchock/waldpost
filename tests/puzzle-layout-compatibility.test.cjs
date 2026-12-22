@@ -179,7 +179,7 @@ test('the unified Rätsel layout keeps every 9.4.40 decision except the four cha
  // 9.4.43 harmonises the prompts of Tiermerkmale (44) and Farbwörter (30): those 74 reopen too.
  // 9.4.44/9.4.45 (25 Nov): retired reading words and comparisons, changed rhymes, distractors and syllables, Zahlennachbarn reopened.
  // 9.4.47 retires Mengen zählen and reopens «Lesen und verstehen» and Zahlennachbarn.
- assert.equal(kept,284);assert.equal(reopened,331); /* 10.2.2: Reh planen reopens */
+ assert.equal(kept,314);assert.equal(reopened,301); /* 10.2.17: the 30 Reh steps are back */
 });
 test('one success look, the neighbour card shape and narrow-phone grids keep every 9.4.41 decision',()=>{
  const migration=proof.migrations.find(m=>m.baselineCommit===release41.commit),{FK}=setup(),C=FK.puzzleCatalogue;
@@ -208,7 +208,7 @@ test('the six reading Rätsel are one Rätsel of Dachs and keep every review who
  // 124 Aufgaben move with their reviews; Tiermerkmale (44) and Farbwörter (30) reopen for their new prompts.
  // 9.4.44/9.4.45 retire most single words and change 74 + 25 more; 18 moved Aufgaben remain unchanged.
  // 9.4.47: the rule of «Lesen und verstehen» changes, so none of its Aufgaben keeps a merged review; Mengen zählen is retired.
- assert.equal(moved,0);assert.equal(kept,419);assert.equal(reopened,196); /* 10.2.2: Reh planen reopens */
+ assert.equal(moved,0);assert.equal(kept,449);assert.equal(reopened,166); /* 10.2.17: the 30 Reh steps are back */
 });
 
 test('the 25 November content changes reopen exactly the changed Aufgaben; the presentation fixes keep all others',()=>{
@@ -228,7 +228,7 @@ test('the 25 November content changes reopen exactly the changed Aufgaben; the p
  }
  // 47 Aufgaben of «Lesen und verstehen» get plausible wrong pictures, 27 of Silben zu Wörtern verbinden a new syllable,
  // and the 36 of Zahlennachbarn are tapped instead of dragged.
- assert.equal(R26.changedItems.size,74);assert.equal(R26.retired.size,110);assert.equal(kept,419);assert.equal(reopened,196); /* 10.2.2: Reh planen reopens */ // 9.4.45 adds the 25 rhymes; 9.4.47 retires Mengen zählen and reopens Dachs (78) and Zahlennachbarn
+ assert.equal(R26.changedItems.size,74);assert.equal(R26.retired.size,110);assert.equal(kept,449);assert.equal(reopened,166); /* 10.2.17: the 30 Reh steps are back */ // 9.4.45 adds the 25 rhymes; 9.4.47 retires Mengen zählen and reopens Dachs (78) and Zahlennachbarn
 });
 
 test('rows of five for the fish keep every unchanged 9.4.44 Aufgabe; changed rhymes and comparisons reopen',()=>{
@@ -246,7 +246,7 @@ test('rows of five for the fish keep every unchanged 9.4.44 Aufgabe; changed rhy
  }
  assert.ok(Object.keys(migration.iterations).every(key=>key.startsWith('add/')||key.startsWith('compare/')),'the bridge covers only the fish layout');
  // 25 rhymes get a third card; 12 comparisons are new; Mengen addieren and 16 comparisons keep their reviews.
- assert.equal(R27.retired.size,47);assert.equal(R27.changedItems.size,25);assert.equal(added,12);assert.equal(kept,446);assert.equal(reopened,169); /* 10.2.2: Reh planen reopens */ // 9.4.47: Mengen zählen retired, Dachs and Zahlennachbarn reopen
+ assert.equal(R27.retired.size,47);assert.equal(R27.changedItems.size,25);assert.equal(added,12);assert.equal(kept,476);assert.equal(reopened,139); /* 10.2.17: the 30 Reh steps are back */ // 9.4.47: Mengen zählen retired, Dachs and Zahlennachbarn reopen
 });
 
 test('the three rhyme cards of 25 November reopen only their Aufgaben; every other 9.4.45 review stays',()=>{
@@ -255,7 +255,7 @@ test('the three rhyme cards of 25 November reopen only their Aufgaben; every oth
   assert.equal(C.acceptsRevision(game.id,null,release45.puzzles[game.id].revision),!R28.puzzles.has(game.id)&&!(R29.puzzleChanged(game.id)||R31.puzzleChanged(game.id)),game.id);
   for(const it of R31.iterations(C,game.id)){const accepted=C.acceptsRevision(game.id,it.id,release45.iterations[it.id].revision);assert.equal(accepted,!R28.changed(it.id)&&!(R29.changed(it.id)||R31.changed(it.id)),it.id);accepted?kept++:reopened++;}
  }
- assert.equal(kept,480);assert.equal(reopened,147); /* 10.2.2: Reh planen reopens */ // 9.4.47: + 78 Dachs and 36 Zahlennachbarn
+ assert.equal(kept,510);assert.equal(reopened,117); /* 10.2.17: the 30 Reh steps are back */ // 9.4.47: + 78 Dachs and 36 Zahlennachbarn
 });
 
 test('9.4.47: no repeated reading pictures keeps every unchanged 9.4.46 review; Mengen zählen retired, Dachs and Zahlennachbarn reopen',()=>{
@@ -269,7 +269,7 @@ test('9.4.47: no repeated reading pictures keeps every unchanged 9.4.46 review; 
   assert.equal(C.acceptsRevision(game.id,null,release46.puzzles[game.id].revision),!(R29.puzzleChanged(game.id)||R31.puzzleChanged(game.id)),game.id);
   for(const it of R31.iterations(C,game.id)){const accepted=C.acceptsRevision(game.id,it.id,release46.iterations[it.id].revision);assert.equal(accepted,!(R29.changed(it.id)||R31.changed(it.id)),it.id);accepted?kept++:reopened++;}
  }
- assert.equal(kept,483);assert.equal(reopened,144); /* 10.2.2: Reh planen reopens */
+ assert.equal(kept,513);assert.equal(reopened,114); /* 10.2.17: the 30 Reh steps are back */
  // A round of «Lesen und verstehen» never shows a picture twice.
  for(let seed=1;seed<=3000;seed++){const items=C.select('friends-badger',seed*7919+13),pics=items.flatMap(it=>it.question.choices.map(c=>Array.isArray(c)?'flower-'+c[0]:c));
   assert.equal(items.length,5);assert.equal(new Set(items.map(it=>it.id)).size,5);assert.equal(new Set(pics).size,pics.length,'seed '+seed);}
@@ -281,5 +281,5 @@ test('9.4.48: cleared retry rings in Zahlennachbarn reopen only its Aufgaben; ev
   assert.equal(C.acceptsRevision(game.id,null,release47.puzzles[game.id].revision),!(R30.puzzleChanged(game.id)||R31.puzzleChanged(game.id)),game.id);
   for(const it of R31.iterations(C,game.id)){const accepted=C.acceptsRevision(game.id,it.id,release47.iterations[it.id].revision);assert.equal(accepted,!(R30.changed(it.id)||R31.changed(it.id)),it.id);accepted?kept++:reopened++;}
  }
- assert.equal(kept,561);assert.equal(reopened,66); /* 10.2.2: Reh planen reopens */
+ assert.equal(kept,591);assert.equal(reopened,36); /* 10.2.17: the 30 Reh steps are back */
 });

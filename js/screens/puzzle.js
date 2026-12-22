@@ -182,15 +182,31 @@
     }
     scene.append(matrix);q.choices.forEach(id=>fillsGap(option(id,picture(id),pictureName(id)),id,matrix.querySelector('.gap')));
   }
+  const arrowIcon=turn=>h('span',{'aria-hidden':'true',style:{transform:'rotate('+turn+'deg)'},html:'<svg viewBox="0 0 48 48"><path d="M8 24h30M25 11l13 13-13 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'});
+  // The easy Reh Aufgaben (owner, 22 Dec 2026): every arrow is one step at once; a rock only gives the retry sign.
+  function renderRobotSteps(q) {
+    let route=FK.routes.restore(q,work().route)||FK.routes.initial(q);
+    const board=h('div',{class:'puzzle-route',style:{'--size':q.size}}),arrows=h('div',{class:'puzzle-arrows'});
+    function move(dx,dy){if(locked)return;const next=FK.routes.move(q,route,dx,dy);if(!next){fail(board,'Hier ist kein freier Weg.');return;}route=next;work().route=route;persist();redraw();if(route.answered)solved(board);}
+    function redraw(){board.classList.remove('is-retry');board.replaceChildren();for(let i=0;i<q.size*q.size;i++){
+      const blocked=q.obstacles.includes(i),current=route.position===i,goal=q.goal===i;
+      const label=blocked?'Felsen':current?'Hier ist das Reh':goal?'Wald':'Freies Feld';
+      const cell=h('span',{class:'puzzle-route-cell'+(current?' post':'')+(goal?' goal':'')+(blocked?' hedge':''),role:'img','aria-label':label},blocked?picture('forest-stone'):current?FK.friendsLibrary.portrait('deer'):goal?h('span',{class:'puzzle-woods'},picture('forest-fir'),picture('oak-tree'),picture('forest-fir')):route.history.includes(i)?'·':'');
+      cell.dataset.cell=i;board.append(cell);
+    }}
+    for(const [dx,dy,turn,label]of [[0,-1,-90,'Nach oben'],[-1,0,180,'Nach links'],[1,0,0,'Nach rechts'],[0,1,90,'Nach unten']])arrows.append(button(label,()=>move(dx,dy),'puzzle-arrow',arrowIcon(turn)));
+    scene.append(board);answerArea.append(arrows);redraw();
+  }
   // 21 Dec 2026 (owner): plan first, then Los! The child lays out the whole route as arrow cards; only then the Reh walks it.
   // A walk that bumps into a rock stops there: that card gets the retry outline and the plan stays editable.
   function renderRobot(q) {
+    if(!q.plan){renderRobotSteps(q);return;}
     const SLOTS=10,names={u:'nach oben',l:'nach links',r:'nach rechts',d:'nach unten'},turns={u:-90,l:180,r:0,d:90};
     const plan=FK.routes.validPlan(work().plan)?work().plan.slice(0,SLOTS):[];
     let walking=false,steps=[],view={position:q.start,collected:q.collect===undefined,trail:[]};
     const board=h('div',{class:'puzzle-route',style:{'--size':q.size}}),strip=h('div',{class:'puzzle-plan','aria-label':'Dein Plan'});
     const arrows=h('div',{class:'puzzle-arrows'});
-    const icon=d=>h('span',{'aria-hidden':'true',style:{transform:'rotate('+turns[d]+'deg)'},html:'<svg viewBox="0 0 48 48"><path d="M8 24h30M25 11l13 13-13 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'});
+    const icon=d=>arrowIcon(turns[d]);
     function drawBoard(){board.replaceChildren();for(let i=0;i<q.size*q.size;i++){
       const blocked=q.obstacles.includes(i),current=view.position===i,goal=q.goal===i,acorn=i===q.collect&&!view.collected;
       const label=blocked?'Felsen':current?'Hier ist das Reh':goal?'Wald':acorn?'Eichel':'Freies Feld';

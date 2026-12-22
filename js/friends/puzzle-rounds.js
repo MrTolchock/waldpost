@@ -15,7 +15,7 @@
     rocket:'Jede Fliege hat einen Platz. Zähle die freien Plätze.',
     picnic:'Ziehe die Beeren zu den Freunden, bis alle gleich viele haben. Du kannst Beeren zurück oder zu einem anderen Freund ziehen.',
     syllable:'Sprich das Bildwort langsam. Zähle seine Silben und wähle die passende Zahl.',
-    robot:'Plane zuerst den ganzen Weg: Tippe die Pfeile der Reihe nach. Tippe dann auf «Los!», und das Reh geht deinen Weg. Um die Felsen musst du herumgehen. Liegt eine Eichel da, holt das Reh zuerst die Eichel. Ein Pfeil im Plan lässt sich antippen und wegnehmen.',
+    robot:'Bring das Reh zum Wald. Um die Felsen musst du herumgehen. Manchmal geht das Reh bei jedem Pfeil sofort einen Schritt. Siehst du «Los!», dann plane zuerst den ganzen Weg: Tippe die Pfeile der Reihe nach und dann auf «Los!». Liegt eine Eichel da, holt das Reh zuerst die Eichel. Ein Pfeil im Plan lässt sich antippen und wegnehmen.',
     treasure:'Merke dir die vier Dinge. Tippe dann auf das Häkchen. Welches Ding fehlt?',
     neighbours:'Tippe zuerst auf die Zahl davor, dann auf die Zahl danach.',
     compare:'Vergleiche die beiden Fischgruppen. Tippe auf die mit mehr Fischen. Sind es gleich viele, wähle das Gleichheitszeichen.',

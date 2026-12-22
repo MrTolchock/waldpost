@@ -42,6 +42,7 @@ jobs:
         run: |
           python3 -m http.server 8000 --bind 127.0.0.1 >/dev/null 2>&1 &
           sleep 2
+      - run: node tests/single-tap-browser.cjs
       - run: node tests/puzzle-gallery-browser.cjs
       - run: node tests/ipad-puzzle-layout-browser.cjs
       - run: node tests/habitat-backgrounds-browser.cjs

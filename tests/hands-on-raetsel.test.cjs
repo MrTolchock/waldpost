@@ -28,6 +28,14 @@ test('a planned Reh path runs step by step, bumps into stones and must pick up t
  assert.equal(acorns,16);
  const q=C.iterations('robot')[0].question;assert.equal(R.run(q,[]).solved,false,'an empty plan never arrives');
 });
+test('the Reh starts step by step and plans later; the 30 step Aufgaben keep their reviews of 10.2',()=>{
+ const {FK}=setup(),C=FK.puzzleCatalogue,L=FK.puzzleLevels,items=C.iterations('robot'),steps=items.filter(it=>!it.question.plan);
+ assert.equal(steps.length,30);assert.equal(items.length,84);
+ for(const it of steps){assert.equal(L.level('robot',it),'1.1',it.id);assert.equal(it.question.prompt,'Führe das Reh zum Wald.');}
+ for(const it of items.filter(it=>it.question.plan))assert.notEqual(L.level('robot',it),'1.1',it.id);
+ const release=require('../tools/puzzle-review-baselines.json').releases.find(r=>r.commit.startsWith('cbb951d'));
+ for(const it of steps)assert.equal(C.acceptsRevision('robot',it.id,release.iterations[it.id].revision),true,it.id);
+});
 test('the new Rätsel and building Stufen have 30 or more distinct, solvable Aufgaben with written Waldpost-Stufen',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue,L=FK.puzzleLevels;
  for(const [id,kind]of [['hide','hide'],['read-do','act'],['bridge','bridge'],['friends-ibex','dam']]){
