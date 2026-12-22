@@ -24,6 +24,7 @@ node tests/puzzle-gallery-browser.cjs   # gallery: only signed-off puzzles, frie
 node tests/review-seen-browser.cjs   # an answered review task is approved even if its seen mark was lost; dialog buttons fit
 node tests/play-log-browser.cjs
 node tests/release-channel-browser.cjs   # children's version: released Rätsel only, no review, no GitHub traffic
+node tests/kindergarten-browser.cjs   # second child: name, own save and play log, only her Rätsel, the older child's save untouched
 node tests/puzzle-review-browser.cjs
 node tests/review-sync-browser.cjs
 node tests/review-comments-browser.cjs   # comment X controls, historical duplicates, offline outbox, other devices and unchanged decisions

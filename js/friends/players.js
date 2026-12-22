@@ -1,5 +1,6 @@
-/* «Wer spielt?» (owner request 6 Dec 2026): the start of the children's version. Three cards with just a name and a
-   picture, one set of painted forest finds (owner choice 6 Dec 2026): the child (Ahornblatt, named on this device),
+/* «Wer spielt?» (owner request 6 Dec 2026): the start of the children's version. Cards with just a name and a
+   picture, one set of painted forest finds (owner choice 6 Dec 2026): the child (Ahornblatt, named on this device), the
+   kindergarten child (Birkenblatt, 22 Dec 2026, also named on this device),
    Gast (Tannenzapfen) and Entwicklung (Eichel; asks the parent question first). No animal: the fox is the game's character. Below them the installed and published versions of both copies, and one update button.
    Who is playing is kept in js/core/player.js. */
 (function(){
@@ -76,11 +77,11 @@ function pick(id){
     if(FK.DEV_SITE)open();else FK.ui.parentGate(open);
     return;
   }
-  // In the development copy the child and the guest play the children's version.
+  // In the development copy the children and the guest play the children's version.
   if(FK.DEV_SITE){try{sessionStorage.removeItem(FK.devSite.MARK);}catch{}location.replace(new URL('?player='+id,P.root()).href);return;}
   P.choose(id);
-  // The page was loaded with the child's Rätsel memory and ratings (their storage keys are fixed at load), so a guest
-  // starts on a fresh page. The choice is kept for the app session, so the question is not asked twice.
+  // The page was loaded with the first child's Rätsel memory and ratings (their storage keys are fixed at load), so any
+  // other player starts on a fresh page. The choice is kept for the app session, so the question is not asked twice.
   if(id!=='child'){location.reload();return;}
   done();
 }
@@ -95,6 +96,7 @@ FK.screen('players',{
     paper.replaceChildren(h('h1',{class:'pl-title',text:'Wer spielt?'}),
       h('div',{class:'pl-cards'},
         card('child',P.label(),picture('maple-leaf'),()=>pick('child'),'is-child'),
+        card('child2',P.label('child2'),picture('birch-leaf'),()=>pick('child2'),'is-child'),
         card('guest','Gast',picture('pine-cone'),()=>pick('guest')),
         card('dev','Entwicklung',picture('acorn'),()=>pick('dev'))),
       versionBox);
