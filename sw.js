@@ -3,7 +3,7 @@ const SCOPE=self.registration.scope;
 // The development copy lives inside the children's site (…/dev/). Each copy keeps its own cache, and the children's
 // worker leaves everything under dev/ alone: it neither answers those requests nor removes their cached files.
 const NESTED=new URL('dev/',SCOPE).href,DEV=/\/dev\/$/.test(new URL(SCOPE).pathname);
-const CACHE = 'farbtupf-v10.2-d10.2.18-waldpost'+(DEV?'-dev':'');
+const CACHE = 'farbtupf-v10.2-d10.2.19-waldpost'+(DEV?'-dev':'');
 const own=url=>url.startsWith(SCOPE)&&(DEV||!url.startsWith(NESTED));
 const INDEX=new URL('index.html',SCOPE).href;
 const ACTIVE_MARKER=new URL('.farbtupf-active-cache',SCOPE).href;
@@ -258,14 +258,14 @@ const HASHES = {
   './assets/interface/letter-paper.webp':'1890da11074d1871',
   './js/core/channel.js':'8c2e86dabf28876e',
   './js/core/player.js':'fb4cf61731c85a5d',
-  './js/friends/released.js':'8a883aeeaa3635e7',
+  './js/friends/released.js':'fe524ff3395a6404',
   './js/friends/review-repository.js':'19890051cb8274f4',
   './js/ui/review-connection.js':'14224abb23c44634',
   './js/core/updates.js':'10f05398c7b077e1',
   './css/players.css':'60d41663bbb3afef',
   './css/typography.css':'63d3e2aec684ee76',
   './js/friends/puzzle-rounds.js':'d3df987d36adec20',
-  './js/friends/puzzle-implementation.js':'c285d03b891abc7a',
+  './js/friends/puzzle-implementation.js':'05e3b20e50f84702',
   './js/friends/puzzle-catalogue.js':'f012a6081877e901',
   './js/friends/puzzle-levels.js':'37d0abcb9ba05239',
   './js/friends/kindergarten.js':'a93c040ae5b2df90',
@@ -275,8 +275,8 @@ const HASHES = {
   './js/screens/puzzle-review.js':'efa127b3597b3a8c',
   './js/screens/puzzle-gallery.js':'6d85d1b5e43ae520',
   './css/puzzle-review.css':'68a5400809e91605',
-  './js/screens/puzzle.js':'56fc4db88db3423a',
-  './css/puzzle-rounds.css':'0286638b9c423c7a',
+  './js/screens/puzzle.js':'8dbbf2ab3d0c9e4a',
+  './css/puzzle-rounds.css':'cb18bcb39b1cd57b',
   './assets/waldatelier/puzzle-vocabulary.webp':'f60a27e0c270e405',
   './assets/waldatelier/puzzle-flowers.webp':'78baf1dcf9409af9',
   './js/friends/puzzles.js':'4a65e67c6be044bb',
@@ -435,7 +435,7 @@ const HASHES = {
   './assets/waldatelier/discovery.webp':'41b72e4e03b70976',
   './assets/waldatelier/people.webp':'f718a68c558c538d',
   './assets/waldatelier/alphabet.webp':'0d6613bbf5c54cbc',
-  './js/core/util.js':'4160b27c194752c0',
+  './js/core/util.js':'8231680cbc3af240',
   './js/core/store.js':'3b34e0a8b53de9e6',
   './js/core/sound.js':'9285b43ed456a155',
   './js/learn/glyphs.js':'ab725f1136abe9b5',

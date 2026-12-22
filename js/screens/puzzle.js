@@ -250,9 +250,8 @@
       home();walking=false;answerArea.classList.remove('walking');
     }
     for(const d of ['u','l','r','d'])arrows.append(button(names[d][0].toUpperCase()+names[d].slice(1),()=>{if(locked||walking||plan.length>=SLOTS)return;plan.push(d);edit();},'puzzle-arrow',icon(d)));
-    const undo=button('Letzten Pfeil wegnehmen',()=>{if(locked||walking||!plan.length)return;plan.pop();edit();},'puzzle-memory-button puzzle-plan-undo',FK.icons.element('undo'));
     const start=button('Los!',go,'puzzle-plan-go','Los!');
-    scene.append(board,strip);answerArea.append(arrows,h('div',{class:'puzzle-plan-actions'},undo,start));drawBoard();drawPlan();
+    scene.append(board,strip);answerArea.append(h('div',{class:'puzzle-plan-actions'},arrows,start));drawBoard();drawPlan();
   }
   function renderSyllable(q) {
     scene.append(picture(q.picture),h('p',{class:'puzzle-read-text',text:FK.text.word(q.word)}));numeric();

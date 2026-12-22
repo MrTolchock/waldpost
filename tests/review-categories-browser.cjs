@@ -15,7 +15,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
   const shot=async name=>{await page.waitForTimeout(150);await page.screenshot({path:shots+'/'+name+'.png'});};
   const top=sel=>root.locator(sel).evaluate(e=>e.scrollIntoView({block:'start'}));
   assert.equal(await root.locator('.review-puzzle').count(),19);assert.deepEqual(await root.locator('.review-category').evaluateAll(n=>n.map(e=>e.dataset.category)),['zahlen','formen','laute','lesen','merken']);await plain('overview');
-  const seen=await root.locator('.review-puzzle').evaluateAll(n=>n.map(e=>e.dataset.puzzle));assert.equal(new Set(seen).size,20,'every Rätsel stands in exactly one category');
+  const seen=await root.locator('.review-puzzle').evaluateAll(n=>n.map(e=>e.dataset.puzzle));assert.equal(new Set(seen).size,19,'every Rätsel stands in exactly one category');
   for(const [device,width,height]of [['tablet',1080,810],['phone',390,844],['phone320',320,640]]){
    await page.setViewportSize({width,height});await fits(device+' overview');await top('.review-categories');await shot('overview-'+device);
    for(const name of ['Zahlen','Merken']){await root.locator('.review-categories').getByRole('button',{name,exact:true}).click();assert.equal(await root.locator('.review-category').count(),1);assert.notEqual(await root.locator('.review-categories [aria-pressed=true]').evaluate(e=>getComputedStyle(e).backgroundColor),await root.locator('.review-categories [aria-pressed=false]').first().evaluate(e=>getComputedStyle(e).backgroundColor),'the chosen category is visible');await plain(name);await fits(device+' '+name);if(name[0]==='Z'){await top('.review-categories');await shot('zahlen-'+device);}}
