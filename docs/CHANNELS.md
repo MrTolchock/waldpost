@@ -27,7 +27,7 @@ Below the cards the screen shows the installed and published versions of both co
 
 ## Working on the development version
 
-1. Make changes on `dev` (or a feature branch merged into `dev`), bump the development build number with `node tools/dev-version.cjs patch` (10.1.3 → 10.1.4) and push. The number is part of the offline cache name: without a bump, installed development copies keep the previous build. `tests/dev-version.test.cjs` checks that `sw.js` matches and that the development build continues the children's version (10.1.x for 10.1). When the checks (**Puzzle contract**) pass, the **Publish site** workflow republishes `…/dev/`; the children's version stays as it is. Its installed app picks up the new development copy through the normal update check while in development mode.
+1. Make changes on `dev` (or a feature branch merged into `dev`), bump the development build number with `node tools/dev-version.cjs patch` (10.1.3 → 10.1.4) and push. The number is part of the offline cache name: without a bump, installed development copies keep the previous build. The command also writes the file hashes in `sw.js`: installed copies download only files whose hash changed and go on with an interrupted download. After any later change to an offline file run `node tools/dev-version.cjs hashes`. `tests/dev-version.test.cjs` checks that `sw.js` matches and that the development build continues the children's version (10.1.x for 10.1). When the checks (**Puzzle contract**) pass, the **Publish site** workflow republishes `…/dev/`; the children's version stays as it is. Its installed app picks up the new development copy through the normal update check while in development mode.
 2. Review the changed Rätsel in the development version (Rätsel-Prüfung). Approvals go to the `puzzle-review-data` branch as before.
 
 ## Releasing to the children
@@ -36,7 +36,7 @@ Release only when every Rätsel is approved in the development version.
 
 1. `git fetch origin puzzle-review-data dev main`, check out `dev`.
 2. `node tools/dev-version.cjs release`: the children's version goes to the next minor version and the development build starts again from it (main 10.1 → 10.2, dev 10.1.7 → 10.2.0); the cache identifier in `sw.js` changes with it. The release commit names the build it came from ("Release 10.2 = Entwicklung 10.1.7").
-3. `node tools/release-manifest.cjs` — asks the real app which Rätsel the published approvals release and writes `js/friends/released.js`. It stops when a Rätsel is not approved (`--allow-unapproved` releases without it).
+3. `node tools/release-manifest.cjs` — asks the real app which Rätsel the published approvals release and writes `js/friends/released.js`. It stops when a Rätsel is not approved (`--allow-unapproved` releases without it). Then `node tools/dev-version.cjs hashes`, because the file is part of the offline copy.
 4. Run the checks in [Development](DEVELOPMENT.md), including `tests/release-channel.test.cjs` (every released Rätsel matches its current revision) and `tests/release-channel-browser.cjs`.
 5. Commit on `dev`, then fast-forward `main` to it and push both. The workflow publishes both copies; the children's app updates at its next idle update check, keeping save and play log.
 

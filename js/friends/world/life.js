@@ -106,13 +106,13 @@ export function createLife({scene, canvasTex, groundY, walkable, terrain, random
   const nearWet = (x, z) => { const s0 = terrain.site(x, z); return (s0.sd - s0.sw / 2 < 2.5 && s0.sd - s0.sw / 2 > .4) || (s0.still === s0.still && s0.h - s0.still > .05 && s0.h - s0.still < .5); };
 
   /* ---------- sunbeams through the trees, wherever Fuchs walks in the wood ---------- */
-  const BEAMS = 6, beamPos = new Float32Array(BEAMS * 18), beamUv = new Float32Array(BEAMS * 12), quad = [[-.5, -.5, 0, 0], [.5, -.5, 1, 0], [.5, .5, 1, 1], [-.5, -.5, 0, 0], [.5, .5, 1, 1], [-.5, .5, 0, 1]];
+  const BEAMS = 9, beamPos = new Float32Array(BEAMS * 18), beamUv = new Float32Array(BEAMS * 12), quad = [[-.5, -.5, 0, 0], [.5, -.5, 1, 0], [.5, .5, 1, 1], [-.5, -.5, 0, 0], [.5, .5, 1, 1], [-.5, .5, 0, 1]];
   for (let b = 0; b < BEAMS; b++) quad.forEach((q, i) => { beamUv[b * 12 + i * 2] = q[2]; beamUv[b * 12 + i * 2 + 1] = q[3]; });
   const beams = shaftMat ? new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(beamPos, 3)).setAttribute('uv', new THREE.BufferAttribute(beamUv, 2)), shaftMat) : null;
   if (beams) { beams.name = 'sunbeams'; beams.frustumCulled = false; beams.renderOrder = 4; scene.add(beams); }
   let beamCell = null; const bm = {}, hash = (i, j) => { const v = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return v - Math.floor(v); }, turn = new THREE.Matrix4(), v3 = new THREE.Vector3();
   function placeBeams(pos) { const C = 15, ci = Math.round(pos.x / C), cj = Math.round(pos.z / C), key = ci + ',' + cj; if (key === beamCell) return; beamCell = key;
-    const found = []; for (let i = ci - 2; i <= ci + 2; i++) for (let j = cj - 2; j <= cj + 2; j++) { if (hash(i, j) > .5) continue; const x = (i + hash(j, i) - .5) * C, z = (j + hash(i + 7, j) - .5) * C; if (Math.hypot(x, z + 12) < 34) continue;   // the den has its own
+    const found = []; for (let i = ci - 2; i <= ci + 2; i++) for (let j = cj - 2; j <= cj + 2; j++) { if (hash(i, j) > .66) continue; const x = (i + hash(j, i) - .5) * C, z = (j + hash(i + 7, j) - .5) * C; if (Math.hypot(x, z + 12) < 34) continue;   // the den has its own
       const b = terrain.biome(x, z, bm); if (b.meadow > .3 || b.swamp > .3 || b.rock > .3) continue; found.push([x, z, 2.2 + hash(i, j + 3) * 2.2, Math.hypot(x - pos.x, z - pos.z)]); }
     found.sort((a, b) => a[3] - b[3]);
     for (let b = 0; b < BEAMS; b++) { const f = found[b]; if (!f) { beamPos.fill(0, b * 18, b * 18 + 18); continue; }

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Forest preview</title>
+<style>html,body{margin:0;height:100%;background:#2a180b;overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none}</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+/* Development page: the explorable forest by itself (no den, letters or Rätsel). Tap to walk, arrow keys steer.
+   #x,z puts Fuchs somewhere; ?t=0…1 is the time of day; ?still=1 leaves the stepping to a test:
+   preview.step(seconds, {draw}) advances the forest in 1/60 s steps and draws the last one. */
+window.FK=window.FK||{reduced:false};
+const {THREE}=await import('../js/scene/materials.js'),{castReady}=await import('../js/friends/characters3d.js'),{createForest}=await import('../js/friends/forest3d.js'),{createWeather}=await import('../js/friends/weather.js');
+await castReady;
+const q=new URLSearchParams(location.search),canvas=document.getElementById('c'),renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'low-power',preserveDrawingBuffer:q.has('still')});
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.setClearColor(0,0);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.setPixelRatio(q.has('still')?1:Math.min(devicePixelRatio,1.5));
+const weather=createWeather(),none=()=>{},forest=createForest({renderer,software:false,onPosition:none,onAction:none,onMove:none,onNear:none,weather}),keys=new Set(),stick={x:0,z:0};
+function size(){renderer.setSize(innerWidth,innerHeight,false);forest.resize(innerWidth,innerHeight);}
+forest.timeOfDay(+(q.get('t')??.4),true);const at=location.hash.slice(1).split(',').map(Number);
+while(forest.build(50))await new Promise(r=>setTimeout(r));forest.enter(at.length===2?{x:at[0],z:at[1]}:null);size();addEventListener('resize',size);
+canvas.addEventListener('pointerup',e=>forest.pick(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2));
+addEventListener('keydown',e=>keys.add(e.key));addEventListener('keyup',e=>keys.delete(e.key));
+let time=0;const tick=dt=>{time+=dt;weather.step(dt);forest.update(dt,time,{keys,stick});},draw=()=>renderer.render(forest.scene,forest.camera);
+window.preview={THREE,forest,renderer,keys,stick,weather,draw,get time(){return time;},step(s,{fps=60}={}){for(let i=0,n=Math.round(s*fps);i<n;i++)tick(1/fps);draw();}};
+if(!q.has('still')){let last=performance.now();renderer.setAnimationLoop(now=>{const dt=Math.min(.1,(now-last)/1000);last=now;tick(dt);draw();});}
+window.ready=true;
+</script></body></html>

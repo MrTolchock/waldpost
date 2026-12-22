@@ -1,0 +1,37 @@
+/* What Fuchs does in the forest when something is tapped (tests/forest-preview.html, stepped at 30 fps): he picks a
+   mushroom into his backpack, eats berries, sits at the fire until he is sent on, refuses the toadstool, puts on hat
+   and mittens on the snow and takes them off below it, and visits the badger's den and comes out again (a letter's
+   route leads him out at once), Biber's lodge with a dive, wears his raincoat while it rains, and the hollow of the Eule's tree; he gives
+   the hedgehog his mushroom. */
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright'),assert=require('node:assert/strict');
+const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
+(async()=>{
+ const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ try{
+  const page=await browser.newPage({viewport:{width:640,height:480}}),errors=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(180000);
+  await page.goto(base+'/tests/forest-preview.html?still=1');await page.waitForFunction(()=>window.ready);
+  const s=await page.evaluate(()=>{
+   const {THREE,forest:F,keys,stick}=preview,W=F.world,wonder=k=>W.layout.WONDERS.find(w=>w.kind===k),out={};let t=1;
+   const step=(s,until)=>{for(let i=0;i<s*30;i++){F.update(1/30,t+=1/30,{keys,stick});if(until?.())return true;}return false;};
+   const tap=(x,z,up)=>{const v=new THREE.Vector3(x,W.groundY(x,z)+up,z).project(F.camera);F.pick(v.x,v.y);},at=(x,z)=>{F.teleport(x,z);step(.3);};
+   const m=F.finds.find(p=>Math.hypot(p.x-8.4,p.z+4.7)<1);at(m.x+3,m.z+2.4);tap(m.x,m.z,.15);out.picks=step(6,()=>F.fox.doing==='pick');out.stored=step(4,()=>F.fox.mushrooms===1);out.gone=F.finds.find(p=>p.x===m.x&&p.z===m.z).gone;
+   const b=wonder('berries');at(b.x+3.5,b.z+2.5);tap(b.x,b.z,.7);out.eats=step(6,()=>F.fox.doing==='munch');out.done=step(7,()=>!F.fox.doing);
+   const [fx,fz]=wonder('picnic').fire;at(fx+4,fz+3);tap(fx,fz,.3);out.warms=step(7,()=>F.fox.doing==='warm');step(12);out.stays=F.fox.doing==='warm';F.walkTo(fx+5,fz+4);step(1);out.leaves=F.fox.doing!=='warm';
+   const r=wonder('ring');at(r.x,r.z+4);tap(r.x+Math.cos(1)*1.35,r.z+Math.sin(1)*1.35,.15);out.refuses=step(6,()=>F.fox.doing==='no');out.stillOne=F.fox.mushrooms===1;
+   at(62,-84);out.bare=!F.fox.hat;F.walkTo(79,-93);out.dresses=step(8,()=>F.fox.doing==='dress');step(4);out.hat=F.fox.hat;F.walkTo(62,-84);out.undressed=step(20,()=>!F.fox.hat);
+   const [sx,sz,yaw]=W.layout.SETT,hx=sx+Math.sin(yaw)*2.5,hz=sz+Math.cos(yaw)*2.5,enter=()=>{at(-50.5,-50.5);tap(hx,hz,.3);return step(8,()=>F.fox.inside);};
+   out.enters=enter();step(3);keys.add('ArrowRight');step(1.5);keys.clear();const p=F.fox.place;out.walksInside=Math.hypot(p.x-sx,p.z-sz)<3.4;out.placeOutside=Math.hypot(F.position.x-hx,F.position.z-hz)<2.5&&W.walkable(F.position.x,F.position.z);
+   const door=F.scene.getObjectByName('sett room').position,v=new THREE.Vector3(door.x+Math.cos(2.3)*3.1,door.y+.6,door.z-Math.sin(2.3)*2.35).project(F.camera);F.pick(v.x,v.y);out.comesOut=step(8,()=>!F.fox.inside);
+   out.entersAgain=enter();F.route('beaver');out.letterLeadsOut=!F.fox.inside&&!!F.destination;
+   const exit=()=>{const d=F.secret.doorAt.clone().project(F.camera);F.pick(d.x,d.y);};
+   at(36,-7.5);tap(36.98,-16.5,.5);out.dives=step(14,()=>F.fox.inside&&F.fox.where==='lodge');step(.3);const wet=F.fox.place;out.upThroughTheHole=!!F.secret.pool&&Math.hypot(wet.x-F.secret.pool.x,wet.z-F.secret.pool.z)<1.3;step(5);exit();out.divesOut=step(10,()=>!F.fox.inside);out.shakesAshore=F.fox.where==='lodge'&&step(5,()=>!F.fox.where)&&F.position.z>-11&&W.walkable(F.position.x,F.position.z);
+   const sky=preview.weather,wait=(s,until)=>{for(let i=0;i<s;i++){sky.step(1);if(step(1,until))return true;}return false;};at(12,-1);out.dryNoCoat=!F.fox.raincoat;sky.force(true);out.coatOn=wait(8,()=>F.fox.raincoat);step(4);out.coatFits=!!F.scene.getObjectByName('rain hat')?.visible;sky.force(false);out.coatOff=wait(30,()=>!F.fox.raincoat)&&step(4,()=>!F.scene.getObjectByName('rain hat').visible);
+   at(87.5,-3.6);tap(88.3,-6.05,2.6);out.upTheTree=step(14,()=>F.fox.inside&&F.fox.where==='hollow');step(2.5);out.highUp=F.fox.place.y>12&&F.scene.fog.far>150;exit();out.downAgain=step(8,()=>!F.fox.where);
+   const h=W.layout.NEIGHBOURS.hedgehog;at(51.2,45.6);step(3);out.before=F.fox.mushrooms===1;tap(h.at[0],h.at[1],.4);out.gives=step(8,()=>F.fox.doing==='give');out.given=step(4,()=>!F.fox.doing)&&F.fox.mushrooms===0;tap(h.at[0],h.at[1],.4);step(2);out.nothingLeft=F.fox.doing!=='give';
+   const n=F.finds.find(q=>!q.gone);at(n.x+1.6,n.z+1.6);tap(n.x,n.z,.15);out.packed=step(8,()=>F.fox.mushrooms===1);
+   F.enter({x:2,z:-2});out.emptied=F.fox.mushrooms===0;out.regrown=!F.finds.some(q=>q.gone);
+   return out;});
+  console.log(JSON.stringify(s));for(const [k,v]of Object.entries(s))assert.equal(v,true,k);assert.deepEqual(errors,[]);
+  console.log('PASS mushrooms, berries, fire, toadstool, hat and mittens, the badger\'s den, the dive into the lodge, the raincoat, the hollow tree and a mushroom for a friend');
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exit(1);});

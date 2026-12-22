@@ -50,10 +50,18 @@ const FOLIAGE = ['#include <normal_fragment_begin>', 'float faceDirection = 1.0;
 // (interleaved gradient noise), which costs no blending or sorting. Anything right at the lens clears too.
 // `foxView` is Fuchs' position in view space.
 export const foxView = {value: new THREE.Vector3(0, 0, -16)};
-/** Where grass and flowers bend aside: up to four [x, z, radius, strength] (Fuchs and the friends nearest him). */
-export const bendAt = {value: [0, 1, 2, 3].map(() => new THREE.Vector4(1e4, 1e4, 1, 0))};
+/** Where grass and flowers bend aside: eight [x, z, radius, strength]: Fuchs and the friends nearest him (0–3), and the
+    last places Fuchs walked through (4–7), where the grass is still getting up again. */
+export const BENDS = 8;
+export const bendAt = {value: Array.from({length: BENDS}, () => 0).map(() => new THREE.Vector4(1e4, 1e4, 1, 0))};
 /** The wind in the plants and leaves: [time, strength 0…1] (forest3d.js: slow gusts, more in rain and up high). */
 export const windAt = {value: new THREE.Vector2(0, 0)};
+/** The shade of the leaves above, moving with the wind: [offset x, offset z, strength 0…1, 1 / size] (forest3d.js). */
+export const dappleAt = {value: new THREE.Vector4(0, 0, 0, .055)};
+/** On the water: rings that run out where someone steps in [x, z, age (s), strength], and the stones in it that the
+    water breaks against [x, z, radius, 1] (world/water-life.js). */
+export const ringsAt = {value: Array.from({length: 6}, () => new THREE.Vector4(0, 0, 9, 0))};
+export const stonesAt = {value: Array.from({length: 8}, () => new THREE.Vector4(1e4, 1e4, 0, 0))};
 // The top of each plant card (its height within the atlas cell) leans away from whoever stands in it and dips a little.
 const BEND = `#include <begin_vertex>
 #ifdef USE_MAP
@@ -63,11 +71,12 @@ const BEND = `#include <begin_vertex>
 #else
   vec3 ffW = (modelMatrix * vec4(transformed, 1.)).xyz;
 #endif
+  ffDw = ffW.xz;
   float ffK = fract(MAP_UV.y * 4.); ffK *= ffK;
   // the wind: a slow sway that travels across the ground in waves, and a quicker flutter on top
   float ffPh = ffWind.x * 1.6 + ffW.x * .32 + ffW.z * .24, ffAmp = ffWind.y * (.05 + .04 * sin(ffWind.x * .37 + ffW.x * .06 + ffW.z * .05));
   transformed.x += (sin(ffPh) * .8 + sin(ffPh * 2.7 + ffW.z) * .2) * ffAmp * ffK; transformed.z += cos(ffPh * .8 + ffW.x * .5) * ffAmp * .45 * ffK;
-  for (int i = 0; i < 4; i++) { vec4 b = ffBend[i]; vec2 d = ffW.xz - b.xy; float l = length(d), p = b.w * (1. - smoothstep(b.z * .3, b.z, l)) * ffK;
+  for (int i = 0; i < 8; i++) { vec4 b = ffBend[i]; vec2 d = ffW.xz - b.xy; float l = length(d), p = b.w * (1. - smoothstep(b.z * .3, b.z, l)) * ffK;
     if (l > .001) { transformed.xz += d / l * p * .32; transformed.y -= p * .16; } } }
 #endif`;
 const NEAR_COMMON = '#include <common>\nuniform vec3 ffFox;\nfloat ffNoise(vec2 p){return fract(52.9829189*fract(dot(floor(p),vec2(.06711056,.00583715))));}';
@@ -87,13 +96,19 @@ const ROCK_COLOUR = `#include <color_fragment>
 const ROCK_NORMAL = `#include <normal_fragment_maps>
  if (ffRk > .01) { vec3 ffSx = normalize(dFdx(-vViewPosition)), ffSy = normalize(dFdy(-vViewPosition)), ffR1 = cross(ffSy, normal), ffR2 = cross(normal, ffSx); float ffDet = dot(ffSx, ffR1);
   normal = normalize(abs(ffDet) * normal - sign(ffDet) * (dFdx(ffRh) * ffR1 + dFdy(ffRh) * ffR2) * 4. * ffRk); }`;
-export function patch(material, {foliage = false, near = false, rock = null}, key) {
+// Sunlight falling through the leaves: soft patches of warm light and cool shade that wander with the wind. On the ground
+// one look into the noise picture per pixel; on plants one per vertex.
+const DAPPLE = 'vec3 ffDapple(sampler2D t, vec4 d, vec2 p){ float n = texture2D(t, (p + d.xy) * d.w).r * .62 + texture2D(t, (p - d.yx * 1.7) * d.w * 2.3 + .37).r * .38; return mix(vec3(1.), mix(vec3(.74, .8, .9), vec3(1.17, 1.11, .93), smoothstep(.4, .6, n)), d.z); }';
+export function patch(material, {foliage = false, near = false, rock = null, dapple = null}, key) {
   material.onBeforeCompile = sh => {
     sh.uniforms.ffShadowReach = shadowReach;
     if (rock) { sh.uniforms.ffRock = {value: rock}; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float rk;\nvarying float ffRk;\nvarying vec3 ffRw, ffRn;').replace('#include <begin_vertex>', ROCK_VERT);
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D ffRock;\nvarying float ffRk;\nvarying vec3 ffRw, ffRn;').replace('#include <color_fragment>', ROCK_COLOUR).replace('#include <normal_fragment_maps>', ROCK_NORMAL); }
+    if (dapple) { sh.uniforms.ffShade = {value: dapple}; sh.uniforms.ffSun = dappleAt;
+      if (rock) sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D ffShade;\nuniform vec4 ffSun;\n' + DAPPLE).replace('#include <opaque_fragment>', 'outgoingLight *= ffDapple(ffShade, ffSun, ffRw.xz);\n#include <opaque_fragment>');
+      else { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform sampler2D ffShade;\nuniform vec4 ffSun;\nvarying vec3 ffLeaf;\n' + DAPPLE).replace('#include <fog_vertex>', '#include <fog_vertex>\n#ifdef USE_MAP\n ffLeaf = ffDapple(ffShade, ffSun, ffDw);\n#else\n ffLeaf = vec3(1.);\n#endif'); sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 ffLeaf;').replace('#include <opaque_fragment>', 'outgoingLight *= ffLeaf;\n#include <opaque_fragment>'); } }
     if (near) { sh.uniforms.ffFox = foxView; sh.fragmentShader = sh.fragmentShader.replace('#include <common>', NEAR_COMMON).replace('#include <clipping_planes_fragment>', NEAR_CLIP); }
-    if (foliage) { sh.fragmentShader = sh.fragmentShader.replace(...FOLIAGE); sh.uniforms.ffBend = bendAt; sh.uniforms.ffWind = windAt; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform vec4 ffBend[4];\nuniform vec2 ffWind;').replace('#include <begin_vertex>', BEND); }
+    if (foliage) { sh.fragmentShader = sh.fragmentShader.replace(...FOLIAGE); sh.uniforms.ffBend = bendAt; sh.uniforms.ffWind = windAt; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvec2 ffDw = vec2(0.);\nuniform vec4 ffBend[8];\nuniform vec2 ffWind;').replace('#include <begin_vertex>', BEND); }
   };
   material.customProgramCacheKey = () => key;
   return material;
@@ -175,8 +190,8 @@ export function createLook({software = false, big = false} = {}) {
     // Materials: one per surface kind, shared by every tile.
     () => {
       const shadows = !software;
-      M.ground = patch(new THREE.MeshLambertMaterial({vertexColors: true, map: T.grain}), {rock: T.rock}, 'wb-ground');
-      M.plants = patch(new THREE.MeshLambertMaterial({map: T.plants, alphaTest: .5, side: THREE.DoubleSide, vertexColors: true}), {foliage: true}, 'wb-plants');
+      M.ground = patch(new THREE.MeshLambertMaterial({vertexColors: true, map: T.grain}), {rock: T.rock, dapple: T.noise}, 'wb-ground');
+      M.plants = patch(new THREE.MeshLambertMaterial({map: T.plants, alphaTest: .5, side: THREE.DoubleSide, vertexColors: true}), {foliage: true, dapple: T.noise}, 'wb-plants');
       M.rock = patch(new THREE.MeshLambertMaterial({vertexColors: true, map: T.grain}), {rock: T.rock}, 'wb-rock');
       if (T.decals) M.decals = reach(new THREE.MeshLambertMaterial({map: T.decals, vertexColors: true, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2}));
       M.soft = patch(new THREE.MeshLambertMaterial({vertexColors: true, map: T.grain}), {near: true}, 'wb-soft');   // coloured things tall enough to hide Fuchs: they turn translucent like the trees

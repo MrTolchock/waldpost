@@ -1,0 +1,114 @@
+/* The secret places Fuchs can visit: Dachs' sett (big/sett-room.js), Biber's lodge (big/lodge-room.js) by a dive into
+   the pond, and the hollow of the Eule's tree (big/lookout.js), from which he looks out over the wood. He goes
+   in, the picture goes dark for a moment, and he comes out in the room, where he walks about on its own small floor;
+   a tap on the way out (or walking into it) brings him back. For the rest of the forest he stands in front of the
+   place all the while, so friends, tiles, letters and the saved place need to know nothing of it. */
+import {THREE} from '../../scene/materials.js';
+import {SETT, TREES} from './big/layout.js';
+import {createSettRoom} from './big/sett-room.js';
+import {createLodgeRoom} from './big/lodge-room.js';
+import {createLookout} from './big/lookout.js';
+import {createSpray} from './spray.js';
+
+const IN = .95, OUT = .75, SPEED = 2.3, ease = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u);
+const ahead = f => ({x: SETT[0] + Math.sin(SETT[2]) * f, z: SETT[1] + Math.cos(SETT[2]) * f});
+
+/* The lookout stands a little west of the tree and higher than it is, where the view is widest: nobody can tell.
+   hole: where he goes in; stand: where he stops in front of it; yaw: how he faces when he is out again; up: how high
+   above the ground the hole is to the finger; dive: where he leaps into the pond from there; climb: how far he climbs. */
+function places(groundY) {
+  const oak = TREES.find(t => t[3]?.kind === 'hollow'), lodge = {x: 37, z: -17.75};
+  return {
+    sett: {hole: ahead(2.5), stand: ahead(3.55), yaw: SETT[2], up: .3, size: .85, make: () => createSettRoom({x: SETT[0], z: SETT[1]})},
+    lodge: {hole: {x: 36.98, z: -16.5}, stand: {x: 37.3, z: -10.1}, yaw: 0, up: .5, size: 1.7, dive: {x: 38.75, z: -13.1}, make: () => createLodgeRoom(lodge)},
+    hollow: {hole: {x: oak[0] + .1, z: oak[1] + 1.35}, stand: {x: oak[0] + .1, z: oak[1] + 1.95}, yaw: 0, up: 2.6, size: .8, climb: 1.5, make: () => createLookout({x: oak[0] - 17, z: oak[1] - 6, y: groundY(oak[0], oak[1]) + 17.5})},
+  };
+}
+
+/* Into Biber's lodge he dives, as beavers do: a run-up, a leap, under water to the lodge, up through the hole in the floor and a good shake; the same way back. */
+const RUN = .38, LEAP = .78, UNDER = 1.15, RISE = .6, SHAKE = 1.55;
+
+export function createVisits({scene, camera, groundY, onIn, onOut, water = 0, cue = () => {}}) {
+  const all = places(groundY), floor = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+  const veil = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({color: '#0d0805', transparent: true, opacity: 0, depthTest: false, depthWrite: false, fog: false, toneMapped: false}));
+  veil.name = 'veil'; veil.position.z = -.9; veil.renderOrder = 40; veil.frustumCulled = false; veil.visible = false; camera.add(veil);
+  const spray = createSpray(scene); let arrive = -1, wetT = 0;
+  let kind = 'sett', place = all.sett, room = null, phase = null, t = 0, dark = 0, from = null, goal = null, speed = 0; const at = {x: 0, z: 0, yaw: 0};
+  function build(k) { const p = all[k]; if (!p.room) { p.room = p.make(); scene.add(p.room.group); } return p.room; }
+  const inside = () => phase === 'room' || phase === 'out';
+  /** From a to b in an arc, `h` high; u 0…1. */
+  const arc = (a, b, u, h) => ({x: a.x + (b.x - a.x) * u, z: a.z + (b.z - a.z) * u, y: a.y + (b.y - a.y) * u + Math.sin(u * Math.PI) * h});
+  const splash = (p, n, big = 1) => { spray.burst(p.x, p.y, p.z, n, {out: 1.7 * big, up: 4 * big, wide: .35, floor: p.y - .05, drop: .17}); spray.ring(p.x, p.y + .03, p.z, 1.7 * big, 1.5); spray.ring(p.x, p.y + .03, p.z, .9 * big, 1.1); cue('splash'); };
+  /** Drops fly off him while he shakes; u 0…1. */
+  const fling = (dt, u, x, y, z) => { wetT += dt; if (u > .12 && u < .75 && wetT > .035) { wetT = 0; spray.burst(x, y + .45 + .35 * Math.random(), z, 4, {out: 2.3, up: 1.5, wide: .28, floor: y + .05, drop: .08}); } };
+  /** The dive from the bank, and the climb back out onto it. */
+  function dip(dt, reduced) {
+    const {stand, hole, dive} = place, bank = {x: stand.x, z: stand.z, y: groundY(stand.x, stand.z)}, sea = {...dive, y: water}, there = Math.atan2(dive.x - bank.x, dive.z - bank.z), was = t; t += dt; const over = (at, f) => { if (was < at && t >= at) f(); };
+    if (phase === 'dive') { if (reduced && t < RUN + LEAP) t = RUN + LEAP + .3; turn(there, dt * 10); const end = RUN + LEAP; dark = ease((t - end - UNDER + .6) / .5); over(end - .07, () => splash(sea, 60)); for (const [d, k] of [[.35, .3], [.65, .6], [.95, .85]]) if (!reduced) over(end + d, () => { const x = sea.x + (hole.x - sea.x) * k, z = sea.z + (hole.z + .6 - sea.z) * k; spray.ring(x, water + .03, z, .55, .9); spray.burst(x, water, z, 4, {out: .4, up: .9, wide: .16, floor: water - .05, drop: .06}); });
+      if (t >= end + UNDER) { phase = 'room'; onIn?.(kind); room.group.visible = true; at.x = room.pool.x; at.z = room.pool.z; at.yaw = Math.atan2(room.mouth.x - at.x, room.mouth.z - at.z); goal = null; dark = 1; arrive = reduced ? RISE + SHAKE : 0; return null; }
+      if (t < RUN) return {...bank, floor: bank.y, yaw: at.yaw, moving: false, speed: 0, state: {action: 'trick', trick: 'divein', u: .25 * t / RUN}};
+      if (t < end) { const u = (t - RUN) / LEAP, p = arc(bank, {...sea, y: water - .9}, u, 1.25); return {...p, floor: Math.min(p.y, u < .3 ? bank.y : water), yaw: at.yaw, moving: false, speed: 0, state: {action: 'trick', trick: 'divein', u: .25 + .75 * u}}; }
+      const k = ease((t - end) / UNDER); return {x: sea.x + (hole.x - sea.x) * k, z: sea.z + (hole.z + .6 - sea.z) * k, y: water - 3, floor: water, yaw: at.yaw, moving: false, speed: 0, state: {}}; }
+    // 'ashore'
+    if (reduced || t >= RISE + SHAKE + .15) { end(); return null; }
+    over(.03, () => splash(sea, 40, .85)); if (t < RISE) { at.yaw = there + Math.PI; const p = arc({...sea, y: water - .9}, bank, ease(t / RISE), 1.0); return {...p, floor: Math.min(p.y, bank.y), yaw: at.yaw, moving: false, speed: 0, state: {action: 'trick', trick: 'surface', u: t / RISE}}; }
+    turn(.35, dt * 7); const u = Math.min(1, (t - RISE) / SHAKE); fling(dt, u, bank.x, bank.y, bank.z); return {...bank, yaw: at.yaw, moving: false, speed: 0, state: {action: 'trick', trick: 'shake', u}};
+  }
+  /** Up through the hole in the lodge's floor and a shake; null once he is dry. */
+  function emerge(dt, time, reduced, dusk) {
+    const was = arrive; arrive += dt; const y = room.y, m = room.mouth, pool = {x: room.pool.x, z: room.pool.z, y: y - 1.5}, edge = {x: m.x, z: m.z, y}; room.update(dt, time, at, reduced, dusk);
+    if (was <= .05 && arrive > .05) { splash({x: pool.x, y: y + .08, z: pool.z}, 20, .55); room.splash(); }
+    if (arrive < RISE) { const p = arc(pool, edge, ease(arrive / RISE), .95); at.x = p.x; at.z = p.z; return {...p, floor: Math.min(p.y, y), yaw: at.yaw, moving: false, speed: 0, state: {action: 'trick', trick: 'surface', u: arrive / RISE}}; }
+    at.x = m.x; at.z = m.z; const u = (arrive - RISE) / SHAKE; room.wet(u > .2 && u < .9); turn(.25, dt * 6); if (u >= 1) { arrive = -1; room.wet(false); goal = free(room.hall.x, room.hall.z); return null; }
+    fling(dt, u, at.x, y, at.z); return {x: at.x, y, z: at.z, yaw: at.yaw, moving: false, speed: 0, state: {action: 'trick', trick: 'shake', u}};
+  }
+  /** The nearest free spot on the floor to (x, z). */
+  function free(x, z) { if (room.inside(x, z)) return {x, z}; const h = room.hall; let best = null, bd = Infinity; for (let r = .15; r < 5; r += .15) { for (let i = 0; i < 20; i++) { const a = i / 20 * Math.PI * 2, u = x + Math.cos(a) * r, w = z + Math.sin(a) * r, d = Math.hypot(u - x, w - z); if (d < bd && room.inside(u, w)) { bd = d; best = {x: u, z: w}; } } if (best) return best; } return {x: h.x, z: h.z}; }
+  /** Straight there, or past the furniture by way of the middle of the room. */
+  function aim(g) { if (!g) return null; for (let k = 1; k < 20; k++) { const u = k / 20; if (!room.inside(at.x + (g.x - at.x) * u, at.z + (g.z - at.z) * u, .4) && Math.hypot(at.x + (g.x - at.x) * u - g.x, at.z + (g.z - at.z) * u - g.z) > .3) return {...room.hall, then: g}; } return g; }
+  function turn(to, k) { const d = Math.atan2(Math.sin(to - at.yaw), Math.cos(to - at.yaw)); at.yaw += d * Math.min(1, k); }
+  function end() { phase = null; arrive = -1; goal = null; speed = 0; if (room) room.group.visible = false; }
+  return {
+    all, spray,
+    build() { for (const k in all) build(k); },
+    get kind() { return kind; }, get open() { return inside() && !!room.open; },
+    get inside() { return inside(); }, /** In the leap, under water or climbing out of the pond. */ get diving() { return phase === 'dive' || phase === 'ashore'; }, get busy() { return !!phase; }, get place() { return room && {x: at.x, y: room.y, z: at.z}; }, get room() { return room; },
+    /** Fuchs stands in front of place `k` at `pos` and goes in. */
+    enter(k, pos, yaw) { if (phase) return; kind = k; place = all[k]; room = build(k); floor.constant = -room.y; phase = place.dive ? 'dive' : 'in'; t = 0; from = {x: pos.x, z: pos.z}; at.yaw = yaw; },
+    /** Out through the tunnel; `now`: at once, without the way (a letter, a teleport). */
+    leave(now = false) { if (!phase) return; if (now) { const was = inside(); end(); dark = 0; veil.visible = false; if (was) onOut(place.stand, place.yaw); return; } if (phase === 'room') { phase = 'out'; t = 0; goal = null; } },
+    /** A tap in the room, as a ray from the camera. */
+    tap(raycaster) { if (phase !== 'room' || arrive >= 0) return null; const d = room.doorAt, m = room.mouth, near = raycaster.ray.distanceToPoint(d) < (room.doorSize || .75), p = raycaster.ray.intersectPlane(floor, new THREE.Vector3()); const to = near ? {x: m.x, z: m.z, out: true} : p ? free(p.x, p.z) : null; goal = aim(to); return to; },
+    get goal() { return goal; },
+    /** Moves Fuchs on; returns where he is and what he does while the visit lasts, else null. */
+    update(dt, time, {dx, dz, reduced, dusk = 0}) {
+      const {hole, stand, climb = 0} = place;
+      if (phase !== 'in' && phase !== 'out') dark = Math.max(0, dark - dt / .55);
+      if (phase === 'dive' || phase === 'ashore') { const v = dip(dt, reduced); veil.material.opacity = dark; veil.visible = dark > .01; veil.scale.set(2 * camera.aspect, 2, 1); if (v) return v; if (!phase) return null; }
+      const last = climb ? IN + .75 : IN;
+      if (phase === 'in') { t += dt; dark = ease((t - last + .55) / .45);
+        if (t >= last) { phase = 'room'; onIn?.(kind); room.group.visible = true; at.x = room.mouth.x; at.z = room.mouth.z; at.yaw = Math.atan2(room.hall.x - at.x, room.hall.z - at.z); goal = free(room.hall.x, room.hall.z); dark = 1; } }
+      else if (phase === 'out') { t += dt; dark = ease((t - .2) / .45); if (t >= OUT) { dark = 1; if (place.dive) { room.group.visible = false; phase = 'ashore'; t = 0; speed = 0; } else end(); onOut(stand, place.yaw); } }
+      veil.material.opacity = dark; veil.visible = dark > .01; veil.scale.set(2 * camera.aspect, 2, 1);
+      if (!phase) return null;
+      if (phase === 'ashore') { t = 0; return dip(0, reduced); }
+      if (phase === 'room' && arrive >= 0) { const v = emerge(dt, time, reduced, dusk); if (v) return v; }
+      if (phase === 'in') { const u = ease(t / (climb ? .4 : IN)), v = climb ? ease((t - .3) / (last - .3)) : 0, x = from.x + (hole.x - from.x) * u, z = from.z + (hole.z - from.z) * u, to = Math.atan2(hole.x - from.x, hole.z - from.z); turn(to, dt * 9); return {x, y: (from.y ?? groundY(from.x, from.z)) + climb * v, z, yaw: at.yaw, moving: false, speed: 1.6, state: {action: 'trick', trick: climb ? 'climb' : 'crawl', u: Math.min(1, t / last)}}; }
+      let vx = 0, vz = 0; const push = Math.hypot(dx, dz);
+      if (phase === 'out' && room.pool) { const u = Math.min(1, t / (OUT * .8)), y = room.y, p = arc({x: at.x, z: at.z, y}, {x: room.pool.x, z: room.pool.z, y: y - 1.5}, u, .8); if (t - dt < OUT * .55 && t >= OUT * .55) { splash({x: room.pool.x, y: y + .08, z: room.pool.z}, 16, .5); room.splash(); } turn(Math.atan2(room.pool.x - at.x, room.pool.z - at.z), dt * 12); room.update(dt, time, at, reduced, dusk); return {...p, floor: Math.min(p.y, y), yaw: at.yaw, moving: false, speed: 0, state: {action: 'trick', trick: 'divein', u: .25 + .75 * u}}; }
+      if (phase === 'out') { const d = room.doorAt; vx = d.x - at.x; vz = d.z - at.z; const l = Math.hypot(vx, vz) || 1; vx /= l; vz /= l; if (l > .1) { at.x += vx * dt * 1.1; at.z += vz * dt * 1.1; } turn(Math.atan2(vx, vz), dt * 10); room.update(dt, time, at, reduced, dusk); return {x: at.x, y: room.y, z: at.z, yaw: at.yaw, moving: false, speed: 1.2, state: {action: 'trick', trick: 'crawl', u: Math.min(1, t / OUT)}}; }
+      if (push > 0) { goal = null; vx = dx / Math.max(1, push) * SPEED; vz = dz / Math.max(1, push) * SPEED; }
+      else if (goal) { const gx = goal.x - at.x, gz = goal.z - at.z, l = Math.hypot(gx, gz); if (l < (goal.then ? .3 : .08)) { const out = goal.out; goal = goal.then || null; if (out) { phase = 'out'; t = 0; } } else { const s = Math.min(SPEED, .5 + l * 2.6); vx = gx / l * s; vz = gz / l * s; } }
+      const want = Math.hypot(vx, vz), step = Math.min(dt, .1);
+      if (want > .05) { const nx = at.x + vx * step, nz = at.z + vz * step, ok = room.inside, toDoor = Math.hypot(nx - room.mouth.x, nz - room.mouth.z);
+        // round the furniture: straight on, along one axis, or a step aside
+        if (ok(nx, nz) || toDoor < .3) { at.x = nx; at.z = nz; } else { const l = want * step, a = Math.atan2(vz, vx); let done = false; for (const s of [.5, -.5, 1, -1, 1.5, -1.5]) { const u = at.x + Math.cos(a + s) * l, w = at.z + Math.sin(a + s) * l; if (ok(u, w)) { at.x = u; at.z = w; done = true; break; } } if (!done) goal = null; }
+        turn(Math.atan2(vx, vz), dt * 11);
+        if (push > 0 && toDoor < .34 && vx * (room.doorAt.x - at.x) + vz * (room.doorAt.z - at.z) > 0) { phase = 'out'; t = 0; } }
+      if (want <= .05 && room.facing != null && !goal) turn(room.facing, dt * 4);   // at the hole of the Eule he turns to the view
+      speed += (want - speed) * Math.min(1, dt * 12); room.update(dt, time, at, reduced, dusk);
+      const b = room.gazeAt, by = Math.atan2(b.x - at.x, b.z - at.z), q = Math.atan2(Math.sin(by - at.yaw), Math.cos(by - at.yaw));
+      return {x: at.x, y: room.y, z: at.z, yaw: at.yaw, moving: speed > .15, speed, state: {lookAt: Math.abs(q) < 1.9 && Math.hypot(b.x - at.x, b.z - at.z) < 2.6 ? {yaw: q, pitch: .18} : null}};
+    },
+  };
+}

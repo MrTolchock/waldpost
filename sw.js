@@ -3,7 +3,7 @@ const SCOPE=self.registration.scope;
 // The development copy lives inside the children's site (…/dev/). Each copy keeps its own cache, and the children's
 // worker leaves everything under dev/ alone: it neither answers those requests nor removes their cached files.
 const NESTED=new URL('dev/',SCOPE).href,DEV=/\/dev\/$/.test(new URL(SCOPE).pathname);
-const CACHE = 'farbtupf-v10.2-d10.2.5-waldpost'+(DEV?'-dev':'');
+const CACHE = 'farbtupf-v10.2-d10.2.13-waldpost'+(DEV?'-dev':'');
 const own=url=>url.startsWith(SCOPE)&&(DEV||!url.startsWith(NESTED));
 const INDEX=new URL('index.html',SCOPE).href;
 const ACTIVE_MARKER=new URL('.farbtupf-active-cache',SCOPE).href;
@@ -129,6 +129,16 @@ const ASSETS = [
   './js/friends/world/fade.js',
   './js/friends/world/life.js',
   './js/friends/world/footprints.js',
+  './js/friends/world/finds.js',
+  './js/friends/world/near-grass.js',
+  './js/friends/world/water-life.js',
+  './js/friends/world/far-blur.js',
+  './js/friends/world/visits.js',
+  './js/friends/world/spray.js',
+  './js/friends/world/big/burrow.js',
+  './js/friends/world/big/sett-room.js',
+  './js/friends/world/big/lodge-room.js',
+  './js/friends/world/big/lookout.js',
   './js/friends/world/shadows.js',
   './js/friends/world/ambience.js',
   './js/friends/world/rain.js',
@@ -167,6 +177,12 @@ const ASSETS = [
   './vendor/meshoptimizer/meshopt_decoder.js',
   './js/friends/forest3d.js',
   './js/friends/characters3d.js',
+  './js/friends/liveliness.js',
+  './js/friends/faces.js',
+  './js/friends/face-data.js',
+  './js/friends/fur.js',
+  './js/friends/gestures.js',
+  './js/friends/fox-gear.js',
   './js/friends/audio.js',
   './js/friends/weather.js',
   './js/friends/soundscape.js',
@@ -213,13 +229,237 @@ const ASSETS = [
   './assets/forest-friends/character-portraits.webp',
 
 ];
+// The first 16 hex digits of each file's SHA-256, written by tools/dev-version.cjs and checked by its test. A file that is
+// already on the device with the same content is taken over instead of downloaded again.
+const HASHES = {
+  './assets/audio/credits.html':'4508df7a162ef48b',
+  './assets/audio/blackbird.mp3':'b4711e27e014bdcd',
+  './assets/audio/blackcap.mp3':'cc93d450634d9abe',
+  './assets/audio/blueTit.mp3':'e9a66d9a305eb953',
+  './assets/audio/brook.mp3':'61f4fbb6ae6791f8',
+  './assets/audio/chaffinch.mp3':'791d26536fc3e812',
+  './assets/audio/coalTit.mp3':'e6962d2bbc9f7ebd',
+  './assets/audio/greatTit.mp3':'e95c6b73b506b44c',
+  './assets/audio/leaves.mp3':'8110c1f955f5cbca',
+  './assets/audio/rain.mp3':'cdb1d26e2aa22594',
+  './assets/audio/robin.mp3':'da61dee615603fc2',
+  './assets/audio/thrush.mp3':'632b29a956fcabee',
+  './assets/audio/wren.mp3':'bb32f1a9826eadbd',
+  './css/navigation.css':'caa1ca34b4599436',
+  './assets/interface/navigation-symbols.webp':'f9c7c6974bd023d6',
+  './assets/interface/navigation-back.webp':'0c877d86e21b9698',
+  './assets/interface/navigation-close.webp':'307433ebddab0f5c',
+  './css/map.css':'0792bd11fba657de',
+  './js/friends/map-layout.js':'40e81fb5716a4558',
+  './assets/interface/den-marker.webp':'312ae90927816cf4',
+  './assets/interface/exit-symbol.webp':'e289f5e71d7e75ad',
+  './assets/interface/letter-paper.webp':'1890da11074d1871',
+  './js/core/channel.js':'8c2e86dabf28876e',
+  './js/core/player.js':'1428cf9cf54d2112',
+  './js/friends/released.js':'9e5fa5f55800e064',
+  './js/friends/review-repository.js':'19890051cb8274f4',
+  './js/ui/review-connection.js':'14224abb23c44634',
+  './js/core/updates.js':'10f05398c7b077e1',
+  './css/players.css':'e17f761e8044c0d0',
+  './css/typography.css':'63d3e2aec684ee76',
+  './js/friends/puzzle-rounds.js':'5a0ff867318563d2',
+  './js/friends/puzzle-implementation.js':'d886510f36963b68',
+  './js/friends/puzzle-catalogue.js':'6abacf4c2162e6fe',
+  './js/friends/puzzle-levels.js':'6a3180f5f494c801',
+  './js/friends/puzzle-rating.js':'cb4d81ac78cdedb4',
+  './js/friends/lernweg.js':'bfa135764981d9e2',
+  './js/friends/puzzle-review.js':'66bd74e43c90eafe',
+  './js/screens/puzzle-review.js':'a5c6b45fc6764deb',
+  './js/screens/puzzle-gallery.js':'6d85d1b5e43ae520',
+  './css/puzzle-review.css':'624a72da465f7953',
+  './js/screens/puzzle.js':'ca74d43b7a032e36',
+  './css/puzzle-rounds.css':'8b64b46b85c0a59e',
+  './assets/waldatelier/puzzle-vocabulary.webp':'f60a27e0c270e405',
+  './assets/waldatelier/puzzle-flowers.webp':'78baf1dcf9409af9',
+  './js/friends/puzzles.js':'4a65e67c6be044bb',
+  './css/puzzles.css':'657c953202ae919f',
+  './css/waldbuch.css':'2848916e524a97ff',
+  './js/ui/waldbuch.js':'df03f96113277323',
+  './assets/forest-friends/puzzle-clearing.webp':'736f0b8ec0a8e892',
+  './assets/forest-friends/puzzle-meadow.webp':'b08740ff78ef448c',
+  './assets/forest-friends/puzzle-mountain.webp':'a93bcbd7c6fa2259',
+  './assets/forest-friends/puzzle-swamp.webp':'6289a51f7435e278',
+  './assets/forest-friends/puzzle-conifers.webp':'3991e3a7177fa786',
+  './assets/forest-friends/puzzle-birches.webp':'c7bf27fcb9611724',
+  './assets/forest-friends/puzzle-old-forest.webp':'0eb0f12bffdcda8b',
+  './assets/forest-friends/puzzle-beaver-pond.webp':'288f5a275ae19a88',
+  './assets/forest-friends/puzzle-stump.webp':'0fee25ac6fe1be20',
+  './assets/forest-friends/puzzle-undergrowth.webp':'4f6028b72610b929',
+  './assets/forest-friends/puzzle-waterfall-pool.webp':'52d274333065f7b9',
+  './assets/forest-friends/puzzle-brook.webp':'554d81662b331d74',
+  './assets/forest-friends/puzzle-badger-sett.webp':'4d519c622f30e169',
+  './assets/waldatelier/forest-objects.webp':'ebccfde4ff973c07',
+  './assets/waldatelier/review-nature.webp':'b1e6bd17fda1b913',
+  './assets/waldatelier/puzzle-garden.webp':'ea3bc51d0772b62a',
+  './assets/waldatelier/swiss-postbox.webp':'b3ae15b7a2a8ac38',
+  './assets/waldatelier/expansion-spatial-relations.webp':'affcd07943e0be53',
+  './assets/waldatelier/expansion-object-states.webp':'d09f8969fd74fe5d',
+  './assets/waldatelier/expansion-making-sequences.webp':'890357e122bf1625',
+  './assets/waldatelier/expansion-material-samples.webp':'ef2d3da681c27420',
+  './assets/waldatelier/expansion-workshop-tools.webp':'25844e26c203cf92',
+  './assets/waldatelier/expansion-outdoor-journeys.webp':'a3b57978d2a47387',
+  './assets/waldatelier/expansion-animal-signs.webp':'2be849413d3554f6',
+  './assets/waldatelier/expansion-nature-parts.webp':'6b950ea963f56a1a',
+  './assets/waldatelier/expansion-counting-groups.webp':'c1c2776da2877715',
+  './assets/waldatelier/expansion-patterns-seasons.webp':'8f7f6918fa7fb30f',
+  './assets/waldatelier/expansion-woodland-birds.webp':'b08d662afd97fe3b',
+  './assets/waldatelier/expansion-woodland-mammals.webp':'49013b2b2d36b572',
+  './assets/waldatelier/expansion-undergrowth.webp':'d1d84025033542cb',
+  './assets/waldatelier/expansion-meadow-flowers.webp':'c77ec9590d0a48f7',
+  './assets/waldatelier/expansion-orchard-produce.webp':'788bcba3490ec631',
+  './assets/waldatelier/expansion-woodland-crafts.webp':'5623628724e2e5a6',
+  './assets/waldatelier/expansion-music-play.webp':'21f6af74ca161e50',
+  './assets/waldatelier/expansion-kitchen-tools.webp':'f550a2cc09dd5a9a',
+  './assets/waldatelier/expansion-woodland-household.webp':'09a4c0da650ae10d',
+  './assets/waldatelier/expansion-animal-behaviours.webp':'f0872115ee9b8eda',
+  './assets/waldatelier/expansion-woodland-trees.webp':'40687075bdee2a9f',
+  './assets/waldatelier/expansion-woodland-finds.webp':'c2fc098a25f9ace3',
+  './assets/waldatelier/expansion-meadow-pond.webp':'b89baa9f88098ad6',
+  './assets/waldatelier/expansion-garden-harvest.webp':'76453daa32428d36',
+  './assets/waldatelier/expansion-woodland-equipment.webp':'7cca5d019bd09f7e',
+  './assets/waldatelier/expansion-picnic-home.webp':'def89c337accee1b',
+  './assets/waldatelier/expansion-seasons-weather.webp':'40b3c510aff5b728',
+  './assets/waldatelier/expansion-woodland-actions.webp':'05fca0ffabc21a06',
+  './assets/waldatelier/expansion-nature-cycles.webp':'56fb344dcf6716a6',
+  './assets/waldatelier/expansion-woodland-places.webp':'a72361022744521a',
+  './assets/waldatelier/forest-actions.webp':'25e2c88dd8053e5b',
+  './assets/waldatelier/forest-wildlife.webp':'36697977ce1391e1',
+  './assets/waldatelier/forest-fox.webp':'e5958deb7111a6e7',
+  './assets/waldatelier/rhyme-vocabulary.webp':'563825738c0c15d8',
+  './assets/waldatelier/menu.webp':'789580134bc958fc',
+  './js/friends/interface.js':'a0e1433fde38e94d',
+  './js/friends/hud-art.js':'94a73bfaf53e1179',
+  './js/friends/settings.js':'0ab02e36b04063cb',
+  './js/friends/players.js':'aaca94afe51acbfe',
+  './assets/forest-friends/world-map.webp':'2fbe94066849dabb',
+  './assets/forest-friends/den-v2.webp':'64d409b3ec6da974',
+  './css/friends.css':'b9295a171d129f41',
+  './js/friends/content.js':'518ed08ce681e7e5',
+  './js/friends/library.js':'198ed0c7d43c85e6',
+  './js/friends/state.js':'ed54af09b40a52a8',
+  './js/friends/play-log.js':'a30101292cf59725',
+  './js/friends/world.js':'8ef8a02d482f7a9f',
+  './js/friends/painted.js':'08803cab659d6b1c',
+  './js/friends/perf.js':'a1e49591c659f1c9',
+  './js/friends/world/index.js':'99e47708a22017b3',
+  './js/friends/world/noise.js':'bcbf3b5133a67b02',
+  './js/friends/world/textures.js':'d3ef324090c86dac',
+  './js/friends/world/streamer.js':'20e2d1b8fb5f857b',
+  './js/friends/world/fade.js':'b400809465aa46e4',
+  './js/friends/world/life.js':'a4927bb40a87832f',
+  './js/friends/world/footprints.js':'545f356bb7ea999a',
+  './js/friends/world/finds.js':'6130368adbacbf6d',
+  './js/friends/world/near-grass.js':'a2dec90e05e9d4e7',
+  './js/friends/world/water-life.js':'6b32d232caa8a8e1',
+  './js/friends/world/far-blur.js':'bf24abade2183ac9',
+  './js/friends/world/visits.js':'ad73e3f6a6912178',
+  './js/friends/world/spray.js':'91bd7eb7504843b5',
+  './js/friends/world/big/burrow.js':'d773ae8938e8e094',
+  './js/friends/world/big/sett-room.js':'209fd721a2622358',
+  './js/friends/world/big/lodge-room.js':'8de57ae799b8aaf0',
+  './js/friends/world/big/lookout.js':'fdbeea5e9606b137',
+  './js/friends/world/shadows.js':'dbd1b2fcf996c5e2',
+  './js/friends/world/ambience.js':'7578d10547bdc401',
+  './js/friends/world/rain.js':'8d883ee1555af1fa',
+  './js/friends/world/big/wonders.js':'c330a31585be21ed',
+  './js/friends/world/tiles.js':'3da440762fa7f58a',
+  './js/friends/world/landmarks.js':'6295eec00f97d6f5',
+  './js/friends/world/big/layout.js':'f3eda1ef37a03eaf',
+  './js/friends/world/big/terrain.js':'650df952dc909d14',
+  './js/friends/world/big/index.js':'792e30e2ba55ce9f',
+  './js/friends/world/big/nav.js':'84d35efb35ca8888',
+  './js/friends/world/big/tiles.js':'406d535fc690af2b',
+  './js/friends/world/big/atlas.js':'124a3df31807d660',
+  './js/friends/world/big/decals.js':'e1c79728042f89c8',
+  './js/friends/world/big/sites.js':'bf031606a12632a6',
+  './js/friends/world/big/cave.js':'2024806f81f58c2c',
+  './js/friends/world/big/beaver.js':'7cdbc226c0981307',
+  './js/friends/world/big/sett.js':'7d67bee879340264',
+  './js/friends/world/big/bats.js':'a0c6cad6cb78e23f',
+  './assets/characters/fox.glb':'e8724cdd6daf2435',
+  './assets/characters/squirrel.glb':'5d5cde6ad026b712',
+  './assets/characters/bird.glb':'6a5b6fdd5d5536be',
+  './assets/characters/owl.glb':'96aba372be8612dc',
+  './assets/characters/mouse.glb':'62f31c0327b81069',
+  './assets/characters/beaver.glb':'7017aa1a9543949e',
+  './assets/characters/mailman.glb':'f10e38719cf7247c',
+  './assets/characters/deer.glb':'76e76aa3032d6007',
+  './assets/characters/frog.glb':'b6a8274bc00c7179',
+  './assets/characters/hedgehog.glb':'41b00d11d6a45f5a',
+  './assets/characters/fish.glb':'9eb791e073ea4054',
+  './assets/characters/kingfisher.glb':'1d41be4f95bbe12e',
+  './assets/characters/badger.glb':'ea9f79a06c406e88',
+  './assets/characters/ibex.glb':'2fd27fe1eec1f7c5',
+  './vendor/three/addons/GLTFLoader.js':'647c7e2c2dcbc119',
+  './vendor/three/addons/BufferGeometryUtils.js':'1c65f27ba43725df',
+  './vendor/three/addons/SkeletonUtils.js':'6ed06893a413aea6',
+  './vendor/meshoptimizer/meshopt_decoder.js':'10b313edaa0e322b',
+  './js/friends/forest3d.js':'1da3db00a81a70e6',
+  './js/friends/characters3d.js':'95ed9cbff5e878ee',
+  './js/friends/liveliness.js':'06429087ba15926a',
+  './js/friends/faces.js':'b4104eb1aa4142cb',
+  './js/friends/face-data.js':'97a146c6104765de',
+  './js/friends/fur.js':'272fd7dfb0d5f7f0',
+  './js/friends/gestures.js':'4311018db6bba203',
+  './js/friends/fox-gear.js':'838c5757f2cd3637',
+  './js/friends/audio.js':'3c3633ed836f6a22',
+  './js/friends/weather.js':'42231638580dc7c6',
+  './js/friends/soundscape.js':'fcb54154a6bf1838',
+  './js/friends/game.js':'72caee67def3fc11',
+  './':'ca99fd9a99d018b0',
+  './index.html':'ca99fd9a99d018b0',
+  './css/base.css':'06603dd6f7974bb9',
+  './css/screens.css':'06c5700bcd7af543',
+  './css/trace.css':'c7fb22d1cb057ecf',
+  './css/waldatelier.css':'2a1d8b943b0df010',
+  './vendor/three/three.module.js':'104f561458997220',
+  './vendor/three/three.core.js':'613e370f76638fde',
+  './js/learn/routes.js':'414a0fc81da37b47',
+  './js/ui/waldatelier.js':'203ebb7b2da84cf6',
+  './js/ui/waldatelier-icons.js':'bae2b14e1b91e90a',
+  './assets/waldatelier/navigation.webp':'41e6333c35fded3d',
+  './assets/waldatelier/animals.webp':'bb44764718b87c28',
+  './assets/waldatelier/creatures.webp':'f69145ea994e0aba',
+  './assets/waldatelier/words-one.webp':'0e4ebd1508d7b037',
+  './assets/waldatelier/words-two.webp':'2371914cdcdf4f3a',
+  './assets/waldatelier/words-three.webp':'7583528cec5cc5e0',
+  './assets/waldatelier/discovery.webp':'41b72e4e03b70976',
+  './assets/waldatelier/people.webp':'f718a68c558c538d',
+  './assets/waldatelier/alphabet.webp':'0d6613bbf5c54cbc',
+  './js/core/util.js':'e20335dade8de343',
+  './js/core/store.js':'3b34e0a8b53de9e6',
+  './js/core/sound.js':'9285b43ed456a155',
+  './js/learn/glyphs.js':'ab725f1136abe9b5',
+  './js/ui/fx.js':'11c0506b687acbdf',
+  './js/ui/ui.js':'ca980f6f9d49b870',
+  './js/screens/trace.js':'b712d7055ba47c91',
+  './js/app.js':'d00a7ad06f51dbe3',
+  './fonts/andika-400.woff2':'50841fc9db96758f',
+  './fonts/andika-700.woff2':'6b73917d10eda36a',
+  './fonts/baloo2.woff2':'2e9420db49d01d76',
+  './manifest.webmanifest':'000359a481d253d2',
+  './icons/icon.svg':'8ca45cc39ee20a24',
+  './icons/icon-192.png':'6afb49714c21bea6',
+  './icons/icon-512.png':'d025959eea9a1d2b',
+  './icons/icon-maskable-512.png':'31d9fc47f5be2240',
+  './icons/apple-touch-icon.png':'ff16c4143eed30f2',
+  './js/ui/gestures.js':'be2b60e5a47fe08b',
+  './js/scene/materials.js':'2089e1466e993c9e',
+  './assets/forest-friends/character-portraits.webp':'de4f63ab4d88b2d8',
+};
 
+// This copy's caches. One without the start page is an interrupted download: the start page is always stored last.
 async function appCaches(){
   const result=[];
   for(const name of await caches.keys()){
     if(!name.startsWith('farbtupf-'))continue;
-    const cache=await caches.open(name);
-    if(await cache.match(INDEX,{ignoreVary:true}))result.push({name,marked:!!await cache.match(ACTIVE_MARKER)});
+    const cache=await caches.open(name),complete=!!await cache.match(INDEX,{ignoreVary:true});
+    if(complete||(await cache.keys()).some(r=>own(r.url)))result.push({name,complete,marked:!!await cache.match(ACTIVE_MARKER)});
   }
   return result;
 }
@@ -231,15 +471,52 @@ async function removeAppCache(name){
   if(!(await cache.keys()).length)await caches.delete(name);
 }
 async function prepareCache(){
-  const entries=await appCaches();
+  const all=await appCaches(),entries=all.filter(e=>e.complete);
   // Legacy activation deleted every other cache, so its earliest complete cache
   // is the active one; later caches are abandoned waiting downloads. New releases
   // mark the active cache explicitly. Keep it until the replacement is complete.
   const marked=entries.filter(e=>e.marked);
   const active=self.registration.active?(marked[marked.length-1]?.name||entries[0]?.name):null;
-  await Promise.all(entries.filter(e=>e.name!==active).map(e=>removeAppCache(e.name)));
-  if(CACHE!==active)await removeAppCache(CACHE);
-  return active===CACHE;
+  // What an interrupted download of this same release already stored stays and is continued.
+  await Promise.all(all.filter(e=>e.name!==active&&e.name!==CACHE).map(e=>removeAppCache(e.name)));
+  return active;
+}
+async function sameContent(response,hash){
+  if(!response||!hash)return false;
+  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',await response.arrayBuffer()));
+  return Array.from(digest.subarray(0,8),b=>b.toString(16).padStart(2,'0')).join('')===hash;
+}
+// A weak connection may lose single files: each gets three tries, and one that hangs is given up after a minute.
+async function download(url){
+  for(let attempt=1;;attempt++){
+    const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),60000);
+    try{
+      const response=await fetch(new Request(url,{cache:'reload',signal:stop.signal}));
+      if(!response.ok)throw Object.assign(new TypeError(response.status+' '+url),{final:response.status===404});
+      const body=await response.blob();
+      return new Response(body,{headers:{'Content-Type':response.headers.get('Content-Type')||body.type}});
+    }catch(error){
+      if(error.final||attempt===3)throw error;
+      await new Promise(resolve=>setTimeout(resolve,attempt*1500));
+    }finally{clearTimeout(timer);}
+  }
+}
+// Only what changed is downloaded (a few MB instead of the whole app), a few files at a time. Everything finished is kept,
+// so an update that iOS stops half-way goes on from there at the next check.
+async function fill(active){
+  const cache=await caches.open(CACHE),before=active&&active!==CACHE?await caches.open(active):null;
+  const store=async path=>{
+    const url=new URL(path,SCOPE).href,hash=HASHES[path];
+    if(await sameContent(await cache.match(url,{ignoreVary:true}),hash))return;
+    const kept=await before?.match(url,{ignoreVary:true});
+    await cache.put(url,await sameContent(kept?.clone(),hash)?kept:await download(url));
+  };
+  const queue=ASSETS.filter(path=>path!=='./index.html');let failure;
+  await Promise.all(Array.from({length:6},async()=>{
+    while(queue.length&&!failure)try{await store(queue.shift());}catch(error){failure=error;}
+  }));
+  if(failure)throw failure;
+  await store('./index.html');
 }
 async function reportFailure(error){
   for(const client of await self.clients.matchAll({type:'window',includeUncontrolled:true})){
@@ -252,14 +529,13 @@ async function reportFailure(error){
 // Current pages reload only on idle screens (updates.js), never during a task.
 self.addEventListener('install', (event) => {
   event.waitUntil((async()=>{
-    let alreadyActive=true;
+    let active=CACHE;
     try{
-      alreadyActive=await prepareCache();
-      const cache=await caches.open(CACHE);
-      await cache.addAll(ASSETS.map(u=>new Request(u,{cache:'reload'})));
+      active=await prepareCache();
+      await fill(active);
       await self.skipWaiting();
     }catch(error){
-      if(!alreadyActive)await removeAppCache(CACHE);
+      if(active!==CACHE&&error.name==='QuotaExceededError')await removeAppCache(CACHE);
       await reportFailure(error);throw error;
     }
   })());
