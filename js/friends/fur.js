@@ -22,9 +22,10 @@ vec3 coHash(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);ret
 float coHair;`;
 /* One hair per small cell of space; it stands on the skin, so every layer finds it at the same place. */
 const HAIR = `
+ vec3 coQ=vCoP*coFine;float coW=length(fwidth(coQ))*.6;   // before any discard: afterwards it is undefined on some phones
  if(vCoLen<.0025)discard;
- vec3 coQ=vCoP*coFine,coC=floor(coQ),coR=coHash(coC+17.);vec3 coD=coQ-coC-.5-(coR-.5)*.55,coN=normalize(vCoN);coD-=coN*dot(coD,coN);
- float coTall=.55+.45*coR.y,coU=vCoH/coTall,coW=length(fwidth(coQ))*.6;
+ vec3 coC=floor(coQ),coR=coHash(coC+17.);vec3 coD=coQ-coC-.5-(coR-.5)*.55,coN=normalize(vCoN);coD-=coN*dot(coD,coN);
+ float coTall=.55+.45*coR.y,coU=vCoH/coTall;
  float coThick=.62*sqrt(max(0.,1.-coU)),coA=coU>=1.?0.:smoothstep(coThick+coW*.5,coThick-coW*.5-.12,length(coD));
  coA=mix(coA,smoothstep(1.,.35,vCoH)*.8,smoothstep(.55,1.5,coW))*coSoft;
  coA*=mix(1.,smoothstep(.02,.4,abs(dot(normalize(vNormal),normalize(vViewPosition)))),smoothstep(.15,.6,vCoH)*coFluffy);
