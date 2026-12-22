@@ -84,13 +84,28 @@ function simplify(d, triangles, error) {
 }
 /* Soft shade where parts meet (under the chin, between arm and belly, in the ear): how much of the space above each
    point is filled by the character itself, at rest. */
-function shade(d, group) {
-  const parts = []; group.updateMatrixWorld(true); group.traverse(o => { if (o.userData.f) parts.push({f: o.userData.f, m: o.matrixWorld.clone().invert(), limb: /^(arm|wing|tail)$/.test(o.name) ? .55 : 1}); });
+function shade(d, group, bones) {
+  const parts = []; group.updateMatrixWorld(true); group.traverse(o => { if (o.userData.f) parts.push({f: o.userData.f, m: o.matrixWorld.clone().invert(), name: o.name, limb: /^(arm|wing|tail)$/.test(o.name) ? .55 : 1}); });
   const v = new THREE.Vector3();
   for (let i = 0; i < d.pos.length; i += 3) {
-    let dark = 0;
-    for (const [h, w] of [[.018, .3], [.05, .4], [.11, .3]]) { let near = h; for (const {f, m, limb} of parts) { v.set(d.pos[i] + d.nor[i] * h, d.pos[i + 1] + d.nor[i + 1] * h, d.pos[i + 2] + d.nor[i + 2] * h).applyMatrix4(m); const out = f([v.x, v.y, v.z]); near = Math.min(near, h - (h - Math.max(0, out)) * limb); } dark += w * (1 - near / h); }
+    let dark = 0; const own = bones[d.ji[i / 3 * 4]].name, neck = {head: 'body', body: 'head'}[own];   // head and body belong together: only a little shade between them
+    for (const [h, w] of [[.018, .3], [.05, .4], [.11, .3]]) { let near = h; for (const {f, m, limb, name} of parts) { v.set(d.pos[i] + d.nor[i] * h, d.pos[i + 1] + d.nor[i + 1] * h, d.pos[i + 2] + d.nor[i + 2] * h).applyMatrix4(m); const out = f([v.x, v.y, v.z]); near = Math.min(near, h - (h - Math.max(0, out)) * (name === neck ? .22 : limb)); } dark += w * (1 - near / h); }
     dark = Math.min(1, dark * 1.15); for (const [k, keep] of [[0, .5], [1, .4], [2, .36]]) d.col[i + k] *= 1 - dark * (1 - keep);
+  }
+}
+/* Where the head sits on the body the coat runs on without a line: colour goes over softly from one to the other, and the
+   hair of the head grows longer and covers the join. Cloth (no hair) stays as it is. */
+function meet(d, group, bones) {
+  const part = {}; group.updateMatrixWorld(true); group.traverse(o => { if ((o.name === 'head' || o.name === 'body') && o.userData.coat) part[o.name] = {...o.userData.coat, f: o.userData.f, m: o.matrixWorld.clone().invert()}; });
+  if (!part.head || !part.body) return; const v = new THREE.Vector3(), n = new THREE.Vector3(), soft = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  for (let i = 0; i < d.hair.length; i++) {
+    const other = part[{head: 'body', body: 'head'}[bones[d.ji[i * 4]].name]]; if (!other || d.hair[i] < .02) continue;
+    v.set(d.pos[i * 3], d.pos[i * 3 + 1], d.pos[i * 3 + 2]).applyMatrix4(other.m); const p = [v.x, v.y, v.z], out = Math.max(0, other.f(p)), near = soft(.09, 0, out); if (!near || other.hair(p) < .05) continue;
+    const c = other.paint(p); [c.r, c.g, c.b].forEach((x, k) => { d.col[i * 3 + k] += (x - d.col[i * 3 + k]) * near * .5; });
+    // both sides of the join turn outwards, so that the light runs over it instead of leaving the chin dark and the shoulders bright
+    n.set(d.nor[i * 3], d.nor[i * 3 + 1] * (1 - .85 * soft(.09, 0, out)), d.nor[i * 3 + 2]); if (n.lengthSq() > .01) { n.normalize(); d.nor.set([n.x, n.y, n.z], i * 3); }
+    // the head's hair hangs over the join (not on the muzzle, where it is short), the body's keeps out of its way
+    if (other === part.body) d.hair[i] = Math.max(d.hair[i], Math.min(.6, d.hair[i] + .38 * soft(.075, .01, out) * soft(.06, .22, d.hair[i]))); else d.hair[i] *= 1 - .65 * soft(.05, 0, out);
   }
 }
 function join(a, b) { const n = a.pos.length / 3; for (const k of ['pos', 'nor', 'col', 'uv', 'ji']) { const both = new a[k].constructor(a[k].length + b[k].length); both.set(a[k]); both.set(b[k], a[k].length); a[k] = both; } const idx = new Uint32Array(a.idx.length + b.idx.length); idx.set(a.idx); b.idx.forEach((q, i) => { idx[a.idx.length + i] = q + n; }); a.idx = idx; }
@@ -123,7 +138,7 @@ export async function bake(id) {
     const gBudget = Math.min(gData.idx.length / 3, lod ? 500 : 2600), fBudget = budget - gBudget;
     const gs = simplify(gData, gBudget, lod ? .03 : .004), fs = simplify(fData, fBudget, lod ? .05 : .006);
     if (!lod && fine.length) join(gs, mergeClass(remapBones(fine), skeleton.bones, true));   // whiskers: near only, as they are
-    shade(fs, c.group);
+    meet(fs, c.group, skeleton.bones); shade(fs, c.group, skeleton.bones);
     model.add(skinned(fs, fur, 'fur_lod' + lod, skeleton), skinned(gs, gloss, 'gloss_lod' + lod, skeleton));
     report['lod' + lod] = {fur: fs.idx.length / 3, gloss: gs.idx.length / 3, source: (fData.idx.length + gData.idx.length) / 3};
   }

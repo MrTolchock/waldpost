@@ -91,7 +91,7 @@ function looseHairs(id, mesh, face, shared, uniforms) {
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvCoBare=vFc.w*smoothstep(coHat-.035,coHat,vFc.y);transformed+=reach*coGrown*(1.-vCoBare);');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vCoBare;uniform vec3 plSun;uniform float plDusk;').replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nif(vCoBare>.5)discard;')
       .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal=normalize(vNormal);')   // lit like the coat it stands in, on both sides
-      .replace('#include <opaque_fragment>', `if(fcIn>.5)discard;float coRim=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),2.2);
+      .replace('#include <opaque_fragment>', `if(fcIn>.5)discard;float coRim=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),2.2)*(.2+.8*smoothstep(-.75,.1,dot(normal,(viewMatrix*vec4(0.,1.,0.,0.)).xyz)));
         outgoingLight+=diffuseColor.rgb*(.07+coRim*(vec3(1.,.9,.78)*.6+vec3(1.,.8,.52)*(max(0.,dot(normal,plSun))+max(0.,-plSun.z)*.6)))+vec3(1.,.58,.28)*coRim*coRim*plDusk*.3;\n#include <opaque_fragment>`);
     face.fur(sh);
   };
@@ -111,7 +111,7 @@ export function createCoat(id, mesh, face, {dusk, sun}) {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>' + VERTEX).replace('#include <begin_vertex>', '#include <begin_vertex>' + GROW);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>' + FRAGMENT).replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>' + HAIR)
       .replace('#include <opaque_fragment>', `if(fcIn>.5)discard;float coLong=smoothstep(.004,.018,vCoLen),coDeep=mix(1.,mix(.62,1.14,smoothstep(0.,.8,vCoH))*(.86+.28*coHair),.3+.7*coLong);
-        float coRim=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),2.2);
+        float coRim=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),2.2)*(.2+.8*smoothstep(-.75,.1,dot(normal,(viewMatrix*vec4(0.,1.,0.,0.)).xyz)));
         outgoingLight=outgoingLight*coDeep+diffuseColor.rgb*(.07+coRim*vCoH*(vec3(1.,.9,.78)*.6+vec3(1.,.8,.52)*(max(0.,dot(normal,plSun))+max(0.,-plSun.z)*.6)))+vec3(1.,.58,.28)*coRim*coRim*plDusk*.3;
         diffuseColor.a=coA;\n#include <opaque_fragment>`);
     face.fur(sh);
