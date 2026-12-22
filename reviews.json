@@ -37074,6 +37074,24 @@
       "at": "2026-12-22T21:04:04.763Z",
       "seen": true,
       "operation": "985df3af-e074-4863-a7c0-aa0788833c16"
+    },
+    "friends-ibex/bauen-31@216d9cc7e68e2869": {
+      "key": "friends-ibex/bauen-31",
+      "revision": "216d9cc7e68e2869",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T21:04:13.020Z",
+      "seen": true,
+      "operation": "761461e8-3205-4fc6-84b6-ed130e7fd6af"
+    },
+    "puzzle:friends-ibex@95342e8b58c58ac5": {
+      "key": "puzzle:friends-ibex",
+      "revision": "95342e8b58c58ac5",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-22T21:04:16.194Z",
+      "seen": true,
+      "operation": "ba56d2d7-dbfc-4dd6-8ea8-2d64e7e3a325"
     }
   },
   "history": [
