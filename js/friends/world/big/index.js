@@ -24,7 +24,7 @@ export function createBigWorld() {
   for (const s of solids) for (let i = Math.floor((s.x - s.r - 1) / HC); i <= Math.floor((s.x + s.r + 1) / HC); i++) for (let j = Math.floor((s.z - s.r - 1) / HC); j <= Math.floor((s.z + s.r + 1) / HC); j++) (hash.get(hkey(i, j)) || hash.set(hkey(i, j), []).get(hkey(i, j))).push(s);
   // Trees keep away from everything a child should reach or see.
   const keepClear = [...Object.values(L.PLACES).map(p => [p.x, p.z, 2.4]), ...Object.values({...L.FRIENDS, ...L.NEIGHBOURS, ...L.EXTRAS}).map(f => [...f.at, 2.2]), ...L.TREES.map(([x, z, s]) => [x, z, 4.5 + s]), ...L.ROCKS.map(([x, z, s]) => [x, z, s + 1.2]),
-    ...T.crossings.flatMap(c => [[...c.a, 2.2], [...c.b, 2.2]]), [L.DEN.x, L.DEN.z, 9], [...T.falls.lip, 5]];
+    ...T.crossings.flatMap(c => [[...c.a, 2.2], [...c.b, 2.2]]), [L.DEN.x, L.DEN.z, 9], [...T.falls.lip, 5], ...L.VIEWS];
 
   /* ---------- trees: at most one per 6 m cell ---------- */
   const cells = new Map(), bm = {}, authored = L.TREES.map(([x, z, s, o = {}]) => ({x, z, s, r: .55 + .25 * (s - 1), kind: o.kind || 'beech', fixed: true, ...o}));

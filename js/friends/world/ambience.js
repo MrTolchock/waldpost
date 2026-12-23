@@ -30,7 +30,8 @@ export function createAmbience({scene, camera, canvasTex, terrain, groundY, rand
   const veilTex = canvasTex(128, 64, g => { for (let k = 0; k < 9; k++) { const x = 24 + random() * 80, y = 26 + random() * 14, q = g.createRadialGradient(x, y, 0, x, y, 24); q.addColorStop(0, 'rgba(255,255,255,.3)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, 128, 64); } });
   const veils = [], S = terrain.swamp; for (let k = 0; k < 900 && veils.length < 26; k++) { const pool = terrain.pools[k % (terrain.pools.length + 2)], big = pool || {x: S.x, z: S.z, rx: S.rx, rz: S.rz}, x = big.x + r(-1, 1) * big.rx, z = big.z + r(-1, 1) * (big.rz || big.rx); if (terrain.stillDepth(x, z) > .12 && veils.filter(v => Math.hypot(v.x - x, v.z - z) < 3.2).length === 0) veils.push({x, z, y: terrain.stillLevel ? terrain.site(x, z).still : 0, a: r(0, TAU), w: r(5, 8.5)}); }
   const mist = veils.length ? new THREE.InstancedMesh(new THREE.PlaneGeometry(1, .34), new THREE.MeshBasicMaterial({map: veilTex, color: '#f3f7ef', transparent: true, opacity: .3, depthWrite: false}), veils.length) : null, vm = new THREE.Matrix4();
-  if (mist) { mist.name = 'drifting mist'; mist.frustumCulled = false; mist.renderOrder = 4; scene.add(mist); }
+  if (mist) { mist.name = 'drifting mist'; mist.frustumCulled = false; mist.renderOrder = 4; scene.add(mist);
+    veils.forEach((v, i) => mist.setColorAt(i, new THREE.Color(terrain.swampMask(v.x, v.z) > .04 ? '#a3ad90' : '#ffffff'))); }   // greyer over the dark swamp, where white streaks would shine
 
   /* ---------- the den window's glow and the lanterns ---------- */
   const windowGlow = new THREE.Sprite(new THREE.SpriteMaterial({map: soft, color: '#ffd27a', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, opacity: 0}));

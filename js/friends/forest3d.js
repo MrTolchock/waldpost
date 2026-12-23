@@ -842,8 +842,6 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     },
     stop() { errand = null; destination = null; path = []; arrival = null; ring.visible = false; vel.set(0, 0); },
     restored() { renderer.shadowMap.needsUpdate = true; },
-    /** How close the camera stands for a close shot: 0 usual … 1 (the far background is softened then, far-blur.js). */
-    get closeUp() { return visits.open || caveK > .2 ? 0 : nearK(); },
     get life() { return life.counts; },
     /** Development and tests: what Fuchs is doing, carrying and wearing, and which secret place he is in. */
     get fox() { return {spying: visits.through > 0, high: fox.position.y - groundY(pos.x, pos.z), doing: reaction ? reaction.sp.trick : dressing ? 'dress' : hello ? 'hello' : duet ? 'together' : null, duet: duet ? {with: duet.f.id, step: duet.step} : null, mushrooms: gear.count, hat: gear.wearing, raincoat: !!gear.coated, swims: paddle.on, inside: visits.inside, where: visits.busy ? visits.kind : null, place: visits.inside ? visits.place : null}; },

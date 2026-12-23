@@ -53,6 +53,10 @@ export const HILLS = [[-10, -90, 30, 5], [-62, -82, 34, 6.5], [30, -94, 24, 4], 
    of them, the side the camera looks from, so tree crowns do not hang in front of them. */
 export const GLADES = [[1, -3, 15], [52, 44, 11], [-30, -61, 6.5], [86, -6, 7], [-57, 53, 7], [-32, 10, 6], [61, -50, 10], [33, -15, 15], [13, 22, 4], [-51, -54.5, 6], [-49.5, -47, 8], [-10.5, -30.5, 5.5], [52, 14, 5], [-17, 12, 4.5], [-70, 23.5, 6.5], [27, 19.5, 5.5], [-12.5, -32, 4], [2.5, 32.5, 4.5], [41, 24, 4.5], [-6.5, 43.5, 6.5], [-83, 16.5, 4]];
 
+/* Views without trees [x, z, radius]: the ground stays wood, but no tree stands between the camera (some 14 m south of
+   Fuchs and 9 m up) and what he looks at. The first one: the waterfall and its pool. */
+export const VIEWS = [[62.5, -29.5, 7.5]];
+
 /* Trails: polylines through the points, drawn as wandering earth paths. */
 export const TRAILS = [
   {id: 'east', pts: [[1.5, -2.6], [6, -2.8], [10.9, -3]], w: .9},
@@ -153,6 +157,7 @@ export const TREES = [
   [-33.6, -62.8, 1.3, {kind: 'oak'}],
   [11.4, 22.6, .7, {kind: 'willow', branch: [1.5, 1.52, .45]}],
   [-54.6, -60.4, 1.45, {kind: 'oak'}],   // the old oak above the badger's sett
+  [78.5, -36.5, 1, {}], [78, -20, 1, {}],   // two of the beeches that used to hide the waterfall (VIEWS), moved aside
 ];
 /* Big rocks [x, z, size, height] (colliders). */
 export const ROCKS = [[74.2, -56.3, 1.45, 1.05], [76.7, -56.7, .8, .9], [72.6, -55.6, .7, .8], [-5.2, -4.2, 1.05, 1.6], [-2, 9, .65, .9], [9.6, 1.2, .6, .8], [57.6, -54.4, 1.5, 1.7], [66.4, -47.6, 1.2, 1.3], [-70, 8, .9, 1], [50.5, 48.4, .8, .9]];
