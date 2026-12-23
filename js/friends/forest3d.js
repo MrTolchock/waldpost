@@ -21,6 +21,8 @@ import {createAppleTree} from './world/apple-tree.js';
 import {createFinds} from './world/finds.js';
 import {createNearGrass} from './world/near-grass.js';
 import {createWaterLife} from './world/water-life.js';
+import {waterNow} from './world/big/water.js';
+import {createMirror} from './world/big/mirror.js';
 import {sprayScale} from './world/big/sites.js';
 import {createVisits} from './world/visits.js';
 import {createFoxGear} from './fox-gear.js';
@@ -128,7 +130,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   const MOODS = {wood: ['#e6e1c2', 36, 112], meadow: ['#eeead0', 42, 124], swamp: ['#ccd6bd', 20, 82], rock: ['#e2e7dd', 40, 124], spruce: ['#d9ddc6', 32, 104]}, moodC = new THREE.Color(), moodT = new THREE.Color();
   /** Lean the haze toward the area Fuchs is in (the water and the backdrop share the colour object). */
   /* ---------- weather (js/friends/weather.js): a shower dims and greys the light, the ground darkens and dries again ---------- */
-  const CAVE_DARK = new THREE.Color('#040405'), CAVE_FILL = new THREE.Color('#a9dcea'), WATER_SKY = new THREE.Color('#dcefe6'), EVENING = new THREE.Color('#ffb078'), EVENING_FILL = new THREE.Color('#ffb372'), DEN_FILL = new THREE.Color('#ffcf94'), DEN_SKY = new THREE.Color('#e9c79c'), FILL = new THREE.Color('#fff4e0'), RAINY = new THREE.Color('#9fa9a6'), GREY_TOP = new THREE.Color('#9aa6a8'), GREY_HORIZON = new THREE.Color('#c3c6bd'), HEMI_SKY = new THREE.Color('#e4f0ff'), HEMI_RAIN = new THREE.Color('#c9d0d6');
+  const CAVE_DARK = new THREE.Color('#040405'), CAVE_FILL = new THREE.Color('#a9dcea'), WATER_SKY = new THREE.Color('#dcefe6'), WATER_SUN = new THREE.Color('#fff1c8'), EVENING = new THREE.Color('#ffb078'), EVENING_FILL = new THREE.Color('#ffb372'), DEN_FILL = new THREE.Color('#ffcf94'), DEN_SKY = new THREE.Color('#e9c79c'), FILL = new THREE.Color('#fff4e0'), RAINY = new THREE.Color('#9fa9a6'), GREY_TOP = new THREE.Color('#9aa6a8'), GREY_HORIZON = new THREE.Color('#c3c6bd'), HEMI_SKY = new THREE.Color('#e4f0ff'), HEMI_RAIN = new THREE.Color('#c9d0d6');
   const rain = createRain({scene, groundY: (x, z) => { const s = WORLD.terrain.site(x, z), st = WORLD.terrain.streamAt(x, z); let y = groundY(x, z); if (s.still === s.still) y = Math.max(y, s.still); if (st.stream && st.d < st.w / 2) y = Math.max(y, st.level); return y; }, isWater: (x, z) => { const s = WORLD.terrain.site(x, z), st = WORLD.terrain.streamAt(x, z); return (s.still === s.still && s.still > s.h + .02) || (!!st.stream && st.d < st.w / 2); }, random: R});
   /* ---------- time of day: it follows the letter journey (game.js) ----------
      0 morning for the first letter, about .5 a golden afternoon in the middle, 1 dusk on the walk home. The light
@@ -156,7 +158,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     skyU.top.value.copy(todBase.top).lerp(GREY_TOP, r * .85); skyU.horizon.value.copy(todBase.hor).lerp(GREY_HORIZON, r * .8); skyU.glow.value = todBase.glow * (1 - r * .9) + f * .3;
     if (look.M.ground) look.M.ground.color.setScalar(1 - .2 * w.wet);
     // the water takes the light of the hour: the evening sky lies in it, and it darkens with the wood
-    { const e = dusk(), day = valley.material.uniforms.uDay.value.setRGB(1 - .38 * e, 1 - .5 * e, 1 - .42 * e).multiplyScalar(1 - .2 * r); if (look.M.water) { const u = look.M.water.uniforms; u.uDay.value.copy(day); u.uSky.value.copy(WATER_SKY).lerp(EVENING, e * .9); } }
+    { const e = dusk(), day = valley.material.uniforms.uDay.value.setRGB(1 - .38 * e, 1 - .5 * e, 1 - .42 * e).multiplyScalar(1 - .2 * r); if (look.M.water) { const u = look.M.water.uniforms; u.uDay.value.copy(day); u.uSun.value.copy(WATER_SUN).lerp(todBase.sun, e); u.uSky.value.copy(WATER_SKY).lerp(EVENING, e * .9); } }
     // under the rock: no sun and little sky on Fuchs, a cool light as from the crystals; the sky itself goes out
     { const ck = caveEase(); if (ck > 0) { sun.intensity *= 1 - .9 * ck; hemi.intensity *= 1 - .58 * ck; fill.intensity *= 1 + .5 * ck; skyU.top.value.multiplyScalar(1 - ck); skyU.horizon.value.multiplyScalar(1 - ck); skyU.glow.value *= 1 - ck; }
       fill.color.copy(FILL).lerp(EVENING_FILL, dusk()).lerp(visits.inside ? DEN_FILL : CAVE_FILL, ck); if (buried()) hemi.color.copy(DEN_SKY); horizon.visible = ck < .97; r *= 1 - ck;
@@ -343,14 +345,16 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     const t = seat('bench', 'picnic', .8, 1.75, .5, {cycle: 17, held: ['cup', .145, .44]}), at = t.on(.24, -.3); seat('stump', 'table', 1.2, 1.95, .36, {cycle: 14, held: ['honey', .15, .27, .33, .45]});
     cup = gear.piece('cup'); cup.position.set(at.x, t.y + .816, at.z); cup.rotation.y = t.yaw - .5; cup.scale.setScalar(FOX_H); cup.name = 'picnic cup'; scene.add(cup); }
   for (const [k, p] of Object.entries(visits.all)) TAPPED[k] = ['in', 0, 1.0, p.size];
-  const things = [...seats, ...spots.filter(p => TAPPED[p.kind]).map(p => ({...p, berry: WORLD.layout.WONDERS.find(w => w.x === p.x && w.z === p.z)?.berry})), ...Object.entries(visits.all).map(([kind, p]) => ({kind, x: p.hole.x, z: p.hole.z, up: p.up, stand: p.stand}))];
+  const things = [...seats, ...spots.filter(p => TAPPED[p.kind]).map(p => ({...p, berry: WORLD.layout.WONDERS.find(w => w.x === p.x && w.z === p.z)?.berry})), ...Object.entries(visits.all).map(([kind, p]) => ({kind, x: p.hole.x, z: p.hole.z, up: p.up, stand: p.stand, touch: p.touch}))];
   { const w = WORLD.layout.WONDERS.find(q => q.kind === 'ring'); if (w) for (let k = 0; k < 12; k++) things.push({kind: 'ring', x: w.x + Math.cos(k / 12 * TAU) * 1.35, z: w.z + Math.sin(k / 12 * TAU) * 1.35}); }
   const seen = new THREE.Vector3();
   /** The thing under the finger at (x, y) in screen units, if Fuchs can see it from here. */
   function thingAt(x, y) {
     let best = null, bd = 1; const metre = height / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
     const test = (t, up, kind = t.kind, size = TAPPED[kind][3]) => { if (Math.hypot(t.x - pos.x, t.z - pos.z) > 24) return; seen.set(t.x, groundY(t.x, t.z) + up, t.z).project(camera); if (seen.z > 1) return; const dx = (seen.x - x) * width / 2, dy = (seen.y - y) * height / 2, away = Math.hypot(t.x - camera.position.x, t.z - camera.position.z, 6), d = Math.hypot(dx, dy) / Math.max(kind === 'mushroom' ? 34 : 30, size * metre / away); if (d < bd) { bd = d; best = t; } };
-    for (const t of things) { test(t, t.kind === 'berries' ? .7 : t.kind === 'ring' ? .15 : t.kind === 'apple' ? 1.1 : t.up ?? .3); if (t.kind === 'apple') test(t, 3.3, 'apple', 1.7); }
+    // the secret places: anywhere on them, and a finger's breadth beside them
+    const touches = t => { if (Math.hypot(t.x - pos.x, t.z - pos.z) > 34) return; for (const [bx, by, bz, r] of t.touch) { const away = Math.hypot(bx - camera.position.x, by - camera.position.y, bz - camera.position.z); seen.set(bx, by, bz).project(camera); if (seen.z > 1) continue; const d = Math.hypot((seen.x - x) * width / 2, (seen.y - y) * height / 2) / (r * metre / away + 14); if (d < bd) { bd = d; best = t; } } };
+    for (const t of things) { if (t.touch) { touches(t); continue; } test(t, t.kind === 'berries' ? .7 : t.kind === 'ring' ? .15 : t.kind === 'apple' ? 1.1 : t.up ?? .3); if (t.kind === 'apple') test(t, 3.3, 'apple', 1.7); }
     for (const p of finds.places) if (!p.gone) test(p, .15, 'mushroom');
     if (gear.count) for (const [id, f] of Object.entries(friends)) if (!f.show && !f.gift) test({kind: 'friend', id, f, x: f.x, z: f.z}, f.y - groundY(f.x, f.z) + f.h * .5, 'friend', f.h * .6);
     return best && (best.grow ? {kind: 'mushroom', x: best.x, z: best.z, find: best} : best);
@@ -766,9 +770,12 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     // (when frames are already long, a tenth of the frame: the wait for new ground matters more than the slice)
     if (visits.open) streamer.focus(visits.place.x, visits.place.z); else streamer.focus(pos.x, pos.z, pos.x + vel.x * 2, pos.z + vel.y * 2); { const g = streamer.pending() ? streamer.gaps() : null, behind = g && (g.holes || g.plain); streamer.work(behind ? 8 : Math.max(3, Math.min(6, dt * 100))); }
     fades.update(dt); if (!visits.inside) { fitShadow(); viewWedge(time); }
+    waterNow.value.z = weather.state.rain * (1 - caveK); waterNow.value.w = dusk();
+    mirror?.update(dt, time, pos, {busy: !!perf?.stats && perf.stats.scale <= 1 && (window.devicePixelRatio || 1) > 1, off: visits.inside || caveK > .5});
   }
+  const mirror = software ? null : createMirror({renderer, scene, camera, terrain: WORLD.terrain});   // the wood upside down in the water
   let animatedCount = 0;
-  return {scene, camera,
+  return {scene, camera, mirror,
     /** Build in slices while the child is in the den; returns true while work remains. */
     build(budget = 8) {
       const t0 = performance.now(), more = streamer.work(budget);
@@ -818,6 +825,8 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     get life() { return life.counts; },
     /** Development and tests: what Fuchs is doing, carrying and wearing, and which secret place he is in. */
     get fox() { return {spying: visits.through > 0, high: fox.position.y - groundY(pos.x, pos.z), doing: reaction ? reaction.sp.trick : dressing ? 'dress' : hello ? 'hello' : duet ? 'together' : null, duet: duet ? {with: duet.f.id, step: duet.step} : null, mushrooms: gear.count, hat: gear.wearing, raincoat: !!gear.coated, inside: visits.inside, where: visits.busy ? visits.kind : null, place: visits.inside ? visits.place : null}; },
+    /** Tests: what a tap at (x, y) on the screen would send him to, or null. */
+    under(x, y) { return thingAt(x, y)?.kind || null; },
     /** Tests: the room Fuchs is in, or null. */
     /** Where a friend is just now: they stroll about. */
     friend(id) { const f = friends[id]; return f && {x: f.x, z: f.z}; },

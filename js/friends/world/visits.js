@@ -18,15 +18,16 @@ const ahead = f => ({x: SETT[0] + Math.sin(SETT[2]) * f, z: SETT[1] + Math.cos(S
 /* The lookout stands a little west of the tree and higher than it is, where the view is widest: nobody can tell.
    hole: where he goes in; stand: where he stops in front of it; yaw: how he faces when he is out again; up: how high
    above the ground the hole is to the finger; dive: where he leaps into the pond from there; climb: how far he climbs
-   (top: where the ladder ends); outside: what must not be seen from the room, which stands in its place. */
+   (top: where the ladder ends); touch: what a finger may hit to send him in, as balls [x, height, z, radius (m)], for the whole of a place counts, not only
+   its small door; outside: what must not be seen from the room, which stands in its place. */
 function places(groundY) {
   const oak = TREES.find(t => t[3]?.kind === 'hollow'), lodge = {x: 37, z: -17.75}, seat = WONDERS.find(w => w.kind === 'highseat'), box = {x: seat.x + seat.box[0], z: seat.z + seat.box[1]};
   return {
-    sett: {hole: ahead(2.5), stand: ahead(3.55), yaw: SETT[2], up: .3, size: .85, make: () => createSettRoom({x: SETT[0], z: SETT[1]})},
-    lodge: {hole: {x: 36.98, z: -16.5}, stand: {x: 37.3, z: -10.1}, yaw: 0, up: .5, size: 1.7, dive: {x: 38.75, z: -13.1}, make: () => createLodgeRoom(lodge)},
-    hollow: {hole: {x: oak[0] + .1, z: oak[1] + 1.35}, stand: {x: oak[0] + .1, z: oak[1] + 1.95}, yaw: 0, up: 2.6, size: .8, climb: 1.5, make: () => createLookout({x: oak[0] - 17, z: oak[1] - 6, y: groundY(oak[0], oak[1]) + 17.5})},
+    sett: {hole: ahead(2.5), stand: ahead(3.55), yaw: SETT[2], up: .3, size: .85, touch: [[ahead(2.5).x, groundY(ahead(2.5).x, ahead(2.5).z) + .45, ahead(2.5).z, 1.15]], make: () => createSettRoom({x: SETT[0], z: SETT[1]})},
+    lodge: {hole: {x: 36.98, z: -16.5}, stand: {x: 37.3, z: -10.1}, yaw: 0, up: .5, size: 1.7, dive: {x: 38.75, z: -13.1}, touch: [[37.5, 1.7, -18.6, 2.7], [37.3, 1.1, -16.6, 2]], make: () => createLodgeRoom(lodge)},
+    hollow: {hole: {x: oak[0] + .1, z: oak[1] + 1.35}, stand: {x: oak[0] + .1, z: oak[1] + 1.95}, yaw: 0, up: 2.6, size: .8, climb: 1.5, touch: [.8, 1.9, 3.1].map((y, k) => [oak[0] + .1, groundY(oak[0], oak[1]) + y, oak[1] + 1.2, [1, 1.1, 1.4][k]]), make: () => createLookout({x: oak[0] - 17, z: oak[1] - 6, y: groundY(oak[0], oak[1]) + 17.5})},
     // the Hochsitz: up the ladder at its back (from its foot to its top), and out of the window over the meadow to the Reh
-    highseat: {hole: {x: box.x, z: box.z + 2.05}, top: {x: box.x, z: box.z + .8}, stand: {x: box.x, z: box.z + 2.85}, yaw: .3, up: 2.6, size: 1.6, climb: seat.floor, outside: 'landmarks ' + seat.id, make: () => createHighSeat({x: box.x, z: box.z, y: groundY(box.x, box.z) + 5})},
+    highseat: {hole: {x: box.x, z: box.z + 2.05}, top: {x: box.x, z: box.z + .8}, stand: {x: box.x, z: box.z + 2.85}, yaw: .3, up: 2.6, size: 1.6, climb: seat.floor, outside: 'landmarks ' + seat.id, touch: [[box.x, groundY(box.x, box.z) + 4.2, box.z, 2], [box.x, groundY(box.x, box.z) + 2.3, box.z + 1.4, 1.2], [box.x, groundY(box.x, box.z) + 1, box.z + 1.9, 1.1]], make: () => createHighSeat({x: box.x, z: box.z, y: groundY(box.x, box.z) + 5})},
   };
 }
 

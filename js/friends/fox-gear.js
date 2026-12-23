@@ -33,7 +33,7 @@ export const FOX_TRICKS = {
     if (p.head) { p.head.rotation.x += -.35 * down - .1 * show; p.head.rotation.z += .2 * show; } if (p.body) p.body.rotation.y -= .4 * back; if (p.tail) p.tail.rotation.y += Math.sin(t * 15) * .4 * Math.max(show, back); },
   // berries: reach into the bush, one into the mouth, chew, and another one
   munch(p, u, t) { const n = 3, q = (u * n) % 1, all = bell(u, .06, .95), reach = bell(q / .42, .4, .7) * all, eat = bell((q - .36) / .3, .3, .75) * all, chew = ease((q - .6) / .06) * all * (1 - ease((q - .94) / .06)), i = Math.floor(u * n) % 2;
-    bend(p, .34 * reach); arm(p, i, -1.15, .3, reach); arm(p, i, -2.15, -.28, eat); if (p.head) { p.head.rotation.x += .12 * reach + Math.sin(t * 17) * .075 * chew; p.head.rotation.z += Math.sin(t * 5) * .1 * chew; }
+    bend(p, .34 * reach); arm(p, i, -1.15, .3, reach); arm(p, i, -1.72, -.46, eat); if (p.head) { p.head.rotation.x += .12 * reach + Math.sin(t * 17) * .075 * chew; p.head.rotation.z += Math.sin(t * 5) * .1 * chew; }
     p.eyes.forEach(e => { e.scale.y *= 1 - .6 * chew; }); if (p.tail) p.tail.rotation.y += Math.sin(t * 13) * .42 * chew; },
   // at the fire he sits down, holds out his paws, turns them and rubs them, as long as he likes
   warm(p, u, t) { const k = ease(u * 5), rub = Math.max(0, Math.sin(t * .9)) ** 3; sit(p, k); for (const i of [0, 1]) arm(p, i, -1.45 + Math.sin(t * 3 + i * 2) * .1 * (1 - rub) + Math.sin(t * 22 + i * Math.PI) * .2 * rub, .1 - .42 * rub, k);
@@ -69,7 +69,7 @@ export const FOX_TRICKS = {
   // up on the trunk: one paw holds on, the other reaches into the crown for an apple
   pluck(p, u, t) { const reach = bell(u / .66, .4, .9), slide = ease((u - .56) / .2); arm(p, 0, -2.35, .1, 1); arm(p, 1, -2.2, .1, 1); arm(p, 1, -.45, 2.5, reach); arm(p, 1, -1.2, .75, slide); p.legs.forEach((l, i) => { l.rotation.x += -.75 + (i ? .25 : 0); }); if (p.head) { p.head.rotation.x -= .5 * reach; p.head.rotation.y -= .5 * reach; } if (p.tail) p.tail.rotation.y += Math.sin(t * 9) * .3; },
   // the apple: three hearty bites, chewing in between (u: .2, .46 and .72 are the bites, world/apple-tree.js)
-  apple(p, u, t) { const bite = [.2, .46, .72].reduce((k, a) => k + bell((u - a + .09) / .14, .55, .75), 0), chew = [.24, .5, .76].reduce((k, a) => k + bell((u - a) / .17, .15, .85), 0), all = 1 - ease((u - .92) / .08); arm(p, 1, -1.5, -.05, all); arm(p, 1, -2.0, -.42, bite); arm(p, 0, -.5, .3, all);
+  apple(p, u, t) { const bite = [.2, .46, .72].reduce((k, a) => k + bell((u - a + .09) / .14, .55, .75), 0), chew = [.24, .5, .76].reduce((k, a) => k + bell((u - a) / .17, .15, .85), 0), all = 1 - ease((u - .92) / .08); arm(p, 1, -1.5, -.05, all); arm(p, 1, -1.72, -.5, bite); arm(p, 0, -.5, .3, all);
     if (p.head) { p.head.rotation.x += .16 * bite + Math.sin(t * 17) * .075 * chew; p.head.rotation.z += Math.sin(t * 5) * .1 * chew; } p.eyes.forEach(e => { e.scale.y *= 1 - .55 * chew; }); if (p.tail) p.tail.rotation.y += Math.sin(t * 13) * .4 * chew; },
   // a present for a friend: over the shoulder into the backpack, hold it out, and let it fly the last bit
   give(p, u, t) { const back = bell(u / .34, .4, .7), out = bell((u - .28) / .34, .3, .72), joy = bell((u - .62) / .36, .3, .75); arm(p, 1, 1.35, .3, back); if (p.body) p.body.rotation.y -= .4 * back; bend(p, .18 * out); arm(p, 1, -1.65, .1, out);

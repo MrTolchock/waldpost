@@ -12,7 +12,7 @@
 import {THREE} from '../../../scene/materials.js';
 import {TAU, lerp, sstep, fbm} from '../noise.js';
 import {Buffer, templates} from '../tiles.js';
-import {waterMaterial} from './tiles.js';
+import {waterMaterial} from './water.js';
 import {ATLAS} from './atlas.js';
 
 export const LODGE = [37.5, -18.6];
