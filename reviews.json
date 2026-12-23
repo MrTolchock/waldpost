@@ -37389,6 +37389,15 @@
       "at": "2026-12-23T09:29:10.465Z",
       "seen": true,
       "operation": "9b46cab4-4615-418b-b83c-e32791d7aa7c"
+    },
+    "picnic/doppelt-1@12287e429e7252ec": {
+      "key": "picnic/doppelt-1",
+      "revision": "12287e429e7252ec",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T09:29:19.447Z",
+      "seen": true,
+      "operation": "658b0482-955c-4319-bba0-9629169f538a"
     }
   },
   "history": [
