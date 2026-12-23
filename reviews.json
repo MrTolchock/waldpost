@@ -37722,6 +37722,15 @@
       "at": "2026-12-23T09:36:55.324Z",
       "seen": true,
       "operation": "5965df23-2b51-4f4c-8133-3f968ede4b7c"
+    },
+    "robot/kurz-7@d0f779a3b9795225": {
+      "key": "robot/kurz-7",
+      "revision": "d0f779a3b9795225",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T09:37:02.122Z",
+      "seen": true,
+      "operation": "e4667715-e375-4755-a5c5-9fc44a25c56e"
     }
   },
   "history": [
