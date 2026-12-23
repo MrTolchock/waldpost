@@ -317,7 +317,7 @@ The kindergarten child's card and name field wait for version 12, so «Wer spiel
 
 Owner: restart and number of letters are used most, the names only once. «Briefe pro Spielrunde» is now the first card, with **Neue Briefreise starten** directly below the slider and the explanation after it as a note. «Spieler» follows with its buttons; the name fields sit below them in a quiet fold, «Namen der Kinder», open only while a name is missing. Colours, type and frames are unchanged.
 
-## Start screen, parents' code and parents' area — 23 December 2026, Entwicklung 12.0.7
+## Start screen, parents' code and parents' area — 23 December 2026, Entwicklung 12.0.8
 
 Owner's sign-off on the tappable proposal («Build it as shown»). Rätsel screens and every puzzle fingerprint are unchanged; no new pictures.
 
