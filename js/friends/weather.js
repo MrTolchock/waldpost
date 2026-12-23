@@ -7,7 +7,8 @@
      rain   0…1   how hard it rains now (eases in and out)
      wet    0…1   how wet the ground still is (follows the rain, dries over about a minute)
      fresh  0…1   the bright, clear spell just after a shower (birds sing a little more, the light is clearer)
-   force(true | false) starts or stops a shower at once (development and tests: FK.friendsForest.weather). */
+   force(true | false) starts or stops a shower at once (development and tests: FK.friendsForest.weather);
+   force(on, true) keeps it that way until the next force. */
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
@@ -26,5 +27,5 @@ export function createWeather({random = Math.random} = {}) {
     return state;
   }
   const state = {get rain() { return rain; }, get wet() { return wet; }, get fresh() { return fresh; }, get phase() { return phase; }, get showers() { return showers; }, get left() { return left; }};
-  return {step, state, force(on) { if (on !== (phase === 'rain')) { left = 0; step(0); } return state; }};
+  return {step, state, force(on, stay = false) { if (on !== (phase === 'rain')) { left = 0; step(0); } if (stay) left = Infinity; else if (left === Infinity) left = range(on ? WEATHER.shower : WEATHER.dry); return state; }};
 }

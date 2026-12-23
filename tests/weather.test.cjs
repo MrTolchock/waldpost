@@ -35,4 +35,6 @@ test('a shower can be started and stopped at once (development)', async () => {
   const {createWeather} = await load('js/friends/weather.js'), w = createWeather({random: seeded(1)});
   assert.equal(w.force(true).phase, 'rain'); for (let i = 0; i < 200; i++) w.step(.1); assert.equal(w.state.rain, 1);
   assert.equal(w.force(false).phase, 'dry'); for (let i = 0; i < 200; i++) w.step(.1); assert.equal(w.state.rain, 0);
+  w.force(true, true); for (let i = 0; i < 2000; i++) w.step(1); assert.equal(w.state.rain, 1, 'kept rain does not end by itself');
+  w.force(true); for (let i = 0; i < 125; i++) w.step(1); assert.equal(w.state.phase, 'dry', 'let go, the shower ends as usual');
 });
