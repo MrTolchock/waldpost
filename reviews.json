@@ -37551,6 +37551,24 @@
       "at": "2026-12-23T09:32:10.788Z",
       "seen": true,
       "operation": "eca6d53b-e275-4d01-ac5d-3ad3ecd6ffff"
+    },
+    "picnic/rest-9@473b8013461c2cd1": {
+      "key": "picnic/rest-9",
+      "revision": "473b8013461c2cd1",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T09:32:18.554Z",
+      "seen": true,
+      "operation": "2ea58129-f0e5-4524-bef4-4ca3f202cac1"
+    },
+    "puzzle:picnic@2b45e1d7e6345a9b": {
+      "key": "puzzle:picnic",
+      "revision": "2b45e1d7e6345a9b",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T09:32:21.764Z",
+      "seen": true,
+      "operation": "39971a32-8f31-46ba-8cc6-6350a017b775"
     }
   },
   "history": [
