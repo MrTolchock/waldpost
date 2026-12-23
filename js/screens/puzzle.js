@@ -39,8 +39,8 @@
      is saved at the tap. A wrong one ends at once when the child taps something else. */
   function still() {playing?.stop();playing?.node?.classList.remove('is-chosen');playing=null;}
   function happens(node,value,right,then,{stays=right,name}={}) {
-    still();const act=FK.puzzleScenes?.play({question,value,right,node,scene,paper:body,stays,name});if(!act){then(false);return;}
-    playing=act;if(node?.matches('.puzzle-answer,.puzzle-berry-plate'))node.classList.add('is-chosen');
+    still();FK.puzzleTouch?.answered(right);const act=FK.puzzleScenes?.play({question,value,right,node,scene,paper:body,stays,name});if(!act){then(false);return;}
+    playing=act;act.holds=!!name;if(node?.matches('.puzzle-answer,.puzzle-berry-plate'))node.classList.add('is-chosen');
     act.done.then(()=>{if(playing!==act||!alive)return;playing=null;node?.classList.remove('is-chosen');then(true);});
   }
   // others: further places that are wrong too; they get the ring together with the first one.
@@ -234,7 +234,7 @@
       const label=blocked?'Felsen':current?'Hier ist das Reh':goal?'Wald':acorn?'Eichel':'Freies Feld';
       const cell=h('span',{class:'puzzle-route-cell'+(current?' post':'')+(goal?' goal':'')+(blocked?' hedge':''),role:'img','aria-label':label},blocked?picture('forest-stone'):current?FK.friendsLibrary.portrait('deer'):goal?h('span',{class:'puzzle-woods'},picture('forest-fir'),picture('oak-tree'),picture('forest-fir')):acorn?picture('forest-nut'):view.trail.includes(i)?'·':'');
       cell.dataset.cell=i;board.append(cell);
-    }}
+    }FK.puzzleTouch?.tracks(board);}
     function drawPlan(active=-1){strip.replaceChildren(...Array.from({length:SLOTS},(_,i)=>{
       if(!plan[i])return h('span',{class:'puzzle-plan-slot','aria-hidden':'true'});
       const card=button('Pfeil '+(i+1)+' '+names[plan[i]]+' wegnehmen',()=>{if(locked||walking)return;plan.splice(i,1);edit();},'puzzle-plan-card'+(i===active?' active':''),icon(plan[i]));
@@ -550,7 +550,7 @@
     body.replaceChildren(context(host,session.round,{total:session.questions.length,back:backButton,showTaskNumber:!!session.review,...(session.review?{taskNumber:FK.puzzleCatalogue.iterations(game).findIndex(it=>it.id===session.iterationIds[session.round])+1,taskTotal:FK.puzzleCatalogue.iterations(game).length}:{})}),progress(session.round,session.questions.length),h('h2',{class:'puzzle-prompt',text:question.prompt}));
     scene=h('div',{class:'puzzle-scene'});answerArea=h('div',{class:'puzzle-answers'});status=h('p',{class:'puzzle-status sr-only',role:'status','aria-live':'polite'});body.append(scene,answerArea,status);
     const renderers={nuts:renderCount,count:renderCount,reading:renderReading,rhyme:renderReading,add:renderAdd,subtract:renderSubtract,pattern:renderPattern,fireflies:renderFireflies,picnic:renderPicnic,matrix:renderMatrix,syllable:renderSyllable,robot:renderRobot,order:renderOrder,treasure:renderTreasure,neighbours:renderNeighbours,compare:renderCompare,mirror:renderMirror,vowels:renderVowels,syllables:renderSyllables,colours:renderColours,'shape-match':renderShapeMatch,leaves:renderLeaves,hide:renderHide,bridge:renderBridge,dam:renderDam,judge:renderJudge,correct:renderCorrect};
-    renderers[question.kind](question);body.scrollTop=0;
+    FK.puzzleTouch?.show(question,scene);renderers[question.kind](question);body.scrollTop=0;
     if(session.review)FK.puzzleReview.attachPreview(root,session,advance);
     // Restore a pending correct transition without accepting the same answer twice.
     if(session.solved){locked=true;scene.classList.add('is-correct');body.querySelectorAll('button:not(.puzzle-listen):not(.btn-back)').forEach(b=>b.disabled=true);later(advance);}
@@ -594,7 +594,9 @@
   FK.puzzleUI={pictureName,picture,shape,progress,context,completion:(...args)=>{cancelCompletion();cancelCompletion=completion(...args);return cancelCompletion;}};
   FK.screen('puzzle',{
     build(el){
-      root=el;backButton=FK.ui.topbar({stars:false,onBack:()=>FK.go(origin,session?.review?{reviewPuzzle:game}:{},{isBack:true})}).querySelector('.btn-back');body=h('div',{class:'puzzle-paper scroll'});root.append(body);FK.play.bindTouch(root);FK.on('puzzle-review-change',()=>{if(alive&&session&&!session.review&&!FK.puzzleReview.ready(game)){clearTimeout(timer);locked=true;blocked();}});
+      root=el;backButton=FK.ui.topbar({stars:false,onBack:()=>FK.go(origin,session?.review?{reviewPuzzle:game}:{},{isBack:true})}).querySelector('.btn-back');body=h('div',{class:'puzzle-paper scroll'});root.append(body);FK.play.bindTouch(root);
+      // A touch ends a wrong scene like the next tap does, but not one that the Aufgabe waits for.
+      FK.puzzleTouch?.bind(body,()=>{if(!alive||locked||playing?.holds)return false;still();return true;});FK.on('puzzle-review-change',()=>{if(alive&&session&&!session.review&&!FK.puzzleReview.ready(game)){clearTimeout(timer);locked=true;blocked();}});
     },
     enter(params){
       alive=true;root.scrollTop=0;game=params.game;const entry=FK.friendsLibrary.catalogue().find(g=>g.id===game);

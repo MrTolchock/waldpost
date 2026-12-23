@@ -189,5 +189,5 @@
     Promise.resolve(api.ready).then(()=>{clearTimeout(late);if(!over)return act(S,task);}).then(()=>finish(),error=>{console.error(error);finish(true);});
     return {done,node:task.node,stop(){stop();}};
   }
-  const api=FK.puzzleScenes={on:true,plays,play,has:kind=>Object.hasOwn(plays,kind),note,miss,SEE,ready:null,prepare(){}};
+  const api=FK.puzzleScenes={on:true,plays,play,pitch,has:kind=>Object.hasOwn(plays,kind),note,miss,SEE,ready:null,prepare(){}};
 })();

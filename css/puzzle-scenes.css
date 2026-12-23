@@ -66,3 +66,19 @@ body .screen-puzzle .puzzle-scene .puzzle-word.is-correct{border-color:var(--pv-
  body .screen-puzzle .puzzle-scene .puzzle-word{padding:4px 6px}
 }
 @media(max-width:340px){body .screen-puzzle .puzzle-scene .puzzle-true>.puzzle-picture{width:var(--pv-pic) !important;height:var(--pv-pic) !important}}
+
+/* «Everything can be touched»: what she touched is warm like sand, wherever it is; a thing without a cell gets a ring. */
+body .screen-puzzle .puzzle-paper .puzzle-scene :is(.puzzle-pattern-cell,.puzzle-treasures>span,.puzzle-hole,.puzzle-firefly-slot,.puzzle-mirror-cell,.puzzle-places>span,.puzzle-counter,.puzzle-picture,.puzzle-matrix-row>span){transition:background-color .2s,box-shadow .2s}
+body .screen-puzzle .puzzle-paper .puzzle-scene .is-touched.is-touched{background:#f6ead0 !important;border-color:#bb9a54 !important}
+body .screen-puzzle .puzzle-paper .puzzle-scene .puzzle-firefly-slot.is-touched.is-touched{border-style:solid !important}
+body .screen-puzzle .puzzle-paper .puzzle-scene :is(.puzzle-counter,.puzzle-objects>.puzzle-picture).is-touched{border-radius:50%;box-shadow:inset 0 0 0 2px #bb9a54}
+body .screen-puzzle .puzzle-paper .puzzle-scene .puzzle-matrix-row>.is-touched{border-radius:14px}
+body .screen-puzzle .puzzle-paper :is(.puzzle-touch-text,.puzzle-touch-text *){font-size:inherit !important;line-height:inherit}
+.puzzle-beat{position:relative}
+.puzzle-beat::after{content:'';position:absolute;left:5%;right:5%;bottom:-.02em;height:.26em;border-bottom:3px solid #899d6b;border-radius:0 0 50% 50%/0 0 100% 100%;animation:puzzle-beat .18s calc(var(--i) * .19s) ease-out both;pointer-events:none}
+.puzzle-beat:nth-child(2n)::after{border-color:#b48d68}
+.puzzle-beats{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;gap:8px;pointer-events:none}
+.puzzle-beats>i{width:36px;height:9px;border-bottom:3px solid #899d6b;border-radius:0 0 50% 50%/0 0 100% 100%;animation:puzzle-beat .18s ease-out both}
+.puzzle-beats>i:nth-child(2n){border-color:#b48d68}
+@keyframes puzzle-beat{from{opacity:0;transform:scaleX(.5)}}
+body .screen-puzzle .puzzle-paper .puzzle-track>.puzzle-picture{width:calc(var(--pv-cell) * .5) !important;height:calc(var(--pv-cell) * .5) !important;opacity:.75}
