@@ -42,3 +42,7 @@ section.pl-screen .pl-versions .btn:disabled{opacity:.6}
 .ff-dev.ff-guest{letter-spacing:.08em}
 /* Settings → Spieler: the child's name for the start screen. */
 .ff-player-name{min-height:48px;box-sizing:border-box;width:min(100%,360px);padding:8px 14px;border-radius:14px;border:1px solid #cdb68c;background:#fffaf0;font:400 18px/1.3 Andika,sans-serif;color:#4a3b2a}
+/* The names are entered once, so they sit in a quiet fold below the player buttons. */
+.ff-player-names{margin-top:4px}
+.friends-interface .ff-player-names summary{box-sizing:border-box;min-height:48px;padding:12px 0;cursor:pointer;font:400 16px/1.5 var(--type-body);color:var(--wb-ink-soft)}
+.ff-player-names .ff-player-name-field{margin-top:12px}

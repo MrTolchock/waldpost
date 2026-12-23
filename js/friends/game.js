@@ -155,7 +155,10 @@ function meet(id){
     FK.ui.toast("Dieses Rätsel wartet noch auf die Freigabe von Erwachsenen.");return;}
   // a short close shot of the two friends, then the puzzle opens
   if(framing)return;const wait=world.frame?.(id)||0;framing=true;
-  setTimeout(()=>{framing=false;if(!state.canPuzzle(id)||panel==='puzzle')return;state.record('friend_visited',{host:id,puzzleId:game.id});if(panel)close();world.pause(true);FK.friendsLibrary.visit(game);},wait*1000);
+  setTimeout(()=>{framing=false;if(!state.canPuzzle(id)||panel==='puzzle')return;state.record('friend_visited',{host:id,puzzleId:game.id});if(panel)close();world.pause(true);
+    // A child is playing now: the adult menus ask their calculation again (js/core/adult.js).
+    if(FK.playLog.recording())FK.adult?.lock();
+    FK.friendsLibrary.visit(game);},wait*1000);
 }
 function sequence(item,finish=false){
   finalSleep=finish;returnArea=area;
