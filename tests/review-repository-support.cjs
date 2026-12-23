@@ -46,12 +46,12 @@ async function installRemote(context,server=remoteServer()){
  await context.route('https://api.github.com/**',handle);return server;
 }
 async function seedFromPage(page,server,ids){
- const exported=await page.evaluate(ids=>{
-  for(const id of ids){for(const it of FK.puzzleCatalogue.iterations(id)){FK.puzzleReview.seen(id,it.id);FK.puzzleReview.decide(id,it.id,'approved');}FK.puzzleReview.decide(id,null,'approved');}
-  return FK.puzzleReview.exportData();
+ // Built in one go: thousands of single decisions would each save the whole review again and take minutes.
+ const approved=await page.evaluate(ids=>{
+  const C=FK.puzzleCatalogue,at=new Date().toISOString(),entry=(key,revision)=>({key,revision,status:'approved',note:'',at,seen:true});
+  return ids.flatMap(id=>[...C.iterations(id).map(it=>entry(it.id,C.iterationRevision(id,it))),entry('puzzle:'+id,C.puzzleRevision(id))]);
  },ids);
- const ledger=server.ledger;
- for(const decision of Object.values(exported.decisions))ledger.entries[decision.key+'@'+decision.revision]={...decision,seen:decision.key.startsWith('puzzle:')||exported.seen[decision.key]===decision.revision};
+ const ledger=server.ledger;for(const entry of approved)ledger.entries[entry.key+'@'+entry.revision]=entry;
  server.ledger=ledger;await page.evaluate(()=>FK.reviewRepository.refresh());
 }
 // Since 9.4.47 the den holds its letter back while no Rätsel is released (release review R-1). World suites that start
