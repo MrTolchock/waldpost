@@ -37659,6 +37659,24 @@
       "at": "2026-12-23T09:36:07.085Z",
       "seen": true,
       "operation": "d1c643ee-87e8-4fb3-a6cc-2039ef1f8f86"
+    },
+    "robot/kurz-0@b031568bc0cb4d4d": {
+      "key": "robot/kurz-0",
+      "revision": "b031568bc0cb4d4d",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T09:36:14.305Z",
+      "seen": true,
+      "operation": "14957703-f737-4ce9-9e11-f5ca0fa39540"
+    },
+    "robot/kurz-1@bb65b8e0180ff4ba": {
+      "key": "robot/kurz-1",
+      "revision": "bb65b8e0180ff4ba",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T09:36:21.178Z",
+      "seen": true,
+      "operation": "8f5c69fd-a19c-453c-9118-490a58d65bd8"
     }
   },
   "history": [
