@@ -32,7 +32,7 @@ function places(groundY) {
 }
 
 /* Into Biber's lodge he dives, as beavers do: a run-up, a leap, under water to the lodge, up through the hole in the floor and a good shake; the same way back. */
-const RUN = .38, LEAP = .78, UNDER = 1.15, RISE = .6, SHAKE = 1.55;
+const DUCK = .5, RUN = .38, LEAP = .78, UNDER = 1.15, RISE = .6, SHAKE = 1.55;
 
 export function createVisits({scene, camera, groundY, onIn, onOut, water = 0, cue = () => {}}) {
   const all = places(groundY), floor = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
@@ -46,7 +46,7 @@ export function createVisits({scene, camera, groundY, onIn, onOut, water = 0, cu
   const RAISE = .65, seen = new THREE.Vector3(); let spy = -1;   // seconds since he took the field glasses, -1: they lie on the sill
   const lower = () => { if (spy < 0) return; if (spy > RAISE) dark = 1; spy = -1; if (room?.glasses) room.glasses.visible = true; };
   const spray = createSpray(scene); let arrive = -1, wetT = 0;
-  let kind = 'sett', place = all.sett, room = null, phase = null, t = 0, dark = 0, from = null, goal = null, speed = 0; const at = {x: 0, z: 0, yaw: 0};
+  let kind = 'sett', place = all.sett, room = null, phase = null, t = 0, dark = 0, from = null, goal = null, speed = 0; const at = {x: 0, z: 0, yaw: 0}; let ducks = false;   // he is swimming already, and only dives under
   function build(k) { const p = all[k]; if (!p.room) { p.room = p.make(); scene.add(p.room.group); } return p.room; }
   const inside = () => phase === 'room' || phase === 'out';
   /** From a to b in an arc, `h` high; u 0…1. */
@@ -57,8 +57,9 @@ export function createVisits({scene, camera, groundY, onIn, onOut, water = 0, cu
   /** The dive from the bank, and the climb back out onto it. */
   function dip(dt, reduced) {
     const {stand, hole, dive} = place, bank = {x: stand.x, z: stand.z, y: groundY(stand.x, stand.z)}, sea = {...dive, y: water}, there = Math.atan2(dive.x - bank.x, dive.z - bank.z), was = t; t += dt; const over = (at, f) => { if (was < at && t >= at) f(); };
-    if (phase === 'dive') { if (reduced && t < RUN + LEAP) t = RUN + LEAP + .3; turn(there, dt * 10); const end = RUN + LEAP; dark = ease((t - end - UNDER + .6) / .5); over(end - .07, () => splash(sea, 60)); for (const [d, k] of [[.35, .3], [.65, .6], [.95, .85]]) if (!reduced) over(end + d, () => { const x = sea.x + (hole.x - sea.x) * k, z = sea.z + (hole.z + .6 - sea.z) * k; spray.ring(x, water + .03, z, .55, .9); spray.burst(x, water, z, 4, {out: .4, up: .9, wide: .16, floor: water - .05, drop: .06}); });
+    if (phase === 'dive') { if (reduced && t < RUN + LEAP) t = RUN + LEAP + .3; turn(ducks ? Math.atan2(hole.x - sea.x, hole.z - sea.z) : there, dt * 10); const end = RUN + LEAP; dark = ease((t - end - UNDER + .6) / .5); over(end - (ducks ? .3 : .07), () => splash(sea, ducks ? 26 : 60, ducks ? .6 : 1)); for (const [d, k] of [[.35, .3], [.65, .6], [.95, .85]]) if (!reduced) over(end + d, () => { const x = sea.x + (hole.x - sea.x) * k, z = sea.z + (hole.z + .6 - sea.z) * k; spray.ring(x, water + .03, z, .55, .9); spray.burst(x, water, z, 4, {out: .4, up: .9, wide: .16, floor: water - .05, drop: .06}); });
       if (t >= end + UNDER) { phase = 'room'; onIn?.(kind); room.group.visible = true; at.x = room.pool.x; at.z = room.pool.z; at.yaw = Math.atan2(room.mouth.x - at.x, room.mouth.z - at.z); goal = null; dark = 1; arrive = reduced ? RISE + SHAKE : 0; return null; }
+      if (ducks && t < end) { const u = 1 - (end - t) / DUCK; return {...sea, y: water - .7 - 1.1 * ease(u), floor: water, yaw: at.yaw, moving: false, speed: 0, state: {action: 'trick', trick: 'divein', u: .55 + .45 * u}}; }
       if (t < RUN) return {...bank, floor: bank.y, yaw: at.yaw, moving: false, speed: 0, state: {action: 'trick', trick: 'divein', u: .25 * t / RUN}};
       if (t < end) { const u = (t - RUN) / LEAP, p = arc(bank, {...sea, y: water - .9}, u, 1.25); return {...p, floor: Math.min(p.y, u < .3 ? bank.y : water), yaw: at.yaw, moving: false, speed: 0, state: {action: 'trick', trick: 'divein', u: .25 + .75 * u}}; }
       const k = ease((t - end) / UNDER); return {x: sea.x + (hole.x - sea.x) * k, z: sea.z + (hole.z + .6 - sea.z) * k, y: water - 3, floor: water, yaw: at.yaw, moving: false, speed: 0, state: {}}; }
@@ -90,7 +91,7 @@ export function createVisits({scene, camera, groundY, onIn, onOut, water = 0, cu
     get kind() { return kind; }, get open() { return inside() && !!room.open; },
     get inside() { return inside(); }, /** In the leap, under water or climbing out of the pond. */ get diving() { return phase === 'dive' || phase === 'ashore'; }, get busy() { return !!phase; }, get place() { return room && {x: at.x, y: room.y, z: at.z}; }, get room() { return room; },
     /** Fuchs stands in front of place `k` at `pos` and goes in. */
-    enter(k, pos, yaw) { if (phase) return; kind = k; place = all[k]; room = build(k); floor.constant = -room.y; phase = place.dive ? 'dive' : 'in'; t = 0; from = {x: pos.x, z: pos.z}; at.yaw = yaw; },
+    enter(k, pos, yaw, afloat = false) { if (phase) return; kind = k; place = all[k]; room = build(k); floor.constant = -room.y; phase = place.dive ? 'dive' : 'in'; t = 0; ducks = afloat; if (afloat) t = RUN + LEAP - DUCK; from = {x: pos.x, z: pos.z}; at.yaw = yaw; },
     /** Out through the tunnel; `now`: at once, without the way (a letter, a teleport). */
     leave(now = false) { if (!phase) return; if (now) { const was = inside(); end(); dark = 0; veil.visible = false; if (was) onOut(place.stand, place.yaw); return; } if (phase === 'room') { phase = 'out'; t = 0; goal = null; } },
     /** A tap in the room, as a ray from the camera. */
