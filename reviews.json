@@ -37398,6 +37398,24 @@
       "at": "2026-12-23T09:29:19.447Z",
       "seen": true,
       "operation": "658b0482-955c-4319-bba0-9629169f538a"
+    },
+    "picnic/doppelt-2@8784e55f2869cf51": {
+      "key": "picnic/doppelt-2",
+      "revision": "8784e55f2869cf51",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T09:29:31.434Z",
+      "seen": true,
+      "operation": "64f6169e-aa7d-4052-a7f4-64d1b5988007"
+    },
+    "picnic/doppelt-3@a4a527d06b879c38": {
+      "key": "picnic/doppelt-3",
+      "revision": "a4a527d06b879c38",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T09:29:37.388Z",
+      "seen": true,
+      "operation": "64395e68-2efd-43c8-8523-0fe96a6a9d99"
     }
   },
   "history": [
