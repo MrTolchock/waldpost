@@ -26,7 +26,7 @@ export function createTestPanel({go, relight}) {
   const show = () => { for (const [on, b] of sky) b.setAttribute('aria-pressed', String(rain === on)); for (const [v, b] of light) b.setAttribute('aria-pressed', String(hour === v)); };
   const list = h('div', {class: 'ff-test-list', id: 'ff-test-list', hidden: true, role: 'group', 'aria-label': 'Orte und Wetter'},
     group('Wetter', sky.map(s => s[1])), group('Licht', light.map(l => l[1])), group('Orte', SPOTS.map(s => place(...s))), group('Freunde', friends));
-  const button = h('button', {type: 'button', class: 'ff-dev ff-test-button', text: 'Orte & Wetter', 'aria-expanded': 'false', 'aria-controls': 'ff-test-list', onclick: () => { list.hidden = !list.hidden; button.setAttribute('aria-expanded', String(!list.hidden)); }});
+  const button = h('button', {type: 'button', class: 'ff-test-button', text: 'Orte & Wetter', 'aria-expanded': 'false', 'aria-controls': 'ff-test-list', onclick: () => { list.hidden = !list.hidden; button.setAttribute('aria-expanded', String(!list.hidden)); }});
   function close() { list.hidden = true; button.setAttribute('aria-expanded', 'false'); }
   return {button, list, close, get hour() { return hour; }};
 }
