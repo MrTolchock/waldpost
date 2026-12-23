@@ -432,6 +432,32 @@
   };
   // 25 Nov (owner, second request): only sentences and questions are read; the single-word Aufgaben are retired.
   pools['friends-badger']=pools['friends-badger'].filter(it=>{const [home,key]=it.id.split('/');return home!=='friends-mouse'&&!retiredReading[home]?.includes(key);}).map(it=>{const wrong=plausibleReading[it.id];if(wrong)it.question.choices=[it.question.answer,...wrong];return it;});
+  /* «Now she asks» (version 13, owner's pick of 23 Dec 2026): a friend does the task, sometimes he errs, and the child checks him.
+     Igel: she sets out ladybirds and he counts them. [places, ladybirds already there, at least so many, his slip, where on his way] */
+  const slips={skip:'lässt einen Käfer aus',twice:'zählt einen Käfer doppelt',jump:'lässt eine Zahl aus',none:'zählt richtig'};
+  [
+    [10,[0,2,3,6],5,'skip',.5],[10,[1,4,5,7,8],5,'none',0],[10,[0,3,5,9],5,'twice',.4],[10,[2,4,6,7,8],5,'skip',.8],[10,[1,2,5,8],5,'twice',.7],[10,[0,1,4,6,9],5,'none',0],
+    [15,[0,1,3,4,6,8,9,11,13],11,'skip',.6],[15,[0,2,3,5,7,8,10,12,14],11,'twice',.5],[15,[1,2,4,5,6,8,11,12,14],11,'jump',.6],
+    [20,[0,1,3,5,6,8,9,12,13,15,17,18],14,'none',0],[20,[1,2,4,5,7,8,10,11,13,16,18,19],14,'jump',.8],[20,[0,2,4,6,7,9,10,12,14,15,16,19],14,'skip',.8]
+  ].forEach(([places,preset,min,slip,at],n)=>add('count','check-'+n,'Der Igel zählt bis '+places+' und '+slips[slip],{kind:'judge',prompt:'Setze Marienkäfer auf die Wiese.',places,preset,min,slip,at}));
+  // Dachs: he reads one word wrong, now at the end of the sentence, now in the middle. The picture shows what is true; every
+  // word on the cards fits the sentence.
+  // [sentence as he reads it, his wrong word, the right word, two more words, pictures]
+  [
+    ['Der Fisch schwimmt im Baum.','Baum','Teich',['Korb','Nest'],['fish-swim','habitat-pond']],
+    ['Im Topf sitzt ein Vogel.','Topf','Nest',['Teich','Bett'],['blackbird','nest']],
+    ['Das Eichhörnchen liest eine Nuss.','liest','frisst',['malt','kauft'],['squirrel-nut']],
+    ['Jetzt rennt der Fuchs.','rennt','schläft',['fliegt','springt'],['fox-sleep']],
+    ['Auf der Katze sitzt eine Biene.','Katze','Blume',['Wolke','Glocke'],['bee-on-flower']],
+    ['Hier fliegt ein Frosch.','fliegt','springt',['schläft','liest'],['frog-jump']],
+    ['Der Igel hat Federn.','Federn','Stacheln',['Flossen','Räder'],['hedgehog']],
+    ['Die Kuh frisst ein Blatt.','Kuh','Raupe',['Maus','Biene'],['caterpillar-eat-leaf']],
+    ['Die Katze trägt ihr Haus.','Katze','Schnecke',['Ente','Maus'],['snail']],
+    ['Der Biber nagt am Käse.','Käse','Ast',['Tisch','Ball'],['beaver-gnaw']],
+    ['Am Baum hängt ein Fisch.','Fisch','Apfel',['Hut','Ball'],['tree','apple']],
+    ['Der Schneemann ist aus Sand.','Sand','Schnee',['Holz','Stein'],['snowman']],
+    ['Die Ente gibt uns Milch.','Ente','Kuh',['Katze','Biene'],['cow','milk-jug']]
+  ].forEach(([text,wrong,answer,others,pictures],n)=>add('friends-badger','slip-'+n,'Der Dachs liest «'+text+'»',{kind:'correct',prompt:'Welches Wort ist falsch?',text,wrong,pictures,answer,choices:[answer,...others]}));
   const canonical=v=>Array.isArray(v)?'['+v.map(canonical).join(',')+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}':JSON.stringify(v);
   function hash(v){const s=canonical(v);let a=2166136261,b=5381;for(let i=0;i<s.length;i++){a=Math.imul(a^s.charCodeAt(i),16777619);b=Math.imul(b,33)^s.charCodeAt(i);}return (a>>>0).toString(16).padStart(8,'0')+(b>>>0).toString(16).padStart(8,'0');}
   function puzzle(id){const g=FK.friendsLibrary.catalogue().find(g=>g.id===id),m=meta[id];return g&&m?{...g,hostName:C.hosts[g.host].name,reference:m[0],competence:m[1],difficulty:m[2],displayDifficulty:m[3]||m[2],instruction:R.instructions[id]}:null;}
@@ -452,7 +478,7 @@
     pool.sort((a,b)=>Number(previous.includes(a.id))-Number(previous.includes(b.id)));
     // «Lesen und verstehen» (25 Nov, release review 9.4.46 C-1): no picture appears twice in a round, so an answer is
     // never offered again as a wrong picture and no Aufgabe can be solved by recall. If too few remain, the round still has five.
-    const pictures=q=>['reading','colours'].includes(q.kind)?q.choices.map(c=>Array.isArray(c)?'puzzle-flower-'+c[0]:c):[];
+    const pictures=q=>q.kind==='correct'?q.pictures:['reading','colours'].includes(q.kind)?q.choices.map(c=>Array.isArray(c)?'puzzle-flower-'+c[0]:c):[];
     const shown=new Set(),fresh=it=>pictures(it.question).every(p=>!shown.has(p));
     const chosen=[];for(const strict of [true,false])for(const it of pool){if(chosen.length===5)break;if(chosen.includes(it)||strict&&!fresh(it))continue;if(it.question.glyph&&chosen.some(c=>c.question.glyph===it.question.glyph))continue;chosen.push(it);pictures(it.question).forEach(p=>shown.add(p));}return arrange(chosen,r);}
   // Number cards always read in ascending order, like the neighbours row; other choices are shuffled (23 Nov review).

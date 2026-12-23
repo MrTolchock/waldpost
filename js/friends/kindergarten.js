@@ -21,7 +21,7 @@
     picnic:['Bis 8 Beeren: 0.2; bis 12: 0.3; bis 16: 0.4; bis 20: 1.1; ohne die Aufgaben zum Lesen',q=>q.goal?null:q.total<=8?'0.2':q.total<=12?'0.3':q.total<=16?'0.4':'1.1'],
     'friends-ibex':['Dreiermuster aus zwei Dingen: 0.3; aus drei Dingen: 0.4; Vierermuster: 1.1; Muster weiterbauen wie geschrieben',(q,written)=>q.kind==='dam'?written:written==='1.2'?'1.1':new Set(q.sequence).size===2?'0.3':'0.4'],
     'friends-beaver':['Zwei verschiedene Dinge: 0.3; drei: 0.4',(q,written)=>written==='1.1'?'0.3':'0.4'],
-    count:['6–8 Marienkäfer: 0.3; 9–10: 0.4; 11–12: 1.1; 13–15: 1.2',q=>q.count<=8?'0.3':q.count<=10?'0.4':q.count<=12?'1.1':'1.2'],
+    count:['6–8 Marienkäfer: 0.3; 9–10: 0.4; 11–12: 1.1; 13–15: 1.2; dem Igel beim Zählen zuschauen: bis 10 0.4, mehr 1.2',q=>q.kind==='judge'?(q.places<=10?'0.4':'1.2'):q.count<=8?'0.3':q.count<=10?'0.4':q.count<=12?'1.1':'1.2'],
     rocket:['Bis 7 Plätze, höchstens 4 leer: 0.2; bis 10 Plätze, höchstens 5 leer: 0.3, sonst 0.4; 11–20 Plätze, höchstens 4 leer: 1.1, sonst 1.2',q=>q.total<=7&&q.answer<=4?'0.2':q.total<=10?(q.answer<=5?'0.3':'0.4'):q.answer<=4?'1.1':'1.2'],
     neighbours:['Bis 10 nur «danach»: 0.3, beide Nachbarn: 0.4; bis 20: 1.1 und 1.2; bis 100: 1.4 und 2.1',q=>{const after=q.given==='left';return q.n<10?(after?'0.3':'0.4'):q.n<20?(after?'1.1':'1.2'):after?'1.4':'2.1';}],
     robot:['Schritt für Schritt bis 7 Schritte: 0.3, länger: 0.4; Plan bis 5 Schritte: 1.1; 6–7: 1.2; länger oder mit Eichel: 1.3',(q,written)=>written==='1.1'?(FK.routes.shortest(q)<=7?'0.3':'0.4'):{'1.2':'1.1','1.3':'1.2','1.4':'1.3'}[written]],

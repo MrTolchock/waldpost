@@ -18,7 +18,7 @@
 body .screen-puzzle .puzzle-paper .puzzle-letter-gap.is-filled{color:transparent}
 body .screen-puzzle .puzzle-paper .puzzle-letter-gap.is-correct{background:var(--pv-ok-bg) !important;box-shadow:0 0 0 1px var(--pv-ok-line) !important}
 /* The answer that is being tried. */
-body .screen-puzzle .puzzle-button.is-chosen{background:#f6ead0;border-color:#bb9a54}
+body .screen-puzzle .puzzle-paper .puzzle-button.is-chosen{background:#f6ead0;border-color:#bb9a54}
 /* A place whose picture stands on the layer above it. */
 body .screen-puzzle .puzzle-paper .puzzle-scene .is-taken{border:1px solid var(--pv-card-line) !important;border-radius:14px;color:transparent !important}
 body .screen-puzzle .puzzle-paper .puzzle-scene .is-taken.is-correct{border-color:var(--pv-ok-line) !important;background:var(--pv-ok-bg) !important}
@@ -26,3 +26,43 @@ body .screen-puzzle .puzzle-paper .puzzle-scene .is-taken.is-correct{border-colo
 body .screen-puzzle .puzzle-paper .puzzle-stage .is-missing,
 body .screen-puzzle .puzzle-paper .puzzle-scene .is-missing{border:2px dashed #a5734f !important;background:#fff1df !important;color:#a5734f !important}
 body .screen-puzzle .puzzle-paper .puzzle-scene .is-taken.is-missing{color:transparent !important}
+
+/* «Now she asks»: what the friend says, the places she fills, the Igel's numbers, the Dachs' words. */
+body .screen-puzzle .puzzle-context>.puzzle-says{position:relative;flex:0 1 auto;min-width:0;padding:6px 14px;border:1px solid var(--pv-card-line);border-radius:14px;background:var(--pv-card);color:#4b3b2d;font:700 var(--pv-prompt)/1.25 var(--read)}
+.puzzle-context>.puzzle-says::before{content:'';position:absolute;left:-7px;top:50%;width:11px;height:11px;margin-top:-6px;border:1px solid var(--pv-card-line);border-width:0 0 1px 1px;background:var(--pv-card);transform:rotate(45deg)}
+@media(max-width:600px){body .screen-puzzle .puzzle-context>.puzzle-says{padding:5px 10px;font-size:20px}}
+body .screen-puzzle .puzzle-places{display:grid;--pv-cell:min(calc(var(--pv-pic) + 10px),calc((100cqi - 4 * var(--pv-gap)) / 5));grid-template-columns:repeat(5,var(--pv-cell));gap:var(--pv-gap);justify-content:center}
+body .screen-puzzle .puzzle-places>*{position:relative;display:grid;place-items:center;box-sizing:border-box;width:var(--pv-cell) !important;height:var(--pv-cell) !important;min-width:0 !important;min-height:0 !important;padding:4px !important;border:1px solid var(--pv-card-line);border-radius:14px !important;background:var(--pv-card);box-shadow:none}
+body .screen-puzzle .puzzle-places>*>.puzzle-picture{width:calc(var(--pv-cell) - 10px) !important;height:calc(var(--pv-cell) - 10px) !important}
+body .screen-puzzle .puzzle-places>.is-free{border:2px dashed #b39a70}
+body .screen-puzzle .puzzle-places>.is-away{border-color:transparent;background:transparent}
+body .screen-puzzle .puzzle-scene .puzzle-tag{--tag:min(var(--pv-prompt),calc(var(--pv-cell) * .37));position:absolute;right:-3px;bottom:-3px;box-sizing:border-box;min-width:calc(var(--tag) + 8px);height:calc(var(--tag) + 8px);padding:0 4px;border:1px solid #bb9a54;border-radius:99px;background:#fff;color:#4b3b2d;font-size:var(--tag) !important;line-height:calc(var(--tag) + 6px);text-align:center}
+.puzzle-tag:nth-last-child(2){right:auto !important;left:-3px}
+/* The answers keep their row from the start: the button, both verdicts and the word cards stand in the same place. */
+body .screen-puzzle .puzzle-answers.puzzle-check-row{display:flex;min-height:104px;align-items:center;align-content:center}
+body .screen-puzzle .puzzle-answers.puzzle-check-row:has(>.puzzle-verdict){display:grid;grid-template-columns:repeat(2,minmax(0,200px));align-items:stretch}
+body .screen-puzzle .puzzle-friend-go{display:flex;align-items:center;gap:12px;padding:6px 26px 6px 12px !important}
+body .screen-puzzle .puzzle-friend-go>.forest-portrait{width:52px;height:52px;flex:none}
+body .screen-puzzle .puzzle-friend-go>span{font-size:var(--pv-prompt) !important}
+body .screen-puzzle .puzzle-friend-go:disabled{opacity:.45}
+body .screen-puzzle .puzzle-answers .puzzle-verdict{display:grid;justify-items:center;gap:2px;width:100%;min-width:0;max-width:none;padding:8px 6px}
+.puzzle-verdict>.utility-icon{width:40px;height:40px}
+body .screen-puzzle .puzzle-answers .puzzle-verdict>b{font-size:var(--pv-prompt) !important}
+/* The picture stands on the sentence, with room above it for what happens. */
+body .screen-puzzle .puzzle-paper>.puzzle-scene:has(>.puzzle-words){min-height:clamp(176px,33dvh,250px);justify-content:flex-end;gap:10px}
+body .screen-puzzle .puzzle-true{display:flex;justify-content:center;align-items:flex-end;gap:12px;flex:1;order:-1}
+body .screen-puzzle .puzzle-scene .puzzle-true>.puzzle-picture{width:calc(var(--pv-pic) * 1.5) !important;height:calc(var(--pv-pic) * 1.5) !important}
+body .screen-puzzle .puzzle-scene .puzzle-words{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 6px;max-width:none}
+body .screen-puzzle .puzzle-scene .puzzle-word{box-sizing:border-box;min-width:0;min-height:0;padding:5px 9px;border:1px solid transparent;border-radius:14px;background:none;box-shadow:none;color:#4b3b2d}
+body .screen-puzzle .puzzle-scene button.puzzle-word{min-height:48px;border-color:var(--pv-card-line);background:var(--pv-card)}
+body .screen-puzzle .puzzle-scene .puzzle-word-end{display:inline-flex;align-items:center}
+body .screen-puzzle .puzzle-scene .puzzle-word:has(>i){display:inline-grid;place-items:center}
+.puzzle-word>:is(i,b){grid-area:1/1}.puzzle-word>i{visibility:hidden;font-style:normal}
+body .screen-puzzle .puzzle-scene .puzzle-word.is-correct{border-color:var(--pv-ok-line);background:var(--pv-ok-bg) !important}
+.puzzle-stage .puzzle-word{padding:5px 9px;border:1px solid #bb9a54;border-radius:14px;background:#f6ead0;color:#4b3b2d;line-height:1.3;white-space:nowrap}
+@media(max-width:600px){
+ body .screen-puzzle .puzzle-answers.puzzle-check-row.is-words{min-height:152px}
+ body .screen-puzzle .puzzle-scene .puzzle-words{gap:6px 4px}
+ body .screen-puzzle .puzzle-scene .puzzle-word{padding:4px 6px}
+}
+@media(max-width:340px){body .screen-puzzle .puzzle-scene .puzzle-true>.puzzle-picture{width:var(--pv-pic) !important;height:var(--pv-pic) !important}}

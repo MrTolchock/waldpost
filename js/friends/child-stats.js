@@ -67,10 +67,12 @@
       case 'subtract':return q.a+' − '+q.b;
       case 'compare':return many(q.a,'Fisch','Fische')+' und '+many(q.b,'Fisch','Fische')+' vergleichen';
       case 'count':return q.count+' Marienkäfer zählen';
+      case 'judge':return 'Prüfen, ob der Igel richtig zählt (bis '+q.places+')';
       case 'fireflies':return 'Von '+q.filled+' auf '+q.total+' ergänzen';
       case 'neighbours':return q.given==='left'?'Die Zahl nach '+q.n:'Die Nachbarn von '+q.n;
       case 'picnic':return q.text?'«'+q.text+'»':q.total+' Beeren auf '+q.friends+' Freunde verteilen';
       case 'reading':case 'colours':return '«'+q.text+'»';
+      case 'correct':return 'Das falsche Wort finden: «'+q.text+'»';
       case 'rhyme':return 'Was reimt sich auf «'+q.text+'»?';
       case 'syllable':return 'Silben von «'+q.word+'»';
       case 'syllables':return '«'+q.word+'» aus Silben bauen';

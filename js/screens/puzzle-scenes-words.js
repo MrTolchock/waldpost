@@ -159,6 +159,41 @@
     beaver:[[],async c=>{await c.come(-.85,0,.95);c.pose(c.me,'beaver-carry-stick');await c.go(c.me,-.05,0,480,{hops:3,hop:.05});for(const [x,y,r] of [[.7,0,0],[.95,0,50],[.82,.22,-30]]){c.add('forest-branch',x,y,.4,{r});c.sound('click');await c.wait(140);}await c.do(c.me,'hop',260);}]
   };
 
+  /* ---- the Dachs reads one word wrong: first what he read, then what is true. By the right word. ---- */
+  const no=async(c,a)=>{c.sound('nope');await c.do(a,'shake',420,{size:7});},nibble=async(c,a,food,n=3)=>{for(let k=0;k<n;k++){c.sound('tick');c.do(food,'shake',200,{size:3});await c.do(a,'bite',230);}};
+  const stories={
+    Teich:[async(c,fish,pond)=>{
+      c.go(pond,.9,0,200,{o:0});const tree=c.back(c.add('tree',.2,0,1.2));await c.go(fish,-.05,.55,420,{s:.6,arc:.2});c.sound('blub');await c.go(fish,.45,.58,340,{wave:.04});fish.flip=-1;await c.go(fish,-.05,.5,340,{wave:.04});
+      c.do(tree,'sway',420,{size:5});await c.go(fish,-.5,0,300,{ease:'in',r:-50});c.sound('nope');await c.do(fish,'hop',240);
+    },async(c,fish,pond)=>{c.back(pond);c.go(pond,.2,0,300,{s:1.3});await c.go(fish,.05,.42,460,{s:.36,arc:.3});c.sound('blub');await c.go(fish,.5,.38,380,{wave:.03});fish.flip=-1;await c.go(fish,-.05,.4,420,{wave:.03});}],
+    Nest:[async(c,bird,nest)=>{
+      c.go(nest,.9,0,200,{o:0});const pot=c.add('vocab-pot',.3,0,.85);await c.go(bird,.3,.62,420,{s:.5,arc:.2});for(let k=0;k<2;k++){c.sound('blub');c.do(bird,'hop',300);await c.do(pot,'shake',320,{size:4});}
+      c.sound('nope');await c.go(bird,-.75,0,360,{s:.6,arc:.3});
+    },async(c,bird,nest)=>{c.go(nest,.25,0,260,{s:1.05});await c.go(bird,.25,.48,480,{s:.6,arc:.4});c.note(8);await c.do(bird,'wriggle',340);c.note(10);await c.do(bird,'nod',340);}],
+    frisst:[async(c,a)=>{c.pose(a,'squirrel-sit');const book=c.add('book',.6,0,.8),nut=c.add('forest-nut',.6,.3,.34);await c.go(a,-.25,0,260,{s:.95});for(let k=0;k<2;k++){c.sound('page');c.do(nut,'hop',300,{size:8});await c.do(a,'nod',420,{size:6});}await no(c,a);},
+      async(c,a)=>{await c.go(a,0,0,240,{s:1.1});for(let k=0;k<4;k++){c.sound('tick');await c.do(a,'bite',210);}c.note(9);await c.do(a,'hop',300);}],
+    'schläft':[async(c,a)=>{c.pose(a,'fox-run');await c.go(a,c.side,0,420,{o:0,hops:3,hop:.14,ease:'in'});c.put(a,-c.side,0);await c.go(a,-.1,0,460,{o:1,hops:3,hop:.14,ease:'out'});c.sound('nope');c.pose(a,'fox-sleep');await c.do(a,'breathe',420);},
+      async(c,a)=>{c.go(a,-.15,0,300,{s:1.05});const moon=c.add('moon',.85,.2,.36,{still:true,o:0});c.go(moon,.85,.7,620,{o:1});for(const n of [5,3,1]){c.note(n);await c.do(a,'breathe',520);}}],
+    Blume:[async(c,a)=>{c.go(a,0,0,160,{o:0});const cat=c.add('cat-sit',0,0,1.05),bee=c.add('bee',-1.2,.7,.34,{still:true,o:0});await c.go(bee,.12,.84,420,{o:1,buzz:.07});await c.do(cat,'nod',260,{size:6});await no(c,cat);await c.go(bee,1.4,.8,360,{o:0,buzz:.08});},
+      async(c,a)=>{c.pose(a,'flower');c.go(a,0,0,260,{s:1.05});const bee=c.add('bee',-1.3,.55,.42,{still:true,o:0});await c.go(bee,.02,.55,560,{o:1,buzz:.08});c.off(bee);c.pose(a,'bee-on-flower');c.note(8);await c.do(a,'sway',420,{size:5});c.note(10);await c.do(a,'bite',260);}],
+    springt:[async(c,a)=>{const bird=c.add('bird-fly',-1.3,.55,.5,{still:true,o:0});c.go(bird,1.3,.7,1050,{o:1,wave:.1,ease:'line'});await c.go(a,.55,.6,620,{s:.6,wave:.08});await c.go(a,.7,.62,300,{wave:.05});c.pose(a,'frog-sit');c.sound('nope');await c.go(a,.7,0,240,{ease:'in'});await c.do(a,'wriggle',260);},
+      async(c,a)=>{c.pose(a,'frog-sit');for(const x of [-.55,.55]){await c.do(a,'bite',150);c.pose(a,'frog-jump');c.sound('plip');await c.go(a,x,0,400,{s:.9,arc:.45,ease:'line'});c.pose(a,'frog-sit');}c.note(8);await c.do(a,'wriggle',300);}],
+    Stacheln:[async(c,a)=>{await c.go(a,0,0,160,{s:.95});const plumes=[];for(const [x,y,r] of [[-.36,.36,-38],[-.12,.56,-14],[.12,.56,12]]){plumes.push(c.back(c.add('forest-feather',x,y,.46,{r})));c.sound('pop');await c.wait(110);}await c.do(a,'hop',280);c.do(a,'shake',460,{size:8});c.sound('nope');await all(plumes.map((f,k)=>c.go(f,(k-1)*.95,0,620,{drift:.08,waves:1.2,r:80,o:.2,delay:k*50})));},
+      async(c,a)=>{await c.go(a,0,0,160,{s:.95});await wakes.hedgehog(c,a);}],
+    Raupe:[async(c,a)=>{c.go(a,0,0,160,{o:0});const cow=c.add('cow',-1.2,0,1.15,{still:true,o:0}),leaf=c.add('leaf',.62,0,.5);await c.go(cow,-.2,0,420,{o:1,hops:2,hop:.05});[12,9].forEach((n,k)=>c.wait(k*200).then(()=>c.note(n)));c.do(cow,'nod',560,{size:7});await eat(c,leaf,[.32,.18,0],.55);await no(c,cow);},
+      async(c,a)=>{const leaf=c.add('leaf',.55,0,.7);c.pose(a,'caterpillar');await c.go(a,-.08,0,300,{s:.85,hops:2,hop:.03});c.do(a,'nod',620,{size:4});await eat(c,leaf,[.5,.3,0],.45);c.note(9);await c.do(a,'hop',280);}],
+    Schnecke:[async(c,a)=>{c.go(a,0,0,160,{o:0});const cat=c.add('cat-sit',0,0,1),house=c.add('snail-retracted',.02,.86,.4);await c.wait(200);c.sound('tick');c.do(cat,'nod',420,{size:5});await c.do(house,'ring',460,{size:9});await c.go(house,.75,0,380,{arc:.15,roll:300,ease:'in'});c.sound('tick');await no(c,cat);},
+      async(c,a)=>{await c.go(a,0,0,180,{s:1.05});await wakes.snail(c,a);}],
+    Ast:[async(c,a)=>{c.pose(a,'beaver');const k=c.add('cheese',.55,0,.62);await c.go(a,-.2,0,280,{s:.95});await nibble(c,a,k);await no(c,a);},
+      async(c,a)=>{await c.go(a,-.1,0,200,{s:1.05});for(let k=0;k<3;k++){c.sound('tick');await c.do(a,'bite',220);}for(const [x,y,r] of [[.7,0,0],[.9,0,50]]){c.add('forest-branch',x,y,.38,{r});c.sound('click');await c.wait(130);}await c.do(a,'hop',260);}],
+    Apfel:[async(c,tree,apple)=>{c.go(apple,.9,0,180,{o:0});await c.go(tree,0,0,220,{s:1.2});const fish=c.add('fish-swim',.26,.34,.52,{r:-70});c.do(tree,'sway',420,{size:4});await c.do(fish,'ring',620,{size:16});c.sound('nope');await c.go(fish,.62,0,280,{ease:'in',r:0});c.sound('blub');for(let k=0;k<2;k++)await c.do(fish,'hop',180);},
+      async(c,tree,apple)=>{c.go(tree,0,0,260,{s:1.2});await c.go(apple,.24,.52,420,{s:.2,arc:.2});c.note(7);c.do(tree,'sway',420,{size:4});await c.do(apple,'ring',480,{size:18});await c.go(apple,.7,0,320,{ease:'in',s:.3,roll:160});c.note(5);await c.do(apple,'hop',240);}],
+    Schnee:[async(c,a)=>{c.sound('pop');const heap=c.add('vocab-sand',0,-.08,1.25);await c.go(a,0,0,200,{s:.5,o:0});await c.do(heap,'shake',420,{size:5});c.put(a,0,0,.7);c.sound('pop');await c.go(a,-.85,0,460,{o:1,s:.9,arc:.4});await no(c,a);},
+      async(c,a)=>{c.go(a,0,0,240,{s:1.1});await all([c.fall('snowflake',9,{wide:2,y:.75,s:.2,ms:620,each:50,floats:true}),c.wait(500).then(()=>{c.note(8);return c.do(a,'hop',320);}),c.wait(850).then(()=>{c.note(10);return c.do(a,'nod',320,{size:5});})]);}],
+    Kuh:[async(c,cow,jug)=>{c.go(cow,-.9,0,200,{o:0});c.go(jug,.35,0,240,{s:.72});const duck=c.add('duck-swim',-.55,0,.75);await c.do(duck,'nod',300);await c.go(duck,.35,.62,420,{s:.6,arc:.15});c.sound('blub');c.do(duck,'wriggle',420);await c.do(jug,'shake',420,{size:5});await c.go(duck,-.6,0,360,{s:.75,arc:.15});await no(c,duck);},
+      async(c,cow,jug)=>{c.go(jug,.8,0,240,{s:.62});await c.go(cow,-.2,0,240,{s:1.15});[12,12,9].forEach((n,k)=>c.wait(k*180).then(()=>c.note(n)));await c.do(cow,'nod',560,{size:6});c.sound('blub');await c.do(jug,'hop',300);}]
+  };
+
   /* ---- the plays ---- */
   // Where a wrong picture finds room between those who wait there.
   const free=(who,side)=>[.5,.95,-.95,0].map(x=>Math.max(.85-side,Math.min(side-.85,x))).map(x=>[x,Math.min(9,...who.map(([,at,,s=1])=>Math.abs(at-x)-s*.35))]).reduce((a,b)=>b[1]>a[1]+.01?b:a)[0];
@@ -195,19 +230,40 @@
     const box=S.at(scene),p=S.at(pic),floor=p.y+p.h/2,room=floor-box.y+box.h/2-4,w=Math.max(p.w,Math.min(p.w*1.5,room/1.25)),c=stage(S,{x:p.x,floor,w,side:box.w/2/w+.4,head:room/w}),a=S.take(pic,{w:w*SHARP});
     a.id=q.picture;await c.go(a,0,0,180,{s:1});await wakes[a.id]?.(c,a);await S.wait(100);
   }
-  Object.assign(P.plays,{vowels,reading:tell(q=>tales[q.answer]),colours:tell(meadow)});
+  // Dachs, one word wrong: the picture above the sentence comes alive where it stands.
+  async function happen(S,{question:q,scene},which) {
+    const line=S.at(scene.querySelector('.puzzle-words')),box=S.at(scene),floor=line.y-line.h/2-10,room=floor-(box.y-box.h/2)-6,w=Math.min(118,room/1.22);
+    const c=stage(S,{x:box.x,floor,w,side:box.w/2/w+.4,head:room/w});
+    await stories[q.answer][which](c,...[...scene.querySelectorAll('.puzzle-true>.puzzle-picture')].map((n,i)=>Object.assign(S.take(n,{w:w*SHARP}),{id:q.pictures[i]})));
+  }
+  const flies=(S,node,goal)=>{const from=S.at(node),a=S.actor(FK.h('b',{class:'puzzle-letter',style:{fontSize:getComputedStyle(node).fontSize},text:node.textContent}),{x:from.x,y:from.y,w:goal.h});return S.go(a,{x:goal.x,y:goal.y},400,{arc:30}).then(()=>a);};
+  // She has found the wrong word: what he read happens once, then the word drops out of the sentence.
+  async function mistake(S,task) {
+    const p=S.at(task.node);S.mark(task.node,'is-chosen');note(7);await happen(S,task,0);
+    const word=S.actor(FK.h('span',{class:'puzzle-word is-chosen',style:{fontSize:getComputedStyle(task.node).fontSize},text:task.node.textContent}),{x:p.x,y:p.y,w:p.w});
+    S.hide(task.node);await S.go(word,{y:p.y+p.h*1.1,r:20,o:0},300,{ease:'in'});
+  }
+  async function correct(S,task) {
+    const {right,node,scene}=task,gap=scene.querySelector('.puzzle-word.gap');if(!gap)return;   // a true word, tapped as the wrong one: only the common sign
+    const goal=S.at(gap),word=await flies(S,node,goal);
+    if(!right){miss();S.gesture(gap,'shake',460);await S.gesture(word,'shake',460);await S.go(word,{y:goal.y+goal.h,r:30,o:0},300,{ease:'in'});return;}
+    note(7);S.off(word);S.write(gap.lastChild,node.textContent);S.write(task.paper.querySelector('.puzzle-says'),FK.text.word('Ja, genau!'));S.unmark(S.mark(gap,'is-correct'),'gap');await happen(S,task,1);await S.wait(100);
+  }
+  Object.assign(P.plays,{vowels,reading:tell(q=>tales[q.answer]),colours:tell(meadow),mistake,correct});
 
   // Every picture a scene brings along, found by playing it once without a stage; they load while the child still reads.
   async function pictures(q) {
     const ids=new Set(),rest=()=>Promise.resolve(),actor=(id,o={})=>{if(typeof id==='string')ids.add(id);return {node:{style:{}},s:1,o:1,r:0,flip:1,...o};};
     const S={actor,wait:rest,gesture:rest,go:(a,to)=>{Object.assign(a,to);return rest();},swap:(a,id)=>{ids.add(id);return a;},off(){}};
     const c=stage(S,{x:0,floor:0,w:1,side:3,silent:true,home:()=>Object.assign(actor(),{id:q.answer})});
+    if(q.kind==='judge')return new Set(['hedgehog-walk']);
+    if(q.kind==='correct'){for(const tale of stories[q.answer])await tale(c,...q.pictures.map(id=>Object.assign(actor(id),{id})));return ids;}
     if(q.kind==='vowels'){const a=actor();a.id=q.picture;await wakes[q.picture]?.(c,a);return ids;}
     const [who,then]=(q.kind==='colours'?meadow(q):tales[q.answer])||[[]],cast=who.map(p=>c.add(...p));
     if(then)await then(c,...cast);
     else for(const id of q.choices){const a=actor();a.id=id;await (verbs[id]||wakes[id])?.(c,a);}
     return ids;
   }
-  P.prepare=q=>{P.ready=['vowels','reading','colours'].includes(q.kind)?pictures(q).then(ids=>FK.pictures.preload([...new Set([...ids].map(id=>FK.visual.source(FK.visual.subjects[id].sheet)))])):null;};
-  Object.assign(P,{wakes,tales,pictures});
+  P.prepare=q=>{P.ready=['vowels','reading','colours','judge','correct'].includes(q.kind)?pictures(q).then(ids=>FK.pictures.preload([...new Set([...ids].map(id=>FK.visual.source(FK.visual.subjects[id].sheet)))])):null;};
+  Object.assign(P,{wakes,tales,stories,pictures});
 })();

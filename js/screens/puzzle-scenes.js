@@ -41,6 +41,23 @@
     const goal=S.at(range),from=S.at(node),size=getComputedStyle(node).fontSize,a=S.actor(h('b',{class:'puzzle-letter',style:{fontSize:size},text:n}),{x:from.x,y:from.y,w:goal.h});
     await S.go(a,{x:goal.x,y:goal.y},340,{arc:24});S.off(a);S.write(sum,text.nodeValue.slice(0,at)+n);
   }
+  // The Igel stands left of a ladybird, his nose at it. pace: 1 the first time, more when he counts again slowly.
+  const low=n=>n>14?0:3,walker=(S,x,y,w)=>S.actor('hedgehog-walk',{x,y:y+w*.1,w:w*.92}),beside=(p,w)=>({x:p.x-w*.62,y:p.y+w*.1});
+  async function counts(S,scene,pace) {
+    const cells=[...scene.querySelectorAll('.puzzle-places>.has-bug')],at=cells.map(S.at),w=at[0].w,tags=cells.map(c=>[...c.querySelectorAll('.puzzle-tag')]),step=Math.min(330,4600/cells.length)*pace;
+    tags.flat().forEach(S.hide);const igel=walker(S,at[0].x-w*1.9,at[0].y,w);let said=0;
+    for(let k=0;k<cells.length;k++){
+      if(!tags[k].length)continue;   // he walks past this one
+      const p=at[k],row=p.y-igel.y>w*.5;
+      if(row){igel.flip=-1;await S.go(igel,{x:at[k].x-w*1.1,y:beside(p,w).y},step*1.3,{hops:3,hop:4});igel.flip=1;}
+      await S.go(igel,beside(p,w),row?step*.4:step*(k&&!tags[k-1].length?1.2:.7),{hops:2,hop:4});
+      for(const [i,tag] of tags[k].entries()){
+        if(i){await S.wait(step*.6);S.gesture(igel,'hop',240);}
+        tag.style.visibility='';note(low(cells.length)+said++);S.gesture(tag,'pop',200);S.gesture(cells[k].firstElementChild,'hop',220,{size:7});await S.wait(step*.3);
+      }
+    }
+    await S.gesture(igel,'hop',300);await S.go(igel,{x:igel.x+w*1.1,o:0},360,{hops:2,hop:5});
+  }
   const plays={
     // Frosch: as many flies as she says come out of her number and look for a place.
     async fireflies(S,{value:n,right,node,scene,paper}) {
@@ -93,6 +110,28 @@
       miss();(alone.length?alone:few.concat(many)).forEach(a=>S.gesture(a,alone.length?'shake':'nod',460));await S.hold(SEE);
     },
 
+    /* ---- «Now she asks»: the Igel counts, she checks ---- */
+    // He walks from one ladybird to the next; each gets the number that he says.
+    walk:(S,{scene})=>counts(S,scene,1),
+    async judge(S,{question:q,value,right,scene,paper}) {
+      const cells=[...scene.querySelectorAll('.puzzle-places>.has-bug')],line=paper.querySelector('.puzzle-says'),tell=text=>S.write(line,FK.text.word(text));
+      if(!right){
+        // Not what he counted wrong: its own number hops. A wrong «Stimmt» or «Stimmt nicht»: he counts again, slowly.
+        if(typeof value==='number'){miss();await S.gesture(cells[value].querySelector('.puzzle-tag'),'hop',340);return;}
+        miss();tell('Ich zähle nochmals.');await S.wait(300);await counts(S,scene,1.35);return;
+      }
+      if(value==='yes'){tell('Juhui, danke!');await all(cells.map((c,k)=>{S.wait(k*45).then(()=>note(low(cells.length)+k));return S.gesture(c.firstElementChild,'hop',300,{delay:k*45,size:12});}));return;}
+      // She has found his mistake: he comes back to that ladybird and puts the numbers right from there.
+      const w=S.at(cells[0]).w,p=S.at(cells[value]),igel=walker(S,p.x-w*2.2,p.y,w);
+      tell({skip:'Oh, den habe ich vergessen!',twice:'Oh, der war doppelt!',jump:'Oh, nach '+value+' kommt '+(value+1)+'!'}[q.slip]);
+      await S.go(igel,beside(p,w),420,{hops:3,hop:5});await S.gesture(igel,'hop',260);
+      for(let k=value;k<cells.length;k++){
+        cells[k].querySelectorAll('.puzzle-tag').forEach(t=>t.remove());const tag=h('b',{class:'puzzle-tag',text:k+1});cells[k].append(tag);
+        note(low(cells.length)+k);S.gesture(tag,'pop',220);await S.wait(k===value?260:90);
+      }
+      S.go(igel,{x:igel.x+w*.8,o:0},420,{hops:2,hop:5});tell('Danke! Es sind '+cells.length+'.');await S.wait(260);
+    },
+
     /* ---- patterns and things: Steinbock, Biber, Eichhörnchen ---- */
     // Steinbock: the picture goes into the gap and the row plays as a tune, one note for each picture.
     async pattern(S,{question:q,value,right,node,scene}) {
@@ -139,10 +178,11 @@
 
   // Plays the answer of a task; null when this kind of Aufgabe has no scene. Nothing holds the child up: a scene that fails, a
   // turned screen or pictures that are not there in time end in the common feedback at once.
-  function play(task) {
-    const act=plays[task.question.kind];if(!api.on||!act)return null;
+  // stays: what the scene has changed remains (always after a right answer). name: a scene in the middle of an Aufgabe.
+  function play({stays,...task}) {
+    const act=plays[task.name||task.question.kind];if(!api.on||!act)return null;
     const S=FK.puzzleStage.open(task.paper);let over=false,resolve;const done=new Promise(r=>{resolve=r;});
-    const finish=broken=>{if(over)return;stop(!task.right||broken===true,!broken);resolve();},turned=()=>finish(true),limit=setTimeout(turned,8000);
+    const finish=broken=>{if(over)return;stop(!stays||broken===true,!broken);resolve();},turned=()=>finish(true),limit=setTimeout(turned,task.name?14000:9000);
     function stop(close=true,soft=false){over=true;clearTimeout(limit);removeEventListener('resize',turned);if(close)S.close(soft);}
     addEventListener('resize',turned);
     const late=setTimeout(turned,400);
