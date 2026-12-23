@@ -2,24 +2,24 @@
    exact released revision. Do not edit by hand. The dev channel ignores this file and reviews live. */
 window.FK = window.FK || {};
 FK.RELEASED = {
- "source": "puzzle-review-data@365a1a47ffaa",
+ "source": "puzzle-review-data@2d1b6312cb98",
  "puzzles": {
-  "friends-bird": "e32de2fbb4401c7d",
-  "friends-beaver": "eb3769c1bc9b76fd",
-  "friends-badger": "a37b4150335f9566",
-  "friends-ibex": "8deac0d7fc5e6f6b",
-  "count": "1b8f042a2bd29046",
-  "add": "1e9767609960d2bc",
-  "rocket": "043fe88458498b3e",
-  "syllable": "a1d243056dbc20f1",
-  "treasure": "5f073496e8444cae",
-  "neighbours": "8a5b0ed0bfe8fde6",
-  "subtract": "52350ba6cf3fcb60",
-  "compare": "2f3e790e6129976e",
-  "mirror": "e30a4ec3a4643ded",
-  "vowels": "8a124b66ff143d06",
-  "read-puzzle": "2c0de58f0ec91781",
-  "hide": "f6012796d79924e8",
-  "bridge": "9838488d9e31dc79"
+  "friends-bird": "ac93e709b0e63b45",
+  "friends-beaver": "480857c2a6ba9a68",
+  "friends-badger": "9afd6ba90777d493",
+  "friends-ibex": "0ba52ff15620ffe1",
+  "count": "870f1bd06f098e66",
+  "add": "920f47518f222633",
+  "rocket": "3ec8139984386d97",
+  "syllable": "dec3894f4320a02b",
+  "treasure": "f4071f327e710f22",
+  "neighbours": "cbafa5e866c2b6d0",
+  "subtract": "1d6bfd35238095f1",
+  "compare": "3e8b73b01ac3d29e",
+  "mirror": "f5392e83f0283bd7",
+  "vowels": "146b12f087f4e79c",
+  "read-puzzle": "03acb4c06f3686a2",
+  "hide": "564d6472ce794d2c",
+  "bridge": "b92f639478b8ecc0"
  }
 };

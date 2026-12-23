@@ -149,7 +149,7 @@
     let counts=Array.isArray(work().plates)&&work().plates.length===q.friends?work().plates.slice():(q.plates||Array(q.friends).fill(0)).slice();
     counts=counts.map(n=>Number.isInteger(n)&&n>=0&&n<=q.total?n:0);if(counts.reduce((a,b)=>a+b,0)>q.total)counts.fill(0);
     let selected='bank';
-    const basket=h('div',{class:'puzzle-picnic-bank','data-picnic-target':'bank','aria-label':'Beeren zum Verteilen'}),places=h('div',{class:'puzzle-picnic-friends',style:{'--friends':q.friends}});
+    const basket=h('div',{class:'puzzle-picnic-bank','data-picnic-target':'bank','aria-label':'Beeren zum Verteilen'}),places=h('div',{class:'puzzle-picnic-friends is-rows',style:{'--friends':q.friends}});
     const move=(from,to)=>{
       if(locked||from===to)return;
       if(from==='bank'&&counts.reduce((a,b)=>a+b,0)>=q.total||from!=='bank'&&!counts[from])return;
@@ -167,17 +167,16 @@
         places.append(h('section',{'data-picnic-target':i,class:'puzzle-picnic-place','aria-label':guestName(i)+': '+counts[i]+(counts[i]===1?' Beere':' Beeren')},friend,h('div',{class:'puzzle-picnic-berries'},Array.from({length:counts[i]},()=>berry(i)))));
       }
     };
-    const update=()=>{work().plates=counts;persist();body.querySelectorAll('.is-retry').forEach(n=>n.classList.remove('is-retry'));redraw();if(!q.goal&&counts.every(n=>n===q.each))solved(places);};
-    // Read and share: only the check button answers, so a guess on the way cannot solve it.
+    const update=()=>{work().plates=counts;persist();body.querySelectorAll('.is-retry').forEach(n=>n.classList.remove('is-retry'));redraw();};
+    // Only the check button answers, in every Aufgabe of this Rätsel (owner, 23 Dec 2026): sharing never ends by itself.
+    const goal=q.goal||Array(q.friends).fill(q.each);
     function check(){
-      if(locked)return;const wrong=counts.map((n,i)=>n===q.goal[i]?-1:i).filter(i=>i>=0);
+      if(locked)return;const wrong=counts.map((n,i)=>n===goal[i]?-1:i).filter(i=>i>=0);
       if(!wrong.length){solved(places,counts.slice());return;}
-      fail(places.children[wrong[0]],'Lies noch einmal.',{plates:counts.slice()});wrong.slice(1).forEach(i=>places.children[i].classList.add('is-retry'));
+      fail(places.children[wrong[0]],q.goal?'Lies noch einmal.':undefined,{plates:counts.slice()});wrong.slice(1).forEach(i=>places.children[i].classList.add('is-retry'));
     }
-    if(q.goal){
-      scene.classList.add('puzzle-reading');places.classList.add('is-told');scene.append(h('p',{class:'puzzle-read-text',text:FK.text.word(q.text)}));
-      answerArea.append(button('Prüfen',check,'puzzle-memory-button',FK.icons.element('check')));
-    }
+    if(q.goal){scene.classList.add('puzzle-reading');scene.append(h('p',{class:'puzzle-read-text',text:FK.text.word(q.text)}));}
+    answerArea.append(button('Prüfen',check,'puzzle-memory-button',FK.icons.element('check')));
     scene.append(basket,places,groupResult());redraw();
   }
   function renderMatrix(q) {

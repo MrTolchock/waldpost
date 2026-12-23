@@ -2,14 +2,16 @@
 /* Carry reviews across a presentation-only change. Appends the given releases to puzzle-review-baselines.json and writes
    one migration to puzzle-layout-compatibility.json. An edge is written only where the definition (question, answers, rule,
    difficulty) of a Rätsel or Aufgabe is identical in the last given release and now; everything else reopens.
-   node tools/puzzle-bridge.cjs "<reason>" <release commit> [--restore <release commit> <Rätsel-ID>]
+   node tools/puzzle-bridge.cjs "<reason>" <release commit> [--restore <release commit> <Rätsel-ID>] [--reopen <pattern>]
+   --reopen: Aufgaben whose interaction changed although the definition did not; those keys (regular expression) get no edge.
    --restore: the owner brings Aufgaben of an earlier release back. Aufgaben of that Rätsel whose ID and question are identical
    to that release keep its reviews although the written rule of the Rätsel has changed since («fromDefinition»). */
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const {environment}=require('./puzzle-environment.cjs'),{build,snapshotReader,generatorFingerprint}=require('./puzzle-review-build.cjs');
-const [reason,base,flag,restoreRef,restoreId]=process.argv.slice(2);
-if(!reason||!base||flag&&(flag!=='--restore'||!restoreRef||!restoreId))throw Error('Usage: node tools/puzzle-bridge.cjs "<reason>" <release commit> [--restore <release commit> <Rätsel-ID>]');
+const args=process.argv.slice(2),at=args.indexOf('--reopen'),reopen=at<0?null:new RegExp(args.splice(at,2)[1]||'(?!)');
+const [reason,base,flag,restoreRef,restoreId]=args;
+if(!reason||!base||flag&&(flag!=='--restore'||!restoreRef||!restoreId))throw Error('Usage: node tools/puzzle-bridge.cjs "<reason>" <release commit> [--restore <release commit> <Rätsel-ID>] [--reopen <pattern>]');
 const file=name=>path.join(__dirname,name),load=name=>JSON.parse(fs.readFileSync(file(name)));
 const baselines=load('puzzle-review-baselines.json'),proof=load('puzzle-layout-compatibility.json');
 if(baselines.generatorSha256!==generatorFingerprint())throw Error('Regenerate the baselines after changing the fingerprint builder.');
@@ -24,7 +26,7 @@ function release(commit){
 const restore=restoreRef&&release(restoreRef),before=release(base).value,now=build(),migration={reason,baselineCommit:base,puzzles:{},iterations:{}},reopened=[];
 for(const kind of ['puzzles','iterations'])for(const [key,after]of Object.entries(now[kind])){
  const old=before[kind][key];
- if(old?.definition===after.definition){if(old.reviewPresentation!==after.reviewPresentation)migration[kind][key]={definition:after.definition,before:old.reviewPresentation,after:after.reviewPresentation};}
+ if(old?.definition===after.definition&&!reopen?.test(key)){if(old.reviewPresentation!==after.reviewPresentation)migration[kind][key]={definition:after.definition,before:old.reviewPresentation,after:after.reviewPresentation};}
  else reopened.push(key);
 }
 if(restore){

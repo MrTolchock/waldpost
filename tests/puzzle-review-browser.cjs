@@ -67,7 +67,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
    }
    await verifyCompletion(inspected,true);return;
   }
-  if(q.kind==='picnic'){for(let i=0;i<q.friends;i++)for(let n=(q.plates?.[i]||0);n<(q.goal?.[i]??q.each);n++)await activate(page.locator('.puzzle-picnic-friend').nth(i));if(q.goal)await activate(active().getByRole('button',{name:'Prüfen',exact:true}));}
+  if(q.kind==='picnic'){for(let i=0;i<q.friends;i++)for(let n=(q.plates?.[i]||0);n<(q.goal?.[i]??q.each);n++)await activate(page.locator('.puzzle-picnic-friend').nth(i));await activate(active().getByRole('button',{name:'Prüfen',exact:true}));}
   else if(q.kind==='double'){while(await page.locator('.puzzle-partner:not(.filled)').count())await activate(page.locator('.puzzle-partner:not(.filled)').first());await answer(q.answer);}
   else if(q.kind==='syllable')await answer(q.answer);
   // 10.2.2 hands-on Rätsel: plan, uncover, place, build.
