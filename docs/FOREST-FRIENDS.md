@@ -86,3 +86,13 @@ The sun's shadow map (trees, rocks, landmarks) stands still and is drawn only wh
 Shadows of those who move (`world/shadows.js`): the sun's shadow map stands still, so Fuchs, the mailman and the two friends nearest him each get their own: the character is drawn as a dark shape from where the sun stands into a small picture, and that picture is laid along the sun's rays on a little grid that follows the ground (a hand above it, so it falls on the grass too). Shadows have the character's outline, grow long at dusk and fade in rain and in the cave; the soft blob under the feet stays as a faint contact shade. Not in software rendering (`?software=1`).
 
 Graphics touches: wind sways the plants and leaves; ground detail (`world/big/decals.js`) puts roots, moss, needles, pebbles, twigs and worn patches on the woodland floor; painted ridges (Alps, hills, wooded edge) fill the horizon; characters stand on the lowest ground under their feet, squint happily after tricks and catch a warm rim light at dusk; snails, ladybirds and little frogs live on the ground near Fuchs; the world's buttons are painted wooden medallions (`js/friends/hud-art.js`).
+
+## Changing or checking sound
+
+**No read-aloud.** The owner removed all speech in 9.4.40. Do not reintroduce it without the owner's request. The last narration files and engine are kept in [retired narration](../legacy/retired-narration/README.md).
+
+**Where to change what.** Button, answer and celebration tones: `js/core/sound.js`. Which animal calls, footsteps and weather sounds occur, and how often: `js/friends/soundscape.js`. How they sound, their position and the recorded ambience: `js/friends/audio.js`.
+
+**Replacing a recording.** Each bird MP3 in `assets/audio/` holds two phrases in equal-length slots that alternate: keep that layout and listen to both. For the looped leaves, brook and rain, listen through the loop boundary and the change from the synthesized fallback. Record source, creator, licence and edits in the `audio-credits-content` template in `index.html`, which Settings → Tonaufnahmen und Lizenzen shows; licences differ by recording.
+
+**When there is no sound.** Test after a real tap with the tab visible. Check the ambience and game-sound settings separately, then the `diagnostics` of the world player (context state, recorded birds, recoveries, output level). On an iPad, leave and resume the app and tap again. Loudness can only be judged by listening.

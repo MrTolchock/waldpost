@@ -1,6 +1,6 @@
 # Working agreement
 
-Open the document for the kind of work at hand: [takeover guide](docs/CLAUDE-HANDOFF.md) to find where something lives, [visual style](design/VISUAL-STYLE.md) for anything visible, [puzzle blueprint](design/PUZZLE-BLUEPRINT.md) and [Rätsel layout](design/RAETSEL-LAYOUT.md) for Rätsel, [channels](docs/CHANNELS.md) for publishing.
+Open the document for the kind of work at hand: [documentation overview](docs/README.md) to find where something is described, [game implementation](docs/FOREST-FRIENDS.md) for the code modules, the forest and sound, [visual style](design/VISUAL-STYLE.md) for anything visible, [puzzle blueprint](design/PUZZLE-BLUEPRINT.md) and [Rätsel layout](design/RAETSEL-LAYOUT.md) for Rätsel, [channels](docs/CHANNELS.md) for publishing.
 
 ## House rules for the game
 
