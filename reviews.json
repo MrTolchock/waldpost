@@ -37371,6 +37371,15 @@
       "at": "2026-12-23T09:28:53.692Z",
       "seen": true,
       "operation": "63434f6a-d8ee-4600-979e-2e1c8035ca4c"
+    },
+    "picnic/weniger-3@84094255d4f83041": {
+      "key": "picnic/weniger-3",
+      "revision": "84094255d4f83041",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T09:29:03.245Z",
+      "seen": true,
+      "operation": "65be725d-99bc-4d1a-995f-9170871acd65"
     }
   },
   "history": [
