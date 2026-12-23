@@ -52,8 +52,7 @@ const FOLIAGE = ['#include <normal_fragment_begin>', 'float faceDirection = 1.0;
 // `foxView` is Fuchs' position in view space.
 export const foxView = {value: new THREE.Vector3(0, 0, -16)};
 /** Where grass and flowers bend aside: eight [x, z, radius, strength]: Fuchs and the friends nearest him (0–3), and the
-    last places Fuchs walked through (4–7), where the grass is still getting up again. A strength of 2: no
-    plants at all there (in the cave behind the waterfall, which stands in the slope). */
+    last places Fuchs walked through (4–7), where the grass is still getting up again. */
 export const BENDS = 8;
 export const bendAt = {value: Array.from({length: BENDS}, () => 0).map(() => new THREE.Vector4(1e4, 1e4, 1, 0))};
 /** How far from Fuchs the last of those places reaches (m): plants beyond it need not look at them. */
@@ -81,7 +80,7 @@ const BEND = `#include <begin_vertex>
   float ffPh = ffWind.x * 1.6 + ffW.x * .32 + ffW.z * .24, ffAmp = ffWind.y * (.05 + .04 * sin(ffWind.x * .37 + ffW.x * .06 + ffW.z * .05));
   transformed.x += (sin(ffPh) * .8 + sin(ffPh * 2.7 + ffW.z) * .2) * ffAmp * ffK; transformed.z += cos(ffPh * .8 + ffW.x * .5) * ffAmp * .45 * ffK;
   if (distance(ffW.xz, ffBend[0].xy) < ffBendReach) for (int i = 0; i < 8; i++) { vec4 b = ffBend[i]; vec2 d = ffW.xz - b.xy; float l = length(d), p = b.w * (1. - smoothstep(b.z * .3, b.z, l)) * ffK;
-    if (b.w > 1.5) { if (l < b.z) transformed.y -= 900.; } else if (l > .001) { transformed.xz += d / l * p * .32; transformed.y -= p * .16; } } }
+    if (l > .001) { transformed.xz += d / l * p * .32; transformed.y -= p * .16; } } }
 #endif`;
 const NEAR_COMMON = '#include <common>\nuniform vec3 ffFox;\nfloat ffNoise(vec2 p){return fract(52.9829189*fract(dot(floor(p),vec2(.06711056,.00583715))));}';
 const NEAR_CLIP = `#include <clipping_planes_fragment>

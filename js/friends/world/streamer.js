@@ -24,16 +24,14 @@ export function createStreamer(world, look, scene, options = {}) {
   const all = world.tiles(), live = new Map(), leaving = new Map(), cache = [], jobs = [], regionGroups = new Map(), landmarks = {};
   const root = new THREE.Group(); root.name = 'world'; scene.add(root);
   let lookSteps = [...look.steps, () => templates()], focus = {x: 0, z: 0, ahead: {x: 0, z: 0}}, planned = null, instant = !fades;
-  const NORTH = [0, -1]; let far = FAR, view = null;   // view: the camera's wedges: the far one's apex `back` m south of Fuchs, its half-width `tan` per metre; the near one's `near`
+  let far = FAR, view = null;   // view: the camera's wedges: the far one's apex `back` m south of Fuchs, its half-width `tan` per metre; the near one's `near`
   const key = (i, j, ring) => i + ',' + j + ',' + ring;
   function dispose(group) { group.traverse(o => { if (o.isMesh || o.isPoints) { if (!o.userData.shared) o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); } }); group.removeFromParent(); }
-  /** Does a corner of the tile lie in the wedge from (ax, az) the way the camera looks? */
-  function within(i, j, ax, az, t, m) { const [fx, fz] = view.dir; for (const cx of [i * TILE, (i + 1) * TILE]) for (const cz of [j * TILE, (j + 1) * TILE]) { const u = cx - ax, w = cz - az, far = u * fx + w * fz; if (far > 0 && Math.abs(w * fx - u * fz) < far * t + m) return true; } return false; }
   /** Can the camera see any of the tile? (`widen` > 1 keeps a tile that is already there a little longer.) */
   function seen(i, j, widen = 1) {
     if (!view) return true;
-    const [fx, fz] = view.dir, ax = focus.x - fx * view.back, az = focus.z - fz * view.back, t = view.tan * widen, m = widen > 1 ? 4 : 0;
-    if (within(i, j, ax, az, t, m)) return true;
+    const ax = focus.x, az = focus.z + view.back, t = view.tan * widen, m = widen > 1 ? 4 : 0;
+    for (const cx of [i * TILE, (i + 1) * TILE]) for (const cz of [j * TILE, (j + 1) * TILE]) { const dz = az - cz; if (dz > 0 && Math.abs(cx - ax) < dz * t + m) return true; }
     return ax >= i * TILE && ax < (i + 1) * TILE && az >= j * TILE && az < (j + 1) * TILE;
   }
   /** Does the tile belong in the near ring? Within CORE m of Fuchs, or ahead of him in the picture (out to REACH m).
@@ -42,9 +40,10 @@ export function createStreamer(world, look, scene, options = {}) {
     const d = centreDistance(focus.x, focus.z, i, j);
     if (!view) return d < NEAR + m;
     if (d < CORE + m) return true;
-    const [fx, fz] = view.dir;
-    if (((i + .5) * TILE - focus.x) * fx + ((j + .5) * TILE - focus.z) * fz > REACH + m) return false;
-    return within(i, j, focus.x - fx * NEAR_BACK, focus.z - fz * NEAR_BACK, view.near, m);
+    if (focus.z - (j + .5) * TILE > REACH + m) return false;
+    const ax = focus.x, az = focus.z + NEAR_BACK, t = view.near;
+    for (const cx of [i * TILE, (i + 1) * TILE]) for (const cz of [j * TILE, (j + 1) * TILE]) { const dz = az - cz; if (dz > 0 && Math.abs(cx - ax) < dz * t + m) return true; }
+    return false;
   }
   // A tile never moves: its places in the world are worked out once instead of in every frame.
   function still(group) { group.updateMatrixWorld(true); group.updateMatrixWorld = () => {}; }
@@ -147,11 +146,10 @@ export function createStreamer(world, look, scene, options = {}) {
       focus = {x, z, ahead: {x: ax, z: az}};
       if (!planned || !live.size || Math.hypot(x - planned.x, z - planned.z) > 2 || Math.hypot(ax - x - planned.ax, az - z - planned.az) > 4) { planned = {x, z, ax: ax - x, az: az - z}; schedule(); }
     },
-    /** What the camera can see: the far ring reaches `far` m within the wedge (apex `back` m behind Fuchs, `tan` wide),
-        which opens to the north, or the way `dir` points (out of the cave behind the waterfall). */
+    /** What the camera can see: the far ring reaches `far` m within the wedge (apex `back` m behind Fuchs, `tan` wide). */
     setView(next) {
-      const same = view && next && Math.abs(view.back - next.back) < .5 && Math.abs(view.tan - next.tan) < .02 && Math.abs(view.near - (next.near ?? next.tan)) < .02 && Math.abs(far - next.far) < 1 && view.dir.join() === (next.dir || NORTH).join();
-      if (same) return; view = next ? {back: next.back, tan: next.tan, near: next.near ?? next.tan, dir: next.dir || NORTH} : null; far = next?.far || FAR; planned = null;
+      const same = view && next && Math.abs(view.back - next.back) < .5 && Math.abs(view.tan - next.tan) < .02 && Math.abs(view.near - (next.near ?? next.tan)) < .02 && Math.abs(far - next.far) < 1;
+      if (same) return; view = next ? {back: next.back, tan: next.tan, near: next.near ?? next.tan} : null; far = next?.far || FAR; planned = null;
     },
     get far() { return far; },
     work, pending,
