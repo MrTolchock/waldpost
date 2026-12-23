@@ -17,14 +17,24 @@ Since **10.0.0** Waldpost exists twice on the same site:
 
 ## «Wer spielt?»
 
-Every fresh app start shows **«Wer spielt?»** (`js/friends/players.js`, `js/core/player.js`): four cards with only a picture and a name.
+Every fresh app start shows **«Wer spielt?»** (`js/friends/players.js`, `js/core/player.js`): cards with only a picture and a name, three in version 11 and four from version 12.
 
 - **The child** (Ahornblatt; the cards are one set of painted forest finds, never an animal, because the fox is the game's own character; with the name typed once in **Einstellungen → Spieler** and kept only on this device; «Kind» until then): the children's version with the existing save and play log.
-- **The kindergarten child** (Birkenblatt; named in the same place, «Kind 2» until then): the children's version with only the [kindergarten Rätsel](../design/LEVELS.md), her own save (`farbtupf.friends.child2.v1`, `farbtupf.puzzles.child2.v1`, `farbtupf.ratings.child2.v1`) and her own play log. In the development copy **Einstellungen → Spieler → Als Kindergartenkind ausprobieren** opens the same game with a development save and no log.
+- **The kindergarten child** (from version 12, see [below](#the-kindergarten-child-comes-with-version-12); Birkenblatt; named in the same place, «Kind 2» until then): the children's version with only the [kindergarten Rätsel](../design/LEVELS.md), her own save (`farbtupf.friends.child2.v1`, `farbtupf.puzzles.child2.v1`, `farbtupf.ratings.child2.v1`) and her own play log. In the development copy **Einstellungen → Spieler → Als Kindergartenkind ausprobieren** opens the same game with a development save and no log.
 - **Gast** (Tannenzapfen): the children's version with its own save (`farbtupf.friends.guest.v1`, `farbtupf.puzzles.guest.v1`, `farbtupf.ratings.guest.v1`) and no play log. **Einstellungen → Spieler → Gast neu starten** clears only that save.
 - **Entwicklung** (Eichel): after the parent question, the development copy, once it is checked to be published and reachable. Its own save, no play log.
 
 Below the cards the screen shows the installed and published versions of both copies with one update button, so updates are done here. **Einstellungen → Spieler → Spieler wechseln** returns to the screen. The choice lasts one app session and is never remembered: the development copy returns to the children's version by itself after **two minutes in the background** or in any fresh app session that did not enter it from «Wer spielt?». A local test server shows the screen only with `?players=1`. Both copies share one origin, so they use separate storage keys and separate offline caches; the children's service worker neither answers nor deletes anything under `dev/`.
+
+### The kindergarten child comes with version 12
+
+The owner's plan (23 Dec 2026): version 11 is everything on `dev` except the kindergarten child, version 12 adds her. All her code ships in version 11, switched off by one line, `KINDERGARTEN_FROM = 12` in `js/core/player.js`. It compares with `FK.VERSION`, so releases 11.0, 11.1, … can be made while she is still being prepared, and the release of 12.0 shows her card and name field without another change. To release her earlier or later, change that number.
+
+Until then an adult plays her game in the development copy, which always has her latest selection:
+
+- In the children's version, **Einstellungen → Spieler → Als Kindergartenkind ausprobieren** opens the development copy directly in her game. The same button is in the development copy's own settings.
+- **Kindergarten-Test neu starten** (development copy, in her game) clears only that test game, for a first day from the start.
+- On a local test server `?players=1&kindergarten=1` shows her card as in version 12.
 
 ## Working on the development version
 
@@ -36,7 +46,7 @@ Below the cards the screen shows the installed and published versions of both co
 Release only when every Rätsel is approved in the development version.
 
 1. `git fetch origin puzzle-review-data dev main`, check out `dev`.
-2. `node tools/dev-version.cjs release`: the children's version goes to the next minor version and the development build starts again from it (main 10.1 → 10.2, dev 10.1.7 → 10.2.0); the cache identifier in `sw.js` changes with it. The release commit names the build it came from ("Release 10.2 = Entwicklung 10.1.7").
+2. `node tools/dev-version.cjs release`: the children's version goes to the next minor version and the development build starts again from it (main 10.1 → 10.2, dev 10.1.7 → 10.2.0); `node tools/dev-version.cjs release major` goes to the next main version instead (main 10.2 → 11.0, dev → 11.0.0), when the owner calls the release version 11 or 12. The cache identifier in `sw.js` changes with it. The release commit names the build it came from ("Release 10.2 = Entwicklung 10.1.7").
 3. `node tools/release-manifest.cjs` — asks the real app which Rätsel the published approvals release and writes `js/friends/released.js`. It stops when a Rätsel is not approved (`--allow-unapproved` releases without it). Then `node tools/dev-version.cjs hashes`, because the file is part of the offline copy.
 4. Run the checks in [Development](DEVELOPMENT.md), including `tests/release-channel.test.cjs` (every released Rätsel matches its current revision) and `tests/release-channel-browser.cjs`.
 5. Commit on `dev`, then fast-forward `main` to it and push both. The workflow publishes both copies; the children's app updates at its next idle update check, keeping save and play log.

@@ -78,13 +78,21 @@
           name.addEventListener('change',()=>{nameStatus.textContent=P.setName(name.value,id)?'Gespeichert: «'+P.label(id)+'» auf dem Startbildschirm.':'Der Name konnte nicht gespeichert werden.';name.value=P.name(id);});
           return h('label',{class:'ff-letter-range ff-player-name-field'},h('span',{text:label}),name);
         };
-        players.append(nameField('child','Name des Kindes auf dem Startbildschirm','Kind'),nameField('child2','Name des Kindergartenkindes auf dem Startbildschirm','Kind 2'),h('p',{class:'ff-setting-note',text:'Die Namen bleiben nur auf diesem Gerät. Das Kindergartenkind bekommt nur leichte Rätsel, die ohne Lesen gehen, und einen eigenen Spielstand.'}),nameStatus);
+        players.append(nameField('child','Name des Kindes auf dem Startbildschirm','Kind'),...(P.kindergarten?[nameField('child2','Name des Kindergartenkindes auf dem Startbildschirm','Kind 2'),h('p',{class:'ff-setting-note',text:'Die Namen bleiben nur auf diesem Gerät. Das Kindergartenkind bekommt nur leichte Rätsel, die ohne Lesen gehen, und einen eigenen Spielstand.'})]:[h('p',{class:'ff-setting-note',text:'Der Name bleibt nur auf diesem Gerät.'})]),nameStatus);
       }
       const playerButtons=h('div',{class:'setting-buttons'});
       if(who==='guest')playerButtons.append(FK.ui.btn({label:'Gast neu starten',onClick:async()=>{if(await FK.ui.confirm('Das Spiel des Gastes neu beginnen?','Neu starten','Behalten',{danger:true})){FK.friends?.flushLog?.();P.resetGuest();location.reload();}}}));
       // The development copy has no player cards: an adult tries the kindergarten game here, with its own development save.
       if(P&&FK.DEV_SITE)playerButtons.append(FK.ui.btn({label:P.young()?'Zurück zu allen Rätseln':'Als Kindergartenkind ausprobieren',onClick:()=>{FK.friends?.flushLog?.();P.tryYoung(!P.young());}}));
+      if(P&&FK.DEV_SITE&&P.young())playerButtons.append(FK.ui.btn({label:'Kindergarten-Test neu starten',onClick:async()=>{if(await FK.ui.confirm('Das Testspiel des Kindergartenkindes neu beginnen?','Neu starten','Behalten',{danger:true})){FK.friends?.flushLog?.();P.resetYoungTest();location.reload();}}}));
+      // Until her own card comes with version 12, the children's version opens her game in the development copy.
+      let tryNote=null;
+      if(P&&FK.CHANNEL==='main'&&!P.kindergarten){
+        tryNote=h('p',{class:'ff-setting-note ff-try-young',role:'status','aria-live':'polite',text:'Das Kindergartenkind kommt mit Version 12. Sein Spiel lässt sich schon in der Entwicklung ausprobieren, mit eigenem Spielstand und ohne Spielprotokoll.'});
+        playerButtons.append(FK.ui.btn({label:'Als Kindergartenkind ausprobieren',onClick:async()=>{const message=await FK.playLog.setDevelopment(true,{young:true});if(message)tryNote.textContent=message;}}));
+      }
       if(P)playerButtons.append(FK.ui.btn({label:'Spieler wechseln',onClick:()=>P.change()}));
+      if(tryNote)players.append(tryNote);
       players.append(playerButtons);
       updateButton=FK.ui.btn({label:'Nach Updates suchen',onClick:()=>FK.updates.check()});
       updateStatus=h('p',{class:'ff-update-status',role:'status','aria-live':'polite'});

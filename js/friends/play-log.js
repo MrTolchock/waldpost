@@ -217,21 +217,21 @@
     const recording=()=>!development()&&(!FK.player||FK.player.records());
     if(FK.settings.get('developerMode')!==undefined)safe(()=>FK.settings.set('developerMode',undefined));
     // Opens the development copy next to this version (…/dev/), after checking that it is published and reachable.
-    async function enterDevelopment(){
+    async function enterDevelopment(young){
       const target=new URL('dev/',new URL('./',location.href));
       try{const res=await fetch(new URL('index.html',target),{cache:'no-store'});if(!res.ok)return 'Die Entwicklerversion ist noch nicht veröffentlicht.';}
       catch{return 'Die Entwicklerversion braucht eine Internetverbindung.';}
       FK.friends?.flushLog();active?.stop('developer_mode');active=null;activeSession=null;
-      try{sessionStorage.setItem(FK.devSite?.MARK||'waldpost.dev-entered',(FK.player?.FROM_SCREEN||'')+Date.now());}catch{return 'Die Entwicklerversion kann in diesem Browser nicht geöffnet werden.';}
+      try{sessionStorage.setItem(FK.devSite?.MARK||'waldpost.dev-entered',((young?FK.player?.TRY_YOUNG:FK.player?.FROM_SCREEN)||'')+Date.now());}catch{return 'Die Entwicklerversion kann in diesem Browser nicht geöffnet werden.';}
       location.assign(target.href);return '';
     }
     function markTested(session){delete session.logRunId;session.logTested=true;FK.puzzleRounds.save(session);}
     FK.playLog={
       development,recording,
-      // On: open the development copy. Off: back to the children's version. Resolves to a message when it cannot.
-      async setDevelopment(value){
+      // On: open the development copy (young: in the kindergarten child's game). Off: back to the children's version. Resolves to a message when it cannot.
+      async setDevelopment(value,{young=false}={}){
         FK.friends?.flushLog();
-        if(value&&!development())return enterDevelopment();
+        if(value&&!development())return enterDevelopment(young);
         if(!value&&FK.DEV_SITE){FK.devSite.home();return '';}
         if(!value&&new URLSearchParams(location.search).get('dev')==='1'){const url=new URL(location.href);url.searchParams.delete('dev');location.assign(url.href);}
         return '';

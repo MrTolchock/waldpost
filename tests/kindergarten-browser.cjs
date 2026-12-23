@@ -7,7 +7,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
  const context=await browser.newContext({viewport:{width:1080,height:810},deviceScaleFactor:shots?2:1,hasTouch:true,reducedMotion:'reduce',serviceWorkers:'block'}),page=await context.newPage(),errors=[];page.setDefaultTimeout(60000);
  page.on('pageerror',e=>errors.push(e.message));await context.route(u=>!u.toString().startsWith(base),r=>r.abort());
  const shot=async name=>{if(shots){await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(500);await page.screenshot({path:shots+'/'+name+'.jpg',type:'jpeg',quality:82});}};
- const url=base+'/?software=1&channel=main&players=1',ready=()=>page.waitForFunction(()=>!!window.FK?.friendsView&&FK.current()==='friends');
+ const url=base+'/?software=1&channel=main&players=1&kindergarten=1',ready=()=>page.waitForFunction(()=>!!window.FK?.friendsView&&FK.current()==='friends');
  const cards=async()=>{await page.goto(url);await page.waitForFunction(()=>window.FK?.current?.()==='players');};
  await cards();assert.deepEqual(await page.locator('.pl-card').evaluateAll(xs=>xs.map(x=>x.dataset.player)),['child','child2','guest','dev']);
  for(const [w,h]of [[1080,810],[780,900],[700,900],[390,844],[320,640]]){await page.setViewportSize({width:w,height:h});assert.ok(await page.evaluate(()=>[...document.querySelectorAll('.pl-name')].every(n=>n.getClientRects().length===1&&n.offsetHeight<parseFloat(getComputedStyle(n).fontSize)*1.8)),w+' px keeps each name on one line');assert.ok(await page.evaluate(()=>{const s=document.querySelector('.pl-screen');return s.scrollWidth<=s.clientWidth;}),w+' px does not scroll sideways');await shot('cards-'+w);}

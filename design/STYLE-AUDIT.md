@@ -308,3 +308,7 @@ On the owner's request the Waldpost-Stufe box in the Rätsel-Prüfung keeps the 
 ## Second child on «Wer spielt?» (Entwicklung 10.2.15, 22 Dec 2026)
 
 A fourth card for the kindergarten child: Birkenblatt (owner: a leaf, not a berry) from the same woodland-finds sheet, with the first child's green frame. Four cards stand in one row from 901 px, two by two from 601 px, and in one column on phones. The paper is 940 px wide (was 860) and names are 22–28 px, so «Entwicklung» stays on one line. Settings → Spieler has a second name field in the existing style. Rätsel screens are unchanged.
+
+## Three cards until version 12 (Entwicklung 10.2.25, 23 Dec 2026)
+
+The kindergarten child's card and name field wait for version 12, so «Wer spielt?» has three cards again, with the same paper width, columns and name size as in 10.2. The four-card layout above is kept (`.is-four`) and returns with version 12. Settings → Spieler gets one more button and one note in the existing style: «Als Kindergartenkind ausprobieren» in the children's version, and «Kindergarten-Test neu starten» in her test game in the development copy. Adult-only; Rätsel screens are unchanged.
