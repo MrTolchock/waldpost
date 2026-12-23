@@ -38055,6 +38055,15 @@
       "at": "2026-12-23T10:05:15.683Z",
       "seen": true,
       "operation": "da746a43-e930-4bcc-896b-07b9b895ecad"
+    },
+    "picnic/4-5@7d5cf4eb7d7f5e5b": {
+      "key": "picnic/4-5",
+      "revision": "7d5cf4eb7d7f5e5b",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T10:05:34.871Z",
+      "seen": true,
+      "operation": "2a726518-f26a-4b32-b56d-e60c8f60d37c"
     }
   },
   "history": [
