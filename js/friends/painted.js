@@ -7,7 +7,6 @@ import {createForest} from './forest3d.js';
 import {createWeather} from './weather.js';
 import {characters, plushDusk, plushSun} from './characters3d.js';
 import {createPerf} from './perf.js';
-import {createFarBlur} from './world/far-blur.js';
 
 const ART='assets/forest-friends/',IW=1448,IH=1086,FOV=30,F=.5/Math.tan(THREE.MathUtils.degToRad(FOV/2));
 const lens=new THREE.PerspectiveCamera(FOV,IW/IH,.1,600);lens.position.set(0,12,0);lens.rotation.set(THREE.MathUtils.degToRad(-17),0,0);lens.updateMatrixWorld(true);lens.updateProjectionMatrix();
@@ -37,7 +36,7 @@ export function createPaintedWorld(canvas,{position,onPosition,onNear,onAction,o
   renderer.debug.checkShaderErrors=['localhost','127.0.0.1'].includes(location.hostname);
   canvas.classList.add('ff-painted');canvas.parentElement?.classList.add('ff-painted-game');
   const fill=document.createElement('div');fill.className='ff-painted-fill';fill.setAttribute('aria-hidden','true');canvas.before(fill);
-  const night=document.createElement('div');night.className='ff-painted-night';night.setAttribute('aria-hidden','true');canvas.after(night);const farBlur=createFarBlur(canvas);
+  const night=document.createElement('div');night.className='ff-painted-night';night.setAttribute('aria-hidden','true');canvas.after(night);
   const scene=new THREE.Scene(),camera=lens.clone();
   function drawn(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.userData.ready=true;return t;}
   function sprite(map,order=2,anchor=0){const s=new THREE.Sprite(new THREE.SpriteMaterial({map,transparent:true,toneMapped:false,depthWrite:false}));s.center.set(.5,anchor);s.renderOrder=order;s.userData.on=true;scene.add(s);return s;}
@@ -90,7 +89,7 @@ export function createPaintedWorld(canvas,{position,onPosition,onNear,onAction,o
   }
   function setArea(next){if(!['den','forest'].includes(next))next='den';area=next;finishProps();onNear(null);if(next==='den'){plushDusk.value=0;plushSun.value.set(0,0,0);}   // the den has its own painted light
     if(next==='forest'){canvas.style.backgroundImage='none';fill.hidden=true;forest.enter(position());}
-    else{const url='url('+ART+(next==='den'?'den-v2':next)+'.webp)';canvas.style.backgroundImage=url;fill.style.backgroundImage=url;fill.hidden=false;forest.stop();farBlur.set(0);fox.visible=next==='den';foxShadow.visible=next==='den';ambience.forEach(a=>a.visible=next==='den');foxPos.copy(spots[0]);fox.position.copy(foxPos);fox.rotation.y=.35;idle.target=null;idle.wait=5;idle.greet=next==='den'?1.6:0;}
+    else{const url='url('+ART+(next==='den'?'den-v2':next)+'.webp)';canvas.style.backgroundImage=url;fill.style.backgroundImage=url;fill.hidden=false;forest.stop();fox.visible=next==='den';foxShadow.visible=next==='den';ambience.forEach(a=>a.visible=next==='den');foxPos.copy(spots[0]);fox.position.copy(foxPos);fox.rotation.y=.35;idle.target=null;idle.wait=5;idle.greet=next==='den'?1.6:0;}
     layout();
   }
   function project(p){const q=p.clone().project(camera);return {x:(q.x*.5+.5)*width,y:(-q.y*.5+.5)*height,visible:q.z<1&&Math.abs(q.x)<1.02&&q.y>-1.02&&q.y<1.12};}
@@ -170,7 +169,7 @@ export function createPaintedWorld(canvas,{position,onPosition,onNear,onAction,o
     // Blueprint 7B: the den shows at once; the forest is built in slices while the child is inside.
     if(area!=='forest'&&forest.pending)forest.build(8);if(paused&&!anim)return;time+=dt;weather.step(dt);
     if(area!=='forest'||anim)layout();   // in the forest the observer above reports a new size; asking in every frame makes the browser lay out the page
-    if(area==='forest'&&!anim){forest.update(dt,time,{keys,stick});renderer.render(forest.scene,forest.camera);farBlur.set(forest.closeUp);perf.rendered(forest.budget?.()||{});onProject(forest.pins());return;}
+    if(area==='forest'&&!anim){forest.update(dt,time,{keys,stick});renderer.render(forest.scene,forest.camera);perf.rendered(forest.budget?.()||{});onProject(forest.pins());return;}
     // P5: an idle den (no walk, greeting or animation) is drawn every second frame.
     const idleDen=area==='den'&&!anim&&!idle.target&&idle.greet<=0;if(idleDen&&(++denFrame&1)){potter(dt);return;}
     if(anim)animateTreat(elapsed);
@@ -188,6 +187,6 @@ export function createPaintedWorld(canvas,{position,onPosition,onNear,onAction,o
     sequence(item,{hold=false}={}){anim={item,elapsed:0,hold,cued:new Set()};denSound.moving=false;idle.target=null;fox.rotation.set(0,.35,0);foxPos.copy(item==='sleep'?ground(bedSpot.u,bedSpot.v):spots[0]);fox.position.copy(foxPos);if(item==='sleep'){fox.scale.setScalar(sleepH/denH);fox.rotation.set(...SLEEP.turn);foxRig.update(0,{action:'sleep',reduced:window.FK.reduced});fitSleepingFox();}},
     skip(){anim=null;finishProps();foxPos.copy(spots[0]);fox.position.copy(foxPos);},
     get diagnostics(){const p=area==='forest'?forest.position:{x:foxPos.x,z:foxPos.z};return {area,paused,time,animation:anim?.item||null,foxBounds:area==='den'?projectedBounds():null,sleepBounds:anim?.item==='sleep'?projectedBounds():null,keys:[...keys],destination:area==='forest'?forest.destination?.toArray():undefined,position:p,mailTarget:forest.guideTarget,mailman:forest.mailman,painted:true};},get area(){return area;},get position(){return area==='forest'?forest.position:{x:foxPos.x,z:foxPos.z};},
-    dispose(){cancelAnimationFrame(raf);observer.disconnect();farBlur.dispose();perf.dispose();canvas.removeEventListener('webglcontextlost',contextLost);canvas.removeEventListener('webglcontextrestored',contextRestored);canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointermove',move);canvas.removeEventListener('pointercancel',up);canvas.removeEventListener('wheel',wheel);canvas.removeEventListener('pointerup',pick);document.removeEventListener('visibilitychange',visibility);document.removeEventListener('keydown',keydown);document.removeEventListener('keyup',keyup);window.removeEventListener('blur',blur);fill.remove();night.remove();renderer.dispose();},
+    dispose(){cancelAnimationFrame(raf);observer.disconnect();perf.dispose();canvas.removeEventListener('webglcontextlost',contextLost);canvas.removeEventListener('webglcontextrestored',contextRestored);canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointermove',move);canvas.removeEventListener('pointercancel',up);canvas.removeEventListener('wheel',wheel);canvas.removeEventListener('pointerup',pick);document.removeEventListener('visibilitychange',visibility);document.removeEventListener('keydown',keydown);document.removeEventListener('keyup',keyup);window.removeEventListener('blur',blur);fill.remove();night.remove();renderer.dispose();},
   };
 }
