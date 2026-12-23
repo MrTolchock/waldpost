@@ -3,6 +3,7 @@
    walking there and waiting for rain. game.js creates it only in the development version. */
 import {forestPlaces as P} from './forest3d.js';
 import {christmasTime} from './world/big/season.js';
+import {createSpeedTest} from './speed-test.js';
 const {h} = window.FK;
 
 /* The places of the wood that are not a friend's [name, x, z]: where Fuchs stands well to see or tap them. */
@@ -13,7 +14,7 @@ const SPOTS = [
 const LIGHT = [['Morgen', 0], ['Nachmittag', .5], ['Abend', 1]];
 
 /** `go` leads out of the den first, `relight` applies the hour again. Returns {button, list, hour, close}; `hour` is null while the letters decide. */
-export function createTestPanel({go, relight}) {
+export function createTestPanel({root, go, relight}) {
   const forest = () => window.FK.friendsForest;
   let hour = null, rain = null;
   const chip = (text, onclick, pressed) => h('button', {type: 'button', class: 'ff-test-chip', text, onclick, ...(pressed ? {'aria-pressed': 'false'} : {})});
@@ -24,8 +25,9 @@ export function createTestPanel({go, relight}) {
   const sky = [['Regen', true], ['Kein Regen', false]].map(([name, on]) => [on, chip(name, () => { rain = rain === on ? null : on; forest().weather(on, rain !== null); show(); }, true)]);
   const light = LIGHT.map(([name, v]) => [v, chip(name, () => { hour = hour === v ? null : v; relight(); show(); }, true)]);
   const show = () => { for (const [on, b] of sky) b.setAttribute('aria-pressed', String(rain === on)); for (const [v, b] of light) b.setAttribute('aria-pressed', String(hour === v)); };
+  const speed = createSpeedTest({root, go, restore() { forest().weather(rain ?? false, rain !== null, true); relight(); }});
   const list = h('div', {class: 'ff-test-list', id: 'ff-test-list', hidden: true, role: 'group', 'aria-label': 'Orte und Wetter'},
-    group('Wetter', sky.map(s => s[1])), group('Licht', light.map(l => l[1])), group('Orte', SPOTS.map(s => place(...s))), group('Freunde', friends));
+    group('Tempo', [chip('Tempo-Test starten', () => { close(); speed.start(); })]), group('Wetter', sky.map(s => s[1])), group('Licht', light.map(l => l[1])), group('Orte', SPOTS.map(s => place(...s))), group('Freunde', friends));
   const button = h('button', {type: 'button', class: 'ff-test-button', text: 'Orte & Wetter', 'aria-expanded': 'false', 'aria-controls': 'ff-test-list', onclick: () => { list.hidden = !list.hidden; button.setAttribute('aria-expanded', String(!list.hidden)); }});
   function close() { list.hidden = true; button.setAttribute('aria-expanded', 'false'); }
   return {button, list, close, get hour() { return hour; }};
