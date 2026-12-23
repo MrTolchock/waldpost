@@ -1213,11 +1213,8 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "robot": {
-      "current": "b1c5a683be9125a3",
-      "former": [
-        "2ba87767449b9e33",
-        "2b254cbdb757a0f9"
-      ]
+      "current": "80655cf804007b76",
+      "former": []
     },
     "treasure": {
       "current": "f4071f327e710f22",
@@ -7980,18 +7977,12 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "robot/eichel-3": {
-      "current": "02c98c63c2067e35",
-      "former": [
-        "e2b54f52c2f04b04",
-        "02a333dd2d71e827"
-      ]
+      "current": "90a3011cd5e6f9d2",
+      "former": []
     },
     "robot/eichel-4": {
-      "current": "a1651b244751d98c",
-      "former": [
-        "679267aba00f259d",
-        "6d35caa204625b5e"
-      ]
+      "current": "a34b12be2887257a",
+      "former": []
     },
     "robot/eichel-5": {
       "current": "9b809e494531b1d1",

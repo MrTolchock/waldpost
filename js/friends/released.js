@@ -2,7 +2,7 @@
    exact released revision. Do not edit by hand. The dev channel ignores this file and reviews live. */
 window.FK = window.FK || {};
 FK.RELEASED = {
- "source": "puzzle-review-data@2d1b6312cb98",
+ "source": "puzzle-review-data@af8a2929c5ee",
  "puzzles": {
   "friends-bird": "ac93e709b0e63b45",
   "friends-beaver": "480857c2a6ba9a68",

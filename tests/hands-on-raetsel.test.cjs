@@ -23,7 +23,8 @@ test('a planned Reh path runs step by step, bumps into stones and must pick up t
   assert.equal(path.length,R.shortest(q),id);assert.ok(path.length<=10,id+' fits the ten plan slots');
   assert.equal(R.run(q,[...path]).solved,true,id+' solved by the shortest plan');
   if(q.collect!==undefined){acorns++;assert.match(q.prompt,/Eichel/);
-   const direct=R.run(q,[...plan(R,q,q.start,q.goal)]);if(!direct.collected)assert.equal(direct.solved,false,id+' needs the acorn');}
+   const direct=R.run(q,[...plan(R,q,q.start,q.goal)]);if(!direct.collected)assert.equal(direct.solved,false,id+' needs the acorn');
+   const around=plan(R,{...q,obstacles:[...q.obstacles,q.goal]},q.start,q.collect);assert.equal(around?.length,plan(R,q,q.start,q.collect).length,id+' reaches the acorn without the forest');}
  }
  assert.equal(acorns,16);
  const q=C.iterations('robot')[0].question;assert.equal(R.run(q,[]).solved,false,'an empty plan never arrives');

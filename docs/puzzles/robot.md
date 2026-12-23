@@ -1346,7 +1346,7 @@ These definitions are the same finite data used by the game and review previews.
         5,
         12
       ],
-      "collect": 0
+      "collect": 7
     }
   },
   {
@@ -1365,7 +1365,7 @@ These definitions are the same finite data used by the game and review previews.
         6,
         10
       ],
-      "collect": 3
+      "collect": 14
     }
   },
   {

@@ -10,7 +10,8 @@
    and keep the decisions of that release; planning the same boards is robot/plan-0 … plan-29.
    Entwicklung 10.2.19 (owner, 22 Dec 2026): «Lesen und tun» is retired; Mengen verteilen gains 30 Aufgaben to read and share.
    Its rule names them, so the Rätsel as a whole reopens; its 25 earlier Aufgaben are identical and keep their decisions.
-   Entwicklung 10.2.26 (owner, 23 Dec 2026): these 25 earlier Aufgaben also wait for the check button and reopen. */
+   Entwicklung 10.2.26 (owner, 23 Dec 2026): these 25 earlier Aufgaben also wait for the check button and reopen.
+   Entwicklung 10.2.27 (owner review, 23 Dec 2026): the acorns of robot/eichel-3 and eichel-4 lie away from the forest. */
 'use strict';
 const home=key=>key.split('/')[0],puzzles=new Set(['robot']),maths=new Set(['add','subtract','rocket','compare','neighbours']);
 // 10.2.3: numbers above ten in these Rätsel are the harder maths Aufgaben.
