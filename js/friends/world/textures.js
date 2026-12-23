@@ -34,7 +34,18 @@ export const shadowReach = {value: new THREE.Vector2(0, 0)};
   const uniforms = 'uniform DirectionalLightShadow directionalLightShadows[ NUM_DIR_LIGHT_SHADOWS ];';
   if (SC.lights_fragment_begin.includes(call) && SC.shadowmap_pars_fragment.includes(uniforms) && !SC.shadowmap_pars_fragment.includes('ffShadowReach')) {
     SC.shadowmap_pars_fragment = SC.shadowmap_pars_fragment.replace(uniforms, uniforms + '\n\t\tuniform vec2 ffShadowReach;\n\t\t#define ffShadowFar( s ) mix( s, 1.0, ffShadowReach.y > 0.0 ? smoothstep( ffShadowReach.x, ffShadowReach.y, length( vViewPosition ) ) : 0.0 )');
-    SC.lights_fragment_begin = SC.lights_fragment_begin.replace(call, 'ffShadowFar( ' + call + ' )');
+    /* The same soft shadow for less work. It is looked up only where it can show: not where the ground turns away from
+       the sun, nor beyond the reach. The five spots of each look-up lie on one disc that is turned as a whole for every pixel,
+       so one sine and one cosine do for all of them (three.js works them out five times). */
+    SC.lights_fragment_begin = SC.lights_fragment_begin.replace(call, '( dot( geometryNormal, directLight.direction ) <= 0.0 || ( ffShadowReach.y > 0.0 && dot( vViewPosition, vViewPosition ) >= ffShadowReach.y * ffShadowReach.y ) ) ? 1.0 : ffShadowFar( ' + call + ' )');
+    const spots = [0, 1, 2, 3, 4].map(i => { const r = Math.sqrt((i + .5) / 5), t = i * 2.399963229728653; return `vec2( ${(Math.cos(t) * r).toFixed(8)}, ${(Math.sin(t) * r).toFixed(8)} )`; });
+    const once = 'float phi = interleavedGradientNoise( gl_FragCoord.xy ) * PI2;\n\t\t\t\tshadow = (';
+    if (SC.shadowmap_pars_fragment.includes(once)) {
+      let cheap = SC.shadowmap_pars_fragment.replace(once, 'float phi = interleavedGradientNoise( gl_FragCoord.xy ) * PI2, ffC = cos( phi ), ffS = sin( phi );\n\t\t\t\tmat2 ffTurn = mat2( ffC, ffS, - ffS, ffC );\n\t\t\t\tshadow = (');
+      const from = cheap.indexOf('mat2 ffTurn'), to = cheap.indexOf(') * 0.2;', from);
+      cheap = cheap.slice(0, from) + spots.reduce((t, v, i) => t.replace(`vogelDiskSample( ${i}, 5, phi )`, `ffTurn * ${v}`), cheap.slice(from, to)) + cheap.slice(to);
+      SC.shadowmap_pars_fragment = cheap;
+    }
   }
 }
 /** Give a material of the forest the shadows' reach (patch() does this for its own materials). */
@@ -43,8 +54,6 @@ export function reach(material) {
   material.onBeforeCompile = (sh, renderer) => { before.call(material, sh, renderer); sh.uniforms.ffShadowReach = shadowReach; };
   return material;
 }
-// Foliage cards keep the upward normal on both faces (three.js would flip and darken back faces).
-const FOLIAGE = ['#include <normal_fragment_begin>', 'float faceDirection = 1.0;\nvec3 normal = normalize( vNormal );\nvec3 nonPerturbedNormal = normal;'];
 // Leaves and trunks that stand between the camera and Fuchs turn translucent so he is never hidden: a narrow
 // column around him (about 1 m wide, reaching up a trunk), fading out softly over another metre and a half,
 // and never clearing completely, so a ghost of the tree stays. The fade is a fine screen-door pattern
@@ -103,6 +112,28 @@ const ROCK_NORMAL = `#include <normal_fragment_maps>
 // Sunlight falling through the leaves: soft patches of warm light and cool shade that wander with the wind. On the ground
 // one look into the noise picture per pixel; on plants one per vertex.
 const DAPPLE = 'vec3 ffDapple(sampler2D t, vec4 d, vec2 p){ float n = texture2D(t, (p + d.xy) * d.w).r * .62 + texture2D(t, (p - d.yx * 1.7) * d.w * 2.3 + .37).r * .38; return mix(vec3(1.), mix(vec3(.74, .8, .9), vec3(1.17, 1.11, .93), smoothstep(.4, .6, n)), d.z); }';
+/* Plants and leaves are lit per corner of their cards instead of per pixel: a card's light hardly changes across it, and
+   leaves cover most of the picture several times over. Only the sun's shadow is looked up per pixel, and not where no sun
+   falls. `leafSun` is the sun's share of the light, `leafSky` that of the sky and the fill light, both with the moving shade
+   of the leaves above. */
+const LEAF_LIGHT = `#include <fog_vertex>
+{ vec3 n = normalize(transformedNormal); vec3 shade = FF_SHADE; leafSun = vec3(0.); leafSky = ambientLightColor;
+#if NUM_DIR_LIGHTS > 0
+  leafSun = directionalLights[0].color * max(dot(n, directionalLights[0].direction), 0.);
+  for (int i = 1; i < NUM_DIR_LIGHTS; i++) leafSky += directionalLights[i].color * max(dot(n, directionalLights[i].direction), 0.);
+#endif
+#if NUM_HEMI_LIGHTS > 0
+  for (int i = 0; i < NUM_HEMI_LIGHTS; i++) leafSky += getHemisphereLightIrradiance(hemisphereLights[i], n);
+#endif
+  leafSun *= shade * RECIPROCAL_PI; leafSky *= shade * RECIPROCAL_PI; }`;
+const leafShadow = () => { const call = THREE.ShaderChunk.lights_fragment_begin.match(/ffShadowFar\( getShadow\([^;]*\) \)(?= : 1\.0;)/)?.[0]; return call ? call.replaceAll('[ i ]', '[ 0 ]').replaceAll('directionalLightShadow.', 'directionalLightShadows[ 0 ].') : '1.0'; };
+const leafFragment = shader => { const from = shader.indexOf('#include <normal_fragment_begin>'), to = shader.indexOf('#include <aomap_fragment>');
+  return shader.slice(0, from) + `float sunny = 1.;
+#if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
+  if (receiveShadow && leafSun.r > 0. && !(ffShadowReach.y > 0. && dot(vViewPosition, vViewPosition) >= ffShadowReach.y * ffShadowReach.y)) sunny = ${leafShadow()};
+#endif
+  reflectedLight.directDiffuse = diffuseColor.rgb * (leafSun * sunny + leafSky);
+` + shader.slice(to); };
 export function patch(material, {foliage = false, near = false, rock = null, dapple = null}, key) {
   material.onBeforeCompile = sh => {
     sh.uniforms.ffShadowReach = shadowReach;
@@ -110,9 +141,9 @@ export function patch(material, {foliage = false, near = false, rock = null, dap
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D ffRock;\nvarying float ffRk;\nvarying vec3 ffRw, ffRn;').replace('#include <color_fragment>', ROCK_COLOUR).replace('#include <normal_fragment_maps>', ROCK_NORMAL); }
     if (dapple) { sh.uniforms.ffShade = {value: dapple}; sh.uniforms.ffSun = dappleAt;
       if (rock) sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D ffShade;\nuniform vec4 ffSun;\n' + DAPPLE).replace('#include <opaque_fragment>', 'outgoingLight *= ffDapple(ffShade, ffSun, ffRw.xz);\n#include <opaque_fragment>');
-      else { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform sampler2D ffShade;\nuniform vec4 ffSun;\nvarying vec3 ffLeaf;\n' + DAPPLE).replace('#include <fog_vertex>', '#include <fog_vertex>\n#ifdef USE_MAP\n ffLeaf = ffDapple(ffShade, ffSun, ffDw);\n#else\n ffLeaf = vec3(1.);\n#endif'); sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 ffLeaf;').replace('#include <opaque_fragment>', 'outgoingLight *= ffLeaf;\n#include <opaque_fragment>'); } }
+      else sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform sampler2D ffShade;\nuniform vec4 ffSun;\n' + DAPPLE); }
     if (near) { sh.uniforms.ffFox = foxView; sh.fragmentShader = sh.fragmentShader.replace('#include <common>', NEAR_COMMON).replace('#include <clipping_planes_fragment>', NEAR_CLIP); }
-    if (foliage) { sh.fragmentShader = sh.fragmentShader.replace(...FOLIAGE); sh.uniforms.ffBend = bendAt; sh.uniforms.ffBendReach = bendReach; sh.uniforms.ffWind = windAt; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvec2 ffDw = vec2(0.);\nuniform vec4 ffBend[8];\nuniform float ffBendReach;\nuniform vec2 ffWind;').replace('#include <begin_vertex>', BEND); }
+    if (foliage) { sh.fragmentShader = leafFragment(sh.fragmentShader).replace('#include <common>', '#include <common>\nvarying vec3 leafSun, leafSky;'); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 leafSun, leafSky;\n#include <lights_pars_begin>').replace('#include <fog_vertex>', LEAF_LIGHT.replace('FF_SHADE', dapple ? 'ffDapple(ffShade, ffSun, ffDw)' : 'vec3(1.)')); sh.uniforms.ffBend = bendAt; sh.uniforms.ffBendReach = bendReach; sh.uniforms.ffWind = windAt; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvec2 ffDw = vec2(0.);\nuniform vec4 ffBend[8];\nuniform float ffBendReach;\nuniform vec2 ffWind;').replace('#include <begin_vertex>', BEND); }
   };
   material.customProgramCacheKey = () => key;
   return material;

@@ -82,7 +82,7 @@ export function createPerf(renderer, {software = false, canvas = renderer.domEle
     shown = fps; badge.textContent = fps; badge.dataset.level = fpsLevel(fps);
   }
   return {
-    stats,
+    stats, renderer,
     /** Call once per animation frame with the interval since the previous one. */
     frame(intervalMs, now, active) {
       stats.frames++;
