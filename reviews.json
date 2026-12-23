@@ -39015,6 +39015,11 @@
       "at": "2026-12-22T21:10:27.207Z"
     },
     {
+      "key": "robot/eichel-3",
+      "note": "this one is not intuitive because you have to step through forest to get to eichel, change here and also for others",
+      "at": "2026-12-23T10:06:25.334Z"
+    },
+    {
       "key": "rocket/5-3",
       "note": "Hier sollen 5 leuchten und diese laterne braucht es im rätsel nicht",
       "at": "2026-11-18T08:07:43.343Z"
