@@ -38064,6 +38064,24 @@
       "at": "2026-12-23T10:05:34.871Z",
       "seen": true,
       "operation": "2a726518-f26a-4b32-b56d-e60c8f60d37c"
+    },
+    "picnic/started-2-3@09df310f2bb8bb07": {
+      "key": "picnic/started-2-3",
+      "revision": "09df310f2bb8bb07",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T10:05:42.210Z",
+      "seen": true,
+      "operation": "9a25d177-1617-4837-997e-de8772032117"
+    },
+    "picnic/started-2-4@1f0a1e3d05101acd": {
+      "key": "picnic/started-2-4",
+      "revision": "1f0a1e3d05101acd",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T10:05:48.468Z",
+      "seen": true,
+      "operation": "914b0e95-229a-4e4a-9ae5-e02a6dcf3f63"
     }
   },
   "history": [
