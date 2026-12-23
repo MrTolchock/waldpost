@@ -11,12 +11,10 @@
 .friends-interface .screen :is(.topbar,.ff-card-top,.puzzle-context,.puzzle-paper) button.ff-navigation-back:is(.btn-back,.ff-button)>.ff-picture{display:flex;width:28px;height:28px;filter:none}
 .ff-navigation-back>.ic{display:none}
 .ff-navigation-back .ff-hud-art{width:28px;height:28px;filter:none}
-.btn-parents>.ff-hud-art{width:42px;height:42px}
 @media(prefers-reduced-motion:reduce){.friends-interface .screen :is(.topbar,.ff-card-top,.puzzle-context,.puzzle-paper) button.ff-navigation-back:is(.btn-back,.ff-button){transition:none}}
 
 /* Use the menu return button finish for the other painted navigation controls. */
 .friends-interface .modal button.ff-navigation-close,
-.friends-interface .screen button.btn-parents,
 .friends-interface .ff-game .ff-session-end button.ff-button,
 .friends-interface .ff-game .ff-nav :is(.ff-button,.ff-letter-status){
   --btn:48px;--btn-w:48px;--ic:28px;flex:none;display:grid;place-items:center;

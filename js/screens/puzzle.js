@@ -503,7 +503,7 @@
     return ()=>{cancelled=true;clearTimeout(timeout);unsubscribe();};
   }
   let cancelCompletion=()=>{};
-  FK.puzzleUI={picture,shape,progress,context,completion:(...args)=>{cancelCompletion();cancelCompletion=completion(...args);return cancelCompletion;}};
+  FK.puzzleUI={pictureName,picture,shape,progress,context,completion:(...args)=>{cancelCompletion();cancelCompletion=completion(...args);return cancelCompletion;}};
   FK.screen('puzzle',{
     build(el){
       root=el;backButton=FK.ui.topbar({stars:false,onBack:()=>FK.go(origin,session?.review?{reviewPuzzle:game}:{},{isBack:true})}).querySelector('.btn-back');body=h('div',{class:'puzzle-paper scroll'});root.append(body);FK.play.bindTouch(root);FK.on('puzzle-review-change',()=>{if(alive&&session&&!session.review&&!FK.puzzleReview.ready(game)){clearTimeout(timer);locked=true;blocked();}});

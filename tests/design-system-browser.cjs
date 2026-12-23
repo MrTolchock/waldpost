@@ -1,4 +1,5 @@
 /* Inspect actual current pages against the visual role contract at phone/tablet sizes. */
+const {gate:passGate}=require('./parents-support.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'/opt/codex/cua_node/lib/node_modules/playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const {installRemote,releaseAll}=require('./review-repository-support.cjs');
@@ -15,8 +16,7 @@ try{
  await page.getByRole('button',{name:'Brief öffnen',exact:true}).click();
  assert.match(await page.locator('.ff-letter-friend').evaluate(e=>getComputedStyle(e).backgroundImage),/character-portraits.webp/);
  await page.screenshot({path:out+'/letter-tablet.png'});
- await page.evaluate(()=>FK.puzzleReview.open());await page.locator('.gate-task').waitFor();
- const [a,b]=(await page.locator('.gate-task').textContent()).match(/\d+/g).map(Number);await page.getByLabel('Deine Antwort',{exact:true}).fill(String(a*b));await page.locator('.gate-submit').click();await page.waitForFunction(()=>FK.current()==='puzzle-review');
+ await page.evaluate(()=>FK.puzzleReview.open());await passGate(page);await page.waitForFunction(()=>FK.current()==='puzzle-review');
  await page.evaluate(()=>document.fonts.ready);
  const games=await page.evaluate(()=>FK.friendsLibrary.catalogue()),report=[];
  // Layout-only fixture: render the same exact task as child play, without a real invitation or editorial release.

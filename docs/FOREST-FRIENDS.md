@@ -37,7 +37,11 @@ The active game follows [letter sessions](LETTER-SESSIONS.md), [visual style](..
 | `js/friends/puzzle-catalogue.js`, `puzzle-rounds.js` | Finite content, revisions, random distinct five-task selection and exact snapshots |
 | `js/screens/puzzle.js`, `trace.js` | Shared puzzle page and writing stroke engine |
 | `js/friends/puzzle-review.js`, `js/screens/puzzle-review.js` | Individual editorial decisions, previews, revision gate and backup |
-| `js/friends/settings.js` | Adult gate, letter count (slider 1–10), gallery, sounds, play-log export and updates. Children always read upper and lower case |
+| `js/friends/players.js`, `js/core/player.js` | «Wer spielt?» and whose game this page is ([channels](CHANNELS.md#wer-spielt)) |
+| `js/core/adult.js`, `js/ui/code-gate.js` | The parents' code, its pause after five wrong ones and the open minute; the keypad |
+| `js/friends/settings.js`, `versions.js` | The parents' area: new round, Lernstand, Rätsel, App with versions and updates. Children always read upper and lower case |
+| `js/friends/child-stats.js` | The numbers of the [Lernstand](LERNSTAND.md) |
+| `js/friends/choices.js`, `kindergarten.js` | Which Rätsel each child gets, and the recommendations for the kindergarten child |
 | `js/scene/materials.js`, `js/ui/gestures.js` | Current shared scene and touch utilities |
 
 The catalogue lists all 31 [puzzles and competence assignments](PUZZLE-CATALOGUE.md). An interrupted puzzle resumes before the host rotates. Correct answers advance automatically; only completing all five consumes a letter. Non-invited friends, direct routes and the mailman cannot grant extra puzzles; a non-invited friend shows a small trick and points the way to the friend on the letter (`TRICKS` in `characters3d.js`, `visit` in `forest3d.js`).

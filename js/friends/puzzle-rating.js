@@ -70,36 +70,43 @@
   }
   const api={create,blank,P,GUESS_MS,TARGETS,SURE,EXHAUSTED,GENTLE};
   if(typeof module!=='undefined'){module.exports=api;return;}
-  const FK=root.FK;
-  const key='farbtupf.ratings.'+(FK.player?.young?.()?FK.player.namespace()+'.':FK.DEV_SITE===true||new URLSearchParams(location.search).get('dev')==='1'?'development.':FK.player?.guest()?'guest.':'')+'v1';
-  let saved=null;try{saved=JSON.parse(localStorage.getItem(key));}catch{}
-  // The kindergarten child has her own Stufen and Aufgaben (js/friends/kindergarten.js) on the same scale.
-  const K=()=>FK.player?.young?.()&&FK.kindergarten||null;
-  const L=()=>K()||FK.puzzleLevels,C=()=>FK.puzzleCatalogue;
-  const rank=(id,item)=>{const l=L().level(id,item);return L().step(l).rank;};
-  const engine=create(saved,{rank,subject:id=>L()?.path(id)||id,gentle:()=>!!K()});
-  const store=()=>{try{localStorage.setItem(key,JSON.stringify(engine.state));}catch{}};
-  const items=id=>K()?.items(id)||C()?.iterations(id)||[];
-  const find=(id,itemId)=>L()?.has(id)?items(id).find(it=>it.id===itemId):null;
-  function seed(){if(engine.state.seeded)return;try{const data=FK.friends?.exportLog?.();if(!data)return;engine.replay(data.events,find);store();}catch{}}
-  // A Stufe label for a rating: the hardest Stufe at which she solves three in four.
-  // Not limited to the Rätsel's own Stufen, so a Rätsel that has become too easy shows it.
-  function stufe(id,r){const memory=L().distribution(id)[0][0].startsWith('M'),steps=memory?L().MEMORY:L().SCALE,at=r-Math.log(3);let best=steps[0];for(const s of steps)if(s.rank<=at+0.25)best=s;return best;}
-  FK.puzzleRating={
-    has:id=>!!L()?.has(id),
-    seed,
-    record(id,itemId,answer){const item=find(id,itemId);if(!item)return null;const r=engine.record(id,item,answer,items(id));store();return r;},
-    target:(id,index)=>engine.target(id,index),
-    choose:(id,candidates,goal,rand,recent)=>engine.choose(id,candidates,goal,rand,recent,items(id)),
-    expect:(id,item)=>engine.expect(id,item,items(id)),
-    ready:(id,item)=>engine.ready(id,item,items(id)),
-    // Stufen of which she has answered at least one Aufgabe.
-    played:id=>new Set(items(id).filter(it=>engine.state.items[it.id]?.n>0).map(it=>L().level(id,it))),
-    item:itemId=>engine.state.items[itemId]?{...engine.state.items[itemId]}:null,
-    // Summary for the parent settings and the Rätsel-Prüfung.
-    summary(id){if(!L()?.has(id))return null;const c=engine.state.child[id],r=engine.childRating(id,items(id)),st=stufe(id,r);
-      const top=L().distribution(id).at(-1)[0];
-      return {played:c?.n||0,rating:round2(r),stufe:st.id,label:st.id.startsWith('M')?'Merkstufe '+st.id.slice(1):'Stufe '+st.id,top,above:L().step(st.id).rank>L().step(top).rank,exhausted:engine.exhausted(id,items(id)),subject:L().subject(id)};},
-    subjects(){return Object.fromEntries(Object.entries(engine.state.subject).map(([k,v])=>[k,{...v}]));}
-  };
+  const FK=root.FK,C=()=>FK.puzzleCatalogue;
+  // The ratings of whoever plays, bound to one storage key. K: the kindergarten child's own Stufen and Aufgaben
+  // (js/friends/kindergarten.js) on the same scale, or null. events: her play log, for the first ratings.
+  function ratings({key,K,events,keep=true}){
+    let saved=null;try{saved=JSON.parse(localStorage.getItem(key));}catch{}
+    const L=()=>K()||FK.puzzleLevels;
+    const rank=(id,item)=>{const l=L().level(id,item);return L().step(l).rank;};
+    const engine=create(saved,{rank,subject:id=>L()?.path(id)||id,gentle:()=>!!K()});
+    const store=()=>{if(keep)try{localStorage.setItem(key,JSON.stringify(engine.state));}catch{}};
+    const items=id=>K()?.items(id)||C()?.iterations(id)||[];
+    const find=(id,itemId)=>L()?.has(id)?items(id).find(it=>it.id===itemId):null;
+    function seed(){if(engine.state.seeded)return;try{const list=events();if(!list)return;engine.replay(list,find);store();}catch{}}
+    // A Stufe label for a rating: the hardest Stufe at which she solves three in four.
+    // Not limited to the Rätsel's own Stufen, so a Rätsel that has become too easy shows it.
+    function stufe(id,r){const memory=L().distribution(id)[0][0].startsWith('M'),steps=memory?L().MEMORY:L().SCALE,at=r-Math.log(3);let best=steps[0];for(const s of steps)if(s.rank<=at+0.25)best=s;return best;}
+    return {
+      has:id=>!!L()?.has(id),
+      seed,
+      record(id,itemId,answer){const item=find(id,itemId);if(!item)return null;const r=engine.record(id,item,answer,items(id));store();return r;},
+      target:(id,index)=>engine.target(id,index),
+      choose:(id,candidates,goal,rand,recent)=>engine.choose(id,candidates,goal,rand,recent,items(id)),
+      expect:(id,item)=>engine.expect(id,item,items(id)),
+      ready:(id,item)=>engine.ready(id,item,items(id)),
+      // Stufen of which she has answered at least one Aufgabe.
+      played:id=>new Set(items(id).filter(it=>engine.state.items[it.id]?.n>0).map(it=>L().level(id,it))),
+      item:itemId=>engine.state.items[itemId]?{...engine.state.items[itemId]}:null,
+      // Summary for the parent settings and the Rätsel-Prüfung.
+      summary(id){if(!L()?.has(id))return null;const c=engine.state.child[id],r=engine.childRating(id,items(id)),st=stufe(id,r);
+        const top=L().distribution(id).at(-1)[0];
+        return {played:c?.n||0,rating:round2(r),stufe:st.id,label:st.id.startsWith('M')?'Merkstufe '+st.id.slice(1):'Stufe '+st.id,top,above:L().step(st.id).rank>L().step(top).rank,exhausted:engine.exhausted(id,items(id)),subject:L().subject(id)};},
+      subjects(){return Object.fromEntries(Object.entries(engine.state.subject).map(([k,v])=>[k,{...v}]));}
+    };
+  }
+  const young=()=>!!FK.player?.young?.();
+  FK.puzzleRating=ratings({key:'farbtupf.ratings.'+(young()?FK.player.namespace()+'.':FK.DEV_SITE===true||new URLSearchParams(location.search).get('dev')==='1'?'development.':FK.player?.guest()?'guest.':'')+'v1',
+    K:()=>young()&&FK.kindergarten||null,events:()=>FK.friends?.exportLog?.()?.events});
+  FK.puzzleRating.create=create;
+  // Read only: another child's ratings, for the parents' area. real: from the children's version, also in the development copy.
+  FK.puzzleRating.of=(child,{real=false,events=()=>null}={})=>ratings({key:FK.player.key('ratings',child,real),K:()=>child==='child2'?FK.kindergarten:null,events,keep:false});
 })(typeof window!=='undefined'?window:globalThis);

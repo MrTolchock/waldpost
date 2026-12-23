@@ -139,10 +139,10 @@ const games=[
 ];
 const hosts=Object.fromEntries(games.map(g=>[g.id,g.host]));
 function catalogue(){return games.map(g=>({...g}));}
-// The Rätsel for whoever plays now: the kindergarten child has her own selection (js/friends/kindergarten.js).
+// The Rätsel for whoever plays now, as the parents switched them on (js/friends/choices.js).
 const kindergarten=()=>FK.player?.young?.()?FK.kindergarten:null;
 // all: also those the parent has not switched on, so that every friend she may meet later is known from the start.
-function forPlayer(all=false){const K=kindergarten();return catalogue().filter(g=>!K||(all?K.has(g.id):K.picked(g.id)));}
+function forPlayer(all=false){const own=FK.player?.guest?.()?null:FK.choices?.of(kindergarten()?'child2':'child');return catalogue().filter(g=>!own||(all?own.possible(g.id):own.picked(g.id)));}
 function portrait(id){const pic=FK.friendsArt.portrait(id);pic.classList.add('forest-portrait');return pic;}
   let permit=null;
   // Which Rätsel comes next is remembered per player; the child keeps the original keys.

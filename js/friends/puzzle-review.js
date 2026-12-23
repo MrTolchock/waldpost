@@ -72,7 +72,7 @@
     }
     Object.assign(next.seen,d.seen);next.history.push(...d.history);if(d.deletedNotes)next.deletedNotes=[...(next.deletedNotes||[]),...d.deletedNotes];return persist(next);
   }
-  // One adult calculation per visit: coming from Settings, the Puzzle-Galerie or the Prüfung itself (already past the
+  // The parents' code once per visit: coming from the parents' area, the Puzzle-Galerie or the Prüfung itself (already past the
   // gate) opens directly; any other way in asks once.
   const adultHere=()=>authorized&&['settings','puzzle-gallery','puzzle-review'].includes(FK.current?.())||FK.current?.()==='settings';
   function open(){
@@ -82,9 +82,14 @@
   /* Puzzle-Galerie (adults, from settings): only signed-off puzzles; a round of five tasks drawn like a child's
      round, but never saved as the child's round, never completing a letter and never observed by the usage log. */
   function openGallery(){const enter=()=>{authorized=true;FK.go('puzzle-gallery');};if(adultHere())enter();else FK.ui.parentGate(enter);}
+  /* «Zusammen ansehen» in the Lernstand (js/friends/settings.js): a gallery round with the Aufgaben the child missed.
+     It returns to the Lernstand instead of the Galerie. */
+  let shared=null;
+  function together(id,aufgaben){if(FK.current?.()!=='settings')return false;authorized=true;shared={id,aufgaben};if(play(id))return true;shared=null;return false;}
+  function leaveTogether(){const was=!!shared;shared=null;return was;}
   function gallerySession(id){
     if(!authorized||!C.puzzle(id)||!ready(id))return null;
-    const seed=Math.floor(Math.random()*0x100000000),items=C.select(id,seed,[]);
+    const seed=Math.floor(Math.random()*0x100000000),items=shared?.id===id?C.prepare(shared.aufgaben.map(it=>item(id,it)).filter(Boolean),seed):C.select(id,seed,[]);
     return {id,seed,round:0,solved:false,work:{},questions:items.map(i=>i.question),iterationIds:items.map(i=>i.id),catalogueRevision:C.puzzleRevision(id),gallery:true};
   }
   function play(id){if(!gallerySession(id))return false;FK.go(C.puzzle(id).screen,{game:id,gallery:true,returnTo:'puzzle-gallery',from:'friends'});return true;}
@@ -152,7 +157,7 @@
     if(value==='approved')next.seen[k]=r;
     next.decisions[k]={key:k,revision:r,status:value,note,at:noteTime(k,note)};return persist(next);
   }
-  FK.puzzleReview={levelStatus,decideLevel,levelKey,key,status,seen,progress,feedback,deleteFeedback,ready,released,decide,comment,approveAll,exportData,importData,open,openGallery,gallerySession,play,preview,start,previewSession,visit,sessionDecision,finishSession,get authorized(){return authorized;},get error(){return error;}};
+  FK.puzzleReview={levelStatus,decideLevel,levelKey,key,status,seen,progress,feedback,deleteFeedback,ready,released,decide,comment,approveAll,exportData,importData,open,openGallery,gallerySession,play,together,leaveTogether,preview,start,previewSession,visit,sessionDecision,finishSession,get authorized(){return authorized;},get error(){return error;}};
   if(FK.CHANNEL!=='main'&&FK.ReviewRepository&&window.fetch&&window.document&&new URLSearchParams(location.search).get('dev')!=='1'){
     // The editing token stays on this device until «GitHub trennen» (it used to last one browser session only, so the
     // connection broke whenever iOS ended the app). A token from that older session storage is carried over once.

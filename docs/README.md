@@ -7,6 +7,7 @@ Start with [current design](../design/README.md). The [visual style](../design/V
 - [Adult review and sign-off](PUZZLE-REVIEW.md)
 - [Shared GitHub review storage and connection](REVIEW-STORAGE.md)
 - [Parent-controlled letter sessions](LETTER-SESSIONS.md)
+- [Lernstand: what is hard, new or slow for a child](LERNSTAND.md)
 - [Local gameplay log and AI export](PLAY-LOG.md)
 - [Current game implementation](FOREST-FRIENDS.md)
 - [Puzzle implementation overview](PUZZLES.md)
