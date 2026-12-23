@@ -2,7 +2,8 @@
    - Counters (fps, frame time, render scale, draw calls, triangles, GPU objects, longest build slice,
      tiles waiting to be built, holes and plain ground around Fuchs)
      are always kept, cheaply, so tests can read them from FK.perf.
-   - The overlay is development only: it appears with ?perf=1, like ?dev=1.
+   - The development version always shows the frame rate as a small number in the corner of the forest (createFpsMeter).
+     The full overlay with all counters appears with ?perf=1, like ?dev=1.
    - Adaptive render scale (P1): see createScaler. */
 const params = new URLSearchParams(globalThis.location?.search || '');
 
@@ -39,7 +40,20 @@ export function createScaler({min, max, start = max}) {
   };
 }
 
-export function createPerf(renderer, {software = false} = {}) {
+/* Pictures per second as the eye gets them: counted over the last second of real time, so a single long stall lowers the
+   number too. `frame` returns the new value once a second, otherwise null; `stop` forgets the running second (the forest
+   was not being drawn, which is not slowness). */
+export function createFpsMeter() {
+  let sum = 0, count = 0;
+  return {
+    frame(ms) { sum += ms; count++; if (sum < 1000) return null; const fps = Math.round(count * 1000 / sum); sum = 0; count = 0; return fps; },
+    stop() { sum = 0; count = 0; },
+  };
+}
+/** How the number is coloured: from 50 it looks fluent, below that it is low, below 30 the child sees it stutter. */
+export const fpsLevel = fps => fps >= 50 ? 'good' : fps >= 30 ? 'low' : 'bad';
+
+export function createPerf(renderer, {software = false, canvas = renderer.domElement} = {}) {
   const dpr = window.devicePixelRatio || 1;
   const max = software ? .5 : Math.min(dpr, 1.5), min = software ? .5 : Math.min(dpr, 1);
   const stats = {fps: 0, frameMs: 0, scale: max, calls: 0, triangles: 0, textures: 0, geometries: 0, programs: 0,
@@ -56,6 +70,14 @@ export function createPerf(renderer, {software = false} = {}) {
     document.body.append(overlay);
   }
   renderer.setPixelRatio(stats.scale);
+  // The corner number: one small text, written at most once a second. The children's version never creates it.
+  const meter = window.FK?.CHANNEL === 'dev' && params.get('perf') !== '1' ? createFpsMeter() : null;
+  let badge = null, shown = null, running = false;
+  function showFps(fps) {
+    if (!badge) { badge = document.createElement('span'); badge.className = 'ff-fps'; badge.setAttribute('aria-hidden', 'true'); canvas.after(badge); }
+    if (fps === shown) return;
+    shown = fps; badge.textContent = fps; badge.dataset.level = fpsLevel(fps);
+  }
   return {
     stats,
     /** Call once per animation frame with the interval since the previous one. */
@@ -64,6 +86,13 @@ export function createPerf(renderer, {software = false} = {}) {
       if (!active || intervalMs <= 0 || intervalMs > 250) return;
       sum += intervalMs; if (++count >= 60) { stats.frameMs = sum / count; stats.fps = 1000 / stats.frameMs; sum = 0; count = 0; }
       if (!software && scaler.frame(intervalMs, now)) { stats.scale = scaler.scale; renderer.setPixelRatio(stats.scale); }
+    },
+    /** Call once per animation frame for the corner number; `drawing` is true while the forest itself is on screen. */
+    forest(intervalMs, drawing) {
+      if (!meter) return;
+      if (drawing !== running) { running = drawing; meter.stop(); if (badge) badge.hidden = !drawing; return; }
+      if (!drawing) return;
+      const fps = meter.frame(intervalMs); if (fps !== null) showFps(fps);
     },
     /** Call right after renderer.render() for the frame. */
     rendered(extra = {}) {
@@ -88,6 +117,6 @@ export function createPerf(renderer, {software = false} = {}) {
       let left = Math.max(2, Math.ceil(stats.buildSlices * .05)), bin = 80; while (bin > 0 && (left -= sliceBins[bin]) > 0) bin--; stats.p95BuildSliceMs = (bin + 1) / 4;
     },
     reset() { for (const k of ['maxCalls', 'maxTriangles', 'maxBuildSliceMs', 'buildSlices', 'p95BuildSliceMs', 'maxLiveTiles', 'maxFarTiles', 'maxAnimated', 'maxHoles', 'maxPlain']) stats[k] = 0; sliceBins.fill(0); },
-    dispose() { overlay?.remove(); },
+    dispose() { overlay?.remove(); badge?.remove(); },
   };
 }
