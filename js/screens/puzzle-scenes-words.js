@@ -264,6 +264,8 @@
     else for(const id of q.choices){const a=actor();a.id=id;await (verbs[id]||wakes[id])?.(c,a);}
     return ids;
   }
-  P.prepare=q=>{P.ready=['vowels','reading','colours','judge','correct'].includes(q.kind)?pictures(q).then(ids=>FK.pictures.preload([...new Set([...ids].map(id=>FK.visual.source(FK.visual.subjects[id].sheet)))])):null;};
-  Object.assign(P,{wakes,tales,stories,pictures});
+  // The painted sheets of these pictures, unpacked and ready to show.
+  P.load=ids=>FK.pictures.preload([...new Set([...ids].map(id=>FK.visual.subjects[id]?.sheet).filter(Boolean).map(FK.visual.source))]);
+  P.prepare=q=>{P.ready=['vowels','reading','colours','judge','correct'].includes(q.kind)?pictures(q).then(P.load):null;};
+  Object.assign(P,{stage,wakes,verbs,tales,meadow,stories,pictures});
 })();

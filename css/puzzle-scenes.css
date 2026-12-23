@@ -82,3 +82,18 @@ body .screen-puzzle .puzzle-paper :is(.puzzle-touch-text,.puzzle-touch-text *){f
 .puzzle-beats>i:nth-child(2n){border-color:#b48d68}
 @keyframes puzzle-beat{from{opacity:0;transform:scaleX(.5)}}
 body .screen-puzzle .puzzle-paper .puzzle-track>.puzzle-picture{width:calc(var(--pv-cell) * .5) !important;height:calc(var(--pv-cell) * .5) !important;opacity:.75}
+
+/* «Fuchs dreams of it»: the night over the den, and a warm glow behind every dream. */
+.puzzle-night{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 28% 55%,#2a3266,#0b1030);opacity:0;transition:opacity 1.4s ease}
+.puzzle-night.is-on{opacity:.66}
+.puzzle-night.is-dark{opacity:.94;transition-duration:2s}
+.puzzle-stage.puzzle-dream{overflow:visible;will-change:transform,opacity}
+.puzzle-dream-glow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgb(255 214 140/.3),rgb(255 205 130/.13) 55%,rgb(255 200 120/0))}
+.puzzle-dream .puzzle-actor-look>*{filter:drop-shadow(0 0 10px rgb(255 226 150/.8))}
+.puzzle-dream .puzzle-actor-look{grid-template-columns:100%;animation:puzzle-dream-bob 2s ease-in-out infinite}
+.puzzle-dream .puzzle-actor:nth-child(3n) .puzzle-actor-look{animation-delay:-.7s}
+.puzzle-dream .puzzle-actor:nth-child(3n+1) .puzzle-actor-look{animation-delay:-1.3s}
+@keyframes puzzle-dream-bob{50%{translate:0 -5px;rotate:3deg}}
+.puzzle-dream-word{font:700 44px/1 var(--read);color:#fff1c9;white-space:nowrap}
+.puzzle-dream-word.is-number{font-size:92px}
+@media(max-width:600px){.puzzle-dream-word{font-size:32px}.puzzle-dream-word.is-number{font-size:56px}}
