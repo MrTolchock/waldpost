@@ -38010,6 +38010,15 @@
       "at": "2026-12-23T10:04:15.249Z",
       "seen": true,
       "operation": "174a0140-8b04-4150-86b8-f5148b92eb85"
+    },
+    "picnic/3-6@cc039b71033c4d33": {
+      "key": "picnic/3-6",
+      "revision": "cc039b71033c4d33",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T10:04:33.363Z",
+      "seen": true,
+      "operation": "c1dfb989-d315-4b77-9e0d-2ee7a1979153"
     }
   },
   "history": [
