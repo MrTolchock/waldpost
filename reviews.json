@@ -37641,6 +37641,15 @@
       "at": "2026-12-23T09:35:47.988Z",
       "seen": true,
       "operation": "97450de7-ee00-40f1-93c8-7ddd6302675b"
+    },
+    "robot/plan-28@20e657505c5d6b62": {
+      "key": "robot/plan-28",
+      "revision": "20e657505c5d6b62",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T09:35:59.347Z",
+      "seen": true,
+      "operation": "3b104fe6-08e4-4cd8-a89d-01d825427745"
     }
   },
   "history": [
