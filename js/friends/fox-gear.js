@@ -44,6 +44,8 @@ export const FOX_TRICKS = {
   crawl(p, u, t) { const k = ease(u * 4); bend(p, .95 * k); for (const i of [0, 1]) arm(p, i, -1.0 + Math.sin(t * 12 + i * Math.PI) * .5, .1, k); p.legs.forEach((l, i) => { l.rotation.x += Math.sin(t * 12 + i * Math.PI) * .4 * k; }); if (p.head) p.head.rotation.x -= .55 * k; },
   // up the rope ladder, paw over paw
   climb(p, u, t) { const k = ease(u * 6); for (const i of [0, 1]) { const s = Math.sin(t * 9 + i * Math.PI); arm(p, i, -2.5 + s * .5, .12, k); p.legs[i] && (p.legs[i].rotation.x += (-.5 - s * .55) * k); } if (p.head) p.head.rotation.x -= .4 * k; if (p.body) p.body.rotation.z += Math.sin(t * 9) * .07 * k; if (p.tail) p.tail.rotation.y += Math.sin(t * 9) * .3 * k; },
+  // the field glasses up to his eyes with both paws, leaning over the sill a little (world/visits.js)
+  spy(p, u, t) { const k = ease(u / .8); for (const i of [0, 1]) arm(p, i, -2.15, -.3, k); bend(p, .14 * k); if (p.head) p.head.rotation.x += .06 * k; if (p.tail) p.tail.rotation.y += Math.sin(t * 5) * .3 * k; },
   // up onto the bench at the picnic table, with a little swing
   perch(p, u) { const low = bell(u / .4, .5, .7), up = bell((u - .2) / .6, .3, .75); bend(p, .35 * low); for (const i of [0, 1]) arm(p, i, -.6, .7, up); sit(p, ease((u - .45) / .5)); if (p.tail) p.tail.rotation.x += .3 * up; },
   // at the picnic table he takes the cup, drinks twice and sets it down

@@ -43,7 +43,7 @@ node tests/gallery-images-browser.cjs   # actual PNG exports, atlas match, trans
 node tests/audio-browser.cjs   # sound starts on a tap, den sounds (paws, letter flap, door), recovery after a suspended/closed context
 node tests/puzzle-sound-browser.cjs   # right answers still advance and game sound returns after iOS closes, stalls or never resumes the context, or Web Audio throws
 node tests/friend-faces-browser.cjs   # every friend's face and gestures, a scene between Fuchs and a friend, a step ends it, calm with reduced motion
-node tests/forest-deeds-browser.cjs   # what a tap makes Fuchs do: mushroom, berries, fire, toadstool, hat and mittens on the snow, the badger's den, Biber's lodge and the hollow tree and back, a mushroom for a friend
+node tests/forest-deeds-browser.cjs   # what a tap makes Fuchs do: mushroom, berries, fire, toadstool, hat and mittens on the snow, the badger's den, Biber's lodge, the hollow tree and the Hochsitz and back, a mushroom for a friend
 node tests/world-streaming-browser.cjs   # walking the forest: tiles dissolve instead of popping, no holes or world edge on screen, trees on screen have their shadows, tile budget
 ```
 
