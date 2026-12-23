@@ -818,7 +818,9 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     visit(id, toward) { const f = friends[id]; if (!f) return; const p = toward && forestPlaces[toward]; f.show = {t: 0, toward: p ? [p.x, p.z] : null, puffed: false}; },
     get soundscape() { return sound; },
     /** Development: the weather now, or start (true) / stop (false) a shower at once; `stay` keeps it. */
-    weather(on, stay) { return on === undefined ? weather.state : weather.force(on, stay); },
+    weather(on, stay, now) { return on === undefined ? weather.state : weather.force(on, stay, now); },
+    /** Development: straight into one of the places he goes into (visits.js), without the tap. */
+    visitRoom(kind) { const s = visits.all[kind].stand; this.teleport(s.x, s.z); visits.enter(kind, pos, fox.rotation.y); },
     /** Development: put Fuchs somewhere at once. */
     teleport(x, z) { visits.leave(true); const p = nearestWalkable(new THREE.Vector3(x, 0, z)); pos.set(p.x, 0, p.z); vel.set(0, 0); destination = null; path = []; ring.visible = false; settle(); snapCamera(); viewWedge(clock, true); streamer.focus(pos.x, pos.z); streamer.complete(); shadow.force = true; fitShadow(); },
     mailTarget(id) { const was = guideTarget; guideTarget = forestPlaces[id] ? id : null; guidePoints = []; guideNext = 0;

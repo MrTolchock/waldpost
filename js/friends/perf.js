@@ -72,6 +72,9 @@ export function createPerf(renderer, {software = false, canvas = renderer.domEle
   renderer.setPixelRatio(stats.scale);
   // The corner number: one small text, written at most once a second. The children's version never creates it.
   const meter = window.FK?.CHANNEL === 'dev' && params.get('perf') !== '1' ? createFpsMeter() : null;
+  // The speed test (speed-test.js) sees every frame, at full sharpness: `watcher` gets the interval and the time the game itself worked.
+  let watcher = null, locked = false, began = 0, interval = null; stats.full = max;
+  const sharpness = next => { if (next !== stats.scale) { stats.scale = next; renderer.setPixelRatio(next); } };
   let badge = null, shown = null, running = false;
   function showFps(fps) {
     if (!badge) { badge = document.createElement('span'); badge.className = 'ff-fps'; badge.setAttribute('aria-hidden', 'true'); canvas.after(badge); }
@@ -85,10 +88,13 @@ export function createPerf(renderer, {software = false, canvas = renderer.domEle
       stats.frames++;
       if (!active || intervalMs <= 0 || intervalMs > 250) return;
       sum += intervalMs; if (++count >= 60) { stats.frameMs = sum / count; stats.fps = 1000 / stats.frameMs; sum = 0; count = 0; }
-      if (!software && scaler.frame(intervalMs, now)) { stats.scale = scaler.scale; renderer.setPixelRatio(stats.scale); }
+      if (!software && !locked && scaler.frame(intervalMs, now)) { stats.scale = scaler.scale; renderer.setPixelRatio(stats.scale); }
     },
+    /** The speed test's eye on every drawn frame of the forest; null ends it (`hold` keeps the full sharpness for the next one). */
+    watch(fn, hold = false) { watcher = fn; interval = null; locked = !!fn || hold; sharpness(locked ? max : scaler.scale); },
     /** Call once per animation frame for the corner number; `drawing` is true while the forest itself is on screen. */
     forest(intervalMs, drawing) {
+      if (watcher && drawing) { interval = intervalMs; began = performance.now(); }
       if (!meter) return;
       if (drawing !== running) { running = drawing; meter.stop(); if (badge) badge.hidden = !drawing; return; }
       if (!drawing) return;
@@ -96,6 +102,7 @@ export function createPerf(renderer, {software = false, canvas = renderer.domEle
     },
     /** Call right after renderer.render() for the frame. */
     rendered(extra = {}) {
+      if (watcher && interval !== null) { const ms = interval; interval = null; watcher(ms, performance.now() - began); }
       const r = renderer.info.render, m = renderer.info.memory;
       stats.rendered++; stats.calls = r.calls; stats.triangles = r.triangles; stats.textures = m.textures; stats.geometries = m.geometries; stats.programs = renderer.info.programs?.length || 0;
       Object.assign(stats, extra);
