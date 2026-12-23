@@ -16,6 +16,9 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
  await page.locator('[data-player=child]').click();await ready();await page.evaluate(()=>{FK.friends.openLetter();FK.friends.flushLog();});
  const before=await page.evaluate(()=>localStorage.getItem('farbtupf.friends.v1'));assert.ok(before);
  await page.evaluate(()=>FK.go('settings'));await page.locator('[data-player-name=child2]').fill('Probe');await page.locator('[data-player-name=child2]').blur();await page.locator('[data-player-name=child2]').scrollIntoViewIfNeeded();await shot('settings');
+ // The most used card comes first; the names fold away once every child has one.
+ assert.equal(await page.locator('.ff-settings-body>.setting-card').first().evaluate(n=>n.classList.contains('ff-letter-settings')),true);assert.equal(await page.locator('.ff-player-names').evaluate(n=>n.open),true,'a missing name keeps the fields open');
+ assert.equal(await page.evaluate(()=>{FK.player.setName('Probe 1','child');FK.go('friends');FK.go('settings');const open=document.querySelector('.ff-player-names').open;FK.player.setName('','child');return open;}),false);
  await page.evaluate(()=>FK.player.change());await page.waitForFunction(()=>window.FK?.current?.()==='players');
  assert.equal(await page.locator('[data-player=child2] .pl-name').innerText(),'Probe');
  await page.locator('[data-player=child2]').click();await ready();

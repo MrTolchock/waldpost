@@ -292,7 +292,9 @@
 
   // Adults enter the product themselves, so a wrong answer can be corrected
   // without a hidden lockout or four choices that can be guessed by elimination.
+  // One solved calculation counts for a while (js/core/adult.js); every adult menu opened in that time extends it.
   function parentGate(fn) {
+    if(FK.adult?.unlocked()){FK.adult.unlock();fn();return;}
     const x=3+Math.floor(Math.random()*7),y=3+Math.floor(Math.random()*7);
     const task=h('p',{class:'gate-task',id:'parent-gate-task',text:x+' × '+y+' = ?'});
     const answer=h('input',{class:'gate-input',id:'parent-gate-answer',type:'text',inputmode:'numeric',pattern:'[0-9]*',maxlength:3,autocomplete:'off',enterkeyhint:'done','aria-describedby':'parent-gate-task parent-gate-feedback'});
@@ -305,7 +307,7 @@
         answer.setAttribute('aria-invalid','true');feedback.textContent='Das stimmt noch nicht. Bitte nochmals versuchen.';
         FK.sound.nope();answer.focus();answer.select();return;
       }
-      opened=true;m.close();fn();
+      opened=true;FK.adult?.unlock();m.close();fn();
     }},task,h('label',{class:'gate-label',for:'parent-gate-answer',text:'Deine Antwort'}),answer,feedback,submit);
     answer.addEventListener('input',()=>{answer.removeAttribute('aria-invalid');feedback.textContent='';});
     const m=modal({title:'Für Eltern',cls:'gate',body:form});

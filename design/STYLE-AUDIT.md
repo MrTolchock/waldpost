@@ -312,3 +312,7 @@ A fourth card for the kindergarten child: Birkenblatt (owner: a leaf, not a berr
 ## Three cards until version 12 (Entwicklung 10.2.25, 23 Dec 2026)
 
 The kindergarten child's card and name field wait for version 12, so «Wer spielt?» has three cards again, with the same paper width, columns and name size as in 10.2. The four-card layout above is kept (`.is-four`) and returns with version 12. Settings → Spieler gets one more button and one note in the existing style: «Als Kindergartenkind ausprobieren» in the children's version, and «Kindergarten-Test neu starten» in her test game in the development copy. Adult-only; Rätsel screens are unchanged.
+
+## Settings: most used first — 23 December 2026, Entwicklung 12.0.1
+
+Owner: restart and number of letters are used most, the names only once. «Briefe pro Spielrunde» is now the first card, with **Neue Briefreise starten** directly below the slider and the explanation after it as a note. «Spieler» follows with its buttons; the name fields sit below them in a quiet fold, «Namen der Kinder», open only while a name is missing. Colours, type and frames are unchanged.

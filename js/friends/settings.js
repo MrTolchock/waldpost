@@ -83,7 +83,7 @@
       count.addEventListener('input',()=>{fill();countValue.textContent=count.value;count.setAttribute('aria-valuetext',count.value+(count.value==='1'?' Brief':' Briefe'));});
       count.addEventListener('change',()=>{fill();const value=Number(count.value);countValue.textContent=count.value;if(!s.setLetterLimit(value))sessionStatus.textContent=s.error||'Bitte 1 bis 10 Briefe wählen.';else showSession();});
       const begin=FK.ui.btn({label:'Neue Briefreise starten',onClick:async()=>{const value=Number(count.value);if(!Number.isInteger(value)||value<1||value>10)return;if(!FK.friendsStartSession)await import('./game.js');if(!FK.friendsStartSession(value))showSession();}});
-      const letters=h('section',{class:'setting-card ff-letter-settings'},heading('Briefe pro Spielrunde',"Ein Brief ist ein Rätsel mit fünf Aufgaben. Danach geht der Fuchs in seinen Bau schlafen."),h('label',{class:'ff-letter-range'},h('span',{text:'Anzahl Briefe (1–10)'}),h('span',{class:'ff-letter-slider-row'},h('small',{text:'1'}),count,h('small',{text:'10'}),countValue)),h('p',{text:'Die Auswahl gilt für die nächste Briefreise. Eine begonnene Reise behält ihr Limit. Eine neue Reise beginnt immer im Bau; nach dem Schlafen können nur Erwachsene neu starten.'}),sessionStatus,begin);showSession();
+      const letters=h('section',{class:'setting-card ff-letter-settings'},heading('Briefe pro Spielrunde'),h('label',{class:'ff-letter-range'},h('span',{text:'Anzahl Briefe (1–10)'}),h('span',{class:'ff-letter-slider-row'},h('small',{text:'1'}),count,h('small',{text:'10'}),countValue)),begin,sessionStatus,h('p',{class:'ff-setting-note',text:'Ein Brief ist ein Rätsel mit fünf Aufgaben. Danach geht der Fuchs in seinen Bau schlafen. Die Auswahl gilt für die nächste Briefreise. Eine begonnene Reise behält ihr Limit. Eine neue Reise beginnt immer im Bau; nach dem Schlafen können nur Erwachsene neu starten.'}));showSession();
       const logStatus=h('p',{class:'ff-log-status',role:'status','aria-live':'polite'});
       const P=FK.player,who=P?P.id():'child';
       const showLog=()=>{const log=s.logStatus;logStatus.textContent=(log.enabled?'':who==='guest'?'Gast: es wird kein Spielprotokoll geführt. ':'Entwicklung: Spielprotokoll pausiert. ')+(log.error||(log.events+' Ereignisse auf diesem Gerät.'+(log.droppedPuzzleEvents?' Ältere Rätseldaten wurden gekürzt.':log.droppedWorldEvents||log.summarizedMovementEvents?' Ältere Wege im Wald wurden zusammengefasst.':log.truncated?' Einträge älter als 45 Tage wurden entfernt.':'')));};
@@ -94,6 +94,7 @@
         h('p',{class:'ff-setting-note',text:"Das Löschen betrifft nur das Protokoll. Briefreise, Aufgaben, Einstellungen und Rätsel-Freigaben bleiben erhalten."}));showLog();
       // Who is playing (js/core/player.js): the child's name for the start screen, a fresh guest game, back to «Wer spielt?».
       const players=h('section',{class:'setting-card ff-player-settings'},heading('Spieler',who==='guest'?'Gerade spielt ein Gast: eigener Spielstand, kein Spielprotokoll.':who==='dev'?'Gerade ist die Entwicklung offen: Rätsel-Prüfung, eigener Spielstand, kein Spielprotokoll.':who==='child2'?'Gerade spielt '+(P.name('child2')||'das Kindergartenkind')+': eigener Spielstand, eigenes Spielprotokoll und Rätsel ohne Lesen.':'Gerade spielt '+(P?.name()||'das Kind')+'.'));
+      let playerNames=null;
       if(P&&!FK.DEV_SITE){
         const nameStatus=h('p',{class:'ff-setting-note',role:'status','aria-live':'polite'});
         const nameField=(id,label,placeholder)=>{
@@ -101,7 +102,9 @@
           name.addEventListener('change',()=>{nameStatus.textContent=P.setName(name.value,id)?'Gespeichert: «'+P.label(id)+'» auf dem Startbildschirm.':'Der Name konnte nicht gespeichert werden.';name.value=P.name(id);});
           return h('label',{class:'ff-letter-range ff-player-name-field'},h('span',{text:label}),name);
         };
-        players.append(nameField('child','Name des Kindes auf dem Startbildschirm','Kind'),...(P.kindergarten?[nameField('child2','Name des Kindergartenkindes auf dem Startbildschirm','Kind 2'),h('p',{class:'ff-setting-note',text:'Die Namen bleiben nur auf diesem Gerät. Das Kindergartenkind bekommt nur Rätsel, die ohne Lesen gehen. Jedes fängt mit den leichtesten Aufgaben an. Es hat einen eigenen Spielstand.'})]:[h('p',{class:'ff-setting-note',text:'Der Name bleibt nur auf diesem Gerät.'})]),nameStatus);
+        // Names are typed once: folded away as soon as every child has one, open while one is missing.
+        const names=h('details',{class:'ff-player-names'},h('summary',{text:'Namen der Kinder'}),nameField('child','Name des Kindes auf dem Startbildschirm','Kind'),...(P.kindergarten?[nameField('child2','Name des Kindergartenkindes auf dem Startbildschirm','Kind 2'),h('p',{class:'ff-setting-note',text:'Die Namen bleiben nur auf diesem Gerät. Das Kindergartenkind bekommt nur Rätsel, die ohne Lesen gehen. Jedes fängt mit den leichtesten Aufgaben an. Es hat einen eigenen Spielstand.'})]:[h('p',{class:'ff-setting-note',text:'Der Name bleibt nur auf diesem Gerät.'})]),nameStatus);
+        names.open=!P.name('child')||P.kindergarten&&!P.name('child2');playerNames=names;
       }
       const playerButtons=h('div',{class:'setting-buttons'});
       if(who==='guest')playerButtons.append(FK.ui.btn({label:'Gast neu starten',onClick:async()=>{if(await FK.ui.confirm('Das Spiel des Gastes neu beginnen?','Neu starten','Behalten',{danger:true})){FK.friends?.flushLog?.();P.resetGuest();location.reload();}}}));
@@ -116,7 +119,7 @@
       }
       if(P)playerButtons.append(FK.ui.btn({label:'Spieler wechseln',onClick:()=>P.change()}));
       if(tryNote)players.append(tryNote);
-      players.append(playerButtons);
+      players.append(playerButtons);if(playerNames)players.append(playerNames);
       updateButton=FK.ui.btn({label:'Nach Updates suchen',onClick:()=>FK.updates.check()});
       updateStatus=h('p',{class:'ff-update-status',role:'status','aria-live':'polite'});
       const updates=h('section',{class:'setting-card ff-update-settings'},heading('App-Version'),h('p',{class:'ff-settings-version',text:FK.APP_NAME+' '+FK.VERSION+(FK.CHANNEL==='main'?'':' · Entwicklung '+FK.DEV_VERSION)}),updateButton,updateStatus);
@@ -127,7 +130,8 @@
       if(FK.puzzleReview&&!FK.friendsLibrary?.catalogue().some(g=>FK.puzzleReview.ready(g.id)))review.append(h('p',{class:'ff-setting-note ff-review-missing',role:'status',text:reviewing?"Noch ist kein Rätsel freigegeben, deshalb liegt kein Brief im Fuchsbau. Meist fehlen die Prüfdaten: Bitte das Gerät mit dem Internet verbinden. Sobald die Freigaben geladen sind, kommt der Brief.":"Diese Version enthält kein freigegebenes Rätsel, deshalb liegt kein Brief im Fuchsbau."}));
       // The rating system (js/friends/puzzle-rating.js): what she solves three times in four, per Lernpfad and Rätsel.
       const rating=ratingCard();
-      body.append(players,letters,sounds,review,...kindergartenCards(),...(rating?[rating]:[]),records,updates);showUpdate();
+      // Most used first (owner, 23 Dec 2026): the number of letters and the restart.
+      body.append(letters,players,sounds,review,...kindergartenCards(),...(rating?[rating]:[]),records,updates);showUpdate();
     },
     leave(){}
   });
