@@ -184,7 +184,7 @@ export const SETT_HEAPS = {hay: [2.3, 2.35], spoil: [3.15, -1.6]};
 /* Small things to discover beside the paths (built by wonders.js): kind, place, turn, and how near Fuchs must be. */
 export const WONDERS = [
   {id: 'wonder-0', kind: 'ring', x: -9, z: -31, yaw: 0, r: 24},
-  {id: 'wonder-1', kind: 'log', x: 52, z: 12.5, yaw: 0.5, r: 24},
+  {id: 'wonder-1', kind: 'log', x: 52, z: 12.5, yaw: 0.5, r: 24, opening: .15},
   {id: 'wonder-2', kind: 'stones', x: -70, z: 22, yaw: 0, r: 24},
   {id: 'wonder-3', kind: 'apple', x: -17, z: 10, yaw: 0, r: 24},
   {id: 'wonder-4', kind: 'berries', x: -22, z: 31.5, yaw: 0.3, r: 24, berry: 'red'},
