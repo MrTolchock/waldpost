@@ -37488,6 +37488,15 @@
       "at": "2026-12-23T09:30:56.658Z",
       "seen": true,
       "operation": "cc17fdb9-3a0a-4079-b991-cc9adb12c2ce"
+    },
+    "picnic/rest-2@fc8000b8b84a180e": {
+      "key": "picnic/rest-2",
+      "revision": "fc8000b8b84a180e",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T09:31:06.045Z",
+      "seen": true,
+      "operation": "6c2fd3db-1fa7-4035-8fed-d66071c898bb"
     }
   },
   "history": [
