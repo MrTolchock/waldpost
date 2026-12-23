@@ -37470,6 +37470,15 @@
       "at": "2026-12-23T09:30:32.587Z",
       "seen": true,
       "operation": "e220d7c2-1996-424e-a0a3-29e5f6c41b2c"
+    },
+    "picnic/rest-0@bb38dd247272fb82": {
+      "key": "picnic/rest-0",
+      "revision": "bb38dd247272fb82",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T09:30:46.507Z",
+      "seen": true,
+      "operation": "fb2ef254-30c3-4b60-81df-751d64b5135b"
     }
   },
   "history": [
