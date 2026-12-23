@@ -53,3 +53,34 @@ test('Fisch can receive invitations automatically as soon as a puzzle is assigne
  const {state:s}=fixture(undefined,{puzzleHosts:()=>Object.keys(content.hosts),eligible:host=>host==='fish'});
  assert.equal(s.mail().host,'fish');assert.ok(s.openLetter());assert.ok(s.canPuzzle('fish'));
 });
+// Owner, 23 Dec 2026: letters in a row train different skills, and every friend still gets one turn per bag.
+const FIRST={fish:['zahlen'],frog:['zahlen'],hedgehog:['zahlen'],kingfisher:['zahlen'],ibex:['formen','zahlen'],beaver:['formen'],deer:['formen'],bird:['laute'],mouse:['laute'],badger:['lesen'],owl:['lesen'],squirrel:['merken']};
+const YOUNG={fish:['zahlen'],frog:['zahlen'],hedgehog:['zahlen'],ibex:['formen'],beaver:['formen'],squirrel:['merken']};
+function journey(friends,letters,saved){
+ const visits={},skill=host=>friends[host][(visits[host]||0)%friends[host].length],{state:s,storage}=fixture(saved,{puzzleHosts:()=>Object.keys(friends),skill}),seen=[];
+ while(seen.length<letters){
+  if(s.mail().phase==='return-home'){s.beginSleep();s.finishLetterSession();s.startLetterSession(3);}
+  assert.ok(s.openLetter());const host=s.mail().host;seen.push([host,skill(host)]);assert.equal(s.mail().skills.at(-1),skill(host));visits[host]=(visits[host]||0)+1;assert.ok(s.completeMail(host));
+ }
+ return {seen,s,storage};
+}
+test('letters in a row train different skills for both children and every friend has one turn per bag',()=>{
+ for(const friends of [FIRST,YOUNG])for(let run=0;run<15;run++){
+  const size=Object.keys(friends).length,{seen}=journey(friends,size*5);
+  for(let i=1;i<seen.length;i++){assert.notEqual(seen[i][1],seen[i-1][1],seen.map(x=>x[1]).join(' '));assert.notEqual(seen[i][0],seen[i-1][0]);}
+  for(let i=0;i<seen.length;i+=size)assert.equal(new Set(seen.slice(i,i+size).map(x=>x[0])).size,size);
+ }
+});
+test('a journey saved before the skill rotation keeps its open letter, its bag and its progress',()=>{
+ for(const phase of ['den-letter','to-friend','to-mailman']){
+  const {state:s,storage}=fixture(),old=s.get();delete old.mail.skills;Object.assign(old.mail,{phase,host:'owl',remaining:['badger','fish','bird'],index:7,completed:7});old.mail.session.completed=phase==='den-letter'?0:1;storage.setItem(s.key,JSON.stringify(old));
+  const r=create({storage,content,puzzleHosts:()=>Object.keys(FIRST),skill:host=>FIRST[host][0]});
+  assert.equal(r.blocked,false);assert.equal(r.mail().host,'owl');assert.equal(r.mail().phase,phase);assert.equal(r.mail().session.completed,old.mail.session.completed);assert.deepEqual(r.mail().remaining,['badger','fish','bird']);
+  if(phase!=='to-mailman'){if(phase==='den-letter')assert.ok(r.openLetter());assert.equal(r.mail().host,'owl');assert.ok(r.completeMail('owl'));}
+  if(r.mail().phase==='to-mailman'){assert.ok(r.openLetter());assert.ok(['fish','bird'].includes(r.mail().host),'the other reading friend waits');assert.equal(r.mail().index,8);}
+ }
+});
+test('a letter that was never played does not count as training',()=>{
+ let ready=['owl','fish'];const {state:s}=fixture(undefined,{puzzleHosts:()=>Object.keys(FIRST),eligible:id=>ready.includes(id),skill:host=>FIRST[host][0]});
+ s.openLetter();const first=s.mail().host;ready=['bird','deer'];assert.ok(s.retarget());assert.ok(['bird','deer'].includes(s.mail().host));assert.deepEqual(s.mail().skills,[FIRST[s.mail().host][0]],first);
+});

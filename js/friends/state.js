@@ -5,7 +5,7 @@
   const clone=x=>JSON.parse(JSON.stringify(x));
   const SCHEMA=1;
   const Logging=typeof module!=='undefined'?require('./play-log.js'):root.PlayLog;
-  function create({storage,content,eligible=null,puzzleHosts=()=>root.FK?.friendsLibrary?.catalogue().map(g=>g.host)||Object.keys(content.hosts),development=false,namespace='',now=()=>Date.now(),random=Math.random,onStatus=()=>{},appVersion=()=>root.FK?.VERSION||'unknown',logContext=()=>({}),loggingEnabled=()=>root.FK?.playLog?.recording?root.FK.playLog.recording():!root.FK?.playLog?.development()}){
+  function create({storage,content,eligible=null,skill=host=>root.FK?.friendsLibrary?.skill?.(host)||null,puzzleHosts=()=>root.FK?.friendsLibrary?.catalogue().map(g=>g.host)||Object.keys(content.hosts),development=false,namespace='',now=()=>Date.now(),random=Math.random,onStatus=()=>{},appVersion=()=>root.FK?.VERSION||'unknown',logContext=()=>({}),loggingEnabled=()=>root.FK?.playLog?.recording?root.FK.playLog.recording():!root.FK?.playLog?.development()}){
     const key='farbtupf.friends.'+(namespace?namespace+'.':development?'development.':'')+'v1', backup=key+'.backup', logKey=key+'.log';
     let state,blocked=false,readFailed=false,expected=null,error='';
     const uid=()=>now().toString(36)+'-'+random().toString(36).slice(2,12);
@@ -18,10 +18,12 @@
     const ok=id=>{try{return !eligible||!!eligible(id);}catch{return true;}};
     const letterLimit=n=>Number.isInteger(n)&&n>=1&&n<=50;
     const session=(limit=3)=>({id:uid(),limit,completed:0});
-    const firstMail=()=>{const all=shuffled(activeMailHosts),k=Math.max(0,all.findIndex(ok)),[host]=all.splice(k,1);return {phase:'den-letter',host,remaining:all,index:0,completed:0,session:session()};};
+    const firstMail=()=>{const all=shuffled(activeMailHosts),k=Math.max(0,all.findIndex(ok)),[host]=all.splice(k,1);return {phase:'den-letter',host,skills:[skill(host)],remaining:all,index:0,completed:0,session:session()};};
     const prepare=s=>{
       s.settings.letterLimit=letterLimit(s.settings.letterLimit)?s.settings.letterLimit:3;s.mail=s.mail||firstMail();
       const m=s.mail;m.remaining=(m.remaining||shuffled(activeMailHosts.filter(id=>id!==m.host))).filter(id=>activeMailHosts.includes(id));
+      // The skills of the last two letters, the current one included (since 23 Dec 2026; an older save knows only its open letter).
+      if(!Array.isArray(m.skills))m.skills=[skill(m.host)];
       if(!m.session){m.session=session(s.settings.letterLimit);if(m.phase==='to-mailman')m.session.completed=1;if(m.session.completed>=m.session.limit)m.phase='return-home';}
       // Retarget an unfinished invitation without an assigned puzzle, keeping its letter, phase and completed count.
       if(['den-letter','to-friend'].includes(m.phase)&&!activeMailHosts.includes(m.host)){const index=m.index;nextHost(s);m.index=index;}
@@ -33,6 +35,23 @@
     const waiting=s=>s.mail.phase==='den-letter'&&!activeMailHosts.some(ok);
     // An open invitation is stranded when its friend has no released Rätsel but another friend has one.
     const stranded=s=>['den-letter','to-friend'].includes(s.mail.phase)&&!ok(s.mail.host)&&activeMailHosts.some(id=>id!==s.mail.host&&ok(id));
+    // Letters in a row train different skills (owner, 23 Dec 2026). Friends of one bag swap places until as few letters as
+    // possible repeat the skill of the letter before, and then of the one before that. Every friend still gets one turn per bag.
+    function spread(bag,m){
+      const ready=bag.filter(ok),skills=new Map(ready.map(id=>[id,skill(id)]));
+      const cost=list=>{let sum=list[0]===m.host?1e6:0,before=m.skills.at(-2)||null,last=m.skills.at(-1)||null;
+        for(const id of list){const now=skills.get(id);if(now&&now===last)sum+=1000;if(now&&now===before)sum+=1;before=last;last=now;}return sum;};
+      let list=ready,least=cost(ready);
+      // Swaps can end in a dead end, so a few fresh orders are tried as well.
+      for(let tries=0;tries<20&&least;tries++){
+        const order=tries?shuffled(ready):ready.slice();let sum=cost(order);
+        for(let better=true;better&&sum;){better=false;
+          for(let i=0;i<order.length;i++)for(let j=i+1;j<order.length;j++){const swap=()=>{[order[i],order[j]]=[order[j],order[i]];};swap();const now=cost(order);if(now<sum){sum=now;better=true;}else swap();}
+        }
+        if(sum<least){least=sum;list=order;}
+      }
+      return [...list,...bag.filter(id=>!list.includes(id))];
+    }
     function nextHost(s){
       const m=s.mail,next=()=>m.remaining.findIndex(id=>id!==m.host&&ok(id));
       m.remaining=m.remaining.filter(id=>activeMailHosts.includes(id));
@@ -40,9 +59,12 @@
       let k=next();
       // nobody ready left in this bag: the friends already visited join it again (in a new order)
       if(k<0){m.remaining=[...m.remaining,...shuffled(activeMailHosts.filter(id=>!m.remaining.includes(id)))];k=next();}
+      // A letter that was never played trained nothing.
+      if(['den-letter','to-friend'].includes(m.phase))m.skills=m.skills.slice(0,-1);
+      if(k>=0){m.remaining=spread(m.remaining,m);k=next();}
       if(k<0)k=m.remaining.findIndex(id=>id!==m.host);
       if(k<0){m.remaining=shuffled(activeMailHosts.filter(id=>id!==m.host));k=0;}
-      m.host=m.remaining.splice(k,1)[0];m.index++;
+      m.host=m.remaining.splice(k,1)[0];m.skills=[...m.skills,skill(m.host)].slice(-2);m.index++;
     }
     function finishMail(s,host){if(s.mail.phase!=='to-friend'||s.mail.host!==host||s.mail.session.completed>=s.mail.session.limit)return false;s.mail.completed++;s.mail.session.completed++;s.mail.phase=s.mail.session.completed>=s.mail.session.limit?'return-home':'to-mailman';return true;}
     const fresh=()=>({schema:SCHEMA,revision:0,contentVersion:content.version,wallet:{nuts:0,seeds:0,feathers:0,logs:0,berries:0},inventory:{apple:0,bath:0},unlocks:{leaf:true,pencils:true},rounds:{},previous:{},completed:{},seenExamples:{},selectedPage:'free',drawings:{free:[],leaf:[]},settings:{music:true,ambience:true,speech:false,letterLimit:3},world:{x:0,z:5},collected:{},animation:null,transactions:[],legacyPreserved:true,mail:firstMail()});
