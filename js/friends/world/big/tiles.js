@@ -18,7 +18,7 @@ const WHITE_UV = [ATLAS.white[0] + ATLAS.white[2] / 2, ATLAS.white[1] + ATLAS.wh
 let extra = null;
 function bigTemplates() { return extra || (extra = {card: quads(1, 1, [0, Math.PI / 2]), bush: quads(1.5, 1.1, [0, Math.PI / 3, -Math.PI / 3]), tall: quads(.95, .62, [0, Math.PI / 2, Math.PI / 4]), heather: quads(.6, .5, [0, Math.PI / 2])}); }
 /** Four corners (x, y, z each) as one quad on an atlas cell. */
-function quad(buf, P, cell, r, g, b, nx = 0, ny = 1, nz = 0) {
+export function quad(buf, P, cell, r, g, b, nx = 0, ny = 1, nz = 0) {
   const base = buf.n; buf.grow(base + 4, buf.ni + 6);
   for (let k = 0; k < 4; k++) { const v = base + k; buf.pos[v * 3] = P[k * 3]; buf.pos[v * 3 + 1] = P[k * 3 + 1]; buf.pos[v * 3 + 2] = P[k * 3 + 2]; buf.nor[v * 3] = nx; buf.nor[v * 3 + 1] = ny; buf.nor[v * 3 + 2] = nz;
     buf.uv[v * 2] = cell[0] + (k === 1 || k === 2 ? cell[2] : 0); buf.uv[v * 2 + 1] = cell[1] + (k > 1 ? cell[3] : 0); buf.col[v * 3] = r; buf.col[v * 3 + 1] = g; buf.col[v * 3 + 2] = b; }
