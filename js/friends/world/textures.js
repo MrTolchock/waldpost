@@ -1,6 +1,7 @@
 /* Shared, procedurally drawn textures and the one material per surface kind (blueprint 6.1, 7A).
    Everything is drawn on canvases at start-up: no downloads, so the forest works offline.
    Materials are created once, shared by every tile and never disposed. */
+import {waveSteps} from './waves.js';
 import {THREE} from '../../scene/materials.js';
 import {TAU, rng, hash, vnoise} from './noise.js';
 import {drawBigCells} from './big/atlas.js';
@@ -153,6 +154,7 @@ export function createLook({software = false, big = false} = {}) {
     ...rockSteps(big ? 512 : 256),
     ...pixelSteps('grain', 256, (x, y) => .82 + .18 * (vnoise(x / 9, y / 9) * .6 + hash(x, y) * .4), {repeat: [1, 1]}),
     ...pixelSteps('noise', 256, (x, y, w) => { const s = 16 / w; return vnoise(x * s, y * s) * .5 + vnoise(x * s * 2 + 7, y * s * 2) * .3 + vnoise(x * s * 4, y * s * 4 + 3) * .2; }, {repeat: [1, 1], srgb: false}),
+    ...(big ? waveSteps(t => { T.waves = t; }) : []),   // what all water moves with
     () => { T.leaf = canvasTex(512, 512, (g, w, h) => { const r = rng(5), cols = [['#2f5f1c', '#4f8a2c', '#7fb447'], ['#3b6d22', '#5c9a33', '#94c454'], ['#2a5418', '#467e28', '#6aa63c'], ['#4a7a23', '#77a83e', '#b2d36a']];
       for (let i = 0; i < 70; i++) { const a = r() * TAU, d = Math.sqrt(r()) * w * .3, x = w / 2 + Math.cos(a) * d, y = h / 2 + Math.sin(a) * d; g.save(); g.translate(x, y); g.rotate(a + Math.PI / 2 + (r() - .5) * .9); leafShape(g, 60 + r() * 50, 26 + r() * 16, ...cols[(r() * cols.length) | 0]); g.restore(); } }); },
     // Plant atlas, 4 × 4 cells of 256 px: daisy, buttercup, bellflower, campion / clover, leaf litter, fern frond, reeds /

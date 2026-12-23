@@ -21,6 +21,8 @@ import {createAppleTree} from './world/apple-tree.js';
 import {createFinds} from './world/finds.js';
 import {createNearGrass} from './world/near-grass.js';
 import {createWaterLife} from './world/water-life.js';
+import {waterNow} from './world/big/water.js';
+import {createMirror} from './world/big/mirror.js';
 import {sprayScale} from './world/big/sites.js';
 import {createVisits} from './world/visits.js';
 import {createFoxGear} from './fox-gear.js';
@@ -128,7 +130,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   const MOODS = {wood: ['#e6e1c2', 36, 112], meadow: ['#eeead0', 42, 124], swamp: ['#ccd6bd', 20, 82], rock: ['#e2e7dd', 40, 124], spruce: ['#d9ddc6', 32, 104]}, moodC = new THREE.Color(), moodT = new THREE.Color();
   /** Lean the haze toward the area Fuchs is in (the water and the backdrop share the colour object). */
   /* ---------- weather (js/friends/weather.js): a shower dims and greys the light, the ground darkens and dries again ---------- */
-  const CAVE_DARK = new THREE.Color('#040405'), CAVE_FILL = new THREE.Color('#a9dcea'), WATER_SKY = new THREE.Color('#dcefe6'), EVENING = new THREE.Color('#ffb078'), EVENING_FILL = new THREE.Color('#ffb372'), DEN_FILL = new THREE.Color('#ffcf94'), DEN_SKY = new THREE.Color('#e9c79c'), FILL = new THREE.Color('#fff4e0'), RAINY = new THREE.Color('#9fa9a6'), GREY_TOP = new THREE.Color('#9aa6a8'), GREY_HORIZON = new THREE.Color('#c3c6bd'), HEMI_SKY = new THREE.Color('#e4f0ff'), HEMI_RAIN = new THREE.Color('#c9d0d6');
+  const CAVE_DARK = new THREE.Color('#040405'), CAVE_FILL = new THREE.Color('#a9dcea'), WATER_SKY = new THREE.Color('#dcefe6'), WATER_SUN = new THREE.Color('#fff1c8'), EVENING = new THREE.Color('#ffb078'), EVENING_FILL = new THREE.Color('#ffb372'), DEN_FILL = new THREE.Color('#ffcf94'), DEN_SKY = new THREE.Color('#e9c79c'), FILL = new THREE.Color('#fff4e0'), RAINY = new THREE.Color('#9fa9a6'), GREY_TOP = new THREE.Color('#9aa6a8'), GREY_HORIZON = new THREE.Color('#c3c6bd'), HEMI_SKY = new THREE.Color('#e4f0ff'), HEMI_RAIN = new THREE.Color('#c9d0d6');
   const rain = createRain({scene, groundY: (x, z) => { const s = WORLD.terrain.site(x, z), st = WORLD.terrain.streamAt(x, z); let y = groundY(x, z); if (s.still === s.still) y = Math.max(y, s.still); if (st.stream && st.d < st.w / 2) y = Math.max(y, st.level); return y; }, isWater: (x, z) => { const s = WORLD.terrain.site(x, z), st = WORLD.terrain.streamAt(x, z); return (s.still === s.still && s.still > s.h + .02) || (!!st.stream && st.d < st.w / 2); }, random: R});
   /* ---------- time of day: it follows the letter journey (game.js) ----------
      0 morning for the first letter, about .5 a golden afternoon in the middle, 1 dusk on the walk home. The light
@@ -156,7 +158,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     skyU.top.value.copy(todBase.top).lerp(GREY_TOP, r * .85); skyU.horizon.value.copy(todBase.hor).lerp(GREY_HORIZON, r * .8); skyU.glow.value = todBase.glow * (1 - r * .9) + f * .3;
     if (look.M.ground) look.M.ground.color.setScalar(1 - .2 * w.wet);
     // the water takes the light of the hour: the evening sky lies in it, and it darkens with the wood
-    { const e = dusk(), day = valley.material.uniforms.uDay.value.setRGB(1 - .38 * e, 1 - .5 * e, 1 - .42 * e).multiplyScalar(1 - .2 * r); if (look.M.water) { const u = look.M.water.uniforms; u.uDay.value.copy(day); u.uSky.value.copy(WATER_SKY).lerp(EVENING, e * .9); } }
+    { const e = dusk(), day = valley.material.uniforms.uDay.value.setRGB(1 - .38 * e, 1 - .5 * e, 1 - .42 * e).multiplyScalar(1 - .2 * r); if (look.M.water) { const u = look.M.water.uniforms; u.uDay.value.copy(day); u.uSun.value.copy(WATER_SUN).lerp(todBase.sun, e); u.uSky.value.copy(WATER_SKY).lerp(EVENING, e * .9); } }
     // under the rock: no sun and little sky on Fuchs, a cool light as from the crystals; the sky itself goes out
     { const ck = caveEase(); if (ck > 0) { sun.intensity *= 1 - .9 * ck; hemi.intensity *= 1 - .58 * ck; fill.intensity *= 1 + .5 * ck; skyU.top.value.multiplyScalar(1 - ck); skyU.horizon.value.multiplyScalar(1 - ck); skyU.glow.value *= 1 - ck; }
       fill.color.copy(FILL).lerp(EVENING_FILL, dusk()).lerp(visits.inside ? DEN_FILL : CAVE_FILL, ck); if (buried()) hemi.color.copy(DEN_SKY); horizon.visible = ck < .97; r *= 1 - ck;
@@ -766,9 +768,12 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     // (when frames are already long, a tenth of the frame: the wait for new ground matters more than the slice)
     if (visits.open) streamer.focus(visits.place.x, visits.place.z); else streamer.focus(pos.x, pos.z, pos.x + vel.x * 2, pos.z + vel.y * 2); { const g = streamer.pending() ? streamer.gaps() : null, behind = g && (g.holes || g.plain); streamer.work(behind ? 8 : Math.max(3, Math.min(6, dt * 100))); }
     fades.update(dt); if (!visits.inside) { fitShadow(); viewWedge(time); }
+    waterNow.value.z = weather.state.rain * (1 - caveK); waterNow.value.w = dusk();
+    mirror?.update(dt, time, pos, {busy: !!perf?.stats && perf.stats.scale <= 1 && (window.devicePixelRatio || 1) > 1, off: visits.inside || caveK > .5});
   }
+  const mirror = software ? null : createMirror({renderer, scene, camera, terrain: WORLD.terrain});   // the wood upside down in the water
   let animatedCount = 0;
-  return {scene, camera,
+  return {scene, camera, mirror,
     /** Build in slices while the child is in the den; returns true while work remains. */
     build(budget = 8) {
       const t0 = performance.now(), more = streamer.work(budget);
