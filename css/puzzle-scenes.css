@@ -1,0 +1,28 @@
+/* «The answer happens» (version 13): the layer on which an answer plays out, js/screens/puzzle-stage.js and
+   puzzle-scenes.js. It lies over the paper and never takes a tap; colours, lines and corners are those of
+   puzzle-rounds.css (--pv-*). */
+.puzzle-stage{position:absolute;left:0;top:0;width:100%;z-index:3;overflow:hidden;border-radius:inherit;pointer-events:none}
+.puzzle-stage :is(.puzzle-actor,.puzzle-place,.puzzle-pond){position:absolute;box-sizing:border-box}
+.puzzle-stage .puzzle-actor{left:0;top:0;z-index:2;display:grid;will-change:transform}
+.puzzle-stage .puzzle-actor-look{display:grid;place-items:center;width:100%;height:100%;min-width:0}
+.puzzle-stage .puzzle-actor-look>*{margin:0 !important}
+.puzzle-stage .puzzle-actor-look>:is(.puzzle-picture,.forest-portrait){width:100% !important;height:100% !important;max-width:none;max-height:none}
+.puzzle-stage .puzzle-pond{z-index:0;border:1px solid var(--pv-card-line);border-radius:14px;background:var(--pv-card)}
+/* Her number as places: like every empty field, with its own number instead of the «?». */
+.puzzle-stage .puzzle-place{z-index:1;display:grid;place-items:center;border:2px dashed #b39a70;border-radius:min(14px,28%);background:var(--pv-card);color:#9a825e;line-height:1}
+.puzzle-stage .puzzle-place.is-taken{border:1px solid var(--pv-card-line)}
+.puzzle-stage .puzzle-place.is-taken>b{opacity:0}
+.puzzle-stage .puzzle-place.is-correct{border:1px solid var(--pv-ok-line);background:var(--pv-ok-bg)}
+.puzzle-stage .puzzle-letter{line-height:1;white-space:nowrap;color:#4b3b2d}
+/* Maus: the letter stands in its gap. */
+body .screen-puzzle .puzzle-paper .puzzle-letter-gap.is-filled{color:transparent}
+body .screen-puzzle .puzzle-paper .puzzle-letter-gap.is-correct{background:var(--pv-ok-bg) !important;box-shadow:0 0 0 1px var(--pv-ok-line) !important}
+/* The answer that is being tried. */
+body .screen-puzzle .puzzle-button.is-chosen{background:#f6ead0;border-color:#bb9a54}
+/* A place whose picture stands on the layer above it. */
+body .screen-puzzle .puzzle-paper .puzzle-scene .is-taken{border:1px solid var(--pv-card-line) !important;border-radius:14px;color:transparent !important}
+body .screen-puzzle .puzzle-paper .puzzle-scene .is-taken.is-correct{border-color:var(--pv-ok-line) !important;background:var(--pv-ok-bg) !important}
+/* A place that stays empty, or a thing that does not fit: the warm dashed line of every retry. */
+body .screen-puzzle .puzzle-paper .puzzle-stage .is-missing,
+body .screen-puzzle .puzzle-paper .puzzle-scene .is-missing{border:2px dashed #a5734f !important;background:#fff1df !important;color:#a5734f !important}
+body .screen-puzzle .puzzle-paper .puzzle-scene .is-taken.is-missing{color:transparent !important}

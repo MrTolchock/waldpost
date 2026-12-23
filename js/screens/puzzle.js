@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const FK=window.FK,h=FK.h,R=FK.puzzleRounds;
-  let root,backButton,body,session,game,host,origin,question,locked=false,timer=0,alive=false,status,scene,answerArea;
+  let root,backButton,body,session,game,host,origin,question,locked=false,timer=0,alive=false,status,scene,answerArea,playing=null;
   const aliases={house:'vocab-house',table:'vocab-table',shoe:'vocab-shoe',leg:'vocab-leg',stone:'vocab-stone',cloth:'vocab-cloth',tower:'vocab-tower',worm:'vocab-worm',pot:'vocab-pot',head:'vocab-head',hand:'vocab-hand',sand:'vocab-sand',scarf:'vocab-scarf',rope:'vocab-rope',arrow:'vocab-arrow',cup:'vocab-cup',till:'vocab-till',bench:'vocab-bench',wardrobe:'vocab-wardrobe',seeds:'vocab-seed',hare:'hare-sit',mouse:'mouse-sit',bird:'bird-sit',fish:'fish-swim',tin:'tin',nut:'forest-nut',feathers:'forest-feather'};
   const labels={...Object.fromEntries(Object.entries(R.wordArt).map(([word,pic])=>[pic,word])),...Object.fromEntries(R.words.map(([word,pic])=>[pic,word.replaceAll('-','')])),
     'mouse-sit':'Maus sitzt','mouse-run':'Maus rennt','mouse-sleep':'Maus schläft','bird-fly':'Vogel fliegt','bird-sit':'Vogel sitzt','fish-swim':'Fisch schwimmt','hare-run':'Hase rennt','hare-sit':'Hase sitzt','fox-sleep':'Fuchs schläft','fox-run':'Fuchs rennt','cat-sleep':'Katze schläft','cat-sit':'Katze sitzt','dog-run':'Hund rennt','dog-sleep':'Hund schläft','duck-swim':'Ente schwimmt','duck-fly':'Ente fliegt','forest-stone':'Stein','forest-apple':'Apfel','forest-feather':'Feder','forest-flower':'Blume','forest-nut':'Eichel','forest-leaf':'Blatt','forest-berry':'Beere'};
@@ -20,7 +20,7 @@
     if(!FK.visual.has(value)&&FK.visual.supports(value))return h('span',{class:'puzzle-picture',text:value,role:label?'img':null,'aria-label':label||null});
     return h('span',{class:'puzzle-picture'},FK.visual.art(value,'',label));
   }
-  function button(label,fn,cls='',children=null) {return h('button',{type:'button',class:'puzzle-button '+cls,'aria-label':label,onclick:event=>{FK.sound.tick();FK.playLog?.button(label,event.currentTarget);fn();}},children===null?label:children);}
+  function button(label,fn,cls='',children=null) {return h('button',{type:'button',class:'puzzle-button '+cls,'aria-label':label,onclick:event=>{const node=event.currentTarget;FK.sound.tick();FK.playLog?.button(label,node);if(playing&&!locked&&playing.node!==node)still();fn();}},children===null?label:children);}
   function shape(id,rotation=0,outline=false,fitted=false) {
     const paths={circle:'<circle cx="50" cy="50" r="34"/>',square:'<rect x="16" y="16" width="68" height="68" rx="2"/>',rectangle:'<rect x="26" y="9" width="48" height="82" rx="2"/>',triangle:'<path d="M50 10 90 85H10Z"/>'};
     const pieces={circle:'<circle cx="50" cy="50" r="48"/>',square:'<rect x="2" y="2" width="96" height="96" rx="2"/>',rectangle:'<rect x="2" y="2" width="96" height="96" rx="2"/>',triangle:'<path d="M50 2 98 98H2Z"/>'};
@@ -35,23 +35,35 @@
   function announcement(text) {status.textContent=text;}
   function persist() {if(!session.review&&!session.gallery)R.save(session);}
   function work() {return session.work;}
-  function fail(node,text='Schau noch einmal. Du kannst es ändern.',selected) {
-    if(locked)return;
-    node?.classList.add('is-retry');announcement(text);FK.sound.undo();
-    if(!session.review)FK.playLog?.answer(selected===undefined?{control:node?.getAttribute('aria-label'),answer:node?.dataset.answer,shape:node?.dataset.shape,rotation:node?.dataset.rotation,cell:node?.dataset.cell,part:node?.dataset.part,work:session.work}:selected,false,text);
+  /* Version 13: the answer plays out in the picture before the common feedback (js/screens/puzzle-scenes.js). It counts and
+     is saved at the tap. A wrong one ends at once when the child taps something else. */
+  function still() {playing?.stop();playing?.node?.classList.remove('is-chosen');playing=null;}
+  function happens(node,value,right,then) {
+    still();const act=FK.puzzleScenes?.play({question,value,right,node,scene,paper:body});if(!act){then(false);return;}
+    playing=act;if(node?.matches('.puzzle-answer,.puzzle-berry-plate'))node.classList.add('is-chosen');
+    act.done.then(()=>{if(playing!==act||!alive)return;playing=null;node?.classList.remove('is-chosen');then(true);});
   }
-  function solved(node,value=question.answer) {
+  // others: further places that are wrong too; they get the ring together with the first one.
+  function fail(node,text='Schau noch einmal. Du kannst es ändern.',selected,others=[]) {
+    if(locked||playing&&playing.node===node)return;
+    if(!session.review)FK.playLog?.answer(selected===undefined?{control:node?.getAttribute('aria-label'),answer:node?.dataset.answer,shape:node?.dataset.shape,rotation:node?.dataset.rotation,cell:node?.dataset.cell,part:node?.dataset.part,work:session.work}:selected,false,text);
+    happens(node,selected,false,played=>{[node,...others].forEach(n=>n?.classList.add('is-retry'));announcement(text);if(!played)FK.sound.undo();});
+  }
+  // parts: the pieces of the answer that turn green with it.
+  function solved(node,value=question.answer,parts=[]) {
     if(locked)return;
-    if(session.review&&!FK.puzzleReview.sessionDecision(session,'approved')){FK.puzzleReview.saveFailure(()=>solved(node,value));return;}
+    if(session.review&&!FK.puzzleReview.sessionDecision(session,'approved')){FK.puzzleReview.saveFailure(()=>solved(node,value,parts));return;}
     locked=true;session.solved=true;persist();
     root.querySelector('.review-reject')?.setAttribute('disabled','');
     body.querySelectorAll('.is-retry').forEach(el=>el.classList.remove('is-retry'));
-    (node||scene).classList.add('is-correct');
     body.querySelectorAll('button:not(.puzzle-listen):not(.btn-back)').forEach(b=>b.disabled=true);
-    FK.sound.right();announcement('Das passt!');
-    FK.waldbuch?.celebrate(node||scene);
     if(!session.review)FK.playLog?.answer(value===undefined?{work:session.work}:value,true);
-    later(advance);
+    happens(node,value,true,()=>{
+      [node||scene,...parts].forEach(n=>n.classList.add('is-correct'));
+      FK.sound.right();announcement('Das passt!');
+      FK.waldbuch?.celebrate(node||scene);
+      later(advance);
+    });
   }
   function choose(value,node) {
     if(locked)return;
@@ -60,6 +72,7 @@
   // A solved row or pattern shows itself complete: the right picture takes the place of its «?» (release review B-6).
   function fillsGap(node,value,gap) {
     node.addEventListener('click',()=>{if(!locked||value!==question.answer||!gap?.isConnected)return;
+      if(playing){gap.setAttribute('aria-label',pictureName(value));return;}   // the picture itself goes into the gap
       gap.classList.remove('gap');gap.classList.add('puzzle-filled-gap','is-correct');gap.setAttribute('aria-label',pictureName(value));gap.replaceChildren(picture(value));});
     return node;
   }
@@ -173,7 +186,7 @@
     function check(){
       if(locked)return;const wrong=counts.map((n,i)=>n===goal[i]?-1:i).filter(i=>i>=0);
       if(!wrong.length){solved(places,counts.slice());return;}
-      fail(places.children[wrong[0]],q.goal?'Lies noch einmal.':undefined,{plates:counts.slice()});wrong.slice(1).forEach(i=>places.children[i].classList.add('is-retry'));
+      fail(places.children[wrong[0]],q.goal?'Lies noch einmal.':undefined,{plates:counts.slice()},wrong.slice(1).map(i=>places.children[i]));
     }
     if(q.goal){scene.classList.add('puzzle-reading');scene.append(h('p',{class:'puzzle-read-text',text:FK.text.word(q.text)}));}
     answerArea.append(button('Prüfen',check,'puzzle-memory-button',FK.icons.element('check')));
@@ -321,8 +334,8 @@
     function update(check){body.querySelectorAll('.is-retry').forEach(n=>n.classList.remove('is-retry'));work().built=built.slice();persist();redraw();
       if(!check||built.includes(null))return;
       const wrong=built.map((v,k)=>v===q.answer[k]?-1:k).filter(k=>k>=0),cells=line.querySelectorAll('.built');
-      if(!wrong.length){cells.forEach(n=>n.classList.add('is-correct'));solved(line,built.slice());return;}
-      fail(cells[wrong[0]],undefined,built.slice());wrong.slice(1).forEach(k=>cells[k].classList.add('is-retry'));
+      if(!wrong.length){solved(line,built.slice(),[...cells]);return;}
+      fail(cells[wrong[0]],undefined,built.slice(),wrong.slice(1).map(k=>cells[k]));
     }
     scene.append(line);
     q.choices.forEach(v=>{const node=button('Bauen: '+pictureName(v),()=>{if(locked)return;const k=built.indexOf(null);if(k<0)return;built[k]=v;FK.playLog?.place?.('dam',{field:k,value:v});update(true);},'puzzle-answer',picture(v));node.dataset.answer=v;answerArea.append(node);});
@@ -453,10 +466,10 @@
     scene.append(h('p',{class:'puzzle-read-text',text:FK.text.syllable(q.text)}));q.choices.forEach(v=>option(v,h('span',{class:'puzzle-syllable-leaf'},picture('forest-leaf'),h('b',{text:FK.text.syllable(v)})),v));
   }
   function draw() {
-    clearTimeout(timer);locked=false;
+    clearTimeout(timer);still();locked=false;
     if(!session.review&&!session.gallery&&!FK.friendsLibrary.canPlay(game)){FK.go('friends');return;}
     if(!session.review&&!FK.puzzleReview.ready(game)){blocked();return;}
-    if(session.round===session.questions.length){finish();return;}question=R.current(session);
+    if(session.round===session.questions.length){finish();return;}question=R.current(session);FK.puzzleScenes?.prepare(question);
     root.dataset.game=game;root.dataset.host=host;
     if(!session.review)FK.playLog?.show(question);
     body.replaceChildren(context(host,session.round,{total:session.questions.length,back:backButton,showTaskNumber:!!session.review,...(session.review?{taskNumber:FK.puzzleCatalogue.iterations(game).findIndex(it=>it.id===session.iterationIds[session.round])+1,taskTotal:FK.puzzleCatalogue.iterations(game).length}:{})}),progress(session.round,session.questions.length),h('h2',{class:'puzzle-prompt',text:question.prompt}));
@@ -520,6 +533,6 @@
       FK.playLog?.begin(session);draw();
       root.querySelector('.btn-back').setAttribute('aria-label',session.review?"Zur Rätsel-Prüfung":session.gallery?"Zur Rätsel-Galerie":origin==='forest-book'?'Zurück zu Waldspiele':'Zurück zum Wald');
     },
-    leave(){FK.playLog?.stop();alive=false;clearTimeout(timer);cancelCompletion();locked=true;}
+    leave(){FK.playLog?.stop();alive=false;clearTimeout(timer);still();cancelCompletion();locked=true;}
   });
 })();
