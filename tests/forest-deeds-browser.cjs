@@ -1,7 +1,7 @@
 /* What Fuchs does in the forest when something is tapped (tests/forest-preview.html, stepped at 30 fps): he picks a
    mushroom into his backpack, eats berries, sits at the fire and at both picnic tables until he is sent on, shakes and climbs the apple tree, goes through the hollow log, refuses the toadstool, puts on hat
    and mittens on the snow and takes them off below it, and visits the badger's den and comes out again (a letter's
-   route leads him out at once), Biber's lodge with a dive, the toadstool house, swims in the pond, wears his raincoat while it rains, the hollow of the Eule's tree and the Hochsitz, from which he watches the Reh; he gives
+   route leads him out at once), Biber's lodge with a dive, swims in the pond, wears his raincoat while it rains, the hollow of the Eule's tree and the Hochsitz, from which he watches the Reh; he gives
    the hedgehog his mushroom. */
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright'),assert=require('node:assert/strict');
 const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
@@ -40,7 +40,6 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
    F.walkTo(42,-6);out.comesAshore=step(14,()=>!F.fox.swims)&&W.walkable(F.position.x,F.position.z);out.goesOn=step(8,()=>Math.hypot(F.position.x-42,F.position.z+6)<.6);
    at(38,-8);water(35,-12);step(8,()=>wetNow());tap(37.5,-18.6,2.4);out.divesFromTheWater=step(12,()=>F.fox.inside&&F.fox.where==='lodge');F.route('home');out.letterLeadsOutOfTheLodge=!F.fox.inside;
    at(38,-8);water(35,-12);step(8,()=>wetNow());keys.add('ArrowDown');out.swimsOutByStick=step(10,()=>!F.fox.swims)&&W.walkable(F.position.x,F.position.z);keys.clear();step(.5);keys.add('ArrowUp');out.swimsInByStick=step(6,()=>wetNow());keys.clear();F.teleport(12,-1);out.jumpEndsTheSwim=!F.fox.swims;
-   const th=wonder('fairyhouse');at(th.x-.6,th.z+4);tap(th.x,th.z,1.6);out.entersTheToadstool=step(9,()=>F.fox.inside&&F.fox.where==='toadstool');step(5);out.toadGreets=F.secret.toads.length===2&&Math.hypot(F.fox.place.x-F.secret.hall.x,F.fox.place.z-F.secret.hall.z)<.5;exit();out.leavesTheToadstool=step(9,()=>!F.fox.where)&&W.walkable(F.position.x,F.position.z);
    const sky=preview.weather,wait=(s,until)=>{for(let i=0;i<s;i++){sky.step(1);if(step(1,until))return true;}return false;};at(12,-1);out.dryNoCoat=!F.fox.raincoat;sky.force(true);out.coatOn=wait(8,()=>F.fox.raincoat);step(4);out.coatFits=!!F.scene.getObjectByName('rain hat')?.visible;sky.force(false);out.coatOff=wait(30,()=>!F.fox.raincoat)&&step(4,()=>!F.scene.getObjectByName('rain hat').visible);
    at(87.5,-3.6);tap(88.3,-6.05,2.6);out.upTheTree=step(14,()=>F.fox.inside&&F.fox.where==='hollow');step(2.5);out.highUp=F.fox.place.y>12&&F.scene.fog.far>150;exit();out.downAgain=step(8,()=>!F.fox.where);
    const hs=wonder('highseat');at(hs.x+hs.box[0],hs.z+5.5);tap(hs.x+hs.box[0],hs.z+2,2.6);out.climbsTheHochsitz=step(14,()=>F.fox.inside&&F.fox.where==='highseat')&&F.fox.place.y>4;step(2);const stand=F.scene.getObjectByName('landmarks '+hs.id),fov=F.camera.fov,gl=F.secret.glassAt.clone().project(F.camera);out.roomInPlaceOfTheBox=!stand.visible;F.pick(gl.x,gl.y);out.looksThroughTheGlasses=step(6,()=>F.fox.spying);step(4);out.rehIsClose=F.camera.fov<fov/2;F.pick(0,0);step(.5);out.putsThemDown=!F.fox.spying&&F.camera.fov===fov;exit();out.climbsDown=step(8,()=>!F.fox.where)&&stand.visible&&W.walkable(F.position.x,F.position.z);
@@ -50,6 +49,6 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
    F.enter({x:2,z:-2});out.emptied=F.fox.mushrooms===0;out.regrown=!F.finds.some(q=>q.gone);
    return out;});
   console.log(JSON.stringify(s));for(const [k,v]of Object.entries(s))assert.equal(v,true,k);assert.deepEqual(errors,[]);
-  console.log('PASS mushrooms, berries, fire, the picnic table, honey at the stump, the apple tree, the hollow log, toadstool, hat and mittens, the badger\'s den, the dive into the lodge, swimming, the toadstool house, the raincoat, the hollow tree, the Hochsitz with its field glasses and a mushroom for a friend');
+  console.log('PASS mushrooms, berries, fire, the picnic table, honey at the stump, the apple tree, the hollow log, toadstool, hat and mittens, the badger\'s den, the dive into the lodge, swimming, the raincoat, the hollow tree, the Hochsitz with its field glasses and a mushroom for a friend');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exit(1);});

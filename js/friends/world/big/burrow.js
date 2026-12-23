@@ -1,4 +1,4 @@
-/* What Dachs' sett, Biber's lodge and the toadstool house have in common (sett-room.js, lodge-room.js, toadstool-room.js): one round chamber far below the
+/* What Dachs' sett and Biber's lodge have in common (sett-room.js, lodge-room.js): one round chamber far below the
    ground, with a trodden floor, a lumpy dome whose south side is left out for the camera, a short tunnel that lets in
    a little daylight, and a lantern. The light is worked out once per vertex, as in the cave (cave.js), so a room
    costs a handful of draw calls and no lamps. A room adds its furniture with add/tube/glow and then calls finish(). */
@@ -10,9 +10,8 @@ export const ROOM_Y = -60;
 export const RX = 3.1, RZ = 2.35, WALL = 3.3, LAMP = new THREE.Vector3(.55, 1.95, -.95), DOOR = {a: 2.3, w: .62, h: 1.25};   // the tunnel: its direction (0 east, −π/2 north), half-width and height
 
 /** `tunnel: false`: no way in through the wall (into Biber's lodge one dives); the daylight then comes up through the water.
-    `x`, `z`: where in the forest it lies; the three earth colours: walls, shade and floor.
-    `wallPaint(p)`: walls that are not of earth (the toadstool house); `frame`: the arch of the way in. */
-export function createBurrow({x: cx, z: cz, name, seed, wallColour = '#8d6848', shade = '#4a3324', floorColour = '#a98462', frame = '#9a6a42', wallPaint = null, tunnel = true}) {
+    `x`, `z`: where in the forest it lies; the three earth colours: walls, shade and floor. */
+export function createBurrow({x: cx, z: cz, name, seed, wallColour = '#8d6848', shade = '#4a3324', floorColour = '#a98462', tunnel = true}) {
   const group = new THREE.Group(), R = rng(seed), r = (a, b) => a + (b - a) * R(), C = h => new THREE.Color(h), V = new THREE.Vector3(), N = new THREE.Vector3(), L = new THREE.Vector3();
   group.name = name + ' room'; group.position.set(cx, ROOM_Y, cz); group.visible = false;
   const doorX = Math.cos(DOOR.a) * RX, doorZ = -Math.sin(DOOR.a) * RZ, side = new THREE.Vector3(Math.sin(DOOR.a) * RX, 0, Math.cos(DOOR.a) * RZ).normalize(), dir = new THREE.Vector3(-side.z, 0, side.x).multiplyScalar(-1), DAY = tunnel ? new THREE.Vector3(doorX * .96, .75, doorZ * .96) : new THREE.Vector3(doorX * .62, .12, doorZ * .62);
@@ -38,14 +37,14 @@ export function createBurrow({x: cx, z: cz, name, seed, wallColour = '#8d6848', 
       const u = (x - doorX) * side.x + (z - doorZ) * side.z; inDoor.push(tunnel && z < 0 && x < 0 && (y < DOOR.h * .55 ? Math.abs(u) < DOOR.w : Math.hypot(u / DOOR.w, (y - DOOR.h * .55) / (DOOR.h * .45)) < 1)); }
     const w = seg + 1; for (let k = 0; k < rings; k++) for (let i = 0; i < seg; i++) { const a = k * w + i, b = a + 1, c = a + w, d = c + 1; if (inDoor[a] && inDoor[b] && inDoor[c] && inDoor[d]) continue; I.push(a, c, b, b, c, d); }
     const f = new THREE.BufferGeometry(); f.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); f.setIndex(I); f.computeVertexNormals(); { const n = f.attributes.normal, p = f.attributes.position; let q = 0; for (let i = 0; i < p.count; i++) q -= n.getX(i) * p.getX(i) + n.getZ(i) * p.getZ(i); if (q < 0) for (let i = 0; i < n.array.length; i++) n.array[i] *= -1; }
-    const from = col.length; add(f, wallPaint || (p => tmp.copy(earth).lerp(dark, clamp((fbm(p.x * 2.3 + p.z * 2 + 4, p.y * 5) - .35) * 1.2, 0, .75)).lerp(dark, clamp(p.y / WALL - .5, 0, .5)))); cut.forEach((k, i) => { for (let j = 0; j < 3; j++) col[from + i * 3 + j] *= (1 - k) ** 1.6; }); }
+    const from = col.length; add(f, p => tmp.copy(earth).lerp(dark, clamp((fbm(p.x * 2.3 + p.z * 2 + 4, p.y * 5) - .35) * 1.2, 0, .75)).lerp(dark, clamp(p.y / WALL - .5, 0, .5))); cut.forEach((k, i) => { for (let j = 0; j < 3; j++) col[from + i * 3 + j] *= (1 - k) ** 1.6; }); }
   /* the tunnel: a short tube climbing outwards into daylight, and a lumpy arch of roots round it */
   const door = (u, y, d) => [doorX + dir.x * d + side.x * u, y, doorZ + dir.z * d + side.z * u];
   if (tunnel) { const n = 30, D = 8, base = pos.length / 3; for (let k = 0; k <= D; k++) { const q = k / D; for (let i = 0; i <= n; i++) { const a = i / n * TAU, u = Math.cos(a) * DOOR.w * 1.22 * (1 - .4 * q), y = Math.max(0, DOOR.h * .5 + Math.sin(a) * DOOR.h * .62) * (1 - .3 * q) + q * q * .42, l = (.16 + q ** 3 * .8) * (.72 + .28 * fbm(a * 2 + 3, q * 5)); pos.push(...door(u, y, -.18 + q * 1.25)); nor.push(0, 1, 0); col.push(.5 * l, .4 * l, .25 * l); } }
     for (let k = 0; k < D; k++) for (let i = 0; i < n; i++) { const a = base + k * (n + 1) + i, b = a + n + 1; idx.push(a, a + 1, b, a + 1, b + 1, b); }
     const c = pos.length / 3; pos.push(...door(0, .9, 1.07)); nor.push(0, 1, 0); col.push(1.1, 1.25, .8); for (let i = 0; i < n; i++) idx.push(c, base + D * (n + 1) + i, base + D * (n + 1) + i + 1); }
   const tube = (pts, r0, r1, colour, sides = 7) => { const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p))), seg = pts.length * 5, g = new THREE.TubeGeometry(curve, seg, 1, sides), p = g.attributes.position; for (let i = 0; i <= seg; i++) { const o = curve.getPointAt(i / seg), rr = lerp(r0, r1, i / seg); for (let j = 0; j <= sides; j++) { const k = i * (sides + 1) + j; p.setXYZ(k, o.x + (p.getX(k) - o.x) * rr, o.y + (p.getY(k) - o.y) * rr, o.z + (p.getZ(k) - o.z) * rr); } } g.computeVertexNormals(); add(g, colour); };
-  if (tunnel) { const arch = []; for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI * 1.2 - .1 * Math.PI; arch.push(door(Math.cos(a) * DOOR.w * 1.16, Math.max(0, DOOR.h * .5 + Math.sin(a) * DOOR.h * .62) + Math.sin(i * 2.1) * .03, -.14)); } tube(arch, .11, .085, frame, 8); }
+  if (tunnel) { const arch = []; for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI * 1.2 - .1 * Math.PI; arch.push(door(Math.cos(a) * DOOR.w * 1.16, Math.max(0, DOOR.h * .5 + Math.sin(a) * DOOR.h * .62) + Math.sin(i * 2.1) * .03, -.14)); } tube(arch, .11, .085, '#9a6a42', 8); }
   const glow = (g, c) => { const base = pos.length / 3, p = g.attributes.position; for (let i = 0; i < p.count; i++) { pos.push(p.getX(i), p.getY(i), p.getZ(i)); nor.push(0, 1, 0); col.push(...c); } for (const k of g.index ? g.index.array : Array.from({length: p.count}, (_, i) => i)) idx.push(base + k); g.dispose(); };
   /** The lantern's own shapes; what it hangs on is the room's business. */
   function lantern() {

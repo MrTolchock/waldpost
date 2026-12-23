@@ -1,4 +1,4 @@
-/* The secret places Fuchs can visit: Dachs' sett (big/sett-room.js), the toadstool house (big/toadstool-room.js), Biber's lodge (big/lodge-room.js) by a dive into
+/* The secret places Fuchs can visit: Dachs' sett (big/sett-room.js), Biber's lodge (big/lodge-room.js) by a dive into
    the pond, the hollow of the Eule's tree (big/lookout.js), from which he looks out over the wood, and the Hochsitz at
    the edge of the meadow (big/high-seat.js), from which he watches the Reh, also through field glasses. He goes
    in, the picture goes dark for a moment, and he comes out in the room, where he walks about on its own small floor;
@@ -10,7 +10,6 @@ import {createSettRoom} from './big/sett-room.js';
 import {createLodgeRoom} from './big/lodge-room.js';
 import {createLookout} from './big/lookout.js';
 import {createHighSeat} from './big/high-seat.js';
-import {createToadstoolRoom} from './big/toadstool-room.js';
 import {createSpray} from './spray.js';
 
 const IN = .95, OUT = .75, SPEED = 2.3, ease = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u);
@@ -20,14 +19,11 @@ const ahead = f => ({x: SETT[0] + Math.sin(SETT[2]) * f, z: SETT[1] + Math.cos(S
    hole: where he goes in; stand: where he stops in front of it; yaw: how he faces when he is out again; up: how high
    above the ground the hole is to the finger; dive: where he leaps into the pond from there; climb: how far he climbs
    (top: where the ladder ends); touch: what a finger may hit to send him in, as balls [x, height, z, radius (m)], for the whole of a place counts, not only
-   its small door; outside: what must not be seen from the room, which stands in its place;
-   small: how small he becomes at the door of the toadstool house. */
+   its small door; outside: what must not be seen from the room, which stands in its place. */
 function places(groundY) {
   const oak = TREES.find(t => t[3]?.kind === 'hollow'), lodge = {x: 37, z: -17.75}, seat = WONDERS.find(w => w.kind === 'highseat'), box = {x: seat.x + seat.box[0], z: seat.z + seat.box[1]};
-  const house = WONDERS.find(w => w.kind === 'fairyhouse'), before = f => ({x: house.x + Math.sin(house.yaw) * f, z: house.z + Math.cos(house.yaw) * f});
   return {
     sett: {hole: ahead(2.5), stand: ahead(3.55), yaw: SETT[2], up: .3, size: .85, touch: [[ahead(2.5).x, groundY(ahead(2.5).x, ahead(2.5).z) + .45, ahead(2.5).z, 1.15]], make: () => createSettRoom({x: SETT[0], z: SETT[1]})},
-    toadstool: {hole: before(.78), stand: before(1.75), yaw: house.yaw, up: .95, size: 1, small: .34, touch: [[house.x, groundY(house.x, house.z) + 1.5, house.z, 1.35], [before(.4).x, groundY(house.x, house.z) + .5, before(.4).z, .8]], make: () => createToadstoolRoom({x: house.x, z: house.z})},
     lodge: {hole: {x: 36.98, z: -16.5}, stand: {x: 37.3, z: -10.1}, yaw: 0, up: .5, size: 1.7, dive: {x: 38.75, z: -13.1}, touch: [[37.5, 1.7, -18.6, 2.7], [37.3, 1.1, -16.6, 2]], make: () => createLodgeRoom(lodge)},
     hollow: {hole: {x: oak[0] + .1, z: oak[1] + 1.35}, stand: {x: oak[0] + .1, z: oak[1] + 1.95}, yaw: 0, up: 2.6, size: .8, climb: 1.5, touch: [.8, 1.9, 3.1].map((y, k) => [oak[0] + .1, groundY(oak[0], oak[1]) + y, oak[1] + 1.2, [1, 1.1, 1.4][k]]), make: () => createLookout({x: oak[0] - 17, z: oak[1] - 6, y: groundY(oak[0], oak[1]) + 17.5})},
     // the Hochsitz: up the ladder at its back (from its foot to its top), and out of the window over the meadow to the Reh
@@ -116,7 +112,7 @@ export function createVisits({scene, camera, groundY, onIn, onOut, water = 0, cu
       if (!phase) return null;
       if (phase === 'ashore') { t = 0; return dip(0, reduced); }
       if (phase === 'room' && arrive >= 0) { const v = emerge(dt, time, reduced, dusk); if (v) return v; }
-      if (phase === 'in') { const u = ease(t / (climb ? .4 : IN)), v = climb ? ease((t - .3) / (last - .3)) : 0, x = from.x + (hole.x - from.x) * u + (top.x - hole.x) * v, z = from.z + (hole.z - from.z) * u + (top.z - hole.z) * v, to = Math.atan2(hole.x - from.x, hole.z - from.z); turn(to, dt * 9); return {x, y: (from.y ?? groundY(from.x, from.z)) + climb * v, z, scale: 1 - (1 - (place.small || 1)) * ease(t / (last * .8)), yaw: at.yaw, moving: false, speed: 1.6, state: {action: 'trick', trick: climb ? 'climb' : 'crawl', u: Math.min(1, t / last)}}; }
+      if (phase === 'in') { const u = ease(t / (climb ? .4 : IN)), v = climb ? ease((t - .3) / (last - .3)) : 0, x = from.x + (hole.x - from.x) * u + (top.x - hole.x) * v, z = from.z + (hole.z - from.z) * u + (top.z - hole.z) * v, to = Math.atan2(hole.x - from.x, hole.z - from.z); turn(to, dt * 9); return {x, y: (from.y ?? groundY(from.x, from.z)) + climb * v, z, yaw: at.yaw, moving: false, speed: 1.6, state: {action: 'trick', trick: climb ? 'climb' : 'crawl', u: Math.min(1, t / last)}}; }
       let vx = 0, vz = 0; const push = Math.hypot(dx, dz);
       // through the field glasses: up to his eyes, a blink, and the Reh is close
       if (spy >= 0 && (push > 0 || phase !== 'room')) lower();
