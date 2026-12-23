@@ -133,6 +133,9 @@
       // Most used first (owner, 23 Dec 2026): the number of letters and the restart.
       body.append(letters,players,sounds,review,...kindergartenCards(),...(rating?[rating]:[]),records,updates);showUpdate();
     },
-    leave(){}
+    leave(){FK.adult?.unlock();}
   });
+  // The minute without a new calculation starts when the adult leaves Settings, also when a button there reloads the page
+  // or opens the other copy (js/core/adult.js).
+  window.addEventListener('pagehide',()=>{if(FK.current?.()==='settings')FK.adult?.unlock();});
 })();
