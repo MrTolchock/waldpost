@@ -37762,11 +37762,11 @@
     "robot/eichel-3@02a333dd2d71e827": {
       "key": "robot/eichel-3",
       "revision": "02a333dd2d71e827",
-      "status": "approved",
-      "note": "",
-      "at": "2026-12-23T09:38:14.201Z",
+      "status": "improve",
+      "note": "this one is not intuitive because you have to step through forest to get to eichel, change here and also for others",
+      "at": "2026-12-23T09:39:01.219Z",
       "seen": true,
-      "operation": "6779dad6-bf7d-4d2b-b3bd-1bf18afea95c"
+      "operation": "e3cec719-7bcc-457c-85a3-a0900095b92c"
     }
   },
   "history": [
@@ -38120,6 +38120,15 @@
       "at": "2026-11-25T12:17:33.156Z",
       "seen": true,
       "operation": "a4c13053-6c16-4360-87f6-6a967960f259"
+    },
+    {
+      "key": "robot/eichel-3",
+      "revision": "02a333dd2d71e827",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T09:38:14.201Z",
+      "seen": true,
+      "operation": "6779dad6-bf7d-4d2b-b3bd-1bf18afea95c"
     }
   ],
   "deletedNotes": [
