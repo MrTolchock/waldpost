@@ -396,6 +396,9 @@ function plushModel(id,height){
   // height normalisation on the near level, measured in the posed (skinned, dequantised) shape
   model.updateMatrixWorld(true);const box=new THREE.Box3();for(const m of meshes)if(m.visible){m.skeleton.update();m.computeBoundingBox();box.union(m.boundingBox.clone().applyMatrix4(m.matrixWorld));}
   root.scale.setScalar(height/((box.max.y-box.min.y)||1));
+  // A friend outside the picture is not drawn. The sphere is far wider than the figure, so that no jump, stretch or
+  // hair ever leaves it. Fuchs is always in the picture.
+  if(id!=='fox'){const ball=box.getBoundingSphere(new THREE.Sphere());ball.radius*=2.2;model.traverse(o=>{if(!o.isSkinnedMesh)return;o.boundingSphere=ball.clone().applyMatrix4(o.matrixWorld.clone().invert());o.frustumCulled=true;});}
   const rest=new Map();model.traverse(o=>{if(o.isBone)rest.set(o,{p:o.position.clone(),q:o.quaternion.clone()});});
   const animate=animator(parts),gestures=createGestures(parts,face,id),lively=createLiveliness(parts,id,gestures),manner=MANNERS[id]?.(parts);let clock=0;
   function update(dt,state={}){
@@ -413,14 +416,17 @@ function plushModel(id,height){
   }
   return {root,parts,update,lod,meshes,face,hat:y=>coat?.hat(y),cloak:k=>coat?.cloak(k),paw:parts.arms[1]||parts.body};
 }
-// A rig shows the procedural model at once and becomes the baked plush model when it has loaded.
+// A rig shows the procedural model at once and becomes the baked plush model when it has loaded: Fuchs right away, the
+// friends in the forest one after the other, so that the den does not stand still meanwhile. One who is needed
+// sooner (the forest moves or shows it) does not wait for its turn.
+let turn=Promise.resolve();const inTurn=()=>turn=turn.then(()=>new Promise(r=>setTimeout(r,30)));
 function rig(id,height){
   const made=procedural[id]?procedural[id](height):{group:new THREE.Group(),parts:{},update(){}},group=made.group;
-  const out={group,height,get parts(){return current.parts;},update:(dt,s)=>current.update(dt,s),lod:(level,hair)=>current.lod?.(level,hair),hat:y=>current.hat?.(y),cloak:k=>current.cloak?.(k),get face(){return current.face;},plush:false,paw:made.paw||made.parts.arms?.[1]||made.parts.body};
+  const out={group,height,get parts(){return current.parts;},update:(dt,s)=>{if(!out.plush)upgrade();current.update(dt,s);},lod:(level,hair)=>{if(!out.plush)upgrade();current.lod?.(level,hair);},hat:y=>current.hat?.(y),cloak:k=>current.cloak?.(k),get face(){return current.face;},plush:false,paw:made.paw||made.parts.arms?.[1]||made.parts.body};
   let current=made;
   function upgrade(){if(!baked[id])return;const p=plushModel(id,height);group.clear();group.add(p.root);current=p;out.paw=p.paw;out.plush=true;}
-  if(baked[id])upgrade();
-  out.ready=castReady.then(()=>{if(!out.plush)upgrade();return out;});
+  if(id==='fox'){if(baked[id])upgrade();out.ready=castReady.then(()=>{if(!out.plush)upgrade();return out;});}
+  else out.ready=castReady.then(inTurn).then(()=>{if(!out.plush)upgrade();return out;});
   return out;
 }
 export const characters=Object.fromEntries(CAST.map(id=>[id,height=>rig(id,height)]));

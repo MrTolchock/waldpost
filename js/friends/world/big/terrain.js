@@ -14,15 +14,19 @@ function segment(px, pz, ax, az, bx, bz, out) {
   out.d = Math.hypot(px - ax - dx * t, pz - az - dz * t); out.t = t; return out;
 }
 
+/** The same spot is asked about several times in a row (height, habitat, snow, water): a function of (x, z) that remembers its last answer. */
+function again(f) { let px = NaN, pz = NaN, v = 0; return (x, z) => x === px && z === pz ? v : (v = f(x, z), px = x, pz = z, v); }
+
 export function createTerrain() {
-  const E = L.EXTENT, R = L.ROCK, S = L.SWAMP;
+  const E = L.EXTENT, R = L.ROCK, S = L.SWAMP, GLADES = L.GLADES, HILLS = L.HILLS;
 
   /* ---------- big shapes ---------- */
   /** Metres inside the world's wavy rim (walkable where this is above 9). */
   const edge = (x, z) => Math.min(x - E.x0, E.x1 - x, z - E.z0, E.z1 - z) + (fbm(x * .03 + 40, z * .03 + 17) - .5) * 14;
-  const rk = {d: 0, th: 0};
+  const rk = {d: 0, th: 0}; let rkX = NaN, rkZ = NaN;
   /** The Rock's outline: metres inside it (negative outside) and the direction from its centre. */
   function rock(x, z, out = rk) {
+    if (out === rk) { if (x === rkX && z === rkZ) return rk; rkX = x; rkZ = z; }
     const dx = (x - R.x) / R.rx, dz = (z - R.z) / R.rz, th = Math.atan2(dz, dx);
     out.d = (1 + .09 * Math.sin(3 * th + 1.2) + .05 * Math.sin(7 * th + .5) - Math.hypot(dx, dz)) * R.rz; out.th = th; return out;
   }
@@ -30,7 +34,7 @@ export function createTerrain() {
   const PK = L.PEAK;
   function peak(x, z) { const d = Math.hypot(x - PK.x, z - PK.z); if (d >= PK.r) return 0; const t = 1 - d / PK.r; return .5 * t * t + .5 * t * t * (3 - 2 * t); }
   /** Snow: 1 where it lies thick, 0 below the snow line (which wanders a little). */
-  function snow(x, z) { const p = peak(x, z); return p <= 0 ? 0 : sstep(.1, .2, p + (fbm(x * .35 + 11, z * .35 + 4) - .5) * .09 + (fbm(x * 1.4, z * 1.4 + 9) - .5) * .03); }
+  const snow = again((x, z) => { const p = peak(x, z); return p <= 0 ? 0 : sstep(.1, .2, p + (fbm(x * .35 + 11, z * .35 + 4) - .5) * .09 + (fbm(x * 1.4, z * 1.4 + 9) - .5) * .03); });
   const RAMP = 3.22;                                   // the west flank, where a trail climbs to the plateau
   function rockHeight(x, z) {
     rock(x, z); const pk = peak(x, z) * PK.top; if (rk.d < -14) return pk;
@@ -104,12 +108,12 @@ export function createTerrain() {
     }
     return false;
   }
-  const meadow = (x, z) => sstep(1.05, .72, Math.hypot((x + 72) / 41, (z + 4) / 37) + (fbm(x * .045 + 11, z * .045 + 3) - .5) * .45);
+  const meadow = again((x, z) => sstep(1.05, .72, Math.hypot((x + 72) / 41, (z + 4) / 37) + (fbm(x * .045 + 11, z * .045 + 3) - .5) * .45));
   /** How far out in the swamp a spot is: 1 at the bog's wobbly outer edge. */
-  const swampQ = (x, z) => Math.hypot((x - S.x) / S.rx, (z - S.z) / S.rz) + (fbm(x * .05 + 20, z * .05) - .5) * .35;
+  const swampQ = again((x, z) => Math.hypot((x - S.x) / S.rx, (z - S.z) / S.rz) + (fbm(x * .05 + 20, z * .05) - .5) * .35);
   const swampMask = (x, z) => sstep(1, .6, swampQ(x, z));
   const blob = (x, z, cx, cz, r, seed) => sstep(1.1, .7, Math.hypot(x - cx, z - cz) / r + (fbm(x * .05 + seed, z * .05 + seed * 2) - .5) * .5);
-  function glade(x, z) { let g = 0; for (const [cx, cz, r] of L.GLADES) { const d = Math.hypot(x - cx, z - cz); if (d < r + 2.5) g = Math.max(g, sstep(r + 2.5, r - 1.5, d)); } return g; }
+  function glade(x, z) { let g = 0; for (let i = 0; i < GLADES.length; i++) { const c = GLADES[i], cx = c[0], cz = c[1], r = c[2], w = r + 2.5; if (x - cx >= w || cx - x >= w || z - cz >= w || cz - z >= w) continue; const d = Math.hypot(x - cx, z - cz); if (d < r + 2.5) g = Math.max(g, sstep(r + 2.5, r - 1.5, d)); } return g; }
   /** How much of each habitat a spot has (0…1 each); the rest is beech wood. */
   function biome(x, z, out = {}) {
     rock(x, z);
@@ -123,10 +127,11 @@ export function createTerrain() {
      (negative inside; the wall wanders a little), `s` how far along the way in a spot is. `k` is 1 on its flat floor
      and falls off over a short, steep wall; `roof` is 1 under the rock roof (past the mouth); `into` rises along
      the approach, before the roof begins (the camera comes down with it). */
-  const CV = L.CAVE, CS = CV.spine, cv = {k: 0, u: 0, v: 0, roof: 0, sd: 9, s: 0, into: 0}, CL = [0];
+  const CV = L.CAVE, CS = CV.spine, cv = {k: 0, u: 0, v: 0, roof: 0, sd: 9, s: 0, into: 0}, CL = [0]; let cvX = NaN, cvZ = NaN;
   for (let i = 1; i < CS.length; i++) CL.push(CL[i - 1] + Math.hypot(CS[i][0] - CS[i - 1][0], CS[i][1] - CS[i - 1][1]));
   const CB = {u0: Math.min(...CS.map(p => p[0] - p[2])) - 2.6, u1: Math.max(...CS.map(p => p[0] + p[2])) + 2.6, v0: Math.min(...CS.map(p => p[1] - p[2])) - 1.6, v1: Math.max(...CS.map(p => p[1] + p[2])) + 2.6};
   function cave(x, z, out = cv) {
+    if (out === cv) { if (x === cvX && z === cvZ) return cv; cvX = x; cvZ = z; }
     const u = x - CV.x, v = CV.z - z; out.u = u; out.v = v; out.k = 0; out.roof = 0; out.sd = 9; out.s = 0; out.into = 0;
     if (u < CB.u0 || u > CB.u1 || v < CB.v0 || v > CB.v1) return out;
     let best = Infinity, along = 0;
@@ -149,7 +154,7 @@ export function createTerrain() {
   function rawHill(x, z) {
     const md = meadow(x, z), roll = (fbm(x * .035 + 3, z * .035 + 7) - .5) * 2.4 + (fbm(x * .11 + 1, z * .11) - .5) * .5;
     let h = x * .012 - z * .014 + roll * (1 - .55 * md) + md * .6;
-    for (const [cx, cz, r, top] of L.HILLS) { const q = ((x - cx) ** 2 + (z - cz) ** 2) / (r * r); if (q < 6) h += top * Math.exp(-q); }
+    for (let i = 0; i < HILLS.length; i++) { const c = HILLS[i], dx = x - c[0], dz = z - c[1], r = c[2], q = (dx * dx + dz * dz) / (r * r); if (q < 6) h += c[3] * Math.exp(-q); }
     h = lerp(h, roll * .12, sstep(30, 13, Math.hypot(x - 1, z + 4)));             // the den's clearing is nearly flat
     h += rockHeight(x, z);
     const ed = edge(x, z); h += sstep(10, -8, ed) * 7 + sstep(24, 6, ed) * 1.2;      // the wooded rim rises
@@ -248,8 +253,15 @@ export function createTerrain() {
   { const dx = dam.b[0] - dam.a[0], dz = dam.b[1] - dam.a[1], l = Math.hypot(dx, dz), p = poolOf('pond'), side = Math.sign((p.x - dam.a[0]) * dz - (p.z - dam.a[1]) * dx) || 1; dam.n = [dz / l * side, -dx / l * side]; dam.len = l; }
   // One spot is usually asked several times in a row (height, colour, water): remember the last answer.
   const memo = {x: NaN, z: NaN, h: 0, raw: 0, sd: Infinity, sw: 1, sl: 0, pd: Infinity, pw: 1, still: NaN, fade: 1};
+  // The answers of the last few thousand spots too: every frame asks for the ground under the same feet several times, and
+  // neighbouring tiles share their edges. (One place per spot; a newcomer takes the place over.)
+  const KEPT = 8192, FIELDS = 11, kept = new Float64Array(KEPT * FIELDS).fill(NaN), bits = new Float32Array(2), bitsOf = new Int32Array(bits.buffer);
   function site(x, z) {
     if (x === memo.x && z === memo.z) return memo;
+    bits[0] = x; bits[1] = z; const at = ((Math.imul(bitsOf[0], 73856093) ^ Math.imul(bitsOf[1], 19349663)) >>> 13 & KEPT - 1) * FIELDS;
+    if (kept[at] === x && kept[at + 1] === z) {
+      memo.x = x; memo.z = z; memo.h = kept[at + 2]; memo.raw = kept[at + 3]; memo.sd = kept[at + 4]; memo.sw = kept[at + 5]; memo.sl = kept[at + 6]; memo.pd = kept[at + 7]; memo.pw = kept[at + 8]; memo.still = kept[at + 9]; memo.fade = kept[at + 10]; return memo;
+    }
     let h = raw(x, z), still = NaN, fade = 1; memo.raw = h;
     streamAt(x, z); const sd = st.d, hw = st.w / 2;
     if (sd < hw + 5) {
@@ -276,6 +288,7 @@ export function createTerrain() {
     if (!(still === still)) { const m = swampMask(x, z); if (m > .04) { still = S.level; fade = sstep(.04, .2, m); } }
     pathAt(x, z); if (pa.d < pa.w / 2 + .35) h -= .045 * sstep(pa.w / 2 + .35, pa.w / 2 - .1, pa.d);
     memo.x = x; memo.z = z; memo.h = h; memo.sd = sd; memo.sw = st.w; memo.sl = st.level; memo.pd = pa.d; memo.pw = pa.w; memo.still = still; memo.fade = fade;
+    kept[at] = x; kept[at + 1] = z; kept[at + 2] = h; kept[at + 3] = memo.raw; kept[at + 4] = sd; kept[at + 5] = memo.sw; kept[at + 6] = memo.sl; kept[at + 7] = memo.pd; kept[at + 8] = memo.pw; kept[at + 9] = still; kept[at + 10] = fade;
     return memo;
   }
   const ground = (x, z) => site(x, z).h;

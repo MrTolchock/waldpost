@@ -2,7 +2,7 @@ import {createWorld,places,exitPoints} from './world.js';
 import {createAudio} from './audio.js';
 import {mapPoint,mapPin,extraMapPlaces} from './map-layout.js';
 const FK=window.FK,h=FK.h,C=window.FriendsContent;
-let root,canvas,world,state,audio,overlay,hotspots,nav,statusBar,nearButton,letterStatus,caption,fader,doorScene,denEnvelope,framing=false,backdropTap=null;
+let root,canvas,world,state,audio,overlay,hotspots,nav,statusBar,nearButton,letterStatus,caption,fader,doorScene,denEnvelope,framing=false,backdropTap=null,awaited=null;
 let area='den',panel=null,host=null,example=false,feedbackTimer=null,activeMs=0,lastTick=performance.now(),returnArea='den',finalSleep=false;
 const actionPictures={outside:'door'};
 const noLetterYet='Heute ist noch kein Brief da. Du kannst draussen den Wald erkunden.',letterArrived='Oh, ein Brief! Er kommt durch die Briefklappe. Tippe auf den Umschlag.';
@@ -12,6 +12,7 @@ const doorSVG=`<svg viewBox="0 0 1448 1086" preserveAspectRatio="none"><defs><li
 function syncMail(){
   if(!world||!state||!doorScene)return;
   const m=state.mail();root.dataset.mail=m.phase;
+  if(m.host&&m.host!==awaited){awaited=m.host;FK.pictures.preload(FK.pictures.background(m.host));}   // the next Rätsel's background is ready before the child gets there
   if(letterStatus){const {completed,limit}=m.session;letterStatus.textContent=completed+'/'+limit;letterStatus.dataset.compact=String(letterStatus.textContent.length>4);letterStatus.setAttribute('aria-label',completed+' von '+limit+' Briefen geschafft');}
   const arriving=denEnvelope.hidden;doorScene.hidden=area!=='den';denEnvelope.hidden=area!=='den'||m.phase!=='den-letter'||!!panel||state.waiting();
   if(arriving&&!denEnvelope.hidden)audio?.cue({type:'letterbox',pan:.55});   // the letter comes through the flap (timed to its animation)
@@ -193,12 +194,15 @@ FK.screen('friends',{
     // The parent can also switch the kindergarten child's Rätsel on or off (js/friends/kindergarten.js).
     for(const change of ['puzzle-review-change','kindergarten-change'])FK.on(change,()=>{const held=letterHeld;state.retarget();letterHeld=state.waiting();syncMail();if(!panel){renderNav();renderHotspots();}if(held&&!letterHeld&&area==='den'&&!panel)say(letterArrived);});
     audio=createAudio(()=>state.audioSettings(),()=>world?.soundscape);FK.friendsAudio=audio;
-    world=createWorld(canvas,{position:()=>state.get().world,onPosition:(x,z,region)=>state.position(x,z,region),onMove:e=>state.record(e.event,e),onNear:()=>{},onAction:act,onAnimationEnd:()=>endSequence(false),onProject:items=>{positionDoor();const bar=menuArea();for(const p of items){const b=hotspots.querySelector(`[data-place="${p.id}"]`);if(b){b.hidden=!p.visible;b.style.left=p.x+'px';b.style.top=clearOfMenu(p.x,p.y,bar)+'px';}}}});
+    world=createWorld(canvas,{position:()=>state.get().world,onPosition:(x,z,region)=>state.position(x,z,region),onMove:e=>state.record(e.event,e),onNear:()=>{},onAction:act,onAnimationEnd:()=>endSequence(false),onProject:items=>{positionDoor();const bar=items.some(p=>p.visible)?menuArea():null;for(const p of items){const b=hotspots.querySelector(`[data-place="${p.id}"]`);if(!b)continue;b.hidden=!p.visible;if(p.visible){b.style.left=p.x+'px';b.style.top=clearOfMenu(p.x,p.y,bar)+'px';}}}});
     FK.friendsView=()=>({...world.diagnostics,soundscape:world.soundscape});renderNav();renderHotspots();saveStatus();
     const interrupted=state.get().animation;if(interrupted)state.finishAnimation(true);
     if(['return-home','sleeping','finished'].includes(state.mail().phase)){go('den',true);}
     else say(state.mail().phase==='den-letter'?(state.waiting()?noLetterYet:letterArrived):'Dein Brief wartet auf dich. Er zeigt dir, wen du besuchen kannst.');
     syncMail();
+    // The den appears with its painting and its finished Fuchs; what the child opens next is made ready meanwhile.
+    FK.pictures.hold(root,Promise.all([FK.pictures.preload('assets/forest-friends/den-v2.webp',{pin:true}),world.ready]),4000);
+    world.ready.then(()=>FK.pictures.preload(['assets/interface/letter-paper.webp','assets/forest-friends/character-portraits.webp','assets/interface/navigation-symbols.webp','assets/interface/navigation-back.webp','assets/interface/navigation-close.webp','assets/interface/den-marker.webp','assets/interface/exit-symbol.webp','assets/waldatelier/forest-objects.webp','assets/forest-friends/world-map.webp'],{pin:true}));
     document.addEventListener('visibilitychange',()=>{tick();if(document.hidden){if(panel==='puzzle'&&activeMs){state.duration(host,activeMs);activeMs=0;}state.record('pause',{reason:'hidden'});state.flushLog();}else state.record('resume',{reason:'visible'});});
     window.addEventListener('pagehide',()=>{tick();if(panel==='puzzle'&&activeMs){state.duration(host,activeMs);activeMs=0;}state.record('session_end');state.flushLog();});
     root.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel){e.preventDefault();e.stopPropagation();if(panel==='session-end')return;if(panel==='animation')endSequence(true);else close();}if(e.key==='Tab'&&panel){const list=[...overlay.querySelectorAll('button:not(:disabled),a,input')].filter(el=>!el.hidden);const first=list[0],last=list.at(-1);if(e.shiftKey&&document.activeElement===first){last?.focus();e.preventDefault();}else if(!e.shiftKey&&document.activeElement===last){first?.focus();e.preventDefault();}}});

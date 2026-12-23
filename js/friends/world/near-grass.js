@@ -13,7 +13,7 @@ const N = 30, STEP = .5, REACH = N * STEP / 2;
 export function createNearGrass({scene, world, look, software}) {
   if (software) return {update() {}, get count() { return 0; }};   // too slow without a graphics card
   const T = world.terrain, bm = {}, slot = new Float64Array(N * N * 2).fill(NaN), m = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), c = new THREE.Color();
-  let grass = null, flowers = null, cells = null, count = 0;
+  let grass = null, flowers = null, cells = null, count = 0, atI = NaN, atJ = NaN;
   function material(key, pick) {
     const mat = patch(new THREE.MeshLambertMaterial({map: look.T.plants, alphaTest: .5, side: THREE.DoubleSide, vertexColors: true}), {foliage: true, dapple: look.T.noise}, key), before = mat.onBeforeCompile;
     mat.onBeforeCompile = (sh, r) => { before.call(mat, sh, r); sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n{ vec2 ffO = (modelMatrix * instanceMatrix * vec4(0., 0., 0., 1.)).xz - ffBend[0].xy; transformed *= 1. - smoothstep(${(REACH - 2.6).toFixed(1)}, ${(REACH - .3).toFixed(1)}, length(ffO)); }`);
@@ -40,7 +40,7 @@ export function createNearGrass({scene, world, look, software}) {
     /** After Fuchs moved: the places that came into reach on one side take over from those left behind on the other. */
     update(pos, hidden) {
       if (!look.M.plants) return; if (!grass) build(); grass.visible = flowers.visible = !hidden; if (hidden) return;
-      const ci = Math.floor(pos.x / STEP), cj = Math.floor(pos.z / STEP); let changed = 0;
+      const ci = Math.floor(pos.x / STEP), cj = Math.floor(pos.z / STEP); if (ci === atI && cj === atJ) return; atI = ci; atJ = cj; let changed = 0;
       for (let a = 0; a < N; a++) for (let b = 0; b < N; b++) { const i = ci - N / 2 + ((a - ci + N / 2) % N + N) % N, j = cj - N / 2 + ((b - cj + N / 2) % N + N) % N, k = a * N + b; if (slot[k * 2] === i && slot[k * 2 + 1] === j) continue; slot[k * 2] = i; slot[k * 2 + 1] = j; plant(k, i, j); changed++; }
       if (changed) { count = N * N; for (const x of [grass, flowers]) x.instanceMatrix.needsUpdate = true; grass.instanceColor.needsUpdate = true; cells.needsUpdate = true; }
     },

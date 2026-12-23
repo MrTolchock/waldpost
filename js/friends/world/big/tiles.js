@@ -10,7 +10,7 @@ import {ringsAt, stonesAt} from '../textures.js';
 import {ATLAS} from './atlas.js';
 import {DECALS} from './decals.js';
 
-const GRID = 32, FAR_GRID = 8, SEED = 77123;
+const GRID = 32, FAR_GRID = 8, FAR_PLANTS = 110, SEED = 77123;
 const C = h => new THREE.Color(h), tone = new THREE.Color(), tone2 = new THREE.Color(), settAt = {};
 const WHITE_UV = [ATLAS.white[0] + ATLAS.white[2] / 2, ATLAS.white[1] + ATLAS.white[3] / 2];
 
@@ -36,6 +36,19 @@ const BIRCH = C('#f1ece0'), BIRCH_D = C('#3b352d'), SNAG = C('#9a9384'), SNAG_D 
 /* What the near ring's plants look like from afar, for the far ring's ground: the grass's sunny blades, the meadow's
    warm tall grass, and its drifts of flowers (the same drifts as in the near ring: kind, colour) as soft patches. */
 const COVER = {grass: C('#a6c45a'), meadow: C('#cdc479')}, FAR_FLOWERS = [[0, C('#f3efe2')], [1, C('#e7c53c')], [2, C('#8d7cd0')], [3, C('#d77fa6')], [4, C('#d8452e')], [5, C('#4b6bd2')]];
+
+/* The camera always looks north: with the plants standing nearest to it (the southern ones) first in the mesh, those behind
+   them are mostly hidden when their turn comes and cost nothing. What lies flat keeps its order, at the end: one leaf may
+   lie on another at the same height. Triangles are sorted into rows of a quarter metre, which takes one pass. */
+const ROWS = TILE * 4;
+function frontFirst(buf, z0) {
+  const idx = buf.idx, n = buf.ni / 3, P = buf.pos, row = new Uint8Array(n), start = new Uint32Array(ROWS + 2);
+  for (let t = 0; t < n; t++) { const a = idx[t * 3] * 3, b = idx[t * 3 + 1] * 3, c = idx[t * 3 + 2] * 3;
+    row[t] = P[a + 1] === P[b + 1] && P[a + 1] === P[c + 1] ? ROWS : clamp(ROWS - 1 - Math.floor(((P[a + 2] + P[b + 2] + P[c + 2]) / 3 - z0) * 4), 0, ROWS - 1); start[row[t] + 1]++; }
+  for (let r = 0; r <= ROWS; r++) start[r + 1] += start[r];
+  const out = new Uint32Array(idx.length); for (let t = 0; t < n; t++) { const at = start[row[t]]++ * 3; out[at] = idx[t * 3]; out[at + 1] = idx[t * 3 + 1]; out[at + 2] = idx[t * 3 + 2]; }
+  buf.idx = out;
+}
 
 /* ---------- the water material: flowing streams and still pools in one shader ---------- */
 export function waterMaterial(look, fog) {
@@ -149,7 +162,8 @@ export function* buildBigTile(world, look, i, j, ring) {
     const idx = new Uint16Array(GRID * GRID * 6); let q = 0;
     for (let r = 0; r < GRID; r++) for (let k = 0; k < GRID; k++) { const a = r * N + k, b = a + 1, d = a + N, e = d + 1; idx[q++] = a; idx[q++] = d; idx[q++] = b; idx[q++] = b; idx[q++] = d; idx[q++] = e; }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('rk', new THREE.BufferAttribute(rk, 1)); g.setIndex(new THREE.BufferAttribute(idx, 1)); g.computeBoundingSphere();
-    const terrain = new THREE.Mesh(g, M.ground); terrain.name = 'terrain'; terrain.receiveShadow = M.shadows; terrain.userData.terrain = true; group.add(terrain);
+    const terrain = new THREE.Mesh(g, M.ground); terrain.name = 'terrain'; terrain.renderOrder = 1;   // after what stands on it: what is hidden need not be painted
+    terrain.receiveShadow = M.shadows; terrain.userData.terrain = true; group.add(terrain);
   }
 
   /* ground plants: one merged mesh */
@@ -266,7 +280,7 @@ export function* buildBigTile(world, look, i, j, ring) {
       else if (bm.meadow < .4 && bm.swamp < .4 && bm.rock < .5 && R() < .5) lay(x, z, [DECALS.twigs, DECALS.moss, DECALS.leaves, DECALS.mossDots][Math.floor(R() * 4)], 1 + R() * .9); }
   }
   yield 'foliage mesh';
-  meshOf(foliage, M.plants, {name: 'foliage'});
+  frontFirst(foliage, z0); meshOf(foliage, M.plants, {name: 'foliage'});
   if (detail) meshOf(detail, M.decals, {name: 'ground detail', receive: true});
   yield 'rock mesh';
   stony(meshOf(rocks, M.rock, {name: 'rocks'}));
@@ -402,6 +416,19 @@ export function* buildBigTile(world, look, i, j, ring) {
         far.add(t.crown, {x: tree.x, y: y0 + hh - s * .2, z: tree.z, ry, sx: s, sy: s, sz: s, cell: R() < .5 ? ATLAS.crownA : ATLAS.crownB, up: true, c: tone.setRGB(.95, .95, .95)});
       }
     }
+    // The undergrowth goes on into the haze: tufts, ferns and brambles as crossed cards, where the near ring grows them too.
+    // Without it the ground between the far trunks was one smooth lawn, as if the wood there had not been loaded.
+    yield 'far plants';
+    { const R = rng(tileSeed(SEED + 9, i, j));
+      for (let k = 0; k < FAR_PLANTS; k++) {
+        if (k % 30 === 29) yield 'far plants';
+        const x = x0 + R() * TILE, z = z0 + R() * TILE, pick = R(), sc = .75 + R() * .6, turn = R() * TAU, s0 = T.site(x, z); T.biome(x, z, bm);
+        if (R() < bm.meadow * .55 + bm.rock * .8 + bm.swamp * .4 || bm.snow > .05 || s0.pd < s0.pw / 2 + .5 || s0.sd - s0.sw / 2 < .8 || s0.still - s0.h > -.05 || T.cave(x, z).k > .05 || world.blocked(x, z, .2)) continue;
+        const y = s0.h - .06, v = .8 + R() * .25, bush = pick < .11 && bm.glade < .5 && bm.meadow < .5, fern = !bush && pick < .11 + .36 * (1 - bm.meadow);
+        if (bush) far.add(bt.card, {x, y, z, ry: turn, sx: 1.8 * sc, sy: 1.3 * sc, sz: 1.8 * sc, cell: ATLAS.bush, up: true, c: tone.setRGB(v, v, v)});
+        else if (fern) far.add(bt.card, {x, y, z, ry: turn, sx: 1.7 * sc, sy: .95 * sc, sz: 1.7 * sc, cell: ATLAS.fern, up: true, c: tone.setRGB(v * .85, v * .95, v * .8)});
+        else far.add(bt.card, {x, y, z, ry: turn, sx: 1.9 * sc, sy: .7 * sc, sz: 1.9 * sc, cell: bm.meadow > .4 ? ATLAS.tallgrass : ATLAS.grass, up: true, c: tone.setRGB(v, v, v * .86)});
+      } }
     yield 'far water';
     for (const s of T.streams) for (let k = 0; k + 6 <= s.N; k += 6) { // streams as flat ribbons
       const p = s.samples[k]; if (!inTile(p.x, p.z)) continue; const P = [];

@@ -8,7 +8,7 @@ import {THREE} from '../../scene/materials.js';
 const SLOTS = 4, SIZE = 128, G = 6, LIFT = .2;   // the shadow lies a hand above the ground, so that it falls on the grass too
 
 export function createCastShadows({renderer, scene, sunDir, groundY}) {
-  const dark = new THREE.MeshBasicMaterial({color: '#000000', fog: false}), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 40), right = new THREE.Vector3(), up = new THREE.Vector3(), o = new THREE.Vector3(), swapped = [];
+  const dark = new THREE.MeshBasicMaterial({color: '#000000', fog: false}), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 40), right = new THREE.Vector3(), up = new THREE.Vector3(), o = new THREE.Vector3(), swapped = [], hidden = [];   // hidden: the coats, whose layers all lie exactly on the skin in this plain material
   const slots = Array.from({length: SLOTS}, (_, k) => {
     const target = new THREE.WebGLRenderTarget(SIZE, SIZE, {depthBuffer: true}); target.texture.name = 'cast shadow ' + k;
     const geo = new THREE.PlaneGeometry(2, 2, G, G), uniforms = {uMap: {value: target.texture}, uStrength: {value: 0}};
@@ -34,9 +34,10 @@ export function createCastShadows({renderer, scene, sunDir, groundY}) {
       cam.left = -half; cam.right = half; cam.top = half; cam.bottom = -half; cam.updateProjectionMatrix(); cam.position.set(c.x, cy, c.z).addScaledVector(sunDir, 14); cam.lookAt(c.x, cy, c.z); cam.updateMatrixWorld();
       // the picture: Fuchs' every frame, the others' every third (they mostly stand)
       if (k === 0 || (frame + s.tick) % 3 === 0) {
-        swapped.length = 0; c.group.traverse(m => { if (m.isMesh && m.visible) { swapped.push(m, m.material); m.material = dark; } });
+        swapped.length = 0; hidden.length = 0; c.group.traverse(m => { if (!m.isMesh || !m.visible) return; if (m.name === 'coat') { hidden.push(m); m.visible = false; } else { swapped.push(m, m.material); m.material = dark; } });
         renderer.setRenderTarget(s.target); renderer.clear(); renderer.render(c.group, cam);
         for (let i = 0; i < swapped.length; i += 2) swapped[i].material = swapped[i + 1];
+        for (const m of hidden) m.visible = true;
       }
       // the grid on the ground, when the character or the sun has moved
       if (Math.abs(s.at.x - c.x) + Math.abs(s.at.z - c.z) + Math.abs(s.at.y - c.y) > .015 || s.sun.distanceToSquared(sunDir) > 1e-6) {
