@@ -23,7 +23,7 @@ Every Aufgabe has one fixed **Waldpost-Stufe**: school year, then quarter of the
 | 2. Klasse | 2.1 | 2.2 | 2.3 | 2.4 |
 | 3. Klasse | 3.1 | 3.2 | 3.3 | 3.4 |
 
-Memory has no school grade. **Gegenstände merken** uses its own **Merkstufen**: M1 (4 things), M2 (5), M3 (6). The kindergarten levels 0.1–0.4 are only for the younger child ([Kindergarten](#kindergarten-entwicklung-10215)).
+Memory has no school grade. **Gegenstände merken** uses its own **Merkstufen**: M1 (4 things), M2 (5), M3 (6). The kindergarten levels from 0.1 are only for the younger child ([Kindergarten](#kindergarten-entwicklung-10215)).
 
 Orientation for the content, to be checked against the Zürich Lehrplan 21 and with a teacher:
 
@@ -93,9 +93,11 @@ Code: `js/friends/puzzle-rating.js`, `pickAt`/`grow`/`begin` in `js/friends/puzz
 
 The younger child (kindergarten, 4 years old) is the second player on «Wer spielt?», [from version 12](../docs/CHANNELS.md#the-kindergarten-child-comes-with-version-12). She cannot read, and nothing is read aloud, so an adult says what to do the first time. Her selection is written in [`js/friends/kindergarten.js`](../js/friends/kindergarten.js):
 
-- **The owner's picks (22 Dec 2026):** Mengen vergleichen up to 5 fish, Mengen verteilen up to 10 berries, Verstecke wiederfinden with 3 acorns, Gegenstände merken, Muster fortsetzen with repeats of 3, Reihen ergänzen with 2 different things, Mengen gezielt zählen with 6 or 7 ladybirds. Everything else was judged too hard for now; a new step needs the owner's pick.
-- The kindergarten Stufen 0.1–0.4 (ranks −4 to −1) order these Aufgaben for the rating system. Memory keeps its Merkstufen.
-- The rating system, five Aufgaben per letter and the Lernstand work as for the older child.
+- **The owner picks whole Rätsel, never levels (23 Dec 2026).** Today: Mengen vergleichen, Mengen verteilen, Mengen gezielt zählen, Muster fortsetzen, Reihen ergänzen, Verstecke wiederfinden, Gegenstände merken, Schritte im Raum planen, Mengen ergänzen and Zahlennachbarn bestimmen. All their Aufgaben are open to her, without an upper limit; only those that need reading (the sentences in Mengen verteilen) stay out.
+- **Her own Stufen** order the Aufgaben more finely than the written ones. They begin at 0.1 (rank −4), are close together, and the easiest step holds at least nine Aufgaben. Memory keeps its Merkstufen.
+- **Gentle rating.** Every Rätsel starts at its easiest Aufgaben, also when she does well in other Rätsel of the same Lernpfad. Her rounds aim at P ≈ 0.9, 0.8, 0.8, 0.8, 0.7, and an Aufgabe below 0.6 waits until she is ready. A guessed Aufgabe returns only while it is above that limit.
+- **Repeats.** Her Aufgaben of the last four rounds of a Rätsel are avoided, the latest ones most.
+- Five Aufgaben per letter and the Lernstand work as for the older child.
 - No Aufgabe changes, so reviews and the release list stay as they are.
 
 The [puzzle catalogue](../docs/PUZZLE-CATALOGUE.md) shows each Rätsel's range, and every Rätsel page lists the level of each Aufgabe.
