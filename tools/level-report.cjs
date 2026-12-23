@@ -33,7 +33,7 @@ function observations(log,{from}={}){
   if(e.event==='iteration_presented'&&!e.resumed)g.fromStart=true;
   if(e.event==='puzzle_action'&&e.action==='blocked_step')g.blocked++;
   // Logs before Entwicklung 1.0.5 recorded a step into a rock as a wrong answer; it is a blocked step.
-  if(e.event==='puzzle_attempt'&&e.correct===false&&e.feedback==='Hier ist kein freier Weg.'){g.blocked++;continue;}
+  if(e.event==='puzzle_attempt'&&e.correct===false&&e.feedback==='Hier ist kein freier Weg.'&&!Array.isArray(e.selected?.plan)){g.blocked++;continue;}
   if(e.event==='puzzle_attempt'){g.attempts++;if(e.correct===false)g.wrong++;if(e.correct){g.solved=true;g.activeMs+=Number(e.activeMs)||0;}}
   if(e.event==='iteration_interrupted'){g.interrupted=true;g.activeMs+=Number(e.activeMs)||0;}
  }

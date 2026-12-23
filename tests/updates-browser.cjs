@@ -18,6 +18,8 @@ const server=http.createServer((req,res)=>{
  if(!full.startsWith(sourceRoot+path.sep)||!fs.existsSync(full)||!fs.statSync(full).isFile()){res.writeHead(404);res.end();return;}
  let data=fs.readFileSync(full);
  if(file==='js/core/util.js')data=data.toString().replace(/FK.VERSION = '[^']+'/,"FK.VERSION = '"+version+"'");
+ // The version is changed on the way out, so the worker's hash of that file follows it.
+ if(file==='sw.js'&&version!==legacyVersion){const util=fs.readFileSync(path.join(root,'js/core/util.js'),'utf8').replace(/FK.VERSION = '[^']+'/,"FK.VERSION = '"+version+"'");data=data.toString().replace(/('\.\/js\/core\/util\.js':)'[^']+'/,"$1'"+require('node:crypto').createHash('sha256').update(util).digest('hex').slice(0,16)+"'");}
  if(file==='sw.js'&&version!==legacyVersion)data=data.toString().replace(/farbtupf-v[^']+/, 'farbtupf-v'+version+'-update-test').replace('const ASSETS = [','const ASSETS = ['+(broken?"'./missing-update-fixture.png',":''));
  if(file==='sw.js'&&staleBareWorker&&!requestURL.searchParams.has('repair'))data=legacySW;
  res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});res.end(data);

@@ -3,7 +3,7 @@ const SCOPE=self.registration.scope;
 // The development copy lives inside the children's site (…/dev/). Each copy keeps its own cache, and the children's
 // worker leaves everything under dev/ alone: it neither answers those requests nor removes their cached files.
 const NESTED=new URL('dev/',SCOPE).href,DEV=/\/dev\/$/.test(new URL(SCOPE).pathname);
-const CACHE = 'farbtupf-v10.2-d10.2.28-waldpost'+(DEV?'-dev':'');
+const CACHE = 'farbtupf-v10.2-d10.2.29-waldpost'+(DEV?'-dev':'');
 const own=url=>url.startsWith(SCOPE)&&(DEV||!url.startsWith(NESTED));
 const INDEX=new URL('index.html',SCOPE).href;
 const ACTIVE_MARKER=new URL('.farbtupf-active-cache',SCOPE).href;
@@ -348,7 +348,7 @@ const HASHES = {
   './js/friends/content.js':'518ed08ce681e7e5',
   './js/friends/library.js':'1aa89c5db7d2f810',
   './js/friends/state.js':'ed54af09b40a52a8',
-  './js/friends/play-log.js':'de2bc729843820b9',
+  './js/friends/play-log.js':'5223994b971861ed',
   './js/friends/world.js':'8ef8a02d482f7a9f',
   './js/friends/painted.js':'08803cab659d6b1c',
   './js/friends/perf.js':'a1e49591c659f1c9',
@@ -441,7 +441,7 @@ const HASHES = {
   './assets/waldatelier/discovery.webp':'41b72e4e03b70976',
   './assets/waldatelier/people.webp':'f718a68c558c538d',
   './assets/waldatelier/alphabet.webp':'0d6613bbf5c54cbc',
-  './js/core/util.js':'26617a8f81ae009b',
+  './js/core/util.js':'dc040fd63e001ce7',
   './js/core/store.js':'3b34e0a8b53de9e6',
   './js/core/sound.js':'9285b43ed456a155',
   './js/learn/glyphs.js':'ab725f1136abe9b5',
@@ -491,20 +491,32 @@ async function prepareCache(){
   await Promise.all(all.filter(e=>e.name!==active&&e.name!==CACHE).map(e=>removeAppCache(e.name)));
   return active;
 }
-async function sameContent(response,hash){
+// Publishing puts this line in front of js/core/channel.js in the development copy (.github/workflows/pages.yml).
+const DEV_LINE='window.WALDPOST_DEV_SITE = true;\n';
+async function sameContent(response,path){
+  const hash=HASHES[path];
   if(!response||!hash)return false;
-  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',await response.arrayBuffer()));
+  let content=await response.arrayBuffer();
+  if(DEV&&path==='./js/core/channel.js'){
+    const text=new TextDecoder().decode(content);
+    if(text.startsWith(DEV_LINE))content=new TextEncoder().encode(text.slice(DEV_LINE.length));
+  }
+  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',content));
   return Array.from(digest.subarray(0,8),b=>b.toString(16).padStart(2,'0')).join('')===hash;
 }
 // A weak connection may lose single files: each gets three tries, and one that hangs is given up after a minute.
-async function download(url){
+// Shortly after a release the web server may still hand out an older copy of a file. One that does not belong to this
+// release is asked for again under an address no cache knows, and never stored: rather no update than a mixed one.
+async function download(path,url){
   for(let attempt=1;;attempt++){
     const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),60000);
     try{
-      const response=await fetch(new Request(url,{cache:'reload',signal:stop.signal}));
+      const response=await fetch(new Request(attempt===1?url:url+'?v='+HASHES[path]+'-'+attempt,{cache:'reload',signal:stop.signal}));
       if(!response.ok)throw Object.assign(new TypeError(response.status+' '+url),{final:response.status===404});
       const body=await response.blob();
-      return new Response(body,{headers:{'Content-Type':response.headers.get('Content-Type')||body.type}});
+      const file=new Response(body,{headers:{'Content-Type':response.headers.get('Content-Type')||body.type}});
+      if(!await sameContent(file.clone(),path))throw new TypeError('Not from this release: '+url);
+      return file;
     }catch(error){
       if(error.final||attempt===3)throw error;
       await new Promise(resolve=>setTimeout(resolve,attempt*1500));
@@ -516,10 +528,10 @@ async function download(url){
 async function fill(active){
   const cache=await caches.open(CACHE),before=active&&active!==CACHE?await caches.open(active):null;
   const store=async path=>{
-    const url=new URL(path,SCOPE).href,hash=HASHES[path];
-    if(await sameContent(await cache.match(url,{ignoreVary:true}),hash))return;
+    const url=new URL(path,SCOPE).href;
+    if(await sameContent(await cache.match(url,{ignoreVary:true}),path))return;
     const kept=await before?.match(url,{ignoreVary:true});
-    await cache.put(url,await sameContent(kept?.clone(),hash)?kept:await download(url));
+    await cache.put(url,await sameContent(kept?.clone(),path)?kept:await download(path,url));
   };
   const queue=ASSETS.filter(path=>path!=='./index.html');let failure;
   await Promise.all(Array.from({length:6},async()=>{
