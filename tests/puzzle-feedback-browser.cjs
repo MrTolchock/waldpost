@@ -1,4 +1,5 @@
 /* The latest editorial requests, using the real puzzle DOM and native pointer input. */
+const {gate:passGate}=require('./parents-support.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'/opt/codex/cua_node/lib/node_modules/playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const {installRemote}=require('./review-repository-support.cjs');
@@ -6,7 +7,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',out=process.en
 (async()=>{const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});try{
  const context=await browser.newContext({viewport:{width:1080,height:810},hasTouch:true,reducedMotion:'reduce',serviceWorkers:'block'}),page=await context.newPage(),errors=[];
  await installRemote(context);await context.route('**/js/friends/game.js',r=>r.fulfill({contentType:'application/javascript',body:'// Isolated review fixture.'}));page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(60000);
- await page.goto(base+'/?screen=puzzle-review');await page.locator('.gate-task').waitFor();const [a,b]=(await page.locator('.gate-task').textContent()).match(/\d+/g).map(Number);await page.getByLabel('Deine Antwort',{exact:true}).fill(String(a*b));await page.locator('.gate-submit').click();await page.waitForFunction(()=>FK.current()==='puzzle-review');
+ await page.goto(base+'/?screen=puzzle-review');await passGate(page);await page.waitForFunction(()=>FK.current()==='puzzle-review');
  const active=()=>page.locator('.screen:not([hidden])'),preview=async(id,it)=>{await page.evaluate(({id,it})=>FK.puzzleReview.preview(id,it),{id,it});await active().locator('.puzzle-scene').waitFor();};
  const touch=await context.newCDPSession(page);
  async function drag(source,target,mode='mouse',cancel=false){

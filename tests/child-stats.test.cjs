@@ -1,0 +1,47 @@
+'use strict';
+// The numbers of the Lernstand (js/friends/child-stats.js), from invented play logs.
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const S=require('../js/friends/child-stats.js'),{environment}=require('../tools/puzzle-environment.cjs');
+const DAY=864e5,NOW=new Date(2026,11,23,18).getTime();
+// results: '1' solved at the first try, '0' after one wrong answer.
+function rounds(id,results,{seconds=10,at=NOW-DAY,run=id+at,keys=i=>id+'/t'+i+'@r'}={}){
+ const out=[];[...results].forEach((ok,i)=>{const e={puzzleId:id,runId:run+'-'+Math.floor(i/5),taskKey:keys(i),timestamp:at+i*60000};
+  out.push({...e,event:'iteration_presented'});if(ok==='0')out.push({...e,event:'puzzle_attempt',correct:false,selected:7,activeMs:3000});
+  out.push({...e,event:'puzzle_attempt',correct:true,selected:8,activeMs:seconds*1000,timestamp:e.timestamp+1});});return out;
+}
+const numbers=events=>S.measure(S.aufgaben(events));
+test('hard means fewer than six in ten at the first try, from eight Aufgaben on, over the last ten',()=>{
+ assert.equal(numbers(rounds('a','0101010101')).a.hard,true);assert.equal(numbers(rounds('a','0101010111')).a.hard,false,'six in ten is not hard');
+ assert.equal(numbers(rounds('a','0000000')).a.hard,false,'seven Aufgaben say too little');assert.equal(numbers(rounds('a','00000000')).a.hard,true);
+ const better=numbers([...rounds('a','0000000000',{at:NOW-5*DAY}),...rounds('a','1111111111')]).a;assert.equal(better.hard,false,'only the last ten count');assert.equal(better.count,20);assert.deepEqual(better.last,Array(10).fill(true));
+});
+test('long means more than 1.8 times her usual time, once three Rätsel have a time',()=>{
+ const all=[...rounds('a','11111',{seconds:10}),...rounds('b','11111',{seconds:12}),...rounds('c','11111',{seconds:40})],n=numbers(all);
+ assert.deepEqual([n.a.long,n.b.long,n.c.long],[false,false,true]);assert.equal(n.c.ms,40000);
+ assert.equal(numbers(all.filter(e=>e.puzzleId!=='b')).c.long,false);assert.equal(numbers(rounds('a','1111')).a.ms,null,'four Aufgaben give no time');
+});
+test('only what was seen from the start and played by a child counts; an interruption adds its time',()=>{
+ const base={puzzleId:'a',runId:'r',taskKey:'a/1@r',timestamp:NOW};
+ assert.deepEqual(S.aufgaben([{...base,event:'iteration_presented',resumed:true},{...base,event:'puzzle_attempt',correct:true,activeMs:1}]),[]);
+ assert.deepEqual(S.aufgaben(rounds('a','1').map(e=>({...e,development:true}))),[]);
+ const [t]=S.aufgaben([{...base,event:'iteration_presented'},{...base,event:'puzzle_attempt',correct:false,selected:3,activeMs:900},{...base,event:'iteration_interrupted',activeMs:2000},{...base,event:'iteration_presented',resumed:true},{...base,event:'puzzle_attempt',correct:true,activeMs:5000},{...base,event:'puzzle_attempt',correct:false,selected:9,activeMs:1}]);
+ assert.equal(t.first,false);assert.deepEqual(t.answers,[3]);assert.equal(t.ms,7000);
+});
+test('the week has seven days up to today, with minutes, letters and finished rounds',()=>{
+ const w=S.week([{event:'puzzle_visit_ended',visitActiveMs:180000,timestamp:NOW-1000},{event:'puzzle_visit_ended',visitActiveMs:600000,timestamp:NOW-6*DAY},{event:'puzzle_visit_ended',visitActiveMs:600000,timestamp:NOW-8*DAY},{event:'mail_puzzle_completed',timestamp:NOW-DAY},{event:'letter_session_finished',timestamp:NOW-DAY},{event:'letter_session_finished',timestamp:NOW,development:true}],NOW);
+ assert.deepEqual(w.days.map(d=>d.minutes),[10,0,0,0,0,0,3]);assert.deepEqual([w.minutes,w.letters,w.rounds],[13,1,1]);assert.equal(new Date(w.days[6].start).getDate(),23);
+});
+test('a new Kann-Satz is the highest step reached this week, after a first round, and not one reached before',()=>{
+ const {FK}=environment({review:false}),L=FK.puzzleLevels,C=FK.puzzleCatalogue,items=C.iterations('add'),of=level=>items.filter(it=>L.level('add',it)===level);
+ const reached=events=>{const engine=FK.puzzleRating.create(null,{rank:(id,it)=>L.step(L.level(id,it)).rank,subject:L.path});
+  return S.reached(S.aufgaben(events),NOW-6*DAY,{engine,items:id=>C.iterations(id),item:(id,key)=>items.find(it=>it.id===key.split('@')[0]),level:L.level,rank:l=>L.step(l).rank,where:(id,r,played)=>FK.lernweg.where(id,r,played,L)}).map(f=>f.step.text);};
+ const easy=rounds('add','1'.repeat(10),{at:NOW-20*DAY,keys:i=>of('1.1')[i%of('1.1').length].id+'@r'}),next=rounds('add','1'.repeat(20),{at:NOW-DAY,keys:i=>of('1.2')[i].id+'@r'});
+ assert.deepEqual(reached(easy),[],'reached long ago');assert.deepEqual(reached([...easy,...next]),['Plus bis 10']);
+ assert.deepEqual(reached(easy.map(e=>({...e,timestamp:e.timestamp+19*DAY})).slice(0,8)),[],'four answers are no step yet');
+});
+test('every kind of Aufgabe is described in words, without ids or undefined',()=>{
+ const {FK}=environment({review:false}),seen=new Set();
+ for(const g of FK.friendsLibrary.catalogue())for(const it of FK.puzzleCatalogue.iterations(g.id)){const text=S.describe(it.question,()=>'Bild');seen.add(it.question.kind);assert.ok(text&&!/undefined|null|NaN|\[object/.test(text)&&text!==it.question.prompt,it.id+': '+text);}
+ assert.ok(seen.size>=18,[...seen].join());
+ assert.equal(S.describe({kind:'subtract',a:14,b:3}),'14 − 3');assert.equal(S.chosen({kind:'subtract'},[12,10,12]),'zuerst 12, dann 10');assert.equal(S.chosen({kind:'compare'},['left']),'zuerst links');assert.equal(S.chosen({kind:'picnic'},[{plates:[1,2]}]),'');
+});

@@ -1,4 +1,5 @@
 /* Settings is the shared adult menu frame; all review APIs are disposable fixtures. */
+const {gate:passGate}=require('./parents-support.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'/opt/codex/cua_node/lib/node_modules/playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const {installRemote,seedFromPage}=require('./review-repository-support.cjs');
@@ -8,16 +9,21 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
  try{for(const width of [390,1080]){
   const context=await browser.newContext({viewport:{width,height:width===390?844:810},hasTouch:true,reducedMotion:'reduce',serviceWorkers:'block'}),server=await installRemote(context),page=await context.newPage(),errors=[];
   await context.route('**/js/friends/game.js',r=>r.fulfill({contentType:'application/javascript',body:'// Adult menu fixture.'}));page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(60000);
-  await page.goto(base+'/?screen=puzzle-review');const [a,b]=(await page.locator('.gate-task').innerText()).match(/\d+/g).map(Number);await page.getByLabel('Deine Antwort',{exact:true}).fill(String(a*b));await page.locator('.gate-submit').click();await page.waitForFunction(()=>FK.reviewRepository.state.phase==='saved');
+  await page.goto(base+'/?screen=puzzle-review');await passGate(page);await page.waitForFunction(()=>FK.reviewRepository.state.phase==='saved');
   await seedFromPage(page,server,['friends-bird','add']);
   const ledger=server.ledger,key='puzzle:add',revision=await page.evaluate(()=>FK.puzzleCatalogue.puzzleRevision('add'));ledger.entries[key+'@'+revision].note='Bereits erfasst.';server.ledger=ledger;await page.evaluate(()=>FK.reviewRepository.refresh());
   const frame=()=>page.locator('.screen:not([hidden]) .ff-settings-body').evaluate(el=>{const s=getComputedStyle(el);return Object.fromEntries(['fontFamily','fontSize','lineHeight','color','backgroundColor','borderRadius','boxShadow','outlineStyle','outlineOffset','padding'].map(k=>[k,s[k]]));});
   const font=locator=>locator.evaluate(el=>{const s=getComputedStyle(el);return [s.fontFamily,s.fontSize,s.fontWeight,s.color];});
-  await page.evaluate(()=>FK.go('settings'));const settings=await frame(),heading=await font(page.locator('.setting-head h2').first());
-  assert.ok(parseFloat(settings.borderRadius)>=26);assert.equal(settings.fontSize,'16px');assert.equal(await page.locator('.ff-developer-panel,input[aria-label="Entwicklermodus"]').count(),0,'the development copy opens from «Wer spielt?», not from Settings');assert.equal(await page.locator('.ff-player-settings').getByRole('button',{name:'Spieler wechseln',exact:true}).count(),1);assert.match(await page.locator('.ff-data-settings').innerText(),/45 Tage/);
-  const names=await page.locator('.ff-player-name').evaluateAll(els=>els.map(el=>el.getBoundingClientRect().height));assert.equal(names.length,2,'a name field for each child');assert.ok(names.every(n=>n>=48),'the name field is easy to tap');
-  await page.screenshot({path:shots+'/settings-'+width+'.png'});
-  await page.locator('.ff-data-settings').scrollIntoViewIfNeeded();await page.screenshot({path:shots+'/settings-protocol-'+width+'.png'});
+  await page.evaluate(()=>FK.puzzleReview.openGallery());const settings=await frame(),heading=await font(page.locator('.gallery-puzzle>b').first());
+  assert.ok(parseFloat(settings.borderRadius)>=26);assert.equal(settings.fontSize,'16px');
+  // The parents' area: four parts, everything easy to tap, nothing wider than the screen.
+  await page.evaluate(()=>FK.go('settings',{tab:'runde'}));assert.deepEqual(await page.locator('.pa-rail [data-tab]').evaluateAll(n=>n.map(b=>b.getAttribute('aria-label'))),['Neue Runde','Lernstand','Rätsel','App']);
+  for(const tab of ['runde','stand','app','raetsel']){
+   await page.locator('.pa-rail [data-tab='+tab+']').click();assert.equal(await page.locator('.pa-main').evaluate(e=>e.scrollWidth>e.clientWidth+1),false,tab+' fits');
+   const low=await page.locator('.pa-screen').evaluate(r=>[...r.querySelectorAll('button,input:not([type=checkbox])')].filter(b=>b.getClientRects().length&&b.getBoundingClientRect().height<44).map(b=>b.textContent||b.className));assert.deepEqual(low,[],tab+' is easy to tap');
+   if(tab==='app'){assert.equal(await page.locator('.ff-player-name').count(),2,'a name field for each child');assert.match(await page.locator('.pa-main').innerText(),/45 Tage/);}
+   await page.screenshot({path:shots+'/parents-'+tab+'-'+width+'.png'});
+  }
   await page.getByRole('button',{name:"Rätsel-Galerie",exact:true}).click();assert.deepEqual(await frame(),settings);
   assert.equal(await page.locator('.gallery-puzzle').count(),2);for(const card of await page.locator('.gallery-puzzle').all())assert.equal((await card.innerText()).trim(),await card.locator('b').innerText(),'only the puzzle name remains on each card');
   const fish=page.getByRole('button',{name:'Fisch (1)',exact:true});assert.equal(await fish.count(),1);assert.equal(await fish.isDisabled(),false);assert.equal(await fish.locator('.forest-portrait').count(),1);assert.deepEqual(await font(page.locator('.gallery-puzzle>b').first()),heading);

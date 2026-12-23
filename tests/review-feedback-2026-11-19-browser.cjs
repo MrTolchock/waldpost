@@ -1,10 +1,11 @@
 /* The owner's November 19 review, through real controls with disposable review storage. */
+const {gate:passGate}=require('./parents-support.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'/opt/codex/cua_node/lib/node_modules/playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
 const {installRemote}=require('./review-repository-support.cjs');
 const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',out=process.env.FARBTUPF_SHOTS||'/tmp/waldpost-review-2026-11-19';fs.mkdirSync(out,{recursive:true});
 (async()=>{const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']});try{
  const context=await browser.newContext({viewport:{width:1024,height:700},hasTouch:true,reducedMotion:'reduce',serviceWorkers:'block'});await installRemote(context);await context.route('**/js/friends/game.js',r=>r.fulfill({contentType:'application/javascript',body:'// Isolated editorial fixture.'}));const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto(base+'/?screen=puzzle-review');await page.locator('.gate-task').waitFor();const [a,b]=(await page.locator('.gate-task').textContent()).match(/\d+/g).map(Number);await page.getByLabel('Deine Antwort',{exact:true}).fill(String(a*b));await page.locator('.gate-submit').click();await page.waitForFunction(()=>FK.current()==='puzzle-review');await page.evaluate(()=>document.fonts.ready);
+ await page.goto(base+'/?screen=puzzle-review');await passGate(page);await page.waitForFunction(()=>FK.current()==='puzzle-review');await page.evaluate(()=>document.fonts.ready);
  const active=()=>page.locator('.screen:not([hidden])'),preview=async(id,it)=>{await page.evaluate(({id,it})=>FK.puzzleReview.preview(id,it),{id,it});await active().locator('.puzzle-scene').waitFor();};
  assert.equal(await page.getByRole('heading',{name:'Rätsel-Prüfung',exact:true}).count(),1);assert.equal(await page.locator('.review-puzzle').count(),19);for(const id of ['nature','pattern'])assert.equal(await page.locator('[data-puzzle="'+id+'"]').count(),0);assert.doesNotMatch(await active().innerText(),/\b(Puzzles?|Iterationen?)\b/);
  // The review numbers each Aufgabe by its place in the whole Rätsel (since 9.4.45 the 78 Aufgaben of «Lesen und verstehen»).

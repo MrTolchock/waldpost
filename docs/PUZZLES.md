@@ -4,7 +4,7 @@ Waldpost enthält **16 Rätsel mit 627 Aufgaben**. Jedes Rätsel hat mindestens 
 
 Eine Runde enthält fünf verschiedene Aufgaben, bevorzugt solche, die zuletzt nicht gespielt wurden. Fragen, Antwortreihenfolge und begonnene Arbeit bleiben beim Wiederöffnen erhalten. Eine richtige Antwort bleibt 900 ms sichtbar, dann geht es automatisch weiter. Nach fünf Aufgaben folgt die gemeinsame Feier. Falsche Antworten können korrigiert werden; es gibt keine Zeitbegrenzung. Die gemeinsame [Gestaltung und Bedienung](../design/PUZZLE-BLUEPRINT.md) gilt für alle Rätsel.
 
-Kinder starten Rätsel nur beim Freund auf ihrem aktuellen Brief. Die Erwachsenen wählen die Anzahl Briefe in den Einstellungen. Danach geht der Fuchs nach Hause schlafen. Die [Rätsel-Galerie und Rätsel-Prüfung](PUZZLE-REVIEW.md) sind Erwachsenen vorbehalten und verändern weder Briefreise noch begonnenen Spielstand. Nur auf GitHub bestätigte Freigaben machen ein Rätsel für Kinder spielbar.
+Kinder starten Rätsel nur beim Freund auf ihrem aktuellen Brief. Die Erwachsenen wählen die Anzahl Briefe im Elternbereich. Danach geht der Fuchs nach Hause schlafen. Die [Rätsel-Galerie und Rätsel-Prüfung](PUZZLE-REVIEW.md) sind Erwachsenen vorbehalten und verändern weder Briefreise noch begonnenen Spielstand. Nur auf GitHub bestätigte Freigaben machen ein Rätsel für Kinder spielbar.
 
 Die Prüfung enthält alle noch offenen Aufgaben. Ihre Nummer zeigt die Position im gesamten Rätsel: Bei «Lesen und verstehen» steht zum Beispiel «25 / 223», auch wenn nur noch 50 Aufgaben zu prüfen sind. Bereits geprüfte Aufgaben können gezielt nochmals geöffnet werden. Die Fortschrittsblätter zeigen den Fortschritt durch die offene Prüfrunde.
 

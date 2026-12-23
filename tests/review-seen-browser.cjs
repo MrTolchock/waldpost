@@ -1,11 +1,12 @@
 /* Reviewing a task approves it even if its "seen" mark was lost after it appeared (e.g. another tab replaced the
    local record); before, that showed "Prüfung nicht gespeichert – Bitte diese Iteration zuerst im Spiel ansehen".
    Also: the dialog's text buttons are as wide as their labels (they overlapped). */
+const {gate:passGate}=require('./parents-support.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');const assert=require('node:assert/strict');const BASE=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});const page=await (await b.newContext({viewport:{width:1080,height:810},deviceScaleFactor:2,hasTouch:true,reducedMotion:'reduce'})).newPage();page.on('pageerror',e=>console.log('pageerror',e.message));
 await page.goto(BASE+'/?software=1&dev=1');await page.waitForFunction(()=>window.FK?.friends&&FK.current()==='friends',null,{timeout:120000});
-const gate=async()=>{const n=(await page.locator('.gate-task').innerText()).match(/\d+/g).map(Number);await page.locator('.gate-input').fill(String(n[0]*n[1]));await page.getByRole('button',{name:'Öffnen',exact:true}).click();};
-await page.getByRole('button',{name:'Einstellungen für Erwachsene',exact:true}).first().click();await gate();await page.waitForFunction(()=>FK.current()==='settings');
+const gate=async()=>{await passGate(page);};
+await page.getByRole('button',{name:'Für Eltern',exact:true}).first().click();await gate();await page.waitForFunction(()=>FK.current()==='settings');await page.locator('[data-tab=raetsel]').click();
 await page.getByRole('button',{name:"Rätsel-Prüfung",exact:true}).click();await page.waitForFunction(()=>FK.current()==='puzzle-review');
 await page.evaluate(()=>FK.puzzleReview.start('count'));await page.waitForTimeout(600);
 const it=await page.evaluate(()=>document.querySelector('.screen:not([hidden])').dataset.reviewIteration);

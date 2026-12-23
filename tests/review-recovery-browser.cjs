@@ -1,4 +1,5 @@
 /* Verified historical approvals restore without migrating records or writing to GitHub. */
+const {gate:passGate}=require('./parents-support.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'/opt/codex/cua_node/lib/node_modules/playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const {setup}=require('../tools/puzzle-catalogue.cjs'),{environment}=require('../tools/puzzle-environment.cjs');
@@ -34,7 +35,7 @@ const initialReady=expected?expected.filter(r=>r.ready).map(r=>r.id):syntheticRe
    await installRemote(context,server);await context.route('**/js/friends/game.js',r=>r.fulfill({contentType:'application/javascript',body:'// Review storage fixture.'}));
    const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(60000);
    await page.goto((process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000')+'/?screen=puzzle-review');
-   const [a,b]=(await page.locator('.gate-task').innerText()).match(/\d+/g).map(Number);await page.getByLabel('Deine Antwort',{exact:true}).fill(String(a*b));await page.locator('.gate-submit').click();
+   await passGate(page);
    await page.waitForFunction(()=>FK.current()==='puzzle-review'&&FK.reviewRepository.state.phase==='saved');return {context,page};
   }
   const state=page=>page.evaluate(()=>FK.friendsLibrary.catalogue().map(g=>({id:g.id,ready:FK.puzzleReview.ready(g.id),...FK.puzzleReview.progress(g.id),puzzle:FK.puzzleReview.status(g.id).status,stale:FK.puzzleReview.status(g.id).stale,feedback:FK.puzzleReview.feedback(g.id).length})));

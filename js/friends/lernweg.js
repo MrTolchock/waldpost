@@ -1,7 +1,7 @@
 /* Lernweg (owner, 21 Dec 2026, option C): instead of «Stufe 1.3», adults see what the child can do. Every Waldpost-Stufe
    of a Rätsel has a short Kann-Satz; the Rätsel's Lehrplan 21 reference (puzzle catalogue) and the usual school time
    (the Stufe's label) stay as small notes. The Stufen remain the starting values of the rating system inside the game.
-   Shown in the parent settings («Lernstand») only; the child never sees levels. */
+   Shown in the parents' area («Lernstand») only; the child never sees levels. */
 (function () {
   'use strict';
   const FK=window.FK;
@@ -26,15 +26,16 @@
     treasure:{M1:'Vier Dinge merken'},
     hide:{M1:'Drei Verstecke merken',M2:'Vier Verstecke merken',M3:'Fünf Verstecke merken'}
   };
-  const K=()=>FK.player?.young?.()&&FK.kindergarten||null,L=()=>K()||FK.puzzleLevels;
+  const K=()=>FK.player?.young?.()&&FK.kindergarten||null;
   /* What she can do in one Rätsel: the highest step she solves three times in four, the next step, and whether the
      Rätsel has nothing harder left. rating: her rating there (js/friends/puzzle-rating.js). played: the Stufen of which
-     she has answered at least one Aufgabe; a step she has never met is «next», however high her rating. */
-  function where(id,rating,played=null){
-    const steps={...STEPS[id],...K()?.STEPS[id]};if(!STEPS[id]||!L()?.has(id))return null;
-    const levels=L().distribution(id).map(([l])=>l).filter(l=>steps[l]),at=rating-Math.log(3);
-    let k=-1;levels.forEach((l,i)=>{if(L().step(l).rank<=at+0.25&&(!played||played.has(l)))k=i;});
-    const step=l=>l?{level:l,text:steps[l],time:l.startsWith('M')?'':L().step(l).label}:null;
+     she has answered at least one Aufgabe; a step she has never met is «next», however high her rating.
+     L: the Stufen of one child (FK.kindergarten or FK.puzzleLevels); by default of whoever plays. */
+  function where(id,rating,played=null,L=K()||FK.puzzleLevels){
+    const steps={...STEPS[id],...L?.STEPS?.[id]};if(!STEPS[id]||!L?.has(id))return null;
+    const levels=L.distribution(id).map(([l])=>l).filter(l=>steps[l]),at=rating-Math.log(3);
+    let k=-1;levels.forEach((l,i)=>{if(L.step(l).rank<=at+0.25&&(!played||played.has(l)))k=i;});
+    const step=l=>l?{level:l,text:steps[l],time:l.startsWith('M')?'':L.step(l).label}:null;
     return {can:step(levels[k]),next:step(levels[k+1]),reference:FK.puzzleCatalogue?.puzzle(id)?.reference||''};
   }
   FK.lernweg={STEPS,where,step:(id,level)=>STEPS[id]?.[level]||null};

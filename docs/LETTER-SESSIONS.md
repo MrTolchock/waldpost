@@ -1,10 +1,10 @@
 # Letter-limited play sessions
 
-Open **Einstellungen → Briefe pro Spielrunde** through the adult gate ([one calculation lasts a minute](CHANNELS.md#wer-spielt)). Choose **1–10 letters** with the slider (default 3; a journey saved earlier with more letters keeps its limit until it is changed). One letter is one puzzle containing five iterations. There is no clock, countdown or time limit.
+Open the [parents' area](CHANNELS.md#the-parents-area) with the lock: **Neue Runde** comes first. Choose the child at the top, **1–10 letters**, and **Runde starten** (at first 3; afterwards the last number is selected). One letter is one puzzle containing five iterations. There is no clock, countdown or time limit.
 
-Before the first letter is opened, changing the number updates that new journey. Once a journey has started, its limit stays fixed; a changed selection is saved for the next one. **Neue Briefreise starten** is the parent-only way to begin a fresh journey, including after game over. It starts in the den with an arriving letter. Existing drawing records, puzzle reviews and interrupted puzzle work remain saved.
+Choosing a number changes nothing yet; only the start does. An unfinished round is named with its progress, and the button then says **Neu beginnen**. This is the only way to a new round, also after game over. It starts in the den with an arriving letter and locks the parents' area again. A round for the other child reloads the page into that child's game. Existing drawing records, puzzle reviews and interrupted puzzle work remain saved.
 
-The world toolbar shows completed letters as **0/3**, **1/3**, etc., using the current journey’s fixed limit. This is a status, not a letter button. The map button is for the forest only: the den never shows it, for the child, a guest or the development copy. In the forest the status sits immediately left of the map and shares the round frame, size and shadow of map/settings; longer counts such as 10/10 fit inside the same circle. Open arriving letters at the den/courier; letters have no voice playback control. The map shows the fox’s location with one steady dot, drawn above every pin so it is never hidden.
+The world toolbar shows completed letters as **0/3**, **1/3**, etc., using the current journey’s fixed limit. This is a status, not a letter button. The map button is for the forest only: the den never shows it, for the child, a guest or the development copy. In the forest the status sits immediately left of the map and shares the round frame, size and shadow of the map and the lock; longer counts such as 10/10 fit inside the same circle. Open arriving letters at the den/courier; letters have no voice playback control. The map shows the fox’s location with one steady dot, drawn above every pin so it is never hidden.
 
 The child loop is:
 
@@ -14,7 +14,7 @@ The child loop is:
 4. If letters remain, walk a long distance (28–34 m, usually ahead in view; a routed approach 26–38 m where the way bends) to the waiting courier for the next invitation and walk to its friend.
 5. After the final puzzle, the guide points to the den. No more letters or puzzles are available. Walk home; Fuchs lies down to sleep and the game ends.
 
-The sleeping end screen offers only adult settings. Escape, back navigation, refresh and offline reopening cannot grant another letter or restart the game. A parent must start the next journey. Every launch begins inside the den; reopening an unfinished journey retains its existing invitation and remaining allowance.
+The sleeping end screen offers **Wer spielt?** for the other child and, behind the code, **Neue Runde**. Escape, back navigation, refresh and offline reopening cannot grant another letter or restart the game. A parent must start the next journey. Every launch begins inside the den; reopening an unfinished journey retains its existing invitation and remaining allowance.
 
 **Rätsel-Prüfung** in Settings opens the adult catalogue/review workbench; **Rätsel-Galerie** next to it shows only signed-off puzzles, filtered by friend, and plays a round of five tasks that changes no game state or letter. It lists all 16 Rätsel and 627 Aufgaben, and supports real previews and individual sign-off. These previews do not spend letters or alter the child's journey. There is no Waldspiele shortcut in the child toolbar or den. The painting table and picture pile stay in the den background. Drawing/saved-picture icons and routes are removed; older local drawing data is retained.
 
