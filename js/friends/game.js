@@ -89,15 +89,18 @@ function go(next,restore=false){
   if(state.mail().phase==='finished'){showSessionEnd();return;}
   say(next==='den'?'Dein Zuhause. Schau, ob ein Brief für dich da ist.':state.mail().phase==='to-mailman'?'Der Briefträger ist ganz in deiner Nähe. Folge dem Pfeil.':'Folge dem Pfeil zum Freund auf deinem Brief. Tippe auf den Boden, um zu gehen.');
 }
+// Whoever plays sees the own leaf and gets back to «Wer spielt?» with it; the lock leads to the parents' area.
+function playerButton(){const P=FK.player,who=P.who();return h('button',{type:'button',class:'ff-button ff-player-button','aria-label':'Wer spielt?',title:'Wer spielt?',onclick:()=>{audio?.unlock();FK.go('players');}},FK.playerPicture(who),h('span',{class:'ff-player-label',text:P.label(who)}));}
+function lockButton(label=''){return h('button',{type:'button',class:'ff-button ff-lock-button'+(label?' has-label':''),'aria-label':label||'Für Eltern',title:label||'Für Eltern',onclick:()=>{audio?.unlock();FK.ui.parentGate(()=>FK.go('settings',{tab:'runde'}));}},FK.icons.element('lock'),label?h('span',{text:label}):null);}
 function renderNav(){nav.replaceChildren();tests?.close();if(state.development||FK.playLog.development())nav.append(h('div',{class:'ff-dev-bar'},h('strong',{class:'ff-dev',text:'ENTWICKLUNG '+FK.DEV_VERSION+(FK.player?.young?.()?' · KINDERGARTEN':'')}),tests&&!['sleeping','finished'].includes(state.mail().phase)?tests.button:null));else if(FK.player?.guest())nav.append(h('strong',{class:'ff-dev ff-guest',text:'GAST'}));
   if(!['sleeping','finished'].includes(state.mail().phase)){
     const {completed,limit}=state.mail().session;
     letterStatus=h('span',{class:'ff-letter-status',role:'status','aria-live':'polite',text:completed+'/'+limit,'data-compact':String((completed+'/'+limit).length>4),'aria-label':completed+' von '+limit+' Briefen geschafft'});
     // The map is for the forest only (owner request 6 Dec 2026): in the den, for every player, the toolbar has no map.
     const destination=area==='den'?null:button('Bildkarte','map',map);
-    nav.append(letterStatus);if(destination)nav.append(destination);
+    nav.append(playerButton(),letterStatus);if(destination)nav.append(destination);
   }
-  nav.append(button('Einstellungen für Erwachsene','gear',()=>FK.ui.parentGate(settings)));
+  nav.append(lockButton());
 }
 function renderHotspots(){if(panel)return;hotspots.replaceChildren();if(['sleeping','finished'].includes(state.mail().phase))return;
   // The den is left by opening the letter. The door appears only when Fuchs comes home in the middle of a journey
@@ -158,7 +161,7 @@ function meet(id){
   // a short close shot of the two friends, then the puzzle opens
   if(framing)return;const wait=world.frame?.(id)||0;framing=true;
   setTimeout(()=>{framing=false;if(!state.canPuzzle(id)||panel==='puzzle')return;state.record('friend_visited',{host:id,puzzleId:game.id});if(panel)close();world.pause(true);
-    // A child is playing now: the adult menus ask their calculation again (js/core/adult.js).
+    // A child is playing now: the parents' area asks for the code again (js/core/adult.js).
     if(FK.playLog.recording())FK.adult?.lock();
     FK.friendsLibrary.visit(game);},wait*1000);
 }
@@ -170,14 +173,14 @@ function sequence(item,finish=false){
 }
 function showSessionEnd(){
   open('session-end');overlay.classList.remove('ff-animation-overlay');overlay.classList.add('ff-session-end-overlay');
-  const count=state.mail().session.completed;
-  overlay.append(h('section',{class:'ff-card ff-session-end',role:'status'},FK.friendsArt.portrait('fox-sleep'),h('h2',{text:'Gute Nacht, Fuchs!'}),h('p',{text:count+' '+(count===1?'Brief geschafft.':'Briefe geschafft.')+' Deine Briefreise ist zu Ende.'}),button('Einstellungen für Erwachsene','gear',()=>FK.ui.parentGate(settings))));
+  const count=state.mail().session.completed,P=FK.player,who=P.who();
+  overlay.append(h('section',{class:'ff-card ff-session-end',role:'status'},FK.friendsArt.portrait('fox-sleep'),h('h2',{text:'Gute Nacht, Fuchs!'}),h('p',{text:(who==='guest'?'Der Gast':P.label(who))+' hat '+count+' '+(count===1?'Brief':'Briefe')+' geschafft.'}),
+    h('div',{class:'ff-session-buttons'},h('button',{type:'button',class:'ff-button has-label',onclick:()=>FK.go('players')},FK.playerPicture(who),h('span',{text:'Wer spielt?'})),lockButton('Neue Runde'))));
 }
 function endSequence(skipped=false){
   if(finalSleep){if(state.mail().phase==='sleeping'&&!state.finishLetterSession()){saveStatus();return;}showSessionEnd();return;}
   world.skip();overlay.classList.remove('ff-animation-overlay');if(state.get().animation&&!state.finishAnimation(skipped)){saveStatus();return;}go(returnArea);
 }
-function settings(){FK.go('settings');}
 FK.screen('friends',{
   build(el){root=el;root.classList.add('ff-game');root.dataset.area=area;canvas=h('canvas',{class:'ff-world','aria-label':'Dreidimensionale Waldwelt'});hotspots=h('div',{class:'ff-hotspots'});nav=h('nav',{class:'ff-nav','aria-label':'Waldmenü'});overlay=h('div',{class:'ff-overlay',hidden:true,role:'dialog','aria-label':'Waldaktivität','aria-modal':'true'});statusBar=h('div',{class:'ff-save-status',role:'alert',hidden:true});caption=h('div',{class:'ff-caption','aria-live':'polite'});nearButton=button('Mit Freund sprechen','check',()=>act(world.near),'ff-near');nearButton.hidden=true;
     overlay.addEventListener('pointerdown',e=>{backdropTap=e.isPrimary&&e.button===0&&e.target===overlay&&['map','letter'].includes(panel)?{id:e.pointerId,x:e.clientX,y:e.clientY,panel}:null;});
@@ -192,13 +195,15 @@ FK.screen('friends',{
     root.append(canvas,doorScene,denEnvelope,hotspots,nav,nearButton,caption,fader,overlay,statusBar);
     let storage;try{storage=window.localStorage;}catch{storage={getItem(){throw new Error('storage blocked');},setItem(){throw new Error('storage blocked');},removeItem(){}};}
     state=window.FriendsState.create({storage,content:C,puzzleHosts:()=>FK.friendsLibrary.forPlayer(true).map(g=>g.host),eligible:host=>!FK.puzzleReview||FK.friendsLibrary.forPlayer().some(g=>g.host===host&&FK.puzzleReview.ready(g.id)),development:FK.DEV_SITE===true||new URLSearchParams(location.search).get('dev')==='1',namespace:FK.player?.namespace()||'',onStatus:()=>queueMicrotask(saveStatus),appVersion:()=>FK.VERSION,logContext:()=>({screen:FK.current(),viewport:{width:innerWidth,height:innerHeight},textCase:FK.text.mode()})});
+    // An adult has just started a round for this child in the parents' area.
+    const letters=FK.player?.takeStart()||0;if(letters)state.startLetterSession(letters);
     FK.friends=state;letterHeld=state.waiting();
     FK.on('settings',event=>{if(event.key==='developerMode')renderNav();});
     // Released Rätsel can change while playing (review data loads or is withdrawn): keep the open letter playable.
     // While no Rätsel is released the den has no letter; it comes through the flap as soon as the review data arrives.
-    // The parent can also switch the kindergarten child's Rätsel on or off (js/friends/kindergarten.js).
-    for(const change of ['puzzle-review-change','kindergarten-change'])FK.on(change,()=>{const held=letterHeld;state.retarget();letterHeld=state.waiting();syncMail();if(!panel){renderNav();renderHotspots();}if(held&&!letterHeld&&area==='den'&&!panel)say(letterArrived);});
-    audio=createAudio(()=>state.audioSettings(),()=>world?.soundscape);FK.friendsAudio=audio;
+    // The parents can also switch a child's Rätsel on or off (js/friends/choices.js).
+    for(const change of ['puzzle-review-change','choices-change'])FK.on(change,()=>{const held=letterHeld;state.retarget();letterHeld=state.waiting();syncMail();if(!panel){renderNav();renderHotspots();}if(held&&!letterHeld&&area==='den'&&!panel)say(letterArrived);});
+    audio=createAudio(()=>{const forest=FK.settings.get('ambience');return {...state.audioSettings(),...(forest===undefined?{}:{ambience:forest})};},()=>world?.soundscape);FK.friendsAudio=audio;
     world=createWorld(canvas,{position:()=>state.get().world,onPosition:(x,z,region)=>state.position(x,z,region),onMove:e=>state.record(e.event,e),onNear:()=>{},onAction:act,onAnimationEnd:()=>endSequence(false),onProject:items=>{positionDoor();const bar=items.some(p=>p.visible)?menuArea():null;for(const p of items){const b=hotspots.querySelector(`[data-place="${p.id}"]`);if(!b)continue;b.hidden=!p.visible;if(p.visible){b.style.left=p.x+'px';b.style.top=clearOfMenu(p.x,p.y,bar)+'px';}}}});
     if(FK.CHANNEL!=='main'&&FK.playLog.development()){tests=createTestPanel({root,go:()=>{if(area!=='forest')go('forest');},relight:syncMail});root.append(tests.list);canvas.addEventListener('pointerdown',tests.close);}
     FK.friendsView=()=>({...world.diagnostics,soundscape:world.soundscape});renderNav();renderHotspots();saveStatus();

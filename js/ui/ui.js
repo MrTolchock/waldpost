@@ -57,10 +57,10 @@
       if(saving?.then){pendingSaves.add(saving);saving.then(()=>pendingSaves.delete(saving),()=>pendingSaves.delete(saving));}
     }
     if (prev && !opts.replace && !opts.isBack) stack.push(prev);
-    // Forest, games book and settings are root entries; discard stale return screens there. Settings must be one:
+    // Forest, games book, settings and «Wer spielt?» are root entries; discard stale return screens there. Settings must be one:
     // its back button returns to the game, and the puzzle review returns to settings, so a remembered review
     // screen behind settings would send the two back and forth and the game could not be reached again.
-    if (name === 'forest-book' || name === 'forest' || name === 'friends' || name === 'settings') stack.length = 0;
+    if (name === 'forest-book' || name === 'forest' || name === 'friends' || name === 'settings' || name === 'players') stack.length = 0;
     while (stack.length && stack[stack.length - 1].name === name) stack.pop();
     const root = rootFor(name);
     // Waldbuch: the friend who set the puzzle colours its page (ribbon, tag, twig items).
@@ -125,13 +125,6 @@
   }
 
   // Header with a home/back button, a title and the star counter.
-  function settingsButton() {
-    const b=btn({ icon:'gear', cls:'btn-round btn-parents', title:'Einstellungen für Erwachsene', onClick:() => parentGate(() => FK.go('settings')) });
-    if(FK.hudArt)b.replaceChildren(FK.hudArt.element('gear'));
-    else if(FK.friendsArt)b.replaceChildren(FK.friendsArt.icon('gear'));
-    return b;
-  }
-
   function topbar(o) {
     const bar = h('header', { class: 'topbar' });
     if (o.back !== false) {
@@ -229,13 +222,13 @@
   // Dismissing an overlay consumes this pointer gesture, never the next tap.
   function eatClick(event) { FK.play?.consumeGesture(event); }
 
-  // FK.ui.modal({ title, read, body: element, actions: [{ label, icon, cls, onClick }], wide, cls, onClose })
+  // FK.ui.modal({ title (or only label, for screen readers), read, body: element, actions: [{ label, icon, cls, onClick }], wide, cls, onClose })
   // read: the title is a word the child reads (Andika). A card with a body and actions is laid out
   // side by side on low phone screens (.split), so the buttons never scroll away.
   function modal(o) {
     closeModal();
     const split = o.body && o.actions && o.actions.length;
-    const card = h('div', { class: 'modal-card' + (o.wide ? ' wide' : '') + (split ? ' split' : '') + (o.cls ? ' ' + o.cls : ''), role: 'dialog', 'aria-modal': 'true', 'aria-label': o.title || '' });
+    const card = h('div', { class: 'modal-card' + (o.wide ? ' wide' : '') + (split ? ' split' : '') + (o.cls ? ' ' + o.cls : ''), role: 'dialog', 'aria-modal': 'true', 'aria-label': o.title || o.label || '' });
     if (o.title) card.append(h('h2', { class: 'modal-title' + (o.read ? ' read' : ''), text: o.title }));
     if (o.body) card.append(o.body);
     if (o.actions && o.actions.length) {
@@ -290,30 +283,6 @@
     });
   }
 
-  // Adults enter the product themselves, so a wrong answer can be corrected
-  // without a hidden lockout or four choices that can be guessed by elimination.
-  // One solved calculation counts for a while (js/core/adult.js); every adult menu opened in that time extends it.
-  function parentGate(fn) {
-    if(FK.adult?.unlocked()){FK.adult.unlock();fn();return;}
-    const x=3+Math.floor(Math.random()*7),y=3+Math.floor(Math.random()*7);
-    const task=h('p',{class:'gate-task',id:'parent-gate-task',text:x+' × '+y+' = ?'});
-    const answer=h('input',{class:'gate-input',id:'parent-gate-answer',type:'text',inputmode:'numeric',pattern:'[0-9]*',maxlength:3,autocomplete:'off',enterkeyhint:'done','aria-describedby':'parent-gate-task parent-gate-feedback'});
-    const feedback=h('p',{class:'gate-feedback',id:'parent-gate-feedback',role:'status','aria-live':'polite'});
-    const submit=h('button',{type:'submit',class:'btn btn-go gate-submit'},h('span',{class:'lbl',text:'Öffnen'}));
-    let opened=false;
-    const form=h('form',{class:'gate-body',novalidate:true,onsubmit:event=>{
-      event.preventDefault();if(opened)return;
-      if(!/^\d{1,3}$/.test(answer.value.trim())||Number(answer.value)!==x*y){
-        answer.setAttribute('aria-invalid','true');feedback.textContent='Das stimmt noch nicht. Bitte nochmals versuchen.';
-        FK.sound.nope();answer.focus();answer.select();return;
-      }
-      opened=true;FK.adult?.unlock();m.close();fn();
-    }},task,h('label',{class:'gate-label',for:'parent-gate-answer',text:'Deine Antwort'}),answer,feedback,submit);
-    answer.addEventListener('input',()=>{answer.removeAttribute('aria-invalid');feedback.textContent='';});
-    const m=modal({title:'Für Eltern',cls:'gate',body:form});
-    answer.focus(); // Synchronous with the opening tap, including iPhone keyboards.
-  }
-
   // Calls fn after the element was held for `ms`. Shows a filling ring.
   function longPress(el, ms, fn) {
     let timer = 0;
@@ -366,5 +335,5 @@
   }
 
   async function whenSaved(){while(pendingSaves.size)await Promise.all([...pendingSaves]);}
-  FK.ui = { btn, topbar, settingsButton, starCounter, praise, celebrate, word, mascot, modal, closeModal, confirm, parentGate, longPress, shake, bounce, toast, eatClick, PRAISE, whenSaved };
+  FK.ui = { btn, topbar, starCounter, praise, celebrate, word, mascot, modal, closeModal, confirm, longPress, shake, bounce, toast, eatClick, PRAISE, whenSaved };
 })();

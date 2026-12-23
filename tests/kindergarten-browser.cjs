@@ -9,16 +9,13 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
  const shot=async name=>{if(shots){await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(500);await page.screenshot({path:shots+'/'+name+'.jpg',type:'jpeg',quality:82});}};
  const url=base+'/?software=1&channel=main&players=1',ready=()=>page.waitForFunction(()=>!!window.FK?.friendsView&&FK.current()==='friends');
  const cards=async()=>{await page.goto(url);await page.waitForFunction(()=>window.FK?.current?.()==='players');};
- await cards();assert.deepEqual(await page.locator('.pl-card').evaluateAll(xs=>xs.map(x=>x.dataset.player)),['child','child2','guest','dev']);
+ await cards();assert.deepEqual(await page.locator('.pl-card').evaluateAll(xs=>xs.map(x=>x.dataset.player)),['child','child2']);
  for(const [w,h]of [[1080,810],[780,900],[700,900],[390,844],[320,640]]){await page.setViewportSize({width:w,height:h});await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(300);assert.ok(await page.evaluate(()=>[...document.querySelectorAll('.pl-name')].every(n=>n.getClientRects().length===1&&n.offsetHeight<parseFloat(getComputedStyle(n).fontSize)*1.8)),w+' px keeps each name on one line');assert.ok(await page.evaluate(()=>{const s=document.querySelector('.pl-screen');return s.scrollWidth<=s.clientWidth;}),w+' px does not scroll sideways');await shot('cards-'+w);}
  await page.setViewportSize({width:1080,height:810});
  // The older child plays first; her save must stay as it is.
  await page.locator('[data-player=child]').click();await ready();await page.evaluate(()=>{FK.friends.openLetter();FK.friends.flushLog();});
  const before=await page.evaluate(()=>localStorage.getItem('farbtupf.friends.v1'));assert.ok(before);
- await page.evaluate(()=>FK.go('settings'));await page.locator('[data-player-name=child2]').fill('Probe');await page.locator('[data-player-name=child2]').blur();await page.locator('[data-player-name=child2]').scrollIntoViewIfNeeded();await shot('settings');
- // The most used card comes first; the names fold away once every child has one.
- assert.equal(await page.locator('.ff-settings-body>.setting-card').first().evaluate(n=>n.classList.contains('ff-letter-settings')),true);assert.equal(await page.locator('.ff-player-names').evaluate(n=>n.open),true,'a missing name keeps the fields open');
- assert.equal(await page.evaluate(()=>{FK.player.setName('Probe 1','child');FK.go('friends');FK.go('settings');const open=document.querySelector('.ff-player-names').open;FK.player.setName('','child');return open;}),false);
+ await page.evaluate(()=>FK.go('settings',{tab:'app'}));await page.locator('[data-player-name=child2]').fill('Probe');await page.locator('[data-player-name=child2]').blur();await page.locator('[data-player-name=child2]').scrollIntoViewIfNeeded();await shot('settings');
  await page.evaluate(()=>FK.player.change());await page.waitForFunction(()=>window.FK?.current?.()==='players');
  assert.equal(await page.locator('[data-player=child2] .pl-name').innerText(),'Probe');
  await page.locator('[data-player=child2]').click();await ready();
@@ -34,11 +31,11 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
  for(const k of ['farbtupf.friends.child2.v1','farbtupf.friends.child2.v1.log','farbtupf.puzzles.child2.v1'])assert.ok(state.keys.includes(k),k);
  assert.equal(state.keys.includes('farbtupf.puzzles.v1'),false,'her round is not in the older child\'s memory');
  // Her Settings recommend Mengen addieren once counting and small gaps work; the parent accepts, and switches Rätsel off in the middle of a letter.
- await page.evaluate(()=>{const K=FK.kindergarten,R=FK.puzzleRating;for(const id of ['count','rocket'])for(const it of K.items(id).sort((a,b)=>K.step(K.level(id,a)).rank-K.step(K.level(id,b)).rank).slice(0,28))R.record(id,it.id,{correct:true,ms:5000});FK.go('settings');});
- await page.locator('.ff-recommend').waitFor();assert.match(await page.locator('.ff-recommend').innerText(),/Mengen addieren[\s\S]*Plus bis 5/);
- for(const [w,h]of [[1080,810],[390,844],[320,640]]){await page.setViewportSize({width:w,height:h});await page.locator('.ff-recommend').scrollIntoViewIfNeeded();assert.ok(await page.evaluate(()=>{const s=document.querySelector('.ff-recommend').closest('.scroll');return s.scrollWidth<=s.clientWidth;}),w+' px: the recommendation fits');await shot('recommend-'+w);await page.locator('.ff-choice-settings h2').scrollIntoViewIfNeeded();await shot('choice-'+w);}
+ await page.evaluate(()=>{const K=FK.kindergarten,R=FK.puzzleRating;for(const id of ['count','rocket'])for(const it of K.items(id).sort((a,b)=>K.step(K.level(id,a)).rank-K.step(K.level(id,b)).rank).slice(0,28))R.record(id,it.id,{correct:true,ms:5000});FK.go('settings',{tab:'raetsel'});});
+ await page.locator('.pa-recommend b').waitFor();assert.match(await page.locator('.pa-recommend').innerText(),/Mengen addieren[\s\S]*Plus bis 5/);
+ for(const [w,h]of [[1080,810],[390,844],[320,640]]){await page.setViewportSize({width:w,height:h});await page.locator('.pa-recommend').scrollIntoViewIfNeeded();assert.ok(await page.evaluate(()=>{const s=document.querySelector('.pa-recommend').closest('.scroll');return s.scrollWidth<=s.clientWidth;}),w+' px: the recommendation fits');await shot('recommend-'+w);await page.locator('.pa-choices').scrollIntoViewIfNeeded();await shot('choice-'+w);}
  await page.setViewportSize({width:1080,height:810});
- await page.locator('.ff-recommend button').first().click();assert.equal(await page.locator('[data-puzzle=add] input').isChecked(),true);assert.ok(await page.evaluate(()=>FK.friendsLibrary.forPlayer().some(g=>g.id==='add')));
+ await page.locator('.pa-recommend button').first().click();assert.equal(await page.locator('[data-puzzle=add] input').isChecked(),true);assert.ok(await page.evaluate(()=>FK.friendsLibrary.forPlayer().some(g=>g.id==='add')));
  const moved=await page.evaluate(()=>{const F=FK.friends,host=F.mail().host,index=F.mail().index,count=F.mail().completed;return {host,index,count,phase:F.mail().phase,ids:FK.friendsLibrary.forPlayer().filter(g=>g.host===host).map(g=>g.id)};});
  for(const id of moved.ids)await page.locator(`[data-puzzle="${id}"] input`).uncheck();
  const after=await page.evaluate(()=>{const m=FK.friends.mail();return {host:m.host,index:m.index,count:m.completed,phase:m.phase,playable:!!FK.friendsLibrary.pick(m.host)};});

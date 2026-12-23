@@ -1,4 +1,5 @@
 /* Real world navigation/letters and the standalone image library, using disposable storage and intercepted review APIs. */
+const {gate:passGate}=require('./parents-support.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'/opt/codex/cua_node/lib/node_modules/playwright');
 const fs=require('node:fs'),assert=require('node:assert/strict'),sharp=require('../tools/node_modules/sharp'),{installRemote,releaseAll}=require('./review-repository-support.cjs');
 const library=require('../assets/waldatelier/library.json');
@@ -19,11 +20,12 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',out=process.en
   den.push({width,height,exitVisible:true,touchTarget:true});
  }
  await exit.tap();await page.waitForFunction(()=>document.querySelector('.ff-game').dataset.area==='forest');
- const active=()=>page.locator('.screen:not([hidden])'),gate=async()=>{const [a,b]=(await page.locator('.gate-task').textContent()).match(/\d+/g).map(Number);await page.getByLabel('Deine Antwort',{exact:true}).fill(String(a*b));await page.locator('.gate-submit').click();};
+ const active=()=>page.locator('.screen:not([hidden])'),gate=async()=>{await passGate(page);};
  const states=[];
  for(const [width,height]of [[1080,810],[390,844],[844,390]]){
   await page.setViewportSize({width,height});await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
-  const nav=active().locator('.ff-nav');for(const label of ['Bildkarte','Einstellungen für Erwachsene']){
+  const nav=active().locator('.ff-nav');const lock=await nav.getByRole('button',{name:'Für Eltern',exact:true}).evaluate(n=>{const r=n.getBoundingClientRect(),i=n.querySelector('svg').getBoundingClientRect();return Math.min(r.width,r.height)>=48&&i.width>=28;});assert.ok(lock,'the lock is easy to tap');const player=nav.getByRole('button',{name:'Wer spielt?',exact:true});assert.ok(await player.evaluate(n=>{const r=n.getBoundingClientRect(),i=n.querySelector('.pl-symbol').getBoundingClientRect();return r.height>=48&&r.width>=48&&i.top>=r.top&&i.bottom<=r.bottom;}),'the own leaf is inside its button');
+  for(const label of ['Bildkarte']){
    const button=nav.getByRole('button',{name:label,exact:true});assert.ok(await button.evaluate(n=>{const r=n.getBoundingClientRect();return r.width>=48&&r.height>=48;}));const icon=button.locator('.ff-hud-art');assert.match(await icon.evaluate(n=>getComputedStyle(n).backgroundImage),/assets\/interface\/navigation-symbols.webp/);assert.ok(await icon.evaluate(n=>{const r=n.getBoundingClientRect();return r.width>=34&&r.height>=34&&Math.abs(r.width-r.height)<1;}),label+' has visible square artwork');
   }
   const status=nav.locator('.ff-letter-status'),mapButton=nav.getByRole('button',{name:'Bildkarte',exact:true});
@@ -38,14 +40,14 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',out=process.en
   const rect=await letter.boundingBox();assert.ok(rect.x>=0&&rect.y>=0&&rect.x+rect.width<=width&&rect.y+rect.height<=height,JSON.stringify({width,height,rect}));assert.ok(await portrait.evaluate(n=>{const r=n.getBoundingClientRect();return r.width>=140&&r.height>=140;}));
   await page.screenshot({path:out+'/letter-'+width+'.png'});states.push({width,height,host,letterFits:true});await letter.click();
   await nav.getByRole('button',{name:'Bildkarte',exact:true}).click();await active().locator('.ff-map-storybook').waitFor();assert.equal(await active().locator('.ff-map-home [data-hud="den"]').count(),1);assert.match(await active().locator('.ff-map-home [data-hud="den"]').evaluate(n=>getComputedStyle(n).backgroundImage),/den-marker.webp/);assert.equal(await active().locator('.ff-map-invitation [data-hud="letter"]').count(),1);assert.equal(await active().locator('.ff-map-card .ff-card-top').count(),0);await page.screenshot({path:out+'/map-'+width+'.png'});const mapRect=await active().locator('.ff-map-card').boundingBox();await page.touchscreen.tap(width/2,mapRect.y/2);await page.waitForFunction(()=>document.querySelector('.ff-overlay').hidden);
-  await page.evaluate(()=>FK.adult.lock());   // the calculation window is checked at every size
-  await nav.getByRole('button',{name:'Einstellungen für Erwachsene',exact:true}).click();
+  await page.evaluate(()=>FK.adult.lock());   // the keypad is checked at every size
+  await nav.getByRole('button',{name:'Für Eltern',exact:true}).click();
   const close=page.getByRole('button',{name:'Schliessen',exact:true});
   await page.locator('.modal-card').evaluate(n=>Promise.all(n.getAnimations({subtree:true}).map(a=>a.finished.catch(()=>{}))));
   assert.equal(await close.locator('[data-hud="close"]').count(),1,'window close uses the drawn navigation family');
   assert.ok(await close.evaluate(n=>{const r=n.getBoundingClientRect();return r.width>=48&&r.height>=48&&r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight;}));
   await page.screenshot({path:out+'/close-window-'+width+'.png'});await close.tap();assert.equal(await page.locator('.modal').count(),0);
-  await nav.getByRole('button',{name:'Einstellungen für Erwachsene',exact:true}).click();await gate();await page.waitForFunction(()=>FK.current()==='settings');assert.equal(await active().evaluate(n=>n.scrollWidth>n.clientWidth+2),false);await page.screenshot({path:out+'/settings-'+width+'.png'});await active().locator('.btn-back').click();await page.waitForFunction(()=>FK.current()==='friends');
+  await nav.getByRole('button',{name:'Für Eltern',exact:true}).click();await gate();await page.waitForFunction(()=>FK.current()==='settings');assert.equal(await active().evaluate(n=>n.scrollWidth>n.clientWidth+2),false);await page.screenshot({path:out+'/settings-'+width+'.png'});await page.getByRole('button',{name:'Fertig',exact:true}).click();await page.waitForFunction(()=>FK.current()==='players');await page.screenshot({path:out+'/players-'+width+'.png'});await page.locator('[data-player=child]').click();await page.waitForFunction(()=>FK.current()==='friends');
  }
  const painted=await page.evaluate(()=>['fox','squirrel','bird','owl','beaver','mouse','mailman','hedgehog','fish','deer','kingfisher','frog','badger','ibex','fox-sleep'].map(id=>{
   const pic=FK.friendsArt.letterPortrait(id);document.body.append(pic);const style=getComputedStyle(pic),result={id,role:pic.dataset.artRole,image:style.backgroundImage,position:style.backgroundPosition};pic.remove();return result;

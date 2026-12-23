@@ -1,5 +1,6 @@
 /* Puzzle-Galerie: separate from the Puzzle-Prüfung, lists only signed-off puzzles, filters by friend, and plays
    a round of five tasks without touching the child's saved rounds, letter or usage log. */
+const {gate:passGate}=require('./parents-support.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const BASE=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.env.FARBTUPF_SHOTS||'/tmp/puzzle-gallery';fs.mkdirSync(shots,{recursive:true});
@@ -9,14 +10,14 @@ const BASE=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
   const page=await (await browser.newContext({viewport:{width:1080,height:810},deviceScaleFactor:1,hasTouch:true,reducedMotion:'reduce'})).newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(60000);
   await page.goto(BASE+'/?software=1&dev=1');await page.waitForFunction(()=>window.FK?.friendsView&&FK.current()==='friends',null,{timeout:120000});
   const current=()=>page.evaluate(()=>FK.current()),act=()=>page.locator('.screen:not([hidden])');
-  const gate=async()=>{const n=(await page.locator('.gate-task').innerText()).match(/\d+/g).map(Number);await page.locator('.gate-input').fill(String(n[0]*n[1]));await page.getByRole('button',{name:'Öffnen',exact:true}).click();};
-  await page.getByRole('button',{name:'Einstellungen für Erwachsene',exact:true}).first().click();await gate();await page.waitForFunction(()=>FK.current()==='settings');
+  const gate=async()=>{await passGate(page);};
+  await page.getByRole('button',{name:'Für Eltern',exact:true}).first().click();await gate();await page.waitForFunction(()=>FK.current()==='settings');await page.locator('[data-tab=raetsel]').click();
   // nothing signed off yet: the gallery is empty and points to the review
   await page.getByRole('button',{name:"Rätsel-Galerie",exact:true}).click();await page.waitForFunction(()=>FK.current()==='puzzle-gallery');
   assert.equal(await act().locator('.gallery-puzzle').count(),0);assert.equal(await act().getByRole('button',{name:"Zur Rätsel-Prüfung",exact:true}).count(),1);
   // the adult is already past the gate: the gallery's way to the review asks no second calculation
   await act().getByRole('button',{name:"Zur Rätsel-Prüfung",exact:true}).click();await page.waitForFunction(()=>FK.current()==='puzzle-review');assert.equal(await page.locator('.gate-task').count(),0,'no second adult calculation from the gallery');
-  await page.evaluate(()=>FK.go('settings'));await page.waitForFunction(()=>FK.current()==='settings');await page.getByRole('button',{name:"Rätsel-Galerie",exact:true}).click();await page.waitForFunction(()=>FK.current()==='puzzle-gallery');assert.equal(await page.locator('.gate-task').count(),0);
+  await page.evaluate(()=>FK.go('settings',{tab:'raetsel'}));await page.waitForFunction(()=>FK.current()==='settings');await page.getByRole('button',{name:"Rätsel-Galerie",exact:true}).click();await page.waitForFunction(()=>FK.current()==='puzzle-gallery');assert.equal(await page.locator('.gate-task').count(),0);
   // sign off two puzzles of different friends, as a completed review would (local approvals; no GitHub in dev mode)
   const ids=await page.evaluate(()=>{const games=FK.friendsLibrary.catalogue(),pick=[games.find(g=>g.screen==='puzzle'),games.find(g=>g.screen==='puzzle'&&g.host!==games.find(x=>x.screen==='puzzle').host)];
    for(const g of pick){for(const it of FK.puzzleCatalogue.iterations(g.id)){FK.puzzleReview.seen(g.id,it.id);FK.puzzleReview.decide(g.id,it.id,'approved');}FK.puzzleReview.decide(g.id,null,'approved');}

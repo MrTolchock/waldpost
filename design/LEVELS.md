@@ -87,7 +87,7 @@ The owner calls the difficulty system **the rating system**. Goal: challenge the
 - **Rounds.** Positions aim at P ≈ 0.9 (warm-up), 0.75, 0.75, 0.75, 0.6 (stretch); after two misses in a row the next one aims at 0.95 (sure success). The open Aufgabe closest to the target is chosen; once chosen it stays. A guessed Aufgabe still returns early in the next round and keeps its place. No hints.
 - **Start.** A new Rätsel starts from the child's Lernpfad rating, otherwise so that its easiest Aufgabe is a 75 % chance. On first start the exported play log is replayed once (first answers of child play only).
 - **Ausgeschöpft.** When even the hardest Aufgabe is a 90 % chance (after five answers), the Rätsel is used up and needs harder Aufgaben.
-- **Where it shows.** Parent settings «Lernstand» (per skill and Rätsel) and the Rätsel-Prüfung (rating on this device, per Aufgabe once played). Ratings are per player and stored on the device (`farbtupf.ratings.*v1`). Reviews and the gallery never read or change them.
+- **Where it shows.** The parents' [Lernstand](../docs/LERNSTAND.md) (per skill and Rätsel) and the Rätsel-Prüfung (rating on this device, per Aufgabe once played). Ratings are per player and stored on the device (`farbtupf.ratings.*v1`). Reviews and the gallery never read or change them.
 
 Code: `js/friends/puzzle-rating.js`, `pickAt`/`grow`/`begin` in `js/friends/puzzle-rounds.js`. Written Stufen stay the starting values; changing them needs no re-approval.
 
@@ -99,7 +99,7 @@ The younger child (kindergarten, 4 years old) is the second player on «Wer spie
 - **Her own Stufen** order the Aufgaben more finely than the written ones. They begin at 0.1 (rank −4), are close together, and the easiest step holds at least nine Aufgaben. Memory keeps its Merkstufen.
 - **Gentle rating.** Every Rätsel starts at its easiest Aufgaben, also when she does well in other Rätsel of the same Lernpfad. Her rounds aim at P ≈ 0.9, 0.8, 0.8, 0.8, 0.7, and an Aufgabe below 0.6 waits until she is ready. A guessed Aufgabe returns only while it is above that limit.
 - **Repeats.** Her Aufgaben of the last four rounds of a Rätsel are avoided, the latest ones most.
-- **Recommendations and switches (owner, 23 Dec 2026).** Her Settings recommend a further Rätsel once she manages what it builds on (`NEEDS` in the code): each step three times in four, over at least ten Aufgaben. The parent accepts with one tap or is asked again after ten letters. A list switches every Rätsel without reading on or off; at least three friends keep one. Reime and Silben are never recommended, because nothing she plays shows whether she is ready. The choices stay on the device (`farbtupf.kindergarten.child2.v1`), and her ratings are kept.
+- **Recommendations and switches (owner, 23 Dec 2026).** **Eltern → Rätsel** recommends a further Rätsel once she manages what it builds on (`NEEDS` in the code): each step three times in four, over at least ten Aufgaben. The parent accepts with one tap or is asked again after ten letters. A list switches every Rätsel without reading on or off; at least three friends keep one. The older child has such a list too (`js/friends/choices.js`, `farbtupf.raetsel.v1`), with everything on at the start. Reime and Silben are never recommended, because nothing she plays shows whether she is ready. The choices stay on the device (`farbtupf.kindergarten.child2.v1`), and her ratings are kept.
 - Five Aufgaben per letter and the Lernstand work as for the older child.
 - No Aufgabe changes, so reviews and the release list stay as they are.
 

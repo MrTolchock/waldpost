@@ -430,8 +430,6 @@
 .ff-nav .ff-button .ff-picture{display:grid;place-items:center;width:52px;height:52px;overflow:hidden}
 .ff-nav .ff-ui-art{width:52px;height:52px}
 .ff-den-envelope .ff-ui-art{width:100%;height:100%}
-.btn-parents{display:grid;place-items:center;min-width:56px;width:56px;height:56px;padding:3px;background:#fff9e9;border:1px solid #d9bb8b;box-shadow:0 3px 10px #66503118}
-.btn-parents .ff-ui-art{width:47px;height:47px}
 .ff-map-card{width:min(950px,100%);padding:14px 18px 22px;border:2px solid #d4b986;background:#fff8e9}
 .ff-map.ff-map-storybook{height:auto;width:100%;aspect-ratio:3/2;margin:10px auto 0;background:url(../assets/forest-friends/world-map.webp) center/100% 100% no-repeat;border:0;border-radius:24px;box-shadow:0 5px 20px #70563218;overflow:visible}
 .ff-map-storybook .ff-button{width:68px;height:68px;min-width:68px;min-height:68px;padding:4px;display:grid;place-items:center;background:#fff9e7ed;border:2px solid #ba9561;box-shadow:0 4px 0 #94704255,0 6px 15px #60412738;overflow:visible}
@@ -458,19 +456,8 @@
 .ff-setting-note{font:14px/1.6 var(--read);color:#84745b;margin:12px 0 0}
 .ff-font-choices{display:flex;flex-wrap:wrap;gap:10px}.ff-font-choices .btn{min-height:52px;padding:10px 16px;border:1px solid #cfbc98;border-radius:14px;background:#fff9ee;font:700 15px var(--read)}
 .ff-font-choices .btn[aria-pressed=true]{background:#e7edcf;border-color:#8b9e62}
-.ff-data-settings summary{font:700 17px var(--read);cursor:pointer;min-height:40px;align-content:center}
-.ff-data-settings p{font:14px/1.6 var(--read);color:#796a53}
-.ff-data-settings>.btn{display:flex;flex-direction:row;justify-content:flex-start;width:100%;max-width:100%;height:auto;min-height:52px;margin-top:10px;padding:10px 14px;border:1px solid #d4c3a4;border-radius:12px;background:#fff8e7;font:17px/1.4 var(--read)}
-.ff-data-settings>.btn .lbl{white-space:normal;font:inherit;margin:0;text-align:left}
-.ff-settings-version{text-align:center;color:#96856c;font:13px var(--read);margin:0}
-.ff-update-settings>.btn{--lbl:15px;display:inline-flex;width:auto;height:auto;min-width:54px;min-height:54px;padding:10px 16px}
-.ff-update-status{min-height:21px;font:400 14px/1.5 var(--type-body);color:var(--muted);margin:12px 0 0}
 @media(max-width:600px){.ff-nav{right:10px;gap:8px}.ff-nav .ff-button{width:54px;height:54px;min-width:54px;min-height:54px;padding:2px;border-radius:17px}.ff-nav .ff-button .ff-picture,.ff-nav .ff-ui-art{width:46px;height:46px}.ff-map-card{padding:10px 8px 16px;border-radius:24px}.ff-map-storybook .ff-button{width:52px;height:52px;min-width:52px;min-height:52px;padding:3px}.ff-map-invited::after{width:19px;height:19px;right:-4px;bottom:-4px}.ff-settings-body{padding:8px 14px 26px;gap:14px}.ff-settings-body .setting-card{padding:17px}.ff-setting-toggle{font-size:16px}}
 /* Parent-controlled letter sessions; no time-based limit. */
-.ff-letter-settings input{display:block;margin:10px 0;width:120px;min-height:52px;padding:8px 12px;border:1px solid #bda482;border-radius:12px;background:#fffdf6;color:#4b3b2d;font:24px var(--read);user-select:text;-webkit-user-select:text}
-.ff-letter-settings p{font:17px/1.5 var(--read)}
-.ff-letter-settings>.btn{width:auto;height:auto;min-height:52px;padding:12px 18px;max-width:100%;font:700 18px/1.4 var(--read)}
-.ff-letter-settings>.btn .lbl{font:inherit;white-space:normal}
 .ff-session-end{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding:30px;max-width:620px}
 .ff-session-end>.wa-illustration{width:160px;height:160px}.ff-session-end h2{font:700 32px/1.3 var(--read);margin:0}.ff-session-end p{font:22px/1.5 var(--read);margin:0}
 
@@ -482,15 +469,6 @@
 .utility-icon>.ic{width:100%;height:100%;fill:none}
 .ff-session-end>.ff-character-portrait{width:180px;height:180px}
 /* Letters per journey: a slider from 1 to 10 with the chosen number beside it. */
-.ff-letter-range{display:block}.ff-letter-slider-row{display:flex;align-items:center;gap:10px;margin-top:8px}
-.ff-letter-slider{--fill:0;--knob:32px;flex:1;min-width:0;height:48px;margin:0;padding:0;background:transparent;cursor:pointer;-webkit-appearance:none;appearance:none}
-.ff-letter-slider::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(to right,#6f8a43 0 calc(var(--knob)/2 + (100% - var(--knob))*var(--fill)),#e4dfd2 0)}
-.ff-letter-slider::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(to right,#6f8a43 0 calc(var(--knob)/2 + (100% - var(--knob))*var(--fill)),#e4dfd2 0)}
-.ff-letter-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:var(--knob);height:var(--knob);margin-top:calc(4px - var(--knob)/2);border:1px solid #c9bfa9;border-radius:50%;background:#fffdf7;box-shadow:0 2px 4px #4a3a2240}
-.ff-letter-slider::-moz-range-thumb{width:var(--knob);height:var(--knob);box-sizing:border-box;border:1px solid #c9bfa9;border-radius:50%;background:#fffdf7;box-shadow:0 2px 4px #4a3a2240}
-.friends-interface .ff-letter-slider,.ff-letter-slider{border:0;border-radius:0;box-shadow:none;background:transparent}
-.ff-letter-slider:focus-visible{outline:3px solid #bb9a54;outline-offset:4px;border-radius:8px}
-.ff-letter-count{min-width:2.4em;padding:4px 8px;border:2px solid #c9b48a;border-radius:12px;background:#fffaf0;text-align:center;font-weight:700;font-size:20px;color:#4b3b2d}
 /* The world's own painted button pictures (js/friends/hud-art.js) and their responsive toolbar. */
 .ff-hud-art{display:block;flex:none;width:100%;height:100%;background-repeat:no-repeat;pointer-events:none}
 .friends-interface .ff-game .ff-nav{--ff-menu-size:62px;background:none;border:0;box-shadow:none;padding:0;gap:12px}
@@ -507,17 +485,3 @@
 @media(max-width:600px){.ff-letter-status{font-size:20px}}
 .ff-letter-status[data-compact=true]{font-size:16px}
 /* Lernstand (rating system): one line per Rätsel she has played, grouped by Lernpfad. */
-.ff-recommend{display:grid;grid-template-columns:80px minmax(0,1fr);gap:6px 18px;align-items:center;padding:16px;border-radius:18px;background:#fff;border:2px solid #9bb06a;font:16px/1.5 var(--read);color:#5b4527}
-.ff-recommend b{display:block;font-size:19px;color:#4b6b3a}
-.ff-recommend p{margin:4px 0 0}
-.ff-recommend .setting-buttons{grid-column:1/-1;margin-top:8px}
-.ff-choice-settings .ff-setting-toggle small{display:block;font-weight:400;font-size:15px;color:#7a6a52}
-.ff-rating-settings h3.ff-rating-subject{margin:14px 0 6px;font:700 17px/1.25 var(--read);color:#5b4527}
-.ff-rating-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.ff-rating-list li{display:grid;grid-template-columns:1fr;gap:2px 12px;padding:8px 12px;border-radius:14px;background:#fff;border:1px solid #eadcc2;font-family:var(--read)}
-.ff-rating-list li b{grid-column:1/-1;font-weight:700;color:#4b6b3a}
-.ff-rating-list li .ff-rating-name{grid-column:1/-1;color:#7a6a52;font-size:14px}
-.ff-rating-list li small.ff-rating-next{color:#5b4527;font-size:15px}
-.ff-rating-list li small{grid-column:1/-1;color:#7a6a52;font-size:14px}
-.ff-rating-list li.is-exhausted{background:#f6ead0;border-color:#bb9a54}
-.ff-rating-list li.is-exhausted small{color:#7a5a1c;font-weight:700}

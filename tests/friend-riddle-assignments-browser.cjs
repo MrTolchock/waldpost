@@ -1,4 +1,5 @@
 /* Current assignments through the adult gallery and shared task renderer. */
+const {gate:passGate}=require('./parents-support.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'/opt/codex/cua_node/lib/node_modules/playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -19,10 +20,7 @@ const output=process.env.FARBTUPF_SHOTS||'/tmp/waldpost-friend-assignments';
   const page=await context.newPage(),errors=[];
   page.on('pageerror',error=>errors.push(error.message));
   await page.goto(base+'/?screen=puzzle-review');
-  await page.locator('.gate-task').waitFor();
-  const [a,b]=(await page.locator('.gate-task').textContent()).match(/\d+/g).map(Number);
-  await page.getByLabel('Deine Antwort',{exact:true}).fill(String(a*b));
-  await page.locator('.gate-submit').click();
+  await passGate(page);
   await page.waitForFunction(()=>FK.current()==='puzzle-review');
   await page.evaluate(()=>document.fonts.ready);
   const games=await page.evaluate(()=>FK.friendsLibrary.catalogue());
