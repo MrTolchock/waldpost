@@ -3,7 +3,7 @@ const SCOPE=self.registration.scope;
 // The development copy lives inside the children's site (…/dev/). Each copy keeps its own cache, and the children's
 // worker leaves everything under dev/ alone: it neither answers those requests nor removes their cached files.
 const NESTED=new URL('dev/',SCOPE).href,DEV=/\/dev\/$/.test(new URL(SCOPE).pathname);
-const CACHE = 'farbtupf-v12.0-d12.0.1-waldpost'+(DEV?'-dev':'');
+const CACHE = 'farbtupf-v12.0-d12.0.2-waldpost'+(DEV?'-dev':'');
 const own=url=>url.startsWith(SCOPE)&&(DEV||!url.startsWith(NESTED));
 const INDEX=new URL('index.html',SCOPE).href;
 const ACTIVE_MARKER=new URL('.farbtupf-active-cache',SCOPE).href;
@@ -370,7 +370,7 @@ const HASHES = {
   './js/friends/world/near-grass.js':'7258537038847a17',
   './js/friends/world/water-life.js':'acd953b22631d01d',
   './js/friends/world/far-blur.js':'bf24abade2183ac9',
-  './js/friends/world/visits.js':'3c73429005f2330c',
+  './js/friends/world/visits.js':'b61ebde40ac38659',
   './js/friends/world/spray.js':'91bd7eb7504843b5',
   './js/friends/world/big/burrow.js':'d773ae8938e8e094',
   './js/friends/world/big/sett-room.js':'209fd721a2622358',
@@ -418,14 +418,14 @@ const HASHES = {
   './vendor/three/addons/BufferGeometryUtils.js':'1c65f27ba43725df',
   './vendor/three/addons/SkeletonUtils.js':'6ed06893a413aea6',
   './vendor/meshoptimizer/meshopt_decoder.js':'10b313edaa0e322b',
-  './js/friends/forest3d.js':'6d5ccffd40ac8ed9',
+  './js/friends/forest3d.js':'6f828a2f3eac9c4f',
   './js/friends/characters3d.js':'dbef67b299d318e5',
   './js/friends/liveliness.js':'06429087ba15926a',
   './js/friends/faces.js':'7f47f6db9e002ecb',
   './js/friends/face-data.js':'97a146c6104765de',
   './js/friends/fur.js':'22debe2a0a1ad11f',
   './js/friends/gestures.js':'4311018db6bba203',
-  './js/friends/fox-gear.js':'fb6de838b42b20ec',
+  './js/friends/fox-gear.js':'a87d1b362c0d6260',
   './js/friends/audio.js':'3c3633ed836f6a22',
   './js/friends/weather.js':'42231638580dc7c6',
   './js/friends/soundscape.js':'fcb54154a6bf1838',
@@ -450,7 +450,7 @@ const HASHES = {
   './assets/waldatelier/discovery.webp':'41b72e4e03b70976',
   './assets/waldatelier/people.webp':'f718a68c558c538d',
   './assets/waldatelier/alphabet.webp':'0d6613bbf5c54cbc',
-  './js/core/util.js':'64cc20285e5bedb0',
+  './js/core/util.js':'37726154fd0fbf6d',
   './js/core/store.js':'3b34e0a8b53de9e6',
   './js/core/sound.js':'9285b43ed456a155',
   './js/learn/glyphs.js':'ab725f1136abe9b5',
