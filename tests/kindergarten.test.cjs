@@ -5,7 +5,7 @@ const root=path.join(__dirname,'..'),PICKS={compare:48,picnic:25,'friends-ibex':
 
 test('she gets exactly the Rätsel the owner picked, at every level but without reading, each step with a Kann-Satz',()=>{
  const {FK}=setup(),K=FK.kindergarten;
- const hers=FK.friendsLibrary.catalogue().filter(g=>K.has(g.id));
+ const hers=FK.friendsLibrary.catalogue().filter(g=>K.picked(g.id));
  assert.deepEqual(Object.fromEntries(hers.map(g=>[g.id,K.items(g.id).length]).sort()),Object.fromEntries(Object.entries(PICKS).sort()));
  assert.ok(new Set(hers.map(g=>g.host)).size>=6,'enough friends for letters');
  for(const g of hers){
@@ -21,7 +21,7 @@ function young(){
  return FK;
 }
 test('her first rounds are easy, distinct and only hers',()=>{
- const FK=young(),K=FK.kindergarten,easiest=id=>K.distribution(id)[0][0];
+ const FK=young(),K=FK.kindergarten;for(const g of FK.friendsLibrary.catalogue())if(K.has(g.id))K.pick(g.id,true);assert.equal(FK.friendsLibrary.forPlayer().length,16);const easiest=id=>K.distribution(id)[0][0];
  for(const g of FK.friendsLibrary.forPlayer()){
   const ids=new Set(K.items(g.id).map(it=>it.id)),s=FK.puzzleRounds.start(g.id);
   assert.equal(new Set(s.iterationIds).size,5);assert.ok(s.iterationIds.every(id=>ids.has(id)),g.id);
@@ -53,6 +53,29 @@ test('doing well elsewhere does not skip the easiest Aufgaben, and nobody jumps 
 test('her Aufgaben do not come back in the next round while others are left',()=>{
  for(const id of ['compare','picnic','friends-beaver','treasure','hide','robot','rocket']){const rounds=play(id,8,()=>true);
   for(let k=1;k<rounds.length;k++){const before=new Set(rounds[k-1].map(x=>x.item));assert.ok(rounds[k].filter(x=>before.has(x.item)).length<=1,id+' round '+k);}}
+});
+
+// The rating of her first n Aufgaben of a Rätsel, all right on the first try.
+const learn=(FK,id,n)=>FK.kindergarten.items(id).slice().sort((a,b)=>FK.kindergarten.step(FK.kindergarten.level(id,a)).rank-FK.kindergarten.step(FK.kindergarten.level(id,b)).rank).slice(0,n).forEach(it=>FK.puzzleRating.record(id,it.id,{correct:true,ms:5000}));
+test('a further Rätsel is recommended only when she manages what it builds on',()=>{
+ const {FK}=environment({review:false,fields:{player:{young:()=>true,namespace:()=>'child2',guest:()=>false}}}),K=FK.kindergarten;let letters=0;FK.friends={mail:()=>({completed:letters})};
+ assert.equal(K.recommend(),null);
+ for(const id of ['compare','picnic','hide','treasure','friends-beaver'])learn(FK,id,30);
+ assert.equal(K.recommend(),null,'other skills do not count');
+ learn(FK,'count',22);assert.equal(K.recommend(),null,'one of two is not enough');
+ learn(FK,'rocket',30);const r=K.recommend();assert.equal(r.id,'add');assert.equal(r.starts,'Plus bis 5');assert.ok(r.because.every(Boolean));
+ K.later('add');assert.notEqual(K.recommend()?.id,'add');letters=9;assert.notEqual(K.recommend()?.id,'add');letters=10;assert.equal(K.recommend().id,'add','asked again after ten letters');
+ assert.ok(K.pick('add',true));assert.ok(FK.friendsLibrary.forPlayer().some(g=>g.id==='add'));assert.notEqual(K.recommend()?.id,'add');
+ K.pick('add',false);assert.notEqual(K.recommend()?.id,'add','switched off by hand: not suggested again');
+ for(const [id,needs] of Object.entries(K.NEEDS)){assert.ok(!K.PICKS.includes(id));for(const [n,l] of needs)assert.ok(K.distribution(n).some(([x])=>x===l),id+' builds on a real step');}
+ for(const id of ['friends-bird','syllable','friends-badger','vowels','read-puzzle'])assert.ok(!(id in K.NEEDS),id+' is never recommended');
+});
+test('the parent switches Rätsel on and off; three friends always keep one, reading stays out, and it is saved',()=>{
+ const player={young:()=>true,namespace:()=>'child2',guest:()=>false},{FK,memory}=environment({review:false,fields:{player}}),K=FK.kindergarten;
+ for(const id of K.PICKS)K.pick(id,false);
+ assert.equal(new Set(FK.friendsLibrary.forPlayer().map(g=>g.host)).size,3);assert.equal(K.pick('friends-badger',true),false);assert.ok(K.pick('friends-bird',true));
+ const again=environment({review:false,saved:memory,fields:{player}}).FK;assert.equal(again.friendsLibrary.forPlayer().map(g=>g.id).join(),FK.friendsLibrary.forPlayer().map(g=>g.id).join());
+ const broken=environment({review:false,saved:[['farbtupf.kindergarten.child2.v1','{"on":[],"later":5}']],fields:{player}}).FK;assert.equal(broken.friendsLibrary.forPlayer().length,10,'a damaged choice falls back to the picks');
 });
 
 test('the older child keeps every Rätsel and the written Stufen',()=>{

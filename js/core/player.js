@@ -47,7 +47,7 @@
     return local ? params.get('players') === '1' : true;
   }
   const guestKeys = ['farbtupf.friends.guest.v1', 'farbtupf.friends.guest.v1.backup', 'farbtupf.friends.guest.v1.log', 'farbtupf.puzzles.guest.v1', 'farbtupf.ratings.guest.v1'];
-  const youngTestKeys = guestKeys.map(k => k.replace('.guest.', '.development.child2.'));
+  const youngTestKeys = [...guestKeys.map(k => k.replace('.guest.', '.development.child2.')), 'farbtupf.kindergarten.development.child2.v1'];
   const forget = keys => { try { keys.forEach(k => localStorage.removeItem(k)); return true; } catch { return false; } };
   FK.player = {
     FROM_SCREEN, TRY_YOUNG, guestKeys, youngTestKeys, kindergarten,
