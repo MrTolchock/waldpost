@@ -37461,6 +37461,15 @@
       "at": "2026-12-23T09:30:19.998Z",
       "seen": true,
       "operation": "210a251b-a6f4-405d-b8e0-c17a30238bbf"
+    },
+    "picnic/halb-4@8d076b89653bbd63": {
+      "key": "picnic/halb-4",
+      "revision": "8d076b89653bbd63",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T09:30:32.587Z",
+      "seen": true,
+      "operation": "e220d7c2-1996-424e-a0a3-29e5f6c41b2c"
     }
   },
   "history": [
