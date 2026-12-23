@@ -37290,6 +37290,15 @@
       "at": "2026-12-23T09:26:14.477Z",
       "seen": true,
       "operation": "e49167cd-b856-4b67-8bf7-f4a5fcfafef4"
+    },
+    "picnic/2-1@18c1417c2a7ff818": {
+      "key": "picnic/2-1",
+      "revision": "18c1417c2a7ff818",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T09:26:24.898Z",
+      "seen": true,
+      "operation": "202a5bc1-6dd2-4044-b526-db68cfcfbbd5"
     }
   },
   "history": [
