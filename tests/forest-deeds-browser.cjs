@@ -1,7 +1,7 @@
 /* What Fuchs does in the forest when something is tapped (tests/forest-preview.html, stepped at 30 fps): he picks a
    mushroom into his backpack, eats berries, sits at the fire and at both picnic tables until he is sent on, shakes and climbs the apple tree, refuses the toadstool, puts on hat
    and mittens on the snow and takes them off below it, and visits the badger's den and comes out again (a letter's
-   route leads him out at once), Biber's lodge with a dive, wears his raincoat while it rains, and the hollow of the Eule's tree; he gives
+   route leads him out at once), Biber's lodge with a dive, wears his raincoat while it rains, the hollow of the Eule's tree and the Hochsitz, from which he watches the Reh; he gives
    the hedgehog his mushroom. */
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright'),assert=require('node:assert/strict');
 const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
@@ -31,11 +31,12 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
    at(36,-7.5);tap(36.98,-16.5,.5);out.dives=step(14,()=>F.fox.inside&&F.fox.where==='lodge');step(.3);const wet=F.fox.place;out.upThroughTheHole=!!F.secret.pool&&Math.hypot(wet.x-F.secret.pool.x,wet.z-F.secret.pool.z)<1.3;step(5);exit();out.divesOut=step(10,()=>!F.fox.inside);out.shakesAshore=F.fox.where==='lodge'&&step(5,()=>!F.fox.where)&&F.position.z>-11&&W.walkable(F.position.x,F.position.z);
    const sky=preview.weather,wait=(s,until)=>{for(let i=0;i<s;i++){sky.step(1);if(step(1,until))return true;}return false;};at(12,-1);out.dryNoCoat=!F.fox.raincoat;sky.force(true);out.coatOn=wait(8,()=>F.fox.raincoat);step(4);out.coatFits=!!F.scene.getObjectByName('rain hat')?.visible;sky.force(false);out.coatOff=wait(30,()=>!F.fox.raincoat)&&step(4,()=>!F.scene.getObjectByName('rain hat').visible);
    at(87.5,-3.6);tap(88.3,-6.05,2.6);out.upTheTree=step(14,()=>F.fox.inside&&F.fox.where==='hollow');step(2.5);out.highUp=F.fox.place.y>12&&F.scene.fog.far>150;exit();out.downAgain=step(8,()=>!F.fox.where);
-   const h=W.layout.NEIGHBOURS.hedgehog;at(51.2,45.6);step(3);out.before=F.fox.mushrooms===1;tap(h.at[0],h.at[1],.4);out.gives=step(8,()=>F.fox.doing==='give');out.given=step(4,()=>!F.fox.doing)&&F.fox.mushrooms===0;tap(h.at[0],h.at[1],.4);step(2);out.nothingLeft=F.fox.doing!=='give';
+   const hs=wonder('highseat');at(hs.x+hs.box[0],hs.z+5.5);tap(hs.x+hs.box[0],hs.z+2,2.6);out.climbsTheHochsitz=step(14,()=>F.fox.inside&&F.fox.where==='highseat')&&F.fox.place.y>4;step(2);const stand=F.scene.getObjectByName('landmarks '+hs.id),fov=F.camera.fov,gl=F.secret.glassAt.clone().project(F.camera);out.roomInPlaceOfTheBox=!stand.visible;F.pick(gl.x,gl.y);out.looksThroughTheGlasses=step(6,()=>F.fox.spying);step(4);out.rehIsClose=F.camera.fov<fov/2;F.pick(0,0);step(.5);out.putsThemDown=!F.fox.spying&&F.camera.fov===fov;exit();out.climbsDown=step(8,()=>!F.fox.where)&&stand.visible&&W.walkable(F.position.x,F.position.z);
+   at(51.2,45.6);step(3);out.before=F.fox.mushrooms===1;{const now=F.friend('hedgehog');tap(now.x,now.z,.4);}out.gives=step(8,()=>F.fox.doing==='give');out.given=step(4,()=>!F.fox.doing)&&F.fox.mushrooms===0;{const now=F.friend('hedgehog');tap(now.x,now.z,.4);};step(2);out.nothingLeft=F.fox.doing!=='give';
    const n=F.finds.find(q=>!q.gone);at(n.x+1.6,n.z+1.6);tap(n.x,n.z,.15);out.packed=step(8,()=>F.fox.mushrooms===1);
    F.enter({x:2,z:-2});out.emptied=F.fox.mushrooms===0;out.regrown=!F.finds.some(q=>q.gone);
    return out;});
   console.log(JSON.stringify(s));for(const [k,v]of Object.entries(s))assert.equal(v,true,k);assert.deepEqual(errors,[]);
-  console.log('PASS mushrooms, berries, fire, the picnic table, honey at the stump, the apple tree, toadstool, hat and mittens, the badger\'s den, the dive into the lodge, the raincoat, the hollow tree and a mushroom for a friend');
+  console.log('PASS mushrooms, berries, fire, the picnic table, honey at the stump, the apple tree, toadstool, hat and mittens, the badger\'s den, the dive into the lodge, the raincoat, the hollow tree, the Hochsitz with its field glasses and a mushroom for a friend');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exit(1);});

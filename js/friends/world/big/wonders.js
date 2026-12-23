@@ -189,6 +189,34 @@ export function wonderSteps(site, look, world, group) {
       for (let k = 0; k < 30; k++) { const c = list[(k * 7) % list.length], dx = c.x - x0, dz = c.z - z0, d = Math.hypot(dx, dz) || 1, red = k % 4 ? [1.3, .13, .08] : [1.35, .62, .12];
         add('soft', new THREE.SphereGeometry(r(.09, .12), 9, 7).scale(1, .92, 1), red, c.x + dx / d * .32, c.y - .28, c.z + dz / d * .32); add('soft', new THREE.CylinderGeometry(.008, .008, .09, 4), [.4, .3, .18], c.x + dx / d * .32, c.y - .14, c.z + dz / d * .32); }
       for (let k = 0; k < 7; k++) { const a = r(0, TAU), d = r(.8, 2.4), x = x0 + Math.cos(a) * d, z = z0 + Math.sin(a) * d; add('rock', new THREE.SphereGeometry(.1, 8, 6), k % 3 ? [1.3, .13, .08] : [1.35, .62, .12], x, ground(x, z) + .08, z); } },
+    // a Hochsitz as they stand at the edge of many Swiss meadows: a small box of weathered boards against a tree, on
+    // posts with crossed braces, open windows, a sloping roof with moss on it, and a ladder up to its door in the back
+    highseat() { tree({girth: .46, height: 1.24, cards: 92, crown: 2.7, size: [1.7, 1.15]});
+      const [bx, bz] = site.box, F = site.floor, W = 2.1, D = 1.75, H = 2.05, timber = [.98, .8, .62], grey = [[1.02, .9, .76], [.9, .78, .64], [1.1, .96, .8], [.84, .74, .62]], dark = [.66, .52, .4], cx = x0 + bx, cz = z0 + bz, y = y0 + F;
+      const put = (name, g, colour, lx, ly, lz) => add(name, g, colour, cx + lx, y + ly, cz + lz), any = () => grey[Math.floor(R() * grey.length)];
+      /** A round pole from a to b (local to the box's floor). */
+      const pole = (a, b, w, colour = timber) => { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A), g = new THREE.CylinderGeometry(w * .92, w, d.length(), 8); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())); const m = A.add(B).multiplyScalar(.5); put('wood', g, colour, m.x, m.y, m.z); };
+      const foot = (lx, lz) => ground(cx + lx, cz + lz) - y - .1;
+      // four posts, splayed a little, with crossed braces, and beams that rest on the tree
+      const at = [[-1, -1], [-1, 1], [1, -1], [1, 1]].map(([a, b]) => ({top: [a * (W / 2 - .06), 0, b * (D / 2 - .06)], low: [a * (W / 2 + (a < 0 ? .12 : -.02)), foot(a * W / 2, b * D / 2), b * (D / 2 + .1)]}));
+      for (const p of at) pole(p.low, p.top, .075); const mid = (p, k) => p.low.map((v, i) => v + (p.top[i] - v) * k);
+      for (const [a, b] of [[0, 1], [1, 3], [0, 2]]) { pole(mid(at[a], .22), mid(at[b], .9), .042, dark); pole(mid(at[b], .22), mid(at[a], .9), .042, dark); }
+      for (const s of [-1, 1]) pole([-W / 2 - .15, -.1, s * (D / 2 - .14)], [-bx + .1, -.1, s * (D / 2 - .3)], .07); pole([W / 2 - .1, -1.1, 0], [-bx, -.12, 0], .06, dark);
+      // floor boards, wall boards (upright, each a little different), window openings to the front and the sides
+      for (let k = 0; k < 8; k++) put('wood', new THREE.BoxGeometry(W + .1, .05, D / 8 - .008), any(), 0, 0, (k - 3.5) * D / 8);
+      const board = (lx, lz, w, h0, h1, side) => put('wood', side ? new THREE.BoxGeometry(.035, h1 - h0, w) : new THREE.BoxGeometry(w, h1 - h0, .035), any(), lx, (h0 + h1) / 2, lz), n = 9, bw = W / n, m = 8, dw = D / m;
+      for (let k = 0; k < n; k++) { const lx = (k - (n - 1) / 2) * bw; board(lx, -D / 2, bw - .008, 0, .78); board(lx, -D / 2, bw - .008, 1.62, H + .16); const door = k > 1 && k < 6; if (!door) board(lx, D / 2, bw - .008, 0, H - .16); else board(lx, D / 2, bw - .008, 1.56, H - .16); }
+      for (const s of [-1, 1]) for (let k = 0; k < m; k++) { const lz = (k - (m - 1) / 2) * dw, top = H + .02 - lz / D * .3; board(s * W / 2, lz, dw - .008, 0, k > 1 && k < 6 ? .78 : top, true); if (k > 1 && k < 6) board(s * W / 2, lz, dw - .008, 1.5, top, true); }
+      for (const [w, d, lx, ly, lz] of [[W + .14, .1, 0, .8, -D / 2], [W + .1, .06, 0, 1.6, -D / 2], [.05, .07, -.42, .8, D / 2 + .02], [.05, .07, .4, .8, D / 2 + .02]]) put('wood', new THREE.BoxGeometry(w, w < .1 ? 1.6 : .05, d), timber, lx, ly, lz);
+      for (const s of [-1, 1]) put('wood', new THREE.BoxGeometry(.09, .05, D * .56), timber, s * W / 2, .8, 0);
+      // the roof: overlapping boards that slope to the back, with cushions of moss
+      const tilt = .2, rz = lz => H + .1 - lz * Math.tan(tilt); for (let k = 0; k < 8; k++) { const lz = -D / 2 - .1 + k * .29; put('wood', new THREE.BoxGeometry(W + .5, .045, .36).rotateX(tilt + .05).rotateZ(r(-.008, .008)), k % 2 ? [.74, .62, .5] : [.84, .7, .56], r(-.02, .02), rz(lz), lz); }
+      for (let k = 0; k < 9; k++) { const lz = r(-.7, 1.1); put('rock', lump(R, r(.09, .2), 1, .2).scale(1.4, .28, 1).rotateX(tilt), k % 3 ? [.34, .54, .2] : [.46, .6, .24], r(-.95, .95), rz(lz) + .035, lz); }
+      // the ladder: two poles and rungs, tied to the box with rope
+      const zl = D / 2 + .07, out = 1.25, low = foot(0, zl + out); for (const s of [-1, 1]) { pole([s * .27, low, zl + out], [s * .24, .62, zl - .06 - .24], .042); add('rock', new THREE.TorusGeometry(.06, .016, 5, 12).rotateX(Math.PI / 2), [1.2, 1.05, .75], cx + s * .245, y + .12, cz + zl - .06); }
+      for (let k = 0; k < 10; k++) { const u = (k + .7) / 10.4, ly = low + (0 - low) * u; pole([-.3, ly, zl + out * (1 - u) + .02], [.3, ly, zl + out * (1 - u) + .02], .03, [1.2, 1, .78]); }
+      // grass and flowers at the feet of the posts, a salt lick for the Reh on a stump a few steps off
+      { const sx = x0 + 1.9, sz = z0 - 3.4, sy = ground(sx, sz); add('log', new THREE.CylinderGeometry(.2, .26, .7, 11), [1.1, .9, .7], sx, sy + .32, sz); add('rock', new THREE.BoxGeometry(.24, .16, .2), [1.5, 1.36, 1.3], sx, sy + .75, sz); } },
     // the top of the peak: a timber summit cross held by a cairn, with a tin box for the summit book, and a
     // snowman someone built a little below it
     summit() { const timber = [.92, .7, .5], greys = [[.7, .69, .66], [.6, .6, .59], [.78, .76, .72]], cx = x0 + .6, cz = z0 - .6, cy = ground(cx, cz);
