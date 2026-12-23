@@ -37992,6 +37992,15 @@
       "at": "2026-12-23T10:03:46.106Z",
       "seen": true,
       "operation": "7caa3354-1c3d-497a-acec-961d39495b3b"
+    },
+    "picnic/3-4@64e486bde3e0597b": {
+      "key": "picnic/3-4",
+      "revision": "64e486bde3e0597b",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T10:03:58.979Z",
+      "seen": true,
+      "operation": "e04fc531-330a-457f-8245-df04583f6b82"
     }
   },
   "history": [
