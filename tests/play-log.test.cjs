@@ -123,6 +123,19 @@ test('disabled state logging excludes startup, movement and outcomes while saves
 test('a task tested before normal recording has no invented first-try result',()=>{
  const f=fixture(),s={id:'add',round:0,work:{},solved:false,logTested:true,questions:[{}],iterationIds:['add/1-1']},{run}=visit(f,s);run.show({});run.answer(2,true);run.stop();assert.equal(f.log.exportData().summary.iterations[0].firstTryRate,null);assert.equal(f.log.exportData().events.find(e=>e.event==='iteration_presented').resumed,true);
 });
+test('a whole plan that ends at a rock is a wrong answer; only a single step is a bump',()=>{
+ const f=fixture(),session={id:'robot',round:0,work:{},solved:false,questions:[{kind:'robot'}],iterationIds:['robot/plan-1']};
+ const run=createVisit({session,puzzle:{host:'deer',revision:'puzzle-r1'},record:f.log.record,definition:id=>({puzzleId:'robot',iterationId:id,revision:'task-r1',question:{kind:'robot',size:4,plan:true}}),now:f.now,id:()=>String(++f.sequence)});
+ run.show({kind:'robot',plan:true});run.answer({plan:['u','l'],blocked:1},false,'Hier ist kein freier Weg.');run.answer(['u','r'],true);run.finish();run.stop();
+ const p=f.log.exportData().summary.puzzles[0];assert.equal(p.wrongAnswers,1);assert.equal(p.blockedSteps,0);assert.equal(p.cleanSolveRate,0);
+});
+test('the rating system hears of answers and wrong plans, never of a bump',()=>{
+ const heard=[],vm=require('node:vm'),window={addEventListener(){},FK:{settings:{get(){},set(){}},on(){},emit:(name,d)=>heard.push([name,d.correct])}};
+ vm.runInNewContext(require('node:fs').readFileSync(require('node:path').join(__dirname,'../js/friends/play-log.js'),'utf8'),{window,globalThis:window,self:window,location:{search:''},URLSearchParams,performance,document:{addEventListener(){}},addEventListener(){}});
+ const L=window.FK.playLog,rock='Hier ist kein freier Weg.';
+ L.answer({control:null,work:{route:{}}},false,rock);assert.deepEqual(heard,[]);
+ L.answer({plan:['u'],blocked:0},false,rock);L.answer(3,false,'Schau noch einmal.');L.answer(4,true);assert.deepEqual(heard,[['puzzle-answer',false],['puzzle-answer',false],['puzzle-answer',true]]);
+});
 test('blocked route steps are not wrong answers; construction tasks get a clean-solve rate; route failures are split',()=>{
  const f=fixture(),session={id:'robot',round:0,work:{},solved:false,questions:[{kind:'robot'}],iterationIds:['robot/1-1']};
  const run=createVisit({session,puzzle:{host:'deer',revision:'puzzle-r1'},record:f.log.record,definition:id=>({puzzleId:'robot',iterationId:id,revision:'task-r1',question:{kind:'robot',size:4}}),now:f.now,id:()=>String(++f.sequence)});

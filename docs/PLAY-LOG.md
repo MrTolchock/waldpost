@@ -56,7 +56,7 @@ The export includes the question definitions and interpretation guide, so the AI
 
 Since Entwicklung 1.0.5:
 
-- **Blocked steps:** a step into a rock or off the board in «Schritte im Raum planen» is logged as `puzzle_action` `blocked_step`, not as a wrong answer.
+- **Blocked steps:** a step into a rock or off the board in «Schritte im Raum planen» is logged as `puzzle_action` `blocked_step`, not as a wrong answer, and the rating system does not hear of it. A whole plan that ends at a rock (since 10.2.2) is a wrong answer.
 - **Clean-solve rate:** construction and tracing Aufgaben get a `cleanSolveRate`.
 - **Route failures:** each `route_failure` records the tap (`x`, `z`), Fuchs' position, `nearWonder` and `cave`. Its `reason` is `blocked` (unreachable tap) or `stuck` (a walk that got wedged), and `summary.flow.routeFailureKinds` counts them.
 

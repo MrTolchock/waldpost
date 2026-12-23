@@ -138,6 +138,8 @@
     return {record,flush,exportData,clear,status:()=>({enabled:enabled()&&!metadata().development,events:events.length,error,persisted:!dirty&&!error,truncated,droppedEvents:dropped,droppedPuzzleEvents:droppedPuzzle,droppedWorldEvents:droppedWorld,summarizedMovementEvents:summarized,storedCharacters:stored,maxStorageCharacters:maxCharacters})};
   }
   const BLOCKED_STEP='Hier ist kein freier Weg.';
+  // Step by step, a bump into a rock is part of finding the way. A whole plan that ends at a rock is a wrong answer.
+  const isBump=(selected,correct,feedback)=>correct===false&&feedback===BLOCKED_STEP&&!Array.isArray(selected?.plan);
   const median=values=>{if(!values.length)return null;const a=values.slice().sort((x,y)=>x-y),i=Math.floor(a.length/2);return Math.round(a.length%2?a[i]:(a[i-1]+a[i])/2);};
   const quantile=(values,q)=>{const a=values.slice().sort((x,y)=>x-y),i=(a.length-1)*q,lo=Math.floor(i);return Math.round(a[lo]+(a[Math.ceil(i)]-a[lo])*(i-lo));};
   function summarize(events,definitions){
@@ -194,7 +196,7 @@
       if(!current||current.correct||closed)return;
       // A step into a rock or off the board («Schritte im Raum planen») is part of finding the way, not an answer
       // (play log 5 Dec 2026: such bumps were counted as wrong answers). The puzzle screen stays unchanged.
-      if(correct===false&&feedback===BLOCKED_STEP){emit('puzzle_action',{...context,action:'blocked_step',selected,activeMs:clock()-current.start});return;}
+      if(isBump(selected,correct,feedback)){emit('puzzle_action',{...context,action:'blocked_step',selected,activeMs:clock()-current.start});return;}
       const activeMs=clock()-current.start;current.attempts++;emit('puzzle_attempt',{...context,selected,correct,feedback,attemptInVisit:current.attempts,activeMs});
       if(correct){current.correct=true;reasons.add('feedback');}
     }
@@ -204,7 +206,7 @@
     function stop(reason='navigation'){if(closed)return;const active=clock();if(current&&!current.correct)emit('iteration_interrupted',{activeMs:active-current.start});emit('puzzle_visit_ended',{reason,completed,visitActiveMs:active});closed=true;}
     return {show,answer,action,pause,finish,stop,celebration:()=>emit('celebration_finished')};
   }
-  const api={createRecorder,createVisit,summarize,encode,createEncoder,decode,collapseMovement,isPuzzle};
+  const api={createRecorder,createVisit,isBump,summarize,encode,createEncoder,decode,collapseMovement,isPuzzle};
   if(typeof module!=='undefined')module.exports=api;else{
     root.PlayLog=api;const FK=root.FK;let active=null,activeSession=null,shownAt=0;   // shownAt: wall clock for the rating system's guess rule
     const safe=fn=>{try{return fn();}catch{/* Diagnostics must not change game behaviour. */}};
@@ -247,7 +249,7 @@
           return {puzzleId:session.id,iterationId,revision:C.iterationRevision(session.id,it),puzzleRevision:C.puzzleRevision(session.id),title:puzzle.title,competence:puzzle.competence,reference:puzzle.reference,difficulty:puzzle.difficulty,instruction:puzzle.instruction,question:it.question,...(it.question.kind==='trace'?{authoredStrokes:FK.glyphs.data[it.question.glyph].strokes}:{})};
         }});delete session.logTested;FK.puzzleRounds.save(session);
       });},
-      show:question=>{shownAt=performance.now();return safe(()=>active?.show(question));},answer:(value,correct,feedback)=>{safe(()=>FK.emit('puzzle-answer',{correct:!!correct,ms:Math.round(performance.now()-shownAt)}));return safe(()=>active?.answer(value,correct,feedback,{inputMethod:FK.play?.inputMethod?.()||'unknown'}));},
+      show:question=>{shownAt=performance.now();return safe(()=>active?.show(question));},answer:(value,correct,feedback)=>{if(!isBump(value,correct,feedback))safe(()=>FK.emit('puzzle-answer',{correct:!!correct,ms:Math.round(performance.now()-shownAt)}));return safe(()=>active?.answer(value,correct,feedback,{inputMethod:FK.play?.inputMethod?.()||'unknown'}));},
       place:(subject,details)=>safe(()=>active?.action('puzzle_action',{action:'place',subject,...details,inputMethod:FK.play?.inputMethod?.()||'unknown'})),
       button(label,node){safe(()=>{const r=node?.getBoundingClientRect();active?.action(label==='Spiel erklären'?'instruction_requested':'puzzle_action',{control:label,action:/zurücksetzen|neu ordnen/i.test(label)?'reset':/nochmals anschauen/i.test(label)?'reinspect':'button',selection:node?{answer:node.dataset.answer,shape:node.dataset.shape,rotation:node.dataset.rotation,cell:node.dataset.cell,part:node.dataset.part,pressedBefore:node.getAttribute('aria-pressed')}:undefined,inputMethod:FK.play?.inputMethod?.()||'unknown',targetSize:r?{width:Math.round(r.width),height:Math.round(r.height)}:undefined});});},
       issue:(reason,node,inputMethod)=>safe(()=>{if(node?.closest('.screen-puzzle,.screen-trace')&&!node.closest('.topbar'))active?.action('input_issue',{reason,control:node.getAttribute('aria-label')||null,inputMethod});}),
