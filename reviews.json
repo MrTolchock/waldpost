@@ -37362,6 +37362,15 @@
       "at": "2026-12-23T09:28:43.122Z",
       "seen": true,
       "operation": "0d950364-122d-4ed1-83fa-47f7e6b1401d"
+    },
+    "picnic/weniger-2@cafab6024ddf425a": {
+      "key": "picnic/weniger-2",
+      "revision": "cafab6024ddf425a",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T09:28:53.692Z",
+      "seen": true,
+      "operation": "63434f6a-d8ee-4600-979e-2e1c8035ca4c"
     }
   },
   "history": [
