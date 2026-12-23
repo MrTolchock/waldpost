@@ -37569,6 +37569,15 @@
       "at": "2026-12-23T09:32:21.764Z",
       "seen": true,
       "operation": "39971a32-8f31-46ba-8cc6-6350a017b775"
+    },
+    "robot/plan-20@c5f1bc21540d6e01": {
+      "key": "robot/plan-20",
+      "revision": "c5f1bc21540d6e01",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T09:34:38.351Z",
+      "seen": true,
+      "operation": "a90476a3-8b98-4970-901b-0d9697572042"
     }
   },
   "history": [
