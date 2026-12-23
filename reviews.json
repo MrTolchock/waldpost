@@ -37452,6 +37452,15 @@
       "at": "2026-12-23T09:30:10.764Z",
       "seen": true,
       "operation": "8ace8895-687a-4634-84ab-157fb6185445"
+    },
+    "picnic/halb-3@bbef04105cbc270a": {
+      "key": "picnic/halb-3",
+      "revision": "bbef04105cbc270a",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T09:30:19.998Z",
+      "seen": true,
+      "operation": "210a251b-a6f4-405d-b8e0-c17a30238bbf"
     }
   },
   "history": [
