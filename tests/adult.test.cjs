@@ -3,9 +3,9 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const source=fs.readFileSync(path.join(__dirname,'../js/core/adult.js'),'utf8');
 function load(store,clock){const window={};vm.runInNewContext(source,{window,localStorage:store,Date:{now:()=>clock.now},Number,String});return window.FK.adult;}
 function storage(){const m=new Map();return {getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k)};}
-test('one solved question counts for 30 minutes, also on another page of the same address',()=>{
+test('one solved question counts for one minute, also on another page of the same address',()=>{
   const store=storage(),clock={now:1e12},a=load(store,clock);
-  assert.equal(a.unlocked(),false);a.unlock();assert.equal(a.unlocked(),true);
+  assert.equal(a.unlocked(),false);assert.equal(a.DURATION,60*1000);a.unlock();assert.equal(a.unlocked(),true);
   const other=load(store,clock);clock.now+=a.DURATION-1;assert.equal(other.unlocked(),true);
   clock.now+=1;assert.equal(other.unlocked(),false);assert.equal(a.unlocked(),false);
 });
