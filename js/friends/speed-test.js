@@ -7,6 +7,7 @@
 import {forestPlaces as P} from './forest3d.js';
 import {christmasTime} from './world/big/season.js';
 import {fpsLevel} from './perf.js';
+import {measureParts, partsText} from './speed-parts.js';
 const {h} = window.FK;
 
 /* Each stop: name, spot [x, z] or room (a place Fuchs goes into), walk (where he strolls to), rain, hour (0 morning … 1 evening). */
@@ -27,6 +28,8 @@ export const STOPS = [
   {name: 'Dachs im Regen', at: near('badger'), walk: near('home', 1.5), rain: true},
   {name: 'Teich im Regen', at: [38, -8], walk: [29, -4], rain: true},
 ];
+// «Genaue Messung»: these few places, taken apart (speed-parts.js).
+const APART = ['Teich', 'Zuhause im Regen', 'Dachs im Regen'];
 const SETTLE = 1.5, STAND = 3, WALK = 4, ROOM = 4;
 
 /** Pictures per second, the longest picture (ms) and the game's own work per picture (ms) from a stop's frames. */
@@ -68,16 +71,18 @@ export function createSpeedTest({root, go, restore}) {
       if (stopped || left <= 0 || until?.()) { perf().watch(null, true); done(); }
     });
   });
-  async function visit(stop) {
-    const f = forest(), got = {frames: [], work: []};
-    f.weather(!!stop.rain, true, true); f.timeOfDay(stop.hour ?? .5, true);
+  async function arrive(stop) {
+    const f = forest(); f.weather(!!stop.rain, true, true); f.timeOfDay(stop.hour ?? .5, true);
     if (stop.room) { f.visitRoom(stop.room); await run(8, null, () => f.secret); } else f.teleport(...stop.at);
     await run(SETTLE);
+  }
+  async function visit(stop) {
+    const f = forest(), got = {frames: [], work: []}; await arrive(stop);
     if (stop.room) await run(ROOM, got);
     else { await run(STAND, got); if (!stopped) f.walkTo(...stop.walk); await run(stop.walkFor || WALK, got); f.stop(); }
     return {name: stop.name, ...summary(got.frames, got.work)};
   }
-  async function start() {
+  async function start(apart = false) {
     if (cover) return;
     go(); if (window.FK.friendsView?.().area !== 'forest') { window.FK.ui.toast('Der Tempo-Test geht nur im Wald.'); return; }
     const from = forest().position, list = [], label = h('p', {role: 'status'}); stopped = false;
@@ -85,19 +90,35 @@ export function createSpeedTest({root, go, restore}) {
     cover = h('div', {class: 'ff-speed'}, h('div', {class: 'ff-speed-bar'}, label, button('Abbrechen', stop))); root.append(cover); root.classList.add('ff-speed-on');
     document.addEventListener('visibilitychange', hidden);
     try { wake = navigator.wakeLock?.request('screen').catch(() => null); } catch { wake = null; }   // or the phone darkens its screen half way
-    try { for (const [i, s] of STOPS.entries()) { label.textContent = `Tempo-Test ${i + 1}/${STOPS.length}: ${s.name}`; const r = await visit(s); if (stopped) break; list.push(r); } }
+    const stops = apart ? STOPS.filter(s => APART.includes(s.name)) : STOPS, texts = [];
+    try {
+      for (const [i, s] of stops.entries()) {
+        label.textContent = `${apart ? 'Genaue Messung' : 'Tempo-Test'} ${i + 1}/${stops.length}: ${s.name}`;
+        if (apart) { await arrive(s); const f = forest(); texts.push(partsText(s.name, await measureParts({renderer: perf().renderer, scene: f.scene, camera: f.camera, mirror: f.mirror, rest: () => new Promise(requestAnimationFrame), stopped: () => stopped}))); if (stopped) break; continue; }
+        const r = await visit(s); if (stopped) break; list.push(r);
+      }
+    }
     finally {
       const scale = perf().stats.full; perf().watch(null); document.removeEventListener('visibilitychange', hidden); wake?.then(w => w?.release()).catch(() => {}); wake = null;
       forest().teleport(from.x, from.z); restore(); cover.remove(); cover = null; root.classList.remove('ff-speed-on');
-      if (list.length) show(list, {version: window.FK.DEV_VERSION, device: device(), window: `${innerWidth} × ${innerHeight}`, scale}); else window.FK.ui.toast('Der Tempo-Test wurde abgebrochen.');
+      if (texts.length) showText('Genaue Messung', [`Waldpost Genaue Messung, Entwicklung ${window.FK.DEV_VERSION}`, device(), `Fenster ${innerWidth} × ${innerHeight}, Schärfe ${scale}`, ...texts].join('\n'));
+      else if (list.length) show(list, {version: window.FK.DEV_VERSION, device: device(), window: `${innerWidth} × ${innerHeight}`, scale}); else window.FK.ui.toast('Der Tempo-Test wurde abgebrochen.');
     }
   }
-  function show(list, about) {
-    const text = report(list, about), copy = button('Kopieren', async () => {
-      try { await navigator.clipboard.writeText(text); } catch { const area = h('textarea', {class: 'ff-speed-text', readonly: true}); area.value = text; box.append(area); area.select(); document.execCommand('copy'); area.remove(); }
+  const close = () => { cover?.remove(); cover = null; };
+  function copier(text) {
+    const copy = button('Kopieren', async () => {
+      try { await navigator.clipboard.writeText(text); } catch { const area = h('textarea', {class: 'ff-speed-text', readonly: true}); area.value = text; copy.after(area); area.select(); document.execCommand('copy'); area.remove(); }
       copy.textContent = 'Kopiert';
     });
-    const close = () => { cover?.remove(); cover = null; };
+    return copy;
+  }
+  function showText(title, text) {
+    const copy = copier(text); cover = h('div', {class: 'ff-speed ff-speed-done'}, h('div', {class: 'ff-speed-result', role: 'dialog', 'aria-label': title}, h('h2', {text: title}), h('p', {text: 'Was ein Bild die Grafik kostet. Bitte kopieren und einfügen.'}), h('div', {class: 'ff-test-chips'}, copy, button('Schliessen', close)), h('pre', {text})));
+    root.append(cover); copy.focus({preventScroll: true});
+  }
+  function show(list, about) {
+    const copy = copier(report(list, about));
     const box = h('div', {class: 'ff-speed-result', role: 'dialog', 'aria-label': 'Tempo-Test'}, h('h2', {text: 'Tempo-Test'}),
       h('p', {text: (list.length < STOPS.length ? `Abgebrochen nach ${list.length} von ${STOPS.length} Orten. ` : '') + 'Bilder pro Sekunde, das Langsamste zuerst.'}),
       ...(capped(list) ? [h('p', {text: 'Überall etwa 30: vermutlich ist der Stromsparmodus an. Bitte ausschalten und nochmals messen.'})] : []),
