@@ -37281,6 +37281,15 @@
       "at": "2026-12-22T21:09:57.124Z",
       "seen": true,
       "operation": "d1f11c38-c99c-4376-af73-87941056c987"
+    },
+    "picnic/mehr-0@1941e2e4efff28b4": {
+      "key": "picnic/mehr-0",
+      "revision": "1941e2e4efff28b4",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T09:26:14.477Z",
+      "seen": true,
+      "operation": "e49167cd-b856-4b67-8bf7-f4a5fcfafef4"
     }
   },
   "history": [
