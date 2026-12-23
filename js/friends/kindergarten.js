@@ -60,41 +60,8 @@
     subtract:[['count','0.4'],['rocket','0.4']],
     bridge:[['count','1.1'],['rocket','0.4'],['neighbours','0.4']]
   };
-  const MIN_PLAYED=10,ASK_AGAIN=10,MIN_FRIENDS=3;
-  // The parent's choices on this device, per save like her ratings: on {id:true|false}, later {id:letters when asked}.
-  const key=()=>'farbtupf.kindergarten.'+(FK.player?.namespace?.()||'child2')+'.v1';
-  let choices=null;
-  function chosen(){
-    if(choices)return choices;let saved=null;try{saved=JSON.parse(localStorage.getItem(key()));}catch{}
-    const map=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
-    return choices={version:1,on:map(saved?.on),later:map(saved?.later)};
-  }
-  function keep(next){try{localStorage.setItem(key(),JSON.stringify(next));}catch{return false;}choices=next;FK.emit?.('kindergarten-change');return true;}
-  const picked=id=>has(id)&&(typeof chosen().on[id]==='boolean'?chosen().on[id]:PICKS.includes(id));
-  // Letters go to a different friend each time, so a few friends always keep a Rätsel.
-  function pick(id,on){
-    if(!has(id))return false;
-    const friends=new Set(FK.friendsLibrary.catalogue().filter(g=>g.id===id?on:picked(g.id)).map(g=>g.host));
-    if(!on&&friends.size<MIN_FRIENDS)return false;
-    return keep({...chosen(),on:{...chosen().on,[id]:!!on}});
-  }
-  const letters=()=>FK.friends?.mail?.().completed||0;
-  const later=id=>keep({...chosen(),later:{...chosen().later,[id]:letters()}});
-  function manages(id,stufe){
-    const s=FK.puzzleRating?.summary(id);if(!s||s.played<MIN_PLAYED)return false;
-    const can=FK.lernweg.where(id,s.rating,FK.puzzleRating.played(id))?.can;
-    return !!can&&step(can.level).rank>=step(stufe).rank;
-  }
   const says=(id,stufe)=>STEPS[id]?.[stufe]||FK.lernweg.step(id,stufe);
-  // The next Rätsel to try, or null: {id, because: what she manages, starts: its easiest step}.
-  function recommend(){
-    for(const [id,needs]of Object.entries(NEEDS)){
-      // One the parent switched off is not suggested again.
-      if(picked(id)||chosen().on[id]===false||FK.puzzleReview&&!FK.puzzleReview.ready(id))continue;
-      const asked=chosen().later[id];if(Number.isFinite(asked)&&letters()>=asked&&letters()-asked<ASK_AGAIN)continue;
-      if(needs.every(n=>manages(...n)))return {id,because:needs.map(n=>says(...n)),starts:says(id,distribution(id)[0][0])};
-    }
-    return null;
-  }
-  FK.kindergarten={PICKS,NEEDS,picked,pick,later,recommend,SCALE,MEMORY:L.MEMORY,SUBJECTS:L.SUBJECTS,STEPS,has,step,level,levels,items,distribution,select,subject:L.subject,path:L.path,rule:id=>RULES[id]?.[0]||null};
+  // What the parents chose for her on this device (js/friends/choices.js).
+  const mine=()=>FK.choices.of('child2'),picked=id=>mine().picked(id),pick=(id,on)=>mine().pick(id,on),later=id=>mine().later(id),recommend=()=>mine().recommend();
+  FK.kindergarten={PICKS,NEEDS,says,picked,pick,later,recommend,SCALE,MEMORY:L.MEMORY,SUBJECTS:L.SUBJECTS,STEPS,has,step,level,levels,items,distribution,select,subject:L.subject,path:L.path,rule:id=>RULES[id]?.[0]||null};
 })();

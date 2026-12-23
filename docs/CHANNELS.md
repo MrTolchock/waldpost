@@ -17,16 +17,26 @@ Since **10.0.0** Waldpost exists twice on the same site:
 
 ## «Wer spielt?»
 
-Every fresh app start shows **«Wer spielt?»** (`js/friends/players.js`, `js/core/player.js`): cards with only a picture and a name, three in version 11 and four from version 12.
+Every fresh app start shows **«Wer spielt?»** (`js/friends/players.js`, `js/core/player.js`): a large card per child with picture, name and whether a letter waits, a small one for a guest, and a lock for the parents. A child can only choose who plays; the leaf with the name in the forest leads back here, and the same player goes straight on. Everything else is behind the [parents' code](#the-parents-area).
 
-- **The child** (Ahornblatt; the cards are one set of painted forest finds, never an animal, because the fox is the game's own character; with the name typed once in **Einstellungen → Spieler → Namen der Kinder**, a fold that stands open while a name is missing, and kept only on this device; «Kind» until then): the children's version with the existing save and play log.
-- **The kindergarten child** (from version 12, see [below](#the-kindergarten-child-comes-with-version-12); Birkenblatt; named in the same place, «Kind 2» until then): the children's version with only the [kindergarten Rätsel](../design/LEVELS.md), her own save (`farbtupf.friends.child2.v1`, `farbtupf.puzzles.child2.v1`, `farbtupf.ratings.child2.v1`, `farbtupf.kindergarten.child2.v1` for the Rätsel switched on or off in her Settings) and her own play log. In the development copy **Einstellungen → Spieler → Als Kindergartenkind ausprobieren** opens the same game with a development save and no log.
-- **Gast** (Tannenzapfen): the children's version with its own save (`farbtupf.friends.guest.v1`, `farbtupf.puzzles.guest.v1`, `farbtupf.ratings.guest.v1`) and no play log. **Einstellungen → Spieler → Gast neu starten** clears only that save.
-- **Entwicklung** (Eichel): after the parent question, the development copy, once it is checked to be published and reachable. Its own save, no play log.
+- **The child** (Ahornblatt; the pictures are one set of painted forest finds, never an animal, because the fox is the game's own character; «Kind 1» until a name is typed): the children's version with the existing save and play log.
+- **The kindergarten child** (from version 12, see [below](#the-kindergarten-child-comes-with-version-12); Birkenblatt; «Kind 2» until a name is typed): the children's version with the [kindergarten Rätsel](../design/LEVELS.md), her own save (`farbtupf.friends.child2.v1`, `farbtupf.puzzles.child2.v1`, `farbtupf.ratings.child2.v1`, `farbtupf.kindergarten.child2.v1` for the Rätsel switched on or off) and her own play log.
+- **Gast** (Tannenzapfen): the children's version with its own save (`farbtupf.friends.guest.v1`, `farbtupf.puzzles.guest.v1`, `farbtupf.ratings.guest.v1`) and no play log.
 
-One solved parent question opens every adult menu for **one minute** on that device, counted from the last adult menu opened or from leaving Settings, also after a reload and in both copies (`js/core/adult.js`). It ends early when one of the children starts a Rätsel from a letter; a guest and the development copy do not end it.
+The choice lasts one app session and is never remembered. A local test server shows the screen only with `?players=1`.
 
-Below the cards the screen shows the installed and published versions of both copies with one update button, so updates are done here. **Einstellungen → Spieler → Spieler wechseln** returns to the screen. The choice lasts one app session and is never remembered: the development copy returns to the children's version by itself after **two minutes in the background** or in any fresh app session that did not enter it from «Wer spielt?». A local test server shows the screen only with `?players=1`. Both copies share one origin, so they use separate storage keys and separate offline caches; the children's service worker neither answers nor deletes anything under `dev/`.
+### The parents' area
+
+The lock on «Wer spielt?», in the forest and at the end of a round leads to it (`js/ui/code-gate.js`, `js/core/adult.js`, `js/friends/settings.js`).
+
+- **Code.** Four digits on a keypad, chosen once per device after today's calculation, kept in `waldpost.adult-code` for both copies of the app. Five wrong codes pause the keypad for a minute. «Code vergessen?» asks a harder calculation and then for a new code. It keeps children out; it is no protection against an adult.
+- **One minute.** After a correct code the area opens without it for one minute, counted from leaving it, also after a reload and in both copies. It ends early when a round is started or a child starts a Rätsel from a letter.
+- **Neue Runde** (opens first): the number of letters and the start, for the child chosen at the top. It can hand the device from one child to the other ([letter sessions](LETTER-SESSIONS.md)).
+- **[Lernstand](LERNSTAND.md)**, **Rätsel** (switches per child, recommendations, and on `dev` the Rätsel-Prüfung) and **App** (sounds, names, code, versions and updates, development copy, play log, licences).
+
+### The development copy
+
+**Entwicklung** in the parents' area, or **App → Entwicklung öffnen**, opens it once it is checked to be published and reachable. Both children appear there too, each with a test save (`farbtupf.friends.development.v1`, `farbtupf.friends.development.child2.v1`) and no play log; their real saves are never written there. **Zur Kinderversion** leads back, and it returns by itself after **two minutes in the background** or in any fresh app session that did not enter it from the parents' area. Both copies share one origin, so they use separate storage keys and separate offline caches; the children's service worker neither answers nor deletes anything under `dev/`.
 
 ### The kindergarten child comes with version 12
 
@@ -34,8 +44,8 @@ The owner's plan (23 Dec 2026): version 11 is everything on `dev` except the kin
 
 Until then an adult plays her game in the development copy, which always has her latest selection:
 
-- In the children's version, **Einstellungen → Spieler → Als Kindergartenkind ausprobieren** opens the development copy directly in her game. The same button is in the development copy's own settings.
-- **Kindergarten-Test neu starten** (development copy, in her game) clears only that test game, for a first day from the start.
+- **Kind 2** on «Wer spielt?» of the development copy opens her game with a test save.
+- **App → Testspiel des Kindergartenkindes → Neu starten** (development copy) clears only that test game, for a first day from the start.
 - On a local test server `?players=1&kindergarten=1` shows her card as in version 12.
 
 ## Working on the development version

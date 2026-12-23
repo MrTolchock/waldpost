@@ -316,3 +316,14 @@ The kindergarten child's card and name field wait for version 12, so «Wer spiel
 ## Settings: most used first — 23 December 2026, Entwicklung 12.0.1
 
 Owner: restart and number of letters are used most, the names only once. «Briefe pro Spielrunde» is now the first card, with **Neue Briefreise starten** directly below the slider and the explanation after it as a note. «Spieler» follows with its buttons; the name fields sit below them in a quiet fold, «Namen der Kinder», open only while a name is missing. Colours, type and frames are unchanged.
+
+## Start screen, parents' code and parents' area — 23 December 2026, Entwicklung 12.0.7
+
+Owner's sign-off on the tappable proposal («Build it as shown»). Rätsel screens and every puzzle fingerprint are unchanged; no new pictures.
+
+- **«Wer spielt?»**: one large card per child (painted leaf, name in Andika, «Ein Brief wartet» or «Der Fuchs schläft»), a small one for the guest, a quiet lock at the edge. Entwicklung, versions and updates moved behind the code. On a phone held sideways picture and name stand side by side, so all of it fits.
+- **Forest toolbar**: the child's leaf with the name, the letter count, the map in the forest, and the lock in place of the settings symbol, in the shared cream frame.
+- **End of a round**: «Wer spielt?» and «Neue Runde» with words.
+- **Keypad**: the shared window with its drawn X; keys at least 44 px high, on a phone held sideways beside the question.
+- **Parents' area**: flat and denser than the child's screens, because adults read it: a rail with four pages (a bottom row on phones), Baloo 2 only for headings, Andika for the rest. Green marks the chosen child, page and number, rust only «schwer». Dots show ten first tries, filled or open, so they do not depend on colour. No Stufen numbers.
+- Checked at 1080 × 810, 810 × 1080, 844 × 390, 390 × 844 and 320 px: no sideways scrolling, nothing cut off.

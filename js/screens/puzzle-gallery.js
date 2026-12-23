@@ -1,4 +1,4 @@
-/* Puzzle-Galerie (adults, from settings): every puzzle that is signed off for children, filtered by friend.
+/* Rätsel-Galerie (adults, from the parents' area): every puzzle that is signed off for children, filtered by friend.
    A card plays a normal round of five tasks of that puzzle. Gallery rounds are never saved as the child's round,
    never complete a letter and are not observed by the usage log (FK.puzzleReview.play). The review of puzzles
    is a separate screen, Puzzle-Prüfung (js/screens/puzzle-review.js). */
@@ -23,7 +23,7 @@
   }
   FK.screen('puzzle-gallery',{
     build(root){root.classList.add('ff-settings-screen');body=h('div',{class:'ff-settings-body review-body'});root.append(FK.ui.topbar({title:"Rätsel-Galerie",stars:false,onBack:()=>FK.go('settings',{},{isBack:true})}),h('div',{class:'scroll'},body));},
-    enter(){if(!V.authorized){FK.go('settings');return;}draw();},
+    enter(){if(V.leaveTogether()){FK.go('settings',{},{isBack:true});return;}if(!V.authorized){FK.go('settings');return;}draw();},
     leave(){}
   });
   FK.on?.('puzzle-review-change',()=>{if(FK.current?.()==='puzzle-gallery')draw();});

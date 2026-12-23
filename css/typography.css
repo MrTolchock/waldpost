@@ -34,11 +34,10 @@ button,input,select,textarea { font-family:var(--type-body); }
 .friends-interface .ff-settings-body .review-feedback-list p { margin:6px 0 10px; }
 .friends-interface .ff-settings-body .ff-developer-panel { margin-top:24px;padding:18px;border:1px solid var(--wb-paper-edge);border-radius:16px;background:var(--wb-paper-inset); }
 .friends-interface .ff-settings-body .ff-developer-panel h3 { margin:0 0 10px; }
-.friends-interface .ff-settings-body :is(p,.setting-head small,.ff-letter-slider-row small) { margin:0;font:inherit;color:inherit; }
-.friends-interface .ff-settings-body .ff-setting-toggle,.friends-interface .ff-settings-body .ff-letter-range>span:first-child { font:700 var(--type-size-label)/1.4 var(--type-body);color:inherit; }
+.friends-interface .ff-settings-body :is(p,.setting-head small) { margin:0;font:inherit;color:inherit; }
+.friends-interface .ff-settings-body .ff-setting-toggle { font:700 var(--type-size-label)/1.4 var(--type-body);color:inherit; }
 .friends-interface .ff-settings-body .btn { --lbl:var(--type-size-label);font:700 var(--type-size-label)/1.4 var(--type-body);color:inherit; }
 .friends-interface .ff-settings-body .btn .lbl { margin:0;font:inherit;color:inherit;white-space:normal; }
-.friends-interface .ff-settings-body .ff-settings-version { text-align:left; }
 .friends-interface :is(.ff-font-choices)>button { font:700 var(--type-size-label)/1.35 var(--type-body); }
 /* Learning screens keep a single family even for their titles and end cards. */
 :is(.screen-puzzle,.screen-trace,.screen-learn,.screen-adventure,.screen-expedition,.screen-read,.screen-dots,.screen-color) { --font:var(--type-learning);--wb-display:var(--type-learning);--type-size-title:var(--type-size-learning-title); }
@@ -46,7 +45,7 @@ button,input,select,textarea { font-family:var(--type-body); }
 :is(.screen-puzzle,.screen-trace,.screen-learn,.screen-adventure,.screen-expedition,.screen-read,.screen-dots,.screen-color) :is(.topbar .title,h1,h2,h3) {
   font-family:var(--type-learning);font-weight:700;letter-spacing:0;
 }
-.gate-task,.gate-input { font-family:var(--type-learning);font-weight:700;font-variant-numeric:tabular-nums; }
+.gate-task,.gate-typed { font-family:var(--type-learning);font-weight:700;font-variant-numeric:tabular-nums; }
 .modal-title,.pop-title { font-family:var(--type-heading);font-weight:700; }
 .modal-title.read { font-family:var(--type-learning); }
 .modal :is(p,label,input),.toast { font-family:var(--type-body); }

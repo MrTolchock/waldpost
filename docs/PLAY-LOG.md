@@ -1,6 +1,6 @@
 # Local gameplay log for AI analysis
 
-Open **Einstellungen → Spielprotokoll → Protokoll für KI exportieren** (while the child is playing). This downloads a JSON file for analysis in an AI tool of your choice. The game does not send gameplay records to GitHub or an AI service. The separate [editorial review ledger](REVIEW-STORAGE.md) still uses GitHub.
+Open the [parents' area](CHANNELS.md#the-parents-area), choose the child at the top, then **App → Spielprotokoll → Exportieren**. What the log says about a child is shown in the [Lernstand](LERNSTAND.md); the export downloads a JSON file for analysis in an AI tool of your choice. The game does not send gameplay records to GitHub or an AI service. The separate [editorial review ledger](REVIEW-STORAGE.md) still uses GitHub.
 
 There is no manual **Spielstand sichern** control. The small automatic journey state retains the current letter, remaining parent allowance, shuffled order, unfinished questions and settings. It prevents a refresh from granting extra letters or discarding an interrupted task. Historical storage keys/data remain intact. This operational state is separate from the analysis log.
 
@@ -17,7 +17,7 @@ Owner review previews never produce child puzzle observations. Developer mode ad
 
 ## Players
 
-Both children record, each in their own log (the kindergarten child from [version 12](CHANNELS.md#the-kindergarten-child-comes-with-version-12); the kindergarten child's key is `farbtupf.friends.child2.v1.log`, her export is named `waldpost-spielprotokoll-kindergarten-YYYY-MM-DD.json`). The export always covers the child who is playing. On **«Wer spielt?»** ([children's and development version](CHANNELS.md)) **Gast** plays the children's version with its own save and no play log, and **Entwicklung** opens the separate development version, which has its own save and records nothing. The children's play log and journey stay exactly as they were. The choice is never remembered: every fresh app start asks again. A setting `developerMode` left by an earlier version is cleared.
+Both children record, each in their own log (the kindergarten child from [version 12](CHANNELS.md#the-kindergarten-child-comes-with-version-12); the kindergarten child's key is `farbtupf.friends.child2.v1.log`, her export is named `waldpost-spielprotokoll-kindergarten-YYYY-MM-DD.json`). The export covers the child chosen in the parents' area, whoever is playing. On **«Wer spielt?»** ([children's and development version](CHANNELS.md)) **Gast** plays the children's version with its own save and no play log, and the development version has its own saves and records nothing. The children's play log and journey stay exactly as they were. The choice is never remembered: every fresh app start asks again. A setting `developerMode` left by an earlier version is cleared.
 
 The older `?dev=1` route still uses its isolated save/review namespaces and records no new events. Switching its checkbox off removes the URL flag and reloads the normal profile. No saved journey or editorial decision is deleted by changing modes.
 
@@ -76,7 +76,7 @@ A simulated 45 days × 5 letters (one berry-sharing Rätsel with 24 actions per 
 
 Each observed task retains its original question and exact iteration revision, so later puzzle edits cannot relabel historical answers. Iteration revisions follow the actual question/rendering rather than changes elsewhere in the puzzle. Current text-case context uses the active text mode, not a dormant historical setting. Retiring or reassigning a puzzle does not rewrite existing log definitions or outcomes.
 
-**Protokoll löschen** clears only observations, after confirmation. It does not restart the journey, alter parent limits, clear unfinished questions or change GitHub puzzle approvals.
+**Löschen** (children's version only) clears only observations, after confirmation. It does not restart the journey, alter parent limits, clear unfinished questions or change GitHub puzzle approvals.
 
 ## Validation
 

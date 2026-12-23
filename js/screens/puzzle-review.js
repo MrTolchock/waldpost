@@ -87,7 +87,7 @@
     const games=FK.friendsLibrary.catalogue().sort(easiestFirst);
     const total=games.reduce((a,g)=>a+C.iterations(g.id).length,0),ready=new Set(releasedPuzzles());
     displayedRelease=[...ready].join();
-    backButton.setAttribute('aria-label',selected?"Zur Rätsel-Übersicht":'Zurück zu Einstellungen');
+    backButton.setAttribute('aria-label',selected?"Zur Rätsel-Übersicht":"Zurück zum Elternbereich");
     body.replaceChildren();
     if(!selected){
       displayedNotes='';

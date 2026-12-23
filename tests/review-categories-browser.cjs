@@ -1,4 +1,5 @@
 /* Rätsel-Prüfung by Lernpfad (22 Dec 2026): categories, steps from easy to hard side by side, no Stufe numbers. */
+const {gate:passGate}=require('./parents-support.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'/opt/codex/cua_node/lib/node_modules/playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
 const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.env.FARBTUPF_SHOTS||'/tmp/review-categories';fs.mkdirSync(shots,{recursive:true});
 (async()=>{
@@ -8,7 +9,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
   await context.route(u=>!u.toString().startsWith(base),r=>r.abort());
   await page.goto(base+'/?software=1&dev=1');await page.waitForFunction(()=>!!window.FK?.friends&&FK.current()==='friends');
   await page.evaluate(()=>{const V=FK.puzzleReview;for(const id of ['count','picnic','friends-bird'])for(const it of FK.puzzleCatalogue.iterations(id)){V.seen(id,it.id);V.decide(id,it.id,'approved');}FK.go('puzzle-review');});
-  await page.locator('.gate-task').waitFor();const [a,b]=(await page.locator('.gate-task').textContent()).match(/\d+/g).map(Number);await page.locator('.gate-input').fill(String(a*b));await page.locator('.gate-submit').click();
+  await passGate(page);
   const root=page.locator('.screen:not([hidden])');await root.locator('.review-puzzle').first().waitFor();await page.evaluate(()=>document.fonts.ready);
   const plain=async where=>assert.doesNotMatch(await root.innerText(),/(Stufe|Merkstufe|Rating) \d|\b[12]\.[1-4]\b/,where+' shows no Stufe number');
   const fits=async where=>assert.deepEqual(await root.evaluate(e=>[...e.querySelectorAll('.review-body *')].filter(n=>n.getClientRects().length&&(n.getBoundingClientRect().right>innerWidth+1||n.matches('button')&&n.scrollWidth>n.clientWidth+2)).map(n=>n.className)),[],where+' fits');

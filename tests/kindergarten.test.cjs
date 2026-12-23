@@ -94,7 +94,7 @@ function player({choice,search='',site=false,version='12.0',mark=''}={}){
 test('each player has an own save; both children have a name and a play log',()=>{
  assert.equal(player({choice:'child'}).namespace(),'','the older child keeps the original keys');
  const P=player({choice:'child2'});assert.equal(P.namespace(),'child2');assert.ok(P.records());assert.ok(P.young());assert.equal(P.needsChoice(),false);
- assert.equal(P.label('child2'),'Kind 2');P.setName('  Test  Name ','child2');assert.equal(P.label('child2'),'Test Name');assert.equal(P.label(),'Kind');
+ assert.equal(P.label('child2'),'Kind 2');P.setName('  Test  Name ','child2');assert.equal(P.label('child2'),'Test Name');assert.equal(P.label(),'Kind 1');
  assert.equal(player({choice:'guest'}).records(),false);assert.equal(player({choice:'guest'}).young(),false);
  assert.equal(player({search:'?player=child2'}).id(),'child2');
 });

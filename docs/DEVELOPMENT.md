@@ -1,6 +1,6 @@
 # Development and deployment
 
-Serve the repository root with `python3 -m http.server 8000 --bind 127.0.0.1`. There is no application build step. `?players=1` shows the «Wer spielt?» start screen locally (a real host always shows it); Gast and Entwicklung record no play log. `?software=1` lowers rendering cost for automated checks; the older `?dev=1` route also suppresses logging and uses separate development saves/reviews. See [play-log modes](PLAY-LOG.md). Never clear real device storage for a demonstration.
+Serve the repository root with `python3 -m http.server 8000 --bind 127.0.0.1`. There is no application build step. `?players=1` shows the «Wer spielt?» start screen locally (a real host always shows it); a guest and the development copy record no play log. `?software=1` lowers rendering cost for automated checks; the older `?dev=1` route also suppresses logging and uses separate development saves/reviews. See [play-log modes](PLAY-LOG.md). Never clear real device storage for a demonstration.
 
 ## Required checks
 
@@ -16,6 +16,7 @@ node tools/check-design.cjs
 node --test tests/*.test.cjs
 node tests/design-system-browser.cjs
 node tests/letter-sessions-browser.cjs
+node tests/parents-browser.cjs   # the parents' code (first choice, wrong, paused, forgotten, changed), rounds for either child, Lernstand with invented results, switches; five sizes
 node tests/review-feedback-2026-11-19-browser.cjs   # neue Reviews, Rätsel/Aufgaben, 74 Aufgaben, Gesten, Symbole und Schweizer Briefkasten
 node tests/ipad-puzzle-layout-browser.cjs   # every finite task/state fits iPad without scrolling or distorted artwork; phone proportions, inline back and competence titles
 node tests/friend-riddle-assignments-browser.cjs   # current assignments at all twelve friends, actual gallery filters/launches, Reh route, fish groups and new activities
@@ -78,6 +79,6 @@ GitHub Pages serves the children's version from `main` at <https://mrtolchock.gi
 
 The game is named **Waldpost** (`FK.APP_NAME`). Browser/install labels and download filenames use this name. Keep historical `farbtupf`/`farbklecks` storage keys, JSON format IDs, updater messages, cache prefixes and the manifest's app identity/URLs stable so existing journeys, logs, reviews and installations remain compatible. Archived names stay historical.
 
-A release activates only after its complete offline cache downloads successfully. `js/core/updates.js` checks startup, resume, reconnection and the parent **Nach Updates suchen** button. Active puzzles and open dialogs are not interrupted; the historical asynchronous-save barrier remains for compatibility. Drawing/gallery routes are retired and existing IndexedDB records remain intact. The worker retains a working cache when installation fails and removes abandoned downloads without clearing localStorage or IndexedDB.
+A release activates only after its complete offline cache downloads successfully. `js/core/updates.js` checks startup, resume, reconnection and the parents' **App → Nach Updates suchen** button. Active puzzles and open dialogs are not interrupted; the historical asynchronous-save barrier remains for compatibility. Drawing/gallery routes are retired and existing IndexedDB records remain intact. The worker retains a working cache when installation fails and removes abandoned downloads without clearing localStorage or IndexedDB.
 
 [update.html](../update.html) is the independent recovery page for a stale installation. It requests a fresh updater URL and confirms the installed release. Safari tabs and installed Home Screen apps can have separate storage: verify the version in the app being used. `tests/updates-browser.cjs` exercises previous-release update behaviour using Git snapshots. For the prior 9.2.2 release, run `FARBTUPF_LEGACY_REF=7cb9821 FARBTUPF_LEGACY_VERSION=9.2.2 node tests/updates-browser.cjs`. Its disposable fixture authorizes one invited counting puzzle to verify that updates preserve partial answers. Physical iPad/Safari, sound comfort and child suitability remain owner checks.

@@ -8,9 +8,7 @@ exports.open=async(b,opt,css)=>{
  const page=await ctx.newPage();page.setDefaultTimeout(30000);
  await page.goto('http://127.0.0.1:8000/?software=1&dev=1');await page.waitForFunction(()=>window.FK?.friendsView&&FK.current()==='friends',null,{timeout:120000});
  if(css)await page.addStyleTag({content:css});   // a proposal stylesheet, only for «vorschlag» captures
- await page.getByRole('button',{name:'Einstellungen für Erwachsene',exact:true}).first().click();
- const n=(await page.locator('.gate-task').innerText()).match(/\d+/g).map(Number);await page.locator('.gate-input').fill(String(n[0]*n[1]));await page.getByRole('button',{name:'Öffnen',exact:true}).click();
- await page.waitForFunction(()=>FK.current()==='settings');await page.getByRole('button',{name:'Rätsel-Galerie',exact:true}).click();await page.waitForFunction(()=>FK.current()==='puzzle-gallery');
+ await page.evaluate(()=>{FK.adult.unlock();FK.puzzleReview.openGallery();});await page.waitForFunction(()=>FK.current()==='puzzle-gallery');
  const games=await page.evaluate(()=>{const gs=FK.friendsLibrary.catalogue();for(const g of gs){for(const it of FK.puzzleCatalogue.iterations(g.id)){FK.puzzleReview.seen(g.id,it.id);FK.puzzleReview.decide(g.id,it.id,'approved');}FK.puzzleReview.decide(g.id,null,'approved');}
   // fixed first task per Rätsel so "Heute" and "Vorschlag" show the same Aufgabe
   const orig=FK.puzzleReview.gallerySession;FK.puzzleReview.gallerySession=id=>{const r=Math.random;Math.random=()=>0.37;try{const s=orig(id);const f=window.__force?.[id];if(s&&f){s.questions[0]=f;}window.__s=s;return s;}finally{Math.random=r;}};

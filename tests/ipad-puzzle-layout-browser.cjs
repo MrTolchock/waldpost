@@ -1,4 +1,5 @@
 /* Every finite task must fit iPad play without scrolling or stretching artwork. Disposable storage and review API only. */
+const {gate:passGate}=require('./parents-support.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'/opt/codex/cua_node/lib/node_modules/playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const {installRemote}=require('./review-repository-support.cjs');
@@ -6,7 +7,7 @@ const {installRemote}=require('./review-repository-support.cjs');
  const context=await browser.newContext({viewport:{width:1024,height:650},hasTouch:true,reducedMotion:'reduce',serviceWorkers:'block'});await installRemote(context);
  await context.route('**/js/friends/game.js',r=>r.fulfill({contentType:'application/javascript',body:'// Isolated layout fixture.'}));
  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto((process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000')+'/?screen=puzzle-review');await page.locator('.gate-task').waitFor();const [a,b]=(await page.locator('.gate-task').textContent()).match(/\d+/g).map(Number);await page.getByLabel('Deine Antwort',{exact:true}).fill(String(a*b));await page.locator('.gate-submit').click();await page.waitForFunction(()=>FK.current()==='puzzle-review');await page.evaluate(()=>document.fonts.ready);
+ await page.goto((process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000')+'/?screen=puzzle-review');await passGate(page);await page.waitForFunction(()=>FK.current()==='puzzle-review');await page.evaluate(()=>document.fonts.ready);
  await page.evaluate(()=>{FK.friendsLibrary.canPlay=()=>true;FK.puzzleReview.ready=()=>true;});
  let total=0;
  for(const [width,height]of [[1024,650],[1024,700],[1080,695],[1080,790],[1080,810],[1280,820],[768,980],[810,1060],[390,844]]){

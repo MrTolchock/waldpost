@@ -35,9 +35,9 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (FK.current() === 'friends') return;
+      if (['friends', 'players'].includes(FK.current())) return;
       if (document.querySelector('.modal')) { FK.ui.closeModal(); return; }
-      if (FK.current() !== 'hub') FK.back();
+      if (FK.current() === 'settings') FK.go(FK.friends ? 'friends' : 'players'); else FK.back();
     }
   });
 

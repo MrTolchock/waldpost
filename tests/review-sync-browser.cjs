@@ -1,4 +1,5 @@
 /* Real UI, separate browser storage and a deterministic GitHub API, without real credentials/writes. */
+const {gate:passGate}=require('./parents-support.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'/opt/codex/cua_node/lib/node_modules/playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const {remoteServer,installRemote,seedFromPage}=require('./review-repository-support.cjs');
@@ -10,8 +11,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
   // All actual review/trace/puzzle code runs; the unrelated world is omitted for these storage checks.
   await context.route('**/js/friends/game.js',r=>r.fulfill({contentType:'application/javascript',body:'// Isolated adult review UI.'}));
   const page=await context.newPage();page.setDefaultTimeout(60000);page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(base+'/?screen=puzzle-review');await page.locator('.gate-task').waitFor();
-  const [a,b]=(await page.locator('.gate-task').textContent()).match(/\d+/g).map(Number);await page.getByLabel('Deine Antwort',{exact:true}).fill(String(a*b));await page.locator('.gate-submit').click();await page.waitForFunction(()=>FK.current()==='puzzle-review'&&FK.reviewRepository.state.phase==='saved');
+  await page.goto(base+'/?screen=puzzle-review');await passGate(page);await page.waitForFunction(()=>FK.current()==='puzzle-review'&&FK.reviewRepository.state.phase==='saved');
   return {context,page};
  }
  const a=await device(1080),active=page=>page.locator('.screen:not([hidden])');
