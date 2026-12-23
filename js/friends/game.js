@@ -205,7 +205,7 @@ FK.screen('friends',{
     for(const change of ['puzzle-review-change','choices-change'])FK.on(change,()=>{const held=letterHeld;state.retarget();letterHeld=state.waiting();syncMail();if(!panel){renderNav();renderHotspots();}if(held&&!letterHeld&&area==='den'&&!panel)say(letterArrived);});
     audio=createAudio(()=>{const forest=FK.settings.get('ambience');return {...state.audioSettings(),...(forest===undefined?{}:{ambience:forest})};},()=>world?.soundscape);FK.friendsAudio=audio;
     world=createWorld(canvas,{position:()=>state.get().world,onPosition:(x,z,region)=>state.position(x,z,region),onMove:e=>state.record(e.event,e),onNear:()=>{},onAction:act,onAnimationEnd:()=>endSequence(false),onProject:items=>{positionDoor();const bar=items.some(p=>p.visible)?menuArea():null;for(const p of items){const b=hotspots.querySelector(`[data-place="${p.id}"]`);if(!b)continue;b.hidden=!p.visible;if(p.visible){b.style.left=p.x+'px';b.style.top=clearOfMenu(p.x,p.y,bar)+'px';}}}});
-    if(FK.CHANNEL!=='main'&&FK.playLog.development()){tests=createTestPanel({go:()=>{if(area!=='forest')go('forest');},relight:syncMail});root.append(tests.list);canvas.addEventListener('pointerdown',tests.close);}
+    if(FK.CHANNEL!=='main'&&FK.playLog.development()){tests=createTestPanel({root,go:()=>{if(area!=='forest')go('forest');},relight:syncMail});root.append(tests.list);canvas.addEventListener('pointerdown',tests.close);}
     FK.friendsView=()=>({...world.diagnostics,soundscape:world.soundscape});renderNav();renderHotspots();saveStatus();
     const interrupted=state.get().animation;if(interrupted)state.finishAnimation(true);
     if(['return-home','sleeping','finished'].includes(state.mail().phase)){go('den',true);}
