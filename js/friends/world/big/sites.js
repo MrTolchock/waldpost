@@ -14,6 +14,7 @@ import {wonderSteps} from './wonders.js';
 import {caveSteps} from './cave.js';
 import {beaverSteps} from './beaver.js';
 import {settSteps} from './sett.js';
+import {mountainSteps} from './mountain.js';
 import {christmasSteps} from './christmas.js';
 
 /** Give a geometry one colour (the materials multiply their texture by it). */
@@ -31,6 +32,7 @@ export function siteSteps(site, look, world, group, out) {
   const add = (buf, g, r = 1, gr = r, b = r) => { buf.addGeometry(tinted(g, r, gr, b)); g.dispose(); };
 
   if (site.id === 'home') return [...landmarkSteps(asRegion(['homeTree', 'bridge']), look, world, group, out), ...christmasSteps(look, world, group, out)];   // in December the Tannenbaum beside the den
+  if (site.id === 'mountain') return mountainSteps(site, look, world, group, out);
   const steps = [];
   if (site.id === 'swamp') {
     steps.push(...landmarkSteps(asRegion(['logBridge']), look, world, group, out));

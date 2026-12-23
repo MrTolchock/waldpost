@@ -15,6 +15,15 @@ export const ROCK = {x: 84, z: -80, rx: 36, rz: 30, top: 9, fall: 2.135};
    plateau and how wide its foot is. Snow lies on it from about two metres up. Gentle enough to walk to the top. */
 export const PEAK = {x: 80, z: -95, top: 10.5, r: 27};
 
+/* The rock that stands out of the snow: two horns behind and beside the top, seen from below as the mountain's real
+   summits and from the top as the frame of the view, and ribs that run down its flanks between the snowfields.
+   [x, z, half-length, half-width, turn of its long side, height, sharpness (1 a cone, more a spire)]. Nobody climbs
+   them (terrain.js `crag`); the way to the top and the slope Fuchs slides down stay free. */
+export const CRAGS = [
+  [61, -109, 19, 15, .5, 25, 1.55], [70, -112, 12, 8, .15, 13, 1.3], [104, -110, 17, 13, -.4, 19, 1.5], [95, -113, 11, 7, 0, 9, 1.2],
+  [66.5, -97, 7.5, 3.4, 1.15, 6.2, 1.1], [61.5, -91.5, 4.2, 2.6, .9, 4.4, 1], [95, -99.5, 6.5, 3.2, -1, 5.6, 1.1], [101, -95.5, 4.6, 2.6, -.8, 4, 1],
+];
+
 /* A cave in the Rock's south flank, east of the waterfall. The ground is cut flat along `spine`, given as [across,
    in, half-width] from the foot at (x, z) with `in` running north into the hill: a passage that bends east and opens
    into a hall with an underground lake. After `open` metres a rock roof covers it (the mouth); by the hall the floor
@@ -217,6 +226,7 @@ export const SITES = [
   {id: 'meadow', x: -72, z: -4, r: 30},
   {id: 'sett', x: -52, z: -56, r: 26},
   {id: 'cave', x: 95, z: -66, r: 34},
+  {id: 'mountain', x: 80, z: -98, r: 62},
   {id: 'crossings', x: 10, z: 30, r: 60},
   {id: 'friends', x: 0, z: 0, r: 200},
   ...WONDERS,

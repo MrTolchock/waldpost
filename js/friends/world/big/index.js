@@ -34,7 +34,7 @@ export function createBigWorld() {
     t = null;
     if (x > E.x0 + 1 && x < E.x1 - 1 && z > E.z0 + 1 && z < E.z1 - 1) {
       const b = T.biome(x, z, bm), rim = sstep(12, 4, T.edge(x, z));
-      let p = .36 + .26 * b.spruce + .14 * b.birch; p *= (1 - .97 * b.meadow) * (1 - .78 * b.swamp) * (1 - .88 * b.rock); p = Math.max(p, rim * .72); if (b.glade > .3 || T.peak(x, z) > .06 || b.cave > 0) p = 0;   // no trees on the peak or in the cave
+      let p = .36 + .26 * b.spruce + .14 * b.birch; p *= (1 - .97 * b.meadow) * (1 - .78 * b.swamp) * (1 - .88 * b.rock); p = Math.max(p, rim * .72); if (b.glade > .3 || T.peak(x, z) > .06 || T.crag(x, z) > 0 || b.cave > 0) p = 0;   // no trees on the peak or in the cave
       if (pick < p && !keepClear.some(([kx, kz, kr]) => Math.hypot(x - kx, z - kz) < kr)) {
         const st = T.streamAt(x, z), nearWater = st.d < st.w / 2 + 2.5 || T.stillDepth(x, z) > -.3, pa = T.pathAt(x, z);
         if (!nearWater && pa.d > pa.w / 2 + 1.9 && T.slope(x, z) < .8 && !T.onCrossing(x, z)) {
@@ -69,6 +69,7 @@ export function createBigWorld() {
     if (T.swampMask(x, z) > .3 || T.wet(x, z)) return false;
     { const c = T.cave(x, z); if (c.roof > 0 && c.sd > -.4) return false; }   // not into the cave's walls
     // cliffs: only the Rock and the dam's flanks are steep enough to matter
+    if (T.crag(x, z) > .3) return false;   // the rock that stands out of the mountain
     if (T.rock(x, z).d > -15 || (Math.abs(x - dam.a[0]) < 12 && Math.abs(z - dam.a[1]) < 12)) return T.slope(x, z) < 1.05;
     return true;
   }

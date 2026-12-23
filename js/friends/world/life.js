@@ -127,7 +127,7 @@ export function createLife({scene, canvasTex, groundY, walkable, terrain, random
     const u = leaves.material.uniforms; if (!reduced) u.uTime.value = time; u.uCentre.value.set(pos.x, gy, pos.z); u.uSnow.value = snow > .5 ? 1 : 0; u.uAmount.value += (Math.min(1, Math.max(trees * 1.1, snow)) - u.uAmount.value) * Math.min(1, dt * .5);   // on the peak the leaves are snowflakes
     u.uScale.value = height / (2 * Math.tan(THREE.MathUtils.degToRad(fov / 2)));
     // butterflies: any that Fuchs has left behind settle somewhere new near him
-    const shelter = rain > .25;   // in the rain the butterflies, dragonflies and little birds take shelter
+    const shelter = rain > .25 || snow > .3;   // in the rain the butterflies, dragonflies and little birds take shelter
     for (const b of butterflies) { if (shelter) { b.s.visible = false; b.placed = false; continue; }
       if (!b.placed || Math.hypot(b.hx - pos.x, b.hz - pos.z) > 24) { const p = spotNear(pos, heading, b.placed ? 12 : 3, b.placed ? 18 : 12, () => true); b.hx = b.x = p[0]; b.hz = b.z = p[1]; b.placed = true; fit(b.s); }
       const t = time * .55 + b.phase, d = Math.hypot(b.x - pos.x, b.z - pos.z); if (d < 2.2) b.flee = 1.2; b.flee = Math.max(0, b.flee - dt);
