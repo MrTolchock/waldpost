@@ -70,7 +70,7 @@ Jede Ausnahme braucht einen fachlichen Grund und steht hier.
 | Mengen verteilen (lesen und verteilen) | Drei Freunde nebeneinander; auf Handys jeder Freund in einer Zeile, die Beeren daneben | Satz, Beeren, Freunde und Häkchen müssen aufs Papier passen (10.2.19). |
 | Mengen verteilen | Beeren 34 px auf Handys bis 340 px | Auf 320 px breiten Handys bleiben alle Freunde und die Antworten auf dem Bildschirm. |
 | Schritte im Raum planen | Bilder 66 px auf dem Tablet; Planleiste mit zehn Feldern unter dem Brett | Brett, Planleiste, vier Pfeile und «Los!» in einer Zeile müssen ohne Scrollen auf iPad und Handy passen (Entwicklung 10.2.2). |
-| Zahlen zerlegen (Brücke bauen) | Stämme in Feldeinheiten der Lücke (`--gap`), im Stapel gleich lang wie in der Lücke, mit Zahl | Die Länge muss vergleichbar sein; die Zahl macht die Zerlegung lesbar (10.2.2). |
+| Zahlen zerlegen (Brücke bauen) | Stämme in Feldeinheiten der Lücke (`--gap`), im Stapel gleich lang wie in der Lücke, mit Zahl; über der Lücke ein Mass mit der ganzen Zahl | Die Länge muss vergleichbar sein; die Zahlen machen die Zerlegung lesbar (10.2.2, ganze Zahl 10.2.21). |
 
 ## Ein neues Rätsel gestalten
 

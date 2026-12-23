@@ -569,13 +569,20 @@ body .screen-puzzle[data-game=bridge]{--pv-bank:56px}
 /* Declared where --gap is set: var() in a custom property resolves on the declaring element; cqi resolves in the scene. */
 body .screen-puzzle[data-game=bridge] :is(.puzzle-bridge,.puzzle-bridge-pile){--pv-unit:min(44px,calc((100cqi - 2 * var(--pv-bank) - 16px) / var(--gap)))}
 @media(max-width:600px){body .screen-puzzle[data-game=bridge]{--pv-bank:36px}}
-body .screen-puzzle .puzzle-bridge{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+body .screen-puzzle .puzzle-bridge{display:flex;align-items:flex-end;justify-content:center;gap:8px;width:100%}
 body .screen-puzzle .puzzle-bridge-bank{flex:none;width:var(--pv-bank);height:var(--pv-bank);display:grid;place-items:center}
 body .screen-puzzle .puzzle-bridge-bank>*{width:100% !important;height:100% !important}
 body .screen-puzzle .puzzle-bridge-bank :is(.puzzle-picture,.wa-illustration){width:100% !important;height:100% !important;min-width:0 !important}
 /* The scene is the container, so the field unit of the gap and of the pile is measured in the frame itself. */
 body .screen-puzzle[data-game=bridge] .puzzle-scene{container-type:inline-size}
 body .screen-puzzle .puzzle-bridge-track{display:flex;align-items:stretch;height:56px;width:calc(var(--gap) * var(--pv-unit));flex:none;border-bottom:4px solid #8d6b45}
+/* The total as a measure over the gap: a line from edge to edge with the number in its middle. */
+body .screen-puzzle .puzzle-bridge-span{flex:none;display:grid;gap:4px}
+body .screen-puzzle .puzzle-bridge-total{display:flex;align-items:center;gap:8px;color:#3f2f20}
+body .screen-puzzle .puzzle-bridge-total>b{line-height:1 !important}
+body .screen-puzzle .puzzle-bridge-total::before,body .screen-puzzle .puzzle-bridge-total::after{content:'';flex:1;height:10px;box-sizing:border-box;border:0 solid #8d6b45;background:linear-gradient(#8d6b45,#8d6b45) center/100% 2px no-repeat}
+body .screen-puzzle .puzzle-bridge-total::before{border-left-width:2px}
+body .screen-puzzle .puzzle-bridge-total::after{border-right-width:2px}
 body .screen-puzzle .puzzle-bridge-water{flex:none;width:var(--pv-unit);box-sizing:border-box;border:1px dashed #8fb1c4;border-radius:6px;background:#d9e8ee}
 body .screen-puzzle .puzzle-log{position:relative;flex:none;box-sizing:border-box;width:max(48px,calc(var(--length) * var(--pv-unit))) !important;height:56px !important;min-width:0 !important;min-height:0 !important;padding:0 !important;border:0 !important;background:transparent !important;box-shadow:none !important;border-radius:14px !important}
 body .screen-puzzle .puzzle-log.placed{width:calc(var(--length) * var(--pv-unit)) !important}

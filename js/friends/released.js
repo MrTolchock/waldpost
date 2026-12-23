@@ -20,6 +20,6 @@ FK.RELEASED = {
   "vowels": "8a124b66ff143d06",
   "read-puzzle": "2c0de58f0ec91781",
   "hide": "f6012796d79924e8",
-  "bridge": "dd32b2ebe2c69595"
+  "bridge": "9838488d9e31dc79"
  }
 };

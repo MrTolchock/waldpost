@@ -288,7 +288,9 @@
     let placed=Array.isArray(work().placed)?work().placed.filter((v,i,a)=>Number.isInteger(v)&&v>=0&&v<q.logs.length&&a.indexOf(v)===i):[];
     const sum=()=>placed.reduce((n,i)=>n+q.logs[i],0);if(sum()>q.gap)placed=[];
     const words={2:'zwei',3:'drei'},track=h('div',{class:'puzzle-bridge-track',style:{'--gap':q.gap},'aria-label':'Lücke mit '+q.gap+' Feldern'});
-    const bridge=h('div',{class:'puzzle-bridge',style:{'--gap':q.gap}},h('span',{class:'puzzle-bridge-bank'},FK.friendsLibrary.portrait('ibex')),track,h('span',{class:'puzzle-bridge-bank'},picture('forest-fir')));
+    // The total stands over the whole gap as a number, like the number on every log.
+    const span=h('span',{class:'puzzle-bridge-span'},h('span',{class:'puzzle-bridge-total','aria-hidden':'true'},h('b',{text:q.gap})),track);
+    const bridge=h('div',{class:'puzzle-bridge',style:{'--gap':q.gap}},h('span',{class:'puzzle-bridge-bank'},FK.friendsLibrary.portrait('ibex')),span,h('span',{class:'puzzle-bridge-bank'},picture('forest-fir')));
     const pile=h('div',{class:'puzzle-bridge-pile',style:{'--gap':q.gap}});
     const log=(length,label,fn,cls)=>{const node=button(label,fn,'puzzle-log '+cls,[h('span',{class:'puzzle-log-wood','aria-hidden':'true'},...Array.from({length},()=>h('i'))),h('b',{text:length})]);node.style.setProperty('--length',length);node.dataset.answer=length;return node;};
     function redraw(){

@@ -75075,6 +75075,179 @@
           "after": "2752a597d2b91fb205474cb06689a0ad76f124b8ce3ff90fdc7458a852987983"
         }
       }
+    },
+    {
+      "reason": "10.2.21 (owner request, 23 Dec 2026): Zahlen zerlegen shows the length of the gap as a number above it. Questions, logs, answers, rules, pictures and interaction are identical; all other Rätsel share only the changed files.",
+      "baselineCommit": "235c7a99c3a148ece0c59e4edf304de984899179",
+      "puzzles": {
+        "bridge": {
+          "definition": "93c09b0ba9c0d5b19a477bacd00c05a0fbcab72d62014de524b8946b709c78c1",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        }
+      },
+      "iterations": {
+        "bridge/luecke-0": {
+          "definition": "d4742f96b9f3b78f01ac9a1bad7df294ba022a3b971a8f514d3b771cc875fca5",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-1": {
+          "definition": "f9473de18974e16f8d2aee2b43ebcfd053952cd1fef94f5d1f33ee1094c4a1ce",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-2": {
+          "definition": "ffe3446e53c1dea258ff7ce1f557c3f6314a40062b59dfb38faa5ba0d45dec21",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-3": {
+          "definition": "fe195b0a0adae2fb0cd5992133296cc998ec5aa43b526931d96e7622d8ff8d7f",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-4": {
+          "definition": "7d54cdf500101dadd600a5e6030aadd4553f5b2f57b51ecec72f51c1bcce4723",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-5": {
+          "definition": "5af9bcde671feea455706ffa95b5a62cdfb36f701cc1e9484dc733d35bb34eec",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-6": {
+          "definition": "9de11337cc05d6bf5a3e8f9efbef9dcee129839d561c91ab73a06771db5390f8",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-7": {
+          "definition": "61851b9353cad4375abe79b2e8951b68e9b70a80eb1c7b07397d748413a206ab",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-8": {
+          "definition": "2bafe51af596d944fa79881a105648cf6fc0d9b55296c123e999ae5cafc95567",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-9": {
+          "definition": "1e4318ad892187ae6db28fa538c1465cc7ea4149ebb910c9041d945f23064380",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-10": {
+          "definition": "c9ec3441d88d05f6917e1284af949f03da88c3bc86417e065d9dadf14244699d",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-11": {
+          "definition": "742db430a76f6b4dd2e80afdcde753f41f2a772b675af16f3c2c0c4e63e5b445",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-12": {
+          "definition": "2db131c9da8d19b8f8fe5c07640d0b0fdd90d1efe2c1a34065fe2ca03fe0b86e",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-13": {
+          "definition": "e9732359ee9682e98308268989ff7bcb3e0e752171f4582704f9b16bf4c30499",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-14": {
+          "definition": "b129f993ad0ed792b3f2402144138e0bd445401a64185f98e7b8d95e6db4eee2",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-15": {
+          "definition": "8ed2c51d259356f68db28a7e6e6bb48733e6c88cfb164efc6664c5938945a4a9",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-16": {
+          "definition": "86305ac4a44276ab83495734aad0f07047fb442eb41e2fc4f4e3a55bf0e0539d",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-17": {
+          "definition": "e724455a1b2d7d86e0377c69698701298254543bb55265fe55d1014fb430b662",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-18": {
+          "definition": "ab97da725daf7e4b84d1c3c55234a561828bc1496d7782393ed099682d18e1d2",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-19": {
+          "definition": "638cf58c72ce735884a8d4ef787829a1b1ab0c85d88a9390f69a7ab4cb5826d7",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-20": {
+          "definition": "13b8449a4f53501b16fcb3e5afe025cf4985550eb833fe662c6f6e6672f5f258",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-21": {
+          "definition": "d82a8e3668e5624dbc3638d6b9ff60560ea365cdc4ea49c8ddc6aab10a484347",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-22": {
+          "definition": "28a22924df3a6531abf69998ac2bb0c9f47837e3fcf5d3c0e81facc91c42e062",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-23": {
+          "definition": "0e654efc1bb22cbdd0e1a4b5f2f733a500ca4e7b958e237f824eac10785f4438",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-24": {
+          "definition": "9671c01658c410224307031b5cda449cfd644f248b8fe87764fe4858a66afb35",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-25": {
+          "definition": "959c1d00c13b122cce0a4319e54384973c8159e766e1c755d5c09cfd28565b60",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-26": {
+          "definition": "24a7159ba0eaa95fee51ec96fd48c6fb6b3d144434ac529d4cba944d67025734",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-27": {
+          "definition": "28035a8c7993f260c0c95d791cb4ced390c8da5c0760d89c2d12665003736569",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-28": {
+          "definition": "fc0f37fbaa29366a3d35903a2c7e6b070ad4232ae82c324b507883ffa44f82e5",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-29": {
+          "definition": "85ecf5dca954b068463447fae1b43ae33494311419c4024c7daa277368a9f182",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-30": {
+          "definition": "087f9e852f5c8ab623a22b9739e341be84b2967ddc02f6be8feaa08e54779137",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        },
+        "bridge/luecke-31": {
+          "definition": "38ce1d74f56d4adc516a7c389574a1c1ca4c904574aa260f600cad6fe077cdbe",
+          "before": "3201a45665fbcb45f577a92bef9974b3b54d08855b3f0997da79c78442412dae",
+          "after": "d491ceee15daeb30c446b967e6305c9adeef09984d40e3d6cfb894c2d5e74896"
+        }
+      }
     }
   ]
 }
