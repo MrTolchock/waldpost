@@ -37434,6 +37434,24 @@
       "at": "2026-12-23T09:29:56.494Z",
       "seen": true,
       "operation": "225e64e7-4d90-4cde-a148-8c8a58b768ff"
+    },
+    "picnic/halb-1@8480ecba22b2f4ec": {
+      "key": "picnic/halb-1",
+      "revision": "8480ecba22b2f4ec",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T09:30:06.670Z",
+      "seen": true,
+      "operation": "299c8509-e3e1-486d-9b29-8f7c21b0dacb"
+    },
+    "picnic/halb-2@d73b24d7a8414309": {
+      "key": "picnic/halb-2",
+      "revision": "d73b24d7a8414309",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T09:30:10.764Z",
+      "seen": true,
+      "operation": "8ace8895-687a-4634-84ab-157fb6185445"
     }
   },
   "history": [
