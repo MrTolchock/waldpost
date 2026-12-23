@@ -43,6 +43,29 @@
     if(card.children.length===1)card.append(h('p',{class:'ff-setting-note',text:'Noch keine Rätsel gespielt.'}));
     return card;
   }
+  // The kindergarten child's Rätsel (owner, 23 Dec 2026): a recommendation when she seems ready, and a switch for each.
+  function kindergartenCards(){
+    const K=FK.player?.young?.()&&FK.kindergarten,lib=FK.friendsLibrary;if(!K||!lib)return [];
+    const box=h('section',{class:'setting-card ff-recommend-settings'}),list=h('section',{class:'setting-card ff-choice-settings'}),games=lib.catalogue().filter(g=>K.has(g.id)&&(!FK.puzzleReview||FK.puzzleReview.ready(g.id)));
+    const status=h('p',{class:'ff-setting-note',role:'status','aria-live':'polite'}),failed='Die Auswahl konnte nicht gespeichert werden.';
+    function showBox(){
+      const r=K.recommend(),g=r&&games.find(g=>g.id===r.id);box.hidden=!g;box.replaceChildren();if(!g)return;
+      const answer=(done,text)=>{status.textContent=done?text:failed;showBox();showList();list.scrollIntoView({block:'nearest'});};
+      box.append(heading('Neues Rätsel empfohlen','Es kommt erst in die Briefe, wenn du es aufnimmst.'),h('div',{class:'ff-recommend'},lib.portrait(g.host),
+        h('div',{},h('b',{text:g.title}),h('p',{text:'Das gelingt schon meistens: '+r.because.map(t=>'«'+t+'»').join(' und ')+'.'}),h('p',{text:'Das neue Rätsel beginnt mit «'+r.starts+'».'})),
+        h('div',{class:'setting-buttons'},FK.ui.btn({label:'In die Briefe aufnehmen',onClick:()=>answer(K.pick(g.id,true),'«'+g.title+'» kommt jetzt in die Briefe.')}),
+          FK.ui.btn({label:'Später wieder fragen',onClick:()=>answer(K.later(g.id),'Die Empfehlung kommt frühestens nach zehn Briefen wieder.')}))));
+    }
+    function showList(){
+      list.replaceChildren(heading('Rätsel in den Briefen','Jedes Rätsel beginnt mit den leichtesten Aufgaben. Der Lernstand bleibt, auch wenn ein Rätsel ausgeschaltet ist.'),
+        ...games.map(g=>{const row=toggle(g.title,K.picked(g.id),input=>{
+          const on=input.checked;
+          status.textContent=K.pick(g.id,on)?'«'+g.title+'» ist '+(on?'eingeschaltet.':'ausgeschaltet.'):on?failed:'Es braucht Rätsel bei mindestens drei Freunden.';
+          input.checked=K.picked(g.id);showBox();
+        });row.dataset.puzzle=g.id;if(['friends-bird','syllable'].includes(g.id))row.firstChild.append(h('small',{text:'Jemand liest die Wörter vor.'}));return row;}),status);
+    }
+    showBox();showList();return [box,list];
+  }
   FK.screen('settings',{
     build(root){root.classList.add('ff-settings-screen');body=h('div',{class:'ff-settings-body'});root.append(FK.ui.topbar({title:'Einstellungen',stars:false}),h('div',{class:'scroll'},body));FK.on('updates',showUpdate);},
     enter(){
@@ -104,7 +127,7 @@
       if(FK.puzzleReview&&!FK.friendsLibrary?.catalogue().some(g=>FK.puzzleReview.ready(g.id)))review.append(h('p',{class:'ff-setting-note ff-review-missing',role:'status',text:reviewing?"Noch ist kein Rätsel freigegeben, deshalb liegt kein Brief im Fuchsbau. Meist fehlen die Prüfdaten: Bitte das Gerät mit dem Internet verbinden. Sobald die Freigaben geladen sind, kommt der Brief.":"Diese Version enthält kein freigegebenes Rätsel, deshalb liegt kein Brief im Fuchsbau."}));
       // The rating system (js/friends/puzzle-rating.js): what she solves three times in four, per Lernpfad and Rätsel.
       const rating=ratingCard();
-      body.append(players,letters,sounds,review,...(rating?[rating]:[]),records,updates);showUpdate();
+      body.append(players,letters,sounds,review,...kindergartenCards(),...(rating?[rating]:[]),records,updates);showUpdate();
     },
     leave(){}
   });
