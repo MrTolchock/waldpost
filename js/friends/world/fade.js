@@ -13,7 +13,8 @@ const TEST = '\n{float ffN=ffFadeNoise(gl_FragCoord.xy);if(ffFade.y>0.?ffN>=ffFa
 const MAIN = /void\s+main\s*\(\s*\)\s*\{/;
 
 function fadeCopy(base, uniform) {
-  const m = base.clone();
+  // (a copy of a ShaderMaterial shares the original's uniforms below: cloning them first would be in vain)
+  const uniforms = base.uniforms; if (uniforms) base.uniforms = {}; const m = base.clone(); if (uniforms) base.uniforms = uniforms;
   m.name = (base.name || base.type) + ' (dissolve)';
   if (base.isShaderMaterial) {
     m.uniforms = {...base.uniforms, ffFade: uniform};   // the same uniform objects as the original, so time, fog and light follow it
