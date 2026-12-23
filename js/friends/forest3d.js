@@ -30,6 +30,7 @@ import {HELLO} from './liveliness.js';
 import {NATURE, lasts} from './gestures.js';
 
 const WORLD = createWorld();
+const DEN_FRONT = [[0, 1, 2.9, 1.7], [0, 2.6, 2.4, 1.9], [0, 4.3, 2, 1.8]];   // where a finger finds the den: its door and the trunk over it [across, height, towards the child, radius]
 const FOX_H = 1.6, SPEED = 3.6, MAX_ANIMATED = 6;
 export const forestPlaces = WORLD.places;
 export const forestExits = {den: forestPlaces.home};
@@ -348,12 +349,15 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   const things = [...seats, ...spots.filter(p => TAPPED[p.kind]).map(p => ({...p, berry: WORLD.layout.WONDERS.find(w => w.x === p.x && w.z === p.z)?.berry})), ...Object.entries(visits.all).map(([kind, p]) => ({kind, x: p.hole.x, z: p.hole.z, up: p.up, stand: p.stand, touch: p.touch}))];
   { const w = WORLD.layout.WONDERS.find(q => q.kind === 'ring'); if (w) for (let k = 0; k < 12; k++) things.push({kind: 'ring', x: w.x + Math.cos(k / 12 * TAU) * 1.35, z: w.z + Math.sin(k / 12 * TAU) * 1.35}); }
   const seen = new THREE.Vector3();
+  const den = {kind: 'place', id: 'home', x: forestPlaces.home.x, z: forestPlaces.home.z, touch: DEN_FRONT.map(([dx, y, dz, r]) => [WORLD.layout.DEN.x + dx, groundY(WORLD.layout.DEN.x, WORLD.layout.DEN.z + 3.4) + y, WORLD.layout.DEN.z + dz, r])};
   /** The thing under the finger at (x, y) in screen units, if Fuchs can see it from here. */
   function thingAt(x, y) {
     let best = null, bd = 1; const metre = height / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
     const test = (t, up, kind = t.kind, size = TAPPED[kind][3]) => { if (Math.hypot(t.x - pos.x, t.z - pos.z) > 24) return; seen.set(t.x, groundY(t.x, t.z) + up, t.z).project(camera); if (seen.z > 1) return; const dx = (seen.x - x) * width / 2, dy = (seen.y - y) * height / 2, away = Math.hypot(t.x - camera.position.x, t.z - camera.position.z, 6), d = Math.hypot(dx, dy) / Math.max(kind === 'mushroom' ? 34 : 30, size * metre / away); if (d < bd) { bd = d; best = t; } };
     // the secret places: anywhere on them, and a finger's breadth beside them
     const touches = t => { if (Math.hypot(t.x - pos.x, t.z - pos.z) > 34) return; for (const [bx, by, bz, r] of t.touch) { const away = Math.hypot(bx - camera.position.x, by - camera.position.y, bz - camera.position.z); seen.set(bx, by, bz).project(camera); if (seen.z > 1) continue; const d = Math.hypot((seen.x - x) * width / 2, (seen.y - y) * height / 2) / (r * metre / away + 14); if (d < bd) { bd = d; best = t; } } };
+    // the den and the friends: a tap on the door or on the friend does what the round picture floating above does
+    touches(den); for (const [id, f] of Object.entries(friends)) if (!f.hidden && forestPlaces[id] && !(gear.count && !f.show && !f.gift)) touches({kind: 'place', id, x: f.x, z: f.z, touch: [[f.x, f.rig.group.position.y + f.h * .5, f.z, f.h * .6]]});
     for (const t of things) { if (t.touch) { touches(t); continue; } test(t, t.kind === 'berries' ? .7 : t.kind === 'ring' ? .15 : t.kind === 'apple' ? 1.1 : t.up ?? .3); if (t.kind === 'apple') test(t, 3.3, 'apple', 1.7); }
     for (const p of finds.places) if (!p.gone) test(p, .15, 'mushroom');
     if (gear.count) for (const [id, f] of Object.entries(friends)) if (!f.show && !f.gift) test({kind: 'friend', id, f, x: f.x, z: f.z}, f.y - groundY(f.x, f.z) + f.h * .5, 'friend', f.h * .6);
@@ -808,7 +812,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
       raycaster.setFromCamera(new THREE.Vector2(x, y), camera);
       if (visits.busy) { const g = visits.tap(raycaster); if (g) onMove({event: 'movement_destination', destination: visits.kind, x: r1(g.x), z: r1(g.z), area: 'forest'}); return; }
       if (raycaster.intersectObject(courier, true).length) { courierGoal = null; courierPath = []; courierWait = 20; if (mailPos.distanceTo(pos) < 3.2) onAction('mailman'); else walkTo(mailPos.clone(), 'mailman'); return; }
-      if (caveK < .5) { const t = thingAt(x, y); if (t) { goTo(t); return; } }
+      if (caveK < .5) { const t = thingAt(x, y); if (t?.kind === 'place') { onAction(t.id); return; } if (t) { goTo(t); return; } }
       // In the cave a tap means a spot on its floor (the terrain behind the walls is the hillside's); outside, a tap
       // on the hill over the cave means the hill, not the cave floor underneath it.
       const T = WORLD.terrain, under = (x, z) => T.cave(x, z).roof > .5;
@@ -826,7 +830,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     /** Development and tests: what Fuchs is doing, carrying and wearing, and which secret place he is in. */
     get fox() { return {spying: visits.through > 0, high: fox.position.y - groundY(pos.x, pos.z), doing: reaction ? reaction.sp.trick : dressing ? 'dress' : hello ? 'hello' : duet ? 'together' : null, duet: duet ? {with: duet.f.id, step: duet.step} : null, mushrooms: gear.count, hat: gear.wearing, raincoat: !!gear.coated, inside: visits.inside, where: visits.busy ? visits.kind : null, place: visits.inside ? visits.place : null}; },
     /** Tests: what a tap at (x, y) on the screen would send him to, or null. */
-    under(x, y) { return thingAt(x, y)?.kind || null; },
+    under(x, y) { const t = thingAt(x, y); return t ? t.kind === 'place' ? t.id : t.kind : null; },
     /** Tests: the room Fuchs is in, or null. */
     /** Where a friend is just now: they stroll about. */
     friend(id) { const f = friends[id]; return f && {x: f.x, z: f.z}; },
