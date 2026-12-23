@@ -37920,6 +37920,15 @@
       "at": "2026-12-23T10:02:07.213Z",
       "seen": true,
       "operation": "9c703a48-0063-48ec-bc9f-d03988623583"
+    },
+    "picnic/2-6@cad887c5ba618a19": {
+      "key": "picnic/2-6",
+      "revision": "cad887c5ba618a19",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T10:02:19.843Z",
+      "seen": true,
+      "operation": "e14bd881-ed77-4c82-8db2-97ac7f911509"
     }
   },
   "history": [
