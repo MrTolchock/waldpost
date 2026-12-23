@@ -25,3 +25,14 @@ test('30 pictures a second in low-power mode do not make the picture coarse for 
   let coarse = 0; for (let i = 0; i < 600; i++) { play(s, 1, () => 8, at, 1000 / 30); if (s.scale < 1.5) coarse++; }
   assert.ok(coarse < 60, 'coarse for ' + coarse + ' of 600 s');
 });
+
+test('the corner number counts real time, so a stall lowers it, and turns orange and red when low', async () => {
+  const {createFpsMeter, fpsLevel} = await load();
+  const run = (meter, times) => times.map(ms => meter.frame(ms)).filter(v => v !== null);
+  assert.deepEqual(run(createFpsMeter(), Array(61).fill(1000 / 60)), [60]);
+  assert.deepEqual(run(createFpsMeter(), Array(31).fill(1000 / 30)), [30]);
+  assert.deepEqual(run(createFpsMeter(), [500, ...Array(31).fill(1000 / 60)]), [31], 'half a second of standstill');
+  const paused = createFpsMeter(); paused.frame(900); paused.stop();
+  assert.equal(paused.frame(200), null, 'a pause does not count');
+  assert.deepEqual([60, 50, 49, 30, 29, 5].map(fpsLevel), ['good', 'good', 'low', 'low', 'bad', 'bad']);
+});

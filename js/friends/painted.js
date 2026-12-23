@@ -165,6 +165,7 @@ export function createPaintedWorld(canvas,{position,onPosition,onNear,onAction,o
   function denCue(at,type){if(anim.elapsed>=at&&!anim.cued.has(at)){anim.cued.add(at);denSound.cues.push({type,pan:-.1});if(denSound.cues.length>4)denSound.cues.shift();}}
   function frame(now){raf=requestAnimationFrame(frame);const elapsed=Math.max(0,(now-last)/1000),dt=Math.min(.25,elapsed);last=now;
     perf.frame(elapsed*1000,now,!document.hidden&&!lost&&(!paused||!!anim));
+    perf.forest(elapsed*1000,area==='forest'&&!anim&&!paused&&!lost&&!document.hidden);
     if(document.hidden||lost)return;
     // Blueprint 7B: the den shows at once; the forest is built in slices while the child is inside.
     if(area!=='forest'&&forest.pending)forest.build(8);if(paused&&!anim)return;time+=dt;weather.step(dt);
