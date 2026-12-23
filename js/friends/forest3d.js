@@ -816,8 +816,8 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     /** A friend who is not on the letter shows a trick and points toward `toward` (a place id) or just waves. */
     visit(id, toward) { const f = friends[id]; if (!f) return; const p = toward && forestPlaces[toward]; f.show = {t: 0, toward: p ? [p.x, p.z] : null, puffed: false}; },
     get soundscape() { return sound; },
-    /** Development: the weather now, or start (true) / stop (false) a shower at once. */
-    weather(on) { return on === undefined ? weather.state : weather.force(on); },
+    /** Development: the weather now, or start (true) / stop (false) a shower at once; `stay` keeps it. */
+    weather(on, stay) { return on === undefined ? weather.state : weather.force(on, stay); },
     /** Development: put Fuchs somewhere at once. */
     teleport(x, z) { visits.leave(true); const p = nearestWalkable(new THREE.Vector3(x, 0, z)); pos.set(p.x, 0, p.z); vel.set(0, 0); destination = null; path = []; ring.visible = false; settle(); snapCamera(); viewWedge(clock, true); streamer.focus(pos.x, pos.z); streamer.complete(); shadow.force = true; fitShadow(); },
     mailTarget(id) { const was = guideTarget; guideTarget = forestPlaces[id] ? id : null; guidePoints = []; guideNext = 0;

@@ -1,9 +1,11 @@
 import {createWorld,places,exitPoints} from './world.js';
 import {createAudio} from './audio.js';
 import {mapPoint,mapPin,extraMapPlaces} from './map-layout.js';
+import {createTestPanel} from './test-panel.js';
 const FK=window.FK,h=FK.h,C=window.FriendsContent;
 let root,canvas,world,state,audio,overlay,hotspots,nav,statusBar,nearButton,letterStatus,caption,fader,doorScene,denEnvelope,framing=false,backdropTap=null,awaited=null;
 let area='den',panel=null,host=null,example=false,feedbackTimer=null,activeMs=0,lastTick=performance.now(),returnArea='den',finalSleep=false;
+let tests=null;   // «Orte & Wetter», in the development version only
 const actionPictures={outside:'door'};
 const noLetterYet='Heute ist noch kein Brief da. Du kannst draussen den Wald erkunden.',letterArrived='Oh, ein Brief! Er kommt durch die Briefklappe. Tippe auf den Umschlag.';
 let letterHeld=false;
@@ -19,7 +21,7 @@ function syncMail(){
   world.mailTarget(area==='forest'?(m.phase==='to-friend'?m.host:m.phase==='to-mailman'?'mailman':m.phase==='return-home'||m.phase==='den-letter'&&!state.waiting()?'home':null):null);
   // The day follows the journey: morning for the first letter, golden afternoon in the middle, dusk on the way home.
   // Time passes while a puzzle is solved, so the new hour is there at once when the forest shows again (no crawling shadows).
-  const j=m.session||{limit:1,completed:0};world.timeOfDay?.(['return-home','sleeping','finished'].includes(m.phase)?1:j.limit>1?Math.min(1,j.completed/(j.limit-1))*.55:0,true);
+  const j=m.session||{limit:1,completed:0};world.timeOfDay?.(tests?.hour??(['return-home','sleeping','finished'].includes(m.phase)?1:j.limit>1?Math.min(1,j.completed/(j.limit-1))*.55:0),true);
   positionDoor();
 }
 // A pin (70 px circle above its point) never sits under the letter counter, map and settings: near the top
@@ -76,7 +78,7 @@ function close({restoreFocus=true}={}){
     if(!panel&&!nav.hidden&&FK.current()==='friends')nav.querySelector('[aria-label="'+returnLabel+'"]')?.focus({preventScroll:true});
   }));
 }
-function open(kind){clearTimeout(feedbackTimer);backdropTap=null;panel=kind;world.pause(true);nav.hidden=true;hotspots.replaceChildren();nearButton.hidden=true;overlay.hidden=false;overlay.setAttribute('aria-label',kind==='map'?'Bildkarte des Waldes':'Waldaktivität');overlay.replaceChildren();}
+function open(kind){tests?.close();clearTimeout(feedbackTimer);backdropTap=null;panel=kind;world.pause(true);nav.hidden=true;hotspots.replaceChildren();nearButton.hidden=true;overlay.hidden=false;overlay.setAttribute('aria-label',kind==='map'?'Bildkarte des Waldes':'Waldaktivität');overlay.replaceChildren();}
 function go(next,restore=false){
   if(next!=='den'&&['sleeping','finished'].includes(state.mail().phase))return;
   close({restoreFocus:false});if(!restore&&next==='forest'&&area==='den')state.position(exitPoints.den.x,exitPoints.den.z);
@@ -87,7 +89,7 @@ function go(next,restore=false){
   if(state.mail().phase==='finished'){showSessionEnd();return;}
   say(next==='den'?'Dein Zuhause. Schau, ob ein Brief für dich da ist.':state.mail().phase==='to-mailman'?'Der Briefträger ist ganz in deiner Nähe. Folge dem Pfeil.':'Folge dem Pfeil zum Freund auf deinem Brief. Tippe auf den Boden, um zu gehen.');
 }
-function renderNav(){nav.replaceChildren();if(state.development||FK.playLog.development())nav.append(h('strong',{class:'ff-dev',text:'ENTWICKLUNG '+FK.DEV_VERSION+(FK.player?.young?.()?' · KINDERGARTEN':'')}));else if(FK.player?.guest())nav.append(h('strong',{class:'ff-dev ff-guest',text:'GAST'}));
+function renderNav(){nav.replaceChildren();tests?.close();if(state.development||FK.playLog.development())nav.append(h('div',{class:'ff-dev-bar'},h('strong',{class:'ff-dev',text:'ENTWICKLUNG '+FK.DEV_VERSION+(FK.player?.young?.()?' · KINDERGARTEN':'')}),tests&&!['sleeping','finished'].includes(state.mail().phase)?tests.button:null));else if(FK.player?.guest())nav.append(h('strong',{class:'ff-dev ff-guest',text:'GAST'}));
   if(!['sleeping','finished'].includes(state.mail().phase)){
     const {completed,limit}=state.mail().session;
     letterStatus=h('span',{class:'ff-letter-status',role:'status','aria-live':'polite',text:completed+'/'+limit,'data-compact':String((completed+'/'+limit).length>4),'aria-label':completed+' von '+limit+' Briefen geschafft'});
@@ -198,6 +200,7 @@ FK.screen('friends',{
     for(const change of ['puzzle-review-change','kindergarten-change'])FK.on(change,()=>{const held=letterHeld;state.retarget();letterHeld=state.waiting();syncMail();if(!panel){renderNav();renderHotspots();}if(held&&!letterHeld&&area==='den'&&!panel)say(letterArrived);});
     audio=createAudio(()=>state.audioSettings(),()=>world?.soundscape);FK.friendsAudio=audio;
     world=createWorld(canvas,{position:()=>state.get().world,onPosition:(x,z,region)=>state.position(x,z,region),onMove:e=>state.record(e.event,e),onNear:()=>{},onAction:act,onAnimationEnd:()=>endSequence(false),onProject:items=>{positionDoor();const bar=items.some(p=>p.visible)?menuArea():null;for(const p of items){const b=hotspots.querySelector(`[data-place="${p.id}"]`);if(!b)continue;b.hidden=!p.visible;if(p.visible){b.style.left=p.x+'px';b.style.top=clearOfMenu(p.x,p.y,bar)+'px';}}}});
+    if(state.development||FK.playLog.development()){tests=createTestPanel({go:()=>{if(area!=='forest')go('forest');},relight:syncMail});root.append(tests.list);canvas.addEventListener('pointerdown',tests.close);}
     FK.friendsView=()=>({...world.diagnostics,soundscape:world.soundscape});renderNav();renderHotspots();saveStatus();
     const interrupted=state.get().animation;if(interrupted)state.finishAnimation(true);
     if(['return-home','sleeping','finished'].includes(state.mail().phase)){go('den',true);}

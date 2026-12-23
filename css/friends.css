@@ -211,6 +211,16 @@
 .ff-adult>button,.ff-adult>a{display:block;border:2px solid #d0ad75;border-radius:16px;padding:12px 16px;margin:10px 0;background:linear-gradient(180deg,#fffaf0,#f4e4c3);color:var(--ink);min-height:48px;font:inherit;text-decoration:none;box-shadow:0 3px 0 #a97b4555;text-align:left}
 .ff-adult>button:active,.ff-adult>a:active{translate:0 2px;box-shadow:0 1px 0 #a97b4555}
 .ff-dev{background:#fff2a4;padding:10px;border-radius:12px;font:700 14px var(--type-body);align-self:center}
+.ff-dev-bar{display:flex;gap:8px;align-self:center}
+/* Development only: «Orte & Wetter» (test-panel.js), a button in the bar and its list below. */
+.ff-test-button{border:2px solid #cfa93c;color:inherit;min-height:44px}
+.ff-test-list{position:absolute;z-index:4;top:calc(max(14px,env(safe-area-inset-top)) + 96px);right:16px;width:min(380px,calc(100% - 32px));max-height:calc(100% - 180px);overflow-y:auto;overscroll-behavior:contain;padding:14px 16px;border-radius:18px;background:#fff8e8f5;border:2px solid #e2c99a;box-shadow:0 8px 28px #3a2a142e}
+.ff-test-list[hidden]{display:none}
+.ff-test-list h2{margin:0 0 8px;font:700 15px var(--type-body);color:var(--ink-soft)}
+.ff-test-list section+section{margin-top:14px}
+.ff-test-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ff-test-chip{min-height:44px;padding:8px 14px;border-radius:14px;border:1px solid #cdb68c;background:#fffdf6;color:var(--ink);font:400 16px var(--type-body)}
+.ff-test-chip[aria-pressed=true]{background:#5c8a44;border-color:#4a7136;color:#fff;font-weight:700}
 
 @media(max-width:600px){
   .ff-nav{right:8px;top:max(8px,env(safe-area-inset-top));gap:5px;padding:5px;border-radius:26px}
@@ -253,7 +263,10 @@
   .ff-map .ff-button{width:60px;height:60px}
   .ff-meet-scene{gap:12px;min-height:200px}
   .ff-meet-scene .ff-picture{width:120px;height:150px}
-  .ff-dev{position:absolute;top:67px;right:0;font-size:11px}
+  .ff-dev{font-size:11px}
+  .ff-dev-bar,.ff-dev.ff-guest{position:absolute;top:74px;right:0;white-space:nowrap}
+  .ff-dev-bar{align-items:center}
+  .ff-test-list{right:8px;top:calc(max(8px,env(safe-area-inset-top)) + 128px)}
   .ff-save-status{font-size:12px;gap:6px;padding:6px}
   .ff-paper{width:min(100%,56vh);max-height:42vh;border-width:6px}
   .ff-palette{gap:9px}
