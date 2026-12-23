@@ -12,7 +12,7 @@ Since **10.0.0** Waldpost exists twice on the same site:
 | Play log | records ([play log](PLAY-LOG.md)) | records nothing; never touches the children's log |
 | Version | `FK.VERSION`, major.minor, e.g. **10.1** | the children's version plus a build number, `FK.DEV_VERSION`, e.g. **ENTWICKLUNG 10.1.3** |
 | Marker | — | **ENTWICKLUNG** *build number* in forest navigation; Settings → App-Version shows both |
-| Test controls | — | **Orte & Wetter** beside the marker (`js/friends/test-panel.js`): puts Fuchs at a place in the forest at once, keeps rain, no rain, morning, afternoon or evening until the same button is tapped again |
+| Test controls | — | **Orte & Wetter** beside the marker (`js/friends/test-panel.js`): puts Fuchs at a place in the forest at once, keeps rain, no rain, morning, afternoon or evening until the same button is tapped again; its «Tempo-Test» measures the pictures per second at the most demanding places by itself (`js/friends/speed-test.js`) |
 
 `FK.CHANNEL` (`js/core/channel.js`) is `'main'` on every real host. The site deploy marks only the published development copy (`window.WALDPOST_DEV_SITE = true`, which sets `FK.DEV_SITE` and the `'dev'` channel). A local test server defaults to `'dev'`; use `?channel=main` to see the children's version locally.
 
