@@ -37965,6 +37965,24 @@
       "at": "2026-12-23T10:03:26.875Z",
       "seen": true,
       "operation": "f7f0727d-ff7f-473b-942a-f2f317f49411"
+    },
+    "picnic/3-1@044f6eb49d4c362e": {
+      "key": "picnic/3-1",
+      "revision": "044f6eb49d4c362e",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T10:03:30.642Z",
+      "seen": true,
+      "operation": "33bd88d0-71c2-44bb-9556-a4ec6b5bef8b"
+    },
+    "picnic/3-2@064cd13e4c8d1128": {
+      "key": "picnic/3-2",
+      "revision": "064cd13e4c8d1128",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T10:03:37.032Z",
+      "seen": true,
+      "operation": "1614cc7e-338c-4961-8c81-d4923e8c5e16"
     }
   },
   "history": [
