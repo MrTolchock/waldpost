@@ -1,29 +1,38 @@
 /* The kindergarten player (owner, 22 Dec 2026; design/LEVELS.md «Kindergarten»).
-   The younger child cannot read yet. She gets only the Rätsel and difficulty steps the owner picked for
-   her. Every Aufgabe keeps its written Waldpost-Stufe; for her it has a kindergarten Stufe 0.1–0.4 (memory: its Merkstufe). The rating system then works as for the older child, on the same scale.
+   The younger child cannot read yet. The owner picks whole Rätsel for her, never
+   levels (23 Dec 2026). Every Aufgabe keeps its written Waldpost-Stufe; for her it has a
+   Stufe of her own that begins at 0.1, on the same scale (memory: its Merkstufe). The rating system starts every Rätsel at its easiest
+   Aufgaben and has no upper limit for her. Only Aufgaben that need reading stay out.
    Nothing here changes an Aufgabe, a review or the older child's play. Active only while she plays (FK.player.young). */
 (function () {
   'use strict';
   const FK=window.FK,C=FK.puzzleCatalogue,L=FK.puzzleLevels;
   const step0=(q,label)=>({id:'0.'+q,grade:0,quarter:q,rank:q-5,label});
   const SCALE=[step0(1,'1. Kindergartenjahr, Anfang'),step0(2,'1. Kindergartenjahr'),step0(3,'2. Kindergartenjahr, Anfang'),step0(4,'2. Kindergartenjahr'),...L.SCALE];
-  // The owner's picks for her (22 Dec 2026). [rule for adults, her Stufe for one Aufgabe (null: not for her)]
+  // The owner's Rätsel for her (22 and 23 Dec 2026). [rule for adults, her Stufe for one Aufgabe (null: not for her, it needs reading)]
   const RULES={
-    compare:['Bis 5 Fische: 0.1; auch gleich viele: 0.2',q=>Math.max(q.a,q.b)>5?null:q.a===q.b?'0.2':'0.1'],
-    picnic:['Bis 6 Beeren: 0.2; bis 10: 0.4',q=>q.goal?null:q.total<=6?'0.2':q.total<=10?'0.4':null],
-    'friends-ibex':['Muster mit drei Dingen: 0.3',(q,written)=>written==='1.1'?'0.3':null],
-    'friends-beaver':['Zwei verschiedene Dinge: 0.3',(q,written)=>written==='1.1'?'0.3':null],
-    count:['6–7 Marienkäfer: 0.3',q=>q.count<=7?'0.3':null],
+    // Neighbouring steps are close together, so she climbs gently; the easiest step holds enough Aufgaben for two rounds where the pool allows.
+    compare:['Bis 5 Fische: 0.1; bis 10 mit 2 oder mehr Unterschied: 0.2, sonst 0.3; 11–20 Fische: 0.4',q=>{const most=Math.max(q.a,q.b);return most<=5?'0.1':most>10?'0.4':Math.abs(q.a-q.b)>1?'0.2':'0.3';}],
+    picnic:['Bis 8 Beeren: 0.2; bis 12: 0.3; bis 16: 0.4; bis 20: 1.1; ohne die Aufgaben zum Lesen',q=>q.goal?null:q.total<=8?'0.2':q.total<=12?'0.3':q.total<=16?'0.4':'1.1'],
+    'friends-ibex':['Dreiermuster aus zwei Dingen: 0.3; aus drei Dingen: 0.4; Vierermuster: 1.1; Muster weiterbauen wie geschrieben',(q,written)=>q.kind==='dam'?written:written==='1.2'?'1.1':new Set(q.sequence).size===2?'0.3':'0.4'],
+    'friends-beaver':['Zwei verschiedene Dinge: 0.3; drei: 0.4',(q,written)=>written==='1.1'?'0.3':'0.4'],
+    count:['6–8 Marienkäfer: 0.3; 9–10: 0.4; 11–12: 1.1; 13–15: 1.2',q=>q.count<=8?'0.3':q.count<=10?'0.4':q.count<=12?'1.1':'1.2'],
+    rocket:['Bis 7 Plätze, höchstens 4 leer: 0.2; bis 10 Plätze, höchstens 5 leer: 0.3, sonst 0.4; 11–20 Plätze, höchstens 4 leer: 1.1, sonst 1.2',q=>q.total<=7&&q.answer<=4?'0.2':q.total<=10?(q.answer<=5?'0.3':'0.4'):q.answer<=4?'1.1':'1.2'],
+    neighbours:['Bis 10 nur «danach»: 0.3, beide Nachbarn: 0.4; bis 20: 1.1 und 1.2; bis 100: 1.4 und 2.1',q=>{const after=q.given==='left';return q.n<10?(after?'0.3':'0.4'):q.n<20?(after?'1.1':'1.2'):after?'1.4':'2.1';}],
+    robot:['Schritt für Schritt bis 7 Schritte: 0.3, länger: 0.4; Plan bis 5 Schritte: 1.1; 6–7: 1.2; länger oder mit Eichel: 1.3',(q,written)=>written==='1.1'?(FK.routes.shortest(q)<=7?'0.3':'0.4'):{'1.2':'1.1','1.3':'1.2','1.4':'1.3'}[written]],
     treasure:['Vier Dinge merken: Merkstufe 1',(q,written)=>written],
-    hide:['Drei Eicheln in 9 Löchern: Merkstufe 1',(q,written)=>written==='M1'?written:null]
+    hide:['Drei Eicheln in 9 Löchern: Merkstufe 1; vier: 2; fünf in 12: 3',(q,written)=>written]
   };
   // Kann-Sätze of the kindergarten Stufen (js/friends/lernweg.js holds those of the Merkstufen).
   const STEPS={
-    compare:{'0.1':'Sehen, wo mehr ist (bis 5)','0.2':'Gleich viele erkennen (bis 5)'},
-    picnic:{'0.2':'Bis 6 gerecht verteilen','0.4':'Bis 10 gerecht verteilen'},
-    'friends-ibex':{'0.3':'Muster mit drei Dingen fortsetzen'},
-    'friends-beaver':{'0.3':'Reihen mit zwei Dingen ergänzen'},
-    count:{'0.3':'Bis 7 zählen'}
+    compare:{'0.1':'Sehen, wo mehr ist (bis 5)','0.2':'Sehen, wo mehr ist (bis 10)','0.3':'Bis 10 genau vergleichen','0.4':'Mengen bis 20 vergleichen'},
+    picnic:{'0.2':'Bis 8 gerecht verteilen','0.3':'Bis 12 gerecht verteilen','0.4':'Bis 16 gerecht verteilen','1.1':'Bis 20 gerecht verteilen'},
+    'friends-ibex':{'0.3':'Muster aus zwei Dingen fortsetzen','0.4':'Muster aus drei Dingen fortsetzen','1.1':'Muster mit vier Dingen fortsetzen','1.2':'Muster mit drei Dingen weiterbauen'},
+    'friends-beaver':{'0.3':'Reihen mit zwei Dingen ergänzen','0.4':'Reihen mit drei Dingen ergänzen'},
+    count:{'0.3':'Bis 8 zählen','0.4':'Bis 10 zählen','1.1':'Bis 12 zählen','1.2':'Bis 15 zählen'},
+    rocket:{'0.2':'Bis 4 leere Plätze zählen','0.3':'Bis 5 leere Plätze zählen','0.4':'Ergänzen bis 10','1.1':'Kleine Lücken bis 20 ergänzen','1.2':'Ergänzen bis 20'},
+    neighbours:{'0.3':'Die Zahl danach (bis 10)','0.4':'Beide Zahlennachbarn bis 10','1.1':'Die Zahl danach (bis 20)','1.2':'Beide Zahlennachbarn bis 20','1.4':'Die Zahl danach (bis 100)','2.1':'Beide Zahlennachbarn bis 100'},
+    robot:{'0.3':'Das Reh Schritt für Schritt führen','0.4':'Das Reh einen langen Weg führen','1.1':'Einen Weg bis 5 Schritte planen','1.2':'Einen Weg bis 7 Schritte planen','1.3':'Lange Wege mit Umweg planen'}
   };
   const step=id=>SCALE.find(s=>s.id===id)||L.step(id),has=id=>Object.hasOwn(RULES,id);
   function level(id,item){if(!has(id))return null;return RULES[id][1](item.question,L.level(id,item));}

@@ -1,9 +1,9 @@
 /* The kindergarten player (js/core/player.js, js/friends/kindergarten.js; design/LEVELS.md «Kindergarten»). */
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const {setup}=require('../tools/puzzle-catalogue.cjs');
-const root=path.join(__dirname,'..'),PICKS={compare:10,picnic:14,'friends-ibex':18,'friends-beaver':25,count:6,treasure:32,hide:10};
+const {setup}=require('../tools/puzzle-catalogue.cjs'),{environment}=require('../tools/puzzle-environment.cjs');
+const root=path.join(__dirname,'..'),PICKS={compare:48,picnic:25,'friends-ibex':62,'friends-beaver':43,count:30,treasure:32,hide:30,robot:84,rocket:71,neighbours:72};
 
-test('she gets exactly the Rätsel and steps the owner picked, each with a Kann-Satz',()=>{
+test('she gets exactly the Rätsel the owner picked, at every level but without reading, each step with a Kann-Satz',()=>{
  const {FK}=setup(),K=FK.kindergarten;
  const hers=FK.friendsLibrary.catalogue().filter(g=>K.has(g.id));
  assert.deepEqual(Object.fromEntries(hers.map(g=>[g.id,K.items(g.id).length]).sort()),Object.fromEntries(Object.entries(PICKS).sort()));
@@ -12,7 +12,8 @@ test('she gets exactly the Rätsel and steps the owner picked, each with a Kann-
   assert.ok(K.rule(g.id));
   for(const [l] of K.distribution(g.id)){assert.ok(K.step(l),l);assert.ok(K.STEPS[g.id]?.[l]||FK.lernweg.step(g.id,l),g.id+' '+l+' has a Kann-Satz');}
  }
- assert.ok(K.items('count').every(it=>it.question.count<=7));assert.ok(K.items('compare').every(it=>Math.max(it.question.a,it.question.b)<=5));
+ assert.ok(K.items('picnic').every(it=>!it.question.goal),'no sentence to read');
+ for(const id of Object.keys(PICKS))assert.ok(K.distribution(id)[0][1]>=9,id+' starts with enough easy Aufgaben');
 });
 
 function young(){
@@ -27,6 +28,31 @@ test('her first rounds are easy, distinct and only hers',()=>{
   assert.equal(K.level(g.id,K.items(g.id).find(it=>it.id===s.iterationIds[0])),easiest(g.id),g.id+' starts with her easiest Stufe');
   assert.ok(FK.puzzleCatalogue.matchesSession(s),'an open round is found again');
  }
+});
+
+// Plays whole rounds as she would; answer(level index of the Aufgabe within its Rätsel) → right on the first try?
+function play(id,rounds,answer,prime){
+ const on={},{FK}=environment({review:false,fields:{on:(e,f)=>on[e]=f,player:{young:()=>true,namespace:()=>'child2',guest:()=>false}}}),K=FK.kindergarten,R=FK.puzzleRounds,out=[];
+ prime?.(FK);
+ for(let k=0;k<rounds;k++){const s=R.start(id),steps=K.distribution(id).map(([l])=>l),round=[];
+  for(let i=0;i<5;i++){const item=s.iterationIds[i],at=steps.indexOf(K.level(id,K.items(id).find(x=>x.id===item)));round.push({item,at});on['puzzle-answer']({correct:answer(at),ms:5000});s.round=i+1;R.save(s);}
+  out.push(round);R.complete(id);}
+ return out;
+}
+test('a beginner stays with the easiest Aufgaben until she manages them',()=>{
+ for(const id of Object.keys(PICKS))for(const round of play(id,8,()=>false))assert.ok(round.every(x=>x.at===0),id);
+});
+test('doing well elsewhere does not skip the easiest Aufgaben, and nobody jumps a step',()=>{
+ const prime=FK=>{for(const id of ['compare','picnic','friends-beaver','treasure'])for(const it of FK.kindergarten.items(id))FK.puzzleRating.record(id,it.id,{correct:true,ms:5000});};
+ for(const id of ['count','friends-ibex','hide','robot','rocket','neighbours']){
+  const rounds=play(id,25,()=>true,prime);assert.ok(rounds[0].slice(0,4).every(x=>x.at===0),id+' starts at its easiest');
+  let top=0;for(const {at} of rounds.flat()){assert.ok(at<=top+1,id+' climbs step by step');top=Math.max(top,at);}
+  assert.ok(top>=2,id+' gets harder when all goes well');
+ }
+});
+test('her Aufgaben do not come back in the next round while others are left',()=>{
+ for(const id of ['compare','picnic','friends-beaver','treasure','hide','robot','rocket']){const rounds=play(id,8,()=>true);
+  for(let k=1;k<rounds.length;k++){const before=new Set(rounds[k-1].map(x=>x.item));assert.ok(rounds[k].filter(x=>before.has(x.item)).length<=1,id+' round '+k);}}
 });
 
 test('the older child keeps every Rätsel and the written Stufen',()=>{
