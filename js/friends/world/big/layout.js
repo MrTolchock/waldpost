@@ -3,6 +3,8 @@
    friends and landmark sites. `terrain.js` turns it into ground and water, `sites.js` into objects.
    See tools/map/README.md for the current picture-map calibration. */
 
+import {CHRISTMAS_TREE, christmasTime} from './season.js';
+
 export const EXTENT = {x0: -128, x1: 128, z0: -112, z1: 112};
 export const DEN = {x: 0, z: -8};
 
@@ -157,6 +159,7 @@ export const ROCKS = [[74.2, -56.3, 1.45, 1.05], [76.7, -56.7, .8, .9], [72.6, -
 /* Further colliders [x, z, radius]: the den tree, the stump, the lodge, the beaver's stack of poles, the badger's sett. */
 export const SOLIDS = [[0, -8, 3.05], [-33.4, 11.2, .95], [37.5, -18.6, 2.3], [20.8, -16.9, .6], [-53.4, -58.3, 2.6], [50.75, 13.18, 0.82], [51.58, 12.73, 0.82], [52.42, 12.27, 0.82], [53.25, 11.82, 0.82], [-67.61, 22.74, 0.5], [-69.45, 24.44, 0.5], [-71.83, 23.7, 0.5], [-72.39, 21.26, 0.5], [-70.55, 19.56, 0.5], [-68.17, 20.3, 0.5], [-17, 10, 0.42], [-22, 31.5, 0.75], [-34, 36, 0.75], [38, 29, 0.75], [6.2, 9.5, 1], [5, -1.4, .15], [-5, 1.8, .15], [3.6, 6, .15], [27, 17.5, 1], [-8.6, 41.3, .95], [-7.4, 41.7, .95], [-4.6, 42.3, .85], [-2.9, 41.2, .45], [31.4, 12, .16], [-30.5, 12.3, .16], [-12.5, -33.5, .85], [2.5, 30.5, .42], [41, 22, .42], [80.6, -95.6, .3], [84.6, -91.6, .5], [-82.4, 4.6, .55], [-85.3, 3.7, .16], [-85.3, 5.5, .16], [-83.15, 5.55, .16]];
 
+if (christmasTime()) SOLIDS.push([CHRISTMAS_TREE.x, CHRISTMAS_TREE.z, CHRISTMAS_TREE.r]);   // the Tannenbaum beside the den stands only at Christmas time
 /* The cave's crystals, stalagmites, columns and lake are in the way too. */
 SOLIDS.push([CAVE.x - 2.95, CAVE.z - CAVE.open + .25, .75], [CAVE.x + 2.95, CAVE.z - CAVE.open + .25, .75]);   // the feet of the rock arch at its mouth
 SOLIDS.push(...CAVE.crystals.map(([u, v, r]) => [CAVE.x + u, CAVE.z - v, r * .8]), ...CAVE.mites.map(([u, v]) => [CAVE.x + u, CAVE.z - v, .3]), ...CAVE.columns.map(([u, v, r]) => [CAVE.x + u, CAVE.z - v, r + .15]), [CAVE.x + CAVE.pool[0], CAVE.z - CAVE.pool[1], CAVE.pool[2] * .9]);
