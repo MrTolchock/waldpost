@@ -186,12 +186,13 @@ FK.screen('friends',{
     fader=h('div',{class:'ff-fader','aria-hidden':'true'});
     root.append(canvas,doorScene,denEnvelope,hotspots,nav,nearButton,caption,fader,overlay,statusBar);
     let storage;try{storage=window.localStorage;}catch{storage={getItem(){throw new Error('storage blocked');},setItem(){throw new Error('storage blocked');},removeItem(){}};}
-    state=window.FriendsState.create({storage,content:C,puzzleHosts:()=>FK.friendsLibrary.forPlayer().map(g=>g.host),eligible:host=>!FK.puzzleReview||FK.friendsLibrary.forPlayer().some(g=>g.host===host&&FK.puzzleReview.ready(g.id)),development:FK.DEV_SITE===true||new URLSearchParams(location.search).get('dev')==='1',namespace:FK.player?.namespace()||'',onStatus:()=>queueMicrotask(saveStatus),appVersion:()=>FK.VERSION,logContext:()=>({screen:FK.current(),viewport:{width:innerWidth,height:innerHeight},textCase:FK.text.mode()})});
+    state=window.FriendsState.create({storage,content:C,puzzleHosts:()=>FK.friendsLibrary.forPlayer(true).map(g=>g.host),eligible:host=>!FK.puzzleReview||FK.friendsLibrary.forPlayer().some(g=>g.host===host&&FK.puzzleReview.ready(g.id)),development:FK.DEV_SITE===true||new URLSearchParams(location.search).get('dev')==='1',namespace:FK.player?.namespace()||'',onStatus:()=>queueMicrotask(saveStatus),appVersion:()=>FK.VERSION,logContext:()=>({screen:FK.current(),viewport:{width:innerWidth,height:innerHeight},textCase:FK.text.mode()})});
     FK.friends=state;letterHeld=state.waiting();
     FK.on('settings',event=>{if(event.key==='developerMode')renderNav();});
     // Released Rätsel can change while playing (review data loads or is withdrawn): keep the open letter playable.
     // While no Rätsel is released the den has no letter; it comes through the flap as soon as the review data arrives.
-    FK.on('puzzle-review-change',()=>{const held=letterHeld;state.retarget();letterHeld=state.waiting();syncMail();if(!panel){renderNav();renderHotspots();}if(held&&!letterHeld&&area==='den'&&!panel)say(letterArrived);});
+    // The parent can also switch the kindergarten child's Rätsel on or off (js/friends/kindergarten.js).
+    for(const change of ['puzzle-review-change','kindergarten-change'])FK.on(change,()=>{const held=letterHeld;state.retarget();letterHeld=state.waiting();syncMail();if(!panel){renderNav();renderHotspots();}if(held&&!letterHeld&&area==='den'&&!panel)say(letterArrived);});
     audio=createAudio(()=>state.audioSettings(),()=>world?.soundscape);FK.friendsAudio=audio;
     world=createWorld(canvas,{position:()=>state.get().world,onPosition:(x,z,region)=>state.position(x,z,region),onMove:e=>state.record(e.event,e),onNear:()=>{},onAction:act,onAnimationEnd:()=>endSequence(false),onProject:items=>{positionDoor();const bar=items.some(p=>p.visible)?menuArea():null;for(const p of items){const b=hotspots.querySelector(`[data-place="${p.id}"]`);if(!b)continue;b.hidden=!p.visible;if(p.visible){b.style.left=p.x+'px';b.style.top=clearOfMenu(p.x,p.y,bar)+'px';}}}});
     FK.friendsView=()=>({...world.diagnostics,soundscape:world.soundscape});renderNav();renderHotspots();saveStatus();

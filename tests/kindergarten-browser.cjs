@@ -30,6 +30,19 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
  assert.ok(state.mine);assert.ok(state.log>0,'her own play log records');assert.equal(state.older,before,'the older child\'s journey is untouched');
  for(const k of ['farbtupf.friends.child2.v1','farbtupf.friends.child2.v1.log','farbtupf.puzzles.child2.v1'])assert.ok(state.keys.includes(k),k);
  assert.equal(state.keys.includes('farbtupf.puzzles.v1'),false,'her round is not in the older child\'s memory');
+ // Her Settings recommend Mengen addieren once counting and small gaps work; the parent accepts, and switches Rätsel off in the middle of a letter.
+ await page.evaluate(()=>{const K=FK.kindergarten,R=FK.puzzleRating;for(const id of ['count','rocket'])for(const it of K.items(id).sort((a,b)=>K.step(K.level(id,a)).rank-K.step(K.level(id,b)).rank).slice(0,28))R.record(id,it.id,{correct:true,ms:5000});FK.go('settings');});
+ await page.locator('.ff-recommend').waitFor();assert.match(await page.locator('.ff-recommend').innerText(),/Mengen addieren[\s\S]*Plus bis 5/);
+ for(const [w,h]of [[1080,810],[390,844],[320,640]]){await page.setViewportSize({width:w,height:h});await page.locator('.ff-recommend').scrollIntoViewIfNeeded();assert.ok(await page.evaluate(()=>{const s=document.querySelector('.ff-recommend').closest('.scroll');return s.scrollWidth<=s.clientWidth;}),w+' px: the recommendation fits');await shot('recommend-'+w);await page.locator('.ff-choice-settings h2').scrollIntoViewIfNeeded();await shot('choice-'+w);}
+ await page.setViewportSize({width:1080,height:810});
+ await page.locator('.ff-recommend button').first().click();assert.equal(await page.locator('[data-puzzle=add] input').isChecked(),true);assert.ok(await page.evaluate(()=>FK.friendsLibrary.forPlayer().some(g=>g.id==='add')));
+ const moved=await page.evaluate(()=>{const F=FK.friends,host=F.mail().host,index=F.mail().index,count=F.mail().completed;return {host,index,count,phase:F.mail().phase,ids:FK.friendsLibrary.forPlayer().filter(g=>g.host===host).map(g=>g.id)};});
+ for(const id of moved.ids)await page.locator(`[data-puzzle="${id}"] input`).uncheck();
+ const after=await page.evaluate(()=>{const m=FK.friends.mail();return {host:m.host,index:m.index,count:m.completed,phase:m.phase,playable:!!FK.friendsLibrary.pick(m.host)};});
+ assert.notEqual(after.host,moved.host,'the letter goes to a friend who still has a Rätsel');assert.ok(after.playable);assert.deepEqual([after.index,after.count,after.phase],[moved.index,moved.count,moved.phase]);
+ await page.locator('[data-puzzle=friends-bird] input').check();
+ await page.goto(url);await ready();assert.ok(await page.evaluate(()=>FK.friendsLibrary.forPlayer().some(g=>g.id==='friends-bird')&&!!FK.friendsLibrary.pick(FK.friends.mail().host)),'the choice and the letter survive a reload');
+ assert.ok(await page.evaluate(()=>{const F=FK.friends,seen=new Set();for(let r=0;r<5;r++){F.startLetterSession(8);for(let i=0;i<8;i++){F.openLetter();seen.add(F.mail().host);if(!FK.friendsLibrary.pick(F.mail().host))return false;F.completeMail(F.mail().host);}}return seen.has('bird');}),'Blaumeise gets letters after Reime erkennen is switched on');
  // A guest's Rätsel stay out of both children's memory too.
  await page.evaluate(()=>FK.player.change());await page.waitForFunction(()=>window.FK?.current?.()==='players');await page.locator('[data-player=guest]').click();await ready();
  assert.deepEqual(await page.evaluate(()=>{const old=localStorage.getItem('farbtupf.puzzles.child2.v1');FK.puzzleRounds.start('count');return [!!localStorage.getItem('farbtupf.puzzles.guest.v1'),localStorage.getItem('farbtupf.puzzles.v1'),localStorage.getItem('farbtupf.puzzles.child2.v1')===old];}),[true,null,true]);
