@@ -6,16 +6,18 @@
 const STEP = .5, PACE = 2.1, FLOAT = .86, NEAR = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];   // FLOAT: how deep his feet hang below the surface
 
 export function createSwim({world, spray, cue = () => {}, drop = () => {}}) {
-  const T = world.terrain, falls = T.falls.base, pools = T.pools.map(p => ({p, grid: null})), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const T = world.terrain, falls = [T.falls.lip[0] + T.falls.dir[0] * 5.4, T.falls.lip[1] + T.falls.dir[1] * 5.4], pools = T.pools.map(p => ({p, grid: null})), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const depth = (p, x, z) => { const s = T.site(x, z); return s.still === p.level ? s.still - s.h : -1; };
-  const free = (p, x, z) => depth(p, x, z) > .07 && !world.blocked(x, z, .3) && !T.onCrossing(x, z) && Math.hypot(x - falls[0], z - falls[1]) > 1.6;
+  const free = (p, x, z) => depth(p, x, z) > .07 && !world.blocked(x, z, .3) && !T.onCrossing(x, z) && Math.hypot(x - falls[0], z - falls[1]) > 1.3;
   const poolAt = (x, z) => pools.find(({p}) => Math.hypot(x - p.x, z - p.z) < p.rx * 1.4 && free(p, x, z)) || null;
   /** The pool as a grid of free water, and the places on the bank next to it: made the first time he goes in. */
   function survey(q) {
     if (q.grid) return q; const {p} = q, n = Math.ceil(p.rx * 1.35 / STEP), w = 2 * n + 1, grid = new Uint8Array(w * w), at = k => [p.x + (k % w - n) * STEP, p.z + (Math.floor(k / w) - n) * STEP], bank = [];
     for (let k = 0; k < w * w; k++) { const [x, z] = at(k); if (free(p, x, z)) grid[k] = 1; else if (world.walkable(x, z)) grid[k] = 2; }
     for (let k = 0; k < w * w; k++) if (grid[k] === 2) for (const [i, j] of NEAR) if (grid[k + i + j * w] === 1 && k % w + i >= 0 && k % w + i < w) { bank.push([k, k + i + j * w]); break; }
-    return Object.assign(q, {grid, at, bank, w, cell: (x, z) => { const i = clamp(Math.round((x - p.x) / STEP) + n, 0, w - 1), j = clamp(Math.round((z - p.z) / STEP) + n, 0, w - 1); if (grid[i + j * w] === 1) return i + j * w; let best = -1, bd = Infinity; for (let k = 0; k < w * w; k++) if (grid[k] === 1) { const [u, v] = at(k), d = Math.hypot(u - x, v - z); if (d < bd) { bd = d; best = k; } } return best; }});
+    // the bank in pieces that hang together on foot (the ledge beside the waterfall is one one cannot walk to): the largest is `main`
+    const part = new Int32Array(w * w), sizes = [0]; for (let s = 0; s < w * w; s++) if (grid[s] === 2 && !part[s]) { const id = sizes.length, heap = [s]; part[s] = id; for (let head = 0; head < heap.length; head++) for (const [i, j] of NEAR) { const k = heap[head], x = k % w + i, m = k + i + j * w; if (x < 0 || x >= w || m < 0 || m >= w * w || grid[m] !== 2 || part[m]) continue; part[m] = id; heap.push(m); } sizes.push(heap.length); }
+    return Object.assign(q, {part, main: sizes.indexOf(Math.max(...sizes)), grid, at, bank, w, cell: (x, z) => { const i = clamp(Math.round((x - p.x) / STEP) + n, 0, w - 1), j = clamp(Math.round((z - p.z) / STEP) + n, 0, w - 1); if (grid[i + j * w] === 1) return i + j * w; let best = -1, bd = Infinity; for (let k = 0; k < w * w; k++) if (grid[k] === 1) { const [u, v] = at(k), d = Math.hypot(u - x, v - z); if (d < bd) { bd = d; best = k; } } return best; }});
   }
   /** How far it is through the water from cell `to` to every other cell, and which way. */
   function spread(q, to) {
@@ -27,7 +29,7 @@ export function createSwim({world, spray, cue = () => {}, drop = () => {}}) {
   /** From cell `k` to where `field` was spread from, with the corners cut where the water is open. */
   function way(q, field, k, from, end) { const all = [from]; for (let m = k; m >= 0; m = field.next[m]) all.push(q.at(m)); if (end) all.push(end); const out = []; let i = 0; while (i < all.length - 1) { let j = all.length - 1; while (j > i + 1 && !straight(q.p, all[i], all[j])) j--; out.push(all[j]); i = j; } return out; }
   /** The best place on the bank between (x, z) on land and `field` in the water. */
-  function shore(q, field, x, z) { let best = null, bd = Infinity; for (const [b, k] of q.bank) { const [u, v] = q.at(b), d = field.far[k] * STEP * 1.4 + Math.hypot(u - x, v - z); if (d < bd) { bd = d; best = {cell: k, x: u, z: v}; } } return best; }
+  function shore(q, field, x, z) { const [ox, oz] = q.at(0), i = Math.round((x - ox) / STEP), j = Math.round((z - oz) / STEP), side = i >= 0 && j >= 0 && i < q.w && j < q.w && q.part[i + j * q.w] || q.main; let best = null, bd = Infinity; for (const [b, k] of q.bank) { if (q.part[b] !== side) continue; const [u, v] = q.at(b), d = field.far[k] * STEP * 1.4 + Math.hypot(u - x, v - z); if (d < bd) { bd = d; best = {cell: k, x: u, z: v}; } } return best; }
 
   let pool = null, route = [], after = null, vx = 0, vz = 0, t = 0, flat = 0, wet = false, lastRing = 0, lastStroke = 0; const at = {x: 0, z: 0, y: 0, yaw: 0};
   const api = {
