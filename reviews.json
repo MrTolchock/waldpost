@@ -38037,6 +38037,15 @@
       "at": "2026-12-23T10:04:46.852Z",
       "seen": true,
       "operation": "39c52fdd-61d2-4973-8408-f20369836f2a"
+    },
+    "picnic/4-3@fd3028d4f04c14fc": {
+      "key": "picnic/4-3",
+      "revision": "fd3028d4f04c14fc",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T10:05:00.103Z",
+      "seen": true,
+      "operation": "0751ae82-4dbe-4dcf-a362-d0fb58a8b5cb"
     }
   },
   "history": [
