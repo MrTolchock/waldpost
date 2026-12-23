@@ -6,7 +6,7 @@
 - Host: bird
 - Related competence: **D.1.A.1.b** — Wörter in Silben zerlegen
 - Difficulty: 1–5 Silben; vertraute Bildwörter
-- Waldpost-Stufe: Stufe 1.1–1.3 (Laute und Silben); Regel: Ein oder zwei Silben: 1.1; drei: 1.2; vier oder fünf: 1.3; Verteilung: 1.1 × 29, 1.2 × 10, 1.3 × 8
+- Waldpost-Stufe: Stufe 1.1–1.3 (Lesen und Laute); Regel: Ein oder zwei Silben: 1.1; drei: 1.2; vier oder fünf: 1.3; Verteilung: 1.1 × 29, 1.2 × 10, 1.3 × 8
 - Pool: 47 Aufgaben; eine Runde enthält fünf.
 - Review: solve every unconfirmed iteration to approve it; × rejects with an optional note. The puzzle is released when all current iterations passed. Exact per-iteration revisions gate release; only affected iterations require review after changes.
 

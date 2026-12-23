@@ -46,3 +46,14 @@ test('the level decision is separate: Aufgaben approvals, release and play stay 
  // A backup with level decisions imports on a fresh device.
  const {FK:fresh}=setup();assert.ok(fresh.puzzleReview.importData(exported),fresh.puzzleReview.error);assert.equal(fresh.puzzleReview.levelStatus('count').status,'approved');
 });
+
+test('sounds and reading are one skill for adults and the letters, with two levels in the rating system',()=>{
+ const {FK}=setup(),L=FK.puzzleLevels,reading=['friends-bird','syllable','vowels','read-puzzle','friends-badger'];
+ assert.deepEqual([...Object.keys(L.SUBJECTS)],['zahlen','formen','lesen','merken']);assert.equal(L.SUBJECTS.lesen,'Lesen und Laute');
+ assert.deepEqual([...FK.friendsLibrary.catalogue().map(g=>g.id).filter(id=>L.subject(id)==='lesen')].sort(),[...reading].sort());
+ assert.deepEqual(reading.map(L.path),['laute','laute','laute','lesen','lesen']);assert.equal(FK.kindergarten.path('friends-bird'),'laute');
+ // Ten good rounds of sounds leave the start of a reading Rätsel at its easiest Aufgaben; ratings saved earlier keep their keys.
+ const E=require('../js/friends/puzzle-rating.js'),C=FK.puzzleCatalogue,rank=(id,it)=>L.step(L.level(id,it)).rank,e=E.create(null,{rank,subject:L.path}),items=C.iterations('friends-badger'),before=e.start('friends-badger',items);
+ for(let i=0;i<50;i++){const id=reading[i%3],its=C.iterations(id);e.record(id,its[i%its.length],{correct:true,ms:6000},its);}
+ assert.equal(e.start('friends-badger',items),before);assert.deepEqual(Object.keys(e.state.subject),['laute']);
+});

@@ -43,6 +43,8 @@ Children are uneven, so the level is held per subject, not as one number.
 | Lesen und Verstehen | Silben zu Wörtern verbinden, Lesen und verstehen |
 | Denken und Merken | Gegenstände merken (Merkstufen) |
 
+Since 23 Dec 2026 (owner) **Laute und Silben** and **Lesen und Verstehen** are one skill, **Lesen und Laute**, wherever adults see it (Lernstand, Rätsel-Prüfung) and in the shuffle of the letters (`FK.puzzleLevels.subject`, `SUBJECTS`). They stay two Lernpfade for the rating system (`path`, `PATHS`), because a child who hears rhymes cannot read yet: being good at sounds must not raise the start of a reading Rätsel, nor be a reason to recommend one. Saved ratings are unchanged.
+
 Each friend keeps its subject. Its Rätsel become the stages of that path, so the story world stays the same while the content moves on. For example, Fisch could go: adding to 10 → crossing ten → adding to 100 → times tables.
 
 ## How a level is set
@@ -85,7 +87,7 @@ The owner calls the difficulty system **the rating system**. Goal: challenge the
 - **Rounds.** Positions aim at P ≈ 0.9 (warm-up), 0.75, 0.75, 0.75, 0.6 (stretch); after two misses in a row the next one aims at 0.95 (sure success). The open Aufgabe closest to the target is chosen; once chosen it stays. A guessed Aufgabe still returns early in the next round and keeps its place. No hints.
 - **Start.** A new Rätsel starts from the child's Lernpfad rating, otherwise so that its easiest Aufgabe is a 75 % chance. On first start the exported play log is replayed once (first answers of child play only).
 - **Ausgeschöpft.** When even the hardest Aufgabe is a 90 % chance (after five answers), the Rätsel is used up and needs harder Aufgaben.
-- **Where it shows.** Parent settings «Lernstand» (per Lernpfad and Rätsel) and the Rätsel-Prüfung (rating on this device, per Aufgabe once played). Ratings are per player and stored on the device (`farbtupf.ratings.*v1`). Reviews and the gallery never read or change them.
+- **Where it shows.** Parent settings «Lernstand» (per skill and Rätsel) and the Rätsel-Prüfung (rating on this device, per Aufgabe once played). Ratings are per player and stored on the device (`farbtupf.ratings.*v1`). Reviews and the gallery never read or change them.
 
 Code: `js/friends/puzzle-rating.js`, `pickAt`/`grow`/`begin` in `js/friends/puzzle-rounds.js`. Written Stufen stay the starting values; changing them needs no re-approval.
 
@@ -181,6 +183,6 @@ The report prints a table per Rätsel and Stufe, with Aufgaben, days, success, m
 
 **Lernweg (option C).** Adults no longer read «Stufe 1.3» in the Lernstand: every Stufe of a Rätsel has a short Kann-Satz (`js/friends/lernweg.js`), for example Plus bis 10 → Plus bis 20 ohne Zehnerübergang → Plus bis 20 mit Zehnerübergang. The Lernstand shows per Rätsel what she can do (three in four), what comes next, the usual school time and the Rätsel's Lehrplan 21 reference. The Stufen stay the rating system's starting values; a new Stufe needs a new Kann-Satz (tested).
 
-**Lernpfade.** The five stay (Zahlen und Rechnen ≈ MA.1, Formen, Muster und Raum ≈ MA.2, Laute und Silben ≈ D.1/D.5/D.4, Lesen und Verstehen ≈ D.2, Denken und Merken as a cross-subject extra). A sixth, **Grössen** (MA.3: clock, money, measuring), is planned as new Rätsel after a separate brainstorm.
+**Lernpfade.** The five stay in the rating system; adults see four skills since 23 Dec 2026 (Zahlen und Rechnen ≈ MA.1, Formen, Muster und Raum ≈ MA.2, Laute und Silben ≈ D.1/D.5/D.4, Lesen und Verstehen ≈ D.2, Denken und Merken as a cross-subject extra). A sixth, **Grössen** (MA.3: clock, money, measuring), is planned as new Rätsel after a separate brainstorm.
 
 **Harder maths (10.2.4, owner picks M1–M6).** Plus and minus to 20 without and with crossing ten, Ergänzen to 20, Zahlennachbarn to 100 (half of them «danach» only), Mengen vergleichen with 11–20 fish. The new Aufgaben start unreviewed; every earlier Aufgabe keeps its decision.

@@ -55,7 +55,7 @@ function report(log,options={}){
   if(!def||!L.has(g.puzzleId)){inactive.set(g.puzzleId,(inactive.get(g.puzzleId)||0)+1);continue;}
   let level;try{level=L.level(g.puzzleId,{id:g.iterationId,question:def.question});}catch{inactive.set(g.puzzleId,(inactive.get(g.puzzleId)||0)+1);continue;}
   for(const key of [g.puzzleId+'|*',g.puzzleId+'|'+level]){
-   const r=rows.get(key)||{puzzleId:g.puzzleId,level:key.endsWith('|*')?null:level,subject:L.subject(g.puzzleId),aufgaben:0,known:0,success:0,wrong:0,blocked:0,interrupted:0,times:[],days:new Set()};rows.set(key,r);
+   const r=rows.get(key)||{puzzleId:g.puzzleId,level:key.endsWith('|*')?null:level,subject:L.path(g.puzzleId),aufgaben:0,known:0,success:0,wrong:0,blocked:0,interrupted:0,times:[],days:new Set()};rows.set(key,r);
    r.aufgaben++;r.wrong+=g.wrong;r.blocked+=g.blocked;if(g.interrupted&&!g.solved)r.interrupted++;g.days.forEach(d=>r.days.add(d));
    if(g.solved)r.times.push(g.activeMs);
    // Choice: right at the first try. Construction: solved without a wrong check (blocked route steps are not checks).
@@ -80,9 +80,9 @@ function markdown(r,L){
   'Export: '+(r.source.exportedAt||'unbekannt')+' · App '+(r.source.appVersion||'?')+(r.source.from?' · ab '+r.source.from:''),'',
   'Erfolg = beim ersten Versuch richtig (Auswahl) bzw. ohne falsche Prüfung gelöst (Bauen, Wege). «Zu leicht?» braucht mindestens '+r.rules.minAufgaben+' Aufgaben an '+r.rules.minDays+' Tagen, ≥ '+pct(r.rules.easySuccess)+' Erfolg und schnelle Lösungen. «Zu schwer?» heisst unter '+pct(r.rules.hardSuccess)+' Erfolg oder viele abgebrochene Aufgaben. Das sind Vorschläge für Erwachsene; das Spiel ändert sich dadurch nicht.','',
   '| Lernpfad | Rätsel | Stufe | Aufgaben | Tage | Erfolg | Median | Fehler | Vorschlag |','| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |'];
- for(const row of r.rows)lines.push('| '+L.SUBJECTS[row.subject]+' | '+row.puzzleId+' | '+(row.level?row.level:'**alle**')+' | '+row.aufgaben+' | '+row.days+' | '+pct(row.successRate)+' | '+sec(row.medianMs)+' | '+row.wrong+(row.blocked?' (+'+row.blocked+' Wegstösse)':'')+' | '+row.verdict.text+' |');
+ for(const row of r.rows)lines.push('| '+L.PATHS[row.subject]+' | '+row.puzzleId+' | '+(row.level?row.level:'**alle**')+' | '+row.aufgaben+' | '+row.days+' | '+pct(row.successRate)+' | '+sec(row.medianMs)+' | '+row.wrong+(row.blocked?' (+'+row.blocked+' Wegstösse)':'')+' | '+row.verdict.text+' |');
  lines.push('','## Lernstand je Lernpfad (Vorschlag)','');
- for(const [subject,s]of Object.entries(r.subjects))lines.push('- '+L.SUBJECTS[subject]+': '+(s.mastered?'sicher bis Stufe '+s.mastered:'noch keine Stufe sicher')+(s.practising?'; übt Stufe '+s.practising:''));
+ for(const [subject,s]of Object.entries(r.subjects))lines.push('- '+L.PATHS[subject]+': '+(s.mastered?'sicher bis Stufe '+s.mastered:'noch keine Stufe sicher')+(s.practising?'; übt Stufe '+s.practising:''));
  if(Object.keys(r.inactive).length)lines.push('','Nicht mehr aktive Rätsel im Protokoll (ohne Stufe): '+Object.entries(r.inactive).map(([k,n])=>k+' ('+n+')').join(', '));
  return lines.join('\n')+'\n';
 }

@@ -96,5 +96,5 @@
     }
     return null;
   }
-  FK.kindergarten={PICKS,NEEDS,picked,pick,later,recommend,SCALE,MEMORY:L.MEMORY,SUBJECTS:L.SUBJECTS,STEPS,has,step,level,levels,items,distribution,select,subject:L.subject,rule:id=>RULES[id]?.[0]||null};
+  FK.kindergarten={PICKS,NEEDS,picked,pick,later,recommend,SCALE,MEMORY:L.MEMORY,SUBJECTS:L.SUBJECTS,STEPS,has,step,level,levels,items,distribution,select,subject:L.subject,path:L.path,rule:id=>RULES[id]?.[0]||null};
 })();

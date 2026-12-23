@@ -10,9 +10,13 @@
   const SCALE=[1,2,3].flatMap(grade=>months.map((span,i)=>({id:grade+'.'+(i+1),grade,quarter:i+1,rank:(grade-1)*4+i,label:grade+'. Klasse, '+span})));
   // Memory has no school grade; it climbs by the number of things to remember.
   const MEMORY=[4,5,6].map((n,i)=>({id:'M'+(i+1),rank:i,label:'Merkstufe '+(i+1)+': '+n+' Dinge'}));
-  const SUBJECTS={zahlen:'Zahlen und Rechnen',formen:'Formen, Muster und Raum',laute:'Laute und Silben',lesen:'Lesen und Verstehen',merken:'Denken und Merken'};
+  // The Lernpfad decides at which level an unplayed Rätsel starts. Hearing sounds and reading stay two: a child who hears
+  // rhymes cannot read yet.
+  const PATHS={zahlen:'Zahlen und Rechnen',formen:'Formen, Muster und Raum',laute:'Laute und Silben',lesen:'Lesen und Verstehen',merken:'Denken und Merken'};
+  // The skill is what adults see and what the letters shuffle: sounds and reading are one (owner, 23 Dec 2026).
+  const SUBJECTS={zahlen:PATHS.zahlen,formen:PATHS.formen,lesen:'Lesen und Laute',merken:PATHS.merken},skillOf={laute:'lesen'};
   const words=t=>String(t||'').trim().split(/\s+/).filter(Boolean).length;
-  // [subject, rule shown to the reviewer, level of one Aufgabe]
+  // [Lernpfad, rule shown to the reviewer, level of one Aufgabe]
   const RULES={
     compare:['zahlen','Mengen bis 10 vergleichen: 1.1; 11–20 Fische: 1.2',q=>Math.max(q.a,q.b)<=10?'1.1':'1.2'],
     count:['zahlen','Bis 10 Marienkäfer: 1.1; 11–15: 1.2',q=>q.count<=10?'1.1':'1.2'],
@@ -43,5 +47,10 @@
   function range(id){const d=distribution(id);if(!d.length)return null;const from=d[0][0],to=d.at(-1)[0];return {from,to,text:(from.startsWith('M')?'':'Stufe ')+(from===to?from:from+'–'+to).replace(/^M(\d)$/,'Merkstufe $1').replace(/^M(\d)–M(\d)$/,'Merkstufe $1–$2')};}
   // The level revision covers the scale, the subject, the written rule and every Aufgabe's level.
   const revision=id=>has(id)?C.hash({levels:VERSION,subject:RULES[id][0],rule:RULES[id][1],items:levels(id).map(l=>[l.id,l.level])}):null;
-  FK.puzzleLevels={VERSION,SCALE,MEMORY,SUBJECTS,has,step,level,levels,distribution,range,revision,subject:id=>RULES[id]?.[0]||null,rule:id=>RULES[id]?.[1]||null};
+  const path=id=>RULES[id]?.[0]||null,subject=id=>skillOf[path(id)]||path(id);
+  // The order of the Rätsel for adults: the Lernpfade follow each other (from sounds to sentences), then the easiest first,
+  // by the average level of its Aufgaben.
+  const weight=id=>{const d=distribution(id),n=d.reduce((a,[,k])=>a+k,0);return n?d.reduce((a,[l,k])=>a+step(l).rank*k,0)/n:99;};
+  const order=(a,b)=>Object.keys(PATHS).indexOf(path(a))-Object.keys(PATHS).indexOf(path(b))||weight(a)-weight(b);
+  FK.puzzleLevels={VERSION,SCALE,MEMORY,PATHS,SUBJECTS,path,order,has,step,level,levels,distribution,range,revision,subject,rule:id=>RULES[id]?.[1]||null};
 })();

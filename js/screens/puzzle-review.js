@@ -47,7 +47,7 @@
   function message(){return h('p',{class:'review-notice',role:'status','aria-live':'polite',text:V.error||notice,hidden:!(V.error||notice)});}
   const releasedPuzzles=()=>FK.friendsLibrary.catalogue().filter(g=>V.ready(g.id)).map(g=>g.id);
   /* Lernweg (owner, 21 and 22 Dec 2026): adults read what a Rätsel practises («Plus bis 10»), never a Stufe number.
-     The Rätsel are grouped by Lernpfad, so similar ones are judged side by side. The numbers stay internal starting
+     The Rätsel are grouped by skill, so similar ones are judged side by side. The numbers stay internal starting
      values of the rating system (design/LEVELS.md); earlier «stufe:» decisions stay in the ledger. */
   const L=FK.puzzleLevels,W=FK.lernweg,OTHER='weitere';
   const subjectOf=id=>L?.subject(id)||OTHER;
@@ -55,12 +55,10 @@
   const stepText=(id,level)=>W?.step(id,level)||'';
   const stepsOf=id=>L?.has(id)?L.distribution(id).map(([level,count])=>({id,level,count,text:stepText(id,level)})):[];
   const plural=n=>n+(n===1?' Aufgabe':' Aufgaben');
-  // Easiest Rätsel first: by the average starting difficulty of its Aufgaben.
-  const weight=id=>{const d=stepsOf(id),n=d.reduce((a,s)=>a+s.count,0);return n?d.reduce((a,s)=>a+L.step(s.level).rank*s.count,0)/n:99;};
-  const easiestFirst=(a,b)=>weight(a.id)-weight(b.id)||a.title.localeCompare(b.title,'de-CH');
+  const easiestFirst=(a,b)=>(L?.order(a.id,b.id)||0)||a.title.localeCompare(b.title,'de-CH');
   function stepLine(id){const d=stepsOf(id);if(!d.length)return null;return h('small',{class:'review-step-line',text:d.length===1?d[0].text:'Von «'+d[0].text+'» bis «'+d.at(-1).text+'»'});}
   const openOf=(id,level)=>C.iterations(id).filter(it=>L.level(id,it)===level&&V.status(id,it.id).status!=='approved').length;
-  // All steps of one Lernpfad from easy to hard; steps of equal starting difficulty stand side by side.
+  // All steps of one skill from easy to hard; steps of equal starting difficulty stand side by side.
   function comparison(games){
     const rows=new Map();for(const g of games)for(const s of stepsOf(g.id)){if(!rows.has(s.level))rows.set(s.level,[]);rows.get(s.level).push({...s,title:g.title});}
     if(!rows.size)return null;
@@ -96,7 +94,7 @@
       body.append(h('p',{class:'review-intro',text:ready.size+' / '+games.length+" Rätsel freigegeben · "+total+" einzelne Aufgaben. Nur auf GitHub gespeicherte Freigaben sind spielbar. Vorschauen verändern keinen Spielstand."}),FK.reviewConnection.panel(),message());
       const groups=Object.entries(subjects()).map(([id,title])=>({id,title,games:games.filter(g=>subjectOf(g.id)===id)})).filter(g=>g.games.length);
       const tabs=h('nav',{class:'review-actions review-categories','aria-label':'Kategorien'});
-      const short={zahlen:'Zahlen',formen:'Formen',laute:'Laute',lesen:'Lesen',merken:'Merken',[OTHER]:'Weitere'};
+      const short={zahlen:'Zahlen',formen:'Formen',lesen:'Lesen',merken:'Merken',[OTHER]:'Weitere'};
       for(const g of [{id:'alle',title:'Alle'},...groups]){const b=btn(short[g.id]||g.title,()=>{category=g.id;draw();body.querySelector('.review-categories [aria-pressed=true]')?.focus();});b.setAttribute('aria-pressed',String(category===g.id));tabs.append(b);}
       body.append(tabs);
       for(const group of groups){if(category!=='alle'&&category!==group.id)continue;

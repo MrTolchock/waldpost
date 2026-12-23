@@ -177,7 +177,7 @@ function portrait(id){const pic=FK.friendsArt.portrait(id);pic.classList.add('fo
     if(JSON.stringify(queue)!==JSON.stringify(saved))FK.settings.set(own('queue.'+host),queue);
     return pool.find(g=>g.id===queue[0]);
   }
-  // The skill (Zahlen, Formen, Laute, Lesen, Merken) that a letter to this friend trains: that of the Rätsel waiting there.
+  // The skill (Zahlen, Formen, Lesen und Laute, Merken) that a letter to this friend trains: that of the Rätsel waiting there.
   function skill(host){const g=pick(host)||forPlayer().find(g=>g.host===host);return g&&FK.puzzleLevels?.subject(g.id)||null;}
   function complete(host,game){if(!game||FK.settings.get(own('active.'+host))===game)FK.settings.set(own('active.'+host),null);}
 FK.friendsLibrary={active:false,hosts,portrait,catalogue,launch,visit,canPlay,pick,skill,complete,forPlayer};

@@ -24,13 +24,13 @@
       root.append(FK.ui.topbar({title:'Tonaufnahmen und Lizenzen',stars:false}),h('div',{class:'scroll'},cards));
     }
   });
-  // Lernstand: per Lernpfad and Rätsel what she can do (Lernweg, js/friends/lernweg.js), from the rating system.
+  // Lernstand: per skill and Rätsel what she can do (Lernweg, js/friends/lernweg.js), from the rating system.
   function ratingCard(){
     const R=FK.puzzleRating,L=FK.puzzleLevels,W=FK.lernweg,lib=FK.friendsLibrary;if(!R||!L||!W||!lib)return null;R.seed();
     const card=h('section',{class:'setting-card ff-rating-settings'},heading('Lernstand',"Was sie kann. Das Rating-System wählt jede Aufgabe so, dass etwa drei von vier gelingen. «Kann» heisst: gelingt drei von vier Mal."));
     const games=lib.catalogue().filter(g=>R.has(g.id));
     for(const [subject,title]of Object.entries(L.SUBJECTS)){
-      const rows=games.filter(g=>L.subject(g.id)===subject).map(g=>({g,r:R.summary(g.id)})).filter(x=>x.r.played>0).map(x=>({...x,w:W.where(x.g.id,x.r.rating,R.played(x.g.id))})).filter(x=>x.w);
+      const rows=games.filter(g=>L.subject(g.id)===subject).sort((a,b)=>FK.puzzleLevels.order(a.id,b.id)).map(g=>({g,r:R.summary(g.id)})).filter(x=>x.r.played>0).map(x=>({...x,w:W.where(x.g.id,x.r.rating,R.played(x.g.id))})).filter(x=>x.w);
       if(!rows.length)continue;
       card.append(h('h3',{class:'ff-rating-subject',text:title}),h('ul',{class:'ff-rating-list'},...rows.map(({g,r,w})=>{
         const used=r.exhausted||r.above&&!w.next,first=W.where(g.id,-99).next||W.where(g.id,-99).can;

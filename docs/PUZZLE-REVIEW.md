@@ -21,7 +21,7 @@ Only puzzles whose current iterations are **all approved and confirmed on GitHub
 
 ## Categories and Lernweg
 
-The overview groups the Rätsel by Lernpfad (Zahlen, Formen, Laute, Lesen, Merken), easiest first. A single category also shows **Von leicht zu schwer**: every step of its Rätsel, with steps of equal starting difficulty side by side and the number of open Aufgaben. Tapping a step opens its Rätsel with only those Aufgaben.
+The overview groups the Rätsel by skill (Zahlen, Formen, Lesen und Laute, Merken), easiest first; Lesen und Laute goes from sounds to sentences. A single category also shows **Von leicht zu schwer**: every step of its Rätsel, with steps of equal starting difficulty side by side and the number of open Aufgaben. Tapping a step opens its Rätsel with only those Aufgaben.
 
 Since 22 Dec 2026 (owner) adults read Kann-Sätze such as «Plus bis 10» (`js/friends/lernweg.js`), never a Stufe number. The [Waldpost-Stufen](../design/LEVELS.md) stay the internal starting values of the rating system; they need no confirmation and never affect approvals or the release. Earlier level decisions (key `stufe:<id>`) stay in the GitHub ledger as history. Check: `node tests/review-categories-browser.cjs`.
 

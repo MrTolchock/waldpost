@@ -6,7 +6,7 @@
 - Host: badger
 - Related competence: **D.2.A.1.b; D.2.B.1.b; NMG.2.1.a; NMG.2.3.a; NMG.2.4.a** — Lesen und verstehen
 - Difficulty: Kurze Sätze und Naturfragen lesen; zwei oder drei Bildantworten
-- Waldpost-Stufe: Stufe 1.2–1.4 (Lesen und Verstehen); Regel: Farbsätze: 1.2; Sätze und Fragen bis 5 Wörter: 1.3; längere Fragen: 1.4; Verteilung: 1.2 × 6, 1.3 × 56, 1.4 × 16
+- Waldpost-Stufe: Stufe 1.2–1.4 (Lesen und Laute); Regel: Farbsätze: 1.2; Sätze und Fragen bis 5 Wörter: 1.3; längere Fragen: 1.4; Verteilung: 1.2 × 6, 1.3 × 56, 1.4 × 16
 - Pool: 78 Aufgaben; eine Runde enthält fünf.
 - Review: solve every unconfirmed iteration to approve it; × rejects with an optional note. The puzzle is released when all current iterations passed. Exact per-iteration revisions gate release; only affected iterations require review after changes.
 

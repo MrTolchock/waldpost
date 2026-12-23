@@ -77,7 +77,7 @@
   const K=()=>FK.player?.young?.()&&FK.kindergarten||null;
   const L=()=>K()||FK.puzzleLevels,C=()=>FK.puzzleCatalogue;
   const rank=(id,item)=>{const l=L().level(id,item);return L().step(l).rank;};
-  const engine=create(saved,{rank,subject:id=>L()?.subject(id)||id,gentle:()=>!!K()});
+  const engine=create(saved,{rank,subject:id=>L()?.path(id)||id,gentle:()=>!!K()});
   const store=()=>{try{localStorage.setItem(key,JSON.stringify(engine.state));}catch{}};
   const items=id=>K()?.items(id)||C()?.iterations(id)||[];
   const find=(id,itemId)=>L()?.has(id)?items(id).find(it=>it.id===itemId):null;

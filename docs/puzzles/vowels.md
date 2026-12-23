@@ -6,7 +6,7 @@
 - Host: mouse
 - Related competence: **D.4.A.1.c (Unterstützung)** — Einen Vokal ergänzen
 - Difficulty: Bildwörter; keine Lücke innerhalb von au/ei/ie/eu/äu
-- Waldpost-Stufe: Stufe 1.2–1.4 (Laute und Silben); Regel: Wörter bis 4 Buchstaben: 1.2; 5–6: 1.3; länger: 1.4; Verteilung: 1.2 × 23, 1.3 × 46, 1.4 × 12
+- Waldpost-Stufe: Stufe 1.2–1.4 (Lesen und Laute); Regel: Wörter bis 4 Buchstaben: 1.2; 5–6: 1.3; länger: 1.4; Verteilung: 1.2 × 23, 1.3 × 46, 1.4 × 12
 - Pool: 81 Aufgaben; eine Runde enthält fünf.
 - Review: solve every unconfirmed iteration to approve it; × rejects with an optional note. The puzzle is released when all current iterations passed. Exact per-iteration revisions gate release; only affected iterations require review after changes.
 

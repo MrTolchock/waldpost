@@ -6,7 +6,7 @@
 - Host: bird
 - Related competence: **D.2.A.1.b; D.1.A.1.b** — Reime erkennen
 - Difficulty: 25 verschiedene Reimpaare ohne vertauschte Doppelungen; eingeführte Buchstaben
-- Waldpost-Stufe: Stufe 1.1 (Laute und Silben); Regel: Reime hören: 1.1; Verteilung: 1.1 × 25
+- Waldpost-Stufe: Stufe 1.1 (Lesen und Laute); Regel: Reime hören: 1.1; Verteilung: 1.1 × 25
 - Pool: 25 Aufgaben; eine Runde enthält fünf.
 - Review: solve every unconfirmed iteration to approve it; × rejects with an optional note. The puzzle is released when all current iterations passed. Exact per-iteration revisions gate release; only affected iterations require review after changes.
 

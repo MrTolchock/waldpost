@@ -6,7 +6,7 @@
 - Host: owl
 - Related competence: **D.2.A.1.b** — Silben zu Wörtern verbinden
 - Difficulty: 28 Bildwörter; zwei bis drei Silben; ein Ablenker
-- Waldpost-Stufe: Stufe 1.2–1.3 (Lesen und Verstehen); Regel: Zwei Silben: 1.2; drei Silben: 1.3; Verteilung: 1.2 × 22, 1.3 × 6
+- Waldpost-Stufe: Stufe 1.2–1.3 (Lesen und Laute); Regel: Zwei Silben: 1.2; drei Silben: 1.3; Verteilung: 1.2 × 22, 1.3 × 6
 - Pool: 28 Aufgaben; eine Runde enthält fünf.
 - Review: solve every unconfirmed iteration to approve it; × rejects with an optional note. The puzzle is released when all current iterations passed. Exact per-iteration revisions gate release; only affected iterations require review after changes.
 
