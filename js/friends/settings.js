@@ -78,7 +78,7 @@
           name.addEventListener('change',()=>{nameStatus.textContent=P.setName(name.value,id)?'Gespeichert: «'+P.label(id)+'» auf dem Startbildschirm.':'Der Name konnte nicht gespeichert werden.';name.value=P.name(id);});
           return h('label',{class:'ff-letter-range ff-player-name-field'},h('span',{text:label}),name);
         };
-        players.append(nameField('child','Name des Kindes auf dem Startbildschirm','Kind'),...(P.kindergarten?[nameField('child2','Name des Kindergartenkindes auf dem Startbildschirm','Kind 2'),h('p',{class:'ff-setting-note',text:'Die Namen bleiben nur auf diesem Gerät. Das Kindergartenkind bekommt nur leichte Rätsel, die ohne Lesen gehen, und einen eigenen Spielstand.'})]:[h('p',{class:'ff-setting-note',text:'Der Name bleibt nur auf diesem Gerät.'})]),nameStatus);
+        players.append(nameField('child','Name des Kindes auf dem Startbildschirm','Kind'),...(P.kindergarten?[nameField('child2','Name des Kindergartenkindes auf dem Startbildschirm','Kind 2'),h('p',{class:'ff-setting-note',text:'Die Namen bleiben nur auf diesem Gerät. Das Kindergartenkind bekommt nur Rätsel, die ohne Lesen gehen. Jedes fängt mit den leichtesten Aufgaben an. Es hat einen eigenen Spielstand.'})]:[h('p',{class:'ff-setting-note',text:'Der Name bleibt nur auf diesem Gerät.'})]),nameStatus);
       }
       const playerButtons=h('div',{class:'setting-buttons'});
       if(who==='guest')playerButtons.append(FK.ui.btn({label:'Gast neu starten',onClick:async()=>{if(await FK.ui.confirm('Das Spiel des Gastes neu beginnen?','Neu starten','Behalten',{danger:true})){FK.friends?.flushLog?.();P.resetGuest();location.reload();}}}));

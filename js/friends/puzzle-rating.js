@@ -8,22 +8,24 @@
    and the Aufgabe keeps its rating. Speed never earns points (no timer).
    A round of five aims at about three successes in four: one warm-up (P ≈ 0.9), three at the edge (≈ 0.75) and one
    stretch (≈ 0.6). After two misses in a row the next Aufgabe is a sure success (≈ 0.95). There are no hints.
+   The kindergarten child plays gently (owner, 23 Dec 2026): every Rätsel starts at its easiest Aufgaben, whatever she
+   can do elsewhere, the targets are higher, and an Aufgabe below a 60 % chance waits until she is ready for it.
    Child play only: reviews and the gallery never read or change ratings. */
 (function (root) {
   'use strict';
-  const GUESS_MS=2500,TARGETS=[0.9,0.75,0.75,0.75,0.6],SURE=0.95,EXHAUSTED=0.9;
+  const GUESS_MS=2500,TARGETS=[0.9,0.75,0.75,0.75,0.6],SURE=0.95,EXHAUSTED=0.9,GENTLE={targets:[0.9,0.8,0.8,0.8,0.7],floor:0.6};
   const P=(theta,beta)=>1/(1+Math.exp(beta-theta));
   const round2=x=>Math.round(x*100)/100;
   // Moves get smaller as evidence grows; the child keeps a floor so she can always climb further.
   const kChild=n=>Math.max(0.25,0.6/(1+n/10)),kItem=n=>Math.max(0.05,0.4/(1+n/5));
   function blank(){return {version:1,child:{},subject:{},items:{},misses:{},seeded:false};}
   /* rank(puzzleId,item) → number (rank of the Aufgabe's written Stufe); subject(puzzleId) → Lernpfad id. */
-  function create(state,{rank,subject}){
+  function create(state,{rank,subject,gentle=()=>false}){
     state=state&&state.version===1?state:blank();
     for(const k of ['child','subject','items','misses'])state[k]=state[k]&&typeof state[k]==='object'?state[k]:{};
     const itemRating=(id,item)=>state.items[item.id]?.r??rank(id,item);
     // A Rätsel she has not played starts from her Lernpfad rating, otherwise so that its easiest Aufgabe is a 75 % chance.
-    const start=(id,items)=>{const s=state.subject[subject(id)];if(s)return s.r;const low=items?.length?Math.min(...items.map(it=>rank(id,it))):0;return low+Math.log(3);};
+    const start=(id,items)=>{const s=!gentle()&&state.subject[subject(id)];if(s)return s.r;const low=items?.length?Math.min(...items.map(it=>rank(id,it))):0;return low+Math.log(3);};
     const childRating=(id,items)=>state.child[id]?.r??start(id,items);
     const expect=(id,item,items)=>P(childRating(id,items),itemRating(id,item));
     function record(id,item,{correct,ms}={},items){
@@ -39,12 +41,18 @@
       return {p:round2(p),guess,child:c.r,item:state.items[item.id]?.r??beta};
     }
     // The chance this position of the round aims for.
-    const target=(id,index)=>(state.misses[id]||0)>=2?SURE:TARGETS[Math.min(index,TARGETS.length-1)];
+    const target=(id,index)=>{const goals=gentle()?GENTLE.targets:TARGETS;return (state.misses[id]||0)>=2?SURE:goals[Math.min(index,goals.length-1)];};
+    // Aufgaben she is ready for: all of them, except for the kindergarten child.
+    const ready=(id,item,items)=>!gentle()||expect(id,item,items)>=GENTLE.floor;
     /* The Aufgabe whose chance is closest to the target. Near ties (within 0.04) are drawn with rand; Aufgaben seen
-       in the last round come last. */
+       in the last round come last. recent: a Set of those, or a Map with a penalty per Aufgabe. When she is ready for
+       none, the easiest ones are left. */
     function choose(id,candidates,goal,rand=Math.random,recent=new Set(),items=candidates){
       if(!candidates.length)return null;
-      const scored=candidates.map(it=>({it,d:Math.abs(expect(id,it,items)-goal)+(recent.has(it.id)?1:0)})).sort((a,b)=>a.d-b.d);
+      let pool=candidates.filter(it=>ready(id,it,items));
+      if(!pool.length){const low=Math.min(...candidates.map(it=>rank(id,it)));pool=candidates.filter(it=>rank(id,it)===low);}
+      const penalty=it=>recent.get?recent.get(it.id)||0:recent.has(it.id)?1:0;
+      const scored=pool.map(it=>({it,d:Math.abs(expect(id,it,items)-goal)+penalty(it)})).sort((a,b)=>a.d-b.d);
       const close=scored.filter(x=>x.d<=scored[0].d+0.04);
       return close[Math.floor(rand()*close.length)%close.length].it;
     }
@@ -58,9 +66,9 @@
       for(const e of attempts){const k=e.runId+'|'+e.taskKey;if(seen.has(k))continue;seen.add(k);const item=find(e.puzzleId,e.taskKey.split('@')[0]);if(!item)continue;record(e.puzzleId,item,{correct:!!e.correct,ms:e.activeMs},null);used++;}
       state.seeded=true;return used;
     }
-    return {state,expect,record,target,choose,exhausted,replay,childRating,itemRating,start};
+    return {state,expect,record,target,ready,choose,exhausted,replay,childRating,itemRating,start};
   }
-  const api={create,blank,P,GUESS_MS,TARGETS,SURE,EXHAUSTED};
+  const api={create,blank,P,GUESS_MS,TARGETS,SURE,EXHAUSTED,GENTLE};
   if(typeof module!=='undefined'){module.exports=api;return;}
   const FK=root.FK;
   const key='farbtupf.ratings.'+(FK.player?.young?.()?FK.player.namespace()+'.':FK.DEV_SITE===true||new URLSearchParams(location.search).get('dev')==='1'?'development.':FK.player?.guest()?'guest.':'')+'v1';
@@ -69,7 +77,7 @@
   const K=()=>FK.player?.young?.()&&FK.kindergarten||null;
   const L=()=>K()||FK.puzzleLevels,C=()=>FK.puzzleCatalogue;
   const rank=(id,item)=>{const l=L().level(id,item);return L().step(l).rank;};
-  const engine=create(saved,{rank,subject:id=>L()?.subject(id)||id});
+  const engine=create(saved,{rank,subject:id=>L()?.subject(id)||id,gentle:()=>!!K()});
   const store=()=>{try{localStorage.setItem(key,JSON.stringify(engine.state));}catch{}};
   const items=id=>K()?.items(id)||C()?.iterations(id)||[];
   const find=(id,itemId)=>L()?.has(id)?items(id).find(it=>it.id===itemId):null;
@@ -84,6 +92,7 @@
     target:(id,index)=>engine.target(id,index),
     choose:(id,candidates,goal,rand,recent)=>engine.choose(id,candidates,goal,rand,recent,items(id)),
     expect:(id,item)=>engine.expect(id,item,items(id)),
+    ready:(id,item)=>engine.ready(id,item,items(id)),
     // Stufen of which she has answered at least one Aufgabe.
     played:id=>new Set(items(id).filter(it=>engine.state.items[it.id]?.n>0).map(it=>L().level(id,it))),
     item:itemId=>engine.state.items[itemId]?{...engine.state.items[itemId]}:null,

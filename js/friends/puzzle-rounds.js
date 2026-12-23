@@ -142,8 +142,8 @@
   }
   // Separate from historical save keys and the transactional FriendsState records.
   const key='farbtupf.puzzles.'+(FK.player?.young?.()?FK.player.namespace()+'.':FK.DEV_SITE===true||new URLSearchParams(location.search).get('dev')==='1'?'development.':FK.player?.guest()?'guest.':'')+'v1';
-  let sessions={},previous={},legacy={},growth={},missed={};try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&saved.version===1){sessions=saved.sessions||{};previous=saved.previous||{};legacy=saved.legacy||{};growth=saved.growth||{};missed=saved.missed||{};}}catch{}
-  const store=()=>localStorage.setItem(key,JSON.stringify({version:1,sessions,previous,legacy,growth,missed}));
+  let sessions={},previous={},legacy={},growth={},missed={},seen={};try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&saved.version===1){sessions=saved.sessions||{};previous=saved.previous||{};legacy=saved.legacy||{};growth=saved.growth||{};missed=saved.missed||{};seen=saved.seen||{};}}catch{}
+  const store=()=>localStorage.setItem(key,JSON.stringify({version:1,sessions,previous,legacy,growth,missed,seen}));
   const valid=(s,id)=>s&&s.id===id&&Number.isInteger(s.seed)&&s.seed>=0&&s.seed<=0xffffffff&&Number.isInteger(s.round)&&s.round>=0&&s.round<=5&&typeof s.solved==='boolean'&&s.work&&typeof s.work==='object'&&!Array.isArray(s.work);
   function save(session){if(session.review||session.gallery||!valid(session,session.id)||!instructions[session.id])return false;grow(session);sessions[session.id]=JSON.parse(JSON.stringify(session));try{store();}catch{FK.friends?.record('storage_error',{scope:'puzzle_round',puzzleId:session.id});return false;}return true;}
   // The kindergarten child's rounds use only her Aufgaben (js/friends/kindergarten.js).
@@ -158,7 +158,13 @@
     save(session);return session;
   }
   function current(session){return session.questions?JSON.parse(JSON.stringify(session.questions[session.round])):question(session.id,session.round,session.seed);}
-  function complete(id){const s=sessions[id];if(s?.iterationIds)previous[id]=s.iterationIds.slice();clear(id);}
+  function complete(id){const s=sessions[id];if(s?.iterationIds){previous[id]=s.iterationIds.slice();if(young())seen[id]=[previous[id],...(seen[id]||[])].slice(0,4);}clear(id);}
+  /* Aufgaben to avoid for now. The kindergarten child's pools are small and she stays at her level for long, so for her
+     the last four rounds count, the older ones less (owner's version 12; review of version 11). */
+  function recently(id){
+    if(!young())return new Set(previous[id]||[]);
+    const out=new Map();(seen[id]||[previous[id]||[]]).forEach((round,k)=>round.forEach(it=>{if(!out.has(it))out.set(it,[1,0.6,0.4,0.2][k]);}));return out;
+  }
 
   function clear(id){delete sessions[id];try{store();}catch{}}
   /* Rounds chosen by the rating system (owner, 21 Dec 2026; js/friends/puzzle-rating.js, design/LEVELS.md).
@@ -172,7 +178,7 @@
   function pickAt(session,index){
     const C=FK.puzzleCatalogue,R=FK.puzzleRating,id=session.id;
     if((session.kept||[]).includes(index))return;   // a guessed Aufgabe that came back stays where it was put
-    const used=new Set(session.iterationIds.filter((_,k)=>k!==index)),recent=new Set(previous[id]||[]);
+    const used=new Set(session.iterationIds.filter((_,k)=>k!==index)),recent=recently(id);
     const open=(young()?.items(id)||C.iterations(id)).filter(it=>!used.has(it.id));
     const chosenItem=R.choose(id,open,R.target(id,index),rng((session.seed+Math.imul(index+7,2654435761))>>>0),recent);
     if(!chosenItem)return;
@@ -198,8 +204,10 @@
   function begin(session){
     const id=session.id;
     if(rated(id)){FK.puzzleRating.seed();pickAt(session,0);}
-    const back=(missed[id]||[]).filter(it=>!session.iterationIds.includes(it)&&FK.puzzleCatalogue.iterations(id).some(x=>x.id===it)).slice(0,2);
-    back.forEach((iteration,k)=>{const item=FK.puzzleCatalogue.iterations(id).find(x=>x.id===iteration),[chosen]=FK.puzzleCatalogue.prepare([item],(session.seed^(k*7919))>>>0);session.iterationIds[k+1]=chosen.id;session.questions[k+1]=chosen.question;(session.kept||=[]).push(k+1);});
+    const pool=young()?.items(id)||FK.puzzleCatalogue.iterations(id),find=it=>pool.find(x=>x.id===it);
+    // For the kindergarten child only while she is ready for it.
+    const back=(missed[id]||[]).filter(it=>!session.iterationIds.includes(it)&&find(it)&&(!rated(id)||FK.puzzleRating.ready(id,find(it)))).slice(0,2);
+    back.forEach((iteration,k)=>{const item=find(iteration),[chosen]=FK.puzzleCatalogue.prepare([item],(session.seed^(k*7919))>>>0);session.iterationIds[k+1]=chosen.id;session.questions[k+1]=chosen.question;(session.kept||=[]).push(k+1);});
     delete missed[id];watching={id,seed:session.seed,round:0};missedNow=false;first=null;
   }
   function pending(id){return !!valid(sessions[id],id);}
