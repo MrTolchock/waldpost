@@ -10,7 +10,7 @@ window.FK=window.FK||{reduced:false};
 const {THREE}=await import('../js/scene/materials.js'),{castReady}=await import('../js/friends/characters3d.js'),{createForest}=await import('../js/friends/forest3d.js'),{createWeather}=await import('../js/friends/weather.js');
 await castReady;
 const q=new URLSearchParams(location.search),canvas=document.getElementById('c'),renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'low-power',preserveDrawingBuffer:q.has('still')});
-renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.setClearColor(0,0);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.setPixelRatio(q.has('still')?1:Math.min(devicePixelRatio,1.5));
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.setClearColor(0,0);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.shadowMap.autoUpdate=false;renderer.setPixelRatio(q.has('still')?1:Math.min(devicePixelRatio,1.5));
 const weather=createWeather(),none=()=>{},forest=createForest({renderer,software:false,onPosition:none,onAction:none,onMove:none,onNear:none,weather}),keys=new Set(),stick={x:0,z:0};
 function size(){renderer.setSize(innerWidth,innerHeight,false);forest.resize(innerWidth,innerHeight);}
 forest.timeOfDay(+(q.get('t')??.4),true);const at=location.hash.slice(1).split(',').map(Number);

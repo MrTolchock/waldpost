@@ -110,16 +110,17 @@ export function settSteps(site, look, world, group, R) {
   });
 
   /* ---------- bedding, spoil and what lies about ---------- */
-  steps.push(() => {
+  steps.push(function* () {
     // the heap of dry grass he airs in the sun: a soft heap under a tangle of stalks
     const [hx, hz] = at(...L.SETT_HEAPS.hay), hy = gy(hx, hz);
     heap(straw, hx, hz, .62, .38, .52, yaw + .4, C.set('#e6c067'), 5);
-    for (let k = 0; k < 150; k++) { const a = R() * TAU, d = Math.sqrt(R()), u = Math.cos(a) * d, v = Math.sin(a) * d, y = .36 * Math.sqrt(Math.max(0, 1 - d * d)) - .03, x = hx + u * .6 * Math.cos(yaw + .4) + v * .5 * Math.sin(yaw + .4), z = hz - u * .6 * Math.sin(yaw + .4) + v * .5 * Math.cos(yaw + .4);
+    for (let k = 0; k < 150; k++) { if (k % 12 === 0) yield; const a = R() * TAU, d = Math.sqrt(R()), u = Math.cos(a) * d, v = Math.sin(a) * d, y = .36 * Math.sqrt(Math.max(0, 1 - d * d)) - .03, x = hx + u * .6 * Math.cos(yaw + .4) + v * .5 * Math.sin(yaw + .4), z = hz - u * .6 * Math.sin(yaw + .4) + v * .5 * Math.cos(yaw + .4);
       const dir = R() * TAU, l = .22 + R() * .32, lift = R() < .2 ? 1 + R() : (R() - .3) * .6, c = C.set(STRAW[(R() * STRAW.length) | 0]).multiplyScalar(1 + R() * .3);
       tube(straw, [new THREE.Vector3(x - Math.cos(dir) * l * .5, hy + y - lift * l * .5, z - Math.sin(dir) * l * .5), new THREE.Vector3(x, hy + y + .015, z), new THREE.Vector3(x + Math.cos(dir) * l * .5, hy + y + lift * l * .5, z + Math.sin(dir) * l * .5)], .011, .007, c, 3); }
     // loose stalks dragged towards the main way in
     for (let k = 0; k < 16; k++) { const q = R(), [x, z] = at(lerp(2.5, 2.95, q) + (R() - .5) * .5, lerp(1.85, .45, q) + (R() - .5) * .35), dir = R() * TAU, l = .18 + R() * .25, y = gy(x, z) + .012;
       tube(straw, [new THREE.Vector3(x - Math.cos(dir) * l * .5, y, z - Math.sin(dir) * l * .5), new THREE.Vector3(x + Math.cos(dir) * l * .5, y + .01, z + Math.sin(dir) * l * .5)], .009, .006, C.set(STRAW[k % 4]), 3); }
+    yield;
     // the soil he has thrown out, heaped at the side of the dug earth, with clods
     { const [sx, sz] = at(...L.SETT_HEAPS.spoil); heap(earth, sx, sz, .72, .46, .58, yaw - .5, C.set('#b98650'), 11); heap(earth, sx + FX * .55 - SX * .4, sz + FZ * .55 - SZ * .4, .42, .26, .36, yaw + .4, C.set('#a8753f'), 17);
       for (let k = 0; k < 7; k++) { const a = R() * TAU, d = .4 + R() * .9, x = sx + Math.cos(a) * d, z = sz + Math.sin(a) * d * .8, r = .06 + R() * .07;
@@ -127,6 +128,7 @@ export function settSteps(site, look, world, group, R) {
     // stones in the dug earth and one big one beside it
     for (const [f, s, sc] of [[3.15, .7, .16], [2.25, 1.05, .12], [3.7, -.35, .13], [2.9, -2.75, .38], [1.1, 2.75, .3]]) { const [x, z] = at(f, s), v = .8 + R() * .15;
       stones.add(sc > .25 ? tpl.stone : tpl.pebble, {x, y: gy(x, z) - sc * .3, z, ry: R() * TAU, sx: sc * 1.2, sy: sc * .8, sz: sc, c: C.setRGB(v, v * .97, v * .92)}); }
+    yield;
     // a fallen oak branch with a side twig
     { const [bx, bz] = at(3.9, 2.3), a = yaw + 1.9, l = 1.6, pts = [0, .5, 1].map(q => { const x = bx + Math.sin(a) * l * (q - .5), z = bz + Math.cos(a) * l * (q - .5); return new THREE.Vector3(x, gy(x, z) + .05, z); });
       tube(roots, pts, .05, .03, C.set('#c8b4a0'), 6); const m = pts[1]; tube(roots, [m, new THREE.Vector3(m.x + Math.sin(a + .8) * .45, m.y + .06, m.z + Math.cos(a + .8) * .45)], .025, .012, C.set('#c8b4a0'), 5); }

@@ -3,9 +3,41 @@
      tiles waiting to be built, holes and plain ground around Fuchs)
      are always kept, cheaply, so tests can read them from FK.perf.
    - The overlay is development only: it appears with ?perf=1, like ?dev=1.
-   - Adaptive render scale (P1): starts at min(devicePixelRatio, 1.5), clamped 1.0–1.5; every 60 frames
-     the average frame interval steps it down 0.125 above 18 ms and up 0.125 below 12 ms, at most once per 2 s. */
-const params = new URLSearchParams(location.search);
+   - Adaptive render scale (P1): see createScaler. */
+const params = new URLSearchParams(globalThis.location?.search || '');
+
+/* How sharp the picture is drawn: the best the screen gives (at most 1.5 pixels per point, at least 1), in steps of .125.
+   Every 60 frames it looks at how long they took, without the slowest tenth: a single stutter, while new ground is built
+   or a letter opens, says nothing about the graphics card.
+   - Too slow (above 18 ms): one step coarser, at most every 2 s. If even the coarsest picture is not faster, the graphics
+     card is not what is slow (iOS draws only 30 pictures a second in low-power mode): sharp again, and no new attempt
+     for a minute, then for two, and so on.
+   - Fluent for 5 s: one step sharper again. A 60 Hz screen never shows more than that it keeps up, so this is a
+     trial: when it fails, the step is taken back and the next trial waits twice as long (at most 5 minutes). */
+export function createScaler({min, max, start = max}) {
+  const SLOW = 18, STEP = .125; let scale = start, last = -Infinity, calm = 0, wait = 5000, triedAt = -Infinity, before = null, rest = -Infinity, pause = 60000, list = [];
+  const to = (next, now) => { scale = Math.min(max, Math.max(min, Math.round(next * 8) / 8)); last = now; calm = now; };
+  return {
+    get scale() { return scale; },
+    /** One frame's interval (ms) at the time `now` (ms); true when the scale has changed. */
+    frame(ms, now) {
+      list.push(ms); if (list.length < 60) return false;
+      const sorted = list.sort((a, b) => a - b).slice(0, 54), avg = sorted.reduce((a, b) => a + b, 0) / sorted.length, was = scale; list = [];
+      if (now - last < 2000) return false;
+      if (avg > SLOW) {
+        calm = now; if (now < rest) return false;
+        if (now - triedAt < 10000) { wait = Math.min(300000, wait * 2); triedAt = -Infinity; before = null; to(scale - STEP, now); return scale !== was; }
+        if (!before) before = {avg, scale};
+        else if (scale === min && avg > before.avg * .94) { const sharp = before.scale; before = null; rest = now + pause; pause = Math.min(600000, pause * 2); to(sharp, now); return scale !== was; }
+        to(scale - STEP, now);
+      } else {
+        before = null; if (now - triedAt > 60000 && triedAt > 0) { wait = 5000; triedAt = -Infinity; }
+        if (scale < max && now - calm >= wait) { to(scale + STEP, now); triedAt = now; }
+      }
+      return scale !== was;
+    },
+  };
+}
 
 export function createPerf(renderer, {software = false} = {}) {
   const dpr = window.devicePixelRatio || 1;
@@ -13,7 +45,8 @@ export function createPerf(renderer, {software = false} = {}) {
   const stats = {fps: 0, frameMs: 0, scale: max, calls: 0, triangles: 0, textures: 0, geometries: 0, programs: 0,
     maxCalls: 0, maxTriangles: 0, buildSliceMs: 0, maxBuildSliceMs: 0, buildSlices: 0, p95BuildSliceMs: 0, liveTiles: 0, maxLiveTiles: 0, farTiles: 0, maxFarTiles: 0,
     animated: 0, maxAnimated: 0, holes: 0, plain: 0, jobs: 0, maxHoles: 0, maxPlain: 0, lost: false, frames: 0, rendered: 0};
-  let sum = 0, count = 0, lastStep = 0, overlay = null;
+  let sum = 0, count = 0, overlay = null;
+  const scaler = createScaler({min, max});
   const sliceBins = new Uint32Array(81);   // build slices in 0.25 ms bins (the last one is 20 ms and more)
   if (params.get('perf') === '1') {
     overlay = document.createElement('pre');
@@ -23,22 +56,14 @@ export function createPerf(renderer, {software = false} = {}) {
     document.body.append(overlay);
   }
   renderer.setPixelRatio(stats.scale);
-  function setScale(next, now) {
-    next = Math.round(Math.min(max, Math.max(min, next)) * 8) / 8;
-    if (next === stats.scale) return;
-    stats.scale = next; lastStep = now; renderer.setPixelRatio(next);
-  }
   return {
     stats,
     /** Call once per animation frame with the interval since the previous one. */
     frame(intervalMs, now, active) {
       stats.frames++;
       if (!active || intervalMs <= 0 || intervalMs > 250) return;
-      sum += intervalMs; count++;
-      if (count >= 60) {
-        const avg = sum / count; stats.frameMs = avg; stats.fps = 1000 / avg; sum = 0; count = 0;
-        if (!software && now - lastStep > 2000) { if (avg > 18) setScale(stats.scale - .125, now); else if (avg < 12) setScale(stats.scale + .125, now); }
-      }
+      sum += intervalMs; if (++count >= 60) { stats.frameMs = sum / count; stats.fps = 1000 / stats.frameMs; sum = 0; count = 0; }
+      if (!software && scaler.frame(intervalMs, now)) { stats.scale = scaler.scale; renderer.setPixelRatio(stats.scale); }
     },
     /** Call right after renderer.render() for the frame. */
     rendered(extra = {}) {

@@ -48,6 +48,8 @@
   // «Wer spielt?» first (js/friends/players.js): the forest opens with the chosen player's save.
   const choice = FK.player?.needsChoice() ? FK.player.ask() : Promise.resolve();
   const shown = FK.player?.needsChoice() ? Promise.resolve() : null;
+  // While the child chooses, the forest's code and figures are already fetched (nothing of the save is read yet).
+  if (shown) requestAnimationFrame(() => setTimeout(() => import('./friends/world.js').catch(() => { /* asked for again below */ }), 200));
   let started = Promise.resolve();
   started = choice.then(() => import('./friends/game.js')).catch(error => {
     console.error(error);

@@ -55,9 +55,9 @@ export function wonderSteps(site, look, world, group) {
       for (let k = 0; k < 3; k++) toadstool(x0 + r(-.3, .3), z0 + r(-.3, .3), r(.45, .6), [.78, .56, .3]); },
     // an old hollow trunk lying in the grass: furrowed bark with moss along the top, one end broken off in
     // splinters and one sawn clean with its rings showing, stubs of branches, moss cushions, toadstools, a snail
-    log() { const len = 3.6, lay = g => g.rotateZ(Math.PI / 2).rotateY(yaw), y = y0 + .7, along = t => [x0 + Math.cos(yaw) * t, z0 - Math.sin(yaw) * t];
+    *log() { const len = 3.6, lay = g => g.rotateZ(Math.PI / 2).rotateY(yaw), y = y0 + .7, along = t => [x0 + Math.cos(yaw) * t, z0 - Math.sin(yaw) * t];
       const shell = new THREE.CylinderGeometry(.8, .86, len, 28, 12, true), p = shell.attributes.position, col = new Float32Array(p.count * 3), c = new THREE.Color();
-      for (let i = 0; i < p.count; i++) { const px = p.getX(i), py = p.getY(i), pz = p.getZ(i), a = Math.atan2(pz, px), rad = Math.hypot(px, pz), end = py / (len / 2);
+      yield; for (let i = 0; i < p.count; i++) { const px = p.getX(i), py = p.getY(i), pz = p.getZ(i), a = Math.atan2(pz, px), rad = Math.hypot(px, pz), end = py / (len / 2);
         const furrow = 1 + .05 * Math.sin(a * 9 + py * 1.3) + .03 * Math.sin(a * 17 - py * 2.1) + .04 * Math.sin(py * 3 + a * 2);
         const jag = end < -.98 ? (.12 + .2 * Math.abs(Math.sin(a * 3.5 + 1)) + .1 * Math.sin(a * 11)) : 0;                        // the broken end: splinters of different length
         p.setXYZ(i, Math.cos(a) * rad * furrow, py - jag, Math.sin(a) * rad * furrow);
@@ -66,12 +66,12 @@ export function wonderSteps(site, look, world, group) {
         col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; }
       shell.computeVertexNormals(); shell.setAttribute('color', new THREE.BufferAttribute(col, 3)); lay(shell).translate(x0, y, z0); buf('bark').addGeometry(shell); shell.dispose();
       const inner = lay(new THREE.CylinderGeometry(.68, .72, len - .1, 20, 1, true).scale(-1, 1, 1)); inner.computeVertexNormals(); add('log', inner, [.3, .22, .16], x0, y, z0);
-      { const [x, z] = along(len / 2); add('log', new THREE.RingGeometry(.7, .86, 28, 3).rotateY(Math.PI / 2).rotateY(yaw), [1.55, 1.3, .95], x, y, z); add('log', new THREE.RingGeometry(.74, .78, 28).rotateY(Math.PI / 2).rotateY(yaw), [1.1, .85, .6], x + Math.cos(yaw) * .004, y, z - Math.sin(yaw) * .004); }
-      for (const [t, a, l] of [[.7, .9, .5], [-.5, -1.1, .42], [1.2, 2.2, .3]]) { const [x, z] = along(t), g = new THREE.CylinderGeometry(.09, .13, l, 8).translate(0, l / 2 + .72, 0).rotateZ(a * .5).rotateX(a * .6).rotateY(yaw); add('bark', g, [1, .84, .7], x, y - .1, z); }
-      for (let k = 0; k < 7; k++) { const [x, z] = along(r(-.42, .42) * len); add('soft', lump(R, r(.2, .34), 1, .22).scale(1.5, .3, 1.1), k % 2 ? [.3, .52, .16] : [.38, .6, .2], x + r(-.2, .2), y + .78, z + r(-.2, .2)); }
-      for (let k = 0; k < 5; k++) { const t = r(-.45, .45) * len, side = k % 2 ? 1 : -1, [x, z] = along(t); toadstool(x + Math.sin(yaw) * side * r(.95, 1.2), z + Math.cos(yaw) * side * r(.95, 1.2), r(.55, .95), k % 2 ? [.86, .62, .28] : [.8, .5, .22]); }
-      { const [x, z] = along(-.3); add('rock', new THREE.SphereGeometry(.075, 10, 8).scale(1, 1, .7), [.75, .55, .32], x, y + .93, z); add('rock', new THREE.TorusGeometry(.04, .018, 5, 10), [.5, .34, .2], x, y + .93, z + .055); add('rock', new THREE.SphereGeometry(.04, 8, 6).scale(2.4, .7, 1), [.78, .72, .6], x + .06, y + .86, z); } },
-    stones() { const n = 6; for (let k = 0; k < n; k++) { const a = k / n * TAU + .3, d = 2.5, h = r(.55, .85), x = x0 + Math.cos(a) * d, z = z0 + Math.sin(a) * d;
+      yield; { const [x, z] = along(len / 2); add('log', new THREE.RingGeometry(.7, .86, 28, 3).rotateY(Math.PI / 2).rotateY(yaw), [1.55, 1.3, .95], x, y, z); add('log', new THREE.RingGeometry(.74, .78, 28).rotateY(Math.PI / 2).rotateY(yaw), [1.1, .85, .6], x + Math.cos(yaw) * .004, y, z - Math.sin(yaw) * .004); }
+      yield; for (const [t, a, l] of [[.7, .9, .5], [-.5, -1.1, .42], [1.2, 2.2, .3]]) { const [x, z] = along(t), g = new THREE.CylinderGeometry(.09, .13, l, 8).translate(0, l / 2 + .72, 0).rotateZ(a * .5).rotateX(a * .6).rotateY(yaw); add('bark', g, [1, .84, .7], x, y - .1, z); }
+      yield; for (let k = 0; k < 7; k++) { const [x, z] = along(r(-.42, .42) * len); add('soft', lump(R, r(.2, .34), 1, .22).scale(1.5, .3, 1.1), k % 2 ? [.3, .52, .16] : [.38, .6, .2], x + r(-.2, .2), y + .78, z + r(-.2, .2)); }
+      yield; for (let k = 0; k < 5; k++) { const t = r(-.45, .45) * len, side = k % 2 ? 1 : -1, [x, z] = along(t); toadstool(x + Math.sin(yaw) * side * r(.95, 1.2), z + Math.cos(yaw) * side * r(.95, 1.2), r(.55, .95), k % 2 ? [.86, .62, .28] : [.8, .5, .22]); }
+      yield; { const [x, z] = along(-.3); add('rock', new THREE.SphereGeometry(.075, 10, 8).scale(1, 1, .7), [.75, .55, .32], x, y + .93, z); add('rock', new THREE.TorusGeometry(.04, .018, 5, 10), [.5, .34, .2], x, y + .93, z + .055); add('rock', new THREE.SphereGeometry(.04, 8, 6).scale(2.4, .7, 1), [.78, .72, .6], x + .06, y + .86, z); } },
+    *stones() { const n = 6; for (let k = 0; k < n; k++) { yield; const a = k / n * TAU + .3, d = 2.5, h = r(.55, .85), x = x0 + Math.cos(a) * d, z = z0 + Math.sin(a) * d;
         add('rock', lump(R, .5, 1, .14).scale(1.05, h * 2, .7).rotateY(-a + r(-.3, .3)).rotateZ(r(-.08, .08)), [.66, .65, .62], x, ground(x, z) + h * .75, z);
         add('rock', lump(R, .3, 1, .2).scale(1.25, .3, .95), [.34, .52, .2], x, ground(x, z) + h * 1.72, z); }
       add('rock', lump(R, .7, 1, .12).scale(1.2, .28, 1), [.6, .6, .57], x0, y0 + .12, z0); },
@@ -88,23 +88,23 @@ export function wonderSteps(site, look, world, group) {
   Object.assign(kinds, {
     // the well: a wall of single stones in three courses with a rim of cap stones, moss and paving round it,
     // a timber frame with braces, a shingled roof, a windlass with rope and crank, and a hooped bucket
-    well() { const rot = g => g.rotateY(yaw), off = (dx, dz) => [x0 + Math.cos(yaw) * dx + Math.sin(yaw) * dz, z0 - Math.sin(yaw) * dx + Math.cos(yaw) * dz];
+    *well() { const rot = g => g.rotateY(yaw), off = (dx, dz) => [x0 + Math.cos(yaw) * dx + Math.sin(yaw) * dz, z0 - Math.sin(yaw) * dx + Math.cos(yaw) * dz];
       const greys = [[.74, .72, .68], [.66, .65, .62], [.8, .76, .7], [.6, .6, .58]], timber = [1.02, .8, .6], dark = [.7, .52, .38];
-      for (let row = 0; row < 3; row++) for (let k = 0; k < 12; k++) { const a = (k + row * .5) / 12 * TAU, s2 = r(.9, 1.1); add('rock', lump(R, .15, 1, .12).scale(1.55 * s2, .78, 1.05).rotateY(-a + Math.PI / 2), greys[(k + row) % 4], x0 + Math.cos(a) * .84, y0 + .12 + row * .215, z0 + Math.sin(a) * .84); }
-      for (let k = 0; k < 12; k++) { const a = (k + .25) / 12 * TAU; add('rock', lump(R, .15, 1, .1).scale(1.7, .42, 1.35).rotateY(-a + Math.PI / 2), greys[(k * 3) % 4], x0 + Math.cos(a) * .85, y0 + .76, z0 + Math.sin(a) * .85); }
+      yield; for (let row = 0; row < 3; row++) for (let k = 0; k < 12; k++) { const a = (k + row * .5) / 12 * TAU, s2 = r(.9, 1.1); add('rock', lump(R, .15, 1, .12).scale(1.55 * s2, .78, 1.05).rotateY(-a + Math.PI / 2), greys[(k + row) % 4], x0 + Math.cos(a) * .84, y0 + .12 + row * .215, z0 + Math.sin(a) * .84); }
+      yield; for (let k = 0; k < 12; k++) { const a = (k + .25) / 12 * TAU; add('rock', lump(R, .15, 1, .1).scale(1.7, .42, 1.35).rotateY(-a + Math.PI / 2), greys[(k * 3) % 4], x0 + Math.cos(a) * .85, y0 + .76, z0 + Math.sin(a) * .85); }
       const inner = new THREE.CylinderGeometry(.74, .74, .8, 16, 1, true).scale(-1, 1, 1); inner.computeVertexNormals(); add('rock', inner, [.26, .26, .27], x0, y0 + .4, z0);
       add('rock', new THREE.CylinderGeometry(.8, .84, .7, 16, 1, true), [.5, .5, .48], x0, y0 + .35, z0);
       add('rock', new THREE.CircleGeometry(.74, 16).rotateX(-Math.PI / 2), [.1, .32, .48], x0, y0 + .5, z0); add('rock', new THREE.RingGeometry(.3, .36, 14).rotateX(-Math.PI / 2), [.4, .62, .74], x0 + .12, y0 + .505, z0 - .1);
-      for (let k = 0; k < 6; k++) { const a = r(0, TAU); add('rock', lump(R, r(.09, .15), 1, .25).scale(1.3, .4, 1), [.3, .5, .17], x0 + Math.cos(a) * .9, y0 + r(.3, .82), z0 + Math.sin(a) * .9); }
-      for (let k = 0; k < 11; k++) { const a = k / 11 * TAU + r(-.1, .1), d = r(1.2, 1.5), x = x0 + Math.cos(a) * d, z = z0 + Math.sin(a) * d; add('rock', lump(R, r(.17, .25), 0, .15).scale(1, .16, .85).rotateY(r(0, 3)), greys[k % 4], x, ground(x, z) + .02, z); }
-      for (const sd of [-1, 1]) { const [x, z] = off(sd * .98, 0); add('wood', new THREE.CylinderGeometry(.065, .08, 2.0, 8), timber, x, y0 + 1, z);
+      yield; for (let k = 0; k < 6; k++) { const a = r(0, TAU); add('rock', lump(R, r(.09, .15), 1, .25).scale(1.3, .4, 1), [.3, .5, .17], x0 + Math.cos(a) * .9, y0 + r(.3, .82), z0 + Math.sin(a) * .9); }
+      yield; for (let k = 0; k < 11; k++) { const a = k / 11 * TAU + r(-.1, .1), d = r(1.2, 1.5), x = x0 + Math.cos(a) * d, z = z0 + Math.sin(a) * d; add('rock', lump(R, r(.17, .25), 0, .15).scale(1, .16, .85).rotateY(r(0, 3)), greys[k % 4], x, ground(x, z) + .02, z); }
+      yield; for (const sd of [-1, 1]) { const [x, z] = off(sd * .98, 0); add('wood', new THREE.CylinderGeometry(.065, .08, 2.0, 8), timber, x, y0 + 1, z);
         for (const fb of [-1, 1]) { const [bx, bz] = off(sd * .98, fb * .2); add('wood', rot(new THREE.CylinderGeometry(.035, .035, .62, 6).rotateX(fb * -.7)), dark, bx, y0 + 1.72, bz); } }
       add('wood', rot(new THREE.CylinderGeometry(.075, .075, 2.3, 10).rotateZ(Math.PI / 2)), dark, x0, y0 + 1.42, z0);                       // windlass
-      for (let k = -2; k <= 2; k++) { const [x, z] = off(k * .05, 0); add('rock', rot(new THREE.TorusGeometry(.09, .022, 5, 12).rotateY(Math.PI / 2)), [1.05, .9, .62], x, y0 + 1.42, z); }
-      { const [x, z] = off(1.2, 0), [x2, z2] = off(1.2, .16), [x3, z3] = off(1.3, .16); add('wood', rot(new THREE.CylinderGeometry(.022, .022, .34, 6).rotateX(Math.PI / 2)), [.5, .42, .36], x, y0 + 1.42, z + 0); add('wood', new THREE.CylinderGeometry(.03, .03, .2, 6).rotateZ(Math.PI / 2).rotateY(yaw), timber, (x2 + x3) / 2, y0 + 1.42, (z2 + z3) / 2); }
+      yield; for (let k = -2; k <= 2; k++) { const [x, z] = off(k * .05, 0); add('rock', rot(new THREE.TorusGeometry(.09, .022, 5, 12).rotateY(Math.PI / 2)), [1.05, .9, .62], x, y0 + 1.42, z); }
+      yield; { const [x, z] = off(1.2, 0), [x2, z2] = off(1.2, .16), [x3, z3] = off(1.3, .16); add('wood', rot(new THREE.CylinderGeometry(.022, .022, .34, 6).rotateX(Math.PI / 2)), [.5, .42, .36], x, y0 + 1.42, z + 0); add('wood', new THREE.CylinderGeometry(.03, .03, .2, 6).rotateZ(Math.PI / 2).rotateY(yaw), timber, (x2 + x3) / 2, y0 + 1.42, (z2 + z3) / 2); }
       // the roof: rows of single shingles in mixed reds over dark boards, a ridge cap with knobs, timber gables
       // with trim boards, and a little moss
-      { const TH = .7, cs = Math.cos(TH), sn = Math.sin(TH), ridge = 2.66, put = (name, g, colour, lx, ly, lz) => add(name, rot(g.translate(lx, ly, lz)), colour, x0, y0, z0);
+      yield; { const TH = .7, cs = Math.cos(TH), sn = Math.sin(TH), ridge = 2.66, put = (name, g, colour, lx, ly, lz) => add(name, rot(g.translate(lx, ly, lz)), colour, x0, y0, z0);
         const reds = [[1.05, .44, .3], [.9, .36, .26], [1.16, .52, .35], [.8, .32, .24], [1, .4, .27]];
         for (const sd of [-1, 1]) { put('wood', new THREE.BoxGeometry(2.42, .03, 1.16).rotateX(sd * TH), [.42, .3, .24], 0, ridge - .03 - .56 * sn, sd * .56 * cs);
           for (let row = 0; row < 6; row++) { const s2 = .1 + row * .19, n = 9; for (let k = 0; k < n + (row % 2); k++) { const lx = (k - (n - 1 + (row % 2)) / 2) * .285, w = row % 2 && (k === 0 || k === n) ? .14 : .275;
@@ -116,11 +116,11 @@ export function wonderSteps(site, look, world, group) {
           put('rock', new THREE.CylinderGeometry(.1, .1, .05, 12).rotateZ(Math.PI / 2), [.3, .22, .18], end * 1.03, ridge - .42, 0); put('wood', new THREE.BoxGeometry(.07, .07, 1.74), dark, end * 1.02, ridge - .8, 0); }
         for (let k = 0; k < 3; k++) put('rock', lump(R, r(.12, .2), 1, .25).scale(1.3, .3, 1).rotateX(TH), [.32, .52, .18], r(-.9, .9), ridge + .05 - r(.5, .9) * sn, r(.5, .9) * cs); }
       // rope and bucket, hanging a little to one side
-      { const [x, z] = off(.12, 0); add('rock', new THREE.CylinderGeometry(.014, .014, .42, 5), [1.05, .9, .62], x, y0 + 1.2, z);
+      yield; { const [x, z] = off(.12, 0); add('rock', new THREE.CylinderGeometry(.014, .014, .42, 5), [1.05, .9, .62], x, y0 + 1.2, z);
         add('wood', new THREE.CylinderGeometry(.17, .13, .26, 12), [1.15, .9, .64], x, y0 + .88, z); for (const h of [.8, .95]) add('rock', new THREE.TorusGeometry(h > .9 ? .163 : .143, .014, 5, 14).rotateX(Math.PI / 2), [.34, .32, .32], x, y0 + h, z);
         add('rock', rot(new THREE.TorusGeometry(.15, .012, 5, 12, Math.PI)), [.34, .32, .32], x, y0 + 1.0, z); add('rock', new THREE.CircleGeometry(.15, 12).rotateX(-Math.PI / 2), [.12, .34, .5], x, y0 + .97, z); }
       // flowers at its foot
-      for (let k = 0; k < 9; k++) { const a = r(0, TAU), d = r(1.0, 1.15), x = x0 + Math.cos(a) * d, z = z0 + Math.sin(a) * d, y = ground(x, z); add('rock', new THREE.CylinderGeometry(.008, .008, .16, 4), [.3, .55, .18], x, y + .08, z); add('rock', new THREE.SphereGeometry(.035, 6, 5), [[1.3, 1.05, .25], [.5, .55, 1.3], [1.3, 1.25, 1.2]][k % 3], x, y + .17, z); } },
+      yield; for (let k = 0; k < 9; k++) { const a = r(0, TAU), d = r(1.0, 1.15), x = x0 + Math.cos(a) * d, z = z0 + Math.sin(a) * d, y = ground(x, z); add('rock', new THREE.CylinderGeometry(.008, .008, .16, 4), [.3, .55, .18], x, y + .08, z); add('rock', new THREE.SphereGeometry(.035, 6, 5), [[1.3, 1.05, .25], [.5, .55, 1.3], [1.3, 1.25, 1.2]][k % 3], x, y + .17, z); } },
     lanterns() { const lights = [];
       for (const [x, z, a] of site.posts) { const y = ground(x, z), lx = x + Math.cos(a) * .32, lz = z + Math.sin(a) * .32;
         add('wood', new THREE.CylinderGeometry(.05, .075, 1.75, 7), [.72, .55, .42], x, y + .87, z); add('wood', new THREE.BoxGeometry(.5, .06, .06).rotateY(-a), [.72, .55, .42], x + Math.cos(a) * .18, y + 1.72, z + Math.sin(a) * .18);
@@ -140,38 +140,38 @@ export function wonderSteps(site, look, world, group) {
       for (let k = 0; k < 3; k++) { const a = k * 2.1 + .5; add('rock', new THREE.SphereGeometry(.07, 9, 5, 0, TAU, Math.PI / 2, Math.PI / 2), [.62, .42, .24], x0 + Math.cos(a) * .42, y0 + .64, z0 + Math.sin(a) * .42); } },
     // a picnic place as in many Swiss woods: a heavy timber table with fixed benches, and a fire place with a
     // ring of stones, a swivelling grill on an iron post with two sausages on it, log seats and a pile of firewood
-    picnic() { const wood = [1.18, .95, .7], woodDark = [.95, .74, .54], iron = [.2, .2, .22], put = (name, g, colour, lx, ly, lz) => add(name, g.translate(lx, ly, lz).rotateY(yaw), colour, x0, y0, z0);
-      for (let k = -1; k <= 1; k++) put('wood', new THREE.BoxGeometry(2.3, .07, .27), k ? wood : [1.25, 1.02, .76], 0, .78, k * .285);
-      for (const sd of [-1, 1]) { for (let k = 0; k < 2; k++) put('wood', new THREE.BoxGeometry(2.3, .06, .17), k ? wood : woodDark, 0, .46, sd * (.78 + k * .185));
+    *picnic() { const wood = [1.18, .95, .7], woodDark = [.95, .74, .54], iron = [.2, .2, .22], put = (name, g, colour, lx, ly, lz) => add(name, g.translate(lx, ly, lz).rotateY(yaw), colour, x0, y0, z0);
+      yield; for (let k = -1; k <= 1; k++) put('wood', new THREE.BoxGeometry(2.3, .07, .27), k ? wood : [1.25, 1.02, .76], 0, .78, k * .285);
+      yield; for (const sd of [-1, 1]) { for (let k = 0; k < 2; k++) put('wood', new THREE.BoxGeometry(2.3, .06, .17), k ? wood : woodDark, 0, .46, sd * (.78 + k * .185));
         for (const end of [-1, 1]) { put('wood', new THREE.BoxGeometry(.1, .9, .1).rotateX(sd * -.42), woodDark, end * .85, .4, sd * .34); put('wood', new THREE.BoxGeometry(.1, .09, .5), woodDark, end * .85, .4, sd * .72); } }
-      for (const end of [-1, 1]) { put('wood', new THREE.BoxGeometry(.1, .09, .86), woodDark, end * .85, .72, 0); put('wood', new THREE.BoxGeometry(.1, .09, 1.9), woodDark, end * .85, .4, 0); }
+      yield; for (const end of [-1, 1]) { put('wood', new THREE.BoxGeometry(.1, .09, .86), woodDark, end * .85, .72, 0); put('wood', new THREE.BoxGeometry(.1, .09, 1.9), woodDark, end * .85, .4, 0); }
       put('wood', new THREE.BoxGeometry(1.7, .08, .08), woodDark, 0, .4, 0);
       // on the table: a loaf and an apple; the cup is the one Fuchs drinks from (forest3d.js, `bench`)
       put('rock', new THREE.SphereGeometry(.13, 10, 7).scale(1.5, .7, 1), [1.05, .7, .38], -.45, .88, .05); put('rock', new THREE.SphereGeometry(.06, 8, 6), [1.25, .14, .1], .5, .875, .1);
       // the fire place
       const [fx, fz] = site.fire, fy = ground(fx, fz), greys = [[.7, .68, .64], [.6, .6, .58], [.76, .72, .66]];
-      for (let k = 0; k < 11; k++) { const a = k / 11 * TAU + r(-.08, .08); add('rock', lump(R, r(.15, .2), 1, .14).scale(1.25, .85, 1).rotateY(-a), greys[k % 3], fx + Math.cos(a) * .66, fy + .1, fz + Math.sin(a) * .66); }
+      yield; for (let k = 0; k < 11; k++) { const a = k / 11 * TAU + r(-.08, .08); add('rock', lump(R, r(.15, .2), 1, .14).scale(1.25, .85, 1).rotateY(-a), greys[k % 3], fx + Math.cos(a) * .66, fy + .1, fz + Math.sin(a) * .66); }
       // a bed of ash and glowing embers, and split logs leaning together over it: bark outside, pale wood where
       // they were split, charred black where they stand in the fire (the flames themselves burn in world/life.js)
       add('rock', new THREE.CircleGeometry(.58, 16).rotateX(-Math.PI / 2), [.3, .29, .28], fx, fy + .04, fz);
-      for (let k = 0; k < 16; k++) { const a = r(0, TAU), d = Math.sqrt(R()) * .5; add('rock', lump(R, r(.03, .06), 0, .3).scale(1, .5, 1), k % 3 ? [.12, .11, .11] : [.62, .6, .58], fx + Math.cos(a) * d, fy + .06, fz + Math.sin(a) * d); }
-      for (let k = 0; k < 14; k++) { const a = r(0, TAU), d = Math.sqrt(R()) * .3; add('rock', lump(R, r(.035, .065), 0, .3).scale(1, .6, 1), k % 2 ? [5, 1.7, .25] : [3.4, .7, .12], fx + Math.cos(a) * d, fy + r(.06, .13), fz + Math.sin(a) * d); }   // embers
+      yield; for (let k = 0; k < 16; k++) { const a = r(0, TAU), d = Math.sqrt(R()) * .5; add('rock', lump(R, r(.03, .06), 0, .3).scale(1, .5, 1), k % 3 ? [.12, .11, .11] : [.62, .6, .58], fx + Math.cos(a) * d, fy + .06, fz + Math.sin(a) * d); }
+      yield; for (let k = 0; k < 14; k++) { const a = r(0, TAU), d = Math.sqrt(R()) * .3; add('rock', lump(R, r(.035, .065), 0, .3).scale(1, .6, 1), k % 2 ? [5, 1.7, .25] : [3.4, .7, .12], fx + Math.cos(a) * d, fy + r(.06, .13), fz + Math.sin(a) * d); }   // embers
       const split = (len, rad, bark) => { const g = new THREE.CylinderGeometry(rad * .85, rad, len, 9, 6, false, 0, Math.PI * 1.25), q = g.attributes.position, nrm = g.attributes.normal, col = new Float32Array(q.count * 3), c = new THREE.Color();
         for (let i = 0; i < q.count; i++) { const t = q.getY(i) / len + .5, outside = Math.hypot(nrm.getX(i), nrm.getZ(i)) > .5; c.setRGB(...(outside ? bark : [1.35, 1.08, .74])).multiplyScalar(.85 + .3 * R()); c.lerp(new THREE.Color(.07, .06, .06), Math.max(0, Math.min(1, 1.15 - t * 2.6))); if (t < .12) c.lerp(new THREE.Color(2.6, .7, .1), .45); col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; }
         g.setAttribute('color', new THREE.BufferAttribute(col, 3)); return g; };
       const lean = (g, len, tilt, a, base) => { g.translate(0, len / 2, 0).rotateZ(tilt).rotateY(-a).translate(fx + Math.cos(a) * base, fy + .05, fz + Math.sin(a) * base); buf('log').addGeometry(g); g.dispose(); };
-      for (let k = 0; k < 7; k++) { const a = k / 7 * TAU + r(-.12, .12), len = r(.5, .6); lean(split(len, r(.055, .07), k % 2 ? [.62, .42, .27] : [.5, .34, .22]).rotateY(r(0, TAU)), len, r(.68, .78), a, r(.3, .34)); }   // tops about half a metre up, well under the grate
-      for (let k = 0; k < 5; k++) { const a = k * 1.3 + .4, len = r(.3, .38); lean(split(len, .026, [.55, .4, .26]), len, r(.7, .85), a, r(.16, .2)); }   // kindling inside
-      for (const [a, d] of [[.6, .78], [3.4, .8]]) { const g = split(.6, .07, [.6, .41, .27]).rotateZ(Math.PI / 2).rotateY(a + 1.2).translate(fx + Math.cos(a) * d * .55, fy + .1, fz + Math.sin(a) * d * .55); buf('log').addGeometry(g); g.dispose(); }   // two lying in the ring, ready to go on
+      yield; for (let k = 0; k < 7; k++) { const a = k / 7 * TAU + r(-.12, .12), len = r(.5, .6); lean(split(len, r(.055, .07), k % 2 ? [.62, .42, .27] : [.5, .34, .22]).rotateY(r(0, TAU)), len, r(.68, .78), a, r(.3, .34)); }   // tops about half a metre up, well under the grate
+      yield; for (let k = 0; k < 5; k++) { const a = k * 1.3 + .4, len = r(.3, .38); lean(split(len, .026, [.55, .4, .26]), len, r(.7, .85), a, r(.16, .2)); }   // kindling inside
+      yield; for (const [a, d] of [[.6, .78], [3.4, .8]]) { const g = split(.6, .07, [.6, .41, .27]).rotateZ(Math.PI / 2).rotateY(a + 1.2).translate(fx + Math.cos(a) * d * .55, fy + .1, fz + Math.sin(a) * d * .55); buf('log').addGeometry(g); g.dispose(); }   // two lying in the ring, ready to go on
       const glow = canvasTex(64, 64, g => { const q = g.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, 'rgba(255,190,90,.75)'); q.addColorStop(.4, 'rgba(255,130,50,.3)'); q.addColorStop(1, 'rgba(255,110,40,0)'); g.fillStyle = q; g.fillRect(0, 0, 64, 64); });
       const ember = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([fx, fy + .22, fz], 3)), new THREE.PointsMaterial({map: glow, size: 1.7, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false})); ember.name = 'fire glow'; ember.renderOrder = 5; group.add(ember);
       // swivel grill above the fire: post, arm, round grate with bars, two sausages (the flames stay below the grate)
       const gy = fy + .82; add('rock', new THREE.CylinderGeometry(.03, .035, 1.4, 7), iron, fx + .82, fy + .7, fz); add('rock', new THREE.CylinderGeometry(.018, .018, .86, 6).rotateZ(Math.PI / 2), iron, fx + .4, gy, fz);
       add('rock', new THREE.TorusGeometry(.36, .018, 5, 20).rotateX(Math.PI / 2), iron, fx, gy, fz); for (let k = -3; k <= 3; k++) { const w = Math.sqrt(Math.max(0, .36 * .36 - (k * .09) ** 2)) * 2; add('rock', new THREE.CylinderGeometry(.008, .008, w, 4).rotateX(Math.PI / 2), iron, fx + k * .09, gy, fz); }
-      for (const dz of [-.1, .1]) { add('rock', new THREE.CapsuleGeometry(.035, .2, 4, 8).rotateZ(Math.PI / 2), [1.05, .36, .2], fx + r(-.05, .05), gy + .045, fz + dz); }
+      yield; for (const dz of [-.1, .1]) { add('rock', new THREE.CapsuleGeometry(.035, .2, 4, 8).rotateZ(Math.PI / 2), [1.05, .36, .2], fx + r(-.05, .05), gy + .045, fz + dz); }
       // two log seats and the firewood
-      for (const a of [2.3, 3.9]) { const x = fx + Math.cos(a) * 1.45, z = fz + Math.sin(a) * 1.45; add('log', new THREE.CylinderGeometry(.26, .3, .42, 12), [1.25, 1, .78], x, ground(x, z) + .21, z); }
-      { const wx = fx + 1.7, wz = fz - 1.1, wy = ground(wx, wz); for (let row = 0; row < 3; row++) for (let k = 0; k < 4 - row; k++) add('log', new THREE.CylinderGeometry(.085, .085, .7, 8).rotateX(Math.PI / 2), (k + row) % 2 ? [1.2, .95, .72] : [1.05, .82, .6], wx + (k - (3 - row) / 2) * .18, wy + .09 + row * .155, wz); } },
+      yield; for (const a of [2.3, 3.9]) { const x = fx + Math.cos(a) * 1.45, z = fz + Math.sin(a) * 1.45; add('log', new THREE.CylinderGeometry(.26, .3, .42, 12), [1.25, 1, .78], x, ground(x, z) + .21, z); }
+      yield; { const wx = fx + 1.7, wz = fz - 1.1, wy = ground(wx, wz); for (let row = 0; row < 3; row++) for (let k = 0; k < 4 - row; k++) add('log', new THREE.CylinderGeometry(.085, .085, .7, 8).rotateX(Math.PI / 2), (k + row) % 2 ? [1.2, .95, .72] : [1.05, .82, .6], wx + (k - (3 - row) / 2) * .18, wy + .09 + row * .155, wz); } },
     // a toadstool big enough to live in: door, round window with a light, chimney, stepping stones
     fairyhouse() { add('rock', new THREE.CylinderGeometry(.56, .72, 1.3, 14), [1.2, 1.1, .94], x0, y0 + .65, z0);
       add('soft', new THREE.SphereGeometry(1.3, 18, 9, 0, TAU, 0, Math.PI / 2).scale(1, .72, 1), [.9, .15, .11], x0, y0 + 1.22, z0);
@@ -240,5 +240,5 @@ export function wonderSteps(site, look, world, group) {
         add('wood', new THREE.ExtrudeGeometry(sh, {depth: .045, bevelEnabled: false}).translate(.02, 0, -.022).rotateY(-a), [1.25, 1, .72], x0, y0 + 1.68 - k * .27, z0); });
       add('rock', new THREE.SphereGeometry(.085, 8, 6), [.85, .66, .5], x0, y0 + 1.92, z0); },
   });
-  return [() => { kinds[site.kind]?.(); finish(); }];
+  return [function* () { const parts = kinds[site.kind]?.(); if (parts?.next) yield* parts; yield; finish(); }];   // the long ones pause between their parts (streamer.js)
 }

@@ -30,7 +30,11 @@ export function createPaintedWorld(canvas,{position,onPosition,onNear,onAction,o
   const software=new URLSearchParams(location.search).has('software');
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'low-power'});
   const perf=createPerf(renderer,{software});window.FK.perf=perf;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.setClearColor(0,0);
-  renderer.shadowMap.enabled=!software;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
+  // Not PCFSoftShadowMap: three.js replaces it with this one at the first shadow, and every shader prepared until then
+  // would have been prepared in vain and made again while Fuchs steps outside.
+  renderer.shadowMap.enabled=!software;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.shadowMap.autoUpdate=false;
+  // Asking for a shader's messages makes the page wait until the graphics card has finished it: only while developing.
+  renderer.debug.checkShaderErrors=['localhost','127.0.0.1'].includes(location.hostname);
   canvas.classList.add('ff-painted');canvas.parentElement?.classList.add('ff-painted-game');
   const fill=document.createElement('div');fill.className='ff-painted-fill';fill.setAttribute('aria-hidden','true');canvas.before(fill);
   const night=document.createElement('div');night.className='ff-painted-night';night.setAttribute('aria-hidden','true');canvas.after(night);const farBlur=createFarBlur(canvas);
@@ -164,7 +168,7 @@ export function createPaintedWorld(canvas,{position,onPosition,onNear,onAction,o
     if(document.hidden||lost)return;
     // Blueprint 7B: the den shows at once; the forest is built in slices while the child is inside.
     if(area!=='forest'&&forest.pending)forest.build(8);if(paused&&!anim)return;time+=dt;weather.step(dt);
-    layout();
+    if(area!=='forest'||anim)layout();   // in the forest the observer above reports a new size; asking in every frame makes the browser lay out the page
     if(area==='forest'&&!anim){forest.update(dt,time,{keys,stick});renderer.render(forest.scene,forest.camera);farBlur.set(forest.closeUp);perf.rendered(forest.budget?.()||{});onProject(forest.pins());return;}
     // P5: an idle den (no walk, greeting or animation) is drawn every second frame.
     const idleDen=area==='den'&&!anim&&!idle.target&&idle.greet<=0;if(idleDen&&(++denFrame&1)){potter(dt);return;}
@@ -178,7 +182,7 @@ export function createPaintedWorld(canvas,{position,onPosition,onNear,onAction,o
     onProject((pinList[area]||[]).map(p=>({id:p.id,...project(p.point)})));
   }
   setArea('den');raf=requestAnimationFrame(frame);
-  return {setArea(next){setArea(next);},get soundscape(){const w=weather.state;if(area!=='forest')return {ground:'den',dusk:denSound.dusk,trees:.5,moving:!paused&&!anim&&denSound.moving,speed:denSound.speed,sleeping:anim?.item==='sleep',cues:denSound.cues,rain:w.rain,fresh:w.fresh};if(paused)return null;return forest.soundscape;},route(id){if(area==='forest')forest.route(id);},visit(id,toward){if(area==='forest')forest.visit(id,toward);},frame(id){return area==='forest'?forest.frame(id):0;},timeOfDay(v,snap){denSound.dusk=THREE.MathUtils.smoothstep(v,.62,1);forest.timeOfDay(v,snap);},mailTarget(id){forest.mailTarget(id);},summonMailman(){forest.summonMailman();},get mailman(){return forest.mailman;},pause(value){paused=value;if(value){blur();if(area==='forest')onPosition(forest.position.x,forest.position.z,forest.region);}},
+  return {/** Fuchs in the den is finished (or his model could not be loaded). */ ready:foxRig.ready,setArea(next){setArea(next);},get soundscape(){const w=weather.state;if(area!=='forest')return {ground:'den',dusk:denSound.dusk,trees:.5,moving:!paused&&!anim&&denSound.moving,speed:denSound.speed,sleeping:anim?.item==='sleep',cues:denSound.cues,rain:w.rain,fresh:w.fresh};if(paused)return null;return forest.soundscape;},route(id){if(area==='forest')forest.route(id);},visit(id,toward){if(area==='forest')forest.visit(id,toward);},frame(id){return area==='forest'?forest.frame(id):0;},timeOfDay(v,snap){denSound.dusk=THREE.MathUtils.smoothstep(v,.62,1);forest.timeOfDay(v,snap);},mailTarget(id){forest.mailTarget(id);},summonMailman(){forest.summonMailman();},get mailman(){return forest.mailman;},pause(value){paused=value;if(value){blur();if(area==='forest')onPosition(forest.position.x,forest.position.z,forest.region);}},
     steer(x,z){stick={x,z};if(!x&&!z&&area==='forest')onPosition(forest.position.x,forest.position.z,forest.region);},
     sequence(item,{hold=false}={}){anim={item,elapsed:0,hold,cued:new Set()};denSound.moving=false;idle.target=null;fox.rotation.set(0,.35,0);foxPos.copy(item==='sleep'?ground(bedSpot.u,bedSpot.v):spots[0]);fox.position.copy(foxPos);if(item==='sleep'){fox.scale.setScalar(sleepH/denH);fox.rotation.set(...SLEEP.turn);foxRig.update(0,{action:'sleep',reduced:window.FK.reduced});fitSleepingFox();}},
     skip(){anim=null;finishProps();foxPos.copy(spots[0]);fox.position.copy(foxPos);},

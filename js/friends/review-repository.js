@@ -246,9 +246,11 @@
     function confirmed(id){
       const m=meta(read()),base=observed?.entries||m.base;
       if(!m.checked&&!observed)return false;
+      // One pass over the ledger, then each Aufgabe looks only at its own entries.
+      const byKey=new Map();for(const entry of Object.values(base)){const list=byKey.get(entry.key);if(list)list.push(entry);else byKey.set(entry.key,[entry]);}
       const okay=(key,accepted)=>{
         let latest;for(const revision of accepted){const entry=recoverApproval(base[key+'@'+revision],base);if(entry&&(!latest||later(entry,latest)))latest=entry;}
-        return latest?.status==='approved'&&latest.seen&&!Object.values(base).some(entry=>entry.key===key&&later(entry,latest)&&(accepted.includes(entry.revision)?recoverApproval(entry,base):entry).status!=='approved');
+        return latest?.status==='approved'&&latest.seen&&!(byKey.get(key)||[]).some(entry=>later(entry,latest)&&(accepted.includes(entry.revision)?recoverApproval(entry,base):entry).status!=='approved');
       };
       return read().decisions['puzzle:'+id]?.status!=='improve'&&catalogue.iterations(id).every(item=>okay(item.id,revisions(id,item)));
     }

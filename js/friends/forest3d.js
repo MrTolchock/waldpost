@@ -5,7 +5,7 @@
 import {THREE} from '../scene/materials.js';
 import {characters, TRICK_OF, plushDusk, plushSun} from './characters3d.js';
 import {createWorld} from './world/index.js';
-import {createLook, foxView, bendAt, windAt, dappleAt, BENDS, canvasTex, shadowReach} from './world/textures.js';
+import {createLook, foxView, bendAt, bendReach, windAt, dappleAt, BENDS, canvasTex, shadowReach} from './world/textures.js';
 import {createStreamer, NEAR} from './world/streamer.js';
 import {createFades} from './world/fade.js';
 import {TAU, rng, lerp} from './world/noise.js';
@@ -40,13 +40,17 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   const R = rng(97), scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(42, 1, .1, 160);
   scene.background = WORLD.fog.color; scene.fog = new THREE.Fog(WORLD.fog.color, WORLD.fog.near, WORLD.fog.far);
   const sunDir = WORLD.sunDir;
+  /* The sky and the land far away are painted last of all solid things, and only where nothing stands in front of them:
+     every pixel of theirs counts as the farthest there is. Drawn first, as they were, most of them was painted over. */
+  const BEHIND = 20;
+  const behind = mesh => { mesh.onBeforeRender = r => { const gl = r.getContext(); gl.depthRange(1, 1); }; mesh.onAfterRender = r => { const gl = r.getContext(); gl.depthRange(0, 1); }; };
   // Sky: warm haze at the horizon, pale mint above, a soft glow around the low sun.
   const skyU = {top: {value: new THREE.Color('#a9d3c6')}, horizon: {value: new THREE.Color('#f3e3b2')}, sun: {value: sunDir}, glow: {value: 1}}, SKY = {top: skyU.top.value.clone(), horizon: skyU.horizon.value.clone()};
   { const sky = new THREE.Mesh(new THREE.SphereGeometry(150, 32, 16), new THREE.ShaderMaterial({side: THREE.BackSide, depthWrite: false, fog: false,
       uniforms: skyU,
       vertexShader: 'varying vec3 vD;void main(){vD=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
       fragmentShader: 'uniform vec3 top,horizon,sun;uniform float glow;varying vec3 vD;void main(){float h=clamp(vD.y,0.,1.);vec3 c=mix(horizon,top,pow(h,.55));float g=pow(max(dot(vD,sun),0.),24.);c+=vec3(1.,.86,.55)*g*.6*glow;gl_FragColor=vec4(c,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'}));
-    sky.renderOrder = -10; sky.frustumCulled = false; sky.name = 'sky'; camera.add(sky); }
+    sky.renderOrder = BEHIND; behind(sky); sky.frustumCulled = false; sky.name = 'sky'; camera.add(sky); }
   // A painted horizon band hides the edge of the world beyond the haze.
   // Layers of distance painted round the world, seen in the strip above the trees: a far row of snowy Alpine peaks,
   // hazy blue-green hills and the wooded edge, each melting further into the area's haze. The band is plain haze
@@ -119,7 +123,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     backdrop = new THREE.Mesh(g, new THREE.ShaderMaterial({depthWrite: false, uniforms: {uHaze: {value: WORLD.fog.color}, uFox: {value: new THREE.Vector3()}, uSun: {value: sunDir}, uLight: {value: 1}, uFog: {value: new THREE.Vector2(WORLD.fog.near, WORLD.fog.far)}, uFrom: {value: NEAR}},
       vertexShader: 'attribute vec3 color;varying vec3 vC,vW,vN;varying float vDepth;void main(){vC=color;vW=position;vN=normal;vec4 mv=modelViewMatrix*vec4(position,1.);vDepth=-mv.z;gl_Position=projectionMatrix*mv;}',
       fragmentShader: 'uniform vec3 uHaze,uFox,uSun;uniform vec2 uFog;uniform float uLight,uFrom;varying vec3 vC,vW,vN;varying float vDepth;void main(){if(distance(vW.xz,uFox.xz)<uFrom)discard;vec3 c=vC*uLight*(.58+.55*max(dot(normalize(vN),uSun),0.));gl_FragColor=vec4(mix(c,uHaze,smoothstep(uFog.x,uFog.y,vDepth)),1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'}));
-    backdrop.name = 'backdrop hills'; backdrop.renderOrder = -8; backdrop.frustumCulled = false; scene.add(backdrop);
+    backdrop.name = 'backdrop hills'; backdrop.renderOrder = BEHIND + 1; behind(backdrop); backdrop.frustumCulled = false; scene.add(backdrop);
   }
   const MOODS = {wood: ['#e6e1c2', 36, 112], meadow: ['#eeead0', 42, 124], swamp: ['#ccd6bd', 20, 82], rock: ['#e2e7dd', 40, 124], spruce: ['#d9ddc6', 32, 104]}, moodC = new THREE.Color(), moodT = new THREE.Color();
   /** Lean the haze toward the area Fuchs is in (the water and the backdrop share the colour object). */
@@ -192,7 +196,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   const softTex = canvasTex(64, 64, (g) => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(42,26,12,.55)'); r.addColorStop(1, 'rgba(42,26,12,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); });
   const dustTex = canvasTex(64, 64, (g) => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(236,205,160,.85)'); r.addColorStop(1, 'rgba(236,205,160,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); });
   const shaftTex = canvasTex(64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,236,180,0)'); gr.addColorStop(.25, 'rgba(255,236,180,.8)'); gr.addColorStop(1, 'rgba(255,236,180,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); const hg = g.createLinearGradient(0, 0, w, 0); hg.addColorStop(0, 'rgba(0,0,0,1)'); hg.addColorStop(.5, 'rgba(0,0,0,0)'); hg.addColorStop(1, 'rgba(0,0,0,1)'); g.globalCompositeOperation = 'destination-out'; g.fillStyle = hg; g.fillRect(0, 0, w, h); });
-  const shaftMat = new THREE.MeshBasicMaterial({map: shaftTex, transparent: true, opacity: .16, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false, toneMapped: false});
+  const shaftMat = new THREE.MeshBasicMaterial({map: shaftTex, transparent: true, opacity: .16, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, forceSinglePass: true, fog: false, toneMapped: false});
   { const g = []; for (const [x, z, w] of [[-4, -14, 2.6], [3, -18, 3.4], [10, -12, 2.4], [-11, -9, 2.2], [6, -26, 4]]) g.push(new THREE.PlaneGeometry(w, 22).rotateZ(.48).rotateY(.5).translate(x, 9, z)); const m = new THREE.Mesh(mergePlain(g), shaftMat); m.name = 'light shafts'; m.renderOrder = 4; scene.add(m); }
   function sprite(map, h, order = 2, anchor = 0) { const s = new THREE.Sprite(new THREE.SpriteMaterial({map, transparent: true, toneMapped: false, depthWrite: false, alphaTest: .02})); s.center.set(.5, anchor); s.renderOrder = order; s.userData.h = h; scene.add(s); return s; }
   function size(s, h = s.userData.h) { const img = s.material.map.image, a = img && img.width ? img.width / img.height : 1; s.scale.set(h * a, h, 1); }
@@ -728,7 +732,8 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     // the grass bends aside round Fuchs and the three friends nearest him
     { const b = bendAt.value; b[0].set(pos.x, pos.z, .75, 1); let k = 1; for (const o of others) { if (k > 3) break; if (o.id === 'mailman') { if (o.d < 14) b[k++].set(mailPos.x, mailPos.z, .7, .9); continue; } if (o.d < 14 && !o.f.onWater && !o.f.y) b[k++].set(o.f.x, o.f.z, o.f.h * .55, .9); } for (; k < 4; k++) b[k].set(1e4, 1e4, 1, 0);
       // the grass he has just walked through gets up again slowly
-      const last = b[4 + (wakeAt + 3) % 4]; if (moving && !visits.busy && Math.hypot(pos.x - last.x, pos.z - last.y) > .62) { b[4 + wakeAt].set(pos.x, pos.z, .62, .85); wakeAt = (wakeAt + 1) % 4; } for (let i = 4; i < BENDS; i++) b[i].w = Math.max(0, b[i].w - dt * .42); }
+      const last = b[4 + (wakeAt + 3) % 4]; if (moving && !visits.busy && Math.hypot(pos.x - last.x, pos.z - last.y) > .62) { b[4 + wakeAt].set(pos.x, pos.z, .62, .85); wakeAt = (wakeAt + 1) % 4; } for (let i = 4; i < BENDS; i++) b[i].w = Math.max(0, b[i].w - dt * .42);
+      let far = 0; for (const q of b) if (q.w > 0) far = Math.max(far, Math.hypot(q.x - pos.x, q.y - pos.z) + q.z); bendReach.value = far + .1; }
     // the shade of the leaves wanders with the wind; none in the open, in the rain or late in the evening
     { const w = windAt.value, sway = reduced ? 0 : 1, open = (sound.trees ?? 1) * (1 - weather.state.rain) * (1 - .55 * dusk()) * (1 - caveK); dappleAt.value.set(Math.sin(time * .37) * .5 * sway * (.5 + w.y) + time * .03 * sway, Math.cos(time * .29) * .4 * sway * (.5 + w.y), dappleAt.value.z + (open * .85 - dappleAt.value.z) * Math.min(1, dt * 1.2), .055); }
     nearGrass.update(pos, visits.inside);

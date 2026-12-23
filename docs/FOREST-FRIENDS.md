@@ -86,7 +86,17 @@ The sun's shadow map (trees, rocks, landmarks) stands still and is drawn only wh
 
 Shadows of those who move (`world/shadows.js`): the sun's shadow map stands still, so Fuchs, the mailman and the two friends nearest him each get their own: the character is drawn as a dark shape from where the sun stands into a small picture, and that picture is laid along the sun's rays on a little grid that follows the ground (a hand above it, so it falls on the grass too). Shadows have the character's outline, grow long at dusk and fade in rain and in the cave; the soft blob under the feet stays as a faint contact shade. Not in software rendering (`?software=1`).
 
+Efficiency (11.0.2): what the graphics card and the processor need not do, without a visible difference. Solid things are painted front to back: what stands on the ground (plants sorted from south to north, `frontFirst` in `tiles.js`), then the ground, and last the backdrop hills and the sky, only where nothing stands in front of them. Friends outside the picture are not drawn (Fuchs always is), the coats are left out of cast shadows, and the shell of a coat that never shows is not drawn. The land's shape is worked out once per spot: `noise.js` keeps noise corners, `terrain.js` the last spots asked for; the answers are exactly the same. Building steps of landmarks may be generators that pause (`yield`), so no single step holds up a frame (`piece` in `streamer.js`). The renderer must use `PCFShadowMap`: with `PCFSoftShadowMap` three.js changes the type at the first shadow, and every shader compiled in advance is compiled again while the child walks.
+
+How sharp the picture is (`createScaler` in `perf.js`, `tests/render-scale.test.cjs`): 1 to 1.5 pixels per point. It becomes coarser only while frames are too slow, tries to become sharper again after five calm seconds, and stays sharp when a coarser picture does not help (iOS shows 30 pictures a second in low-power mode). `?perf=1` shows the frame rate and the scale.
+
+The far ring's undergrowth (`far plants` in `tiles.js`): grass tufts, ferns and brambles as crossed cards. Without it the far wood was a smooth lawn with trunks and looked as if it had not been loaded.
+
 Graphics touches: wind sways the plants and leaves; ground detail (`world/big/decals.js`) puts roots, moss, needles, pebbles, twigs and worn patches on the woodland floor; painted ridges (Alps, hills, wooded edge) fill the horizon; characters stand on the lowest ground under their feet, squint happily after tricks and catch a warm rim light at dusk; snails, ladybirds and little frogs live on the ground near Fuchs; the world's buttons are painted wooden medallions (`js/friends/hud-art.js`).
+
+## Screens appear complete
+
+`js/ui/pictures.js`: a Rätsel, letter, map or the den never builds up piece by piece. What comes next is read and unpacked in advance (letter paper, portraits, map, buttons, the background of the friend on the letter), and what appears in the child's screens stays invisible until its pictures can be drawn, at most 1.2 s. New CSS backgrounds need nothing extra. While «Wer spielt?» is shown, `js/app.js` already loads the forest's code and figures.
 
 ## Changing or checking sound
 

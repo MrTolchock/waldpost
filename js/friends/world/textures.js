@@ -54,6 +54,8 @@ export const foxView = {value: new THREE.Vector3(0, 0, -16)};
     last places Fuchs walked through (4–7), where the grass is still getting up again. */
 export const BENDS = 8;
 export const bendAt = {value: Array.from({length: BENDS}, () => 0).map(() => new THREE.Vector4(1e4, 1e4, 1, 0))};
+/** How far from Fuchs the last of those places reaches (m): plants beyond it need not look at them. */
+export const bendReach = {value: 1e6};
 /** The wind in the plants and leaves: [time, strength 0…1] (forest3d.js: slow gusts, more in rain and up high). */
 export const windAt = {value: new THREE.Vector2(0, 0)};
 /** The shade of the leaves above, moving with the wind: [offset x, offset z, strength 0…1, 1 / size] (forest3d.js). */
@@ -76,7 +78,7 @@ const BEND = `#include <begin_vertex>
   // the wind: a slow sway that travels across the ground in waves, and a quicker flutter on top
   float ffPh = ffWind.x * 1.6 + ffW.x * .32 + ffW.z * .24, ffAmp = ffWind.y * (.05 + .04 * sin(ffWind.x * .37 + ffW.x * .06 + ffW.z * .05));
   transformed.x += (sin(ffPh) * .8 + sin(ffPh * 2.7 + ffW.z) * .2) * ffAmp * ffK; transformed.z += cos(ffPh * .8 + ffW.x * .5) * ffAmp * .45 * ffK;
-  for (int i = 0; i < 8; i++) { vec4 b = ffBend[i]; vec2 d = ffW.xz - b.xy; float l = length(d), p = b.w * (1. - smoothstep(b.z * .3, b.z, l)) * ffK;
+  if (distance(ffW.xz, ffBend[0].xy) < ffBendReach) for (int i = 0; i < 8; i++) { vec4 b = ffBend[i]; vec2 d = ffW.xz - b.xy; float l = length(d), p = b.w * (1. - smoothstep(b.z * .3, b.z, l)) * ffK;
     if (l > .001) { transformed.xz += d / l * p * .32; transformed.y -= p * .16; } } }
 #endif`;
 const NEAR_COMMON = '#include <common>\nuniform vec3 ffFox;\nfloat ffNoise(vec2 p){return fract(52.9829189*fract(dot(floor(p),vec2(.06711056,.00583715))));}';
@@ -108,7 +110,7 @@ export function patch(material, {foliage = false, near = false, rock = null, dap
       if (rock) sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D ffShade;\nuniform vec4 ffSun;\n' + DAPPLE).replace('#include <opaque_fragment>', 'outgoingLight *= ffDapple(ffShade, ffSun, ffRw.xz);\n#include <opaque_fragment>');
       else { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform sampler2D ffShade;\nuniform vec4 ffSun;\nvarying vec3 ffLeaf;\n' + DAPPLE).replace('#include <fog_vertex>', '#include <fog_vertex>\n#ifdef USE_MAP\n ffLeaf = ffDapple(ffShade, ffSun, ffDw);\n#else\n ffLeaf = vec3(1.);\n#endif'); sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 ffLeaf;').replace('#include <opaque_fragment>', 'outgoingLight *= ffLeaf;\n#include <opaque_fragment>'); } }
     if (near) { sh.uniforms.ffFox = foxView; sh.fragmentShader = sh.fragmentShader.replace('#include <common>', NEAR_COMMON).replace('#include <clipping_planes_fragment>', NEAR_CLIP); }
-    if (foliage) { sh.fragmentShader = sh.fragmentShader.replace(...FOLIAGE); sh.uniforms.ffBend = bendAt; sh.uniforms.ffWind = windAt; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvec2 ffDw = vec2(0.);\nuniform vec4 ffBend[8];\nuniform vec2 ffWind;').replace('#include <begin_vertex>', BEND); }
+    if (foliage) { sh.fragmentShader = sh.fragmentShader.replace(...FOLIAGE); sh.uniforms.ffBend = bendAt; sh.uniforms.ffBendReach = bendReach; sh.uniforms.ffWind = windAt; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvec2 ffDw = vec2(0.);\nuniform vec4 ffBend[8];\nuniform float ffBendReach;\nuniform vec2 ffWind;').replace('#include <begin_vertex>', BEND); }
   };
   material.customProgramCacheKey = () => key;
   return material;
@@ -130,7 +132,8 @@ export function createLook({software = false, big = false} = {}) {
      over the tile, so it can be laid over any size of cliff. */
   function rockSteps(size) {
     const c = document.createElement('canvas'); c.width = c.height = size; const g = c.getContext('2d'), img = g.createImageData(size, size), bands = 64, rows = size / bands;
-    const ph = (x, y, p) => hash(((x % p) + p) % p, ((y % p) + p) % p + p * 7.3);
+    const known = {};   // the few whole-number spots each repeat asks for, worked out once
+    const ph = (x, y, p) => { const i = ((x % p) + p) % p, j = ((y % p) + p) % p, table = known[p] ||= new Float64Array(p * p).fill(-1), k = i * p + j; return table[k] < 0 ? table[k] = hash(i, j + p * 7.3) : table[k]; };
     const pn = (x, y, p) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf); return (ph(xi, yi, p) * (1 - u) + ph(xi + 1, yi, p) * u) * (1 - v) + (ph(xi, yi + 1, p) * (1 - u) + ph(xi + 1, yi + 1, p) * u) * v; };
     const pf = (x, y, p) => pn(x * p, y * p, p) * .5 + pn(x * p * 2 + .5, y * p * 2, p * 2) * .3 + pn(x * p * 4, y * p * 4 + .5, p * 4) * .2;
     // cracks: where the two nearest of a few scattered points are equally far
@@ -190,7 +193,8 @@ export function createLook({software = false, big = false} = {}) {
     // Materials: one per surface kind, shared by every tile.
     () => {
       const shadows = !software;
-      M.ground = patch(new THREE.MeshLambertMaterial({vertexColors: true, map: T.grain}), {rock: T.rock, dapple: T.noise}, 'wb-ground');
+      // (the ground is painted after what stands on it, tiles.js: where both are equally far, what stands there stays)
+      M.ground = patch(new THREE.MeshLambertMaterial({vertexColors: true, map: T.grain, depthFunc: THREE.LessDepth}), {rock: T.rock, dapple: T.noise}, 'wb-ground');
       M.plants = patch(new THREE.MeshLambertMaterial({map: T.plants, alphaTest: .5, side: THREE.DoubleSide, vertexColors: true}), {foliage: true, dapple: T.noise}, 'wb-plants');
       M.rock = patch(new THREE.MeshLambertMaterial({vertexColors: true, map: T.grain}), {rock: T.rock}, 'wb-rock');
       if (T.decals) M.decals = reach(new THREE.MeshLambertMaterial({map: T.decals, vertexColors: true, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2}));

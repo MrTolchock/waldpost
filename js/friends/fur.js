@@ -59,7 +59,7 @@ function coatGeometry(id, mesh, frame, face) {
   // only what has hair is drawn again
   const index = g.index.array, keep = []; for (let i = 0; i < index.length; i += 3) if (col.getW(index[i]) + col.getW(index[i + 1]) + col.getW(index[i + 2]) > .09) keep.push(index[i], index[i + 1], index[i + 2]);
   const out = new THREE.InstancedBufferGeometry(); for (const [name, a] of Object.entries(g.attributes)) out.setAttribute(name, a);
-  out.setAttribute('comb', new THREE.BufferAttribute(comb, 4, true)); out.setIndex(new THREE.BufferAttribute(new index.constructor(keep), 1)); out.instanceCount = MOST; out.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e3);
+  out.setAttribute('comb', new THREE.BufferAttribute(comb, 4, true)); out.setIndex(new THREE.BufferAttribute(new index.constructor(keep), 1)); out.instanceCount = MOST - 1; out.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e3);
   const made = keep.length ? out : null; combed.set(id, made); return made;
 }
 
@@ -76,9 +76,9 @@ function locksGeometry(id, shared, unit) {
     const want = (k + rnd()) / LOCKS * total; while (t < sum.length - 1 && sum[t] < want) t++;
     let u = rnd(), v = rnd(); if (u + v > 1) { u = 1 - u; v = 1 - v; } const w = 1 - u - v, i = t * 3, at = (attr, get) => mixed(attr, i, u, v, w, get), hair = at(col, 'getW'); if (hair < .06) continue;
     n.set(at(A.normal, 'getX'), at(A.normal, 'getY'), at(A.normal, 'getZ')).normalize(); d.set(at(A.comb, 'getX'), at(A.comb, 'getY'), at(A.comb, 'getZ')); side.crossVectors(n, d); if (side.lengthSq() < 1e-6) side.set(1, 0, 0); side.normalize().applyAxisAngle(n, (rnd() - .5) * 1.6);
-    const len = hair * LONG * (.72 + .36 * rnd()), half = wide * (.6 + .4 * Math.min(1, hair * 3)), tone = .9 + .28 * rnd(), first = P.length / 3;
+    const len = hair * LONG * (.72 + .36 * rnd()), half = wide * (.6 + .4 * Math.min(1, hair * 3)), tone = .9 + .28 * rnd(), first = P.length / 3, px = at(pos, 'getX'), py = at(pos, 'getY'), pz = at(pos, 'getZ'), cr = at(col, 'getX'), cg = at(col, 'getY'), cb = at(col, 'getZ'), jo = A.skinIndex.getX(ix[i]);
     for (const [h, s] of [[0, -1], [0, 1], [.55, -.7], [.55, .7], [1, 0]]) { reach.copy(n).multiplyScalar(len * h * (1 - .42 * h)).addScaledVector(d, len * (.35 * h + 1.05 * h * h)).addScaledVector(side, s * half).divideScalar(unit);
-      P.push(at(pos, 'getX'), at(pos, 'getY'), at(pos, 'getZ')); N.push(n.x, n.y, n.z); const shade = tone * (.7 + .42 * h); K.push(at(col, 'getX') * shade, at(col, 'getY') * shade, at(col, 'getZ') * shade); J.push(A.skinIndex.getX(ix[i]), 0, 0, 0); R.push(reach.x, reach.y, reach.z); }
+      P.push(px, py, pz); N.push(n.x, n.y, n.z); const shade = tone * (.7 + .42 * h); K.push(cr * shade, cg * shade, cb * shade); J.push(jo, 0, 0, 0); R.push(reach.x, reach.y, reach.z); }
     I.push(first, first + 1, first + 2, first + 1, first + 3, first + 2, first + 2, first + 3, first + 4);
   }
   const g = new THREE.BufferGeometry(), weight = new Float32Array(J.length); for (let i = 0; i < weight.length; i += 4) weight[i] = 1;
@@ -106,7 +106,7 @@ function looseHairs(id, mesh, face, shared, uniforms) {
 /** The coat over `mesh` (the near fur of a friend); null where the model has no hair. */
 export function createCoat(id, mesh, face, {dusk, sun, cloak = {value: 0}}) {
   const shared = face && coatGeometry(id, mesh, face.frame, face.at); if (!shared) return null;
-  const g = new THREE.InstancedBufferGeometry(); Object.assign(g.attributes, shared.attributes); g.setIndex(shared.index); g.boundingSphere = shared.boundingSphere;
+  const g = new THREE.InstancedBufferGeometry(); Object.assign(g.attributes, shared.attributes); g.setIndex(shared.index); g.instanceCount = MOST - 1; g.boundingSphere = shared.boundingSphere;
   const small = id === 'bird' || id === 'kingfisher', fluffy = FLUFFY.has(id), uniforms = {coLongest: {value: fluffy ? LONG : SHORT}, coFluffy: {value: fluffy ? 1 : 0}, coLayers: {value: MOST}, coUnit: {value: face.frame(mesh.skeleton.bones.find(b => b.name === 'body')).s}, coFine: {value: small ? 420 : 150}, coSoft: {value: 1}, coHat: {value: 9}, coCloak: cloak, coGrown: {value: 1}, plDusk: dusk, plSun: sun};
   const m = new THREE.MeshLambertMaterial({name: 'coat', vertexColors: true, transparent: true});
   m.onBeforeCompile = sh => {
@@ -126,5 +126,6 @@ export function createCoat(id, mesh, face, {dusk, sun, cloak = {value: 0}}) {
   return {mesh: coat, /** Under a hat the hair lies flat: from height y of the head upwards (null: no hat). */
     hat(y) { uniforms.coHat.value = y ?? 9; }, /** Under the raincoat, 0…1. */ cloak(k) { uniforms.coCloak.value = k; },
     /** How full the coat is, 0 (none) … 1: fewer layers, and at last shorter hair, so that it goes without a jump. */
-    layers(k) { const n = Math.min(MOST, Math.max(4, Math.round(MOST * k))); coat.visible = k > .02; if (locks) locks.visible = coat.visible; g.instanceCount = n; uniforms.coLayers.value = n; uniforms.coGrown.value = Math.min(1, k * 2.2); }};
+    // (the outermost layer is where the last hair has just ended, so it is never drawn)
+    layers(k) { const n = Math.min(MOST, Math.max(4, Math.round(MOST * k))); coat.visible = k > .02; if (locks) locks.visible = coat.visible; g.instanceCount = n - 1; uniforms.coLayers.value = n; uniforms.coGrown.value = Math.min(1, k * 2.2); }};
 }

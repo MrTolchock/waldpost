@@ -45,6 +45,8 @@ export function createStreamer(world, look, scene, options = {}) {
     for (const cx of [i * TILE, (i + 1) * TILE]) for (const cz of [j * TILE, (j + 1) * TILE]) { const dz = az - cz; if (dz > 0 && Math.abs(cx - ax) < dz * t + m) return true; }
     return false;
   }
+  // A tile never moves: its places in the world are worked out once instead of in every frame.
+  function still(group) { group.updateMatrixWorld(true); group.updateMatrixWorld = () => {}; }
   /* ---------- showing and hiding: a dissolve, or at once while everything is finished in one go ---------- */
   function hide(entry) { entry.group.visible = false; cache.push(entry); while (cache.length > 8) dispose(cache.shift().group); }
   function show(entry) {
@@ -113,6 +115,8 @@ export function createStreamer(world, look, scene, options = {}) {
   const room = (t0, budget, first, kind) => first || performance.now() - t0 + expected(kind) <= budget;
   const slowest = {kind: '', ms: 0};
   const timed = (kind, fn) => { const s = performance.now(), v = fn(), ms = performance.now() - s; if (ms > slowest.ms) { slowest.kind = kind; slowest.ms = ms; } const c = costs.get(kind); if (c) { c.avg = c.avg * .7 + ms * .3; c.peak = Math.max(ms, c.peak * .8); } else costs.set(kind, {avg: ms, peak: ms}); return v; };
+  // One piece of a landmark: a whole step, or a longer step up to where it pauses (a generator, world/big/cave.js).
+  function piece(r) { const it = r.running || r.steps[0](); r.running = it?.next && !it.next().done ? it : null; if (!r.running) r.steps.shift(); }
   /** Spend up to `budget` ms building. Returns true while work remains. */
   function work(budget) {
     const t0 = performance.now(); let first = true;
@@ -120,12 +124,12 @@ export function createStreamer(world, look, scene, options = {}) {
     // Nothing is built before the shared textures and materials exist: a mesh made earlier would get
     // three.js' default white material (this once turned the den tree white).
     if (lookSteps.length) { if (!first) onSlice(performance.now() - t0); return true; }
-    for (const r of regionGroups.values()) { while (r.steps.length && room(t0, budget, first, 'landmark')) { timed('landmark', r.steps.shift()); first = false; } if (!r.steps.length && r.state === 'building') reveal(r); }
+    for (const r of regionGroups.values()) { while (r.steps.length && room(t0, budget, first, 'landmark')) { timed('landmark', () => piece(r)); first = false; } if (!r.steps.length && r.state === 'building') reveal(r); }
     while (jobs.length && room(t0, budget, first, jobs[0].next)) {
       first = false; const job = jobs[0], step = timed(job.next, () => job.it.next());
       if (!step.done) { job.next = step.value || 'step'; continue; }
       jobs.shift(); const k = job.i + ',' + job.j, old = live.get(k), entry = {key: key(job.i, job.j, job.ring), ring: job.ring, group: step.value};
-      entry.group.visible = false; root.add(entry.group); live.set(k, entry); show(entry); if (old) retire(old);
+      entry.group.visible = false; root.add(entry.group); still(entry.group); live.set(k, entry); show(entry); if (old) retire(old);
     }
     if (!first) onSlice(performance.now() - t0);   // only frames that built something count as slices
     return pending();
@@ -164,6 +168,7 @@ export function createStreamer(world, look, scene, options = {}) {
         (holes) and tiles `inner` m inside the near ring (or near Fuchs) still without their full version (plain ground).
         Both are 0 when streaming keeps up. */
     gaps(inner = TILE) {
+      if (planned && !jobs.length) return {holes: 0, plain: 0};   // everything that is wanted is there
       let holes = 0, plain = 0;
       for (const [i, j] of all) { const d = centreDistance(focus.x, focus.z, i, j), e = live.get(i + ',' + j);
         if (!e && (nearWanted(i, j, -TILE / 2) || (d < far - TILE / 2 && seen(i, j)))) holes++;
