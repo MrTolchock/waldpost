@@ -37308,6 +37308,15 @@
       "at": "2026-12-23T09:26:35.149Z",
       "seen": true,
       "operation": "92bd4d36-6a53-47f6-a2f0-d9bd3300db02"
+    },
+    "picnic/mehr-2@a0ac7abce2a9cc34": {
+      "key": "picnic/mehr-2",
+      "revision": "a0ac7abce2a9cc34",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T09:26:42.642Z",
+      "seen": true,
+      "operation": "9d287757-5453-4cff-ae2f-9f63d8e73198"
     }
   },
   "history": [
