@@ -37380,6 +37380,15 @@
       "at": "2026-12-23T09:29:03.245Z",
       "seen": true,
       "operation": "65be725d-99bc-4d1a-995f-9170871acd65"
+    },
+    "picnic/doppelt-0@f6143c32106db40e": {
+      "key": "picnic/doppelt-0",
+      "revision": "f6143c32106db40e",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-23T09:29:10.465Z",
+      "seen": true,
+      "operation": "9b46cab4-4615-418b-b83c-e32791d7aa7c"
     }
   },
   "history": [
