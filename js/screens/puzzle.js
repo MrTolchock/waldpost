@@ -468,7 +468,7 @@
     const bugs=new Set((Array.isArray(work().bugs)?work().bugs:q.preset).filter(i=>Number.isInteger(i)&&i>=0&&i<q.places));
     let step=bugs.size>=q.min&&['ask','find'].includes(work().step)?work().step:'set',count,go;
     const places=h('div',{class:'puzzle-places'});scene.append(places);answerArea.classList.add('puzzle-check-row');
-    const bug=()=>picture('ladybird'),list=()=>[...bugs].sort((a,b)=>a-b);
+    const bug=()=>picture(q.bugs[0]),list=()=>[...bugs].sort((a,b)=>a-b);
     function put(i,node){
       if(locked)return;const on=!bugs.has(i);if(on)bugs.add(i);else bugs.delete(i);work().bugs=list();persist();FK.playLog?.place?.('ladybird',{place:i,count:bugs.size});
       node.classList.toggle('is-free',!on);node.replaceChildren(on?bug():'');node.setAttribute('aria-label',on?'Marienkäfer wegnehmen':'Marienkäfer setzen');go.disabled=bugs.size<q.min;
@@ -489,8 +489,8 @@
       answerArea.replaceChildren(card('yes','check','Stimmt'),card('no','close','Stimmt nicht'));
     }
     function judge(value,node){
-      if(locked)return;const right=(value==='yes')===(q.slip==='none');
-      if(!right){fail(node,'Der Igel zählt noch einmal. Schau genau zu.',value);return;}
+      if(locked)return;
+      if(value!==q.answer){fail(node,'Der Igel zählt noch einmal. Schau genau zu.',value);return;}
       if(value==='yes'){solved(node,value);return;}
       still();FK.playLog?.place?.('igel',{said:count.said,ladybirds:bugs.size});step=work().step='find';persist();find();
     }

@@ -6,9 +6,9 @@
   const meta={
     'friends-bird':['D.2.A.1.b; D.1.A.1.b','Reime erkennen','25 verschiedene Reimpaare ohne vertauschte Doppelungen; eingeführte Buchstaben'],
     'friends-beaver':['MA.2.A.1.a','Reihen mit Waldgegenständen ergänzen','Zwei gleiche und ein anderer Gegenstand je Reihe; das Muster der ersten zwei Reihen ergänzen','Zwei oder drei verschiedene Waldgegenstände je Reihe; jede Reihe enthält dieselben Dinge wie die erste'],
-    'friends-badger':['D.2.A.1.b; D.2.B.1.b; NMG.2.1.a; NMG.2.3.a; NMG.2.4.a','Lesen und verstehen','Kurze Sätze und Naturfragen lesen; zwei oder drei Bildantworten'], // no single words since 9.4.45; rule and difficulty say so since 9.4.47
+    'friends-badger':['D.2.A.1.b; D.2.B.1.b; NMG.2.1.a; NMG.2.3.a; NMG.2.4.a','Lesen und verstehen','Kurze Sätze und Naturfragen lesen; zwei oder drei Bildantworten','Kurze Sätze und Naturfragen lesen; zwei oder drei Bildantworten. Oder der Dachs liest ein Wort falsch: es finden und das richtige wählen'], // no single words since 9.4.45; rule and difficulty say so since 9.4.47
     'friends-ibex':['MA.2.A.2.a','Wiederholungsmuster fortsetzen und ergänzen','AAB, ABB, ABC, ABAC, AABC mit Stein, Tanne und Blume; Lücke am Ende oder in der zweiten Gruppe','Muster aus drei bis fünf Dingen; ein Bild ergänzen oder das Muster weiterbauen'],
-    count:['MA.1.A.2.a','Mengen gezielt zählen','6–15 Marienkäfer zwischen Bienen und Schnecken'],
+    count:['MA.1.A.2.a','Mengen gezielt zählen','6–15 Marienkäfer zwischen Bienen und Schnecken','6–15 Marienkäfer zwischen Bienen und Schnecken. Oder der Igel zählt bis 20: prüfen und seinen Fehler zeigen'],
     add:['MA.1.A.3.a','Sichtbare Gruppen addieren','Zwei positive Summanden; Summe höchstens 10','Zwei Gruppen Fische; Summe bis 20, ohne und mit Zehnerübergang'],
     subtract:['MA.1.A.3.a','Sichtbar wegnehmen und den Rest bestimmen','2–10 Fische; 1 bis alle ausser einem schwimmen weg; Rest 1–9','2–19 Fische; ohne und mit Zehnerübergang'],
     rocket:['MA.1.A.4.b','Mengen ergänzen','Gesamtmenge 5–10; besetzte und freie Plätze','Gesamtmenge 5–20; höchstens 9 fehlen'],
@@ -433,13 +433,14 @@
   // 25 Nov (owner, second request): only sentences and questions are read; the single-word Aufgaben are retired.
   pools['friends-badger']=pools['friends-badger'].filter(it=>{const [home,key]=it.id.split('/');return home!=='friends-mouse'&&!retiredReading[home]?.includes(key);}).map(it=>{const wrong=plausibleReading[it.id];if(wrong)it.question.choices=[it.question.answer,...wrong];return it;});
   /* «Now she asks» (version 13, owner's pick of 23 Dec 2026): a friend does the task, sometimes he errs, and the child checks him.
-     Igel: she sets out ladybirds and he counts them. [places, ladybirds already there, at least so many, his slip, where on his way] */
+     Igel: she sets out ladybirds (bugs) and he counts them. [places, ladybirds already there, at least so many, his slip, where on his way]
+     answer: did he count right? After a «no» she also shows the ladybird he counted wrong; which one it is depends on her meadow. */
   const slips={skip:'lässt einen Käfer aus',twice:'zählt einen Käfer doppelt',jump:'lässt eine Zahl aus',none:'zählt richtig'};
   [
     [10,[0,2,3,6],5,'skip',.5],[10,[1,4,5,7,8],5,'none',0],[10,[0,3,5,9],5,'twice',.4],[10,[2,4,6,7,8],5,'skip',.8],[10,[1,2,5,8],5,'twice',.7],[10,[0,1,4,6,9],5,'none',0],
     [15,[0,1,3,4,6,8,9,11,13],11,'skip',.6],[15,[0,2,3,5,7,8,10,12,14],11,'twice',.5],[15,[1,2,4,5,6,8,11,12,14],11,'jump',.6],
     [20,[0,1,3,5,6,8,9,12,13,15,17,18],14,'none',0],[20,[1,2,4,5,7,8,10,11,13,16,18,19],14,'jump',.8],[20,[0,2,4,6,7,9,10,12,14,15,16,19],14,'skip',.8]
-  ].forEach(([places,preset,min,slip,at],n)=>add('count','check-'+n,'Der Igel zählt bis '+places+' und '+slips[slip],{kind:'judge',prompt:'Setze Marienkäfer auf die Wiese.',places,preset,min,slip,at}));
+  ].forEach(([places,preset,min,slip,at],n)=>add('count','check-'+n,'Der Igel zählt bis '+places+' und '+slips[slip],{kind:'judge',prompt:'Setze Marienkäfer auf die Wiese.',bugs:['ladybird'],places,preset,min,slip,at,answer:slip==='none'?'yes':'no'}));
   // Dachs: he reads one word wrong, now at the end of the sentence, now in the middle. The picture shows what is true; every
   // word on the cards fits the sentence.
   // [sentence as he reads it, his wrong word, the right word, two more words, pictures]

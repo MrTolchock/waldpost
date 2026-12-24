@@ -26,10 +26,13 @@ test('every active puzzle has at least 25 unique finite definitions, competence 
    if(q.kind==='matrix')assert.equal(q.matrix[q.gap],q.answer);
    if(q.kind==='robot')assert.ok(FK.routes.validQuestion(q),it.id);
    if(q.kind==='mirror')assert.deepEqual(plain(q.answer),Array.from(q.left,i=>Math.floor(i/3)*3+2-i%3).sort((a,b)=>a-b));
+   // The Igel counts at least two ladybirds on a meadow with room for them; the Dachs has exactly one word wrong, and no card offers it again.
+   if(q.kind==='judge'){assert.equal(q.answer,q.slip==='none'?'yes':'no',it.id);assert.ok(['none','skip','twice','jump'].includes(q.slip)&&q.min>=2&&q.min<=q.places,it.id);assert.ok(new Set(q.preset).size===q.preset.length&&q.preset.every(i=>i>=0&&i<q.places),it.id);}
+   if(q.kind==='correct'){assert.equal(q.text.replace(/\.$/,'').split(' ').filter(w=>w===q.wrong).length,1,it.id);assert.ok(!q.choices.includes(q.wrong),it.id);q.pictures.forEach(art);}
    if(q.kind==='survey'&&q.task==='most'){const max=Math.max(...q.counts);assert.equal(q.counts.filter(n=>n===max).length,1);assert.equal(q.answer,q.fruit[q.counts.indexOf(max)]);}
   }
  }
- assert.equal(total,1100); // Mengen zählen retired in 9.4.47; Mengen abziehen (45) added 5 Dec 2026; 10.2.2: 24 Reh boards and four new Rätsel (126); 10.2.3: harder maths (250); 10.2.17: 30 Reh steps back beside planning; 10.2.19: 30 berry Aufgaben to read replace «Lesen und tun» (32)
+ assert.equal(total,1125); // Mengen zählen retired in 9.4.47; Mengen abziehen (45) added 5 Dec 2026; 10.2.2: 24 Reh boards and four new Rätsel (126); 10.2.3: harder maths (250); 10.2.17: 30 Reh steps back beside planning; 10.2.19: 30 berry Aufgaben to read replace «Lesen und tun» (32); 13: Igel and Dachs are checked (25)
 });
 test('rhyme pairs are distinct even when their word order is ignored',()=>{
  const pool=setup().FK.puzzleCatalogue.iterations('friends-bird'),pairs=pool.map(it=>[it.question.text,it.question.answer].map(w=>w.toLocaleLowerCase('de-CH')).sort().join('/'));
@@ -214,7 +217,7 @@ test('the expanded mouse reading pool keeps approval for all 25 original word ca
  for(const item of items)assert.equal(current.acceptsRevision(R25.owner(id),item.id,former.iterationRevision(id,item)),!R23.changed(item.id)&&!(R25.changed(item.id)||R26.changed(item.id)||R27.changed(item.id)||R28.changed(item.id)),item.id);
 });
 test('verified unchanged partial rounds resume verbatim; changed questions remain archived',()=>{
- const {FK,memory}=setup(),id='count',s=FK.puzzleRounds.start(id);s.round=2; // add gained Aufgaben in 10.2.3, count is unchanged
+ const {FK,memory}=setup(),id='syllable',s=FK.puzzleRounds.start(id);s.round=2; // add gained Aufgaben in 10.2.3, count in 13; syllable is unchanged
  s.work={};s.catalogueRevision=FK.puzzleCatalogue.formerPuzzleRevisions(id)[0];FK.puzzleRounds.save(s);
  assert.deepEqual(plain(setup(memory).FK.puzzleRounds.start(id)),plain(s));
  s.questions[0].a=99;FK.puzzleRounds.save(s);const restored=setup(memory),next=restored.FK.puzzleRounds.start(id);assert.equal(next.round,0);assert.equal(JSON.parse(restored.memory.get('farbtupf.puzzles.v1')).legacy[id].questions[0].a,99,'the earlier snapshot is archived');
@@ -275,7 +278,7 @@ test('November 17 follow-up uses a pictured nut, real swimming habitat and a sho
  assert.equal(C.puzzle('friends-fish'),null);assert.equal(C.iterations('friends-fish').length,0);
 });
 test('«Lesen und verstehen» asks about every subject once with plausible wrong pictures; syllables have their own distractor',()=>{
- const C=setup().FK.puzzleCatalogue,reading=C.iterations('friends-badger'),R26=require('./review-changes-2026-11-25.cjs');
+ const C=setup().FK.puzzleCatalogue,reading=C.iterations('friends-badger').filter(it=>it.question.kind!=='correct'),R26=require('./review-changes-2026-11-25.cjs');
  assert.equal(reading.length,78);assert.equal(reading.filter(it=>it.id.startsWith('friends-mouse/')).length,0,'no single-word Aufgaben');
  // one Aufgabe per answer subject: a word, a sentence and a question never share their answer picture (25 Nov)
  const subject=p=>p.replace(/^(vocab|forest|alpine|habitat)-/,'').replace(/-(sit|run|swim|walk|stand|fly|sleep|jump|nut)$/,'').replace(/^nut$/,'acorn');

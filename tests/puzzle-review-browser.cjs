@@ -41,6 +41,8 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
  const activate=async locator=>{if(nativeInput==='mouse')await locator.click();else if(nativeInput)await locator.tap();else await locator.evaluate(b=>b.click());};
  const answer=async value=>activate(page.locator('.screen:not([hidden]) .puzzle-paper [data-answer='+JSON.stringify(String(value))+']'));
  const verifyCompletion=async(inspected,writing=false)=>{
+  // The approval counts at the tap; the common feedback follows when the answer has played out in the picture (version 13).
+  if(!writing)await page.waitForFunction(i=>{const root=document.querySelector('.screen:not([hidden])');return root.dataset.reviewIteration!==i||!!root.querySelector('.is-correct');},inspected.iteration);
   const result=await page.evaluate(inspected=>{const root=document.querySelector('.screen:not([hidden])'),decision=FK.puzzleReview.status(inspected.game,inspected.iteration).decision;return {status:decision?.status,at:decision?.at,current:root.dataset.reviewIteration,correct:!!root.querySelector('.is-correct'),pending:root.querySelectorAll('.tr-pip:not(.is-done)').length};},inspected);
   assert.equal(result.status,'approved',inspected.iteration+' completed: '+JSON.stringify(result));
   // Correct feedback advances after 900 ms, even when browser inspection is delayed.
@@ -88,6 +90,16 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
   }else if(q.kind==='order'){for(const n of [0,1,2]){await activate(page.locator('.puzzle-story-card[data-order="'+n+'"]'));await activate(page.locator('[data-story-slot="'+n+'"]'));}}
   else if(q.kind==='treasure'){await activate(page.getByRole('button',{name:'Ich habe sie mir gemerkt',exact:true}));await answer(q.answer);}
   else if(q.kind==='neighbours'){for(const pos of q.given?[1]:[0,1])await active().locator('[data-answer="'+q.answer[pos]+'"]').click();}
+  // Version 13: she sets out ladybirds, the Igel counts them, and she shows where his numbers go wrong; the Dachs' wrong word first, then the right one.
+  else if(q.kind==='judge'){
+   for(let n=q.preset.length;n<q.min;n++)await activate(active().locator('.puzzle-places .is-free').first());
+   await activate(active().getByRole('button',{name:'Igel, zähl!',exact:true}));await answer(q.answer);
+   if(q.answer==='no'){
+    const wrong=await active().locator('.puzzle-places [data-cell]').evaluateAll(bugs=>{let before=0;return bugs.findIndex(b=>{const said=[...b.querySelectorAll('.puzzle-tag')].map(t=>Number(t.textContent)),right=said.length===1&&said[0]===before+1;before=said.at(-1)??before;return !right;});});
+    await activate(active().locator('.puzzle-places [data-cell="'+wrong+'"]'));
+   }
+  }
+  else if(q.kind==='correct'){await activate(active().locator('.puzzle-word[data-word="'+q.wrong+'"]'));await answer(q.answer);}
   else if(q.kind==='mirror'){for(const n of q.answer)await activate(page.locator('.puzzle-mirror-grid button[data-cell="'+n+'"]'));}
   else if(q.kind==='syllables'){for(const part of q.parts)await activate(page.locator('.puzzle-syllable-chip:not(:disabled)[data-part="'+part+'"]').first());}
   else await answer(q.answer);
@@ -139,7 +151,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
    }),false,it.id+' success has no check mark');checked++;
   }console.log('PASS every iteration:',g.id,pool.length);
  }
- if(!process.env.FARBTUPF_GAMES)assert.equal(checked,1100);assert.deepEqual(await snapshot(),before,'review leaves child saves unchanged');
+ if(!process.env.FARBTUPF_GAMES)assert.equal(checked,1125);assert.deepEqual(await snapshot(),before,'review leaves child saves unchanged');
  // All puzzle types accept real taps, including SVG/image descendants and redrawing controls.
  for(const width of [1080,390]){
   await page.setViewportSize({width,height:width===390?844:810});nativeInput=width===390?'mouse':true;
@@ -149,7 +161,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
  await preview('count','count/6-2');
  await page.evaluate(()=>{window.reviewSoundCounts={clicks:0,oscillators:0};const tick=FK.sound.tick;FK.sound.tick=()=>{reviewSoundCounts.clicks++;tick();};const AC=window.AudioContext||window.webkitAudioContext;const create=AC.prototype.createOscillator;AC.prototype.createOscillator=function(){reviewSoundCounts.oscillators++;return create.call(this);};FK.settings.set('sound',true);});
  const wrongCount=active().locator('[data-answer]:not([data-answer="6"])').first();
- await page.locator('.puzzle-counter').first().tap();assert.equal(await page.evaluate(()=>reviewSoundCounts.clicks),0,'counted pictures are static');
+ await page.locator('.puzzle-counter').first().tap();assert.equal(await page.evaluate(()=>reviewSoundCounts.clicks),0,'touching a counted picture is not a button');
  await wrongCount.tap();assert.equal(await page.evaluate(()=>reviewSoundCounts.clicks),1);assert.ok(await page.evaluate(()=>reviewSoundCounts.oscillators)>0);
  await page.evaluate(()=>{FK.settings.set('sound',false);reviewSoundCounts.clicks=0;reviewSoundCounts.oscillators=0;});
  for(let n=0;n<10;n++)await wrongCount.tap();assert.deepEqual(await page.evaluate(()=>reviewSoundCounts),{clicks:10,oscillators:0});
