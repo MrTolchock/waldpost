@@ -33,8 +33,8 @@ export function createAmbience({scene, camera, canvasTex, terrain, groundY, rand
   // Over the swamp a veil thins out before it reaches the Steg's boards, which would cut it off along a hard line.
   if (mist) { mist.geometry.setAttribute('aDeep', new THREE.InstancedBufferAttribute(new Float32Array(veils.map(v => v.deep)), 1));
     mist.material.onBeforeCompile = s => {
-      s.vertexShader = 'attribute float aDeep;varying float vThin;' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvThin=mix(9.,position.y*instanceMatrix[1].y,aDeep);');
-      s.fragmentShader = 'varying float vThin;' + s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\ndiffuseColor.a*=smoothstep(-.4,.35,vThin);'); }; }
+      s.vertexShader = 'attribute float aDeep;varying float vThin;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvThin=mix(9.,position.y*instanceMatrix[1].y,aDeep);');
+      s.fragmentShader = 'varying float vThin;\n' + s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\ndiffuseColor.a*=smoothstep(-.4,.35,vThin);'); }; }
   if (mist) { mist.name = 'drifting mist'; mist.frustumCulled = false; mist.renderOrder = 4; scene.add(mist);
     veils.forEach((v, i) => mist.setColorAt(i, new THREE.Color(v.deep ? '#9daa97' : '#ffffff'))); }   // greyer over the dark swamp, where white streaks would shine
 
