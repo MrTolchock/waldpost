@@ -61,9 +61,9 @@ export function createMirror({renderer, scene, camera, terrain}) {
     /** Development (speed-parts.js): draws the mirror once more, to measure it; false where none is in use. */
     again() { if (!drawn || mirrorAt.on.value.x <= 0) return false; draw(); return true; },
     /** Once per frame, after the camera has its place. `busy`: the device does not keep up; `off`: no mirror (a room, the cave). */
-    update(dt, time, pos, {busy = false, off = false} = {}) {
-      const on = mirrorAt.on.value, wet = waterSeen.count !== seen; seen = waterSeen.count; drySince = wet ? 0 : drySince + dt;
-      if (time - askedAt > .4 || time < askedAt) { askedAt = time; wanted = choose(pos); }
+    update(dt, time, pos, {busy = false, off = false, cave = null, layer = LAYER} = {}) {
+      const on = mirrorAt.on.value, wet = waterSeen.count !== seen || cave !== null; seen = waterSeen.count; drySince = wet ? 0 : drySince + dt;
+      if (time - askedAt > .4 || time < askedAt) { askedAt = time; wanted = cave ?? choose(pos); } eye.layers.set(layer);
       if (time - taggedAt > .7 || time < taggedAt) { taggedAt = time; tag(); }
       const rest = off || drySince > .25 || wanted === null;
       if (wanted !== level && (on.x <= 0 || level === null)) { level = wanted; drawn = false; stats.level = level; tag(); }

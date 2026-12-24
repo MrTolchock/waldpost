@@ -4,14 +4,15 @@
    characters3d.js over u = 0…1). Sizes are in the fox's own units (he is about one unit tall). */
 import {THREE} from '../scene/materials.js';
 
-const C = h => new THREE.Color(h), ease = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u), bell = (u, a = .15, b = .85) => ease(u / a) * (1 - ease((u - b) / (1 - b)));
+const C = h => new THREE.Color(h);
+export const ease = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u), bell = (u, a = .15, b = .85) => ease(u / a) * (1 - ease((u - b) / (1 - b)));
 const pop = u => u <= 0 ? 0 : u >= 1 ? 1 : 1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2;   // grows a little too far and settles
 const span = (u, a, b) => ease((u - a) / (b - a));
 
 /** Bend forward from the hips: the legs stay upright and the feet where they are. */
 export function bend(p, a) { if (!p.body) return; p.body.rotation.x += a; p.body.position.y += .2 * (1 - Math.cos(a)); p.body.position.z -= .2 * Math.sin(a); p.legs.forEach(l => { l.rotation.x -= a; }); }
 const sit = (p, k) => { if (p.body) p.body.position.y -= .11 * k; p.legs.forEach((l, i) => { l.rotation.x += (-1.4 - l.rotation.x) * k; l.rotation.z += (i ? 1 : -1) * .16 * k; }); };
-const arm = (p, i, x, z, k) => { const a = p.arms[i]; if (!a) return; a.rotation.x += (x - a.rotation.x) * k; a.rotation.z += ((i ? 1 : -1) * z - a.rotation.z) * k; };
+export const arm = (p, i, x, z, k) => { const a = p.arms[i]; if (!a) return; a.rotation.x += (x - a.rotation.x) * k; a.rotation.z += ((i ? 1 : -1) * z - a.rotation.z) * k; };
 
 /** On a bench: he shuffles into place, and after what he does there he looks about with swinging legs and rests his chin on his paws; then again from the start, for as long as he likes. */
 const seated = (p, u, t, busy) => {
@@ -52,6 +53,8 @@ export const FOX_TRICKS = {
   peek(p, u, t) { const k = ease(u * 1.6), a = Math.sin(t * .7), b = Math.sin(t * .43 + 1); for (const i of [0, 1]) arm(p, i, -1.75, .22, k); bend(p, .16 * k); if (p.head) { p.head.rotation.x -= .06 * k; p.head.rotation.y += a * .16 * k; p.head.rotation.z += b * .1 * k; } p.ears.forEach((e, i) => { e.rotation.z += (i ? -1 : 1) * .1 * Math.max(0, Math.sin(t * 1.9 + i * 2)) * k; }); if (p.tail) p.tail.rotation.y += Math.sin(t * 6) * .35 * k; p.root.position.y += .05 * k; },
   // behind the waterfall he holds one paw into the falling water, and feels it
   feel(p, u, t) { arm(p, 0, -1.5 + Math.sin(t * 5) * .06, 1.05, u); arm(p, 1, .15, .35, u); bend(p, .12 * u); if (p.head) { p.head.rotation.x += .08 * u; p.head.rotation.z += Math.sin(t * 1.6) * .1 * u; } p.ears.forEach((e, i) => { e.rotation.z += (i ? -.18 : .18) * u; }); if (p.tail) p.tail.rotation.y += Math.sin(t * 9) * .35 * u; },
+  // his own paw on the painted wall of the cave: he reaches up, presses it to the rock and blows colour round it
+  paint(p, u, t) { const up = bell(u, .22, .78), blow = bell((u - .4) / .34, .2, .8); arm(p, 0, -2.0, .2, up); arm(p, 1, .1, .3, up); bend(p, .1 * up); if (p.head) { p.head.rotation.x -= .16 * up; p.head.position.z += .02 * blow; p.head.rotation.z += .08 * blow * Math.sin(t * 14); } p.ears.forEach((e, i) => { e.rotation.z += (i ? .12 : -.12) * blow; }); if (p.tail) p.tail.rotation.y += Math.sin(t * 7) * .4 * (1 - blow) * up; p.root.position.y += .05 * up; },
   // up the rope ladder, paw over paw
   climb(p, u, t) { const k = ease(u * 6); for (const i of [0, 1]) { const s = Math.sin(t * 9 + i * Math.PI); arm(p, i, -2.5 + s * .5, .12, k); p.legs[i] && (p.legs[i].rotation.x += (-.5 - s * .55) * k); } if (p.head) p.head.rotation.x -= .4 * k; if (p.body) p.body.rotation.z += Math.sin(t * 9) * .07 * k; if (p.tail) p.tail.rotation.y += Math.sin(t * 9) * .3 * k; },
   // the field glasses up to his eyes with both paws, leaning over the sill a little (world/visits.js)
@@ -154,7 +157,7 @@ const applePieces = bites => { const R = .05, g = new THREE.SphereGeometry(R, 30
   return [[g, bites ? (x, y, z) => bareAt(x, y, z) ? '#f6e7b4' : '#c9281d' : (x, y) => y > R * .72 ? '#c98a2a' : '#c9281d'], [new THREE.CylinderGeometry(.0035, .0045, .03, 6).rotateZ(.25).translate(.003, R * .95, 0), '#5b3a20'], [ball(.012, 1.7, .3, .9, .02, R * 1.12, 0), '#5f8f2f']]; };
 
 export function createFoxGear(rig) {
-  let on = false, hat, mitts, pack, flap, held, contents, store = [], shown = [], souwester = null, wear = 0, wearing = false, bounce = 1, hatOn = 0, held2 = null, coat = [], coatOn = 0, wet = false;
+  let carry = 0, on = false, hat, mitts, pack, flap, held, contents, store = [], shown = [], souwester = null, wear = 0, wearing = false, bounce = 1, hatOn = 0, held2 = null, coat = [], coatOn = 0, wet = false;
   function attach() {
     const p = rig.parts; if (on || !rig.plush || !p.body?.isBone) return; on = true;
     pack = new THREE.Group(); pack.name = 'backpack'; pack.position.set(-.015, .335, -.165); p.body.add(pack);
@@ -196,6 +199,8 @@ export function createFoxGear(rig) {
     piece(kind) { return kind.startsWith('apple') ? build(applePieces(+kind[5]), 'present') : kind === 'cup' ? build(cupPieces(), 'cup') : build(mushroomPieces(kind, .15), 'present'); },
     /** Where the thing in his right paw is, in the world. */
     paw(out) { return on ? held.getWorldPosition(out) : null; },
+    /** Holds the right paw out in front of him (0…1), as for the lantern in the cave. */
+    raise(k) { carry = k; },
     empty() { store = []; for (const m of shown) { m.removeFromParent(); m.geometry.dispose(); } shown = []; },
     get count() { return store.length; }, get wearing() { return wearing; },
     /** Hat and mittens as far as the pose has come: `dir` +1 putting on, -1 taking off, u = 0…1. */
@@ -205,6 +210,7 @@ export function createFoxGear(rig) {
     /** At once (a teleport, or reduced motion). */
     wear(v) { wearing = v; wear = 1; pose(v ? 1 : -1); },
     update(dt) { if (!on) return; bounce = Math.min(1, bounce + dt / .7); const b = Math.sin(bounce * Math.PI * 3) * (1 - bounce); flap.rotation.x = -(shown.length ? .34 : 0) - .75 * Math.max(0, Math.sin(Math.min(1, bounce * 1.6) * Math.PI)) - .1 * b; pack.scale.set(1 + .06 * b, 1 - .08 * b, 1 + .06 * b); contents.children.forEach((m, i) => { m.scale.setScalar(i === shown.length - 1 ? pop(Math.min(1, bounce * 1.8)) : 1); });
+      if (carry > 0) arm(rig.parts, 1, -1.18, .3, carry);
       const t = rig.parts.tail; if (t) { t.rotation.y -= .28; t.rotation.x -= .12; }   // the brush swings aside for the backpack
       if (hat.visible && wearing) rig.parts.ears.forEach((e, i) => { e.rotation.z += (i ? -.16 : .16) * hatOn; }); else if (souwester?.visible) rig.parts.ears.forEach((e, i) => { e.rotation.z += i ? -.2 : .2; }); },
   };

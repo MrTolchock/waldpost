@@ -24,7 +24,7 @@ function batGeometry() {
 
 export function createBats({scene, world, fog}) {
   const T = world.terrain, C = world.layout.CAVE, R = rng(4711), ceil = caveCeiling(world), at = (u, v) => [C.x + u, C.z - v];
-  const floor = (x, z) => T.ground(x, z), [rx, rz] = at(C.roost[0], C.roost[1]), [hx, hz] = at(15.6, 20.9), [mx, mz] = at(0, 1), mouthY = floor(mx, mz);
+  const floor = (x, z) => T.ground(x, z), [rx, rz] = at(C.roost[0], C.roost[1]), [hx, hz] = at(17.4, 23.6), [mx, mz] = at(0, 1), mouthY = floor(mx, mz);
   // the way out: back along the cave's spine, then up and away over the trees
   const way = [...C.spine].reverse().map(([u, v]) => { const [x, z] = at(u, v); return new THREE.Vector3(x, floor(x, z) + 2.15, z); }); way.push(new THREE.Vector3(mx - 3, mouthY + 6, mz + 12), new THREE.Vector3(mx - 14, mouthY + 15, mz + 30));
   const geo = batGeometry(), state = new Float32Array(COUNT * 2); geo.setAttribute('aBat', new THREE.InstancedBufferAttribute(state, 2));
@@ -41,7 +41,7 @@ export function createBats({scene, world, fog}) {
   const mesh = new THREE.InstancedMesh(geo, mat, COUNT); mesh.name = 'bats'; mesh.frustumCulled = false; mesh.visible = false; scene.add(mesh);
   const HANG = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI / 2, 0, 0)), q = new THREE.Quaternion(), q2 = new THREE.Quaternion(), e = new THREE.Euler(), m4 = new THREE.Matrix4(), v = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1);
   const bats = Array.from({length: COUNT}, (_, k) => { const a = R() * TAU, d = Math.sqrt(R()) * C.roost[2], x = rx + Math.cos(a) * d, z = rz + Math.sin(a) * d, s = .9 + R() * .35;
-    return {k, home: new THREE.Vector3(x, ceil(x, z) - .085 * s, z), p: new THREE.Vector3(), mode: 'roost', t: 0, wait: 0, am: 0, turn: R() * TAU, yaw: 0, bank: 0, a: R() * TAU, r: 1.5 + R() * 2.4, h: 2.5 + R() * 1.5, sp: (1.5 + R() * .9) * (R() < .5 ? 1 : -1), ph: R() * TAU, s, leg: 0, up: 0}; });
+    return {k, home: new THREE.Vector3(x, ceil(x, z) - .085 * s, z), p: new THREE.Vector3(), mode: 'roost', t: 0, wait: 0, am: 0, turn: R() * TAU, yaw: 0, bank: 0, a: R() * TAU, r: 1.5 + R() * 2.4, h: 3.4 + R() * 2.6, sp: (1.5 + R() * .9) * (R() < .5 ? 1 : -1), ph: R() * TAU, s, leg: 0, up: 0}; });
   for (const b of bats) b.p.copy(b.home);
   let cool = 0, left = true, woke = false, awake = 0;
   /** A place on a bat's round through the hall (or over the mouth when hunting outside). */

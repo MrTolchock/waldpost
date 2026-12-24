@@ -6,6 +6,7 @@
 import {THREE} from '../scene/materials.js';
 import {createLiveliness} from './liveliness.js';
 import {FOX_TRICKS} from './fox-gear.js';
+import {SECRET_TRICKS} from './world/secrets/tricks.js';
 import {createFace} from './faces.js';
 import {createGestures} from './gestures.js';
 import {createCoat} from './fur.js';
@@ -375,7 +376,7 @@ const TRICKS={
   butt(p,u){const down=bell(u,.12,.55),toss=bell((u-.5)/.42,.15,.6),j=Math.min(1,Math.max(0,(u-.56)/.3));if(p.body)p.body.rotation.x+=down*.5-toss*.12;if(p.head)p.head.rotation.x+=down*.8-toss*.5;p.arms.forEach((a,i)=>{a.rotation.x=-.5*down-1.9*toss;a.rotation.z=(i?-1:1)*.3*toss;});p.root.position.y=Math.sin(j*Math.PI)*.2;},
   jump(p,u){const j=Math.min(1,Math.max(0,(u-.2)/.55));p.root.position.y=Math.sin(j*Math.PI)*.55;p.root.rotation.x=(j-.5)*2.2*(j>0&&j<1?1:0);if(p.tail)p.tail.rotation.y+=Math.sin(u*40)*.4;},
 };
-Object.assign(TRICKS,FOX_TRICKS);
+Object.assign(TRICKS,FOX_TRICKS,SECRET_TRICKS);
 function pointPose(p,e){const a=p.legs.length?p.arms[1]:null;if(a){a.rotation.x=-1.62*e;a.rotation.z=-.1*e;a.scale.y*=1+.35*e;}if(p.body){p.body.rotation.x+=.1*e;p.body.rotation.y+=-.18*e;}if(p.head){p.head.rotation.x-=.1*e;p.head.rotation.y+=.18*e;}}
 export const TRICK_OF={squirrel:'dig',badger:'dig',beaver:'slap',owl:'headturn',mouse:'spin',bird:'flutter',kingfisher:'flutter',hedgehog:'curl',deer:'leap',frog:'leap',fish:'jump',ibex:'butt'};
 const LASTING={wave:'waving',happy:'joy',eat:'bite'};

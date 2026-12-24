@@ -5,6 +5,8 @@
    Far tile: a single mesh on the plant atlas (coarse ground, tree cards, flat water). */
 import {THREE} from '../../../scene/materials.js';
 import {TAU, clamp, lerp, sstep, fbm, rng, tileSeed} from '../noise.js';
+import {craftPictures} from './craft.js';
+import {oldTree} from './old-tree.js';
 import {TILE, Buffer, quads, templates, trunkGeometry, rootGeometries, crownCards, instanced} from '../tiles.js';
 import {waterMesh} from './water.js';
 import {ATLAS} from './atlas.js';
@@ -52,6 +54,14 @@ function frontFirst(buf, z0) {
   buf.idx = out;
 }
 
+/** What grows and lies beside running water at its sample `k`: reeds, perhaps a stone, a pebble in the bed. The bark boat (secrets/drift.js) bumps against the same stones. */
+export function bankAt(T, s, k) {
+  const p = s.samples[k], Rs = rng(tileSeed(SEED + 2, k, s.N)), tt = k / s.N, w = s.width(k) / 2, q = s.samples[Math.min(s.N, k + 1)], o = s.samples[Math.max(0, k - 1)], dx = q.x - o.x, dz = q.z - o.z, l = Math.hypot(dx, dz) || 1, out = {reeds: [], stone: null, pebble: null};
+  if (fbm(tt * 30 + s.N, 2) > .55 && T.snow(p.x, p.z) < .05) for (const side of [-1, 1]) { if (Rs() < .45) continue; const off = w + .05 + Rs() * .4, x = p.x - dz / l * off * side, z = p.z + dx / l * off * side; if (T.pathAt(x, z).d < 1.2 || T.onCrossing(x, z) || T.stillDepth(x, z) > .05) continue; out.reeds.push({x, z, sc: .8 + Rs() * .5, ry: Rs() * TAU}); }
+  if (k % 8 === 0 && fbm(tt * 22, 7 + s.N) > .5) { const side = Rs() < .5 ? -1 : 1, off = w + (Rs() - .3) * .6, x = p.x - dz / l * off * side, z = p.z + dx / l * off * side; if (T.pathAt(x, z).d > 1 && !T.onCrossing(x, z)) out.stone = {x, z, sc: .22 + Rs() * .4, ry: Rs() * TAU}; }
+  { const off = (Rs() * 2 - 1) * w * .9; out.pebble = {x: p.x - dz / l * off, z: p.z + dx / l * off, v: .7 + Rs() * .5, sc: .05 + Rs() * .08, ry: Rs() * TAU}; } return out;
+}
+
 /* ---------- the tile ---------- */
 export function* buildBigTile(world, look, i, j, ring) {
   const {M} = look, T = world.terrain, L = world.layout, t = templates(), bt = bigTemplates(), x0 = i * TILE, z0 = j * TILE;
@@ -74,15 +84,16 @@ export function* buildBigTile(world, look, i, j, ring) {
     if (tree.kind === 'birch') { birch(tree, y0, R, stand, leaves); continue; }
     if (tree.kind === 'snag') { snag(tree, y0, R, stand); continue; }
     const big = tree.kind === 'oak' || tree.kind === 'hollow', small = tree.kind === 'alder' || tree.kind === 'willow';
-    const {geo, crownY} = trunkGeometry({...tree, s: small ? .8 : 1, height: big ? 1.05 : undefined}, y0, R); trunks.addGeometry(geo); geo.dispose();
+    const home = tree.kind === 'hollow' || tree.kind === 'oak' && Math.hypot(tree.x - L.SETT[0], tree.z - L.SETT[1]) < 5;   // the Eule lives in the one, Dachs under the other
+    const {geo, crownY} = trunkGeometry({...tree, s: small ? .8 : 1, height: big ? 1.05 : undefined}, y0, R); if (!home) trunks.addGeometry(geo); geo.dispose();
     yield 'roots';
-    for (const g of rootGeometries(tree, T.ground, R)) { trunks.addGeometry(g); g.dispose(); }
-    if (tree.branch) { const [dx, dy, r] = tree.branch, pts = [[0, dy - .25, 0], [dx * .5, dy, .1], [dx, dy + .08, .25]].map(([a, b, c]) => new THREE.Vector3(tree.x + a, y0 + b, tree.z + c)); const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 8, r * .22, 6); const col = new Float32Array(g.attributes.position.count * 3); for (let k = 0; k < col.length; k += 3) { col[k] = 1; col[k + 1] = .92; col[k + 2] = .85; } g.setAttribute('color', new THREE.BufferAttribute(col, 3)); trunks.addGeometry(g); g.dispose(); }
+    for (const g of rootGeometries(tree, T.ground, R)) { if (!home) trunks.addGeometry(g); g.dispose(); }
+    if (home) { for (const _ of craftPictures(look.T)) yield 'old bark'; for (const _ of oldTree(tree, y0, look, T.ground, group, tree.kind === 'hollow' ? 1 : 2)) yield 'old tree'; }
+    else if (tree.branch) { const [dx, dy, r] = tree.branch, pts = [[0, dy - .25, 0], [dx * .5, dy, .1], [dx, dy + .08, .25]].map(([a, b, c]) => new THREE.Vector3(tree.x + a, y0 + b, tree.z + c)); const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 8, r * .22, 6); const col = new Float32Array(g.attributes.position.count * 3); for (let k = 0; k < col.length; k += 3) { col[k] = 1; col[k + 1] = .92; col[k + 2] = .85; } g.setAttribute('color', new THREE.BufferAttribute(col, 3)); trunks.addGeometry(g); g.dispose(); }
     yield 'crown';
     const crownR = (3.0 + tree.r * 2.6) * (small ? .62 : 1), cards = crownCards(tree.x, crownY, tree.z, crownR, small ? 40 : big ? 110 : 80, R, world.sunDir, small ? [1.4, 1] : [2.1, 1.4]);
     if (tree.kind === 'alder') for (const c of cards) c.c = new THREE.Color(c.c * .8, c.c * .95, c.c * .78);
     if (tree.kind === 'willow') { willow(tree, crownY, y0, R, leaves); continue; }
-    if (tree.kind === 'hollow') hollow(tree, y0, trunks);
     leaves.push(...cards);
   }
   yield 'leaves';
@@ -189,10 +200,9 @@ export function* buildBigTile(world, look, i, j, ring) {
     for (let k = 0; k <= s.N; k += 4) {
       const p = s.samples[k]; if (!inTile(p.x, p.z)) continue;
       if (k % 32 === 0) yield 'brook';
-      const Rs = rng(tileSeed(SEED + 2, k, s.N)), tt = k / s.N, w = s.width(k) / 2, q = s.samples[Math.min(s.N, k + 1)], o = s.samples[Math.max(0, k - 1)], dx = q.x - o.x, dz = q.z - o.z, l = Math.hypot(dx, dz) || 1;
-      if (fbm(tt * 30 + s.N, 2) > .55 && T.snow(p.x, p.z) < .05) for (const side of [-1, 1]) { if (Rs() < .45) continue; const off = w + .05 + Rs() * .4, x = p.x - dz / l * off * side, z = p.z + dx / l * off * side; if (T.pathAt(x, z).d < 1.2 || T.onCrossing(x, z) || T.stillDepth(x, z) > .05) continue; const sc = .8 + Rs() * .5; foliage.add(t.reeds, {x, y: T.ground(x, z) - .05, z, ry: Rs() * TAU, sx: sc, sy: sc, sz: sc, cell: ATLAS.reeds, up: true}); }
-      if (k % 8 === 0 && fbm(tt * 22, 7 + s.N) > .5) { const side = Rs() < .5 ? -1 : 1, off = w + (Rs() - .3) * .6, x = p.x - dz / l * off * side, z = p.z + dx / l * off * side; if (T.pathAt(x, z).d > 1 && !T.onCrossing(x, z)) { const sc = .22 + Rs() * .4; rocks.add(sc > .45 ? t.boulder : t.rock, {x, y: T.ground(x, z) + .02, z, ry: Rs() * TAU, sx: sc, sy: sc, sz: sc}); } }
-      { const off = (Rs() * 2 - 1) * w * .9, x = p.x - dz / l * off, z = p.z + dx / l * off, v = .7 + Rs() * .5, sc = .05 + Rs() * .08; rocks.add(t.pebble, {x, y: T.ground(x, z) + .02, z, ry: Rs() * TAU, sx: sc, sy: sc, sz: sc, c: tone.setRGB(v, v * .95, v * .85)}); }
+      const bank = bankAt(T, s, k); for (const r of bank.reeds) foliage.add(t.reeds, {x: r.x, y: T.ground(r.x, r.z) - .05, z: r.z, ry: r.ry, sx: r.sc, sy: r.sc, sz: r.sc, cell: ATLAS.reeds, up: true});
+      if (bank.stone) { const {x, z, ry, sc} = bank.stone; rocks.add(sc > .45 ? t.boulder : t.rock, {x, y: T.ground(x, z) + .02, z, ry, sx: sc, sy: sc, sz: sc}); }
+      { const {x, z, v, sc, ry} = bank.pebble; rocks.add(t.pebble, {x, y: T.ground(x, z) + .02, z, ry, sx: sc, sy: sc, sz: sc, c: tone.setRGB(v, v * .95, v * .85)}); }
     }
   }
   yield 'shore';
@@ -248,7 +258,7 @@ export function* buildBigTile(world, look, i, j, ring) {
   { const g = waterGeometry(); if (g) group.add(waterMesh(g, look, world.fog)); }
   return group;
 
-  /* ---------- the willow and the owl's hollow tree ---------- */
+  /* ---------- the willow ---------- */
   // A willow: a low dome of pale leaves and curtains of them hanging almost to the ground
   // (none on the side of its perch branch, so the bird on it stays in view).
   function willow(tree, crownY, y0, R, leafList) {
@@ -261,16 +271,6 @@ export function* buildBigTile(world, look, i, j, ring) {
       for (let i = 0, m = Math.round(len / .55); i < m; i++) { const t = i / (m - 1), bow = rr + Math.sin(t * 2.2) * .35;   // a strand: small cards one below the other
         leafList.push({x: tree.x + Math.cos(a + sway * t * .2) * bow, y: top + .25 - t * len, z: tree.z + Math.sin(a + sway * t * .2) * bow, rx: (R() - .5) * .35, ry: -a + Math.PI / 2 + (R() - .5) * .7, rz: (R() - .5) * .35, s: (1.25 - t * .45) * (.9 + R() * .3), c: pale(l * (1 - t * .12), .95 + R() * .1)}); }
     }
-  }
-  // The hollow: a dark opening with a rim of bark, facing south where the path comes from.
-  function hollow(tree, y0, trunkBuf) {
-    const r = tree.r * 1.04, y = y0 + 3.0, paint = (g, cr, cg, cb) => { const c = new Float32Array(g.attributes.position.count * 3); for (let k = 0; k < c.length; k += 3) { c[k] = cr; c[k + 1] = cg; c[k + 2] = cb; } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); trunkBuf.addGeometry(g); g.dispose(); };
-    paint(new THREE.SphereGeometry(1, 16, 10).scale(.42, .56, .16).translate(tree.x + .1, y, tree.z + r - .02), .05, .035, .03);
-    paint(new THREE.TorusGeometry(.5, .12, 8, 20).scale(.92, 1.2, .8).translate(tree.x + .1, y, tree.z + r + .02), .8, .68, .58);
-    // a rope ladder hangs out of it: this is where Fuchs climbs in (visits.js)
-    const foot = y0 + .3, top = y - .45, z = h => tree.z + r + .1 + .3 * clamp(1 - (h - foot) / 1.3, 0, 1) ** 2, px = s => tree.x + .1 + s * .24;
-    for (const s of [-1, 1]) paint(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([0, .25, .5, .75, 1].map(u => { const h = lerp(foot, top, u); return new THREE.Vector3(px(s) + Math.sin(u * 7 + s) * .012, h, z(h)); })), 14, .022, 6), 1.5, 1.35, 1.05);
-    for (let k = 0; k < 6; k++) { const h = lerp(foot + .12, top - .1, k / 5); paint(new THREE.CylinderGeometry(.034, .034, .62, 8).rotateZ(Math.PI / 2 + (k % 2 ? .04 : -.03)).translate(tree.x + .1, h, z(h) + .015), 1.35, 1.1, .75); }
   }
 
   /* ---------- trees of the "stand" kinds ---------- */
