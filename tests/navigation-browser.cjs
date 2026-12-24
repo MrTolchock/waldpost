@@ -21,7 +21,7 @@ const BASE=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
   const checked=[];
   const back=async()=>{const button=page.locator('.screen:not([hidden]) .btn-back').first();assert.deepEqual(await appearance(button),reference,'same drawn arrow and frame in '+await current());checked.push(await current());await button.click();await page.waitForTimeout(250);};
   const gate=async()=>{await passGate(page);};
-  let solved=false;   // one code opens the parents' area for a while, renewed here because the suite is slow (js/core/adult.js)
+  let solved=false;   // one calculation opens the parents' area for a while, renewed here because the suite is slow (js/core/adult.js)
   const tab=id=>page.locator('.pa-rail [data-tab='+id+']').click();
   // «Fertig» leads to «Wer spielt?»; the same player goes straight back to the forest.
   const finish=async()=>{await page.getByRole('button',{name:'Fertig',exact:true}).click();await page.waitForFunction(()=>FK.current()==='players');await page.locator('[data-player=child]').click();await page.waitForFunction(()=>FK.current()==='friends');};

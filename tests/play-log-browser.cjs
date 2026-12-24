@@ -53,7 +53,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
  await page.setViewportSize({width:1080,height:810});
  assert.deepEqual(await page.locator('.pl-name').allTextContents(),['Kind 1','Kind 2','Gast'],'no way into the development copy here, and no names until they are typed on this device');
  await page.evaluate(()=>FK.adult.lock());   // Settings was open above without its question
- // The development copy opens from the parents' area only, without a second code.
+ // The development copy opens from the parents' area only, without a second calculation.
  const develop=async()=>{await page.locator('.pl-lock').click();await page.waitForFunction(()=>FK.current()==='settings');await page.locator('.pa-rail .pa-dev').click({noWaitAfter:true});};
  await page.locator('.pl-lock').click();await gate();await page.waitForFunction(()=>FK.current()==='settings');await page.locator('[data-tab=app]').click();await page.getByRole('button',{name:'Entwicklung öffnen',exact:true}).click();await page.waitForFunction(()=>[...document.querySelectorAll('.pa-status')].some(n=>/noch nicht veröffentlicht/.test(n.textContent)));assert.equal(await page.evaluate(()=>FK.current()),'settings','without a published development copy the parents\' area stays');
  await page.getByRole('button',{name:'Fertig',exact:true}).click();await page.waitForFunction(()=>FK.current()==='players');
@@ -72,7 +72,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
  const types={'.js':'text/javascript','.css':'text/css','.html':'text/html','.json':'application/json','.webp':'image/webp','.png':'image/png','.woff2':'font/woff2','.mp3':'audio/mpeg','.svg':'image/svg+xml','.webmanifest':'application/manifest+json','.glb':'model/gltf-binary'};
  await context.route(/\/dev\//,route=>{const url=new URL(route.request().url()),rel=url.pathname.replace(/^\/dev\//,'')||'index.html',file=require('node:path').join(__dirname,'..',rel);if(!fs.existsSync(file)||fs.statSync(file).isDirectory())return route.fulfill({status:404,body:''});
   let body=fs.readFileSync(file);if(rel==='js/core/channel.js')body=Buffer.concat([Buffer.from('window.WALDPOST_DEV_SITE = true;\n'),body]);return route.fulfill({status:200,contentType:types[require('node:path').extname(rel)]||'application/octet-stream',body});});
- // While the parent question still counts (renewed here, the suite is slower than its minute), switching asks no second calculation (js/core/adult.js).
+ // While the parent question still counts (renewed here, the suite is slow), switching asks no second calculation (js/core/adult.js).
  await start();await page.evaluate(()=>FK.adult.unlock());await develop();await page.waitForURL(/\/dev\//);await page.waitForFunction(()=>window.FK?.friends&&FK.current()==='friends');
  assert.deepEqual(await page.evaluate(()=>({site:FK.DEV_SITE,channel:FK.CHANNEL,development:FK.playLog.development(),recording:FK.friends.exportLog().recording.enabled})),{site:true,channel:'dev',development:true,recording:false},'opened from the start screen, the development copy asks nothing more');
  assert.equal(await active().locator('.ff-dev').isVisible(),true,'ENTWICKLUNG marks the development copy');const kidLog=await page.evaluate(()=>localStorage.getItem('farbtupf.friends.v1.log'));   // after the children's page wrote its own session end

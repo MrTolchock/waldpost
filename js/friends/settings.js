@@ -1,4 +1,4 @@
-/* The parents' area behind the code (owner, 23 Dec 2026): Neue Runde, Lernstand, Rätsel and App, for either child
+/* The parents' area behind the calculation (owner, 23 Dec 2026): Neue Runde, Lernstand, Rätsel and App, for either child
    without changing who plays. Children never get here, so this is the only place to start a round, to switch Rätsel on
    or off and to open the development copy. The screen keeps its old id «settings».
    In the development copy the rounds and the switches belong to the children's test games; only the Lernstand and the
@@ -19,7 +19,7 @@
 
   /* ---------- Neue Runde ---------- */
   function begin(status){
-    // The device goes to the child now, so the next way in asks for the code again. An adult testing in the development copy keeps the minute.
+    // The device goes to the child now, so the next way in asks the calculation again. An adult testing in the development copy keeps the minute.
     handedOver=!FK.playLog?.development?.();if(handedOver)FK.adult?.lock();
     if(P.play(child,{letters:count})===false){handedOver=false;status.textContent=FK.friends?.error||'Die Runde konnte nicht gestartet werden.';}
   }
@@ -112,13 +112,12 @@
       note('Aufgaben, Antworten und Zeiten der letzten 45 Tage, nur auf diesem Gerät. Keine Namen, nichts wird hochgeladen.')];
   }
   function app(){
-    const names=said(),code=said(),dev=said();
+    const names=said(),dev=said();
     const name=(id,label)=>{const input=h('input',{type:'text',class:'ff-player-name','data-player-name':id,maxlength:24,autocomplete:'off',autocapitalize:'words',spellcheck:'false',value:P.name(id),placeholder:label,'aria-label':'Name von '+label});
       input.addEventListener('change',()=>{names.textContent=P.setName(input.value,id)?'Gespeichert: «'+P.label(id)+'».':'Der Name konnte nicht gespeichert werden.';input.value=P.name(id);drawBar();});return row(id==='child2'?'Name des Kindergartenkindes':'Name des Schulkindes',input);};
     const forest=FK.settings.get('ambience')??FK.friends?.audioSettings().ambience??true;
     return [h('h2',{text:'App'}),h('h3',{text:'Klänge'}),toggle('Waldgeräusche',forest,input=>{FK.settings.set('ambience',input.checked);FK.emit('friends-audio');}),toggle('Spielklänge',FK.settings.get('sound')!==false,input=>FK.settings.set('sound',input.checked)),
-      h('h3',{text:'Kinder und Code'}),name('child','Kind 1'),P.kindergarten?name('child2','Kind 2'):null,names,note('Die Namen bleiben nur auf diesem Gerät.'),
-      row('Code für Eltern',btn('Ändern',()=>FK.ui.newCode(()=>{code.textContent='Der neue Code gilt ab jetzt.';}))),code,
+      h('h3',{text:'Kinder'}),name('child','Kind 1'),P.kindergarten?name('child2','Kind 2'):null,names,note('Die Namen bleiben nur auf diesem Gerät.'),
       h('h3',{text:'Version'}),FK.versions.show(),
       row(FK.DEV_SITE?'Hier läuft die Entwicklung':'Entwicklung mit Testspiel und Rätsel-Prüfung',btn(FK.DEV_SITE?'Zur Kinderversion':'Entwicklung öffnen',async()=>{dev.textContent=await FK.playLog.setDevelopment(!FK.DEV_SITE)||'';})),dev,
       FK.DEV_SITE&&P.young()?row('Testspiel des Kindergartenkindes',btn('Neu starten',async()=>{if(await FK.ui.confirm('Das Testspiel des Kindergartenkindes neu beginnen?','Neu starten','Behalten',{danger:true})){FK.friends?.flushLog?.();P.resetYoungTest();location.reload();}})):null,
@@ -159,7 +158,7 @@
     },
     leave(){if(!handedOver)FK.adult?.unlock();}
   });
-  // The minute without the code starts when the adult leaves this area, also when a button here reloads the page or opens
+  // The minute without a calculation starts when the adult leaves this area, also when a button here reloads the page or opens
   // the other copy (js/core/adult.js).
   window.addEventListener('pagehide',()=>{if(FK.current?.()==='settings'&&!handedOver)FK.adult?.unlock();});
 })();

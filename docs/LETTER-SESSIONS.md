@@ -14,7 +14,7 @@ The child loop is:
 4. If letters remain, walk a long distance (28–34 m, usually ahead in view; a routed approach 26–38 m where the way bends) to the waiting courier for the next invitation and walk to its friend.
 5. After the final puzzle, the guide points to the den. No more letters or puzzles are available. Walk home; Fuchs lies down to sleep and the game ends.
 
-The sleeping end screen offers **Wer spielt?** for the other child and, behind the code, **Neue Runde**. Escape, back navigation, refresh and offline reopening cannot grant another letter or restart the game. A parent must start the next journey. Every launch begins inside the den; reopening an unfinished journey retains its existing invitation and remaining allowance.
+The sleeping end screen offers **Wer spielt?** for the other child and, behind the calculation, **Neue Runde**. Escape, back navigation, refresh and offline reopening cannot grant another letter or restart the game. A parent must start the next journey. Every launch begins inside the den; reopening an unfinished journey retains its existing invitation and remaining allowance.
 
 **Rätsel-Prüfung** in Settings opens the adult catalogue/review workbench; **Rätsel-Galerie** next to it shows only signed-off puzzles, filtered by friend, and plays a round of five tasks that changes no game state or letter. It lists all 16 Rätsel and 627 Aufgaben, and supports real previews and individual sign-off. These previews do not spend letters or alter the child's journey. There is no Waldspiele shortcut in the child toolbar or den. The painting table and picture pile stay in the den background. Drawing/saved-picture icons and routes are removed; older local drawing data is retained.
 

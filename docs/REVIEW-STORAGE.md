@@ -8,7 +8,7 @@ The repository is public, so review statuses and optional notes are public. Only
 
 ## Connect once to edit
 
-1. Open the [parents' area](CHANNELS.md#the-parents-area) with the code. Open **Rätsel → Rätsel-Prüfung → Prüfung auf GitHub → GitHub zum Speichern verbinden** on the all-puzzle overview. The gallery asks no second code.
+1. Open the [parents' area](CHANNELS.md#the-parents-area). Open **Rätsel → Rätsel-Prüfung → Prüfung auf GitHub → GitHub zum Speichern verbinden** on the all-puzzle overview. The gallery asks no second calculation.
 2. Use the link to create a **fine-grained GitHub personal access token**. Select only **MrTolchock/waldpost** and grant repository **Contents: Read and write**. Choose an expiry that suits your reviewing session.
 3. Paste the token into **GitHub-Zugriffstoken** in the app and press **Mit GitHub verbinden**. Do not put the token in chat, repository files, notes or exports. The app checks the owner's GitHub account.
 4. Solve review tasks to approve them. Use × to flag an iteration with an optional comment, or save a general comment to reopen the whole puzzle. The queue ends automatically. All current approvals must be confirmed on GitHub for release. Changes save locally first and sync to GitHub in batches. **Auf GitHub gespeichert** confirms shared storage. **Nur lokal gesichert** or a pending count indicates an upload is due.
