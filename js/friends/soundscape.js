@@ -39,7 +39,7 @@ export const SPECIES = {
   goldcrest: {phrases: [1, 3], gap: [4, 7], rest: 18},
   jay: {phrases: [1, 1], gap: [0, 0], rest: 140, far: true},
   owl: {phrases: [1, 1], gap: [0, 0], rest: 65, far: true},
-  frog: {phrases: [1, 3], gap: [3, 7], rest: 22},
+  frog: {phrases: [1, 3], gap: [5, 9], rest: 22},
   cricket: {phrases: [1, 2], gap: [5, 9], rest: 24},
   bee: {phrases: [1, 1], gap: [0, 0], rest: 70},
 };

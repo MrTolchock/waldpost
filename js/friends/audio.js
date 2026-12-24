@@ -1,7 +1,9 @@
 /* Offline woodland sound. Local field recordings of birds, foliage and running water join
-   weather, terrain footsteps and discovery sounds made with Web Audio. soundscape.js
+   weather, footsteps and discovery sounds: recordings too (recordings.js), and a few made with Web Audio, which
+   also stand in until the files have loaded. soundscape.js
    schedules each source. Recording credits and licences are in assets/audio/credits.html. */
 import {createDirector} from './soundscape.js';
+import {createRecordings} from './recordings.js';
 
 const r = (a, b) => a + (b - a) * Math.random(), pick = list => list[Math.floor(Math.random() * list.length)];
 
@@ -124,6 +126,12 @@ async function readRecording(ctx, name) {
 let dryLeaves = null;
 export const loadDryLeaves = ctx => readRecording(ctx, 'dry-leaves').then(b => { dryLeaves = b; }).catch(() => { /* the made-up rustle stands in */ });
 
+/* A recorded sound in place of a made-up one. The context's own set of recordings is found through the context, so
+   the many places that call details[…](ctx, …) and footstep(ctx, …) need not pass it along. */
+const recordingsOf = new WeakMap();
+export function loadRecordings(ctx) { const set = createRecordings(ctx, readRecording); recordingsOf.set(ctx, set); return set.ready; }
+const recorded = (ctx, name, out, t, options) => recordingsOf.get(ctx)?.play(name, out, t, options) || 0;
+
 // Every file holds two phrases in equal-length slots. Each species alternates them
 // without repeating the same recording on consecutive calls.
 export function createBirdPlayer(ctx) {
@@ -136,7 +144,7 @@ export function createBirdPlayer(ctx) {
   }));
   function play(kind, out, t, noise) {
     const song = songs.get(kind);
-    if (!song) return voices[kind](ctx, out, t, noise);
+    if (!song) return recorded(ctx, kind, out, t) || voices[kind](ctx, out, t, noise);
     const source = ctx.createBufferSource(), gain = ctx.createGain();
     source.buffer = song.buffer;
     const length = song.buffer.duration / 2;
@@ -152,9 +160,11 @@ export function createBirdPlayer(ctx) {
   return {play, ready, get count() { return songs.size; }};
 }
 
-/* One footstep on a kind of ground. */
+/* One footstep on a kind of ground. The meadow shares the grass, the beaver's dam the forest floor with its twigs. */
+const STEP_SOUND = {meadow: 'grass', sticks: 'needles'};
 export function footstep(ctx, out, noise, ground, t, level = 1, foliage) {
   const v = level * r(.75, 1.1), w = r(.88, 1.12);
+  if (recorded(ctx, 'step-' + (STEP_SOUND[ground] || ground), out, t, {level: v, low: .92, high: 1.08})) return;
   const thump = (f, gain, dur = .05) => tone(ctx, out, {t, dur, f, f1: f * .6, gain: gain * v, attack: .004});
   // The lift of the paw brushes real foliage after the weight has landed.
   if (foliage && ['needles', 'grass', 'meadow', 'sticks'].includes(ground)) {
@@ -176,7 +186,7 @@ export function footstep(ctx, out, noise, ground, t, level = 1, foliage) {
   else if (ground === 'needles') { hiss(ctx, out, noise, {t, dur: .085, gain: .2 * v, f: 1400 * w, q: .7, attack: .008}); thump(185, .02); }
   else { hiss(ctx, out, noise, {t, dur: .075, gain: .2 * v, f: 2400 * w, q: .8, attack: .006}); thump(195, .016); }   // grass
 }
-export const details = {
+const madeUp = {
   // a hollow knock somewhere in the old wood (a branch, a woodpecker's single blow)
   hollow(ctx, out, noise, t, level = 1) { for (let k = Math.floor(r(1, 4)); k > 0; k--) { const f = r(220, 320); tone(ctx, out, {t, dur: .09, f, f1: f * .85, gain: .07 * level, attack: .002, harm: .5}); hiss(ctx, out, noise, {t, dur: .02, gain: .05 * level, f: 1600, q: 1.5}); t += r(.28, .5); } },
   // wind high on the peak: one gust that swells and dies away (there is no steady wind)
@@ -200,7 +210,7 @@ export const details = {
   // paws landing on an old stone with moss on it
   pawstone(ctx, out, noise, t, level = 1) { const w = r(.85, 1.15); hiss(ctx, out, noise, {t, dur: .05, gain: .16 * level, type: 'lowpass', f: 1100 * w, attack: .003}); hiss(ctx, out, noise, {t: t + .035, dur: .03, gain: .07 * level, f: 2300 * w, q: 1.6, attack: .002}); tone(ctx, out, {t, dur: .045, f: 230 * w, f1: 140, gain: .03 * level, attack: .003}); },
   // dry beech leaves, a recording: eight short pieces of a second each, the last two for a whole heap that flies up
-  dryleaves(ctx, out, noise, t, level = 1) { if (!dryLeaves) return void details.rustle(ctx, out, noise, t, level * .5); const s = ctx.createBufferSource(), g = ctx.createGain(), many = level > 1.2, k = many ? 6 + (Math.random() < .5 ? 0 : 1) : Math.floor(Math.random() * 6); s.buffer = dryLeaves; s.playbackRate.value = r(.9, 1.08); g.gain.value = (many ? .34 : .4) * level; s.connect(g); g.connect(out); s.onended = done(s, g); s.start(t, k, .97); },
+  dryleaves(ctx, out, noise, t, level = 1) { if (!dryLeaves) return void madeUp.rustle(ctx, out, noise, t, level * .5); const s = ctx.createBufferSource(), g = ctx.createGain(), many = level > 1.2, k = many ? 6 + (Math.random() < .5 ? 0 : 1) : Math.floor(Math.random() * 6); s.buffer = dryLeaves; s.playbackRate.value = r(.9, 1.08); g.gain.value = (many ? .34 : .4) * level; s.connect(g); g.connect(out); s.onended = done(s, g); s.start(t, k, .97); },
   crackle(ctx, out, noise, t, level = 1) { for (let k = 0; k < 14; k++) hiss(ctx, out, noise, {t: t + Math.random() * 2.6, dur: r(.006, .02), gain: r(.04, .12) * level, f: r(1500, 5200), q: r(.8, 2.5), attack: .001}); },
   // a little call down the well that comes back three times, each softer and duller
   echo(ctx, out, noise, t, level = 1) { const call = (at, g, bright) => { tone(ctx, out, {t: at, dur: .2, f: 620 * bright, f1: 760 * bright, gain: g, attack: .02, harm: .3}); tone(ctx, out, {t: at + .22, dur: .28, f: 760 * bright, f1: 560 * bright, gain: g, attack: .02, harm: .3}); };
@@ -223,7 +233,7 @@ export const details = {
     hiss(ctx, out, noise, {t: t + 2.2, dur: .12, gain: .07 * level, type: 'lowpass', f: 1600, f1: 700, attack: .006}); },
   // the round door: the latch, a short creak and the door falling to
   door(ctx, out, noise, t, level = 1) { tone(ctx, out, {t, dur: .05, f: 900, f1: 760, gain: .028 * level, attack: .002, harm: .5}); hiss(ctx, out, noise, {t, dur: .02, gain: .04 * level, f: 2800, q: 1.5, attack: .001});
-    details.creak(ctx, out, noise, t + .12, .6 * level);
+    madeUp.creak(ctx, out, noise, t + .12, .6 * level);
     tone(ctx, out, {t: t + .95, dur: .16, f: 120, f1: 85, gain: .06 * level, attack: .003, harm: .4}); hiss(ctx, out, noise, {t: t + .95, dur: .06, gain: .045 * level, type: 'lowpass', f: 1100}); },
   // Fuchs bites the apple: a crisp crunch, then a little chewing
   crunch(ctx, out, noise, t, level = 1) { for (let k = 0; k < 9; k++) hiss(ctx, out, noise, {t: t + k * r(.012, .022), dur: r(.012, .03), gain: r(.09, .19) * level * (1 - k / 12), f: r(2200, 4800), q: r(1.2, 3), attack: .001});
@@ -248,6 +258,18 @@ export const details = {
   bubble(ctx, out, noise, t, level) { const f = r(480, 1500), dur = r(.035, .09); tone(ctx, out, {t, dur, f, f1: f * r(1.4, 2.1), gain: r(.008, .026) * level, attack: .006}); },
   plop(ctx, out, noise, t, level) { const f = r(260, 420); tone(ctx, out, {t, dur: .09, f, f1: f * 2.2, gain: .05 * level, attack: .006}); hiss(ctx, out, noise, {t: t + .02, dur: .08, gain: .02 * level, type: 'lowpass', f: 1200, f1: 500}); },
 };
+/* What the game plays: the recording where there is one, otherwise the made-up sound. Some are put together here. */
+const composed = {
+  // the drop, and the rock giving it back twice
+  drip(ctx, out, t, level) { const pitch = r(.85, 1.12); let end = 0; for (let k = 0; k < 3; k++) end = recorded(ctx, 'drip', out, t + k * .23, {level: level * .38 ** k, low: pitch, high: pitch}); return end; },
+  knock(ctx, out, t, level) { return recorded(ctx, 'knock', out, t, {level}) && recorded(ctx, 'knock', out, t + .24, {level: level * .8}); },
+  hollow(ctx, out, t, level) { let end = 0; for (let k = Math.floor(r(1, 4)); k > 0; k--) { end = recorded(ctx, 'hollow', out, t, {level: level * r(.6, 1)}); t += r(.28, .5); } return end; },
+  // timed to the den-letter animation in css/friends.css: it slides through, the flap claps shut, the letter lands
+  letterbox(ctx, out, t, level) { return recorded(ctx, 'paper', out, t + .85, {level: level * .45}) && recorded(ctx, 'flap', out, t + 1.72, {level}) && recorded(ctx, 'land', out, t + 2.2, {level: level * .5}); },
+};
+export const details = Object.fromEntries(Object.entries(madeUp).map(([name, play]) => [name, (ctx, out, noise, t, level = 1) => {
+  if (!(composed[name] ? composed[name](ctx, out, t, level) : recorded(ctx, name, out, t, {level}))) play(ctx, out, noise, t, level);
+}]));
 /* ---------- the game's sound ---------- */
 /* Outside sounds go through `room`: open in the forest, and in the den the wood is heard through the round
    window and the walls. Sounds inside the den (Fuchs' paws, the letter flap, the door, the apple, the bath, his
@@ -276,15 +298,15 @@ export function createAudio(settings, environment = () => null) {
     for (const b of brook.bands) chain(water, b.node, b.g, brook.synthetic);
     brook.synthetic.connect(brook.out);
     if (brook.pan) chain(brook.out, brook.pan, room); else brook.out.connect(room);
-    const falls = {out: level(), pan: ctx.createStereoPanner?.()}; chain(loop(white, .71), filter('lowpass', 2600, .3), falls.out); chain(loop(brown, 1.31), filter('lowpass', 520, .3), level(1.6), falls.out); if (falls.pan) chain(falls.out, falls.pan, room); else falls.out.connect(room);
+    const falls = {synthetic: level(1), out: level(), pan: ctx.createStereoPanner?.()}; chain(loop(white, .71), filter('lowpass', 2600, .3), falls.synthetic, falls.out); chain(loop(brown, 1.31), filter('lowpass', 520, .3), level(1.6), falls.synthetic); if (falls.pan) chain(falls.out, falls.pan, room); else falls.out.connect(room);
     // A soft wash covers the time before the rain-on-leaves recording has decoded.
     const rain = {synthetic: level(1), out: level()};
     chain(loop(white, .83), filter('highpass', 320), filter('lowpass', 3500), rain.synthetic, rain.out, room);
     // Gradually bring in the recorded texture while keeping a little of the
     // procedural motion. The place and weather still control both together.
-    loadDryLeaves(ctx);
+    loadDryLeaves(ctx); loadRecordings(ctx);
     const owner = ctx;
-    for (const [name, bed, volume] of [['leaves', leaves, 1.05], ['brook', brook, .8], ['rain', rain, 1.1]]) {
+    for (const [name, bed, volume] of [['leaves', leaves, 1.05], ['brook', brook, .8], ['rain', rain, 1.1], ['waterfall', falls, 2.2]]) {
       readRecording(ctx, name).then(buffer => {
         if (ctx !== owner || owner.state === 'closed') return;
         if (name === 'leaves') foliage = buffer;
