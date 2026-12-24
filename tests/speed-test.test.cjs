@@ -19,3 +19,8 @@ test('an iPad is recognised behind its desktop name, and low-power mode is named
   assert.ok(T.capped([30, 30, 29].map(fps => ({fps})))); assert.ok(!T.capped([30, 30, 58].map(fps => ({fps}))));
   assert.match(T.report([{name: 'Teich', fps: 30, longest: 40, work: 5}], {version: '1', device: 'x', window: 'y', scale: 1.5}), /30 fps {2}Teich/);
 });
+test('the comparison of pictures has one line for each way, with the usual and the lowest number', () => {
+  const C = vm.runInNewContext(code + ';({compareText,WAYS})', {window: {FK: {h() {}}}, P, christmasTime: () => false, fpsLevel() {}});
+  const text = C.compareText([20, 30, 40].map((v, i) => ({name: 'Ort' + i, fps: C.WAYS.map((w, k) => v + k)})), {version: '1', device: 'x', window: 'y'});
+  assert.equal(text.split('\n').length, 3 + C.WAYS.length); assert.match(text, /wie heute, Schärfe 1\.5: meist 30, am wenigsten 20 fps/);
+});
