@@ -5,11 +5,14 @@
    worked out once here: down the body, back from the nose, along the tail. The face (faces.js) is painted on it too.
    The number of layers follows the distance and how well the device keeps up. */
 import {THREE} from '../scene/materials.js';
+import {cornerLight} from './world/textures.js';
 
 /** Longest hair in model units (a friend is about one unit tall): most wear a short coat, the fluffy ones a long one with
     loose hairs in the outline. */
 const SHORT = .085, LONG = .14, FLUFFY = new Set(['squirrel', 'badger', 'mailman', 'ibex', 'owl', 'bird', 'kingfisher']);
 const MOST = 11, LOCKS = 7000;
+/** The friends in assets/characters/coats.bin, in this order. */
+export const ORDER = ['fox', 'squirrel', 'badger', 'mailman', 'ibex', 'owl', 'bird', 'kingfisher', 'beaver', 'mouse', 'hedgehog', 'deer'];
 
 const VERTEX = `
 attribute vec4 comb;uniform float coCloak,coLayers,coUnit,coHat,coGrown,coLongest,coFluffy;varying float vCoH,vCoLen;varying vec3 vCoP,vCoN;`;
@@ -96,17 +99,26 @@ function looseHairs(id, mesh, face, shared, uniforms) {
       .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal=normalize(vNormal);')   // lit like the coat it stands in, on both sides
       .replace('#include <opaque_fragment>', `if(fcIn>.5)discard;float coRim=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),2.2)*(.2+.8*smoothstep(-.75,.1,dot(normal,(viewMatrix*vec4(0.,1.,0.,0.)).xyz)));
         outgoingLight+=diffuseColor.rgb*(.07+coRim*(vec3(1.,.9,.78)*.6+vec3(1.,.8,.52)*(max(0.,dot(normal,plSun))+max(0.,-plSun.z)*.6)))+vec3(1.,.58,.28)*coRim*coRim*plDusk*.3;\n#include <opaque_fragment>`);
-    face.fur(sh);
+    face.fur(sh); cornerLight(sh);
   };
   lm.customProgramCacheKey = () => 'plush-locks';
   const locks = new THREE.SkinnedMesh(locksGeometry(id, shared, uniforms.coUnit.value), lm); locks.name = 'coat'; locks.bind(mesh.skeleton, mesh.bindMatrix); locks.frustumCulled = false; locks.castShadow = locks.receiveShadow = false;
   locks.position.copy(mesh.position); locks.quaternion.copy(mesh.quaternion); locks.scale.copy(mesh.scale); mesh.parent.add(locks); return locks;
 }
 
+/* The layers need far fewer triangles than the skin under them: which corners do is worked out beforehand (tools/characters/
+   coats.mjs → assets/characters/coats.bin). Without that file, or after a model has changed, every triangle is drawn. */
+let fewer = {};
+export const coatsReady = fetch(new URL('../../assets/characters/coats.bin', import.meta.url)).then(r => r.ok ? r.arrayBuffer() : null).then(b => {
+  if (!b) return; const list = new Uint16Array(b), ids = ORDER; let at = ids.length * 3;
+  ids.forEach((id, i) => { const [points, corners, count] = list.subarray(i * 3, i * 3 + 3); fewer[id] = {points, corners, index: list.slice(at, at + count)}; at += count; });
+}).catch(() => {});
+function layerIndex(id, shared) { const f = fewer[id], n = shared.attributes.position.count; return f && f.points === n && f.corners === shared.index.count % 65536 ? new THREE.BufferAttribute(f.index, 1) : shared.index; }
+
 /** The coat over `mesh` (the near fur of a friend); null where the model has no hair. */
 export function createCoat(id, mesh, face, {dusk, sun, cloak = {value: 0}}) {
   const shared = face && coatGeometry(id, mesh, face.frame, face.at); if (!shared) return null;
-  const g = new THREE.InstancedBufferGeometry(); Object.assign(g.attributes, shared.attributes); g.setIndex(shared.index); g.instanceCount = MOST - 1; g.boundingSphere = shared.boundingSphere;
+  const g = new THREE.InstancedBufferGeometry(); Object.assign(g.attributes, shared.attributes); g.setIndex(layerIndex(id, shared)); g.instanceCount = MOST - 1; g.boundingSphere = shared.boundingSphere;
   const small = id === 'bird' || id === 'kingfisher', fluffy = FLUFFY.has(id), uniforms = {coLongest: {value: fluffy ? LONG : SHORT}, coFluffy: {value: fluffy ? 1 : 0}, coLayers: {value: MOST}, coUnit: {value: face.frame(mesh.skeleton.bones.find(b => b.name === 'body')).s}, coFine: {value: small ? 420 : 150}, coSoft: {value: 1}, coHat: {value: 9}, coCloak: cloak, coGrown: {value: 1}, plDusk: dusk, plSun: sun};
   const m = new THREE.MeshLambertMaterial({name: 'coat', vertexColors: true, transparent: true});
   m.onBeforeCompile = sh => {
@@ -117,7 +129,7 @@ export function createCoat(id, mesh, face, {dusk, sun, cloak = {value: 0}}) {
         float coRim=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),2.2)*(.2+.8*smoothstep(-.75,.1,dot(normal,(viewMatrix*vec4(0.,1.,0.,0.)).xyz)));
         outgoingLight=outgoingLight*coDeep+diffuseColor.rgb*(.07+coRim*vCoH*(vec3(1.,.9,.78)*.6+vec3(1.,.8,.52)*(max(0.,dot(normal,plSun))+max(0.,-plSun.z)*.6)))+vec3(1.,.58,.28)*coRim*coRim*plDusk*.3;
         diffuseColor.a=coA;\n#include <opaque_fragment>`);
-    face.fur(sh);
+    face.fur(sh); cornerLight(sh);
   };
   m.customProgramCacheKey = () => 'plush-coat';
   const coat = new THREE.SkinnedMesh(g, m); coat.name = 'coat'; coat.bind(mesh.skeleton, mesh.bindMatrix); coat.frustumCulled = false; coat.castShadow = coat.receiveShadow = false;

@@ -134,6 +134,13 @@ const leafFragment = shader => { const from = shader.indexOf('#include <normal_f
 #endif
   reflectedLight.directDiffuse = diffuseColor.rgb * (leafSun * sunny + leafSky);
 ` + shader.slice(to); };
+/** Lights a material that casts no light of its own per corner instead of per pixel; for skins with many small triangles that
+    take no shadow (fur.js). The normal of the pixel is still there for whoever needs it. */
+export function cornerLight(sh) {
+  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 cornerLit;\n#include <lights_pars_begin>').replace('#include <fog_vertex>', LEAF_LIGHT.replace('FF_SHADE', 'vec3(1.)').replace('{ vec3 n =', '{ vec3 leafSun, leafSky; vec3 n =').replace(/ }$/, ' cornerLit = leafSun + leafSky; }'));
+  const f = sh.fragmentShader, from = f.indexOf('#include <lights_lambert_fragment>'), to = f.indexOf('#include <aomap_fragment>');
+  if (from > 0 && to > from) sh.fragmentShader = (f.slice(0, from) + 'reflectedLight.directDiffuse = diffuseColor.rgb * cornerLit;\n' + f.slice(to)).replace('#include <common>', '#include <common>\nvarying vec3 cornerLit;');
+}
 export function patch(material, {foliage = false, near = false, rock = null, dapple = null}, key) {
   material.onBeforeCompile = sh => {
     sh.uniforms.ffShadowReach = shadowReach;
