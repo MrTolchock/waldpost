@@ -12,36 +12,33 @@
      mushrooms at its foot, a fallen branch and oak leaves on the dug earth.
    `f` runs forward out of the bank (where the entrances face), `s` across it. */
 import {THREE} from '../../../scene/materials.js';
-import {TAU, lerp, fbm} from '../noise.js';
+import {TAU, lerp, clamp, sstep, fbm} from '../noise.js';
 import {Buffer, templates} from '../tiles.js';
 import {ATLAS} from './atlas.js';
+import {craft, craftPictures, lumpy, BARK, STICK, WOOD, EARTH, MOSS, HAY} from './craft.js';
 
-const SOIL = '#a5703f', SOIL_DARK = '#5c3b22', STRAW = ['#e3c477', '#d2ad5c', '#c99c4c', '#ecd590'];
+const SOIL = '#b98a5c', SOIL_DARK = '#55392a', STRAW = ['#e6cd94', '#d2b578', '#c3a56c', '#f0dcac'];
 
 export function settSteps(site, look, world, group, R) {
-  const T = world.terrain, L = world.layout, M = look.M, steps = [], tpl = templates();
+  const T = world.terrain, L = world.layout, M = look.M, steps = [() => craftPictures(look.T)], tpl = templates();
   const [cx, cz, yaw] = L.SETT, FX = Math.sin(yaw), FZ = Math.cos(yaw), SX = FZ, SZ = -FX;
   const at = (f, s) => [cx + FX * f + SX * s, cz + FZ * f + SZ * s], gy = (x, z) => T.ground(x, z), probe = {};
   const Q = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), V = new THREE.Vector3(), C = new THREE.Color(), C2 = new THREE.Color();
-  const paint = (g, c) => { const k = new Float32Array(g.attributes.position.count * 3); for (let i = 0; i < k.length; i += 3) { k[i] = c.r; k[i + 1] = c.g; k[i + 2] = c.b; } g.setAttribute('color', new THREE.BufferAttribute(k, 3)); return g; };
-  const add = (buf, g, c) => { buf.addGeometry(paint(g, c)); g.dispose(); };
+  const W = craft(), ROOTS = '#8d6e56', col = h => new THREE.Color(h);
+  /** Earth, darker where it is freshly dug. */
+  const dirt = (g, k = 1, o = {}) => W.skin(g, EARTH, (x, y, z) => C.set(SOIL).multiplyScalar(k * (.76 + .5 * fbm(x * 1.7, z * 1.7 + y))), o);
   const mesh = (buf, material, name, cast = true) => { const g = buf.geometry(); if (!g) return null; const m = new THREE.Mesh(g, material); m.name = name; m.castShadow = cast && M.shadows; m.receiveShadow = M.shadows; group.add(m); return m; };
-  const earth = new Buffer(), stones = new Buffer(), roots = new Buffer(), straw = new Buffer(), flora = new Buffer();
+  const stones = new Buffer(), flora = new Buffer();
   const [tx, tz, ts] = L.TREES.find(t => t[3]?.kind === 'oak' && Math.hypot(t[0] - cx, t[1] - cz) < 5), tr = .55 + .25 * (ts - 1);   // the old oak above the sett
-  // uv for the grain texture on upright earth (as the ground's: half a texture per metre)
-  const grainUv = g => { const p = g.attributes.position, uv = new Float32Array(p.count * 2); for (let i = 0; i < p.count; i++) { uv[i * 2] = (p.getX(i) + p.getZ(i)) * .5; uv[i * 2 + 1] = p.getY(i) * .5; } g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); return g; };
-  /** A tube along points, tapering from r0 to r1, half sunk into what it lies on. */
-  const tube = (buf, pts, r0, r1, colour, sides = 6) => {
-    const curve = new THREE.CatmullRomCurve3(pts), seg = Math.max(4, pts.length * 3), g = new THREE.TubeGeometry(curve, seg, 1, sides, false), p = g.attributes.position;
-    for (let i = 0; i <= seg; i++) { const o = curve.getPointAt(i / seg), r = lerp(r0, r1, i / seg); for (let j = 0; j <= sides; j++) { const n = i * (sides + 1) + j; p.setXYZ(n, o.x + (p.getX(n) - o.x) * r, o.y + (p.getY(n) - o.y) * r, o.z + (p.getZ(n) - o.z) * r); } }
-    g.computeVertexNormals(); add(buf, g, colour);
-  };
+  const limb = (pts, r0, r1, layer, colour, o) => W.limb(pts, r0, r1, layer, colour, o);
   const facing = (f, s) => Math.atan2(FX * f + SX * s, FZ * f + SZ * s);
   /** A low, lumpy heap (thrown-out soil, a pile of hay): the top of a noisy ball, sunk a little into the ground. */
-  const heap = (buf, x, z, rx, ry, rz, turn, colour, seed) => { const g = new THREE.IcosahedronGeometry(1, 3), p = g.attributes.position, y0 = gy(x, z);
-    for (let i = 0; i < p.count; i++) { let u = p.getX(i), v = p.getY(i), w = p.getZ(i); const k = 1 + (fbm(u * 1.7 + seed, w * 1.7 + v + seed) - .5) * .5; v = Math.max(v, -.15); u *= k; w *= k; v *= k;
+  const heap = (layer, x, z, rx, ry, rz, turn, colour, seed) => { const g = new THREE.SphereGeometry(1, 34, 12, 0, TAU, 0, Math.PI * .56), p = g.attributes.position, y0 = gy(x, z);
+    for (let i = 0; i < p.count; i++) { let u = p.getX(i), v = p.getY(i), w = p.getZ(i); const k = 1 + (fbm(u * 1.7 + seed, w * 1.7 + v + seed) - .5) * .6 + (fbm(u * 5 + seed, w * 5 + v) - .5) * .18; v = Math.max(v, -.15); u *= k; w *= k; v *= k;
       const lx = u * rx, lz = w * rz, px = x + lx * Math.cos(turn) + lz * Math.sin(turn), pz = z - lx * Math.sin(turn) + lz * Math.cos(turn); p.setXYZ(i, px, Math.max(gy(px, pz) - .04, y0 + v * ry - .05), pz); }
-    g.computeVertexNormals(); add(buf, grainUv(g), colour); };
+    g.computeVertexNormals(); W.skin(g, layer, (a, b, c) => C2.copy(colour).multiplyScalar(.78 + .44 * fbm(a * 3, c * 3)), {ao: (a, b, c) => .55 + .45 * sstep(0, .2, b - gy(a, c))}); };
+  /** A clod: lumpy, half in the ground. */
+  const clod = (x, z, q, k = 1) => dirt(lumpy(new THREE.SphereGeometry(1, 11, 8), .28, 2.3, x * 3).scale(q * 1.35, q * .8, q).rotateY(R() * 3).translate(x, gy(x, z) + q * .22, z), k, {ao: .92});
 
   /* ---------- the ways in ---------- */
   // the outline of a badger's hole, seen from the front: flat floor, upright sides, a round top (counter-clockwise)
@@ -65,19 +62,19 @@ export function settSteps(site, look, world, group, R) {
     { const pos = [...P(0, h * .45, .03)], idx = []; for (const [px, py] of ring) pos.push(...P(px * .985, py * .985 + .005, .03)); for (let i = 0; i < N; i++) idx.push(0, 1 + i, 1 + (i + 1) % N);
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeBoundingSphere(); masks.push(g); }
     // the lip: a thick, lumpy arch of dug earth round the top and sides, running back into the bank
-    { const pos = [], col = [], idx = [], arch = [ring[3], ...ring.slice(4), ring[0]], A = arch.length, cxy = [0, h * .4], RINGS = 4, soil = new THREE.Color(SOIL), deep = new THREE.Color(SOIL_DARK), moss = new THREE.Color('#5d7f34');
-      for (let k = 0; k <= RINGS; k++) { const q = k / RINGS, u = lerp(-lip * .55, .75, q);   // from in front of the mouth into the bank
-        for (let i = 0; i < A; i++) { const [px, py] = arch[i], d = Math.hypot(px - cxy[0], py - cxy[1]) || 1, top = py / h, lump = fbm(i * .9 + k * 1.7 + f * 3, s + k) - .5;
-          const thick = k === 0 ? 0 : lip * (.55 + .7 * top) * (1 + lump * .6) * (k === 1 ? .8 : 1), sink = k > 1 ? (q - .25) * .35 * h : 0;
-          pos.push(...P(px + (px - cxy[0]) / d * thick, py + (py - cxy[1]) / d * thick - sink, u, k === 0 ? 0 : .02));
-          C.copy(soil).lerp(deep, k === 0 ? .75 : k === 1 ? .25 : 0).lerp(moss, k >= 3 ? top * .55 : 0).multiplyScalar(.9 + lump * .3); col.push(C.r, C.g, C.b); } }
-      for (let k = 0; k < RINGS; k++) for (let i = 0; i < A - 1; i++) { const a = k * A + i, b = a + 1, c = a + A, d = b + A; idx.push(a, c, b, b, c, d); }
-      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals(); earth.addGeometry(grainUv(g)); g.dispose(); }
+    { const A = 44, pos = [], idx = [], RINGS = 9, sill = h * .32, shape = u => { const q = u * 2 - 1, a = (1 - (q + 1) / 2) * (Math.PI + 1.1) - .55; return a < 0 ? [w * .5, sill + a / .55 * sill] : a > Math.PI ? [-w * .5, sill - (a - Math.PI) / .55 * sill] : [Math.cos(a) * w * .5, sill + Math.sin(a) * (h - sill)]; };
+      for (let k = 0; k <= RINGS; k++) { const q = k / RINGS, u = lerp(.14, -lip * .6, sstep(0, .35, q)) + (.75 + lip * .6) * sstep(.35, 1, q);   // out of the tunnel, over the lip and back into the bank
+        for (let i = 0; i <= A; i++) { const [px, py] = shape(i / A), d = Math.hypot(px, py - h * .4) || 1, top = clamp(py / h, 0, 1), lump = fbm(i * .32 + k * .5 + f * 3, s + k * .6) - .5, fine = fbm(i * 1.1, k * 1.3 + f) - .5;
+          const thick = lip * (.5 + .75 * top) * sstep(0, .5, q) * (1 + lump * 1.1 + fine * .4) - (k ? 0 : .01), sink = sstep(.45, 1, q) * .24 * h; pos.push(...P(px + px / d * thick, py + (py - h * .4) / d * thick - sink, u + lump * .06)); } }
+      for (let k = 0; k < RINGS; k++) for (let i = 0; i < A; i++) { const a = k * (A + 1) + i, b = a + 1, c = a + A + 1, d = c + 1; idx.push(a, b, c, b, d, c); }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); { const n = g.attributes.normal, m = Math.floor(RINGS * .6) * (A + 1) + A / 2; if (n.getY(m) < 0) { for (let i = 0; i < idx.length; i += 3) [idx[i], idx[i + 1]] = [idx[i + 1], idx[i]]; g.setIndex(idx); g.computeVertexNormals(); } }
+      const inward = (x, z) => (x - ox) * ofx + (z - oz) * ofz; W.skin(g, EARTH, (x, y, z) => C.set(SOIL).lerp(C2.set(SOIL_DARK), sstep(.02, -.14, inward(x, z)) * sstep(h * .98, h * .9, y - oy) * .8).multiplyScalar(.8 + .4 * fbm(x * 3, z * 3 + y * 2)), {ao: (x, y, z) => .5 + .5 * sstep(.0, .12, y - gy(x, z)), moss: (x, y, z, ny) => sstep(h * .85, h * 1.15, y - oy) * sstep(.05, -.25, inward(x, z)) * .8}); }
+    for (let k = 0; k < 5; k++) { const a = .15 + R() * (Math.PI - .3), q = lip * (.55 + R() * .5), px = Math.cos(a) * (w * .5 + q), py = h * .32 + Math.sin(a) * (h * .68 + q) - .03, v = .03 + R() * .035; W.skin(lumpy(new THREE.SphereGeometry(v, 9, 7).scale(1.2, .85, 1), .2, 20, k).rotateY(R() * 3).translate(...P(px, py, -lip * .42)), WOOD, C.set(['#8d877d', '#7c766c', '#9a9184'][k % 3]), {}); }   // little stones in the lip
     // the threshold: worn soil, a few clods and stones at its sides
     for (const side of [-1, 1]) { const [x, z] = [ox + rx * side * (w * .5 + lip * .9) + ofx * .12, oz + rz * side * (w * .5 + lip * .9) + ofz * .12], sc = .1 + R() * .07, v = .78 + R() * .2;
       stones.add(tpl.pebble, {x, y: gy(x, z) - sc * .25, z, ry: R() * TAU, sx: sc * 1.3, sy: sc, sz: sc, c: C.setRGB(v, v * .97, v * .9)}); }
     for (let k = 0; k < 4; k++) { const a = (R() - .5) * 2.4, d = w * (.55 + R() * .6), x = ox + ofx * d * Math.cos(a) * .7 + rx * d * Math.sin(a), z = oz + ofz * d * Math.cos(a) * .7 + rz * d * Math.sin(a), r = .05 + R() * .06;
-      add(earth, grainUv(new THREE.SphereGeometry(1, 7, 5).scale(r * 1.4, r * .7, r).rotateY(R() * 3).translate(x, gy(x, z) + r * .25, z)), C.set(SOIL).multiplyScalar(.85 + R() * .3)); }
+      clod(x, z, r, .85 + R() * .3); }
     return {ox, oz, oy, ofx, ofz, rx, rz, w, h, lip};
   }
   let main = null;
@@ -92,46 +89,53 @@ export function settSteps(site, look, world, group, R) {
 
   /* ---------- roots of the old oak ---------- */
   steps.push(() => {
-    const bark = new THREE.Color('#ffe3cc').lerp(new THREE.Color('#8fb35a'), .2), toward = Math.atan2(cz - tz, cx - tx);
+    const bark = col(ROOTS), toward = Math.atan2(cz - tz, cx - tx);
     // they climb out of the bank behind and grip it on both sides, sinking in where they end
     for (const [da, len, r0, wave] of [[-.95, 2.6, .22, .22], [-.2, 2.2, .26, -.18], [.75, 2.8, .2, .25]]) {
       const a = toward + da, pts = [];
       for (let k = 0; k <= 12; k++) { const q = k / 12, d = tr * .75 + q * len, side = Math.sin(q * Math.PI * 1.3) * wave, x = tx + Math.cos(a) * d - Math.sin(a) * side, z = tz + Math.sin(a) * d + Math.cos(a) * side, r = lerp(r0, .03, q);
         pts.push(new THREE.Vector3(x, gy(x, z) + r * .35 + .32 * (1 - Math.min(1, q * 4)) ** 2 - .06 * q, z)); }
-      tube(roots, pts, r0, .03, bark, 7); }
+      limb(pts, r0, .03, BARK, bark, {sides: 11, seg: 22, rough: .09, seed: da * 7, moss: .62, ao: (x, y, z) => .45 + .55 * sstep(-.02, .14, y - gy(x, z))}); }
+    // thinner ones lie bare on the dug face, where the rain has washed the earth away
+    for (const [s0, s1, f0, f1, q] of [[-.5, -1.35, .2, 2.15, .11], [.25, .95, .1, 2.3, .13], [-.2, -.55, .7, 2.1, .07], [.9, 1.9, -.2, 1.9, .1], [-1.2, -2.6, -.4, 1.2, .09], [.5, .35, .9, 1.95, .055]]) {
+      const pts = Array.from({length: 9}, (_, k) => { const u = k / 8, [x, z] = at(lerp(f0, f1, u), lerp(s0, s1, u * u * .4 + u * .6) + Math.sin(u * 8 + s0 * 5) * .09); return new THREE.Vector3(x, gy(x, z) + q * (.35 - .75 * u ** 3), z); });
+      limb(pts, q, q * .25, BARK, bark, {sides: 8, seg: 18, rough: .12, seed: s0 * 9, moss: .25, ao: (x, y, z) => .45 + .55 * sstep(-.03, .07, y - gy(x, z))});
+      const p = pts[4], [ex, ez] = at(lerp(f0, f1, .85), lerp(s0, s1, .55) + (s0 > 0 ? -.35 : .4)); limb([p, new THREE.Vector3((p.x + ex) / 2, gy((p.x + ex) / 2, (p.z + ez) / 2) + q * .15, (p.z + ez) / 2), new THREE.Vector3(ex, gy(ex, ez) - .03, ez)], q * .45, .008, BARK, bark, {sides: 6, seg: 8}); }
+    // and a few stones stick out of it
+    for (let k = 0; k < 11; k++) { const [x, z] = at(.9 + R() * 1.5, (R() - .5) * 3.4); T.sett(x, z, probe); if (probe.dug < .25 || Math.hypot(x - main.ox, z - main.oz) < .75) continue; const q = .035 + R() * .06; W.skin(lumpy(new THREE.SphereGeometry(q, 11, 8).scale(1.25, .8, 1), .2, 12, k).rotateY(R() * 3).translate(x, gy(x, z) + q * .15, z), WOOD, C.set(['#857d70', '#766f64', '#918878'][k % 3]).clone(), {ao: .85}); }
     // the root over the main way in: out of the bank on one side, over the lip, back into it on the other
     const {ox, oz, oy, ofx, ofz, rx, rz, w, h, lip} = main, over = [];
     for (let k = 0; k <= 8; k++) { const q = k / 8, across = lerp(-1, 1, q) * (w * .5 + lip + .45), back = .2 + .55 * (1 - Math.sin(q * Math.PI)), x = ox + rx * across - ofx * back, z = oz + rz * across - ofz * back;
       over.push(new THREE.Vector3(x, Math.max(gy(x, z) - .02, oy + (h + lip * 1.05) * Math.pow(Math.sin(q * Math.PI), .7) + .03), z)); }
-    tube(roots, over, .12, .08, bark, 7);
+    limb(over, .135, .085, BARK, bark, {sides: 11, seg: 20, rough: .1, seed: 3, moss: .5});
+    { const m = over[3], e = over[5]; for (const [p, sx, l] of [[m, -1, .34], [e, 1, .42]]) limb([p, new THREE.Vector3(p.x + rx * sx * l * .5 + ofx * .1, p.y - .08, p.z + rz * sx * l * .5 + ofz * .1), new THREE.Vector3(p.x + rx * sx * l + ofx * .13, p.y - .3, p.z + rz * sx * l + ofz * .13)], .05, .012, BARK, bark, {sides: 7, seg: 8, ends: [null, 'soft']}); }
     // fine rootlets hanging down into the mouth
-    for (const [across, len] of [[-.16, .2], [.05, .28], [.2, .16]]) { const x = ox + rx * across - ofx * .05, z = oz + rz * across - ofz * .05, y = oy + h + .02;
-      tube(roots, [new THREE.Vector3(x, y, z), new THREE.Vector3(x + rx * .02 + ofx * .03, y - len * .5, z + rz * .02 + ofz * .03), new THREE.Vector3(x - rx * .02 + ofx * .02, y - len, z - rz * .02 + ofz * .02)], .014, .004, bark, 4); }
+    for (const [across, len] of [[-.24, .15], [-.16, .24], [-.05, .13], [.05, .28], [.13, .12], [.2, .2], [.29, .12]]) { const x = ox + rx * across - ofx * .05, z = oz + rz * across - ofz * .05, y = oy + h + .02;
+      limb([new THREE.Vector3(x, y, z), new THREE.Vector3(x + rx * .02 + ofx * .03, y - len * .5, z + rz * .02 + ofz * .03), new THREE.Vector3(x - rx * .02 + ofx * .02, y - len, z - rz * .02 + ofz * .02)], .011, .003, STICK, bark, {sides: 4}); }
   });
 
   /* ---------- bedding, spoil and what lies about ---------- */
   steps.push(function* () {
     // the heap of dry grass he airs in the sun: a soft heap under a tangle of stalks
     const [hx, hz] = at(...L.SETT_HEAPS.hay), hy = gy(hx, hz);
-    heap(straw, hx, hz, .62, .38, .52, yaw + .4, C.set('#e6c067'), 5);
-    for (let k = 0; k < 150; k++) { if (k % 12 === 0) yield; const a = R() * TAU, d = Math.sqrt(R()), u = Math.cos(a) * d, v = Math.sin(a) * d, y = .36 * Math.sqrt(Math.max(0, 1 - d * d)) - .03, x = hx + u * .6 * Math.cos(yaw + .4) + v * .5 * Math.sin(yaw + .4), z = hz - u * .6 * Math.sin(yaw + .4) + v * .5 * Math.cos(yaw + .4);
-      const dir = R() * TAU, l = .22 + R() * .32, lift = R() < .2 ? 1 + R() : (R() - .3) * .6, c = C.set(STRAW[(R() * STRAW.length) | 0]).multiplyScalar(1 + R() * .3);
-      tube(straw, [new THREE.Vector3(x - Math.cos(dir) * l * .5, hy + y - lift * l * .5, z - Math.sin(dir) * l * .5), new THREE.Vector3(x, hy + y + .015, z), new THREE.Vector3(x + Math.cos(dir) * l * .5, hy + y + lift * l * .5, z + Math.sin(dir) * l * .5)], .011, .007, c, 3); }
+    heap(HAY, hx, hz, .64, .4, .54, yaw + .4, col('#e2c88c'), 5);
+    for (let k = 0; k < 170; k++) { if (k % 20 === 0) yield; const a = R() * TAU, d = Math.sqrt(R()), u = Math.cos(a) * d, v = Math.sin(a) * d, y = .36 * Math.sqrt(Math.max(0, 1 - d * d)) - .03, x = hx + u * .6 * Math.cos(yaw + .4) + v * .5 * Math.sin(yaw + .4), z = hz - u * .6 * Math.sin(yaw + .4) + v * .5 * Math.cos(yaw + .4);
+      const dir = R() * TAU, l = .22 + R() * .32, lift = R() < .2 ? 1 + R() : (R() - .3) * .6, c = C.set(STRAW[(R() * STRAW.length) | 0]).multiplyScalar(.85 + R() * .3);
+      limb([new THREE.Vector3(x - Math.cos(dir) * l * .5, hy + y - lift * l * .5, z - Math.sin(dir) * l * .5), new THREE.Vector3(x, hy + y + .015, z), new THREE.Vector3(x + Math.cos(dir) * l * .5, hy + y + lift * l * .5, z + Math.sin(dir) * l * .5)], .009, .005, WOOD, c, {sides: 3, seg: 2, rough: 0}); }
     // loose stalks dragged towards the main way in
-    for (let k = 0; k < 16; k++) { const q = R(), [x, z] = at(lerp(2.5, 2.95, q) + (R() - .5) * .5, lerp(1.85, .45, q) + (R() - .5) * .35), dir = R() * TAU, l = .18 + R() * .25, y = gy(x, z) + .012;
-      tube(straw, [new THREE.Vector3(x - Math.cos(dir) * l * .5, y, z - Math.sin(dir) * l * .5), new THREE.Vector3(x + Math.cos(dir) * l * .5, y + .01, z + Math.sin(dir) * l * .5)], .009, .006, C.set(STRAW[k % 4]), 3); }
+    for (let k = 0; k < 26; k++) { const q = R(), [x, z] = at(lerp(2.5, 2.95, q) + (R() - .5) * .5, lerp(1.85, .45, q) + (R() - .5) * .35), dir = R() * TAU, l = .18 + R() * .25, y = gy(x, z) + .012;
+      limb([new THREE.Vector3(x - Math.cos(dir) * l * .5, y, z - Math.sin(dir) * l * .5), new THREE.Vector3(x + Math.cos(dir) * l * .5, y + .01, z + Math.sin(dir) * l * .5)], .008, .005, WOOD, C.set(STRAW[k % 4]), {sides: 3, seg: 1, rough: 0}); }
     yield;
     // the soil he has thrown out, heaped at the side of the dug earth, with clods
-    { const [sx, sz] = at(...L.SETT_HEAPS.spoil); heap(earth, sx, sz, .72, .46, .58, yaw - .5, C.set('#b98650'), 11); heap(earth, sx + FX * .55 - SX * .4, sz + FZ * .55 - SZ * .4, .42, .26, .36, yaw + .4, C.set('#a8753f'), 17);
-      for (let k = 0; k < 7; k++) { const a = R() * TAU, d = .4 + R() * .9, x = sx + Math.cos(a) * d, z = sz + Math.sin(a) * d * .8, r = .06 + R() * .07;
-        add(earth, grainUv(new THREE.SphereGeometry(1, 7, 5).scale(r * 1.3, r * .75, r).rotateY(R() * 3).translate(x, gy(x, z) + r * .3, z)), C.set(SOIL).multiplyScalar(.8 + R() * .35)); } }
+    { const [sx, sz] = at(...L.SETT_HEAPS.spoil); heap(EARTH, sx, sz, .74, .46, .6, yaw - .5, col('#bd8f62'), 11); heap(EARTH, sx + FX * .55 - SX * .4, sz + FZ * .55 - SZ * .4, .44, .26, .38, yaw + .4, col('#ad7f54'), 17);
+      for (let k = 0; k < 13; k++) { const a = R() * TAU, d = .5 + R() * .9, x = sx + Math.cos(a) * d, z = sz + Math.sin(a) * d * .8, r = .035 + R() * .06; clod(x, z, r, .8 + R() * .35); } }
     // stones in the dug earth and one big one beside it
     for (const [f, s, sc] of [[3.15, .7, .16], [2.25, 1.05, .12], [3.7, -.35, .13], [2.9, -2.75, .38], [1.1, 2.75, .3]]) { const [x, z] = at(f, s), v = .8 + R() * .15;
       stones.add(sc > .25 ? tpl.stone : tpl.pebble, {x, y: gy(x, z) - sc * .3, z, ry: R() * TAU, sx: sc * 1.2, sy: sc * .8, sz: sc, c: C.setRGB(v, v * .97, v * .92)}); }
     yield;
     // a fallen oak branch with a side twig
     { const [bx, bz] = at(3.9, 2.3), a = yaw + 1.9, l = 1.6, pts = [0, .5, 1].map(q => { const x = bx + Math.sin(a) * l * (q - .5), z = bz + Math.cos(a) * l * (q - .5); return new THREE.Vector3(x, gy(x, z) + .05, z); });
-      tube(roots, pts, .05, .03, C.set('#c8b4a0'), 6); const m = pts[1]; tube(roots, [m, new THREE.Vector3(m.x + Math.sin(a + .8) * .45, m.y + .06, m.z + Math.cos(a + .8) * .45)], .025, .012, C.set('#c8b4a0'), 5); }
+      limb(pts, .055, .032, STICK, col('#97826c'), {sides: 8, seg: 5, ends: ['cut', 'gnawed'], moss: .5}); const m = pts[1]; limb([m, new THREE.Vector3(m.x + Math.sin(a + .8) * .45, m.y + .06, m.z + Math.cos(a + .8) * .45)], .025, .01, STICK, col('#97826c'), {sides: 6}); }
     // mushrooms at the bank's foot, among the roots
     for (const [f, s, n, red] of [[-.6, -3.2, 3, false], [.4, 3.05, 2, false], [-2.6, 2.3, 4, false], [1.2, -3.0, 1, true]]) for (let k = 0; k < n; k++) {
       const [x, z] = at(f + (R() - .5) * .5, s + (R() - .5) * .5), sc = (.55 + R() * .5) * (k ? .8 : 1.1), y = gy(x, z) - .01;
@@ -150,11 +154,11 @@ export function settSteps(site, look, world, group, R) {
       if (q < .42) { if (drift > .55) flora.add(tpl.bell, {x, y, z, ry: R() * TAU, sx: .8 + R() * .3, sy: .85 + R() * .3, sz: .8, cell: ATLAS.bell, up: true});   // bluebells in drifts, wood anemones, a few primroses and campions
         else { const [cell, sc] = drift > .42 ? [ATLAS.daisy, .62] : drift > .33 ? [ATLAS.buttercup, .55] : [ATLAS.campion, .6]; flora.add(tpl.flower, {x, y: y + .02, z, ry: R() * TAU, sx: sc + R() * .25, sy: sc + R() * .3, sz: sc, cell, up: true}); } }
       else if (q < .78) flora.add(tpl.grass, {x, y: y - .02, z, ry: R() * TAU, sx: .7 + R() * .5, sy: .6 + R() * .6, sz: .7 + R() * .5, cell: ATLAS.grass, up: true, c: C.setRGB(.78, .86, .62).multiplyScalar(.9 + R() * .2)});
-      else if (q < .88) add(earth, grainUv(new THREE.SphereGeometry(1, 9, 5, 0, TAU, 0, Math.PI / 2).scale(.18 + R() * .2, .07 + R() * .05, .15 + R() * .18).rotateY(R() * 3).translate(x, y - .02, z)), C.set(R() < .5 ? '#4f7a2c' : '#6a8f36'));
+      else if (q < .88) W.skin(lumpy(new THREE.SphereGeometry(1, 14, 7, 0, TAU, 0, Math.PI / 2), .14, 2, k).scale(.18 + R() * .2, .07 + R() * .05, .15 + R() * .18).rotateY(R() * 3).translate(x, y - .02, z), MOSS, C.set(R() < .5 ? '#5f7434' : '#74863f'), {ao: (a, b) => .6 + .4 * sstep(y - .02, y + .05, b)});
       else { const sc = .5 + R() * .5; flora.add(tpl.flat, {x, y: y + .025, z, ry: R() * TAU, sx: sc, sy: 1, sz: sc, cell: ATLAS.clover, up: true}); } }
     // oak leaves fallen on the dug earth, more at its edges
     for (let k = 0; k < 22; k++) { const [x, z] = at(2.3 + R() * 2.6, (R() - .5) * 4.6); T.sett(x, z, probe); if (probe.dug < .3 || Math.hypot(x - main.ox, z - main.oz) < .6) continue; const sc = .3 + R() * .35;
       flora.add(tpl.flat, {x, y: gy(x, z) + .03, z, ry: R() * TAU, sx: sc, sy: 1, sz: sc, cell: ATLAS.litter, up: true}); }
-  }, () => { mesh(earth, M.ground, 'sett earth'); mesh(stones, M.rock, 'sett stones'); mesh(roots, M.bark, 'sett roots'); mesh(straw, M.ground, 'sett bedding'); mesh(flora, M.plants, 'sett plants', false); });
+  }, () => { group.add(W.mesh(look, 'sett')); mesh(stones, M.rock, 'sett stones'); mesh(flora, M.plants, 'sett plants', false); });
   return steps;
 }

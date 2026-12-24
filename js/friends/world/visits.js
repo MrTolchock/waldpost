@@ -15,6 +15,7 @@ import {createHighSeat} from './big/high-seat.js';
 import {createDwarfWorld} from './big/dwarf-world.js';
 import {createFallCave} from './big/fall-cave.js';
 import {createGeode} from './big/geode.js';
+import {craftPictures} from './big/craft.js';
 import {createSpray} from './spray.js';
 
 const IN = .95, OUT = .75, SPEED = 2.3, ease = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u);
@@ -34,13 +35,15 @@ function places(groundY, falls, noise, look) {
   const fall = s => ({x: falls.lip[0] + falls.dir[0] * s, z: falls.lip[1] + falls.dir[1] * s});
   // the crack in the wall of the cave's hall, behind the crystals
   const crack = (u, v) => ({x: CAVE.x + CAVE.crack[0] + u, z: CAVE.z - CAVE.crack[1] - v}), hall = groundY(crack(1.6, -.6).x, crack(1.6, -.6).z);
+  // the pictures of wood, bark, earth and hay: mostly drawn already, with the homes outside
+  const T = () => { const t = look().T; if (!t.craft) for (const _ of craftPictures(t)); return t; };
   return {
     geode: {cave: true, hole: crack(.55, -.1), stand: crack(1.55, -.6), yaw: 1.05, up: .6, size: 1, touch: [[crack(.6, -.15).x, hall + .6, crack(.6, -.15).z, 1.05]], make: () => createGeode({x: CAVE.x + 9, y: hall - 46, z: CAVE.z - 27, look: look()})},
     falls: {outside: ['waterfall', 'fall boulders'], hole: fall(4.6), pool: fall(7.1), away: fall(9.6), stand: {x: 57.5, z: -42.3}, yaw: Math.atan2(falls.dir[0], falls.dir[1]), up: 2.6, size: 1.6, water: falls.level, touch: [[5, .7, 1.2], [4, 2.6, 1.7], [3.4, 5, 1.8], [2.6, 7.6, 1.4]].map(([s, h, r]) => [fall(s).x, falls.level + h, fall(s).z, r]), make: () => createFallCave({falls, noise: noise()})},
     toadstool: {hole: before(1.2), stand: before(1.75), yaw: house.yaw + Math.PI, up: .95, size: 1, peek: true, touch: [[house.x, groundY(house.x, house.z) + 1.5, house.z, 1.35], [before(.4).x, groundY(house.x, house.z) + .5, before(.4).z, .9]], make: () => createDwarfWorld({x: house.x, z: house.z})},
-    sett: {hole: ahead(2.5), stand: ahead(3.55), yaw: SETT[2], up: .3, size: .85, touch: [[ahead(2.5).x, groundY(ahead(2.5).x, ahead(2.5).z) + .45, ahead(2.5).z, 1.15]], make: () => createSettRoom({x: SETT[0], z: SETT[1]})},
-    lodge: {hole: {x: 36.98, z: -16.5}, stand: {x: 37.3, z: -10.1}, yaw: 0, up: .5, size: 1.7, dive: {x: 38.75, z: -13.1}, touch: [[37.5, 1.7, -18.6, 2.7], [37.3, 1.1, -16.6, 2]], make: () => createLodgeRoom(lodge)},
-    hollow: {hole: {x: oak[0] + .1, z: oak[1] + 1.35}, stand: {x: oak[0] + .1, z: oak[1] + 1.95}, yaw: 0, up: 2.6, size: .8, climb: 1.5, touch: [.8, 1.9, 3.1].map((y, k) => [oak[0] + .1, groundY(oak[0], oak[1]) + y, oak[1] + 1.2, [1, 1.1, 1.4][k]]), make: () => createLookout({x: oak[0] - 17, z: oak[1] - 6, y: groundY(oak[0], oak[1]) + 17.5})},
+    sett: {hole: ahead(2.5), stand: ahead(3.55), yaw: SETT[2], up: .3, size: .85, touch: [[ahead(2.5).x, groundY(ahead(2.5).x, ahead(2.5).z) + .45, ahead(2.5).z, 1.15]], make: () => createSettRoom({x: SETT[0], z: SETT[1], T: T()})},
+    lodge: {hole: {x: 36.98, z: -16.5}, stand: {x: 37.3, z: -10.1}, yaw: 0, up: .5, size: 1.7, dive: {x: 38.75, z: -13.1}, touch: [[37.5, 1.7, -18.6, 2.7], [37.3, 1.1, -16.6, 2]], make: () => createLodgeRoom({...lodge, T: T()})},
+    hollow: {hole: {x: oak[0] + .1, z: oak[1] + 1.35}, stand: {x: oak[0] + .1, z: oak[1] + 1.95}, yaw: 0, up: 2.6, size: .8, climb: 1.5, touch: [.8, 1.9, 3.1].map((y, k) => [oak[0] + .1, groundY(oak[0], oak[1]) + y, oak[1] + 1.2, [1, 1.1, 1.4][k]]), make: () => createLookout({T: T(), x: oak[0] - 17, z: oak[1] - 6, y: groundY(oak[0], oak[1]) + 17.5})},
     // the Hochsitz: up the ladder at its back (from its foot to its top), and out of the window over the meadow to the Reh
     highseat: {hole: {x: box.x, z: box.z + 2.05}, top: {x: box.x, z: box.z + .8}, stand: {x: box.x, z: box.z + 2.85}, yaw: .3, up: 2.6, size: 1.6, climb: seat.floor, outside: 'landmarks ' + seat.id, touch: [[box.x, groundY(box.x, box.z) + 4.2, box.z, 2], [box.x, groundY(box.x, box.z) + 2.3, box.z + 1.4, 1.2], [box.x, groundY(box.x, box.z) + 1, box.z + 1.9, 1.1]], make: () => createHighSeat({x: box.x, z: box.z, y: groundY(box.x, box.z) + 5})},
   };
