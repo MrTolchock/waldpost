@@ -1,5 +1,4 @@
-/* What happens in the cave (layout CAVE) while Fuchs is there: his lantern, a Räbeliechtli, a hollowed turnip with little
-   stars cut into it, whose light wanders over the walls; moss that wakes under his feet and goes to sleep again; his paw print beside the
+/* What happens in the cave (layout CAVE) while Fuchs is there: his old iron lantern with a candle in it, whose light sways over the walls; moss that wakes under his feet and goes to sleep again; his paw print beside the
    old paintings; the olm of the lake, who swims up to look at him; and the light all of that throws on Fuchs himself. */
 import {THREE} from '../../../scene/materials.js';
 import {TAU, clamp, lerp, sstep, rng} from '../noise.js';
@@ -8,18 +7,27 @@ import {paw as pawPrint} from './cave-paintings.js';
 
 const CELLS = 128, END = '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n';
 
-/** The lantern: the turnip with its lights, three strings and the stick; metres, hanging from (0, 0, 0). */
+/** The lantern: an iron foot and roof, four posts, glass and a candle; its ring hangs from the stick; metres, hanging from (0, 0, 0). */
 function lantern() {
-  const all = new THREE.Group(), hang = new THREE.Group(), wood = new THREE.MeshLambertMaterial({color: '#8a6238', emissive: '#4a2408', emissiveIntensity: .6}), string = new THREE.MeshBasicMaterial({color: '#c9a878'}); all.name = 'lantern';
-  const g = new THREE.LatheGeometry([[0, -.165], [.008, -.15], [.016, -.12], [.05, -.1], [.092, -.062], [.118, -.012], [.122, .03], [.108, .066], [.085, .086], [.07, .09], [.062, .08], [0, .06]].map(([r, y]) => new THREE.Vector2(r, y)), 34);
-  const body = new THREE.Mesh(g, new THREE.ShaderMaterial({uniforms: {uTime: caveLight.time, uK: {value: 1}}, vertexShader: 'varying vec3 vP,vN,vV;void main(){vP=position;vN=normalMatrix*normal;vec4 mv=modelViewMatrix*vec4(position,1.);vV=mv.xyz;gl_Position=projectionMatrix*mv;}',
-    fragmentShader: `uniform float uTime,uK;varying vec3 vP,vN,vV;float star(vec2 p){p=abs(p);return max(p.x,p.y)*.55+(p.x+p.y)*.62;}
-      void main(){vec3 d=normalize(vP+vec3(0.,.005,0.));float f=clamp(dot(normalize(vN),normalize(-vV)),0.,1.);vec2 a=vec2(atan(d.z,d.x)*.9549297,asin(d.y)*1.9+.2);float row=floor(a.y);a.x+=row*.5;vec2 c=fract(a)-.5;float s=smoothstep(.33,.25,star(c*vec2(1.25,1.)))*step(abs(a.y),1.9),flick=.93+.07*sin(uTime*7.3)*sin(uTime*3.1+1.);
-        float skin=smoothstep(.03,.07,vP.y);vec3 flesh=mix(vec3(.95,.3,.05),vec3(1.05,.6,.22),pow(f,1.5))*(.45+.6*f);vec3 col=mix(flesh,vec3(.45,.07,.26)*(.4+.6*f),skin*.85);col=mix(col,vec3(3.4,2.5,1.),s*(1.-skin*.6));col=mix(col,vec3(2.2,1.3,.5),step(.079,vP.y)*step(length(vP.xz),.066));gl_FragColor=vec4(col*flick*uK,1.);${END}}`}));
-  body.position.y = -.3; hang.add(body); for (let k = 0; k < 3; k++) { const a = k / 3 * TAU + .4, p = new THREE.Vector3(Math.cos(a) * .078, -.215, Math.sin(a) * .078), l = p.length(), m = new THREE.Mesh(new THREE.CylinderGeometry(.0028, .0028, l, 4), string); m.position.copy(p).multiplyScalar(.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), p.clone().normalize()); hang.add(m); }
+  const all = new THREE.Group(), hang = new THREE.Group(), wood = new THREE.MeshLambertMaterial({color: '#8a6238', emissive: '#4a2408', emissiveIntensity: .6}); all.name = 'lantern';
+  const pos = [], nor = [], glass = [], idx = [], add = (g, k = 0) => { const p = g.attributes.position, n = g.attributes.normal, base = pos.length / 3; for (let i = 0; i < p.count; i++) { pos.push(p.getX(i), p.getY(i), p.getZ(i)); nor.push(n.getX(i), n.getY(i), n.getZ(i)); glass.push(k); } for (const i of g.index.array) idx.push(base + i); g.dispose(); };
+  const turned = (pts, k) => add(new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), 24), k);
+  turned([[0, -.135], [.088, -.135], [.092, -.128], [.092, -.116], [.078, -.108], [.074, -.1], [0, -.1]]); turned([[.066, -.1], [.071, -.06], [.071, .05], [.066, .085]], 1);
+  turned([[.09, .08], [.095, .086], [.088, .096], [.05, .13], [.034, .138], [.034, .156], [.042, .16], [.026, .176], [0, .182]]);
+  for (let k = 0; k < 4; k++) { const a = (k + .5) * TAU / 4; add(new THREE.CylinderGeometry(.0052, .0052, .19, 6).translate(Math.cos(a) * .078, -.012, Math.sin(a) * .078)); }
+  add(new THREE.TorusGeometry(.075, .0032, 5, 26).rotateX(Math.PI / 2).translate(0, -.01, 0)); add(new THREE.TorusGeometry(.052, .0042, 6, 22).translate(0, .232, 0));
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('glass', new THREE.Float32BufferAttribute(glass, 1)); g.setIndex(idx);
+  const body = new THREE.Mesh(g, new THREE.ShaderMaterial({side: THREE.DoubleSide, uniforms: {uTime: caveLight.time, uK: {value: 1}}, vertexShader: 'attribute float glass;varying vec3 vP,vN,vE;varying float vG;void main(){vP=position;vN=normal;vG=glass;vE=(inverse(modelMatrix)*vec4(cameraPosition,1.)).xyz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader: `uniform float uTime,uK;varying vec3 vP,vN,vE;varying float vG;
+      void main(){float flick=.94+.06*sin(uTime*7.3)*sin(uTime*3.1+1.);vec3 d=normalize(vP-vE),n=normalize(vN);if(dot(n,d)>0.)n=-n;vec3 c;
+        if(vG>.5){float t=dot(-vE.xz,d.xz)/max(1e-4,dot(d.xz,d.xz));vec3 q=vE+d*t;float sway=sin(uTime*5.)*.003,y=(q.y+.005)/.034,r=length(q.xz-vec2(sway*y*y,0.))/.0135,shape=(1.-smoothstep(-.1,1.05,y))*smoothstep(-1.,-.35,y),fl=smoothstep(1.05,.5,r/max(.02,shape))*smoothstep(.02,.12,shape),wax=smoothstep(.0225,.021,length(q.xz))*smoothstep(-.036,-.038,q.y);
+          c=vec3(.62,.3,.095)*(.35+.65*smoothstep(.14,.0,length(q-vec3(0.,.0,0.))));c=mix(c,vec3(1.05,.72,.4)*(.42+.5*smoothstep(-.1,-.04,q.y)),wax);c=mix(c,mix(vec3(2.6,1.3,.35),vec3(3.4,2.7,1.5),smoothstep(.75,.2,r/max(.02,shape))),fl);c+=vec3(.5,.42,.3)*pow(1.-abs(dot(n,d)),4.)*.4;}
+        else{vec3 l=normalize(vec3(0.,-.01,0.)-vP);c=vec3(.052,.045,.04)*(.6+.5*n.y)+vec3(.24,.13,.055)*max(dot(n,l),0.)+vec3(.12,.1,.08)*pow(1.-abs(dot(n,d)),3.);}
+        gl_FragColor=vec4(c*flick*uK,1.);${END}}`}));
+  body.position.y = -.29; hang.add(body);
   const stick = new THREE.Mesh(new THREE.CylinderGeometry(.011, .015, 1, 7).translate(0, .5, 0), wood); all.add(hang, stick);
   const c = document.createElement('canvas'); c.width = c.height = 64; { const q = c.getContext('2d'), r = q.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,196,120,.85)'); r.addColorStop(.3, 'rgba(255,150,60,.28)'); r.addColorStop(1, 'rgba(255,120,30,0)'); q.fillStyle = r; q.fillRect(0, 0, 64, 64); }
-  const halo = new THREE.Sprite(new THREE.SpriteMaterial({map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .55, fog: false})); halo.scale.setScalar(1.5); halo.position.y = -.3; halo.renderOrder = 6; hang.add(halo);
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .55, fog: false})); halo.scale.setScalar(1.25); halo.position.y = -.3; halo.renderOrder = 6; hang.add(halo);
   all.traverse(o => { o.frustumCulled = false; }); return {all, hang, stick, body, halo};
 }
 /** The olm: a pale, slender creature of dark waters, with red gills like little feathers. Its middle at the origin, head towards +z. */
@@ -64,7 +72,7 @@ export function createCaveLife({scene, world, gear, landmark, cue = () => {}}) {
         const f = out < 1 ? 1 + 2.2 * (out - 1) ** 3 + 1.2 * (out - 1) ** 2 : 1, dx = Math.sin(yaw), dz = Math.cos(yaw); tip.set(paw.x + dx * .26 * f - dz * .06, paw.y + .27 * f, paw.z + dz * .26 * f + dx * .06);
         const speed = dt > 0 ? Math.min(4, Math.hypot(pos.x - last.x, pos.z - last.z) / dt) : 0; if (!reduced) { swayV += (-sway * 34 - swayV * 1.6 + (speed > .3 ? Math.sin(time * 9) * 3.2 - speed * .9 : Math.sin(time * 1.7) * .25)) * dt; sway = clamp(sway + swayV * dt, -.6, .6); sideV += (-sideways * 34 - sideV * 1.6 + (speed > .3 ? Math.sin(time * 4.5) * 3 : Math.cos(time * 1.3) * .22)) * dt; sideways = clamp(sideways + sideV * dt, -.5, .5); }
         lamp.stick.position.copy(paw).addScaledVector(v.set(dx, .9, dz).normalize(), -.09); v.copy(tip).sub(lamp.stick.position); lamp.stick.scale.set(1, v.length(), 1); lamp.stick.quaternion.setFromUnitVectors(paw.set(0, 1, 0), v.normalize());
-        lamp.hang.position.copy(tip); lamp.hang.rotation.set(sway * dz + sideways * dx, yaw + time * .12 * (reduced ? 0 : 1), -sway * dx + sideways * dz); lamp.hang.scale.setScalar(Math.max(.01, f * 1.28)); lamp.body.getWorldPosition(v);
+        lamp.hang.position.copy(tip); lamp.hang.rotation.set(sway * dz + sideways * dx, yaw, -sway * dx + sideways * dz); lamp.hang.scale.setScalar(Math.max(.01, f * 1.28)); lamp.body.getWorldPosition(v);
         const flick = reduced ? 1 : .95 + .05 * Math.sin(time * 7.3) * Math.sin(time * 3.1 + 1); caveLight.lamp.value.set(v.x, v.y, v.z, 1.75 * sstep(.35, 1, out) * flick * lerp(.25, 1, ck)); caveLight.turn.value = -lamp.hang.rotation.y; light.lamp = caveLight.lamp.value.w; lamp.halo.material.opacity = .75 * flick * out;
       } else { caveLight.lamp.value.w = 0; light.lamp = 0; }
       /* the light on Fuchs */

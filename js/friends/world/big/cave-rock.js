@@ -137,12 +137,11 @@ export function* lit(g, light, more) {
 export const NET = 'float net(vec2 p,float t){vec2 q=p+.35*vec2(sin(p.y*2.1+t*.9),cos(p.x*1.9-t*.7));float a=abs(sin(q.x*3.1+sin(q.y*2.3+t)*1.2)),b=abs(sin(q.y*3.7+sin(q.x*2.7-t*1.2)*1.3+1.));return pow(1.-min(a,b),11.);}';
 /** What stands between the camera and Fuchs is let through in a fine sieve, so that he is never hidden. */
 export const SIEVE = 'uniform vec3 uFox;uniform float uIn;void sieve(vec3 v){if(uIn>.5&&v.z>uFox.z+1.){float k=v.z/uFox.z,d=length((v.xy-uFox.xy*k)*vec2(1.,.62));if(d<1.15&&fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))>smoothstep(.55,1.1,d))discard;}}';
-/** The lantern's light at a point, as it falls on a face; it shines through little stars cut into it, which wander over the walls. */
+/** The lantern's light at a point, as it falls on a face: softer behind its four posts, dim above its roof and under its foot. */
 export const LAMP = `uniform vec4 uLamp;uniform float uTurn;
-  float star(vec2 p){p=abs(p);float a=max(p.x,p.y)*.55+(p.x+p.y)*.62;return a;}
   vec3 lamp(vec3 w,vec3 n,out vec3 l){l=uLamp.xyz-w;float d2=dot(l,l),d=sqrt(d2)+.001;l/=d;if(uLamp.w<.01||d>11.)return vec3(0.);float f=max(dot(n,l),0.)*.82+.18,k=uLamp.w*f/(1.+d2*.3)*smoothstep(11.,5.,d);
-    vec2 a=vec2((atan(l.z,l.x)+uTurn)*1.5915494,asin(clamp(-l.y,-1.,1.))*3.1);float row=floor(a.y);a.x+=row*.5;vec2 c=fract(a)-.5;float s=star(c*vec2(1.,.95)),soft=.03+.02*d;
-    return vec3(1.,.66,.33)*k*(.8+1.5*smoothstep(.27+soft,.27-soft,s)*step(abs(a.y),2.4)*smoothstep(.9,2.,d));}`;
+    float a=abs(fract((atan(l.z,l.x)+uTurn)*.63661977+.5)-.5),post=smoothstep(.075,.02,a)*smoothstep(.5,1.6,d)*smoothstep(.95,.7,abs(l.y)),lid=smoothstep(.72,.95,-l.y)*.55+smoothstep(.8,.97,l.y)*.35*smoothstep(.4,.9,d);
+    return vec3(1.,.66,.33)*k*1.22*(1.-.42*post)*(1.-lid);}`;
 export const shared = look => ({uTime: caveLight.time, uDay: caveLight.day, uIn: caveLight.inside, uFox: foxView, uLamp: caveLight.lamp, uTurn: caveLight.turn, uAlps: {value: look.T.alps}});
 
 export function caveMaterial(look, painted = false) {
