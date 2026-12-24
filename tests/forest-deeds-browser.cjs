@@ -50,6 +50,9 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
    at(51.2,45.6);step(3);out.before=F.fox.mushrooms===1;{const now=F.friend('hedgehog');tap(now.x,now.z,.4);}out.gives=step(8,()=>F.fox.doing==='give');out.given=step(4,()=>!F.fox.doing)&&F.fox.mushrooms===0;{const now=F.friend('hedgehog');tap(now.x,now.z,.4);};step(2);out.nothingLeft=F.fox.doing!=='give';
    {at(-35,14);const m=F.friend('mouse'),v=new THREE.Vector3(m.x,W.groundY(m.x,m.z)+1.2,m.z).project(F.camera);out.friendTaps=F.under(v.x,v.y)==='mouse';}
    {const there=(x,z)=>step(10,()=>Math.hypot(F.position.x-x,F.position.z-z)<.8);at(80,-91);step(3);tap(83,-88.5,0);out.walksOnTheSnow=there(83,-88.5);at(78,-80);step(3);tap(79,-77,0);out.slidesDown=there(79,-77);tap(78,-84,0);out.climbsTheMountain=there(78,-84);}
+   /* Every place he can stand in leads home: between the old stones too, and a saved place that has since been closed in is left. */
+   {const c=wonder('stones');at(c.x+4,c.z+4);F.walkTo(c.x,c.z);out.walksBetweenTheStones=step(6,()=>Math.hypot(F.position.x-c.x,F.position.z-c.z)<.6);F.route('home');out.leavesTheStones=!!F.destination&&step(8,()=>Math.hypot(F.position.x-c.x,F.position.z-c.z)>5);
+    F.enter({x:c.x,z:c.z});F.route('home');out.wayHomeFromTheStones=!!F.destination;F.stop();F.enter({x:100,z:-99});F.route('deer');out.neverWakesClosedIn=!!F.destination;F.stop();}
    const n=F.finds.find(q=>!q.gone);at(n.x+1.6,n.z+1.6);tap(n.x,n.z,.15);out.packed=step(8,()=>F.fox.mushrooms===1);
    F.enter({x:2,z:-2});out.emptied=F.fox.mushrooms===0;out.regrown=!F.finds.some(q=>q.gone);
    return out;});

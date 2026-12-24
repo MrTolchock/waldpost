@@ -531,7 +531,15 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   // Routes come from the world's grid search; a short straight walk needs none.
   function plan(target) {
     if (pos.distanceTo(target) < 10 && clear(pos, target, true)) return [target];
-    const route = WORLD.plan(pos.x, pos.z, target.x, target.z); return route && route.map(([x, z]) => new THREE.Vector3(x, 0, z));
+    const way = (a, b) => WORLD.plan(a.x, a.z, b.x, b.z), route = way(pos, target), points = r => r.map(([x, z]) => new THREE.Vector3(x, 0, z)); if (route) return points(route);
+    /* Between the old stones there is room for Fuchs, but not for the metre squares of the path search: from in there no
+       route leads anywhere. He first steps out through a gap, straight to a spot from which one gets home. */
+    const home = forestPlaces.home; if (way(pos, home)) return null;
+    for (let r = 2.5; r <= 5; r += 1.25) for (let i = 0; i < 24; i++) {
+      const out = new THREE.Vector3(pos.x + Math.cos(i / 24 * TAU) * r, 0, pos.z + Math.sin(i / 24 * TAU) * r); if (!walkable(out.x, out.z) || !clear(pos, out, true) || !way(out, home)) continue;
+      const on = way(out, target); return on && [out, ...points(on)];
+    }
+    return null;
   }
   function nearestWalkable(p, ok = null) { const free = (x, z) => walkable(x, z) && (!ok || ok(x, z)); if (free(p.x, p.z)) return new THREE.Vector3(p.x, 0, p.z); for (let r = .3; r < (ok ? 14 : 6); r += .3) for (let i = 0; i < 16; i++) { const a = i / 16 * TAU, x = p.x + Math.cos(a) * r, z = p.z + Math.sin(a) * r; if (free(x, z)) return new THREE.Vector3(x, 0, z); } return pos.clone().setY(0); }
   // The log tells a tap on unreachable ground (water, rock, a wonder seen from afar) from a walk that got stuck:
@@ -868,7 +876,8 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     get pending() { return streamer.pending() || WORLD.nav.pending; },
     enter(position) {
       visits.leave(true); gear.empty(); finds.regrow();   // at home the backpack is emptied
-      const p = position && walkable(position.x, position.z) ? position : forestPlaces.home; pos.set(p.x, 0, p.z); vel.set(0, 0); fox.rotation.y = 0; destination = null; path = []; arrival = null; ring.visible = false; near = null; settle();
+      const home = forestPlaces.home, p = position && walkable(position.x, position.z) ? position : home; pos.set(p.x, 0, p.z); if (p !== home && !plan(new THREE.Vector3(home.x, 0, home.z))) pos.set(home.x, 0, home.z);   // the forest may have changed since he last stood there: never where no way leads home
+      vel.set(0, 0); fox.rotation.y = 0; destination = null; path = []; arrival = null; ring.visible = false; near = null; settle();
       snapCamera(); viewWedge(clock, true); streamer.focus(pos.x, pos.z); const finishing = streamer.complete(); if (perf) perf.stats.enterBuildMs = finishing; compile(); shadow.force = true; fitShadow();
     },
     resize(w, h) { width = w; height = h; narrow = w < 600; camera.aspect = w / Math.max(1, h); camera.fov = wideFov = narrow ? 54 : 42; camera.updateProjectionMatrix(); const vh = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.02; vignette.scale.set(vh * camera.aspect, vh, 1); snapCamera(); viewWedge(clock, true); streamer.focus(pos.x, pos.z); },
