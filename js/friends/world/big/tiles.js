@@ -20,7 +20,7 @@ const WHITE_UV = [ATLAS.white[0] + ATLAS.white[2] / 2, ATLAS.white[1] + ATLAS.wh
 
 /* ---------- small builders ---------- */
 let extra = null;
-function bigTemplates() { return extra || (extra = {card: quads(1, 1, [0, Math.PI / 2]), bush: quads(1.5, 1.1, [0, Math.PI / 3, -Math.PI / 3]), tall: quads(.95, .62, [0, Math.PI / 2, Math.PI / 4]), heather: quads(.6, .5, [0, Math.PI / 2])}); }
+function bigTemplates() { return extra || (extra = {card: quads(1, 1, [0, Math.PI / 2]), bush: quads(1.5, 1.1, [0, Math.PI / 3, -Math.PI / 3]), tall: quads(.95, .62, [0, Math.PI / 2]), heather: quads(.6, .5, [0, Math.PI / 2])}); }
 /** Four corners (x, y, z each) as one quad on an atlas cell. */
 export function quad(buf, P, cell, r, g, b, nx = 0, ny = 1, nz = 0) {
   const base = buf.n; buf.grow(base + 4, buf.ni + 6);
