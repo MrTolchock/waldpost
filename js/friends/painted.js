@@ -7,7 +7,7 @@ import {createForest} from './forest3d.js';
 import {createWeather} from './weather.js';
 import {characters, plushDusk, plushSun} from './characters3d.js';
 import {createPerf} from './perf.js';
-import {createPicture} from './picture.js';
+import {createPicture,edgesAtStart} from './picture.js';
 
 const ART='assets/forest-friends/',IW=1448,IH=1086,FOV=30,F=.5/Math.tan(THREE.MathUtils.degToRad(FOV/2));
 const lens=new THREE.PerspectiveCamera(FOV,IW/IH,.1,600);lens.position.set(0,12,0);lens.rotation.set(THREE.MathUtils.degToRad(-17),0,0);lens.updateMatrixWorld(true);lens.updateProjectionMatrix();
@@ -28,8 +28,8 @@ const pins={den:{outside:at(859,346),sleep:at(70,410)}};
 
 export function createPaintedWorld(canvas,{position,onPosition,onNear,onAction,onMove,onAnimationEnd,onProject}){
   const software=new URLSearchParams(location.search).has('software');
-  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'low-power'});
-  const perf=createPerf(renderer,{software});window.FK.perf=perf;const picture=createPicture(renderer);perf.picture=picture;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.setClearColor(0,0);
+  const edges=edgesAtStart(),renderer=new THREE.WebGLRenderer({canvas,antialias:edges==='msaa',alpha:true,powerPreference:'low-power'});
+  const perf=createPerf(renderer,{software});window.FK.perf=perf;const picture=createPicture(renderer,edges);perf.picture=picture;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.setClearColor(0,0);
   // Not PCFSoftShadowMap: three.js replaces it with this one at the first shadow, and every shader prepared until then
   // would have been prepared in vain and made again while Fuchs steps outside.
   renderer.shadowMap.enabled=!software;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.shadowMap.autoUpdate=false;

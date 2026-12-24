@@ -27,8 +27,8 @@ export function createTestPanel({root, go, relight}) {
   const show = () => { for (const [on, b] of sky) b.setAttribute('aria-pressed', String(rain === on)); for (const [v, b] of light) b.setAttribute('aria-pressed', String(hour === v)); };
   const speed = createSpeedTest({root, go, restore() { forest().weather(rain ?? false, rain !== null, true); relight(); }});
   // how the picture is smoothed and how sharp it is (picture.js): to look at, with the pictures per second in the corner
-  const pick = (names, set) => { let now = names[0][1]; const chips = names.map(([name, v]) => [v, chip(name, () => { now = v; set(v); mark(); }, true)]), mark = () => { for (const [v, b] of chips) b.setAttribute('aria-pressed', String(now === v)); }; mark(); return chips.map(c => c[1]); };
-  const edges = pick([['Wie heute', 'msaa'], ['Nachgeglättet', 'after'], ['Ungeglättet', 'none']], v => { window.FK.perf.picture.mode = v; });
+  const pick = (names, set, now = names[0][1]) => { const chips = names.map(([name, v]) => [v, chip(name, () => { now = v; set(v); mark(); }, true)]), mark = () => { for (const [v, b] of chips) b.setAttribute('aria-pressed', String(now === v)); }; mark(); return chips.map(c => c[1]); };
+  const edges = pick([['Wie heute', 'msaa'], ['Nachgeglättet', 'after'], ['Ungeglättet', 'none']], v => window.FK.perf.picture.choose(v), window.FK.perf?.picture?.mode);
   const sharpness = pick([['Von selbst', null], ['1,5', 1.5], ['1,25', 1.25], ['1', 1]], v => window.FK.perf.fix(v));
   const list = h('div', {class: 'ff-test-list', id: 'ff-test-list', hidden: true, role: 'group', 'aria-label': 'Orte und Wetter'},
     group('Tempo', [chip('Tempo-Test starten', () => { close(); speed.start(); }), chip('Genaue Messung', () => { close(); speed.start(true); }), chip('Bildvergleich', () => { close(); speed.start(false, true); })]), group('Kanten', edges), group('Schärfe', sharpness), group('Wetter', sky.map(s => s[1])), group('Licht', light.map(l => l[1])), group('Orte', SPOTS.map(s => place(...s))), group('Freunde', friends));
