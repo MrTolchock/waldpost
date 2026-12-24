@@ -327,3 +327,13 @@ Owner's sign-off on the tappable proposal («Build it as shown»). Rätsel scree
 - **Keypad**: the shared window with its drawn X; keys at least 44 px high, on a phone held sideways beside the question.
 - **Parents' area**: flat and denser than the child's screens, because adults read it: a rail with four pages (a bottom row on phones), Baloo 2 only for headings, Andika for the rest. Green marks the chosen child, page and number, rust only «schwer». Dots show ten first tries, filled or open, so they do not depend on colour. No Stufen numbers.
 - Checked at 1080 × 810, 810 × 1080, 844 × 390, 390 × 844 and 320 px: no sideways scrolling, nothing cut off.
+
+## The snowy mountain — 24 December 2026, Entwicklung 12.0.12
+
+Owner's picks from the forest proposal, part 15 (all five): «build this, it looks great». Rätsel screens and every puzzle fingerprint are unchanged; no new pictures.
+
+- **Rock and snow**: two rock horns with ribs and gullies stand over the snowfield. Snow lies wherever it is flat enough, ends in a crisp rim, is blue in the shade and combed by the wind. Before, it was a smooth white dome with mossy stones on it. The way up, the slope Fuchs slides down, the cross and the snowman stay as they were.
+- **View from the top**: a drifting sea of fog, wooded hills and the Alps, glowing in the evening and grey in falling snow, in place of the flat green valley.
+- **Camera**: on the mountain it comes down behind Fuchs and looks up.
+- **Life**: stone pines under snow, red and white way posts, snow blown off the horns, jackdaws. No butterflies or mossy stones on the snow.
+- Drawing time on a test computer 1 to 24 % below 12.0.10, depending on the place; not measured on the iPad.
