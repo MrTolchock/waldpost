@@ -13,5 +13,11 @@ test('every little secret lies where Fuchs can get to it, away from friends and 
  assert.ok(T.snow(...all.of.snowball.at)>.9);assert.ok(all.of.pebbles.stand.wet>5,'room for the pebble to skip');
 });
 test('only what the owner picked is in the game',async()=>{
- const {S,c}=await forest(),game=S.createSecrets(c);assert.deepEqual(Object.keys(game.of),S.PICKED);assert.ok(S.PICKED.every(k=>S.SECRETS.includes(k)));assert.equal(game.clearing({x:0,z:0}),null);
+ const {S,c}=await forest(),game=S.createSecrets(c);assert.deepEqual(Object.keys(game.of),S.PICKED);assert.ok(S.PICKED.every(k=>S.SECRETS.includes(k)));assert.equal(S.createSecrets(c,[]).clearing({x:0,z:0}),null);
+});
+test('a bark boat floats down the brook to the reeds without getting stuck, turning and rocking on the way',async()=>{
+ const {W}=await forest(),D=await load('js/friends/world/secrets/drift.js'),T=W.terrain,at=T.streamAt(15,2.5),stream=at.stream,first=at.i,last=T.streamAt(1.4,56.3).i,stones=D.stonesOf(T,stream,first-8,last+8),drift=D.createDrift({stream,stones,last});assert.ok(stones.length>5,'there are stones on the way');
+ for(let k=0;k<6;k++){const w=drift.at(first,{}),b=drift.launch({k},first,w.x+.45-k*.18,w.z,Math.atan2(w.dx,w.dz),w.dx*1.5,w.dz*1.5);let t=0,yaw=[9,-9],roll=0,bumps=0;
+  while(b.i<last-4&&t<120){if(drift.move(b,1/30))bumps++;t+=1/30;const h=drift.at(b.i),off=Math.abs((b.x-h.x)*-h.dz+(b.z-h.z)*h.dx);assert.ok(off<h.half+.12,'it stays on the water at '+b.i);yaw=[Math.min(yaw[0],b.yaw),Math.max(yaw[1],b.yaw)];roll=Math.max(roll,Math.abs(b.roll));}
+  assert.ok(t<75,'boat '+k+' arrives, '+t);assert.ok(yaw[1]-yaw[0]>1.2&&roll>.12&&roll<=.43,'it turns and rocks');assert.ok(bumps<14);}
 });

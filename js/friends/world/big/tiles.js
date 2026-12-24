@@ -54,6 +54,14 @@ function frontFirst(buf, z0) {
   buf.idx = out;
 }
 
+/** What grows and lies beside running water at its sample `k`: reeds, perhaps a stone, a pebble in the bed. The bark boat (secrets/drift.js) bumps against the same stones. */
+export function bankAt(T, s, k) {
+  const p = s.samples[k], Rs = rng(tileSeed(SEED + 2, k, s.N)), tt = k / s.N, w = s.width(k) / 2, q = s.samples[Math.min(s.N, k + 1)], o = s.samples[Math.max(0, k - 1)], dx = q.x - o.x, dz = q.z - o.z, l = Math.hypot(dx, dz) || 1, out = {reeds: [], stone: null, pebble: null};
+  if (fbm(tt * 30 + s.N, 2) > .55 && T.snow(p.x, p.z) < .05) for (const side of [-1, 1]) { if (Rs() < .45) continue; const off = w + .05 + Rs() * .4, x = p.x - dz / l * off * side, z = p.z + dx / l * off * side; if (T.pathAt(x, z).d < 1.2 || T.onCrossing(x, z) || T.stillDepth(x, z) > .05) continue; out.reeds.push({x, z, sc: .8 + Rs() * .5, ry: Rs() * TAU}); }
+  if (k % 8 === 0 && fbm(tt * 22, 7 + s.N) > .5) { const side = Rs() < .5 ? -1 : 1, off = w + (Rs() - .3) * .6, x = p.x - dz / l * off * side, z = p.z + dx / l * off * side; if (T.pathAt(x, z).d > 1 && !T.onCrossing(x, z)) out.stone = {x, z, sc: .22 + Rs() * .4, ry: Rs() * TAU}; }
+  { const off = (Rs() * 2 - 1) * w * .9; out.pebble = {x: p.x - dz / l * off, z: p.z + dx / l * off, v: .7 + Rs() * .5, sc: .05 + Rs() * .08, ry: Rs() * TAU}; } return out;
+}
+
 /* ---------- the tile ---------- */
 export function* buildBigTile(world, look, i, j, ring) {
   const {M} = look, T = world.terrain, L = world.layout, t = templates(), bt = bigTemplates(), x0 = i * TILE, z0 = j * TILE;
@@ -192,10 +200,9 @@ export function* buildBigTile(world, look, i, j, ring) {
     for (let k = 0; k <= s.N; k += 4) {
       const p = s.samples[k]; if (!inTile(p.x, p.z)) continue;
       if (k % 32 === 0) yield 'brook';
-      const Rs = rng(tileSeed(SEED + 2, k, s.N)), tt = k / s.N, w = s.width(k) / 2, q = s.samples[Math.min(s.N, k + 1)], o = s.samples[Math.max(0, k - 1)], dx = q.x - o.x, dz = q.z - o.z, l = Math.hypot(dx, dz) || 1;
-      if (fbm(tt * 30 + s.N, 2) > .55 && T.snow(p.x, p.z) < .05) for (const side of [-1, 1]) { if (Rs() < .45) continue; const off = w + .05 + Rs() * .4, x = p.x - dz / l * off * side, z = p.z + dx / l * off * side; if (T.pathAt(x, z).d < 1.2 || T.onCrossing(x, z) || T.stillDepth(x, z) > .05) continue; const sc = .8 + Rs() * .5; foliage.add(t.reeds, {x, y: T.ground(x, z) - .05, z, ry: Rs() * TAU, sx: sc, sy: sc, sz: sc, cell: ATLAS.reeds, up: true}); }
-      if (k % 8 === 0 && fbm(tt * 22, 7 + s.N) > .5) { const side = Rs() < .5 ? -1 : 1, off = w + (Rs() - .3) * .6, x = p.x - dz / l * off * side, z = p.z + dx / l * off * side; if (T.pathAt(x, z).d > 1 && !T.onCrossing(x, z)) { const sc = .22 + Rs() * .4; rocks.add(sc > .45 ? t.boulder : t.rock, {x, y: T.ground(x, z) + .02, z, ry: Rs() * TAU, sx: sc, sy: sc, sz: sc}); } }
-      { const off = (Rs() * 2 - 1) * w * .9, x = p.x - dz / l * off, z = p.z + dx / l * off, v = .7 + Rs() * .5, sc = .05 + Rs() * .08; rocks.add(t.pebble, {x, y: T.ground(x, z) + .02, z, ry: Rs() * TAU, sx: sc, sy: sc, sz: sc, c: tone.setRGB(v, v * .95, v * .85)}); }
+      const bank = bankAt(T, s, k); for (const r of bank.reeds) foliage.add(t.reeds, {x: r.x, y: T.ground(r.x, r.z) - .05, z: r.z, ry: r.ry, sx: r.sc, sy: r.sc, sz: r.sc, cell: ATLAS.reeds, up: true});
+      if (bank.stone) { const {x, z, ry, sc} = bank.stone; rocks.add(sc > .45 ? t.boulder : t.rock, {x, y: T.ground(x, z) + .02, z, ry, sx: sc, sy: sc, sz: sc}); }
+      { const {x, z, v, sc, ry} = bank.pebble; rocks.add(t.pebble, {x, y: T.ground(x, z) + .02, z, ry, sx: sc, sy: sc, sz: sc, c: tone.setRGB(v, v * .95, v * .85)}); }
     }
   }
   yield 'shore';

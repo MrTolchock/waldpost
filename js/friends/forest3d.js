@@ -376,7 +376,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     cup = gear.piece('cup'); cup.position.set(at.x, t.y + .816, at.z); cup.rotation.y = t.yaw - .5; cup.scale.setScalar(FOX_H); cup.name = 'picnic cup'; scene.add(cup); }
   for (const [k, p] of Object.entries(visits.all)) TAPPED[k] = ['in', 0, 1.0, p.size];
   // the little secrets: dandelions, leaves, a boat of bark (world/secrets)
-  const secrets = createSecrets({scene, world: WORLD, groundY, gear, cue, spray: visits.spray, drop: (x, z, s) => waterLife.drop(x, z, s), puff}, secretKinds); Object.assign(TAPPED, secrets.tapped);
+  const secrets = createSecrets({scene, world: WORLD, look, groundY, gear, cue, spray: visits.spray, drop: (x, z, s) => waterLife.drop(x, z, s), puff}, secretKinds); Object.assign(TAPPED, secrets.tapped);
   const things = [...seats, {kind: 'log', ...through.along(0), touch: [-1.3, -.45, .45, 1.3].map(t => { const {x, z} = through.along(t); return [x, groundY(x, z) + .75, z, 1]; })}, ...spots.filter(p => TAPPED[p.kind] && p.kind !== 'log').map(p => ({...p, berry: WORLD.layout.WONDERS.find(w => w.x === p.x && w.z === p.z)?.berry})), ...Object.entries(visits.all).map(([kind, p]) => ({kind, x: p.hole.x, z: p.hole.z, up: p.up, stand: p.stand, touch: p.touch, inCave: !!p.cave})), ...secrets.things];
   { const w = WORLD.layout.WONDERS.find(q => q.kind === 'ring'); if (w) for (let k = 0; k < 12; k++) things.push({kind: 'ring', x: w.x + Math.cos(k / 12 * TAU) * 1.35, z: w.z + Math.sin(k / 12 * TAU) * 1.35}); }
   const seen = new THREE.Vector3();
