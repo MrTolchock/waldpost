@@ -337,3 +337,4 @@ Owner's picks from the forest proposal, part 15 (all five): «build this, it loo
 - **Camera**: on the mountain it comes down behind Fuchs and looks up.
 - **Life**: stone pines under snow, red and white way posts, snow blown off the horns, jackdaws. No butterflies or mossy stones on the snow.
 - Drawing time on a test computer 1 to 24 % below 12.0.10, depending on the place; not measured on the iPad.
+- **Swamp** (owner, the same day: «a bit more foggy that it feels a bit mysterious»): grey-green fog closes in behind the boardwalk, the sun is weaker, and broader veils drift over the pools. The haze over all areas now really takes the area's own colour; it had stayed cream everywhere.

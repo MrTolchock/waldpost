@@ -46,7 +46,7 @@ const feetY = (x, z, r = .2) => Math.min(groundY(x, z), groundY(x + r, z), groun
 
 export function createForest({renderer, software, onPosition, onAction, onMove, onNear, perf, weather = createWeather()}) {
   const R = rng(97), scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(42, 1, .1, 160);
-  scene.background = WORLD.fog.color; scene.fog = new THREE.Fog(WORLD.fog.color, WORLD.fog.near, WORLD.fog.far);
+  scene.background = WORLD.fog.color; scene.fog = new THREE.Fog(WORLD.fog.color, WORLD.fog.near, WORLD.fog.far); scene.fog.color = WORLD.fog.color;   // the same object, not a copy: the haze changes with the area, the hour and the weather
   const sunDir = WORLD.sunDir;
   /* The sky and the land far away are painted last of all solid things, and only where nothing stands in front of them:
      every pixel of theirs counts as the farthest there is. Drawn first, as they were, most of them was painted over. */
@@ -136,7 +136,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
       fragmentShader: 'uniform vec3 uHaze,uFox,uSun;uniform vec2 uFog;uniform float uLight,uFrom;varying vec3 vC,vW,vN;varying float vDepth;void main(){if(distance(vW.xz,uFox.xz)<uFrom)discard;vec3 c=vC*uLight*(.58+.55*max(dot(normalize(vN),uSun),0.));gl_FragColor=vec4(mix(c,uHaze,smoothstep(uFog.x,uFog.y,vDepth)),1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'}));
     backdrop.name = 'backdrop hills'; backdrop.renderOrder = BEHIND + 1; behind(backdrop); backdrop.frustumCulled = false; scene.add(backdrop);
   }
-  const MOODS = {wood: ['#e6e1c2', 36, 112], meadow: ['#eeead0', 42, 124], swamp: ['#ccd6bd', 20, 82], rock: ['#e2e7dd', 40, 124], spruce: ['#d9ddc6', 32, 104]}, moodC = new THREE.Color(), moodT = new THREE.Color();
+  const MOODS = {wood: ['#e6e1c2', 36, 112], meadow: ['#eeead0', 42, 124], swamp: ['#a9b8a8', 13, 47], rock: ['#e2e7dd', 40, 124], spruce: ['#d9ddc6', 32, 104]}, moodC = new THREE.Color(), moodT = new THREE.Color();
   /** Lean the haze toward the area Fuchs is in (the water and the backdrop share the colour object). */
   /* ---------- weather (js/friends/weather.js): a shower dims and greys the light, the ground darkens and dries again ---------- */
   const CAVE_DARK = new THREE.Color('#040405'), CAVE_FILL = new THREE.Color('#a9dcea'), WATER_SKY = new THREE.Color('#dcefe6'), WATER_SUN = new THREE.Color('#fff1c8'), EVENING = new THREE.Color('#ffb078'), EVENING_FILL = new THREE.Color('#ffb372'), DEN_FILL = new THREE.Color('#ffcf94'), DEN_SKY = new THREE.Color('#e9c79c'), FILL = new THREE.Color('#fff4e0'), RAINY = new THREE.Color('#9fa9a6'), GREY_TOP = new THREE.Color('#9aa6a8'), GREY_HORIZON = new THREE.Color('#c3c6bd'), HEMI_SKY = new THREE.Color('#e4f0ff'), HEMI_RAIN = new THREE.Color('#c9d0d6');
@@ -163,7 +163,8 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     tod += THREE.MathUtils.clamp(todTo - tod, -dt / 30, dt / 30); blendTod();
     // the sun moves with the day; the (static) shadow map is redrawn only now and then while it does
     if (sunDir.distanceToSquared(todBase.dir) > 1e-6 && (time - sunAt > .5 || Math.abs(todTo - tod) < 1e-4)) { sunDir.copy(todBase.dir); sunAt = time; shadow.force = true; }
-    sun.color.copy(todBase.sun); sun.intensity = todBase.si * (1 - .75 * r) + .25 * f; backdrop.material.uniforms.uLight.value = todBase.hi / 1.35 * (1 - .2 * r); fill.intensity = todBase.fill * (1 - .25 * r); hemi.intensity = todBase.hi * (1 - .2 * r); hemi.color.copy(todBase.sky).lerp(HEMI_RAIN, r); hemi.groundColor.copy(todBase.ground);
+    sun.color.copy(todBase.sun); sun.intensity = (todBase.si * (1 - .75 * r) + .25 * f) * (1 - .4 * (sound.swamp || 0));   // the fog over the swamp swallows a part of the sun
+    backdrop.material.uniforms.uLight.value = todBase.hi / 1.35 * (1 - .2 * r); fill.intensity = todBase.fill * (1 - .25 * r); hemi.intensity = todBase.hi * (1 - .2 * r); hemi.color.copy(todBase.sky).lerp(HEMI_RAIN, r); hemi.groundColor.copy(todBase.ground);
     skyU.top.value.copy(todBase.top).lerp(GREY_TOP, r * .85); skyU.top.value.lerp(ALP_SKY, alps * .75 * (1 - dusk())); skyU.horizon.value.copy(todBase.hor).lerp(GREY_HORIZON, r * .8); skyU.horizon.value.lerp(ALP_HORIZON, alps * .7 * (1 - dusk())); skyU.glow.value = todBase.glow * (1 - r * .9) + f * .3;
     if (look.M.ground) look.M.ground.color.setScalar(1 - .2 * w.wet);
     // the water takes the light of the hour: the evening sky lies in it, and it darkens with the wood
@@ -197,7 +198,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     const ck = caveEase(); WORLD.fog.color.copy(mood.colour).lerp(CAVE_DARK, ck);
     const lift = reveal * reveal * (3 - 2 * reveal); scene.fog.near = lerp(mood.near * lerp(.75, 1, lift), 8, ck); scene.fog.far = lerp(mood.far * lerp(.85, 1, lift), 32, ck); 
     // up on the snow (and high in the Eule's tree) the air is clear: the whole wood lies below and the Alps stand behind it
-    vista += ((visits.open ? 1 : sound.snow || 0) * (1 - rain) - vista) * (k === 1 ? 1 : Math.min(1, dt * .7)); const clearK = vista * (1 - ck); horizon.material.uniforms.uClear.value = clearK; valley.material.uniforms.uClear.value = clearK; valley.material.uniforms.uNoise.value = look.T.noise || null; valley.visible = clearK > .01 && !!look.T.noise; if (clearK > .01) { scene.fog.near = lerp(scene.fog.near, 62, clearK); scene.fog.far = lerp(scene.fog.far, 250, clearK); }
+    vista += ((visits.open ? 1 : sound.snow || 0) * (1 - rain) - vista) * (k === 1 ? 1 : Math.min(1, dt * .7)); const clearK = vista * (1 - ck); horizon.material.uniforms.uClear.value = clearK - 1.9 * (1 - ck) * (visits.open ? 0 : b.swamp); valley.material.uniforms.uClear.value = clearK; valley.material.uniforms.uNoise.value = look.T.noise || null; valley.visible = clearK > .01 && !!look.T.noise; if (clearK > .01) { scene.fog.near = lerp(scene.fog.near, 62, clearK); scene.fog.far = lerp(scene.fog.far, 250, clearK); }
     if (!panorama.ready && Math.hypot(pos.x - MOUNTAIN.x, pos.z - MOUNTAIN.z) < 75) { panoramaSteps ||= panorama.steps(); const end = performance.now() + ((sound.snow || 0) > .3 ? 7 : 3); do if (panoramaSteps.next().done) break; while (performance.now() < end); }
     { const want = panorama.ready && !visits.inside ? (sound.snow || 0) * (1 - ck) : 0; alps += (want - alps) * (k === 1 ? 1 : Math.min(1, dt * .9)); }
     alpine.value.set(dusk() * (1 - rain), (1 - rain) * (1 - .6 * dusk()), clockNow);
@@ -517,6 +518,15 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   function routeFailure(reason, tap, id) {
     const near = tap && spots.reduce((best, q) => { const d = Math.hypot(q.x - tap.x, q.z - tap.z); return d < 8 && (!best || d < best.d) ? {kind: q.kind, d} : best; }, null);
     onMove({event: 'route_failure', reason, area: 'forest', destination: id, ...(tap ? {x: r1(tap.x), z: r1(tap.z)} : {}), foxX: r1(pos.x), foxZ: r1(pos.z), nearWonder: near ? near.kind : null, cave: caveK > .5});
+  }
+  /** Where a ray meets the snowy mountain (its ground and rocks) nearer than `far`, or null. */
+  function onMountain(ray, far) {
+    const T = WORLD.terrain, p = new THREE.Vector3(), above = d => { ray.at(d, p); return p.y - T.ground(p.x, p.z) - T.crag(p.x, p.z); };
+    for (let d = 1.5, last = 1; d < far + .5; last = d, d += .4) {
+      if (above(d) > 0) continue; let a = last, b = d; for (let k = 0; k < 6; k++) { const m = (a + b) / 2; if (above(m) > 0) a = m; else b = m; }
+      ray.at(b, p); return T.snow(p.x, p.z) > .05 || T.crag(p.x, p.z) > 0 ? p : null;
+    }
+    return null;
   }
   function walkTo(target, id = null) { if (through.inside) { afterLog = () => walkTo(target, id); return; } if (paddle.on) { ring.position.set(target.x, groundY(target.x, target.z) + .05, target.z); ring.visible = true; paddle.ashore(target.x, target.z, () => walkTo(target, id)); return; } errand = null; const tapped = target.clone(); target = besideFigures(nearestWalkable(target)); const route = plan(target); if (!route) { routeFailure('blocked', tapped, id); return; } path = route; destination = path.shift(); arrival = id; stuck = 0; replans = 0; stuckAt.set(pos.x, pos.z); ring.position.set(target.x, groundY(target.x, target.z) + .05, target.z); ring.visible = true; onMove({event: 'movement_destination', destination: id, x: target.x, z: target.z, area: 'forest'}); }
   /** Into the pond or the pool under the waterfall, and to (x, z) there. */
@@ -850,7 +860,11 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
       const T = WORLD.terrain, under = (x, z) => T.cave(x, z).roof > .5;
       if (caveK > .5) { const p = raycaster.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -groundY(pos.x, pos.z)), new THREE.Vector3()); if (p) walkTo(nearestWalkable(p, (x, z) => T.cave(x, z).k > .5)); return; }
       const roof = streamer.landmarks.cave?.roof, onRoof = roof && raycaster.intersectObject(roof, false)[0]?.point;
-      const hit = raycaster.intersectObjects(streamer.terrain(), false)[0]?.point || raycaster.ray.intersectPlane(floor, new THREE.Vector3());
+      // The mountain's snow and rock lie over the ground tiles, which leave out what is hidden: there the ray looks for
+      // the mountain itself. A tap on its rocks means the nearest place beside them where Fuchs can stand.
+      const tile = raycaster.intersectObjects(streamer.terrain(), false)[0]?.point, high = onMountain(raycaster.ray, tile ? tile.distanceTo(raycaster.ray.origin) : 90);
+      if (high) { walkTo(nearestWalkable(high, walkable)); return; }
+      const hit = tile || raycaster.ray.intersectPlane(floor, new THREE.Vector3());
       if (onRoof && hit && under(hit.x, hit.z) && onRoof.distanceTo(raycaster.ray.origin) < hit.distanceTo(raycaster.ray.origin)) { walkTo(nearestWalkable(onRoof, (x, z) => !under(x, z))); return; }
       { const w = paddle.under(raycaster.ray); if (w && !raycaster.intersectObjects(streamer.terrain(), false).some(h => h.point.y > (T.stillLevel(w.x, w.z) || 0) + .1 && h.distance < raycaster.ray.origin.distanceTo(corner.set(w.x, T.stillLevel(w.x, w.z), w.z)))) { swimTo(w); return; } }
       if (hit) walkTo(hit);
