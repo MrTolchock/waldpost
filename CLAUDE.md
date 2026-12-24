@@ -6,7 +6,7 @@ Open the document for the kind of work at hand: [documentation overview](docs/RE
 
 - In every user-facing label, call the games **Rätsel** and their individual tasks **Aufgaben**. Keep internal IDs, routes, save keys and historical review records stable.
 - Propose appearance changes first as a Heute/Vorschlag comparison of every distinct screen ([tools/raetsel-ansichten](tools/raetsel-ansichten/README.md)) and implement them after the owner's sign-off.
-- Every Rätsel uses the shared renderers, five distinct iterations, no hints or timer, the common feedback and celebration, and individual adult review. Only the owner approves Aufgaben: do not generate or ship approvals.
+- Every Rätsel uses the shared renderers, five distinct iterations, no hints or timer, the common feedback and celebration, and individual adult review. The answer first plays out in the picture, then the common feedback follows ([blueprint](design/PUZZLE-BLUEPRINT.md#the-answer-happens)). Only the owner approves Aufgaben: do not generate or ship approvals.
 - Learning pictures and all character portraits in the interface use the one painted style and cast (`FK.friendsArt.portrait`); only the freely explorable world uses 3D models. The visual style lists the treatment for every icon, the map and the fonts.
 - After map changes, keep pins and geography on their calibrated positions and run `node tools/map/layout.cjs --check`.
 - Set the Waldpost-Stufe of new or changed Rätsel yourself through the written rule in `js/friends/puzzle-levels.js` ([levels](design/LEVELS.md)); it needs no separate confirmation by the owner.

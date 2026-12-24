@@ -60,7 +60,7 @@ First estimates (all current content lies in 1.1–1.4):
 | --- | --- | --- |
 | Mengen vergleichen | 1.1 | quantities to 10 |
 | Reime erkennen | 1.1 | hearing rhymes |
-| Mengen gezielt zählen | 1.1–1.2 | to 10 / 11–15 |
+| Mengen gezielt zählen | 1.1–1.2 | to 10 / 11–15; checking the Igel's counting to 10 / to 20 (version 13) |
 | Mengen addieren | 1.1–1.2 | sum to 5 / 6–10 |
 | Zahlennachbarn bestimmen | 1.1–1.2 | to 10 / to 20 |
 | Muster fortsetzen | 1.1–1.4 | unit of three / four; building the pattern on with a unit of three / four / five (1.2 / 1.3 / 1.4, since 10.2.2) |
@@ -74,7 +74,7 @@ First estimates (all current content lies in 1.1–1.4):
 | Zahlen zerlegen (Brücke bauen) | 1.2–1.4 | two logs, gap to 10 / gap 11–15 / three logs (new, 10.2.2) |
 | Silben zu Wörtern verbinden | 1.2–1.3 | two / three syllables |
 | Einen Vokal ergänzen | 1.2–1.4 | up to 4 / 5–6 / more letters |
-| Lesen und verstehen | 1.2–1.4 | colour sentences / up to 5 words / longer questions |
+| Lesen und verstehen | 1.2–1.4 | colour sentences / up to 5 words / longer questions and sentences with one wrong word (version 13) |
 | Gegenstände merken | M1 | four things |
 | Verstecke wiederfinden | M1–M3 | three / four acorns in 9 holes / five in 12 (new, 10.2.2) |
 
