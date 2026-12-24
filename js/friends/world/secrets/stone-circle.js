@@ -1,6 +1,5 @@
 /* The circle of old stones by the meadow (built by big/wonders.js). A tap on one of them and Fuchs hops up, and from there
-   from stone to stone all the way round. Every stone hums its own note when he lands on it, so where he starts makes another
-   tune. */
+   from stone to stone all the way round. All one hears is his paws on the stone and the moss. */
 import {THREE} from '../../../scene/materials.js';
 import {TAU, part, trick} from './common.js';
 
@@ -21,9 +20,9 @@ export function stoneCircle(c) {
     },
     update(t, dt, reduced) {
       const {way} = run, n = way.length - 1;
-      if (reduced) { if (!run.landed) { run.landed = 1; c.cue('hum' + way[1].k); } return t > 2.4 ? null : {state: trick('listen', t / 2.4), yaw: Math.atan2(way[1].x - way[0].x, way[1].z - way[0].z)}; }
+      if (reduced) { if (!run.landed) { run.landed = 1;  } return t > 2.4 ? null : {state: trick('listen', t / 2.4), yaw: Math.atan2(way[1].x - way[0].x, way[1].z - way[0].z)}; }
       const i = Math.min(n - 1, Math.floor(t / HOP)), u = Math.min(1, t / HOP - i), a = way[i], b = way[i + 1], k = part(u, ...AIR), over = t > n * HOP; if (t > n * HOP + JOY) return null;
-      const done = i + (u >= AIR[1] ? 1 : 0); if (done > run.landed) { run.landed = done; const s = way[done]; if (s.k != null) { c.cue('hum' + s.k); c.puff(s.x, s.y, s.z, 3); } else c.cue('knock', .4); }
+      const done = i + (u >= AIR[1] ? 1 : 0); if (done > run.landed) { run.landed = done; const s = way[done]; if (s.k != null) { c.cue('pawstone'); c.puff(s.x, s.y, s.z, 3); } else c.cue('knock', .4); }
       const x = a.x + (b.x - a.x) * k, z = a.z + (b.z - a.z) * k, y = a.y + (b.y - a.y) * k + Math.sin(k * Math.PI) * (FIRST + Math.max(0, b.y - a.y) * .25);
       if (over) return {state: {action: 'gesture', gesture: 'cheer', u: part(t, n * HOP, n * HOP + JOY)}, yaw: .2, at: {x: b.x, y: b.y, z: b.z}, flat: true, pos: {x: b.x, z: b.z}, look: {x: b.x, z: b.z, up: 0}, tight: .5};
       return {state: trick('hopin', u), yaw: Math.atan2(b.x - a.x, b.z - a.z), at: {x, y, z}, flat: true, look: {x: w.x + (x - w.x) * .6, z: w.z + (z - w.z) * .6, up: .3}, tight: .15};
