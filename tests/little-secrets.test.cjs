@@ -27,3 +27,9 @@ test('from anywhere in the hall of the cave Fuchs walks straight to the door of 
  for(const [a,b] of [[7.2,18.2],[13,21],[20.2,21],[12,25.5]]){const way=W.plan(C.x+a,C.z-b,x,z);assert.ok(way,'a way from '+a+', '+b);let px=C.x+a,pz=C.z-b;
   for(const [qx,qz] of way){for(let k=0;k<=8;k++)assert.ok(W.terrain.cave(px+(qx-px)*k/8,pz+(qz-pz)*k/8).roof>0,'it stays in the cave');px=qx;pz=qz;}}
 });
+test('every stone of the circle can be walked up to from every side',async()=>{
+ const {W,S,c}=await forest(),all=S.createSecrets(c);
+ for(const p of all.of.circle.places)for(const from of [[-66,22],[-70,27],[-74.5,20]]){
+  const way=W.plan(...from,p.stand.x,p.stand.z);assert.ok(way,'a way to stone '+p.k);assert.ok(Math.hypot(way.at(-1)[0]-p.stand.x,way.at(-1)[1]-p.stand.z)<.3);
+ }
+});
