@@ -48,7 +48,7 @@ export async function measureParts({renderer, scene, camera, mirror, rest, stopp
   }
   // other ways to draw the same picture
   const way = async (name, change) => { if (!stopped()) out.ways.push([name, full - await share(change)]); };
-  draw(); if (mirror?.again?.()) { const t = []; for (let i = 0; i < 6; i++) { const t0 = performance.now(); mirror.again(); draw(); t.push(performance.now() - t0); } out.parts.push(['the mirrored wood (every second picture)', t.reduce((a, b) => a + b, 0) / t.length - full]); }
+  draw(); if (mirror?.again?.()) { const t = []; for (let i = 0; i < 6; i++) { const t0 = performance.now(); mirror.again(); draw(); t.push(performance.now() - t0); } out.parts.push(['the mirrored wood (every third picture)', t.reduce((a, b) => a + b, 0) / t.length - full]); }
   await way('without sun shadows', () => { const l = meshes.filter(o => o.receiveShadow); for (const o of l) o.receiveShadow = false; return () => { for (const o of l) o.receiveShadow = true; }; });
   const plain = new Map(), basic = m => { if (!plain.has(m)) plain.set(m, new THREE.MeshBasicMaterial({map: m.map, alphaTest: m.alphaTest, side: m.side, vertexColors: m.vertexColors, transparent: m.transparent, depthWrite: m.depthWrite})); return plain.get(m); };
   await way('without any lighting', () => { const l = meshes.filter(o => o.material.isMeshLambertMaterial && o.name !== 'coat').map(o => [o, o.material]); for (const [o, m] of l) o.material = basic(m); return () => { for (const [o, m] of l) o.material = m; }; });

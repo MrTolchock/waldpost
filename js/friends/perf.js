@@ -73,7 +73,7 @@ export function createPerf(renderer, {software = false, canvas = renderer.domEle
   // The corner number: one small text, written at most once a second. The children's version never creates it.
   const meter = window.FK?.CHANNEL === 'dev' && params.get('perf') !== '1' ? createFpsMeter() : null;
   // The speed test (speed-test.js) sees every frame, at full sharpness: `watcher` gets the interval and the time the game itself worked.
-  let watcher = null, locked = false, began = 0, interval = null; stats.full = max;
+  let watcher = null, locked = false, fixed = null, began = 0, interval = null; stats.full = max;
   const sharpness = next => { if (next !== stats.scale) { stats.scale = next; renderer.setPixelRatio(next); } };
   let badge = null, shown = null, running = false;
   function showFps(fps) {
@@ -88,10 +88,12 @@ export function createPerf(renderer, {software = false, canvas = renderer.domEle
       stats.frames++;
       if (!active || intervalMs <= 0 || intervalMs > 250) return;
       sum += intervalMs; if (++count >= 60) { stats.frameMs = sum / count; stats.fps = 1000 / stats.frameMs; sum = 0; count = 0; }
-      if (!software && !locked && scaler.frame(intervalMs, now)) { stats.scale = scaler.scale; renderer.setPixelRatio(stats.scale); }
+      if (!software && !locked && fixed === null && scaler.frame(intervalMs, now)) { stats.scale = scaler.scale; renderer.setPixelRatio(stats.scale); }
     },
     /** The speed test's eye on every drawn frame of the forest; null ends it (`hold` keeps the sharpness for the next one; it is full unless `at` says less). */
-    watch(fn, hold = false, at = max) { watcher = fn; interval = null; locked = !!fn || hold; sharpness(locked ? Math.min(max, at) : scaler.scale); },
+    watch(fn, hold = false, at = max) { watcher = fn; interval = null; locked = !!fn || hold; sharpness(locked ? Math.min(max, at) : fixed ?? scaler.scale); },
+    /** Development (test-panel.js): this sharpness and no other; null lets the scaler decide again. */
+    fix(scale) { fixed = scale === null ? null : Math.min(max, scale); if (!locked) sharpness(fixed ?? scaler.scale); },
     /** Call once per animation frame for the corner number; `drawing` is true while the forest itself is on screen. */
     forest(intervalMs, drawing) {
       if (watcher && drawing) { interval = intervalMs; began = performance.now(); }
