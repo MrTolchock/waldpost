@@ -3,7 +3,7 @@ const SCOPE=self.registration.scope;
 // The development copy lives inside the children's site (…/dev/). Each copy keeps its own cache, and the children's
 // worker leaves everything under dev/ alone: it neither answers those requests nor removes their cached files.
 const NESTED=new URL('dev/',SCOPE).href,DEV=/\/dev\/$/.test(new URL(SCOPE).pathname);
-const CACHE = 'farbtupf-v12.0-d12.0.19-waldpost'+(DEV?'-dev':'');
+const CACHE = 'farbtupf-v12.0-d12.0.20-waldpost'+(DEV?'-dev':'');
 const own=url=>url.startsWith(SCOPE)&&(DEV||!url.startsWith(NESTED));
 const INDEX=new URL('index.html',SCOPE).href;
 const ACTIVE_MARKER=new URL('.farbtupf-active-cache',SCOPE).href;
@@ -400,7 +400,7 @@ const HASHES = {
   './js/friends/state.js':'4ca52c5f6a24ca8e',
   './js/friends/play-log.js':'5223994b971861ed',
   './js/friends/world.js':'8ef8a02d482f7a9f',
-  './js/friends/painted.js':'cbb8665df5dd5b35',
+  './js/friends/painted.js':'c162aad4277eedf3',
   './js/friends/perf.js':'992c8ad0a5f05f5b',
   './js/friends/world/index.js':'99e47708a22017b3',
   './js/friends/world/noise.js':'b36ee9cea01a9c02',
@@ -502,10 +502,10 @@ const HASHES = {
   './js/friends/gestures.js':'4311018db6bba203',
   './js/friends/fox-gear.js':'947cf9b4a6eab70b',
   './js/friends/audio.js':'cf0ba2d9a0db4a5b',
-  './js/friends/test-panel.js':'b17ba40f550759a6',
-  './js/friends/speed-test.js':'465bc3b86818cdf4',
+  './js/friends/test-panel.js':'63a4a0f37f433ffa',
+  './js/friends/speed-test.js':'6ef674b3b5a472e1',
   './js/friends/speed-parts.js':'842a2c823da303e3',
-  './js/friends/picture.js':'26052dca680efe59',
+  './js/friends/picture.js':'9b478ce9bb0aef76',
   './js/friends/weather.js':'93d0460f4638174b',
   './js/friends/soundscape.js':'fcb54154a6bf1838',
   './js/friends/game.js':'131bf8ed29ffa9db',
@@ -529,7 +529,7 @@ const HASHES = {
   './assets/waldatelier/discovery.webp':'41b72e4e03b70976',
   './assets/waldatelier/people.webp':'f718a68c558c538d',
   './assets/waldatelier/alphabet.webp':'0d6613bbf5c54cbc',
-  './js/core/util.js':'2578f7d5771217ca',
+  './js/core/util.js':'bd2d6287b1e74ecc',
   './js/core/store.js':'3b34e0a8b53de9e6',
   './js/core/sound.js':'9285b43ed456a155',
   './js/learn/glyphs.js':'ab725f1136abe9b5',
