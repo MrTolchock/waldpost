@@ -1,6 +1,8 @@
 /* A second, finer layer of grass and flowers right round Fuchs, on top of the tiles' own: the ground he walks through is
    the one the child looks at. It stands on a grid that wraps round him: a blade keeps its place in the wood, and only
-   the row he leaves behind moves to the front. Towards its edge it grows out of the ground, so nothing pops up. It uses
+   the row he leaves behind moves to the front. Towards its edge it gets
+   lower and thinner: every blade has a reach of its own, and it rises so slowly over the whole of it that one does not see
+   it grow while Fuchs walks. It uses
    the plants' picture, wind, shade and bending (textures.js); two draw calls. */
 import {THREE} from '../../scene/materials.js';
 import {patch, bendAt} from './textures.js';
@@ -8,7 +10,7 @@ import {hash} from './noise.js';
 import {Buffer, templates} from './tiles.js';
 import {ATLAS} from './big/atlas.js';
 
-const N = 30, STEP = .5, REACH = N * STEP / 2;
+const N = 52, STEP = .5, REACH = N * STEP / 2;
 
 export function createNearGrass({scene, world, look, software}) {
   if (software) return {update() {}, get count() { return 0; }};   // too slow without a graphics card
@@ -16,7 +18,7 @@ export function createNearGrass({scene, world, look, software}) {
   let grass = null, flowers = null, cells = null, count = 0, atI = NaN, atJ = NaN;
   function material(key, pick) {
     const mat = patch(new THREE.MeshLambertMaterial({map: look.T.plants, alphaTest: .5, side: THREE.DoubleSide, vertexColors: true}), {foliage: true, dapple: look.T.noise}, key), before = mat.onBeforeCompile;
-    mat.onBeforeCompile = (sh, r) => { before.call(mat, sh, r); sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n{ vec2 ffO = (modelMatrix * instanceMatrix * vec4(0., 0., 0., 1.)).xz - ffBend[0].xy; transformed *= 1. - smoothstep(${(REACH - 2.6).toFixed(1)}, ${(REACH - .3).toFixed(1)}, length(ffO)); }`);
+    mat.onBeforeCompile = (sh, r) => { before.call(mat, sh, r); sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n{ vec2 ffO = (modelMatrix * instanceMatrix * vec4(0., 0., 0., 1.)).xz - ffBend[0].xy; float ffR = ${REACH.toFixed(1)} * (.4 + .6 * fract(sin(dot(ffO + ffBend[0].xy, vec2(12.9898, 78.233))) * 43758.5453)); transformed *= max(0., 1. - dot(ffO, ffO) / (ffR * ffR)); }`);
       if (pick) sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float aCell;').replace('#include <uv_vertex>', '#include <uv_vertex>\nvMapUv.x += aCell;'); };
     return mat;
   }

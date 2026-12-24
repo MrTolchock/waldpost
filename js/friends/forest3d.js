@@ -77,7 +77,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   const horizon = new THREE.Mesh(new THREE.CylinderGeometry(84, 84, 30, 64, 1, true), new THREE.ShaderMaterial({side: THREE.BackSide, fog: false, depthWrite: false, transparent: true,
     uniforms: {uMap: {value: ridgeTex}, uHaze: {value: WORLD.fog.color}, uClear: {value: 0}},
     vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader: 'uniform sampler2D uMap;uniform vec3 uHaze;uniform float uClear;varying vec2 vUv;void main(){vec4 t=texture2D(uMap,vUv);float far=1.-smoothstep(.0,.55,1.-vUv.y);vec3 c=mix(t.rgb,uHaze,(.26+.24*far)*(1.-.55*uClear));gl_FragColor=vec4(mix(uHaze,c,t.a),max(t.a,step(vUv.y,.62))*.95);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'}));
+    fragmentShader: 'uniform sampler2D uMap;uniform vec3 uHaze;uniform float uClear;varying vec2 vUv;void main(){vec4 t=texture2D(uMap,vUv);float far=1.-smoothstep(.0,.55,1.-vUv.y);vec3 c=mix(t.rgb,uHaze,min(1.,(.26+.24*far)*(1.-.55*uClear)));gl_FragColor=vec4(mix(uHaze,c,t.a),max(t.a,step(vUv.y,.62))*.95);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'}));
   horizon.position.y = 4; horizon.renderOrder = -9; horizon.name = 'horizon'; scene.add(horizon);
   // From the top of the hill one looks down on more woods than the world has: a disc of tree tops far below, which
   // meets the foot of the painted band. Only seen up there.
@@ -136,7 +136,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
     backdrop = new THREE.Mesh(g, new THREE.ShaderMaterial({depthWrite: false, uniforms: {uHaze: {value: WORLD.fog.color}, uFox: {value: new THREE.Vector3()}, uSun: {value: sunDir}, uLight: {value: 1}, uFog: {value: new THREE.Vector2(WORLD.fog.near, WORLD.fog.far)}, uFrom: {value: NEAR}},
       vertexShader: 'attribute vec3 color;varying vec3 vC,vW,vN;varying float vDepth;void main(){vC=color;vW=position;vN=normal;vec4 mv=modelViewMatrix*vec4(position,1.);vDepth=-mv.z;gl_Position=projectionMatrix*mv;}',
-      fragmentShader: 'uniform vec3 uHaze,uFox,uSun;uniform vec2 uFog;uniform float uLight,uFrom;varying vec3 vC,vW,vN;varying float vDepth;void main(){if(distance(vW.xz,uFox.xz)<uFrom)discard;vec3 c=vC*uLight*(.58+.55*max(dot(normalize(vN),uSun),0.));gl_FragColor=vec4(mix(c,uHaze,smoothstep(uFog.x,uFog.y,vDepth)),1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'}));
+      fragmentShader: 'uniform vec3 uHaze,uFox,uSun;uniform vec2 uFog;uniform float uLight,uFrom;varying vec3 vC,vW,vN;varying float vDepth;void main(){if(distance(vW.xz,uFox.xz)<uFrom)discard;vec3 c=vC*uLight*(.58+.55*max(dot(normalize(vN),uSun),0.));gl_FragColor=vec4(c,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\ngl_FragColor.rgb=mix(gl_FragColor.rgb,linearToOutputTexel(vec4(uHaze,1.)).rgb,smoothstep(uFog.x,uFog.y,vDepth));}'}));
     backdrop.name = 'backdrop hills'; backdrop.renderOrder = BEHIND + 1; behind(backdrop); backdrop.frustumCulled = false; scene.add(backdrop);
   }
   const MOODS = {wood: ['#e6e1c2', 36, 112], meadow: ['#eeead0', 42, 124], swamp: ['#a9b8a8', 13, 47], rock: ['#e2e7dd', 40, 124], spruce: ['#d9ddc6', 32, 104]}, moodC = new THREE.Color(), moodT = new THREE.Color();
@@ -212,7 +212,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     const ck = caveEase(); WORLD.fog.color.copy(mood.colour).lerp(CAVE_DARK, ck);
     const lift = reveal * reveal * (3 - 2 * reveal); scene.fog.near = lerp(mood.near * lerp(.75, 1, lift), 8, ck); scene.fog.far = lerp(mood.far * lerp(.85, 1, lift), 32, ck); 
     // up on the snow (and high in the Eule's tree) the air is clear: the whole wood lies below and the Alps stand behind it
-    vista += ((visits.open ? 1 : sound.snow || 0) * (1 - rain) - vista) * (k === 1 ? 1 : Math.min(1, dt * .7)); const clearK = vista * (1 - ck); horizon.material.uniforms.uClear.value = clearK - 1.9 * (1 - ck) * (visits.open ? 0 : b.swamp); valley.material.uniforms.uClear.value = clearK; valley.material.uniforms.uNoise.value = look.T.noise || null; valley.visible = clearK > .01 && !!look.T.noise; if (clearK > .01) { scene.fog.near = lerp(scene.fog.near, 62, clearK); scene.fog.far = lerp(scene.fog.far, 250, clearK); }
+    vista += ((visits.open ? 1 : sound.snow || 0) * (1 - rain) - vista) * (k === 1 ? 1 : Math.min(1, dt * .7)); const clearK = vista * (1 - ck); horizon.material.uniforms.uClear.value = clearK - (1.9 + 2.9 * rain) * (1 - ck) * (visits.open ? 0 : b.swamp); valley.material.uniforms.uClear.value = clearK; valley.material.uniforms.uNoise.value = look.T.noise || null; valley.visible = clearK > .01 && !!look.T.noise; if (clearK > .01) { scene.fog.near = lerp(scene.fog.near, 62, clearK); scene.fog.far = lerp(scene.fog.far, 250, clearK); }
     if (!panorama.ready && Math.hypot(pos.x - MOUNTAIN.x, pos.z - MOUNTAIN.z) < 75) { panoramaSteps ||= panorama.steps(); const end = performance.now() + ((sound.snow || 0) > .3 ? 7 : 3); do if (panoramaSteps.next().done) break; while (performance.now() < end); }
     { const want = panorama.ready && !visits.inside ? (sound.snow || 0) * (1 - ck) : 0; alps += (want - alps) * (k === 1 ? 1 : Math.min(1, dt * .9)); }
     alpine.value.set(dusk() * (1 - rain), (1 - rain) * (1 - .6 * dusk()), clockNow);
@@ -357,8 +357,9 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   const paddle = createSwim({world: WORLD, spray: visits.spray, cue: type => cue(type), drop: (x, z, s) => waterLife.drop(x, z, s)});
   let reaction = null, standing = 0, errand = null, noticed = null, dressing = null, hello = null;
   /* How full the coats are (fur.js): thick next to Fuchs, gone where the plainer far model takes over; thinner for all when
-     the device has already lowered the picture's resolution as far as it goes. */
-  const coatShare = () => software ? 0 : perf?.stats && perf.stats.scale <= 1 && (window.devicePixelRatio || 1) > 1 ? .55 : 1;
+     the device has already lowered the picture's resolution as far as it goes, but never where the camera is close to Fuchs
+     (in the rooms, in scenes): there one would see the few layers as rings round his tail. */
+  const coatShare = () => software ? 0 : perf?.stats && perf.stats.scale <= 1 && (window.devicePixelRatio || 1) > 1 && !visits.inside ? Math.round(11 * (1 - .45 * THREE.MathUtils.smoothstep(camera.position.distanceTo(fox.position), 9, 13))) / 11 : 1;
   const coatAt = d => Math.round(12 * coatShare() * THREE.MathUtils.clamp((8 - d) / 4, 0, 1)) / 12;
   function cue(type, level) { sound.cues.push(level ? {type, level} : {type}); if (sound.cues.length > 4) sound.cues.shift(); }
   /* What a tap can send him to: the bushes (he eats a few berries), the fire (he sits down and warms his paws for as
@@ -782,7 +783,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     if (moving && !afloat && time - lastSample > 1) { lastSample = time; onPosition(pos.x, pos.z, WORLD.regionAt(pos.x, pos.z)?.id); }
     let closest = null, best = 3.2; if (!visits.busy) for (const [id, p] of Object.entries(forestPlaces)) { const d = Math.hypot(p.x - pos.x, p.z - pos.z); if (d < best) { closest = id; best = d; } } if (closest !== near) { near = closest; onNear(near); }
     const base = afloat && !afloat.landed ? afloat.y : feetY(pos.x, pos.z, .2), others = [...Object.entries(friends).map(([id, f]) => ({id, f, d: Math.hypot(f.x - pos.x, f.z - pos.z)})), {id: 'mailman', d: mailPos.distanceTo(pos)}].sort((a, b) => a.d - b.d); nearestFriend = others.find(o => o.f) || null;
-    if (visit) { sound.moving = visit.moving; sound.speed = visit.speed; fox.position.set(visit.x, visit.y + .01, visit.z); fox.rotation.y = visit.yaw; foxRig.update(dt, {moving: visit.moving, speed: visit.speed, reduced, ...visit.state}); foxShadow.position.set(visit.x, (visit.floor ?? visit.y) + .05, visit.z); }
+    if (visit) { sound.moving = visit.moving; sound.speed = visit.speed; fox.position.set(visit.x, visit.y + .01, visit.z); fox.rotation.y = visit.yaw; foxRig.lod(0, coatShare()); foxRig.update(dt, {moving: visit.moving, speed: visit.speed, reduced, ...visit.state}); foxShadow.position.set(visit.x, (visit.floor ?? visit.y) + .05, visit.z); }
     else {
       const doing = afloat && !afloat.landed ? afloat.state : react(dt, moving, reduced) || dress(dt, reduced) || moods(dt, time, moving, base, reduced) || answer(dt, moving, others, time) || (reduced ? null : applaud(dt, moving, others)) || together(dt, moving, others, time, reduced);
       const up = reaction?.at ? 1 : 0; if (up) Object.assign(perch, {x: reaction.at.x, y: reaction.at.y, z: reaction.at.z, flat: reaction.flat}); perch.k = reduced ? up : THREE.MathUtils.clamp(perch.k + Math.sign(up - perch.k) * dt / (up && reaction.sp.seat ? UP : .4), 0, 1); cup.visible = reaction?.held !== 'cup' && Math.hypot(cup.position.x - pos.x, cup.position.z - pos.z) < 45;
