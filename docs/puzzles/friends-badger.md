@@ -5,9 +5,9 @@
 - Stabile Rätsel-ID: `friends-badger`
 - Host: badger
 - Related competence: **D.2.A.1.b; D.2.B.1.b; NMG.2.1.a; NMG.2.3.a; NMG.2.4.a** — Lesen und verstehen
-- Difficulty: Kurze Sätze und Naturfragen lesen; zwei oder drei Bildantworten
-- Waldpost-Stufe: Stufe 1.2–1.4 (Lesen und Laute); Regel: Farbsätze: 1.2; Sätze und Fragen bis 5 Wörter: 1.3; längere Fragen: 1.4; Verteilung: 1.2 × 6, 1.3 × 56, 1.4 × 16
-- Pool: 78 Aufgaben; eine Runde enthält fünf.
+- Difficulty: Kurze Sätze und Naturfragen lesen; zwei oder drei Bildantworten. Oder der Dachs liest ein Wort falsch: es finden und das richtige wählen
+- Waldpost-Stufe: Stufe 1.2–1.4 (Lesen und Laute); Regel: Farbsätze: 1.2; Sätze und Fragen bis 5 Wörter: 1.3; längere Fragen und Sätze mit einem falschen Wort: 1.4; Verteilung: 1.2 × 6, 1.3 × 56, 1.4 × 29
+- Pool: 91 Aufgaben; eine Runde enthält fünf.
 - Review: solve every unconfirmed iteration to approve it; × rejects with an optional note. The puzzle is released when all current iterations passed. Exact per-iteration revisions gate release; only affected iterations require review after changes.
 
 ## Mapping to the blueprint
@@ -105,6 +105,19 @@
 | `colour-words/rosa-rot-gelb` | Farbe rosa zwischen rot und gelb — Die Blume ist rosa. | "rosa" | 1.2 |
 | `colour-words/weiss-rot-gelb` | Farbe weiss zwischen rot und gelb — Die Blume ist weiss. | "weiss" | 1.2 |
 | `colour-words/lila-rot-gelb` | Farbe lila zwischen rot und gelb — Die Blume ist lila. | "lila" | 1.2 |
+| `friends-badger/slip-0` | Der Dachs liest «Der Fisch schwimmt im Baum.» — Der Fisch schwimmt im Baum. | "Teich" | 1.4 |
+| `friends-badger/slip-1` | Der Dachs liest «Im Topf sitzt ein Vogel.» — Im Topf sitzt ein Vogel. | "Nest" | 1.4 |
+| `friends-badger/slip-2` | Der Dachs liest «Das Eichhörnchen liest eine Nuss.» — Das Eichhörnchen liest eine Nuss. | "frisst" | 1.4 |
+| `friends-badger/slip-3` | Der Dachs liest «Jetzt rennt der Fuchs.» — Jetzt rennt der Fuchs. | "schläft" | 1.4 |
+| `friends-badger/slip-4` | Der Dachs liest «Auf der Katze sitzt eine Biene.» — Auf der Katze sitzt eine Biene. | "Blume" | 1.4 |
+| `friends-badger/slip-5` | Der Dachs liest «Hier fliegt ein Frosch.» — Hier fliegt ein Frosch. | "springt" | 1.4 |
+| `friends-badger/slip-6` | Der Dachs liest «Der Igel hat Federn.» — Der Igel hat Federn. | "Stacheln" | 1.4 |
+| `friends-badger/slip-7` | Der Dachs liest «Die Kuh frisst ein Blatt.» — Die Kuh frisst ein Blatt. | "Raupe" | 1.4 |
+| `friends-badger/slip-8` | Der Dachs liest «Die Katze trägt ihr Haus.» — Die Katze trägt ihr Haus. | "Schnecke" | 1.4 |
+| `friends-badger/slip-9` | Der Dachs liest «Der Biber nagt am Käse.» — Der Biber nagt am Käse. | "Ast" | 1.4 |
+| `friends-badger/slip-10` | Der Dachs liest «Am Baum hängt ein Fisch.» — Am Baum hängt ein Fisch. | "Apfel" | 1.4 |
+| `friends-badger/slip-11` | Der Dachs liest «Der Schneemann ist aus Sand.» — Der Schneemann ist aus Sand. | "Schnee" | 1.4 |
+| `friends-badger/slip-12` | Der Dachs liest «Die Ente gibt uns Milch.» — Die Ente gibt uns Milch. | "Kuh" | 1.4 |
 
 ## Exact definitions
 
@@ -1321,6 +1334,257 @@ These definitions are the same finite data used by the game and review previews.
           "gelb",
           "#deb845"
         ]
+      ]
+    }
+  },
+  {
+    "id": "friends-badger/slip-0",
+    "label": "Der Dachs liest «Der Fisch schwimmt im Baum.»",
+    "question": {
+      "kind": "correct",
+      "prompt": "Welches Wort ist falsch?",
+      "text": "Der Fisch schwimmt im Baum.",
+      "wrong": "Baum",
+      "pictures": [
+        "fish-swim",
+        "habitat-pond"
+      ],
+      "answer": "Teich",
+      "choices": [
+        "Teich",
+        "Korb",
+        "Nest"
+      ]
+    }
+  },
+  {
+    "id": "friends-badger/slip-1",
+    "label": "Der Dachs liest «Im Topf sitzt ein Vogel.»",
+    "question": {
+      "kind": "correct",
+      "prompt": "Welches Wort ist falsch?",
+      "text": "Im Topf sitzt ein Vogel.",
+      "wrong": "Topf",
+      "pictures": [
+        "blackbird",
+        "nest"
+      ],
+      "answer": "Nest",
+      "choices": [
+        "Nest",
+        "Teich",
+        "Bett"
+      ]
+    }
+  },
+  {
+    "id": "friends-badger/slip-2",
+    "label": "Der Dachs liest «Das Eichhörnchen liest eine Nuss.»",
+    "question": {
+      "kind": "correct",
+      "prompt": "Welches Wort ist falsch?",
+      "text": "Das Eichhörnchen liest eine Nuss.",
+      "wrong": "liest",
+      "pictures": [
+        "squirrel-nut"
+      ],
+      "answer": "frisst",
+      "choices": [
+        "frisst",
+        "malt",
+        "kauft"
+      ]
+    }
+  },
+  {
+    "id": "friends-badger/slip-3",
+    "label": "Der Dachs liest «Jetzt rennt der Fuchs.»",
+    "question": {
+      "kind": "correct",
+      "prompt": "Welches Wort ist falsch?",
+      "text": "Jetzt rennt der Fuchs.",
+      "wrong": "rennt",
+      "pictures": [
+        "fox-sleep"
+      ],
+      "answer": "schläft",
+      "choices": [
+        "schläft",
+        "fliegt",
+        "springt"
+      ]
+    }
+  },
+  {
+    "id": "friends-badger/slip-4",
+    "label": "Der Dachs liest «Auf der Katze sitzt eine Biene.»",
+    "question": {
+      "kind": "correct",
+      "prompt": "Welches Wort ist falsch?",
+      "text": "Auf der Katze sitzt eine Biene.",
+      "wrong": "Katze",
+      "pictures": [
+        "bee-on-flower"
+      ],
+      "answer": "Blume",
+      "choices": [
+        "Blume",
+        "Wolke",
+        "Glocke"
+      ]
+    }
+  },
+  {
+    "id": "friends-badger/slip-5",
+    "label": "Der Dachs liest «Hier fliegt ein Frosch.»",
+    "question": {
+      "kind": "correct",
+      "prompt": "Welches Wort ist falsch?",
+      "text": "Hier fliegt ein Frosch.",
+      "wrong": "fliegt",
+      "pictures": [
+        "frog-jump"
+      ],
+      "answer": "springt",
+      "choices": [
+        "springt",
+        "schläft",
+        "liest"
+      ]
+    }
+  },
+  {
+    "id": "friends-badger/slip-6",
+    "label": "Der Dachs liest «Der Igel hat Federn.»",
+    "question": {
+      "kind": "correct",
+      "prompt": "Welches Wort ist falsch?",
+      "text": "Der Igel hat Federn.",
+      "wrong": "Federn",
+      "pictures": [
+        "hedgehog"
+      ],
+      "answer": "Stacheln",
+      "choices": [
+        "Stacheln",
+        "Flossen",
+        "Räder"
+      ]
+    }
+  },
+  {
+    "id": "friends-badger/slip-7",
+    "label": "Der Dachs liest «Die Kuh frisst ein Blatt.»",
+    "question": {
+      "kind": "correct",
+      "prompt": "Welches Wort ist falsch?",
+      "text": "Die Kuh frisst ein Blatt.",
+      "wrong": "Kuh",
+      "pictures": [
+        "caterpillar-eat-leaf"
+      ],
+      "answer": "Raupe",
+      "choices": [
+        "Raupe",
+        "Maus",
+        "Biene"
+      ]
+    }
+  },
+  {
+    "id": "friends-badger/slip-8",
+    "label": "Der Dachs liest «Die Katze trägt ihr Haus.»",
+    "question": {
+      "kind": "correct",
+      "prompt": "Welches Wort ist falsch?",
+      "text": "Die Katze trägt ihr Haus.",
+      "wrong": "Katze",
+      "pictures": [
+        "snail"
+      ],
+      "answer": "Schnecke",
+      "choices": [
+        "Schnecke",
+        "Ente",
+        "Maus"
+      ]
+    }
+  },
+  {
+    "id": "friends-badger/slip-9",
+    "label": "Der Dachs liest «Der Biber nagt am Käse.»",
+    "question": {
+      "kind": "correct",
+      "prompt": "Welches Wort ist falsch?",
+      "text": "Der Biber nagt am Käse.",
+      "wrong": "Käse",
+      "pictures": [
+        "beaver-gnaw"
+      ],
+      "answer": "Ast",
+      "choices": [
+        "Ast",
+        "Tisch",
+        "Ball"
+      ]
+    }
+  },
+  {
+    "id": "friends-badger/slip-10",
+    "label": "Der Dachs liest «Am Baum hängt ein Fisch.»",
+    "question": {
+      "kind": "correct",
+      "prompt": "Welches Wort ist falsch?",
+      "text": "Am Baum hängt ein Fisch.",
+      "wrong": "Fisch",
+      "pictures": [
+        "tree",
+        "apple"
+      ],
+      "answer": "Apfel",
+      "choices": [
+        "Apfel",
+        "Hut",
+        "Ball"
+      ]
+    }
+  },
+  {
+    "id": "friends-badger/slip-11",
+    "label": "Der Dachs liest «Der Schneemann ist aus Sand.»",
+    "question": {
+      "kind": "correct",
+      "prompt": "Welches Wort ist falsch?",
+      "text": "Der Schneemann ist aus Sand.",
+      "wrong": "Sand",
+      "pictures": [
+        "snowman"
+      ],
+      "answer": "Schnee",
+      "choices": [
+        "Schnee",
+        "Holz",
+        "Stein"
+      ]
+    }
+  },
+  {
+    "id": "friends-badger/slip-12",
+    "label": "Der Dachs liest «Die Ente gibt uns Milch.»",
+    "question": {
+      "kind": "correct",
+      "prompt": "Welches Wort ist falsch?",
+      "text": "Die Ente gibt uns Milch.",
+      "wrong": "Ente",
+      "pictures": [
+        "cow",
+        "milk-jug"
+      ],
+      "answer": "Kuh",
+      "choices": [
+        "Kuh",
+        "Katze",
+        "Biene"
       ]
     }
   }

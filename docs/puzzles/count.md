@@ -5,9 +5,9 @@
 - Stabile Rätsel-ID: `count`
 - Host: hedgehog
 - Related competence: **MA.1.A.2.a** — Mengen gezielt zählen
-- Difficulty: 6–15 Marienkäfer zwischen Bienen und Schnecken
-- Waldpost-Stufe: Stufe 1.1–1.2 (Zahlen und Rechnen); Regel: Bis 10 Marienkäfer: 1.1; 11–15: 1.2; Verteilung: 1.1 × 15, 1.2 × 15
-- Pool: 30 Aufgaben; eine Runde enthält fünf.
+- Difficulty: 6–15 Marienkäfer zwischen Bienen und Schnecken. Oder der Igel zählt bis 20: prüfen und seinen Fehler zeigen
+- Waldpost-Stufe: Stufe 1.1–1.2 (Zahlen und Rechnen); Regel: Bis 10 Marienkäfer zählen oder dem Igel beim Zählen zuschauen: 1.1; mehr: 1.2; Verteilung: 1.1 × 21, 1.2 × 21
+- Pool: 42 Aufgaben; eine Runde enthält fünf.
 - Review: solve every unconfirmed iteration to approve it; × rejects with an optional note. The puzzle is released when all current iterations passed. Exact per-iteration revisions gate release; only affected iterations require review after changes.
 
 ## Mapping to the blueprint
@@ -57,6 +57,18 @@
 | `count/15-2` | 15 Käfer, 2 Bienen — Wie viele Marienkäfer sind hier? | 15 | 1.2 |
 | `count/15-3` | 15 Käfer, 3 Bienen — Wie viele Marienkäfer sind hier? | 15 | 1.2 |
 | `count/15-4` | 15 Käfer, 4 Bienen — Wie viele Marienkäfer sind hier? | 15 | 1.2 |
+| `count/check-0` | Der Igel zählt bis 10 und lässt einen Käfer aus — Setze Marienkäfer auf die Wiese. | "no" | 1.1 |
+| `count/check-1` | Der Igel zählt bis 10 und zählt richtig — Setze Marienkäfer auf die Wiese. | "yes" | 1.1 |
+| `count/check-2` | Der Igel zählt bis 10 und zählt einen Käfer doppelt — Setze Marienkäfer auf die Wiese. | "no" | 1.1 |
+| `count/check-3` | Der Igel zählt bis 10 und lässt einen Käfer aus — Setze Marienkäfer auf die Wiese. | "no" | 1.1 |
+| `count/check-4` | Der Igel zählt bis 10 und zählt einen Käfer doppelt — Setze Marienkäfer auf die Wiese. | "no" | 1.1 |
+| `count/check-5` | Der Igel zählt bis 10 und zählt richtig — Setze Marienkäfer auf die Wiese. | "yes" | 1.1 |
+| `count/check-6` | Der Igel zählt bis 15 und lässt einen Käfer aus — Setze Marienkäfer auf die Wiese. | "no" | 1.2 |
+| `count/check-7` | Der Igel zählt bis 15 und zählt einen Käfer doppelt — Setze Marienkäfer auf die Wiese. | "no" | 1.2 |
+| `count/check-8` | Der Igel zählt bis 15 und lässt eine Zahl aus — Setze Marienkäfer auf die Wiese. | "no" | 1.2 |
+| `count/check-9` | Der Igel zählt bis 20 und zählt richtig — Setze Marienkäfer auf die Wiese. | "yes" | 1.2 |
+| `count/check-10` | Der Igel zählt bis 20 und lässt eine Zahl aus — Setze Marienkäfer auf die Wiese. | "no" | 1.2 |
+| `count/check-11` | Der Igel zählt bis 20 und lässt einen Käfer aus — Setze Marienkäfer auf die Wiese. | "no" | 1.2 |
 
 ## Exact definitions
 
@@ -1037,6 +1049,312 @@ These definitions are the same finite data used by the game and review previews.
         "snail",
         "snail"
       ]
+    }
+  },
+  {
+    "id": "count/check-0",
+    "label": "Der Igel zählt bis 10 und lässt einen Käfer aus",
+    "question": {
+      "kind": "judge",
+      "prompt": "Setze Marienkäfer auf die Wiese.",
+      "bugs": [
+        "ladybird"
+      ],
+      "places": 10,
+      "preset": [
+        0,
+        2,
+        3,
+        6
+      ],
+      "min": 5,
+      "slip": "skip",
+      "at": 0.5,
+      "answer": "no"
+    }
+  },
+  {
+    "id": "count/check-1",
+    "label": "Der Igel zählt bis 10 und zählt richtig",
+    "question": {
+      "kind": "judge",
+      "prompt": "Setze Marienkäfer auf die Wiese.",
+      "bugs": [
+        "ladybird"
+      ],
+      "places": 10,
+      "preset": [
+        1,
+        4,
+        5,
+        7,
+        8
+      ],
+      "min": 5,
+      "slip": "none",
+      "at": 0,
+      "answer": "yes"
+    }
+  },
+  {
+    "id": "count/check-2",
+    "label": "Der Igel zählt bis 10 und zählt einen Käfer doppelt",
+    "question": {
+      "kind": "judge",
+      "prompt": "Setze Marienkäfer auf die Wiese.",
+      "bugs": [
+        "ladybird"
+      ],
+      "places": 10,
+      "preset": [
+        0,
+        3,
+        5,
+        9
+      ],
+      "min": 5,
+      "slip": "twice",
+      "at": 0.4,
+      "answer": "no"
+    }
+  },
+  {
+    "id": "count/check-3",
+    "label": "Der Igel zählt bis 10 und lässt einen Käfer aus",
+    "question": {
+      "kind": "judge",
+      "prompt": "Setze Marienkäfer auf die Wiese.",
+      "bugs": [
+        "ladybird"
+      ],
+      "places": 10,
+      "preset": [
+        2,
+        4,
+        6,
+        7,
+        8
+      ],
+      "min": 5,
+      "slip": "skip",
+      "at": 0.8,
+      "answer": "no"
+    }
+  },
+  {
+    "id": "count/check-4",
+    "label": "Der Igel zählt bis 10 und zählt einen Käfer doppelt",
+    "question": {
+      "kind": "judge",
+      "prompt": "Setze Marienkäfer auf die Wiese.",
+      "bugs": [
+        "ladybird"
+      ],
+      "places": 10,
+      "preset": [
+        1,
+        2,
+        5,
+        8
+      ],
+      "min": 5,
+      "slip": "twice",
+      "at": 0.7,
+      "answer": "no"
+    }
+  },
+  {
+    "id": "count/check-5",
+    "label": "Der Igel zählt bis 10 und zählt richtig",
+    "question": {
+      "kind": "judge",
+      "prompt": "Setze Marienkäfer auf die Wiese.",
+      "bugs": [
+        "ladybird"
+      ],
+      "places": 10,
+      "preset": [
+        0,
+        1,
+        4,
+        6,
+        9
+      ],
+      "min": 5,
+      "slip": "none",
+      "at": 0,
+      "answer": "yes"
+    }
+  },
+  {
+    "id": "count/check-6",
+    "label": "Der Igel zählt bis 15 und lässt einen Käfer aus",
+    "question": {
+      "kind": "judge",
+      "prompt": "Setze Marienkäfer auf die Wiese.",
+      "bugs": [
+        "ladybird"
+      ],
+      "places": 15,
+      "preset": [
+        0,
+        1,
+        3,
+        4,
+        6,
+        8,
+        9,
+        11,
+        13
+      ],
+      "min": 11,
+      "slip": "skip",
+      "at": 0.6,
+      "answer": "no"
+    }
+  },
+  {
+    "id": "count/check-7",
+    "label": "Der Igel zählt bis 15 und zählt einen Käfer doppelt",
+    "question": {
+      "kind": "judge",
+      "prompt": "Setze Marienkäfer auf die Wiese.",
+      "bugs": [
+        "ladybird"
+      ],
+      "places": 15,
+      "preset": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        8,
+        10,
+        12,
+        14
+      ],
+      "min": 11,
+      "slip": "twice",
+      "at": 0.5,
+      "answer": "no"
+    }
+  },
+  {
+    "id": "count/check-8",
+    "label": "Der Igel zählt bis 15 und lässt eine Zahl aus",
+    "question": {
+      "kind": "judge",
+      "prompt": "Setze Marienkäfer auf die Wiese.",
+      "bugs": [
+        "ladybird"
+      ],
+      "places": 15,
+      "preset": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        8,
+        11,
+        12,
+        14
+      ],
+      "min": 11,
+      "slip": "jump",
+      "at": 0.6,
+      "answer": "no"
+    }
+  },
+  {
+    "id": "count/check-9",
+    "label": "Der Igel zählt bis 20 und zählt richtig",
+    "question": {
+      "kind": "judge",
+      "prompt": "Setze Marienkäfer auf die Wiese.",
+      "bugs": [
+        "ladybird"
+      ],
+      "places": 20,
+      "preset": [
+        0,
+        1,
+        3,
+        5,
+        6,
+        8,
+        9,
+        12,
+        13,
+        15,
+        17,
+        18
+      ],
+      "min": 14,
+      "slip": "none",
+      "at": 0,
+      "answer": "yes"
+    }
+  },
+  {
+    "id": "count/check-10",
+    "label": "Der Igel zählt bis 20 und lässt eine Zahl aus",
+    "question": {
+      "kind": "judge",
+      "prompt": "Setze Marienkäfer auf die Wiese.",
+      "bugs": [
+        "ladybird"
+      ],
+      "places": 20,
+      "preset": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        13,
+        16,
+        18,
+        19
+      ],
+      "min": 14,
+      "slip": "jump",
+      "at": 0.8,
+      "answer": "no"
+    }
+  },
+  {
+    "id": "count/check-11",
+    "label": "Der Igel zählt bis 20 und lässt einen Käfer aus",
+    "question": {
+      "kind": "judge",
+      "prompt": "Setze Marienkäfer auf die Wiese.",
+      "bugs": [
+        "ladybird"
+      ],
+      "places": 20,
+      "preset": [
+        0,
+        2,
+        4,
+        6,
+        7,
+        9,
+        10,
+        12,
+        14,
+        15,
+        16,
+        19
+      ],
+      "min": 14,
+      "slip": "skip",
+      "at": 0.8,
+      "answer": "no"
     }
   }
 ]
