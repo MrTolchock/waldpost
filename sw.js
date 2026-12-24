@@ -3,7 +3,7 @@ const SCOPE=self.registration.scope;
 // The development copy lives inside the children's site (…/dev/). Each copy keeps its own cache, and the children's
 // worker leaves everything under dev/ alone: it neither answers those requests nor removes their cached files.
 const NESTED=new URL('dev/',SCOPE).href,DEV=/\/dev\/$/.test(new URL(SCOPE).pathname);
-const CACHE = 'farbtupf-v12.0-d12.0.15-waldpost'+(DEV?'-dev':'');
+const CACHE = 'farbtupf-v12.0-d12.0.17-waldpost'+(DEV?'-dev':'');
 const own=url=>url.startsWith(SCOPE)&&(DEV||!url.startsWith(NESTED));
 const INDEX=new URL('index.html',SCOPE).href;
 const ACTIVE_MARKER=new URL('.farbtupf-active-cache',SCOPE).href;
@@ -397,7 +397,7 @@ const HASHES = {
   './js/friends/play-log.js':'5223994b971861ed',
   './js/friends/world.js':'8ef8a02d482f7a9f',
   './js/friends/painted.js':'3be41d582bff8657',
-  './js/friends/perf.js':'0d0e093868fd0f4d',
+  './js/friends/perf.js':'d17bb043507f5991',
   './js/friends/world/index.js':'99e47708a22017b3',
   './js/friends/world/noise.js':'b36ee9cea01a9c02',
   './js/friends/world/textures.js':'4b8b4acb69d24929',
@@ -496,8 +496,8 @@ const HASHES = {
   './js/friends/fox-gear.js':'947cf9b4a6eab70b',
   './js/friends/audio.js':'cf0ba2d9a0db4a5b',
   './js/friends/test-panel.js':'dc49b3acdafbf3fc',
-  './js/friends/speed-test.js':'a646da52ec035888',
-  './js/friends/speed-parts.js':'f2dd50c3d814a9c1',
+  './js/friends/speed-test.js':'f99fddb3e00e00be',
+  './js/friends/speed-parts.js':'aca6c083c40773a3',
   './js/friends/weather.js':'93d0460f4638174b',
   './js/friends/soundscape.js':'fcb54154a6bf1838',
   './js/friends/game.js':'131bf8ed29ffa9db',
@@ -521,7 +521,7 @@ const HASHES = {
   './assets/waldatelier/discovery.webp':'41b72e4e03b70976',
   './assets/waldatelier/people.webp':'f718a68c558c538d',
   './assets/waldatelier/alphabet.webp':'0d6613bbf5c54cbc',
-  './js/core/util.js':'9fc37f17f272d960',
+  './js/core/util.js':'dd00e9cac32b718b',
   './js/core/store.js':'3b34e0a8b53de9e6',
   './js/core/sound.js':'9285b43ed456a155',
   './js/learn/glyphs.js':'ab725f1136abe9b5',
