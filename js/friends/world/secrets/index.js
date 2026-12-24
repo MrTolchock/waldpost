@@ -30,7 +30,7 @@ const ALL = {clock: dandelions, leaves: leafPile, boat: barkBoats, stone: flatSt
 /* A second place for some of them, on the long paths where one met nothing for a while: [which, x, z]. Each is a secret of its
    own, built only when Fuchs comes near it. */
 const SECOND = {ants2: ['ants', 45, -69.5], catchfly2: ['catchfly', 55.5, -85], salamander2: ['salamander', 24.5, 68.5], leaves2: ['leaves', 41, 58.5],
-  mole2: ['mole', -55, -.2], clock2: ['clock', -63.5, -27.5], butterfly2: ['butterfly', 80.5, -32.5], stone2: ['stone', 83.7, -40]};
+  mole2: ['mole', -55, -.2], clock2: ['clock', -63.5, -27.5], butterfly2: ['butterfly', 80.5, -32.5], stone2: ['stone', 83.7, -40], balsam2: ['balsam', 13, 69.3]};
 for (const [kind, [which, x, z]] of Object.entries(SECOND)) { const make = ALL[which]; ALL[kind] = c => Object.assign(make(c, [x, z]), {kind}); }
 export const SECRETS = Object.keys(ALL);
 /** Those that are in the game: Andreas picked them on 24 December 2026, in two rounds; the last three and the
