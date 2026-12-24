@@ -43,7 +43,7 @@ const APART = ['Teich', 'Zuhause im Regen', 'Dachs im Regen', 'Fels und Höhlene
 /* «Bildvergleich»: the ways to smooth the picture's edges that this start can draw (picture.js), each with less and less
    sharpness, at the same spots, standing still; every way twice, there and back, so that something that only happens
    after a while does not count for one of them. */
-const NAMES = {msaa: 'wie heute', after: 'nachgeglättet', none: 'ungeglättet'};
+const NAMES = {msaa: 'vom Browser geglättet', after: 'nachgeglättet', none: 'ungeglättet'};
 export const waysOf = mode => (mode === 'msaa' ? ['msaa'] : ['after', 'none']).flatMap(m => [1.5, 1.25, 1].map(scale => [NAMES[m], m, scale]));
 const COMPARED = ['Teich', 'Zuhause im Regen', christmasTime() ? 'Tannenbaum am Abend' : 'Zuhause am Abend', 'Reh', 'Fels und Höhleneingang', 'Picknicktisch', 'Sumpf', 'Höhle hinter dem Wasserfall'];
 const SETTLE = 1.5, STAND = 3, WALK = 4, ROOM = 4;

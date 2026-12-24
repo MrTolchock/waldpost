@@ -1,9 +1,9 @@
-/* How the finished picture of the forest gets onto the screen. The children's version draws it straight there, and the
-   browser smooths every edge while drawing (MSAA), which costs the iPad about ten milliseconds a picture. The development
-   version can be started in another way («Orte & Wetter» → «Kanten», test-panel.js), to compare:
-   - 'msaa'  as today;
-   - 'after' drawn without smoothing into a picture of its own, whose edges are then smoothed in one go (FXAA: where light
-             and dark meet, a pixel is mixed with its neighbours along the edge; nine looks at most, no search);
+/* How the finished picture of the forest gets onto the screen. It is drawn without smoothing into a picture of its own,
+   whose edges are then smoothed in one go ('after'; FXAA: where light and dark meet, a pixel is mixed with its neighbours
+   along the edge; nine looks at most, no search). Letting the browser smooth every edge while drawing (MSAA) cost the
+   child's iPad about ten milliseconds a picture. To compare, the development version can be started in another way
+   («Orte & Wetter» → «Kanten», test-panel.js):
+   - 'msaa'  smoothed by the browser, as up to 12.0.23;
    - 'none'  drawn straight to the screen, edges left as they are.
    Whether the browser smooths is settled when the canvas is made, so going to or from 'msaa' starts the game again. The
    choice lasts until the app is closed (sessionStorage). */
@@ -11,13 +11,13 @@ import {THREE} from '../scene/materials.js';
 
 const KEY = 'waldpost-dev-edges', WAYS = ['msaa', 'after', 'none'];
 /** How this start draws; the children's version never looks. */
-export function edgesAtStart() { if (window.FK?.CHANNEL !== 'dev') return 'msaa'; try { const v = sessionStorage.getItem(KEY); return WAYS.includes(v) ? v : 'msaa'; } catch { return 'msaa'; } }
+export function edgesAtStart() { if (window.FK?.CHANNEL !== 'dev') return 'after'; try { const v = sessionStorage.getItem(KEY); return WAYS.includes(v) ? v : 'after'; } catch { return 'after'; } }
 
-const SMOOTH = `uniform sampler2D uMap;uniform vec2 uPixel;varying vec2 vUv;
+const SMOOTH = `uniform sampler2D uMap;uniform vec2 uPixel;uniform float uPlain;varying vec2 vUv;
 vec3 at(vec2 p){return textureLod(uMap,p,0.).rgb;}
 float luma(vec3 c){return dot(c,vec3(.299,.587,.114));}
 void main(){
-  vec3 here=at(vUv);gl_FragColor=vec4(here,1.);vec2 q=uPixel*.5;
+  vec4 all=textureLod(uMap,vUv,0.);vec3 here=all.rgb;gl_FragColor=all;if(uPlain>.5)return;vec2 q=uPixel*.5;
   float m=luma(here),nw=luma(at(vUv+vec2(-q.x,q.y))),ne=luma(at(vUv+q)),sw=luma(at(vUv-q)),se=luma(at(vUv+vec2(q.x,-q.y)));
   float lo=min(m,min(min(nw,ne),min(sw,se))),hi=max(m,max(max(nw,ne),max(sw,se)));if(hi-lo<max(.04,hi*.125))return;
   // along the edge: across the direction in which the light changes
@@ -28,26 +28,28 @@ void main(){
 }`;
 
 /** `start` is how the canvas was made (edgesAtStart). */
-export function createPicture(renderer, start = 'msaa') {
+export function createPicture(renderer, start = 'after') {
   let mode = start, target = null, sheet = null; const size = new THREE.Vector2();
-  function ready() {
+  function ready(fine) {
     if (!sheet) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));
-      const m = new THREE.Mesh(g, new THREE.ShaderMaterial({uniforms: {uMap: {value: null}, uPixel: {value: new THREE.Vector2()}}, depthTest: false, depthWrite: false, toneMapped: false,
+      const m = new THREE.Mesh(g, new THREE.ShaderMaterial({uniforms: {uMap: {value: null}, uPixel: {value: new THREE.Vector2()}, uPlain: {value: 0}}, depthTest: false, depthWrite: false, toneMapped: false,
         vertexShader: 'varying vec2 vUv;void main(){vUv=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: SMOOTH})); m.frustumCulled = false; sheet = {scene: new THREE.Scene().add(m), camera: new THREE.Camera(), at: m.material.uniforms}; }
     renderer.getDrawingBufferSize(size);
     // the picture counts as a screen: same tones and colours, so the forest needs no other shaders
-    if (!target) { target = new THREE.WebGLRenderTarget(size.x, size.y, {generateMipmaps: false}); target.isXRRenderTarget = true; target.texture.colorSpace = THREE.SRGBColorSpace; target.texture.name = 'forest picture'; }
+    if (target && !!target.samples !== fine) { target.dispose(); target = null; }
+    if (!target) { target = new THREE.WebGLRenderTarget(size.x, size.y, {generateMipmaps: false, samples: fine ? 4 : 0}); target.isXRRenderTarget = true; target.texture.colorSpace = THREE.SRGBColorSpace; target.texture.name = 'forest picture'; target.texture.internalFormat = 'RGBA8'; }
     else if (target.width !== size.x || target.height !== size.y) target.setSize(size.x, size.y);
-    sheet.at.uMap.value = target.texture; sheet.at.uPixel.value.set(1 / size.x, 1 / size.y);
+    sheet.at.uMap.value = target.texture; sheet.at.uPixel.value.set(1 / size.x, 1 / size.y); sheet.at.uPlain.value = fine ? 1 : 0;
   }
   return {
     get mode() { return mode; },
     /** 'after' and 'none' change at once in a start without the browser's smoothing; everything else starts the game again. */
     choose(next) { if (next === mode) return; if (start === 'msaa' || next === 'msaa') { try { sessionStorage.setItem(KEY, next); } catch { return; } location.reload(); return; } this.mode = next; },
     set mode(next) { if (start === 'msaa' || next === 'msaa') return; mode = next; try { sessionStorage.setItem(KEY, next); } catch { /* only until the next start */ } if (mode !== 'after') { target?.dispose(); target = null; } },
-    render(scene, camera) {
+    /** `fine`: for the little there is to draw at home, smoothed while drawing, so that the painting keeps every stroke. */
+    render(scene, camera, fine = false) {
       if (mode !== 'after') { renderer.render(scene, camera); return; }
-      ready(); renderer.setRenderTarget(target); renderer.render(scene, camera); renderer.setRenderTarget(null);
+      ready(fine); renderer.setRenderTarget(target); renderer.render(scene, camera); renderer.setRenderTarget(null);
       const info = renderer.info, r = {...info.render}; renderer.render(sheet.scene, sheet.camera); info.render.calls = r.calls; info.render.triangles = r.triangles;   // the counters keep telling of the forest
     },
     dispose() { target?.dispose(); target = null; },
