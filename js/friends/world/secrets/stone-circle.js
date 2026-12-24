@@ -4,10 +4,11 @@
 import {THREE} from '../../../scene/materials.js';
 import {TAU, part, trick} from './common.js';
 
+// He walks up from outside: the stones stand too close together for a way in between them.
 const COUNT = 6, RING = 2.5, HOP = .92, FIRST = .5, AIR = [.24, .8], JOY = 1.7;
 
 export function stoneCircle(c) {
-  const w = c.world.layout.WONDERS.find(o => o.kind === 'stones'), g = c.groundY, ray = new THREE.Raycaster(), down = new THREE.Vector3(0, -1, 0), from = new THREE.Vector3(), places = Array.from({length: COUNT}, (_, k) => { const a = k / COUNT * TAU + .3; return {k, a, x: w.x + Math.cos(a) * RING, z: w.z + Math.sin(a) * RING, up: .8, top: null}; }); let run = null;
+  const w = c.world.layout.WONDERS.find(o => o.kind === 'stones'), g = c.groundY, ray = new THREE.Raycaster(), down = new THREE.Vector3(0, -1, 0), from = new THREE.Vector3(), places = Array.from({length: COUNT}, (_, k) => { const a = k / COUNT * TAU + .3; return {k, a, x: w.x + Math.cos(a) * RING, z: w.z + Math.sin(a) * RING, stand: {x: w.x + Math.cos(a) * (RING + 1.15), z: w.z + Math.sin(a) * (RING + 1.15)}, up: .8, top: null}; }); let run = null;
   /** How high the top of a stone is: measured on the stone that stands there. */
   function top(p) { if (p.top != null) return p.top; const site = c.scene.getObjectByName?.('landmarks ' + w.id); if (site) { site.updateMatrixWorld(true); ray.set(from.set(p.x, g(p.x, p.z) + 4, p.z), down); const hit = ray.intersectObject(site, true)[0]; if (hit && hit.point.y > g(p.x, p.z) + .4) return p.top = hit.point.y - .03; } return g(p.x, p.z) + 1.2; }
   return {
