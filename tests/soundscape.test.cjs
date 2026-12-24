@@ -109,3 +109,13 @@ test('at night meadow crickets and swamp frogs replace the daylight chorus, whil
   assert.ok(cave.beds.every(b => b.wind === 0 && b.brook === 0));
   assert.ok(cave.of('drip').length && !cave.of('call').length);
 });
+
+test('recordings: every take is on its own, and every sound in the file belongs to one the game can play', async () => {
+  const {TAKES} = await load('js/friends/recordings.js'), {details, voices} = await load('js/friends/audio.js');
+  const all = Object.values(TAKES).flatMap(([, takes]) => takes).sort((a, b) => a[0] - b[0]);
+  for (let i = 1; i < all.length; i++) assert.ok(all[i][0] - (all[i - 1][0] + all[i - 1][1]) >= .14, `silence before ${all[i][0]} s`);
+  for (const [name, [volume]] of Object.entries(TAKES)) {
+    assert.ok(volume > 0 && volume < 1, name);
+    assert.ok(name.startsWith('step-') || ['paper', 'flap', 'land'].includes(name) || details[name] || voices[name], `${name} is played somewhere`);
+  }
+});

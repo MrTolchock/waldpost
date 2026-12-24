@@ -1,0 +1,62 @@
+/* Real recordings for single sounds: animals, water, wood, and Fuchs' paws on every kind of ground. All of them sit
+   one after another in assets/audio/forest-sounds.mp3, so they are one download and one entry in the offline cache.
+   TAKES says where each one is: [volume, [[start, length], …]] in seconds. Several takes of the same sound alternate.
+   Until the file has loaded (or when it cannot), the made-up sound in audio.js plays instead.
+   Who recorded what: the audio-credits-content template in index.html. */
+export const TAKES = {
+  bats: [0.13, [[0.1, 2.431]]],
+  blow: [0.09, [[2.681, 0.523]]],
+  splash: [0.14, [[3.355, 0.758]]],
+  plop: [0.28, [[4.263, 0.823]]],
+  skip: [0.19, [[5.236, 0.218]]],
+  stone: [0.43, [[5.604, 0.51]]],
+  pawstone: [0.14, [[6.264, 0.138], [6.552, 0.077]]],
+  dig: [0.08, [[6.778, 0.801], [7.73, 0.779]]],
+  pop: [0.15, [[8.658, 0.372]]],
+  rustle: [0.08, [[9.181, 0.839]]],
+  sniff: [0.07, [[10.17, 1.126]]],
+  snow: [0.08, [[11.447, 0.715], [12.312, 0.681]]],
+  crackle: [0.09, [[13.143, 3.532]]],
+  drip: [0.26, [[16.825, 0.36]]],
+  owl: [0.5, [[17.335, 5.893]]],
+  woodpecker: [0.15, [[23.379, 0.813], [24.341, 0.781]]],
+  frog: [0.28, [[25.272, 3.452]]],
+  cricket: [0.07, [[28.874, 3.0]]],
+  bee: [0.15, [[32.023, 2.395]]],
+  gust: [0.12, [[34.569, 5.815]]],
+  knock: [0.59, [[40.534, 0.352]]],
+  hollow: [0.45, [[41.035, 0.347]]],
+  twig: [0.08, [[41.532, 0.179]]],
+  door: [0.39, [[41.861, 1.564]]],
+  paper: [0.44, [[43.575, 0.571]]],
+  flap: [0.44, [[44.296, 0.259]]],
+  land: [0.44, [[44.705, 0.174]]],
+  creak: [0.09, [[45.029, 1.199]]],
+  crunch: [0.09, [[46.378, 1.085]]],
+  'step-needles': [0.14, [[47.613, 0.243], [48.006, 0.215], [48.37, 0.2], [48.721, 0.176], [49.047, 0.182], [49.379, 0.227]]],
+  'step-grass': [0.12, [[49.755, 0.306], [50.211, 0.303], [50.664, 0.303], [51.117, 0.281]]],
+  'step-earth': [0.2, [[51.548, 0.241], [51.939, 0.243], [52.331, 0.233], [52.715, 0.239], [53.104, 0.208], [53.462, 0.231]]],
+  'step-wood': [0.4, [[53.843, 0.2], [54.192, 0.207], [54.549, 0.211], [54.91, 0.218], [55.278, 0.21], [55.639, 0.211]]],
+  'step-rock': [0.12, [[56.0, 0.067]]],
+  'step-wet': [0.11, [[56.217, 0.142], [56.509, 0.197]]],
+  'step-snow': [0.1, [[56.855, 0.291], [57.296, 0.288], [57.735, 0.275], [58.16, 0.278], [58.588, 0.273], [59.012, 0.284]]],
+  'step-water': [0.26, [[59.445, 0.4], [59.995, 0.402], [60.548, 0.404], [61.101, 0.404], [61.655, 0.396], [62.201, 0.398]]],
+  'step-den': [0.12, [[62.749, 0.198], [63.097, 0.181], [63.428, 0.176], [63.754, 0.189], [64.093, 0.182], [64.425, 0.211]]],
+  breath: [0.05, [[64.786, 0.705], [65.641, 0.677], [66.468, 0.742]]],
+  dove: [0.59, [[67.36, 11.145]]],
+};
+
+export function createRecordings(ctx, read) {
+  let buffer = null; const last = {};
+  const ready = read(ctx, 'forest-sounds').then(b => { buffer = b; }).catch(() => { /* the made-up sounds stand in */ });
+  /** Plays one take of `name` at time t and returns when it ends, or 0 when there is no recording to play. */
+  function play(name, out, t, {level = 1, low = .96, high = 1.04} = {}) {
+    const entry = TAKES[name]; if (!buffer || !entry) return 0;
+    const [volume, takes] = entry; let k = Math.floor(Math.random() * takes.length); if (takes.length > 1 && k === last[name]) k = (k + 1) % takes.length; last[name] = k;
+    const [start, length] = takes[k], source = ctx.createBufferSource(), gain = ctx.createGain(), rate = low + (high - low) * Math.random();
+    source.buffer = buffer; source.playbackRate.value = rate; gain.gain.value = volume * level; source.connect(gain); gain.connect(out);
+    source.onended = () => { source.disconnect(); gain.disconnect(); };
+    source.start(t, start, length + .06); return t + length / rate;     // the pause between two takes is longer than this
+  }
+  return {play, ready, get loaded() { return !!buffer; }};
+}
