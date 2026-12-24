@@ -27,7 +27,7 @@ export const SPECIES = {
   chaffinch: {phrases: [1, 3], gap: [4.5, 8], rest: 16},
   greatTit: {phrases: [2, 3], gap: [3, 5.5], rest: 16},
   blueTit: {phrases: [1, 3], gap: [3.5, 6.5], rest: 16},
-  dove: {phrases: [1, 2], gap: [7, 11], rest: 50},
+  dove: {phrases: [1, 1], gap: [0, 0], rest: 50},     // the recording is a whole song of eleven seconds
   cuckoo: {phrases: [1, 1], gap: [0, 0], rest: 170, far: true},
   woodpecker: {phrases: [1, 2], gap: [6, 10], rest: 100, far: true},
   robin: {phrases: [2, 4], gap: [3, 6], rest: 14},
