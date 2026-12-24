@@ -99,7 +99,7 @@ export function* buildBigTile(world, look, i, j, ring) {
     for (const [x, z, r, k] of [[L.DEN.x, L.DEN.z, 5.2, .32], [L.SETT[0], L.SETT[1], 4.2, .2]]) if (x > x0 - r && x < x0 + TILE + r && z > z0 - r && z < z0 + TILE + r) stands.push([x, z, r, k]);
     for (let r = -1; r <= N; r++) {
       for (let k = -1; k <= N; k++) {
-        const x = x0 + k * step, z = z0 + r * step, h = T.ground(x, z); H[(r + 1) * W + k + 1] = h;
+        const x = x0 + k * step, z = z0 + r * step, h = T.ground(x, z) - T.under(x, z); H[(r + 1) * W + k + 1] = h;
         if (r >= 0 && k >= 0 && r < N && k < N) { const v = r * N + k; pos[v * 3] = x; pos[v * 3 + 1] = h; pos[v * 3 + 2] = z; uv[v * 2] = x / 2; uv[v * 2 + 1] = z / 2; T.colour(x, z, tone); rk[v] = tone.stone;
           let shade = 1; for (const [sx, sz, r, k] of stands) { const d = Math.hypot(sx - x, sz - z); if (d < r) { const q = 1 - d / r; shade *= 1 - k * q * q * (3 - 2 * q); } }
           col[v * 3] = tone.r * shade; col[v * 3 + 1] = tone.g * shade; col[v * 3 + 2] = tone.b * (shade * .8 + .2); }
@@ -113,8 +113,9 @@ export function* buildBigTile(world, look, i, j, ring) {
       if (up < .93) { tone.setRGB(col[v * 3], col[v * 3 + 1], col[v * 3 + 2]); tone.stone = rk[v]; T.cliff(pos[v * 3], pos[v * 3 + 2], up, tone); rk[v] = tone.stone; col[v * 3] = tone.r; col[v * 3 + 1] = tone.g; col[v * 3 + 2] = tone.b; }
     }
     yield 'terrain mesh';
-    const idx = new Uint16Array(GRID * GRID * 6); let q = 0;
-    for (let r = 0; r < GRID; r++) for (let k = 0; k < GRID; k++) { const a = r * N + k, b = a + 1, d = a + N, e = d + 1; idx[q++] = a; idx[q++] = d; idx[q++] = b; idx[q++] = b; idx[q++] = d; idx[q++] = e; }
+    let idx = new Uint16Array(GRID * GRID * 6), q = 0; const deep = v => T.under(pos[v * 3], pos[v * 3 + 2]) > .139;   // under the mountain's own snow there is nothing to draw
+    for (let r = 0; r < GRID; r++) for (let k = 0; k < GRID; k++) { const a = r * N + k, b = a + 1, d = a + N, e = d + 1; if (mix.rock && deep(a) && deep(b) && deep(d) && deep(e)) continue; idx[q++] = a; idx[q++] = d; idx[q++] = b; idx[q++] = b; idx[q++] = d; idx[q++] = e; }
+    if (q < idx.length) idx = idx.slice(0, q);
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('rk', new THREE.BufferAttribute(rk, 1)); g.setIndex(new THREE.BufferAttribute(idx, 1)); g.computeBoundingSphere();
     const terrain = new THREE.Mesh(g, M.ground); terrain.name = 'terrain'; terrain.renderOrder = 1;   // after what stands on it: what is hidden need not be painted
     terrain.receiveShadow = M.shadows; terrain.userData.terrain = true; group.add(terrain);
@@ -202,13 +203,13 @@ export function* buildBigTile(world, look, i, j, ring) {
   for (const [x, z, sz, hh] of L.ROCKS) if (inTile(x, z)) rocks.add(t.boulder, {x, y: T.ground(x, z) - .05, z, ry: x * 1.7, sx: sz * 1.05, sy: sz * hh, sz: sz * .95});
   for (let k = 0, n = Math.round(area * (.012 + .09 * mix.rock)); k < n; k++) { // mossy rocks near trees; boulders and scree round the Rock
     const [x, z] = spot(), s0 = T.site(x, z); if (!dry(s0, .8) || s0.sd - s0.sw / 2 < 1) continue; const h = s0.h; T.biome(x, z, bm);
-    const scree = R() < bm.rock; if ((!scree && treeGap(x, z) > 4) || world.blocked(x, z, .3)) continue;
+    const scree = R() < bm.rock; if (bm.snow > .02 || T.crag(x, z) > 0) continue; if ((!scree && treeGap(x, z) > 4) || world.blocked(x, z, .3)) continue;
     // rocks here are not colliders: big ones only where Fuchs cannot walk anyway
     let sc = scree ? .12 + R() * R() * .9 : .14 + R() * .2; if (sc > .32 && world.walkable(x, z)) sc = .2 + R() * .12;
     rocks.add(sc > .45 ? t.boulder : t.rock, {x, y: h + .03, z, ry: R() * TAU, sx: sc, sy: sc * (scree ? .7 + R() * .5 : 1), sz: sc});
   }
   for (const tr of T.trails) for (let k = 4; k < tr.samples.length; k += 4) { // flat stones and fallen leaves along the trails
-    const p = tr.samples[k]; if (!inTile(p.x, p.z)) continue; const Rs = rng(tileSeed(SEED + 3, k, tr.samples.length));
+    const p = tr.samples[k]; if (!inTile(p.x, p.z) || T.snow(p.x, p.z) > .1) continue; const Rs = rng(tileSeed(SEED + 3, k, tr.samples.length));
     if (k % 3 === 1 && Rs() < .7) { const x = p.x + (Rs() - .5) * tr.w * .8, z = p.z + (Rs() - .5) * tr.w * .8, sc = .5 + Rs() * .5; foliage.add(t.flat, {x, y: T.ground(x, z) + .035, z, ry: Rs() * TAU, sx: sc, sy: 1, sz: sc, cell: ATLAS.litter, up: true}); }
     if (k % 3) continue; const x = p.x + (Rs() - .5) * .4, z = p.z + (Rs() - .5) * .4, s0 = T.site(x, z); if (s0.sd < 2.5 || s0.still === s0.still || T.onCrossing(x, z)) continue;
     rocks.add(t.stone, {x, y: s0.h + .01, z, ry: Rs() * TAU, sx: .2 + Rs() * .12, sy: .06, sz: .16 + Rs() * .1});
@@ -342,7 +343,7 @@ export function* buildBigTile(world, look, i, j, ring) {
   }
   function* farTile() {
     const far = new Buffer(), N = FAR_GRID + 1, W = N + 2, step = TILE / FAR_GRID, H = new Float32Array(W * W), dim = .9;
-    for (let r = -1; r <= N; r++) for (let k = -1; k <= N; k++) H[(r + 1) * W + k + 1] = T.ground(x0 + k * step, z0 + r * step);
+    for (let r = -1; r <= N; r++) for (let k = -1; k <= N; k++) H[(r + 1) * W + k + 1] = T.ground(x0 + k * step, z0 + r * step) - T.under(x0 + k * step, z0 + r * step, true);
     yield 'far ground';
     const base = far.n; far.grow(base + N * N + 4 * N, far.ni + FAR_GRID * FAR_GRID * 6 + 4 * FAR_GRID * 6);
     for (let r = 0; r < N; r++) for (let k = 0; k < N; k++) {

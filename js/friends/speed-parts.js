@@ -7,7 +7,7 @@ import {THREE} from '../scene/materials.js';
 /** The kind of thing an object of the forest belongs to. */
 export function partOf(o) {
   const n = o.name || '', m = Array.isArray(o.material) ? o.material[0] : o.material;
-  if (/^(foliage|near grass|near flowers|leaf cards|home canopy|trunks|terrain|far|rocks|landmark rocks|coat|sky|backdrop hills|horizon|pollen|light shafts|cast shadow|christmas tree)$/.test(n)) return n;
+  if (/^(foliage|near grass|near flowers|leaf cards|home canopy|trunks|terrain|far|rocks|landmark rocks|coat|sky|backdrop hills|horizon|pollen|light shafts|cast shadow|christmas tree|mountain|snowfield|panorama|pines and posts)$/.test(n)) return n;
   if (n === 'water' || n === 'waterfall') return n;
   if (/mist/.test(n)) return 'mist';
   if (o.parent?.isCamera && m.depthTest === false) return 'vignette';

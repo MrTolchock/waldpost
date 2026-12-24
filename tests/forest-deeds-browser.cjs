@@ -49,10 +49,11 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
    const hs=wonder('highseat');at(hs.x+hs.box[0],hs.z+5.5);tap(hs.x+hs.box[0],hs.z+2,2.6);out.climbsTheHochsitz=step(14,()=>F.fox.inside&&F.fox.where==='highseat')&&F.fox.place.y>4;step(2);const stand=F.scene.getObjectByName('landmarks '+hs.id),fov=F.camera.fov,gl=F.secret.glassAt.clone().project(F.camera);out.roomInPlaceOfTheBox=!stand.visible;F.pick(gl.x,gl.y);out.looksThroughTheGlasses=step(6,()=>F.fox.spying);step(4);out.rehIsClose=F.camera.fov<fov/2;F.pick(0,0);step(.5);out.putsThemDown=!F.fox.spying&&F.camera.fov===fov;exit();out.climbsDown=step(8,()=>!F.fox.where)&&stand.visible&&W.walkable(F.position.x,F.position.z);
    at(51.2,45.6);step(3);out.before=F.fox.mushrooms===1;{const now=F.friend('hedgehog');tap(now.x,now.z,.4);}out.gives=step(8,()=>F.fox.doing==='give');out.given=step(4,()=>!F.fox.doing)&&F.fox.mushrooms===0;{const now=F.friend('hedgehog');tap(now.x,now.z,.4);};step(2);out.nothingLeft=F.fox.doing!=='give';
    {at(-35,14);const m=F.friend('mouse'),v=new THREE.Vector3(m.x,W.groundY(m.x,m.z)+1.2,m.z).project(F.camera);out.friendTaps=F.under(v.x,v.y)==='mouse';}
+   {const there=(x,z)=>step(10,()=>Math.hypot(F.position.x-x,F.position.z-z)<.8);at(80,-91);step(3);tap(83,-88.5,0);out.walksOnTheSnow=there(83,-88.5);at(78,-80);step(3);tap(79,-77,0);out.slidesDown=there(79,-77);tap(78,-84,0);out.climbsTheMountain=there(78,-84);}
    const n=F.finds.find(q=>!q.gone);at(n.x+1.6,n.z+1.6);tap(n.x,n.z,.15);out.packed=step(8,()=>F.fox.mushrooms===1);
    F.enter({x:2,z:-2});out.emptied=F.fox.mushrooms===0;out.regrown=!F.finds.some(q=>q.gone);
    return out;});
   console.log(JSON.stringify(s));for(const [k,v]of Object.entries(s))assert.equal(v,true,k);assert.deepEqual(errors,[]);
-  console.log('PASS mushrooms, berries, fire, the picnic table, honey at the stump, the apple tree, the hollow log, toadstool, hat and mittens, the badger\'s den, the dive into the lodge, swimming, the dwarfs, the cave behind the waterfall, the raincoat, the hollow tree, the Hochsitz with its field glasses and a mushroom for a friend');
+  console.log('PASS mushrooms, berries, fire, the picnic table, honey at the stump, the apple tree, the hollow log, toadstool, hat and mittens, the badger\'s den, the dive into the lodge, swimming, the dwarfs, the cave behind the waterfall, the raincoat, the hollow tree, the Hochsitz with its field glasses, taps on the mountain and a mushroom for a friend');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exit(1);});

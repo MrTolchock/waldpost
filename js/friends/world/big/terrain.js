@@ -35,6 +35,25 @@ export function createTerrain() {
   function peak(x, z) { const d = Math.hypot(x - PK.x, z - PK.z); if (d >= PK.r) return 0; const t = 1 - d / PK.r; return .5 * t * t + .5 * t * t * (3 - 2 * t); }
   /** Snow: 1 where it lies thick, 0 below the snow line (which wanders a little). */
   const snow = again((x, z) => { const p = peak(x, z); return p <= 0 ? 0 : sstep(.1, .2, p + (fbm(x * .35 + 11, z * .35 + 4) - .5) * .09 + (fbm(x * 1.4, z * 1.4 + 9) - .5) * .03); });
+  /* The bare rock above the ground (layout CRAGS), as metres above it: each piece has four edges like a horn, broken by
+     gullies and by ledges on which snow can lie. None on the trails, at the spring or over the cave. */
+  const CR = L.CRAGS.map(([x, z, a, b, turn, h, sharp]) => ({x, z, a, b, c: Math.cos(turn), s: Math.sin(turn), h, sharp, r: Math.max(a, b) * 1.3}));
+  const crag = again((x, z) => {
+    let top = 0;
+    for (const p of CR) {
+      let dx = x - p.x, dz = z - p.z; if (Math.abs(dx) > p.r || Math.abs(dz) > p.r) continue;
+      const big = p.h > 8 ? 1 : 0; dx += (fbm(x * .16 + 3, z * .16 + p.h) - .5) * (1.4 + 3 * big); dz += (fbm(x * .16 + 9, z * .16 - p.h) - .5) * (1.4 + 3 * big);
+      const u = (dx * p.c + dz * p.s) / p.a, v = (dz * p.c - dx * p.s) / p.b, th = Math.atan2(v, u), d = Math.hypot(u, v) * (1.04 - .17 * Math.cos(4 * th + .5)); if (d >= 1) continue;
+      const t = 1 - d, gully = 1 - Math.abs(2 * fbm(x * .42 + 5, z * .42 + p.x) - 1), g2 = 1 - Math.abs(2 * fbm(x * .95, z * .95 + p.z) - 1);
+      let h = p.h * Math.pow(t, p.sharp) + Math.min(1, t * 5) * ((gully - .62) * (.8 + p.h * .13) + (g2 - .62) * .7);
+      const step = big ? 2.3 : 1.1, q = h / step, f = q - Math.floor(q); h += (sstep(.25, .8, f) - f) * step * .5;   // ledges
+      top = Math.max(top, h * sstep(0, .1, t));
+    }
+    if (top <= 0) return 0;
+    const pa = pathAt(x, z), wd = streamAt(x, z); return top * sstep(pa.w / 2 + 1, pa.w / 2 + 3, pa.d) * sstep(1.4, 3.6, wd.d - wd.w / 2) * (1 - cave(x, z, cragCave).k);
+  }), cragCave = {};
+  /** How far the ground tiles stay below the mountain's own snow and rock (big/mountain.js), so that the two never mix. */
+  const under = (x, z, far) => { const s = snow(x, z), c = crag(x, z); return s > 0 || c > 0 ? (far ? .6 : .14) * Math.max(sstep(.05, .5, s), sstep(0, .4, c)) : 0; };
   const RAMP = 3.22;                                   // the west flank, where a trail climbs to the plateau
   function rockHeight(x, z) {
     rock(x, z); const pk = peak(x, z) * PK.top; if (rk.d < -14) return pk;
@@ -326,7 +345,7 @@ export function createTerrain() {
     // the cave's floor: dark, stony earth, darker further in
     if (b.cave > 0 && !hillside) { out.stone = Math.max(out.stone, b.cave * .8); } if (b.cave > 0 && !hillside) out.lerp(scratchC.copy(caveC).lerp(stoneD, n2 * .5).multiplyScalar(1 - .35 * b.caveRoof), b.cave * .9);
     // snow on the peak: bluish in the hollows, a trodden grey-white on the path
-    if (b.snow > 0) { out.stone *= 1 - b.snow; out.lerp(scratchC.copy(snowC).lerp(snowShade, sstep(.45, .7, fbm(x * .22 + 6, z * .22)) * .6), b.snow); if (pe < 0) out.lerp(snowPath, b.snow * .85); }
+    if (b.snow > 0) { b.snow = sstep(.3, .75, b.snow); out.stone *= 1 - b.snow; out.lerp(scratchC.copy(snowC).lerp(snowShade, sstep(.45, .7, fbm(x * .22 + 6, z * .22)) * .6), b.snow); if (pe < 0) out.lerp(snowPath, b.snow * .85); }
     return out;
   }
   /** Rock shows through where the ground is steep; `up` is the normal's y. */
@@ -378,6 +397,6 @@ export function createTerrain() {
   /** Water too deep to walk in (streams and pools), unless a crossing carries Fuchs over it. */
   function wet(x, z) { const s = site(x, z); return s.sd - s.sw / 2 < .42 || (s.still === s.still && s.still - s.h > .07); }
 
-  return {extent: E, edge, rock, peak, snow, cave, rawHill, onRamp, sett, biome, raw, site, ground, slope, colour, cliff, stillDepth, stillLevel, streamAt, pathAt, streams, pools, poolE, swamp: S, swampMask, trails, plaza,
+  return {extent: E, edge, rock, peak, snow, crag, under, cave, rawHill, onRamp, sett, biome, raw, site, ground, slope, colour, cliff, stillDepth, stillLevel, streamAt, pathAt, streams, pools, poolE, swamp: S, swampMask, trails, plaza,
     crossings, onCrossing, deck, groundY, wet, falls, dam, TAU};
 }
