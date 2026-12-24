@@ -3,7 +3,7 @@ const SCOPE=self.registration.scope;
 // The development copy lives inside the children's site (…/dev/). Each copy keeps its own cache, and the children's
 // worker leaves everything under dev/ alone: it neither answers those requests nor removes their cached files.
 const NESTED=new URL('dev/',SCOPE).href,DEV=/\/dev\/$/.test(new URL(SCOPE).pathname);
-const CACHE = 'farbtupf-v12.0-d12.0.23-waldpost'+(DEV?'-dev':'');
+const CACHE = 'farbtupf-v12.0-d12.0.24-waldpost'+(DEV?'-dev':'');
 const own=url=>url.startsWith(SCOPE)&&(DEV||!url.startsWith(NESTED));
 const INDEX=new URL('index.html',SCOPE).href;
 const ACTIVE_MARKER=new URL('.farbtupf-active-cache',SCOPE).href;
@@ -410,7 +410,7 @@ const HASHES = {
   './js/friends/state.js':'4ca52c5f6a24ca8e',
   './js/friends/play-log.js':'5223994b971861ed',
   './js/friends/world.js':'8ef8a02d482f7a9f',
-  './js/friends/painted.js':'c162aad4277eedf3',
+  './js/friends/painted.js':'62d6d7507c6891d4',
   './js/friends/perf.js':'992c8ad0a5f05f5b',
   './js/friends/world/index.js':'99e47708a22017b3',
   './js/friends/world/noise.js':'b36ee9cea01a9c02',
@@ -514,7 +514,7 @@ const HASHES = {
   './vendor/three/addons/BufferGeometryUtils.js':'1c65f27ba43725df',
   './vendor/three/addons/SkeletonUtils.js':'6ed06893a413aea6',
   './vendor/meshoptimizer/meshopt_decoder.js':'10b313edaa0e322b',
-  './js/friends/forest3d.js':'fab2fadf25ae013b',
+  './js/friends/forest3d.js':'438db9730d983d91',
   './js/friends/characters3d.js':'4101d0de55865385',
   './js/friends/liveliness.js':'06429087ba15926a',
   './js/friends/faces.js':'7f47f6db9e002ecb',
@@ -523,10 +523,10 @@ const HASHES = {
   './js/friends/gestures.js':'4311018db6bba203',
   './js/friends/fox-gear.js':'412835b5a49029a6',
   './js/friends/audio.js':'7026846bf40467f9',
-  './js/friends/test-panel.js':'63a4a0f37f433ffa',
-  './js/friends/speed-test.js':'6ef674b3b5a472e1',
+  './js/friends/test-panel.js':'8c90946e4bef18a2',
+  './js/friends/speed-test.js':'56380b2e1ef31d9b',
   './js/friends/speed-parts.js':'842a2c823da303e3',
-  './js/friends/picture.js':'9b478ce9bb0aef76',
+  './js/friends/picture.js':'6586f3220778bb70',
   './js/friends/weather.js':'93d0460f4638174b',
   './js/friends/soundscape.js':'fcb54154a6bf1838',
   './js/friends/game.js':'131bf8ed29ffa9db',
@@ -550,7 +550,7 @@ const HASHES = {
   './assets/waldatelier/discovery.webp':'41b72e4e03b70976',
   './assets/waldatelier/people.webp':'f718a68c558c538d',
   './assets/waldatelier/alphabet.webp':'0d6613bbf5c54cbc',
-  './js/core/util.js':'cad25f46e99f87b8',
+  './js/core/util.js':'aa5b929869d78bac',
   './js/core/store.js':'3b34e0a8b53de9e6',
   './js/core/sound.js':'9285b43ed456a155',
   './js/learn/glyphs.js':'ab725f1136abe9b5',

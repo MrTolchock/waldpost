@@ -179,7 +179,7 @@ export function createPaintedWorld(canvas,{position,onPosition,onNear,onAction,o
     foxShadow.position.set(fox.position.x,.01,fox.position.z);foxShadow.scale.setScalar((anim?.item==='sleep'?sleepH:denH)*.3);
     for(const s of props)s.visible=s.userData.on&&!!s.material.map.userData.ready;
     if(area==='den'&&!window.FK.reduced){const p=motes.geometry.attributes.position,sd=motes.userData.seeds;for(let i=0;i<p.count;i++){const k=sd[i*4+3];p.setXYZ(i,sd[i*4]+Math.sin(time*.23+k)*.9,sd[i*4+1]+Math.sin(time*.17+k*1.7)*.7,sd[i*4+2]);}p.needsUpdate=true;windowGlow.material.opacity=.18+Math.sin(time*.8+1)*.025;}
-    renderer.render(scene,camera);perf.rendered();
+    picture.render(scene,camera,true);perf.rendered();
     onProject((pinList[area]||[]).map(p=>({id:p.id,...project(p.point)})));
   }
   setArea('den');raf=requestAnimationFrame(frame);
