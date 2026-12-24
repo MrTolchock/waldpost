@@ -380,4 +380,5 @@ Owner's picks from the proposal, part 20: anthill, tracks of the snow hare, touc
 - **Snow hare** («looks a bit shitty and does not move, fix it»): a new animal in one piece with fur, which nibbles, hops, washes, sits up and bounds away.
 - **Mole** («build mole nicer looks a bit too simple»): velvet fur, a pink snout that sniffs, whiskers, broad digging hands, and a hill of real clods.
 - **Cave** («a bit too much»): the sunlit island with its tree and the stepping stones are gone, the daylight is a faint shaft, and the terraces are two low ledges of plain rock. Lake, reflections and olm stay.
+- **Camera beside a little secret**: on a wide screen (iPad held sideways) it aims lower, so that what Fuchs bends over no longer lies on the edge of the picture.
 - **Door to the crystal chamber** («door really not look like real entry»): instead of a dark crack an arch as high as Fuchs, with a passage, crystals round it, light from behind and a trodden way to it. The way out looks the same from inside.
