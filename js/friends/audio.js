@@ -226,6 +226,15 @@ export const details = {
     f.frequency.setValueAtTime(700, t); f.frequency.linearRampToValueAtTime(1100, t + inn); f.frequency.linearRampToValueAtTime(520, t + inn + out2);
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.032 * level, t + inn * .8); g.gain.linearRampToValueAtTime(.01 * level, t + inn); g.gain.linearRampToValueAtTime(.04 * level, t + inn + .3); g.gain.linearRampToValueAtTime(0, t + inn + out2);
     s.connect(f); f.connect(g); g.connect(out); s.start(t, Math.random() * Math.max(.1, noise.duration - inn - out2 - .3), inn + out2 + .1); s.onended = done(s, f, g); },
+  // the little secrets of the forest: Fuchs blows at a dandelion; dry leaves; a stone is moved; a pebble leaves his paw and
+  // skips over the water; snow is patted; a drop falls from the spider's web
+  blow(ctx, out, noise, t, level = 1) { hiss(ctx, out, noise, {t, dur: .85, gain: .12 * level, f: 1250, f1: 620, q: .8, attack: .16}); hiss(ctx, out, noise, {t: t + .05, dur: .6, gain: .035 * level, f: 3400, f1: 2300, q: .7, attack: .12}); },
+  rustle(ctx, out, noise, t, level = 1) { for (let k = 0; k < 13; k++) hiss(ctx, out, noise, {t: t + r(0, .5) * (.4 + k / 13), dur: r(.02, .07), gain: r(.04, .13) * level, f: r(2300, 5200), q: r(.8, 2), attack: .004}); hiss(ctx, out, noise, {t, dur: .34, gain: .07 * level, f: 2700, f1: 1500, q: .6, attack: .03}); },
+  stone(ctx, out, noise, t, level = 1) { tone(ctx, out, {t, dur: .1, f: 150, f1: 95, gain: .07 * level, attack: .004, harm: .3}); hiss(ctx, out, noise, {t, dur: .12, gain: .12 * level, type: 'lowpass', f: 1500, f1: 500, attack: .005}); hiss(ctx, out, noise, {t: t + .05, dur: .16, gain: .035 * level, f: 2600, q: 1.2, attack: .02}); },
+  throw(ctx, out, noise, t, level = 1) { hiss(ctx, out, noise, {t, dur: .2, gain: .06 * level, f: 900, f1: 2100, q: 1.1, attack: .07}); },
+  skip(ctx, out, noise, t, level = 1) { const f = r(620, 760); hiss(ctx, out, noise, {t, dur: .045, gain: .13 * level, f: 3300, f1: 1900, q: .9, attack: .002}); tone(ctx, out, {t: t + .01, dur: .07, f, f1: f * 1.7, gain: .035 * level, attack: .004}); },
+  snow(ctx, out, noise, t, level = 1) { for (let k = 0; k < 3; k++) hiss(ctx, out, noise, {t: t + k * r(.05, .08), dur: .1, gain: .13 * level, type: 'lowpass', f: r(1500, 2300), f1: 800, attack: .014}); },
+  tick(ctx, out, noise, t, level = 1) { for (let k = 0; k < 6; k++) { const f = r(1700, 3100); tone(ctx, out, {t: t + .25 + k * r(.07, .13), dur: .05, f, f1: f * 1.25, gain: .012 * level, attack: .003}); } },
   bubble(ctx, out, noise, t, level) { const f = r(480, 1500), dur = r(.035, .09); tone(ctx, out, {t, dur, f, f1: f * r(1.4, 2.1), gain: r(.008, .026) * level, attack: .006}); },
   plop(ctx, out, noise, t, level) { const f = r(260, 420); tone(ctx, out, {t, dur: .09, f, f1: f * 2.2, gain: .05 * level, attack: .006}); hiss(ctx, out, noise, {t: t + .02, dur: .08, gain: .02 * level, type: 'lowpass', f: 1200, f1: 500}); },
 };

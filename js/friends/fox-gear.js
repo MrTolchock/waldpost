@@ -4,14 +4,15 @@
    characters3d.js over u = 0…1). Sizes are in the fox's own units (he is about one unit tall). */
 import {THREE} from '../scene/materials.js';
 
-const C = h => new THREE.Color(h), ease = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u), bell = (u, a = .15, b = .85) => ease(u / a) * (1 - ease((u - b) / (1 - b)));
+const C = h => new THREE.Color(h);
+export const ease = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u), bell = (u, a = .15, b = .85) => ease(u / a) * (1 - ease((u - b) / (1 - b)));
 const pop = u => u <= 0 ? 0 : u >= 1 ? 1 : 1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2;   // grows a little too far and settles
 const span = (u, a, b) => ease((u - a) / (b - a));
 
 /** Bend forward from the hips: the legs stay upright and the feet where they are. */
 export function bend(p, a) { if (!p.body) return; p.body.rotation.x += a; p.body.position.y += .2 * (1 - Math.cos(a)); p.body.position.z -= .2 * Math.sin(a); p.legs.forEach(l => { l.rotation.x -= a; }); }
 const sit = (p, k) => { if (p.body) p.body.position.y -= .11 * k; p.legs.forEach((l, i) => { l.rotation.x += (-1.4 - l.rotation.x) * k; l.rotation.z += (i ? 1 : -1) * .16 * k; }); };
-const arm = (p, i, x, z, k) => { const a = p.arms[i]; if (!a) return; a.rotation.x += (x - a.rotation.x) * k; a.rotation.z += ((i ? 1 : -1) * z - a.rotation.z) * k; };
+export const arm = (p, i, x, z, k) => { const a = p.arms[i]; if (!a) return; a.rotation.x += (x - a.rotation.x) * k; a.rotation.z += ((i ? 1 : -1) * z - a.rotation.z) * k; };
 
 /** On a bench: he shuffles into place, and after what he does there he looks about with swinging legs and rests his chin on his paws; then again from the start, for as long as he likes. */
 const seated = (p, u, t, busy) => {

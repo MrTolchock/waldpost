@@ -25,6 +25,7 @@ import {createAppleTree} from './world/apple-tree.js';
 import {createLogWalk} from './world/log-walk.js';
 import {createSwim} from './world/swim.js';
 import {createFinds} from './world/finds.js';
+import {createSecrets} from './world/secrets/index.js';
 import {createNearGrass} from './world/near-grass.js';
 import {createWaterLife} from './world/water-life.js';
 import {waterNow} from './world/big/water.js';
@@ -45,7 +46,7 @@ const groundY = (x, z) => WORLD.groundY(x, z);
 // where a character's feet rest: the lowest ground under them, so they never float on a slope
 const feetY = (x, z, r = .2) => Math.min(groundY(x, z), groundY(x + r, z), groundY(x - r, z), groundY(x, z + r), groundY(x, z - r));
 
-export function createForest({renderer, software, onPosition, onAction, onMove, onNear, perf, weather = createWeather()}) {
+export function createForest({renderer, software, onPosition, onAction, onMove, onNear, perf, weather = createWeather(), secrets: secretKinds}) {
   const R = rng(97), scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(42, 1, .1, 160);
   scene.background = WORLD.fog.color; scene.fog = new THREE.Fog(WORLD.fog.color, WORLD.fog.near, WORLD.fog.far); scene.fog.color = WORLD.fog.color;   // the same object, not a copy: the haze changes with the area, the hour and the weather
   const sunDir = WORLD.sunDir;
@@ -374,7 +375,9 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     const t = seat('bench', 'picnic', .8, 1.75, .5, {cycle: 17, held: ['cup', .145, .44]}), at = t.on(.24, -.3); seat('stump', 'table', 1.2, 1.95, .36, {cycle: 14, held: ['honey', .15, .27, .33, .45]});
     cup = gear.piece('cup'); cup.position.set(at.x, t.y + .816, at.z); cup.rotation.y = t.yaw - .5; cup.scale.setScalar(FOX_H); cup.name = 'picnic cup'; scene.add(cup); }
   for (const [k, p] of Object.entries(visits.all)) TAPPED[k] = ['in', 0, 1.0, p.size];
-  const things = [...seats, {kind: 'log', ...through.along(0), touch: [-1.3, -.45, .45, 1.3].map(t => { const {x, z} = through.along(t); return [x, groundY(x, z) + .75, z, 1]; })}, ...spots.filter(p => TAPPED[p.kind] && p.kind !== 'log').map(p => ({...p, berry: WORLD.layout.WONDERS.find(w => w.x === p.x && w.z === p.z)?.berry})), ...Object.entries(visits.all).map(([kind, p]) => ({kind, x: p.hole.x, z: p.hole.z, up: p.up, stand: p.stand, touch: p.touch, inCave: !!p.cave}))];
+  // the little secrets: dandelions, leaves, a boat of bark (world/secrets)
+  const secrets = createSecrets({scene, world: WORLD, groundY, gear, cue, spray: visits.spray, drop: (x, z, s) => waterLife.drop(x, z, s), puff}, secretKinds); Object.assign(TAPPED, secrets.tapped);
+  const things = [...seats, {kind: 'log', ...through.along(0), touch: [-1.3, -.45, .45, 1.3].map(t => { const {x, z} = through.along(t); return [x, groundY(x, z) + .75, z, 1]; })}, ...spots.filter(p => TAPPED[p.kind] && p.kind !== 'log').map(p => ({...p, berry: WORLD.layout.WONDERS.find(w => w.x === p.x && w.z === p.z)?.berry})), ...Object.entries(visits.all).map(([kind, p]) => ({kind, x: p.hole.x, z: p.hole.z, up: p.up, stand: p.stand, touch: p.touch, inCave: !!p.cave})), ...secrets.things];
   { const w = WORLD.layout.WONDERS.find(q => q.kind === 'ring'); if (w) for (let k = 0; k < 12; k++) things.push({kind: 'ring', x: w.x + Math.cos(k / 12 * TAU) * 1.35, z: w.z + Math.sin(k / 12 * TAU) * 1.35}); }
   const seen = new THREE.Vector3();
   const den = {kind: 'place', id: 'home', x: forestPlaces.home.x, z: forestPlaces.home.z, touch: DEN_FRONT.map(([dx, y, dz, r]) => [WORLD.layout.DEN.x + dx, groundY(WORLD.layout.DEN.x, WORLD.layout.DEN.z + 3.4) + y, WORLD.layout.DEN.z + dz, r])};
@@ -386,7 +389,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     const touches = t => { if (t.inCave || Math.hypot(t.x - pos.x, t.z - pos.z) > 34) return; for (const [bx, by, bz, r] of t.touch) { const away = Math.hypot(bx - camera.position.x, by - camera.position.y, bz - camera.position.z); seen.set(bx, by, bz).project(camera); if (seen.z > 1) continue; const d = Math.hypot((seen.x - x) * width / 2, (seen.y - y) * height / 2) / (r * metre / away + 14); if (d < bd) { bd = d; best = t; } } };
     // the den and the friends: a tap on the door or on the friend does what the round picture floating above does
     touches(den); for (const [id, f] of Object.entries(friends)) if (!f.hidden && forestPlaces[id] && !(gear.count && !f.show && !f.gift)) touches({kind: 'place', id, x: f.x, z: f.z, touch: [[f.x, f.rig.group.position.y + f.h * .5, f.z, f.h * .6]]});
-    for (const t of things) { if (t.touch) { touches(t); continue; } test(t, t.kind === 'berries' ? .7 : t.kind === 'ring' ? .15 : t.kind === 'apple' ? 1.1 : t.up ?? .3); if (t.kind === 'apple') test(t, 3.3, 'apple', 1.7); }
+    for (const t of things) { if (t.off) continue; if (t.touch) { touches(t); continue; } test(t, t.kind === 'berries' ? .7 : t.kind === 'ring' ? .15 : t.kind === 'apple' ? 1.1 : t.up ?? .3); if (t.kind === 'apple') test(t, 3.3, 'apple', 1.7); }
     for (const p of finds.places) if (!p.gone) test(p, .15, 'mushroom');
     if (gear.count) for (const [id, f] of Object.entries(friends)) if (!f.show && !f.gift) test({kind: 'friend', id, f, x: f.x, z: f.z}, f.y - groundY(f.x, f.z) + f.h * .5, 'friend', f.h * .6);
     return best && (best.grow ? {kind: 'mushroom', x: best.x, z: best.z, find: best} : best);
@@ -405,10 +408,10 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   }
   function begin(sp) {
     if (visits.all[sp.kind]) { onMove({event: 'wonder_reaction', kind: sp.kind, area: 'forest'}); visits.enter(sp.kind, pos, fox.rotation.y); return; }
-    reaction = {sp, t: 0, cued: false}; sp.done = true; if (sp.trick === 'apple') orchard.start(sp, pos.x, pos.z); if (sp.trick === 'through') through.start(pos.x, pos.z); onMove({event: 'wonder_reaction', kind: sp.kind, area: 'forest'});
+    reaction = {sp, t: 0, cued: false}; sp.done = true; if (sp.trick === 'apple') orchard.start(sp, pos.x, pos.z); if (sp.trick === 'through') through.start(pos.x, pos.z); if (sp.trick === 'secret') secrets.start(sp.kind, sp, pos.x, pos.z); onMove({event: 'wonder_reaction', kind: sp.kind, area: 'forest'});
   }
   /** A deed that ends early still ends well: what he holds goes into the backpack. */
-  function endReaction() { if (reaction?.held) { if (reaction.sp.find || reaction.sp.f) gear.store(reaction.held); gear.hold(null); } orchard.stop(); through.stop(); reaction = null; }
+  function endReaction() { if (reaction?.held) { if (reaction.sp.find || reaction.sp.f) gear.store(reaction.held); gear.hold(null); } orchard.stop(); through.stop(); secrets.stop(); reaction = null; }
   const tapped = t => { const [trick, dur] = TAPPED[t.kind]; return {...t, trick, dur, reach: 4, cue: t.kind === 'berries' ? 'sniff' : t.kind === 'picnic' ? 'crackle' : null}; };
   function react(dt, moving, reduced) {
     if (moving || destination) { endReaction(); standing = 0; } else standing += dt;
@@ -419,7 +422,8 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
       const p = finds.near(pos.x, pos.z, 1.15), sp = p ? tapped({kind: 'mushroom', x: p.x, z: p.z, find: p}) : spots.find(q => !q.done && Math.hypot(q.x - pos.x, q.z - pos.z) < q.reach); if (sp?.kind === 'apple' && !reduced) { sp.done = true; goTo(things.find(q => q.id === sp.id)); ring.visible = false; return null; } if (sp) begin(sp.kind === 'picnic' ? Object.assign(sp, {dur: Infinity}) : sp); }
     if (!reaction) return null;
     const r = reaction, sp = r.sp; r.t += dt; if (r.t >= sp.dur) { endReaction(); return null; }
-    const tree = sp.trick === 'apple' ? orchard.update(r.t, reduced) : sp.trick === 'through' ? through.update(dt, reduced) : null; if ((sp.trick === 'apple' || sp.trick === 'through') && !tree) { endReaction(); return null; } if (tree?.pos) { pos.x = tree.pos.x; pos.z = tree.pos.z; } r.at = sp.seat || tree?.at || null; r.flat = !!tree?.flat;
+    const tree = sp.trick === 'apple' ? orchard.update(r.t, reduced) : sp.trick === 'through' ? through.update(dt, reduced) : sp.trick === 'secret' ? secrets.update(r.t, dt, reduced) : null; if (['apple', 'through', 'secret'].includes(sp.trick) && !tree) { endReaction(); return null; } if (tree?.pos) { pos.x = tree.pos.x; pos.z = tree.pos.z; } r.at = sp.seat || tree?.at || null; r.flat = !!tree?.flat;
+    r.tight = tree?.tight || 0; if (tree?.look) { const k = 1 - Math.exp(-dt * 3); sp.x += (tree.look.x - sp.x) * k; sp.z += (tree.look.z - sp.z) * k; r.up = lerp(r.up || 0, tree.look.up || 0, k); }   // the camera goes along with what he looks at
     const u = sp.dur === Infinity ? Math.min(1, r.t / 3.8) : r.t / sp.dur, yaw = tree ? tree.yaw : sp.seat ? sp.yaw : Math.atan2(sp.x - pos.x, sp.z - pos.z), d = Math.atan2(Math.sin(yaw - fox.rotation.y), Math.cos(yaw - fox.rotation.y)); fox.rotation.y += d * Math.min(1, dt * 6);
     if (sp.find) { if (!r.held && !r.stored && u > .3) { r.held = sp.find.kind; finds.take(sp.find); gear.hold(r.held); cue('sniff'); } if (r.held && u > .86) { gear.store(r.held); gear.hold(null); r.held = null; r.stored = true; } }
     if (sp.f) { sp.x = sp.f.x; sp.z = sp.f.z; if (!r.held && !r.given && u > .2) { r.held = gear.take(); gear.hold(r.held); } if (r.held && u > .56) { r.given = true; present(sp.f, r.held); gear.hold(null); r.held = null; } }
@@ -558,7 +562,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   /* How far the camera stands: the child's pinch (a narrow range), the place (further back where the view is wide:
      the meadow, the Rock and its peak, open water; closer in the dense wood) and a short close shot of Fuchs with the
      invited friend before a puzzle opens. */
-  let zoomUser = 1, zoomAuto = 1, shot = null, closeK = 0, talkK = 0, talkTo = null, talkLeft = 0, inCave = false, caveK = 0;
+  let zoomUser = 1, zoomAuto = 1, shot = null, closeK = 0, tightK = 0, talkK = 0, talkTo = null, talkLeft = 0, inCave = false, caveK = 0;
   /* In the cave the camera comes down and stands close behind Fuchs, inside the rock if need be: the cave's walls
      are drawn from within only, so the view is into the cave as into a diorama. It starts down in the approach, before the roof. */
   const inGeode = () => visits.inside && visits.kind === 'geode';
@@ -571,7 +575,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     // stepping into the cave Fuchs calls out, and the cave answers
     if ((sound.cave || 0) > .5 && !inCave) { inCave = true; sound.cues.push({type: 'echo', level: 1.2}); } else if ((sound.cave || 0) < .1) inCave = false;
     // the camera comes closer while he does something with his paws, and backs away softly when he walks on
-    const close = reaction && TAPPED[reaction.sp.kind] ? 1 : dressing || visits.diving ? .75 : hello ? .85 : duet ? .8 : visits.busy && (visits.inside || visits.kind === 'sett') ? .6 : 0; closeK += (close - closeK) * (1 - Math.exp(-dt * (close > closeK ? 1.9 : 1.3)));
+    const close = reaction && TAPPED[reaction.sp.kind] ? 1 : dressing || visits.diving ? .75 : hello ? .85 : duet ? .8 : visits.busy && (visits.inside || visits.kind === 'sett') ? .6 : 0; closeK += (close - closeK) * (1 - Math.exp(-dt * (close > closeK ? 1.9 : 1.3))); tightK += ((reaction?.tight || 0) - tightK) * (1 - Math.exp(-dt * 1.5));
     // while two are talking it comes down to them, near enough to read their faces, and stays for the pause in between
     { const o = nearestFriend, on = !visits.busy && !window.FK.reduced && vel.length() < .15 && !destination && o && o.d < 5 && (hello || duet || o.f.show || o.f.gift); if (on) { talkTo = o.f; talkLeft = 1.6; } else talkLeft = vel.length() > .15 || destination || visits.busy ? 0 : talkLeft - dt;
       const want = talkLeft > 0 && !shot ? 1 : 0; talkK += (want - talkK) * (1 - Math.exp(-dt * (want ? 1.7 : 1.9))); if (talkK < .002) talkK = 0; }
@@ -600,7 +604,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   }
   // in the cave's great hall it stands further back and looks up, so that the whole hall is in the picture
   const hallK = () => caveK * THREE.MathUtils.smoothstep(-Math.hypot((focus.x - WORLD.layout.CAVE.x - 17.6) * .8, focus.z - WORLD.layout.CAVE.z + 23), -8.5, -4) * (1 - nearK()) * (1 - talkK);
-  function placeCamera(k) { const base = narrow ? [0, 10, 14.4] : [0, 9, 14], e = nearK(), z = zoomUser * zoomAuto * lerp(1, .58, e) * lerp(1, narrow ? .72 : .64, talkK), ck = caveEase(), hk = visits.inside ? 0 : heights() * (1 - ck) * (1 - talkK), vast = visits.inside ? 0 : hallK(), off = [0, lerp(base[1] * z * lerp(1, .82, e) * lerp(1, .68, talkK) * lerp(1, .56, hk), lerp(2.7, 3.1, vast) * zoomUser, ck), lerp(base[2] * z * lerp(1, .92, hk), lerp(narrow ? 7.4 : 6.6, narrow ? 10.4 : 8.6, vast) * zoomUser, ck)]; const view = visits.inside && visits.room.view || null; if (view) { off[1] = view.up; off[2] = Math.max(view.back * lerp(1, zoomUser, .4), view.fit ? view.fit / (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect) : 0); } else if (visits.inside) { off[1] = 2.75; off[2] = denBack() * zoomUser; } const way = view?.dir; if (way) { off[0] = -way[0] * off[2]; off[2] = -way[1] * off[2]; } camera.position.lerp(new THREE.Vector3(focus.x + off[0], focus.y + off[1], focus.z + off[2]), k); if (ck < .98 && !way) camera.position.y = Math.max(camera.position.y, WORLD.ground(camera.position.x, camera.position.z) + lerp(3.5, 1.4, ck)); camera.lookAt(focus.x + (way ? way[0] * view.ahead : 0), focus.y + (view ? view.look : lerp(lerp(1.4, .95, talkK), lerp(1.25, 2.1, vast), ck) + 2.1 * hk), focus.z - (way ? -way[1] * view.ahead : view ? view.ahead : lerp(lerp(3.2, .4, talkK), 2.4, ck))); peer(); camera.updateMatrixWorld(); { const p = visits.inside ? visits.place : null; if (p) foxView.value.set(p.x, p.y + .9, p.z); else foxView.value.set(pos.x, groundY(pos.x, pos.z) + .9, pos.z); } foxView.value.applyMatrix4(camera.matrixWorldInverse); fill.position.copy(camera.position).add(new THREE.Vector3(0, 4, 0)); fill.target.position.copy(focus); fill.target.updateMatrixWorld(); horizon.position.set(camera.position.x + (way ? way[0] * 20 : 0), camera.position.y - 4, camera.position.z + (way ? way[1] * 20 : -20)); valley.position.set(horizon.position.x, horizon.position.y - 14.9, horizon.position.z); }
+  function placeCamera(k) { const base = narrow ? [0, 10, 14.4] : [0, 9, 14], e = nearK(), z = zoomUser * zoomAuto * lerp(1, .58, e) * (1 - .34 * tightK) * lerp(1, narrow ? .72 : .64, talkK), ck = caveEase(), hk = visits.inside ? 0 : heights() * (1 - ck) * (1 - talkK), vast = visits.inside ? 0 : hallK(), off = [0, lerp(base[1] * z * lerp(1, .82, e) * lerp(1, .68, talkK) * lerp(1, .56, hk), lerp(2.7, 3.1, vast) * zoomUser, ck), lerp(base[2] * z * lerp(1, .92, hk), lerp(narrow ? 7.4 : 6.6, narrow ? 10.4 : 8.6, vast) * zoomUser, ck)]; const view = visits.inside && visits.room.view || null; if (view) { off[1] = view.up; off[2] = Math.max(view.back * lerp(1, zoomUser, .4), view.fit ? view.fit / (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect) : 0); } else if (visits.inside) { off[1] = 2.75; off[2] = denBack() * zoomUser; } const way = view?.dir; if (way) { off[0] = -way[0] * off[2]; off[2] = -way[1] * off[2]; } camera.position.lerp(new THREE.Vector3(focus.x + off[0], focus.y + off[1], focus.z + off[2]), k); if (ck < .98 && !way) camera.position.y = Math.max(camera.position.y, WORLD.ground(camera.position.x, camera.position.z) + lerp(3.5, 1.4, ck)); camera.lookAt(focus.x + (way ? way[0] * view.ahead : 0), focus.y + (view ? view.look : lerp(lerp(1.4, .95, talkK), lerp(1.25, 2.1, vast), ck) + 2.1 * hk), focus.z - (way ? -way[1] * view.ahead : view ? view.ahead : lerp(lerp(3.2, .4, talkK), 2.4, ck))); peer(); camera.updateMatrixWorld(); { const p = visits.inside ? visits.place : null; if (p) foxView.value.set(p.x, p.y + .9, p.z); else foxView.value.set(pos.x, groundY(pos.x, pos.z) + .9, pos.z); } foxView.value.applyMatrix4(camera.matrixWorldInverse); fill.position.copy(camera.position).add(new THREE.Vector3(0, 4, 0)); fill.target.position.copy(focus); fill.target.updateMatrixWorld(); horizon.position.set(camera.position.x + (way ? way[0] * 20 : 0), camera.position.y - 4, camera.position.z + (way ? way[1] * 20 : -20)); valley.position.set(horizon.position.x, horizon.position.y - 14.9, horizon.position.z); }
   function publishMailPosition() { const p = forestPlaces.mailman; p.x = mailPos.x; p.z = mailPos.z; p.pu = THREE.MathUtils.clamp(.5 + mailPos.x * .023, .07, .93); p.pv = THREE.MathUtils.clamp(.49 + mailPos.z * .025, .1, .9); }
   function summonMailman() {
     // He stands a long walk away (28–34 m), preferably ahead of Fuchs where the camera sees him (north), on a straight
@@ -784,7 +788,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
       const k = THREE.MathUtils.smoothstep(perch.k, 0, 1), arc = perch.flat ? 0 : Math.sin(perch.k * Math.PI) * .32;
       fox.position.set(lerp(pos.x, perch.x, k), lerp(base + hopY(dt, time, moving, reduced), perch.y, k) + arc, lerp(pos.z, perch.z, k)); foxRig.lod(0, coatShare()); foxRig.update(dt, {moving, speed, reduced, lookAt: foxGaze(others), rest: foxRest(others), ...(doing || {})}); foxShadow.position.set(fox.position.x, base + .04, fox.position.z);
     }
-    visits.spray.update(dt); gear.update(dt); finds.update(time, pos, reaction ? null : noticed, reduced);
+    visits.spray.update(dt); gear.update(dt); finds.update(time, pos, reaction ? null : noticed, reduced); secrets.idle(dt, time, pos, {moving, reduced, rain: weather.state.rain, wet: weather.state.wet});
     { const g = sound.ground, soft = g === 'earth' || g === 'grass' || g === 'meadow' || g === 'needles', where = g === 'snow' ? 'snow' : g === 'wet' || (sound.bank && soft) ? 'mud' : soft && weather.state.wet > .25 ? 'wet' : null;
       prints.update(dt, pos, fox.rotation.y, moving ? where : null, reduced, sliding && where === 'snow'); }
     // Only characters in the near ring are drawn; at most six are animated (Fuchs always).
@@ -804,6 +808,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
       windAt.value.set(time, reduced ? 0 : (.35 + .65 * g * g) * (1 + .8 * weather.state.rain + .6 * up)); }
     // the grass bends aside round Fuchs and the three friends nearest him
     { const b = bendAt.value; b[0].set(pos.x, pos.z, .75, 1); let k = 1; for (const o of others) { if (k > 3) break; if (o.id === 'mailman') { if (o.d < 14) b[k++].set(mailPos.x, mailPos.z, .7, .9); continue; } if (o.d < 14 && !o.f.onWater && !o.f.y) b[k++].set(o.f.x, o.f.z, o.f.h * .55, .9); } for (; k < 4; k++) b[k].set(1e4, 1e4, 1, 0);
+      { const c = secrets.clearing(pos); if (c) b[3].set(c[0], c[1], c[2], 1.7); }   // no grass through the stone or the heap of leaves
       // the grass he has just walked through gets up again slowly
       const last = b[4 + (wakeAt + 3) % 4]; if (moving && !visits.busy && Math.hypot(pos.x - last.x, pos.z - last.y) > .62) { b[4 + wakeAt].set(pos.x, pos.z, .62, .85); wakeAt = (wakeAt + 1) % 4; } for (let i = 4; i < BENDS; i++) b[i].w = b[i].w > 1.5 ? 0 : Math.max(0, b[i].w - dt * .42);
       if (visits.inside && visits.room.dir) b[4].set(visits.room.group.position.x, visits.room.group.position.z, 2.9, 2);   // no plants of the slope in the cave behind the waterfall
@@ -831,7 +836,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     { revealArea(dt, time); updateMood(dt, pos.x, pos.z); backdrop.material.uniforms.uFox.value.copy(visits.open ? visits.place : pos); backdrop.visible = !skyDone && !(visits.inside && visits.room.dir); const sw = streamer.landmarks.swamp; if (sw?.glow) sw.glow.material.opacity = reduced ? .8 : .55 + .4 * Math.sin(time * 1.7); if (sw?.mist && !reduced) sw.mist.position.x = Math.sin(time * .12) * 1.5; }
     framing(dt); caveCamera(dt); const sf = shot && friends[shot.id], e = shotK(), aim = swing.set(pos.x + vel.x * .5, base * lift, pos.z + vel.y * .5);
     if (sf) aim.lerp(new THREE.Vector3((pos.x + sf.x) / 2, (base + groundY(sf.x, sf.z)) / 2, (pos.z + sf.z) / 2 + 1), e);
-    if (reaction && closeK > .01) aim.lerp(corner.set((pos.x + reaction.sp.x) / 2, base * lift, (pos.z + reaction.sp.z) / 2), closeK);
+    if (reaction && closeK > .01) aim.lerp(corner.set((pos.x + reaction.sp.x) / 2, base * lift + (reaction.up || 0), (pos.z + reaction.sp.z) / 2), closeK);
     if (talkK > .01 && talkTo && !reaction) aim.lerp(corner.set((pos.x + talkTo.x) / 2, lerp(base * lift, (base + Math.min(talkTo.rig.group.position.y, base + 1.6)) / 2, talkK), (pos.z + talkTo.z) / 2), talkK);
     if (visit && !visits.inside) aim.set(visit.x, lerp(base, Math.max(visit.y, visit.floor ?? visit.y), .5), visit.z);   // in the leap, up the ladder
     if (visits.inside) roomFocus(); else if (reduced) { focus.copy(aim); focusV.set(0, 0, 0); } else follow(aim, dt, .52); placeCamera(1);
@@ -908,6 +913,8 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     /** Where a friend is just now: they stroll about. */
     friend(id) { const f = friends[id]; return f && {x: f.x, z: f.z}; },
     get secret() { return visits.inside ? visits.room : null; },
+    /** The little secrets (world/secrets): for the proposal and the tests. */
+    secrets, tapSecret(kind, n = 0) { const p = secrets.of[kind]?.places[n]; if (p) goTo(p); },
     get finds() { return finds.places.map(p => ({x: p.x, z: p.z, kind: p.kind, gone: p.gone})); },
     get prints() { return prints.count; },
     get slideMarks() { return prints.slides; },
