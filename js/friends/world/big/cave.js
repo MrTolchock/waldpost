@@ -1,5 +1,5 @@
 /* The cave in the Rock (layout CAVE, terrain `cave`): a passage that winds into the hill, past a wall with old paintings,
-   and opens into a great hall. Daylight falls through its roof onto an island in a lake. The terrain is cut flat along the
+   and opens into a great hall. A little daylight falls through a cleft in its roof onto a lake. The terrain is cut flat along the
    cave's way; the rock is built round that cut:
    - inside: the rock and its light (cave-rock.js), and what stands, hangs, grows, runs and shines in it (cave-things.js).
      No sun shines there: the light is worked out beforehand, so the dark stays dark and the glow pools on the walls;
@@ -52,11 +52,13 @@ export function caveSteps(site, look, world, group, out) {
     }
     return {nodes, cuts};
   }
-  const pale = new THREE.Color('#a39a92'), dark0 = new THREE.Color('#5a5a63'), rust = new THREE.Color('#9a6a3c'), algae = new THREE.Color('#5c6e44'), earth = new THREE.Color('#6a635c'), trod = new THREE.Color('#8f877c'), sinter = new THREE.Color('#c9b699'), tint = new THREE.Color(), SMOUTH = T.cave(X(0), Z(C.open)).s, st = {};
+  const pale = new THREE.Color('#a39a92'), dark0 = new THREE.Color('#5a5a63'), rust = new THREE.Color('#9a6a3c'), algae = new THREE.Color('#5c6e44'), earth = new THREE.Color('#6a635c'), trod = new THREE.Color('#8f877c'), worn = new THREE.Color('#b09f86'), sinter = new THREE.Color('#c9b699'), tint = new THREE.Color(), SMOUTH = T.cave(X(0), Z(C.open)).s, st = {};
   /** The colour of the stone at a point: greys and browns in patches, rust, a breath of green where the day reaches, pale where water has built it up. */
   const rockTone = (x, y, z, o) => { T.cave(x, z, cs); const day = Math.exp(-Math.max(0, cs.s - SMOUTH + 1.5) / 5), built = Math.exp(-(((x - C.x - C.steps.from[0]) ** 2 + (C.z - z - C.steps.from[1]) ** 2) / 16));
     return o.copy(pale).lerp(dark0, fbm(x * .5 + y * .4, z * .5 - y * .3)).lerp(rust, sstep(.55, .8, fbm(x * .3 + 4, z * .3 + y * .5)) * .45).lerp(algae, day * sstep(.4, .7, fbm(x * .9, z * .9 + y)) * .6).lerp(sinter, built * .7).multiplyScalar(.85 + .35 * fbm(x * 2.1, y * 2.1 + z * 2.1)); };
   const outward = (x, z, e = .12) => { const gx = T.cave(x + e, z).sd - T.cave(x - e, z).sd, gz = T.cave(x, z + e).sd - T.cave(x, z - e).sd, l = Math.hypot(gx, gz) || 1; return [gx / l, gz / l]; };
+  /** How trodden the floor is on the way from the hall to the door of the crystal chamber, 0…1. */
+  const wayIn = (x, z) => { const u = x - C.x, v = C.z - z, [du, dv, yaw] = C.crack, au = du + Math.sin(yaw) * 5 + 1, av = dv - Math.cos(yaw) * 5, t = clamp(((u - du) * (au - du) + (v - dv) * (av - dv)) / ((au - du) ** 2 + (av - dv) ** 2), 0, 1); return sstep(1.0, .35, Math.hypot(u - lerp(du, au, t), v - lerp(dv, av, t)) + (fbm(u * 1.3, v * 1.3) - .5) * .7) * sstep(1, .55, t); };
   // Each step may pause (`yield`) wherever it likes: the streamer goes on with it in the next frame.
   const steps = [], wallAt = [], wallQuads = []; let H = null, light = null;   // wallAt: {x, z, top} for every point of the outline
 
@@ -66,13 +68,13 @@ export function caveSteps(site, look, world, group, out) {
   steps.push(function* () { // the skin in its colours and light; the painted wall is a piece of it with a shader of its own
     const {pos, nor, idx} = H, N = pos.length / 3, col = new Float32Array(N * 3), moss = [], g = new THREE.BufferGeometry(), wall = C.wall, [wx, wz] = at(...wall.from), [ex, ez] = at(...wall.to), len2 = (ex - wx) ** 2 + (ez - wz) ** 2, low = T.ground(C.x, C.z) - C.sink;
     for (let i = 0; i < N; i++) { if (i % 400 === 399) yield; const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2], flat = nor[i * 3 + 1]; rockTone(x, y, z, tint); const f = sstep(.75, .95, flat) * sstep(.6, .15, y - floorAt(x, z));
-      if (f > 0) { T.cave(x, z, cs); tint.lerp(earth, f * .6).lerp(trod, f * sstep(-.5, -1.7, cs.sd) * .5); } if (H.F.steps(x, z, st).k > 0) tint.lerp(sinter, st.k * .8); col[i * 3] = tint.r; col[i * 3 + 1] = tint.g; col[i * 3 + 2] = tint.b; }
+      if (f > 0) { T.cave(x, z, cs); tint.lerp(earth, f * .6).lerp(trod, f * sstep(-.5, -1.7, cs.sd) * .5).lerp(worn, f * wayIn(x, z) * .85); } if (H.F.steps(x, z, st).k > 0) tint.lerp(sinter, st.k * .8); col[i * 3] = tint.r; col[i * 3 + 1] = tint.g; col[i * 3 + 2] = tint.b; }
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); void moss;
-    const pool = C.pool, isle = C.isle;
+    const pool = C.pool;
     yield* lit(g, light, (x, y, z, up, e) => { T.cave(x, z, cs); const u = x - C.x, v = C.z - z, foot = y - floorAt(x, z), hall = H.F.hall(cs.s), lake = Math.hypot((u - pool[0]) / pool[2], (v - pool[1]) / pool[3]), day = Math.exp(-Math.max(0, cs.s - SMOUTH + 1) / 3), wet = fbm(x * .4 + 7, z * .4 + y * .3);
       e[0] = clamp(.25 + sstep(.45, .7, wet) * .7 + (up > .8 && foot < .3 ? sstep(.52, .62, fbm(x * .33 + 9, z * .33)) * .7 : 0), 0, 1);
-      // moss along the foot of the walls, thick on the island and at the shore
-      e[1] = clamp((foot < 1.3 ? sstep(1.3, .1, foot) * (sstep(-1.25, -.35, cs.sd) * .75 + sstep(1.7, 1.15, lake) * hall * .45) * sstep(.42, .62, fbm(x * .45 + 2, z * .45)) : 0) + (Math.hypot(u - isle[0], v - isle[1]) < isle[2] + .4 && y > low - C.pool[4] ? .8 : 0) + (foot < .5 ? sstep(.5, .6, fbm(x * .38 + 7, z * .38 + 2)) * .62 * sstep(12, 16, cs.v) : 0) - day * .4, 0, 1); if (y < low - C.pool[4] - .1) e[1] = 0;
+      // moss along the foot of the walls and at the shore
+      e[1] = clamp((foot < 1.3 ? sstep(1.3, .1, foot) * (sstep(-1.25, -.35, cs.sd) * .75 + sstep(1.7, 1.15, lake) * hall * .45) * sstep(.42, .62, fbm(x * .45 + 2, z * .45)) : 0) + (foot < .5 ? sstep(.5, .6, fbm(x * .38 + 7, z * .38 + 2)) * .62 * sstep(12, 16, cs.v) : 0) - day * .4 - 1.2 * wayIn(x, z) - 1.5 * sstep(2.6, 1.5, Math.hypot(u - C.crack[0], v - C.crack[1])), 0, 1); if (y < low - C.pool[4] - .1) e[1] = 0;
       e[2] = hall * sstep(2.1, 1.05, lake) * sstep(5.5, .3, foot); if (C.mites.some(([a, b, h]) => foot < h + .3 && Math.hypot(u - a, v - b) < .95)) e[3] = -1; });
     const one = [], two = []; for (let i = 0; i < idx.length; i += 3) { let hit = true; for (let k = 0; k < 3 && hit; k++) { const v = idx[i + k], x = pos[v * 3], y = pos[v * 3 + 1] - low, z = pos[v * 3 + 2], t = ((x - wx) * (ex - wx) + (z - wz) * (ez - wz)) / len2, off = Math.hypot(x - wx - (ex - wx) * t, z - wz - (ez - wz) * t); hit = t > -.12 && t < 1.12 && off < 1.8 && y > wall.up[0] - .4 && y < wall.up[1] + .5 && nor[v * 3 + 2] > .1; } (hit ? two : one).push(idx[i], idx[i + 1], idx[i + 2]); }
     caveLight.wall.value.set(wx, wz, (ex - wx) / len2, (ez - wz) / len2); caveLight.wallY.value.set(low + wall.up[0], wall.up[1] - wall.up[0], 0, 0); caveLight.beam.value.set(H.sky.x, H.sky.z, H.sky.r, 1); caveLight.lake.value = low - C.pool[4];
@@ -84,12 +86,10 @@ export function caveSteps(site, look, world, group, out) {
     for (let k = 0, n = 0; k < 2600 && n < 230; k++) { if (k % 12 === 11) yield; const u = lerp(B.u0, B.u1, R()), v = lerp(C.open + .9, B.v1, R()), [x, z] = at(u, v); T.cave(x, z, cs); if (cs.sd > -.35 || fbm(x * .7 + 4, z * .7) < .44 || Math.hypot(x - H.sky.x, z - H.sky.z) < 2.6) continue;
       let y = ceilAt(x, z) + .6, step = .1; if (H.rock(x, y, z) <= 0 || (cs.v < 24.5 && field.hall(cs.s) > .35)) continue; while (y > floorAt(x, z) + 1.6 && H.rock(x, y, z) > 0) y -= step; const room = y - floorAt(x, z) - 2.1, hall = field.hall(cs.s); if (room < .15 || H.rock(x, y - .15, z) > 0) continue; const thin = R() < .55, l = Math.min(room, (.16 + R() * R() * lerp(.7, 2.1, hall))), r = thin ? .016 + R() * .012 : .04 + l * .075 + R() * .03;
       heap.add(drip(l, r, true, thin ? 5 : 8).rotateY(R() * TAU).translate(x, y + .06, z), tone(1.15)); n++; if (!thin && R() < .6) heap.add(drip(l * .5, r * .6, true, 6).translate(x + (R() - .5) * .24, y + .06, z + (R() - .5) * .24), tone(1.15)); }
-    yield; for (let k = 0; k < wallAt.length; k++) { if (k % 30 === 29) yield; if (R() > .62) continue; const {x, z} = wallAt[k], [ox, oz] = outward(x, z), o = .1 + R() * .55, sx = x - ox * o, sz = z - oz * o, sc = .07 + R() * R() * .3; T.cave(sx, sz, cs); if (cs.v < C.open + .6) continue;
+    yield; for (let k = 0; k < wallAt.length; k++) { if (k % 30 === 29) yield; if (R() > .62) continue; const {x, z} = wallAt[k], [ox, oz] = outward(x, z), o = .1 + R() * .55, sx = x - ox * o, sz = z - oz * o, sc = .07 + R() * R() * .3; T.cave(sx, sz, cs); if (cs.v < C.open + .6 || wayIn(sx, sz) > .1 || Math.hypot(sx - H.crack.x, sz - H.crack.z) < 1.7) continue;
       const q = boulder(k); q.scale(sc, sc * (.6 + R() * .5), sc * (.7 + R() * .5)).rotateY(R() * TAU).translate(sx, floorAt(sx, sz) + sc * .2, sz); heap.add(q, tone(1)); }
     // round stones along the lake's shore
-    { const [pu, pv, ru, rv] = C.pool; for (let k = 0; k < 54; k++) { if (k % 12 === 11) yield; const a = k / 54 * TAU + R() * .1, d = 1.03 + R() * .16, u = pu + Math.cos(a) * ru * d, v = pv + Math.sin(a) * rv * d, [x, z] = at(u, v), sc = .1 + R() * R() * .3; if (T.cave(x, z, cs).sd > -.2 || Math.hypot(u - C.stones[0][0], v - C.stones[0][1]) < .9) continue; const q = boulder(k + 300); q.scale(sc, sc * .6, sc * .8).rotateY(R() * TAU).translate(x, floorAt(x, z) + sc * .1, z); heap.add(q, tone(1)); } }
-    // the way to the island: flat stones, just above the water
-    { const [[au, av], [bu, bv]] = C.stones, y = T.crossings.find(c => c.cave).y; for (let k = 0; k <= 4; k++) { const q = k / 5, [x, z] = at(lerp(au, bu, q) + (R() - .5) * .16, lerp(av, bv, q) + (R() - .5) * .16), r = .42 + R() * .08, h = 1.35; const g = new THREE.CylinderGeometry(r, r * 1.35, h, 13, 5), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const e = 1 + (fbm(p.getX(i) * 2.2 + k * 5, p.getZ(i) * 2.2 + p.getY(i)) - .5) * .4, f = p.getY(i) > h / 2 - .01 ? 1 : e; p.setXYZ(i, p.getX(i) * e, p.getY(i) - (f === 1 && Math.hypot(p.getX(i), p.getZ(i)) > r * .8 ? .04 : 0), p.getZ(i) * e); } g.computeVertexNormals(); heap.add(g.translate(x, y - h / 2, z), tone(1.1)); } }
+    { const [pu, pv, ru, rv] = C.pool; for (let k = 0; k < 54; k++) { if (k % 12 === 11) yield; const a = k / 54 * TAU + R() * .1, d = 1.03 + R() * .16, u = pu + Math.cos(a) * ru * d, v = pv + Math.sin(a) * rv * d, [x, z] = at(u, v), sc = .1 + R() * R() * .3; if (T.cave(x, z, cs).sd > -.2 || wayIn(x, z) > .3) continue; const q = boulder(k + 300); q.scale(sc, sc * .6, sc * .8).rotateY(R() * TAU).translate(x, floorAt(x, z) + sc * .1, z); heap.add(q, tone(1)); } }
     const g = heap.geometry(); yield* lit(g, light, (x, y, z, up, e) => { e[0] = .5; e[3] = y > floorAt(x, z) + 1.4 ? 1 : 0; e[1] = up > .6 && y < floorAt(x, z) + .5 ? .25 : 0; }); g.computeBoundingSphere(); const m = new THREE.Mesh(g, caveMaterial(look)); m.name = 'cave stones'; group.add(m);
   });
 

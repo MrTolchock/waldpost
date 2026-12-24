@@ -26,7 +26,7 @@ const fields = new WeakMap();
 /** Floor, ceiling and terraces of the cave as functions of the place. */
 export function caveField(world, top) {
   if (fields.has(world)) return fields.get(world);
-  const T = world.terrain, C = world.layout.CAVE, cv = {}, {from: [su, sv], to: [tu, tv], high} = C.steps, run = Math.hypot(tu - su, tv - sv), N = 5;
+  const T = world.terrain, C = world.layout.CAVE, cv = {}, {from: [su, sv], to: [tu, tv], high} = C.steps, run = Math.hypot(tu - su, tv - sv), N = 2;
   const F = {
     hall: s => sstep(24.5, 31.5, s),
     /** The terraces the water runs down over: {y: their height above the floor, pool: the level of the water in them, k: 0 outside … 1, edge: 1 on a rim}. */
@@ -53,10 +53,10 @@ export function* hollow(world, top) {
   const val = new Float32Array(nx * ny * nz).fill(2), at = (i, j, k) => i + nx * (j + ny * k), zOf = k => z1 - k * H;   // k runs into the hill
   const cols = C.columns.map(([u, v, r]) => ({x: C.x + u, z: C.z - v, r})), tites = C.tites.map(([u, v, r, l]) => ({x: C.x + u, z: C.z - v, r, l})), mites = C.mites.map(([u, v, h]) => ({x: C.x + u, z: C.z - v, h, r: .16 + h * .2}));
   const sky = {x: C.x + C.light[0], z: C.z - C.light[1], r: C.light[2]}, crack = {x: C.x + C.crack[0], z: C.z - C.crack[1]};
-  for (const t of tites) t.y = F.ceil(t.x, t.z); for (const m of mites) m.y = F.floor(m.x, m.z); for (const c of cols) { c.a = F.floor(c.x, c.z); c.b = F.ceil(c.x, c.z); } crack.y = F.floor(crack.x + .8, crack.z + .3) + .62;
+  for (const t of tites) t.y = F.ceil(t.x, t.z); for (const m of mites) m.y = F.floor(m.x, m.z); for (const c of cols) { c.a = F.floor(c.x, c.z); c.b = F.ceil(c.x, c.z); } { crack.yaw = C.crack[2]; crack.out = [Math.sin(crack.yaw), Math.cos(crack.yaw)]; crack.y = F.floor(crack.x + crack.out[0], crack.z + crack.out[1]); }
   for (let k = 0; k < nz; k++) { if (k % 4 === 3) yield;
     for (let i = 0; i < nx; i++) {
-      const x = x0 + i * H, z = zOf(k); T.cave(x, z, cv); const nearCrack = Math.hypot(x - crack.x, z - crack.z) < 2.4; if (cv.sd > 1 && !nearCrack) continue;
+      const x = x0 + i * H, z = zOf(k); T.cave(x, z, cv); const nearCrack = Math.hypot(x - crack.x, z - crack.z) < 2.6; if (cv.sd > 1 && !nearCrack) continue;
       const sd = cv.sd, hall = F.hall(cv.s), mouth = sstep(C.open + 3.4, C.open + 1, cv.v), rough = 1 - mouth, floor = F.floor(x, z) + F.steps(x, z, st).y - .04 * st.k, ceil = F.ceil(x, z), tall = ceil - floor;
       const fold = (vnoise(x * 1.7 + 3, z * 1.7) - .5) * .5 + (vnoise(x * 4.1, z * 4.1 + 8) - .5) * .2, wide = (fbm(x * .3 + 6, z * .3) - .5) * .9 * hall, bed = fbm(x * .22, z * .22 + 9) * 4;
       const hang = Math.max(0, vnoise(x * 1.15 + 8, z * 1.15) - .52) * (.9 + 2.6 * hall) * rough, dist = Math.hypot(x - sky.x, z - sky.z), near = [cols, mites, tites].map(l => l.filter(q => Math.hypot(x - q.x, z - q.z) < 1.9));
@@ -69,9 +69,10 @@ export function* hollow(world, top) {
         for (const c of near[0]) { const e = Math.hypot(x - c.x, z - c.z), q = clamp((y - c.a) / (c.b - c.a), 0, 1), a = Math.atan2(z - c.z, x - c.x), r = c.r * (1 + 1.5 * sstep(.22, 0, q) + 2.1 * sstep(.62, 1, q) + .1 * Math.sin(a * 7 + q * 5) + .16 * Math.sin(q * 17 + c.x)); d = smax(d, r - e, .3); }
         for (const m of near[1]) { const e = Math.hypot(x - m.x, z - m.z), q = (y - m.y) / m.h; if (q < 1.25) d = smax(d, Math.min(m.r * (1.25 - .85 * Math.max(0, q)) * (1 + .1 * Math.sin(q * 14)) - e, (1.12 - q) * m.h), .22); }
         for (const s of near[2]) { const e = Math.hypot(x - s.x, z - s.z), q = (s.y - y) / s.l, a = Math.atan2(z - s.z, x - s.x); if (q < 1.2) d = smax(d, s.r * (1.9 * sstep(.2, -.1, q) + Math.pow(Math.max(0, 1 - Math.max(0, q)), .75) * (1 + .1 * Math.sin(a * 6 + q * 3) + .1 * Math.sin(q * 21))) - e, .3); }
-        // the shaft the daylight falls through, and the crack in the wall
+        // the cleft the daylight falls through
         if (dist < 3.4 && y > ceil - 2.2) d = smin(d, smax(dist + (vnoise(y * .9, Math.atan2(z - sky.z, x - sky.x) * 1.4 + 9) - .5) * .7 - sky.r, ceil - 1.4 - y, .5), .9);
-        if (nearCrack) { const ex = x - crack.x, ez = z - crack.z; d = smin(d, (Math.hypot(ex / 1.25, (y - crack.y + .1) / .82, ez / .95) - 1) * .85, .25); d = smax(d, floor - y, .15); }
+        // the door to the crystal chamber: an arch as high as Fuchs with his ears, wider where it meets the hall, and a passage behind it
+        if (nearCrack) { const ex = x - crack.x, ez = z - crack.z, out = ex * crack.out[0] + ez * crack.out[1], side = ex * crack.out[1] - ez * crack.out[0], wide = .86 + .55 * sstep(-.1, 1, out), arch = (Math.hypot(side / wide, Math.max(0, y - crack.y) / (2.0 + .4 * sstep(-.1, 1, out))) - 1) * .8; d = smin(d, smax(arch, Math.max(out - 1.3, -1.6 - out), .1), .12); d = smax(d, crack.y - y, .08); }
         val[at(i, j, k)] = d;
       }
     } }
@@ -108,9 +109,9 @@ export function lightOf(world, {rock, F, sky}) {
   for (const [u, v, r] of C.crystals) { const [x, z] = at(u, v); add(x, F.floor(x, z) + .5 + r * .8, z, [.62, .66, .68], 1.4 + r * 1.6, .34); }
   for (const [u, v] of C.mushrooms) { const [x, z] = at(u, v); add(x, F.floor(x, z) + .25, z, [.5, .66, .46], .7, .16); }
   { const [x, z] = at(C.pool[0], C.pool[1]); for (const [a, b] of [[-2.6, 0], [2.4, 1.2], [.4, -2.2]]) add(x + a, hallY + .35, z - b, [.3, .5, .52], 2.6, .22); }
-  { const [x, z] = at(...C.steps.from); add(x + .6, hallY + 1.5, z + 1.4, [.5, .64, .66], 2.6, .42); add(x + .1, hallY + C.steps.high + .9, z + .5, [.5, .64, .68], 1.6, .45); }
-  { const [x, z] = at(...C.crack); add(x + .1, hallY + .7, z, [.7, .66, .78], 1.4, .8); }
-  add(sky.x, hallY + .8, sky.z, null, 5.4, 0, .8); add(sky.x, hallY + 3.6, sky.z, null, 6.5, 0, .34); add(sky.x, hallY + 7.2, sky.z, null, 3.2, 0, .95); add(sky.x - 4, hallY + 7.5, sky.z + 2, [.3, .56, .62], 5, .2);   // the glow-worms: a breath of blue under the roof
+  { const [x, z] = at(...C.steps.from); add(x + .3, hallY + C.steps.high + .9, z + 1.1, [.5, .6, .62], 2.2, .3); }
+  { const [x, z] = at(C.crack[0], C.crack[1]), a = Math.sin(C.crack[2]), b = Math.cos(C.crack[2]); add(x - a * .7, hallY + .9, z - b * .7, [.8, .7, .78], 1.6, 1.0); add(x + a * .6, hallY + .8, z + b * .6, [.72, .66, .78], 2.6, .45); }   // the light of the crystal chamber falls out through its door
+  add(sky.x, hallY + .8, sky.z, null, 5.4, 0, .5); add(sky.x, hallY + 3.6, sky.z, null, 6.5, 0, .26); add(sky.x, hallY + 7.2, sky.z, null, 2.6, 0, .7); add(sky.x - 4, hallY + 7.5, sky.z + 2, [.3, .56, .62], 5, .2);   // the glow-worms: a breath of blue under the roof
    add(C.x, T.ground(C.x, C.z) + 1.5, C.z - C.open + 1.4, null, 3.2, 0, 1.5);
   const mouth = L.length - 1;
   return function light(x, y, z, nx, ny, nz, o) {
