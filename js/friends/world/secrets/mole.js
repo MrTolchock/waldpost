@@ -1,0 +1,48 @@
+/* The mole in the meadow. Two old hills and a fresh one. Fuchs puts his head on one side and listens: something is digging
+   down there. The earth heaves, crumbs roll down, and up come a pink nose and two spades of paws. It sniffs, for it hardly
+   sees. Then it is gone again, and a ridge runs away through the grass. */
+import {THREE} from '../../../scene/materials.js';
+import {TAU, ease, lumpy, mesh, part, trick, twig} from './common.js';
+import {fbm, rng} from '../noise.js';
+
+const AT = [-2.6, 36.2], OLD = [[-1.5, -.75, .8], [-2.6, -.1, .62]], T = {dig: 1.2, heaves: [1.35, 2.15, 2.85, 3.4], up: 3.9, down: 7.5, away: 8.0, end: 11.0}, CRUMBS = 60, RUN = 3.4;
+
+function mole() {
+  const g = new THREE.Group(), fur = (x, y, z) => new THREE.Color('#2a2628').lerp(new THREE.Color('#57504f'), Math.max(0, Math.min(1, .25 + y * 2.2 + (fbm(x * 40, y * 40 + z * 40) - .5) * .7))), pink = '#e09a92', head = new THREE.Group(), paws = [];
+  g.add(mesh([[lumpy(new THREE.SphereGeometry(1, 26, 18).scale(.118, .17, .11), .04, 12, 2), fur]], 'mole')); head.add(mesh([[new THREE.SphereGeometry(1, 22, 16).scale(.088, .08, .1), fur], [new THREE.CylinderGeometry(.014, .036, .075, 14).rotateX(Math.PI / 2).translate(0, -.004, .115), (x, y, z) => z > .13 ? pink : new THREE.Color('#c08a84').lerp(new THREE.Color('#3a3233'), Math.max(0, Math.min(1, (.125 - z) * 24)))], [new THREE.SphereGeometry(1, 12, 9).scale(.0175, .0155, .011).translate(0, -.002, .155), '#eaa69e'], ...[-1, 1].flatMap(s => [[new THREE.SphereGeometry(.0038, 6, 5).translate(s * .007, .001, .165), '#7d4742'], ...[0, 1, 2].map(k => [twig([[s * .012, -.006, .125], [s * (.05 + k * .008), -.006 + (k - 1) * .02, .14 + k * .004]], .0011, .0006, 3), '#c9c0bb'])])], 'mole head')); head.position.set(0, .125, .05); g.add(head);
+  for (const s of [-1, 1]) { const o = new THREE.Group(), palm = new THREE.SphereGeometry(1, 16, 10).scale(.05, .055, .018); o.add(mesh([[palm, pink], ...[-2, -1, 0, 1, 2].flatMap(k => [[new THREE.SphereGeometry(1, 8, 6).scale(.0105, .022, .011).rotateZ(-k * .24).translate(k * .0185, .05 - Math.abs(k) * .005, .002), '#e6a79f'], [new THREE.ConeGeometry(.0075, .034, 6).rotateX(.25).rotateZ(-k * .26).translate(k * .0225, .079 - Math.abs(k) * .006, .006), '#f0e3d2']])], 'mole paw')); o.position.set(s * .115, .03, .075); g.add(o); paws.push(o); }
+  return {g, head, paws};
+}
+
+export function moleHill(c) {
+  const g = c.groundY, y0 = g(...AT), stand = {x: AT[0] + 1.12, z: AT[1] - .4}, place = {x: AT[0], z: AT[1], up: .15, stand}, R = rng(51), v = new THREE.Vector3(), m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), crumbs = [], HEAP = [.42, .26]; let hill = null, digger = null, ridge = null, pile = null, run = null, grown = .55, dug = 0, next = 0, gone = false;
+  const earth = (x, y, z) => new THREE.Color('#5a4029').multiplyScalar(.5 + .95 * fbm(x * 17 + 3, z * 17 + y * 13)), heap = (r, h, seed) => { const o = new THREE.RingGeometry(.001, 1, 40, 12).rotateX(-Math.PI / 2), p = o.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), d = Math.min(1, Math.hypot(x, z)), k = (1 - d * d) ** 1.4, n = fbm(x * 5 + seed, z * 5); p.setXYZ(i, x * r * (1 + (n - .5) * .3), k * h * (1 + (n - .5) * .7) + (fbm(x * 15, z * 15 + seed) - .5) * .05 * (d < .95 ? 1 : 0) - (d > .98 ? .03 : 0), z * r * (1 + (n - .5) * .3)); } o.computeVertexNormals(); return o; };
+  const clods = (r, h, n) => { const o = []; for (let k = 0; k < n; k++) { const a = R() * TAU, d = Math.sqrt(R()) * 1.15, z = .012 + R() * R() * .03; o.push([lumpy(new THREE.IcosahedronGeometry(1, 1), .3, 2, k).scale(z, z * .8, z).translate(Math.cos(a) * d * r, Math.max(0, (1 - Math.min(1, d) ** 2) ** 1.4 * h) + z * .3, Math.sin(a) * d * r), new THREE.Color('#644730').multiplyScalar(.55 + R() * .6)]); } return o; };
+  const throwUp = n => { for (let k = 0; k < n; k++) { const e = crumbs[next = (next + 1) % CRUMBS], a = R() * TAU; e.p.set(AT[0] + Math.cos(a) * .08, y0 + HEAP[1] * grown + .02, AT[1] + Math.sin(a) * .08); e.v.set(Math.cos(a) * (.25 + R() * .7), .7 + R() * 1.1, Math.sin(a) * (.25 + R() * .7)); e.life = 2.4 + R(); e.r = .011 + R() * R() * .024; } };
+  const path = u => { const x = AT[0] - .3 - RUN * u, z = AT[1] - .35 - 1.0 * Math.sin(u * 2.6); return [x, z]; };
+  return {
+    kind: 'mole', reach: .5, size: .7, at: AT, clear: [AT[0] + .1, AT[1] + .05, 1.45], places: [place],
+    build(group) {
+      hill = mesh([[heap(...HEAP, 3), earth], ...clods(...HEAP, 46)], 'molehill'); hill.position.set(AT[0], y0 - .01, AT[1]); group.add(hill);
+      for (const [x, z, k] of OLD) { const o = mesh([[heap(.34 * k + .06, .2 * k, x * 7), (px, py, pz) => earth(px, py, pz).lerp(new THREE.Color('#8a7350'), .35)], ...clods(.34 * k, .19 * k, 20), ...Array.from({length: 14}, () => { const a = R() * TAU, r = .1 + R() * .24; return [twig([[Math.cos(a) * r, .02, Math.sin(a) * r], [Math.cos(a) * r * 1.1, .1 + R() * .08, Math.sin(a) * r * 1.1], [Math.cos(a) * r * 1.4, .16 + R() * .1, Math.sin(a) * r * 1.4]], .004, .001, 3), R() < .5 ? '#7d9a3c' : '#94ad4a']; })], 'old molehill', true); o.position.set(AT[0] + x, g(AT[0] + x, AT[1] + z) - .01, AT[1] + z); group.add(o); }
+      digger = mole(); digger.g.scale.setScalar(1.5); group.add(digger.g);
+      ridge = new THREE.InstancedMesh(mesh([[lumpy(new THREE.SphereGeometry(1, 12, 8), .3, 2, 8), (x, y, z) => earth(x * .1, y * .1, z * .1)]], 'ridge').geometry, hill.material, 34); pile = new THREE.InstancedMesh(mesh([[lumpy(new THREE.IcosahedronGeometry(1, 1), .3, 2, 5), '#644730']], 'crumb').geometry, hill.material, CRUMBS); ridge.name = 'ridge of the mole'; pile.name = 'crumbs of earth'; for (const o of [ridge, pile]) { o.frustumCulled = false; o.receiveShadow = true; group.add(o); } for (let k = 0; k < CRUMBS; k++) crumbs.push({p: new THREE.Vector3(), v: new THREE.Vector3(), life: 0, r: .02});
+    },
+    start() { run = {t: 0, n: 0}; dug = 0; grown = .55; gone = false; },
+    update(t, dt, reduced) {
+      if (t > (reduced ? 7 : T.end)) return null; run.t = t; if (run.n < 4 && t > T.heaves[run.n]) { run.n++; run.push = 0; throwUp(reduced ? 0 : 7 + run.n * 2); c.cue('dig', .5 + .12 * run.n); } if (t > T.up && run.n === 4) { run.n = 5; throwUp(reduced ? 0 : 14); c.cue('dig'); } if (t > T.down && run.n === 5) { run.n = 6; throwUp(reduced ? 0 : 5); c.cue('dig', .6); gone = true; }
+      const away = part(t, T.away, T.end - .4), [rx, rz] = path(away), look = away > 0 ? {x: rx, z: rz} : {x: AT[0], z: AT[1]};
+      return {state: t < T.up ? trick('listen', t / T.up) : t < T.down ? trick('squat', .1 + .75 * part(t, T.up, T.down)) : trick('gaze', .05 + .8 * part(t, T.down, T.end)), yaw: Math.atan2(look.x - stand.x, look.z - stand.z), look: {x: stand.x + (look.x - stand.x) * 1.15, z: stand.z + (look.z - stand.z) * 1.15 + .1, up: -.85}, tight: away > 0 ? .9 : 1.7};
+    },
+    stop() { if (run && run.n > 4) gone = true; run = null; },
+    idle(dt, time, pos, {reduced}) {
+      const t = run ? run.t : -1; if (run) { run.push = (run.push ?? 9) + dt; grown += ((run.n ? .55 + .45 * Math.min(1, run.n / 4) : .55) - grown) * Math.min(1, dt * 7); } const shiver = run && t > T.dig && t < T.up && !reduced ? .012 * Math.sin(time * 41) : 0, heave = run && !reduced ? .22 * Math.exp(-run.push * 5) * Math.sin(Math.min(1, run.push * 6) * Math.PI) : 0; hill.scale.set(.7 + .3 * grown + shiver, grown * (1 + heave), .7 + .3 * grown - shiver); hill.position.x = AT[0] + shiver * .5;
+      const out = t > T.up && t < T.down + .5 ? ease(part(t, T.up, T.up + .55)) * (1 - ease(part(t, T.down, T.down + .28))) : 0, top = y0 + HEAP[1] * grown; digger.g.visible = out > .01; if (digger.g.visible) { const w = t - T.up, look = Math.sin(w * 1.5) * .5 * ease((w - .6) / .5), turn = Math.atan2(stand.x - AT[0], stand.z - AT[1]), k = ease((w - 1.7) / .7); digger.g.position.set(AT[0], top - .4 + .36 * out, AT[1] + .02); digger.g.rotation.y = -.1 + (turn + .1) * .55 * k; digger.head.rotation.set(-.32 + (reduced ? 0 : Math.sin(time * 9) * .05) + .1 * Math.sin(w * 2.1), look * (1 - k * .5), 0); digger.head.scale.z = 1 + (reduced ? 0 : Math.sin(time * 19) * .03); digger.paws.forEach((p, i) => { const s2 = i ? 1 : -1, dig = w < .7 ? Math.sin(time * 24 + i * 2.5) * .5 : 0; p.rotation.set(.35 + dig, s2 * -.35, s2 * -.75); }); }
+      // the run it digs just under the grass: the ground rises along its way
+      if (gone && dug < 1) dug = Math.min(1, dug + dt / (T.end - T.away - .3) * (run && t < T.away ? 0 : 1)); for (let i = 0; i < 34; i++) { const u = i / 33, [x, z] = path(u), up = gone ? ease((dug * 1.08 - u) * 9) : 0, w = Math.max(1e-4, up); m.compose(v.set(x, g(x, z) - .012 + .012 * up, z), q.setFromAxisAngle(Y, i * 1.7), s.set(.085 * w, .05 * w * (1 + .4 * Math.exp(-Math.abs(dug - u) * 30) * (dug < 1 ? 1 : 0)), .075 * w)); ridge.setMatrixAt(i, m); } ridge.instanceMatrix.needsUpdate = true;
+      crumbs.forEach((e, i) => { if (e.life > 0) { e.life -= dt; const dx = e.p.x - AT[0], dz = e.p.z - AT[1], d = Math.hypot(dx, dz) / (HEAP[0] * (.7 + .3 * grown)), f = g(e.p.x, e.p.z) + (d < 1 ? (1 - d * d) ** 1.4 * HEAP[1] * grown : 0) + e.r * .5; e.v.y -= 6 * dt; e.p.addScaledVector(e.v, dt); if (e.p.y < f) { e.p.y = f; if (d < 1) { e.v.set(dx / (d + .1) * 1.1, 0, dz / (d + .1) * 1.1); } else e.v.set(0, 0, 0); } } pile.setMatrixAt(i, m.compose(e.p, q.setFromAxisAngle(Y, e.life * 5 + i), s.setScalar(e.life > 0 ? e.r * Math.min(1, e.life * 2.5) : 1e-4))); }); pile.instanceMatrix.needsUpdate = true;
+      if (!run && gone && Math.hypot(pos.x - AT[0], pos.z - AT[1]) > 18) this.renew();
+    },
+    renew() { gone = false; dug = 0; grown = .55; },
+  };
+}

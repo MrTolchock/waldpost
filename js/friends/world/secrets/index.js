@@ -13,11 +13,20 @@ import {puddles} from './puddles.js';
 import {snowball} from './snowball.js';
 import {skipping} from './skipping.js';
 import {spiderWeb} from './web.js';
+import {antHill} from './ants.js';
+import {woodpecker} from './pecker.js';
+import {hareTracks} from './hare.js';
+import {touchMeNot} from './balsam.js';
+import {fireSalamander} from './salamander.js';
+import {peacocks} from './butterfly.js';
+import {eveningPrimrose} from './primrose.js';
+import {moleHill} from './mole.js';
 
-const ALL = {clock: dandelions, leaves: leafPile, boat: barkBoats, stone: flatStone, puddle: puddles, snowball, pebbles: skipping, web: spiderWeb};
+const ALL = {clock: dandelions, leaves: leafPile, boat: barkBoats, stone: flatStone, puddle: puddles, snowball, pebbles: skipping, web: spiderWeb,
+  ants: antHill, pecker: woodpecker, hare: hareTracks, balsam: touchMeNot, salamander: fireSalamander, butterfly: peacocks, primrose: eveningPrimrose, mole: moleHill};
 export const SECRETS = Object.keys(ALL);
-/** Those that are in the game: Andreas picked all eight (24 December 2026). */
-export const PICKED = SECRETS;
+/** Those that are in the game: Andreas picked these eight (24 December 2026). The others wait for his choice and are only in the proposal. */
+export const PICKED = ['clock', 'leaves', 'boat', 'stone', 'puddle', 'snowball', 'pebbles', 'web'];
 const FAR = 46;
 
 /** `kinds`: which of them exist. c: {scene, world, groundY, gear, cue, spray, drop, puff}. */
@@ -29,7 +38,7 @@ export function createSecrets(c, kinds = PICKED) {
     start(kind, place, x, z) { this.stop(); busy = of[kind]; ready(busy); busy.group.visible = true; busy.start(busy.places.find(p => p.x === place.x && p.z === place.z) || busy.places[0], x, z); },
     update(t, dt, reduced) { return busy ? busy.update(t, dt, reduced) : null; },
     stop() { const s = busy; busy = null; s?.stop(); },
-    /** Every frame, wherever Fuchs is. env: {moving, reduced, rain, wet}. */
+    /** Every frame, wherever Fuchs is. env: {moving, reduced, rain, wet, dusk}. */
     idle(dt, time, pos, env) { for (const s of list) { const on = s === busy || s.built && s.away?.() || near(s, pos, s.group.visible ? FAR + 4 : FAR); if (on) ready(s); s.group.visible = on; if (on) s.idle(dt, time, pos, env); } },
     /** Where no grass may stand: [x, z, radius] round the nearest secret that lies on the ground, or null. */
     clearing(pos) { let best = null, bd = 22; for (const s of list) if (s.clear) { const d = Math.hypot(s.clear[0] - pos.x, s.clear[1] - pos.z); if (d < bd) { bd = d; best = s.clear; } } return best; },

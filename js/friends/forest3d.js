@@ -788,7 +788,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
       const k = THREE.MathUtils.smoothstep(perch.k, 0, 1), arc = perch.flat ? 0 : Math.sin(perch.k * Math.PI) * .32;
       fox.position.set(lerp(pos.x, perch.x, k), lerp(base + hopY(dt, time, moving, reduced), perch.y, k) + arc, lerp(pos.z, perch.z, k)); foxRig.lod(0, coatShare()); foxRig.update(dt, {moving, speed, reduced, lookAt: foxGaze(others), rest: foxRest(others), ...(doing || {})}); foxShadow.position.set(fox.position.x, base + .04, fox.position.z);
     }
-    visits.spray.update(dt); gear.update(dt); finds.update(time, pos, reaction ? null : noticed, reduced); secrets.idle(dt, time, pos, {moving, reduced, rain: weather.state.rain, wet: weather.state.wet});
+    visits.spray.update(dt); gear.update(dt); finds.update(time, pos, reaction ? null : noticed, reduced); secrets.idle(dt, time, pos, {moving, reduced, rain: weather.state.rain, wet: weather.state.wet, dusk: dusk()});
     { const g = sound.ground, soft = g === 'earth' || g === 'grass' || g === 'meadow' || g === 'needles', where = g === 'snow' ? 'snow' : g === 'wet' || (sound.bank && soft) ? 'mud' : soft && weather.state.wet > .25 ? 'wet' : null;
       prints.update(dt, pos, fox.rotation.y, moving ? where : null, reduced, sliding && where === 'snow'); }
     // Only characters in the near ring are drawn; at most six are animated (Fuchs always).

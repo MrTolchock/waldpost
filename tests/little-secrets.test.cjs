@@ -3,7 +3,8 @@ const load=file=>import(pathToFileURL(path.join(__dirname,'..',file)).href);
 async function forest(){const W=(await load('js/friends/world/big/index.js')).createBigWorld(),S=await load('js/friends/world/secrets/index.js');return {W,S,c:{scene:{add(){}},world:W,groundY:W.groundY||W.ground,gear:{},cue(){},spray:{},drop(){},puff(){}}};}
 test('every little secret lies where Fuchs can get to it, away from friends and landmarks',async()=>{
  const {W,S,c}=await forest(),all=S.createSecrets(c,S.SECRETS),keep=[...Object.values({...W.friends,...W.neighbours}).map(f=>f.at),...Object.values(W.places).map(p=>[p.x,p.z])];
- assert.equal(all.things.length,18);
+ assert.equal(new Set(S.SECRETS).size,16);for(const k of S.SECRETS)assert.ok(all.things.some(t=>t.kind===k),k+' has a place');
+ for(const a of all.things)for(const b of all.things)if(a!==b&&a.kind!==b.kind)assert.ok(Math.hypot(a.x-b.x,a.z-b.z)>1.5,a.kind+' and '+b.kind+' lie apart');
  for(const t of all.things){
   const at=t.stand||t,[,,reach,size]=all.tapped[t.kind];assert.ok(reach>.3&&size>=.4,t.kind+' is big enough for a finger');
   let free=0;for(let k=0;k<16;k++){const a=k/16*Math.PI*2;if(t.stand?W.walkable(at.x,at.z):W.walkable(t.x+Math.sin(a)*reach,t.z+Math.cos(a)*reach))free++;}assert.ok(free>8,t.kind+' can be reached');
