@@ -183,8 +183,6 @@ export const details = {
     s.connect(f); f.connect(g); g.connect(out); s.start(t, Math.random() * Math.max(.1, noise.duration - dur - .3), dur + .1); s.onended = done(s, f, g); },
   // a drop falling into the cave's pool, and the rock giving it back twice
   drip(ctx, out, noise, t, level = 1) { const f = r(1300, 2300); for (let k = 0; k < 3; k++) { const g = .045 * level * Math.pow(.38, k); syllable(ctx, out, {t: t + k * .23, dur: .07, path: [[0, f * .82], [.5, f * 1.15], [1, f * 1.3]], gain: g}); } },
-  // a crystal of the cave sings: a clear note (its number of half tones, `level` 1.07 is the seventh) that swells, beats softly and rings back from the rock
-  crystal(ctx, out, noise, t, level = 1) { const f = 392 * Math.pow(2, Math.round((level - 1) * 100) / 12); for (const [k, g, dur, late] of [[1, .085, 3.2, 0], [1.0035, .05, 3.4, 0], [2.003, .03, 2.2, .004], [2.76, .018, 1.1, 0], [5.4, .008, .5, 0], [1, .03, 2.6, .36], [2, .012, 1.8, .36], [1, .014, 2.2, .74]]) { const o = ctx.createOscillator(), a = ctx.createGain(), at = t + late; o.type = 'sine'; o.frequency.value = f * k; a.gain.setValueAtTime(0, at); a.gain.linearRampToValueAtTime(g, at + (late ? .06 : .012)); a.gain.exponentialRampToValueAtTime(.0001, at + dur); o.connect(a); a.connect(out); o.start(at); o.stop(at + dur + .05); o.onended = done(o, a); } },
   // A few distant squeaks as the bats leave the cave.
   bats(ctx, out, noise, t, level = 1) {
     for (let k = 0; k < 5; k++) { const f = r(5200, 6800), at = t + .3 + k * r(.28, .5); syllable(ctx, out, {t: at, dur: .05, path: [[0, f], [.5, f * 1.08], [1, f * .9]], gain: .012 * level}); } },

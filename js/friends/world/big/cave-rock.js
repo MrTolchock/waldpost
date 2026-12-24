@@ -3,8 +3,8 @@
    (`caveField` gives the floor and the ceiling, `hollow` the rest), and one smooth skin is laid through it (surface nets).
    The light of the crystals, mushrooms, lake and daylight is worked out once for every point of that skin: how strong, what
    colour, from where, and what stands in its way; the shader lays the relief of the rock into it (T.crag, big/mountain.js).
-   On top come the lights that move: Fuchs' lantern, the ring of light of a singing crystal, moss that lights up under his
-   feet, the net of light from the lake. */
+   On top come the lights that move: Fuchs' lantern, moss that lights up under his feet, the net of light from the lake.
+   The daylight is the one strong light; crystals, water and moss only give back what falls on them, as in a real cave. */
 import {THREE} from '../../../scene/materials.js';
 import {TAU, clamp, lerp, sstep, vnoise, fbm} from '../noise.js';
 import {foxView} from '../textures.js';
@@ -12,13 +12,13 @@ import {RELIEF} from './mountain.js';
 
 const v4 = (...a) => new THREE.Vector4(...a), v3 = (...a) => new THREE.Vector3(...a);
 /** What the cave's shaders share with the forest (forest3d.js, big/cave-life.js): the time; the daylight outside; `inside`: 0 while
-    Fuchs is in the open, 1 in the cave; the lantern [x, y, z, strength] and how it has turned; the ring of light [x, y, z,
-    radius] and its colour and strength; how bright each crystal sings; the moss that is awake (a picture over the cave: `field`
-    its corner and size); where the daylight falls [x, z, radius, strength]; the height of the lake; hands on the painted wall. */
-export const caveLight = {time: {value: 0}, day: {value: new THREE.Color(1, .93, .8)}, inside: {value: 0}, lamp: {value: v4(0, -99, 0, 0)}, turn: {value: 0}, ring: {value: v4(0, -99, 0, 0)}, ringCol: {value: v4(0, 0, 0, 0)},
-  sing: {value: new Float32Array(16)}, moss: {value: null}, field: {value: v4(0, 0, 1, 1)}, beam: {value: v4(0, 0, 1, 1)}, lake: {value: -99}, alive: {value: 0}, paint: {value: null}, dots: {value: 800}, wake: {value: v4(0, 0, 99, 0)}, wall: {value: v4(0, 0, 1, 0)}, wallY: {value: v4(0, 1, 0, 0)}};
-export const HUES = [[.32, 1.02, 1.5], [.86, .42, 1.5], [1.5, .5, .86]], GLOW = [[.2, .82, 1.15], [.66, .3, 1.15], [1.1, .34, .62]];
-export const HAZE = 'vec3(.008,.014,.024)';
+    Fuchs is in the open, 1 in the cave; the lantern [x, y, z, strength] and how it has turned; the moss that is awake (a picture over the cave: `field`
+    its corner and size); where the daylight falls [x, z, radius, strength]; the height of the lake; the paintings and where they are. */
+export const caveLight = {time: {value: 0}, day: {value: new THREE.Color(1, .93, .8)}, inside: {value: 0}, lamp: {value: v4(0, -99, 0, 0)}, turn: {value: 0},
+  moss: {value: null}, field: {value: v4(0, 0, 1, 1)}, beam: {value: v4(0, 0, 1, 1)}, lake: {value: -99}, paint: {value: null}, dots: {value: 800}, wake: {value: v4(0, 0, 99, 0)}, wall: {value: v4(0, 0, 1, 0)}, wallY: {value: v4(0, 1, 0, 0)}};
+/** Rock crystal, smoky quartz and honey-coloured calcite; amethyst, deep and pale, only in the hidden chamber (big/geode.js). */
+export const HUES = [[.72, .86, .9], [.7, .64, .7], [.88, .72, .5], [.36, .2, .56], [.6, .48, .72]];
+export const HAZE = 'vec3(.0075,.0105,.0145)';
 
 /* ---------- shape ---------- */
 const smax = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.max(a, b) + h * h * k * .25; }, smin = (a, b, k) => -smax(-a, -b, k);
@@ -105,12 +105,13 @@ export function* hollow(world, top) {
 export function lightOf(world, {rock, F, sky}) {
   const T = world.terrain, C = world.layout.CAVE, at = (u, v) => [C.x + u, C.z - v], L = [], cs = {}, mouthS = T.cave(C.x, C.z - C.open).s, hallY = T.ground(C.x, C.z) - C.sink;
   const add = (x, y, z, c, R, I, day = 0) => L.push({x, y, z, c, R, I, day});
-  for (const [u, v, r, hue] of C.crystals) { const [x, z] = at(u, v); add(x, F.floor(x, z) + .35 + r * .8, z, GLOW[hue], 1.5 + r * 2.4, 1.75); }
-  for (const [u, v] of C.mushrooms) { const [x, z] = at(u, v); add(x, F.floor(x, z) + .25, z, [.36, .95, .5], .85, .6); }
-  { const [x, z] = at(C.pool[0], C.pool[1]); for (const [a, b] of [[-2.6, 0], [2.4, 1.2], [.4, -2.2]]) add(x + a, hallY + .35, z - b, [.05, .5, .62], 2.6, .55); }
-  { const [x, z] = at(...C.steps.from); add(x + .6, hallY + 1.5, z + 1.4, [.2, .72, .74], 2.6, .8); add(x + .1, hallY + C.steps.high + .9, z + .5, [.25, .7, .75], 1.5, .9); }
-  { const [x, z] = at(...C.crack); add(x + .1, hallY + .7, z, [1.0, .42, .95], 1.5, 1.5); }
-  add(sky.x, hallY + .8, sky.z, null, 4.6, 0, .62); add(sky.x, hallY + 7.2, sky.z, null, 3.2, 0, .85); add(C.x, T.ground(C.x, C.z) + 1.5, C.z - C.open + 1.4, null, 3.2, 0, 1.5);
+  for (const [u, v, r] of C.crystals) { const [x, z] = at(u, v); add(x, F.floor(x, z) + .5 + r * .8, z, [.62, .66, .68], 1.4 + r * 1.6, .34); }
+  for (const [u, v] of C.mushrooms) { const [x, z] = at(u, v); add(x, F.floor(x, z) + .25, z, [.5, .66, .46], .7, .16); }
+  { const [x, z] = at(C.pool[0], C.pool[1]); for (const [a, b] of [[-2.6, 0], [2.4, 1.2], [.4, -2.2]]) add(x + a, hallY + .35, z - b, [.3, .5, .52], 2.6, .22); }
+  { const [x, z] = at(...C.steps.from); add(x + .6, hallY + 1.5, z + 1.4, [.5, .64, .66], 2.6, .42); add(x + .1, hallY + C.steps.high + .9, z + .5, [.5, .64, .68], 1.6, .45); }
+  { const [x, z] = at(...C.crack); add(x + .1, hallY + .7, z, [.7, .66, .78], 1.4, .8); }
+  add(sky.x, hallY + .8, sky.z, null, 5.4, 0, .8); add(sky.x, hallY + 3.6, sky.z, null, 6.5, 0, .34); add(sky.x, hallY + 7.2, sky.z, null, 3.2, 0, .95); add(sky.x - 4, hallY + 7.5, sky.z + 2, [.3, .56, .62], 5, .2);   // the glow-worms: a breath of blue under the roof
+   add(C.x, T.ground(C.x, C.z) + 1.5, C.z - C.open + 1.4, null, 3.2, 0, 1.5);
   const mouth = L.length - 1;
   return function light(x, y, z, nx, ny, nz, o) {
     let r = 0, g = 0, b = 0, d0 = 0, lx = 0, ly = .0001, lz = 0;
@@ -125,7 +126,7 @@ export function lightOf(world, {rock, F, sky}) {
   };
 }
 
-/** Gives a geometry (position, normal, color) its light, and `ex` [wet, moss, near the lake, 0…1 how thin it is]; `more(x, y, z, n, o)` may set ex. */
+/** Gives a geometry (position, normal, color) its light, and `ex` [wet, moss, near the lake, 0…1 how thin it is, -1: never let through]; `more(x, y, z, n, o)` may set ex. */
 export function* lit(g, light, more) {
   const p = g.attributes.position, n = g.attributes.normal, N = p.count, gl = new Float32Array(N * 4), ld = new Float32Array(N * 4), ex = new Float32Array(N * 4), o = new Float32Array(8), e = [0, 0, 0, 0];
   for (let i = 0; i < N; i++) { if (i % 160 === 159) yield; light(p.getX(i), p.getY(i), p.getZ(i), n.getX(i), n.getY(i), n.getZ(i), o); gl.set(o.subarray(0, 4), i * 4); ld.set(o.subarray(4, 8), i * 4); e[0] = .4; e[1] = e[2] = e[3] = 0; more?.(p.getX(i), p.getY(i), p.getZ(i), n.getY(i), e); ex.set(e, i * 4); }
@@ -142,17 +143,16 @@ export const LAMP = `uniform vec4 uLamp;uniform float uTurn;
   vec3 lamp(vec3 w,vec3 n,out vec3 l){l=uLamp.xyz-w;float d2=dot(l,l),d=sqrt(d2)+.001;l/=d;if(uLamp.w<.01||d>11.)return vec3(0.);float f=max(dot(n,l),0.)*.82+.18,k=uLamp.w*f/(1.+d2*.3)*smoothstep(11.,5.,d);
     vec2 a=vec2((atan(l.z,l.x)+uTurn)*1.5915494,asin(clamp(-l.y,-1.,1.))*3.1);float row=floor(a.y);a.x+=row*.5;vec2 c=fract(a)-.5;float s=star(c*vec2(1.,.95)),soft=.03+.02*d;
     return vec3(1.,.66,.33)*k*(.8+1.5*smoothstep(.27+soft,.27-soft,s)*step(abs(a.y),2.4)*smoothstep(.9,2.,d));}`;
-export const RING = 'uniform vec4 uRing,uRingCol;vec3 ring(vec3 w){float r=distance(w,uRing.xyz)-uRing.w;return uRingCol.rgb*uRingCol.w*(exp(-r*r*(r>0.?9.:1.1)));}';
-export const shared = look => ({uTime: caveLight.time, uDay: caveLight.day, uIn: caveLight.inside, uFox: foxView, uLamp: caveLight.lamp, uTurn: caveLight.turn, uRing: caveLight.ring, uRingCol: caveLight.ringCol, uAlps: {value: look.T.alps}});
+export const shared = look => ({uTime: caveLight.time, uDay: caveLight.day, uIn: caveLight.inside, uFox: foxView, uLamp: caveLight.lamp, uTurn: caveLight.turn, uAlps: {value: look.T.alps}});
 
 export function caveMaterial(look, painted = false) {
   return new THREE.ShaderMaterial({defines: painted ? {PAINTED: ''} : {},
-    uniforms: {...shared(look), uRock: {value: look.T.crag}, uMoss: caveLight.moss, uField: caveLight.field, uBeam: caveLight.beam, uLake: caveLight.lake, uPaint: caveLight.paint, uWall: caveLight.wall, uWallY: caveLight.wallY, uAlive: caveLight.alive},
+    uniforms: {...shared(look), uRock: {value: look.T.crag}, uMoss: caveLight.moss, uField: caveLight.field, uBeam: caveLight.beam, uLake: caveLight.lake, uPaint: caveLight.paint, uWall: caveLight.wall, uWallY: caveLight.wallY},
     vertexShader: `attribute vec3 color;attribute vec4 gl,ld,ex;varying vec3 vC,vW,vN,vV;varying vec4 vG,vL,vE;
       void main(){vC=color;vG=gl;vL=ld;vE=ex;vN=normal;vW=position;vec4 mv=modelViewMatrix*vec4(position,1.);vV=mv.xyz;gl_Position=projectionMatrix*mv;}`,
-    fragmentShader: `uniform sampler2D uRock,uAlps,uMoss,uPaint;uniform float uTime,uLake,uAlive;uniform vec3 uDay;uniform vec4 uField,uBeam,uWall,uWallY;varying vec3 vC,vW,vN,vV;varying vec4 vG,vL,vE;
-      ${RELIEF}${SIEVE}${LAMP}${RING}${NET}
-      void main(){if(vN.y<.6)sieve(vV);   // the ground in front of him stays whole
+    fragmentShader: `uniform sampler2D uRock,uAlps,uMoss,uPaint;uniform float uTime,uLake;uniform vec3 uDay;uniform vec4 uField,uBeam,uWall,uWallY;varying vec3 vC,vW,vN,vV;varying vec4 vG,vL,vE;
+      ${RELIEF}${SIEVE}${LAMP}${NET}
+      void main(){if(vN.y<.6&&vE.w>-.5)sieve(vV);   // the ground in front of him stays whole, and what grows out of it
         vec3 w=vW,gn=normalize(vN),V=cameraPosition-w;float dist=length(V);V/=dist;
         vec4 a=texture2D(uAlps,w.xz*.13+w.y*vec2(.07,.05));float mid=a.r-.5,fine=a.g-.5,rag=mid*.5+fine*.3;
         vec3 b=abs(gn)*vec3(1.,.9,1.05)+vec3(.25,0.,-.25)*rag;float lod=floor(log2(max(1.,dist*.13/max(.25,dot(gn,V))))+.5+rag);
@@ -163,29 +163,28 @@ export function caveMaterial(look, painted = false) {
         vec3 N=normalize(mix(crag(gn,b,r,vec2(.15,.1875)),gn,sinter*.55));
         vec3 rock=vC*(.34+1.15*rel*rel+.35*q.r);rock=mix(rock,vC*vec3(1.55,1.42,1.2)*(.55+.55*rel+.25*q.g),sinter*.75);
         rock=mix(rock,vec3(.55,.27,.1)*(.5+rel),smoothstep(.6,.72,drape+fine*.4)*.45*wall);rock*=1.-.5*smoothstep(.4,.3,drape)*wall;
+        float grit=.5;if(dist<15.){grit=textureLod(uRock,u*5.3+.2,max(0.,lod-1.)).g;rock*=1.+(grit-.5)*.75*smoothstep(15.,8.,dist);}   // the grain of the stone, seen from near
         float path=smoothstep(.75,.95,gn.y);rock=mix(rock,vC*(.56+.12*rel+.6*q.r*q.g+.4*fine),path*.85);N=normalize(mix(N,gn,path*.85));   // the ground is trodden smooth
         #ifdef PAINTED
-        { vec2 p=vec2((w.x-uWall.x)*uWall.z+(w.z-uWall.y)*uWall.w,(w.y-uWallY.x)/uWallY.y);if(p.x>0.&&p.x<1.&&p.y>0.&&p.y<1.){p.y=p.y*.5;
-          // two drawings of every animal: when the light plays on them, they run
-          float beat=smoothstep(.35,.65,.5+.5*sin(uTime*7.+floor(p.x*7.)*2.1))*uAlive;vec4 one=texture2D(uPaint,vec2(p.x,p.y+.5)),two=texture2D(uPaint,p);vec4 c=mix(one,two,beat);
-          c.a*=(.72+.5*rel)*smoothstep(.0,.04,min(p.x,1.-p.x));rock=mix(rock*1.12+.04*uAlive,c.rgb/max(c.a,.01)*(.55+.6*rel),clamp(c.a,0.,.93));N=normalize(mix(N,gn,.35)); } }
+        { vec2 p=vec2((w.x-uWall.x)*uWall.z+(w.z-uWall.y)*uWall.w,(w.y-uWallY.x)/uWallY.y);if(p.x>0.&&p.x<1.&&p.y>0.&&p.y<1.){vec4 c=texture2D(uPaint,p);
+          c.a*=(.72+.5*rel)*smoothstep(.0,.04,min(p.x,1.-p.x));rock=mix(rock*1.12,c.rgb/max(c.a,.01)*(.55+.6*rel),clamp(c.a,0.,.93));N=normalize(mix(N,gn,.35)); } }
         #endif
         // moss that shines: a breath of green-gold by itself, bright where Fuchs has walked
-        float awake=texture2D(uMoss,(w.xz-uField.xy)*uField.zw).r,moss=smoothstep(.42,.7,vE.y+mid*.9+fine*.5),tuft=.5;if(moss>.01){vec4 m=textureLod(uAlps,w.xz*1.7+w.y,max(0.,lod+1.));tuft=smoothstep(.25,.75,m.g*.6+textureLod(uAlps,w.xz*4.3+.3,max(0.,lod+2.)).r*.45);moss*=smoothstep(.0,.35,moss+tuft*.5-.3);rock=mix(rock,mix(vec3(.05,.11,.03),vec3(.24,.4,.12),tuft)*(.6+q.g*.6),moss*.88);}
+        float awake=texture2D(uMoss,(w.xz-uField.xy)*uField.zw).r,moss=smoothstep(.42,.7,vE.y+mid*.9+fine*.5),tuft=.5;if(moss>.01){vec4 m=textureLod(uAlps,w.xz*1.7+w.y,max(0.,lod+1.));tuft=smoothstep(.25,.75,m.g*.6+textureLod(uAlps,w.xz*4.3+.3,max(0.,lod+2.)).r*.45);moss*=smoothstep(.0,.35,moss+tuft*.5-.3);rock=mix(rock,mix(vec3(.05,.07,.03),vec3(.2,.26,.1),tuft)*(.6+q.g*.6),moss*.88);}
         vec3 L=normalize(vL.xyz);float g0=max(dot(gn,L),0.),k=(.34+max(dot(N,L),0.))/(.34+g0),ao=vL.w*(.55+.6*rel);
         vec3 day=uDay*vG.a*mix(1.9,1.25,uIn),glow=vG.rgb*(.95+.05*sin(uTime*1.1+w.x*.7+w.z*.5));
-        vec3 l,warm=lamp(w,N,l)*mix(1.,ao,.6);
-        vec3 light=vec3(.026,.036,.062)*(.5+ao)+(glow+day)*k*(.35+.75*ao)+warm;
+        vec3 l,warm=lamp(w,N,l)*mix(1.,ao,.6);warm*=1.+max(vE.w,0.)*1.8*(1.-max(dot(N,l),0.));   // thin dripstone lets the light through
+        vec3 light=vec3(.03,.038,.05)*(.5+ao)+(glow+day)*k*(.35+.75*ao)+warm;
         // the daylight that falls through the roof
-        float spot=length(w.xz-uBeam.xy)+mid*.7+fine*.25;light+=uDay*uBeam.w*smoothstep(uBeam.z*1.35,uBeam.z*.6,spot)*max(N.y,0.)*2.3*step(w.y,uLake+4.);
+        float spot=length(w.xz-uBeam.xy)+mid*.7+fine*.25;light+=uDay*uBeam.w*smoothstep(uBeam.z*1.35,uBeam.z*.6,spot)*max(N.y,0.)*1.5*step(w.y,uLake+4.);
         // light that the water throws on the rock beside it and on its own ground
-        float under=smoothstep(uLake+.02,uLake-.1,w.y),wet=vE.z*mix(.85,.2,path)+under*.9,lace=wet>.01?net((abs(gn.y)>.6?w.xz:vec2(side,w.y))*1.15,uTime*.8):0.;light+=(glow*.9+day*1.5+vec3(.02,.12,.15))*lace*wet;
-        vec3 c=rock*light+ring(w)*(rock*.9+.12);
-        float shine=vE.x*(.35+.9*q.g)*(1.-moss)*(1.-.75*path);vec3 h=normalize(L+V),h2=normalize(l+V);
+        float under=smoothstep(uLake+.02,uLake-.1,w.y),wet=vE.z*mix(.85,.2,path)+under*.9,lace=wet>.01?net((abs(gn.y)>.6?w.xz:vec2(side,w.y))*1.15,uTime*.8):0.;light+=(glow*.9+day*1.5+vec3(.02,.03,.032))*lace*wet;
+        vec3 c=rock*light;
+        float shine=vE.x*(.1+.75*q.g*q.g+.35*sinter)*(1.-moss)*(1.-.75*path);vec3 h=normalize(L+V),h2=normalize(l+V);
         c+=(glow+day)*pow(max(dot(N,h),0.),34.)*shine*1.5+warm*pow(max(dot(N,h2),0.),46.)*shine*2.4;
-        c+=vec3(.42,1.,.3)*moss*(.018+.012*sin(uTime*.7+w.x+w.z*1.3)+awake*(.24+.9*tuft*tuft))*(.4+rel);
-        if(dist<13.){float grain=smoothstep(.9,.97,textureLod(uRock,u*5.,max(0.,lod-1.)).g)*smoothstep(13.,9.,dist);c+=(glow+day*.4+warm*.7)*grain*(.5+.5*sin(uTime*2.1+rel*70.+w.x*5.+w.y*4.))*.55;}
-        c=mix(c,c*vec3(.16,.62,.7)*exp(-max(0.,uLake-w.y)*.55),under);
+        c+=vec3(.5,.72,.2)*moss*(.004+awake*(.05+.42*tuft*tuft))*(.4+rel);   // leaf moss, as it grows in caves: it throws the light back, golden green
+        {float grain=smoothstep(.9,.97,grit)*smoothstep(13.,9.,dist);c+=(glow+day*.4+warm*.7)*grain*(.5+.5*sin(uTime*2.1+rel*70.+w.x*5.+w.y*4.))*.3;}
+        c=mix(c,c*vec3(.36,.74,.72)*exp(-max(0.,uLake-w.y)*.55),under);
         c=mix(c,${HAZE},(1.-exp(-dist*dist*.0011))*mix(.25,1.,uIn));c*=mix(1.,smoothstep(.6,4.4,dist),uIn*.85);
         gl_FragColor=vec4(c,1.);
         #include <tonemapping_fragment>

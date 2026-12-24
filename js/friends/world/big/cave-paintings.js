@@ -1,7 +1,6 @@
 /* The old paintings on the wall of the cave's passage, as in the caves where people painted thousands of years ago: deer,
-   an ibex, a bear, a hare and a little fox in ochre, soot and chalk, a sun and prints of paws. Drawn once on a canvas. Every
-   animal is drawn twice, the legs one step further the second time: cave-rock.js goes from one to the other when Fuchs'
-   lantern plays on them, and they run. The upper half is the first drawing, the lower half the second. */
+   an ibex, a bear, a hare and a little fox in ochre, soot and chalk, a sun and prints of paws. Drawn once on a canvas, which cave-rock.js
+   lays into the rock; they stand still, and Fuchs can leave a print of his own beside them. */
 import {canvasTex} from '../textures.js';
 import {rng} from '../noise.js';
 
@@ -41,15 +40,13 @@ export function paw(g, x, y, s, turn, colour, free = false) {
 export const PAWS = [[838, 428, 1.2, -.2, RED, true], [905, 392, 1.0, .25, OCHRE, true], [966, 440, 1.1, .1, GOLD, true]];
 
 export function drawPaintings() {
-  const t = canvasTex(W, H * 2, g => {
-    for (const step of [0, 1]) { g.save(); g.beginPath(); g.rect(0, step * H, W, H); g.clip(); g.translate(0, step * H);
+  const t = canvasTex(W, H, g => {
       // the sun, a circle of dots, hills
-      g.save(); g.translate(885, 96); g.fillStyle = GOLD; g.beginPath(); g.arc(0, 0, 27, 0, 7); g.fill(); g.strokeStyle = RED; g.lineWidth = 6; g.beginPath(); for (let k = 0; k < 60; k++) { const a = k / 60 * 12.6, r = 3 + k * .33; g[k ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r); } g.stroke(); g.fillStyle = OCHRE; for (let k = 0; k < 14; k++) { const a = k / 14 * Math.PI * 2 + step * .1; limb(g, [[Math.cos(a) * 36, Math.sin(a) * 36], [Math.cos(a + .06) * 48, Math.sin(a + .06) * 48], [Math.cos(a) * (58 + 8 * (k % 2)), Math.sin(a) * (58 + 8 * (k % 2))]], 9, 2); } g.restore();
+      g.save(); g.translate(885, 96); g.fillStyle = GOLD; g.beginPath(); g.arc(0, 0, 27, 0, 7); g.fill(); g.strokeStyle = RED; g.lineWidth = 6; g.beginPath(); for (let k = 0; k < 60; k++) { const a = k / 60 * 12.6, r = 3 + k * .33; g[k ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r); } g.stroke(); g.fillStyle = OCHRE; for (let k = 0; k < 14; k++) { const a = k / 14 * Math.PI * 2; limb(g, [[Math.cos(a) * 36, Math.sin(a) * 36], [Math.cos(a + .06) * 48, Math.sin(a + .06) * 48], [Math.cos(a) * (58 + 8 * (k % 2)), Math.sin(a) * (58 + 8 * (k % 2))]], 9, 2); } g.restore();
       g.fillStyle = RED; for (let k = 0; k < 11; k++) { g.beginPath(); g.arc(70 + k * 27, 66 + Math.sin(k * .8) * 14, 6.5, 0, 7); g.fill(); } g.fillStyle = SOOT; for (let k = 0; k < 9; k++) { g.beginPath(); g.arc(84 + k * 27, 92 + Math.sin(k * .8 + .3) * 14, 4.6, 0, 7); g.fill(); }
-      animal(g, 'bear', 118, 420, 1.5, step); animal(g, 'fox', 330, 452, 1.0, step); animal(g, 'doe', 330, 300, 1.25, 1 - step); animal(g, 'deer', 540, 345, 1.6, step); animal(g, 'ibex', 775, 292, 1.2, 1 - step); animal(g, 'hare', 520, 462, 1.05, 1 - step); animal(g, 'hare', 662, 474, .85, step);
+      animal(g, 'bear', 118, 420, 1.5, 0); animal(g, 'fox', 330, 452, 1.0, 0); animal(g, 'doe', 330, 300, 1.25, 1); animal(g, 'deer', 540, 345, 1.6, 0); animal(g, 'ibex', 775, 292, 1.2, 1); animal(g, 'hare', 520, 462, 1.05, 1); animal(g, 'hare', 662, 474, .85, 0);
       for (const p of PAWS) paw(g, ...p);
       // the years: grains of colour have fallen off, the wall shows through
       const R = rng(99); g.globalCompositeOperation = 'destination-out'; for (let k = 0; k < 5200; k++) { g.globalAlpha = .12 + .5 * R(); g.beginPath(); g.arc(R() * W, R() * H, .5 + R() * R() * 3, 0, 7); g.fill(); } g.globalAlpha = .1; for (let k = 0; k < 60; k++) { g.beginPath(); g.ellipse(R() * W, R() * H, 20 + R() * 60, 6 + R() * 16, R() * 3, 0, 7); g.fill(); }
-      g.restore(); }
   }); t.anisotropy = 8; return t;
 }

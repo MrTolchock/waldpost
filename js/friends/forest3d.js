@@ -159,9 +159,9 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     todBase.dir.set(lerp(a.dir[0], b.dir[0], u), lerp(a.dir[1], b.dir[1], u), lerp(a.dir[2], b.dir[2], u)).normalize();
   }
   const dusk = () => THREE.MathUtils.smoothstep(tod, .62, 1);
-  /* In the cave Fuchs stands in the light of what is near him: crystals and lake from all round and from behind, the
+  /* In the cave Fuchs stands in the light of what is near him: a little from the rock all round, the
      lantern from the front, and in the shaft of daylight the sun. */
-  const LANTERN = new THREE.Color('#ffa45c'), DIM = new THREE.Color('#5f7391'), caveSky = new THREE.Color(), rimmed = new THREE.Color();
+  const LANTERN = new THREE.Color('#ffa45c'), DIM = new THREE.Color('#7f8288'), caveSky = new THREE.Color(), rimmed = new THREE.Color();
   function underRock(k) {
     const l = caveLife.light, g = l.glow, most = Math.max(.001, g.r, g.g, g.b), lum = Math.min(1.4, most), day = Math.min(1, l.day * 1.3);
     caveSky.copy(DIM).lerp(rimmed.setRGB(g.r / most, g.g / most, g.b / most), Math.min(.72, lum * 1.1)); rimmed.copy(caveSky).lerp(todBase.sun, Math.max(day * .7, l.beam)); caveSky.lerp(todBase.sun, day * .5);
@@ -181,10 +181,10 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     if (look.M.ground) look.M.ground.color.setScalar(1 - .2 * w.wet);
     // the water takes the light of the hour: the evening sky lies in it, and it darkens with the wood
     { const e = dusk(), day = valley.material.uniforms.uDay.value.setRGB(1 - .38 * e, 1 - .5 * e, 1 - .42 * e).multiplyScalar(1 - .2 * r); if (look.M.water) { const u = look.M.water.uniforms; u.uDay.value.copy(day); u.uSun.value.copy(WATER_SUN).lerp(todBase.sun, e); u.uSky.value.copy(WATER_SKY).lerp(EVENING, e * .9); } }
-    // under the rock: no sun and little sky on Fuchs, a cool light as from the crystals; the sky itself goes out
+    // under the rock: no sun and little sky on Fuchs, only what the rock gives back; the sky itself goes out
     { const ck = caveEase(); if (ck > 0 && buried() && !inGeode()) { sun.intensity *= 1 - .9 * ck; hemi.intensity *= 1 - .58 * ck; fill.intensity *= 1 + .5 * ck; } if (ck > 0) { skyU.top.value.multiplyScalar(1 - ck); skyU.horizon.value.multiplyScalar(1 - ck); skyU.glow.value *= 1 - ck; }
       fill.color.copy(FILL).lerp(EVENING_FILL, dusk()).lerp(visits.inside && !inGeode() ? DEN_FILL : CAVE_FILL, ck); if (buried() && !inGeode()) hemi.color.copy(DEN_SKY); else if (ck > 0) underRock(ck); horizon.visible = ck < .97; r *= 1 - ck;
-      caveLight.time.value = reduced ? 0 : time; caveLight.day.value.copy(todBase.sun).multiplyScalar(todBase.si / 2.6 * (1 - .55 * w.rain)); }
+      caveLight.time.value = reduced ? 0 : time; caveLight.day.value.copy(todBase.sun).multiplyScalar(todBase.si / 2.6 * (1 - .55 * w.rain)); { const c = caveLight.day.value, l = .3 * c.r + .6 * c.g + .1 * c.b; c.lerp(rimmed.setRGB(l * 1.06, l, l * .9), .62 * caveEase()); } }
     sound.storm = w.rain;
     sound.rain = r;
     sound.fresh = w.fresh;
@@ -590,7 +590,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   const heights = () => Math.max(THREE.MathUtils.smoothstep(focus.y, 11, 17), .45 * THREE.MathUtils.smoothstep(-Math.hypot(focus.x - MOUNTAIN.x, focus.z - MOUNTAIN.z), -44, -26));
   /* Deep in the cave nothing of the wood can be seen, so none of it is drawn: the camera then sees only layer UNDER, the
      cave with Fuchs and what lives there; its lake mirrors layer UNDER + 1 (big/mirror.js). */
-  const UNDER = 4, ABOVE = new Set(['sky', 'light shafts', 'falling leaves', 'sunbeams', 'pollen', 'drifting mist', 'cave portal', 'cave blocks', 'cave roof', 'cave mouth', 'cave night', 'cave rocks', 'cave roof plants', 'cave well', 'backdrop hills', 'horizon', 'woods below', 'grass near']), MIRRORED = new Set(['cave', 'cave wall', 'cave stones', 'cave crystals', 'cave terraces', 'cave green', 'cave sky', 'cave beam', 'cave glow', 'glow-worms', 'lantern']), rockDark = new THREE.Color(.0012, .0016, .0026);
+  const UNDER = 4, ABOVE = new Set(['sky', 'light shafts', 'falling leaves', 'sunbeams', 'pollen', 'drifting mist', 'cave portal', 'cave blocks', 'cave roof', 'cave mouth', 'cave night', 'cave rocks', 'cave roof plants', 'cave well', 'backdrop hills', 'horizon', 'woods below', 'grass near']), MIRRORED = new Set(['cave', 'cave wall', 'cave stones', 'cave crystals', 'cave terraces', 'cave green', 'cave sky', 'cave beam', 'glow-worms', 'lantern']), rockDark = new THREE.Color(.0012, .0016, .0026);
   let deep = false, deepSeen = -9, lampK = 0;
   function deepIn(time, dt) {
     lampK += ((deep ? 1 : 0) - lampK) * Math.min(1, dt * (deep ? 2.4 : 6));
@@ -600,7 +600,6 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   }
   // in the cave's great hall it stands further back and looks up, so that the whole hall is in the picture
   const hallK = () => caveK * THREE.MathUtils.smoothstep(-Math.hypot((focus.x - WORLD.layout.CAVE.x - 17.6) * .8, focus.z - WORLD.layout.CAVE.z + 23), -8.5, -4) * (1 - nearK()) * (1 - talkK);
-  const sing = k => { caveLife.chime(k); onMove({event: 'wonder_reaction', kind: 'crystal', area: 'forest'}); };
   function placeCamera(k) { const base = narrow ? [0, 10, 14.4] : [0, 9, 14], e = nearK(), z = zoomUser * zoomAuto * lerp(1, .58, e) * lerp(1, narrow ? .72 : .64, talkK), ck = caveEase(), hk = visits.inside ? 0 : heights() * (1 - ck) * (1 - talkK), vast = visits.inside ? 0 : hallK(), off = [0, lerp(base[1] * z * lerp(1, .82, e) * lerp(1, .68, talkK) * lerp(1, .56, hk), lerp(2.7, 3.1, vast) * zoomUser, ck), lerp(base[2] * z * lerp(1, .92, hk), lerp(narrow ? 7.4 : 6.6, narrow ? 10.4 : 8.6, vast) * zoomUser, ck)]; const view = visits.inside && visits.room.view || null; if (view) { off[1] = view.up; off[2] = Math.max(view.back * lerp(1, zoomUser, .4), view.fit ? view.fit / (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect) : 0); } else if (visits.inside) { off[1] = 2.75; off[2] = denBack() * zoomUser; } const way = view?.dir; if (way) { off[0] = -way[0] * off[2]; off[2] = -way[1] * off[2]; } camera.position.lerp(new THREE.Vector3(focus.x + off[0], focus.y + off[1], focus.z + off[2]), k); if (ck < .98 && !way) camera.position.y = Math.max(camera.position.y, WORLD.ground(camera.position.x, camera.position.z) + lerp(3.5, 1.4, ck)); camera.lookAt(focus.x + (way ? way[0] * view.ahead : 0), focus.y + (view ? view.look : lerp(lerp(1.4, .95, talkK), lerp(1.25, 2.1, vast), ck) + 2.1 * hk), focus.z - (way ? -way[1] * view.ahead : view ? view.ahead : lerp(lerp(3.2, .4, talkK), 2.4, ck))); peer(); camera.updateMatrixWorld(); { const p = visits.inside ? visits.place : null; if (p) foxView.value.set(p.x, p.y + .9, p.z); else foxView.value.set(pos.x, groundY(pos.x, pos.z) + .9, pos.z); } foxView.value.applyMatrix4(camera.matrixWorldInverse); fill.position.copy(camera.position).add(new THREE.Vector3(0, 4, 0)); fill.target.position.copy(focus); fill.target.updateMatrixWorld(); horizon.position.set(camera.position.x + (way ? way[0] * 20 : 0), camera.position.y - 4, camera.position.z + (way ? way[1] * 20 : -20)); valley.position.set(horizon.position.x, horizon.position.y - 14.9, horizon.position.z); }
   function publishMailPosition() { const p = forestPlaces.mailman; p.x = mailPos.x; p.z = mailPos.z; p.pu = THREE.MathUtils.clamp(.5 + mailPos.x * .023, .07, .93); p.pv = THREE.MathUtils.clamp(.49 + mailPos.z * .025, .1, .9); }
   function summonMailman() {
@@ -822,7 +821,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     streamer.landmarks.home?.christmas?.(time, dusk(), reduced);
     plushDusk.value = dusk() * (1 - weather.state.rain); plushSun.value.copy(sunDir).transformDirection(camera.matrixWorldInverse).multiplyScalar((1 - .85 * weather.state.rain) * (1 + .3 * dusk())); updateWeather(dt, time, reduced); shaftMat.opacity = (reduced ? .19 : .2 + Math.sin(time * .35) * .045) * (1 - weather.state.rain) * (1 + .4 * weather.state.fresh) * (1 - .5 * dusk()) * (1 - caveK) * (1 - .8 * vista); motes.visible = caveK < .5;
     { const lodge = streamer.landmarks.pond?.lodgeGlow; if (lodge) { lodge.material.opacity = dusk() * (reduced ? .8 : .72 + .1 * Math.sin(time * 2.3)); lodge.visible = lodge.material.opacity > .01; } }   // someone is at home in the lodge at dusk
-    // the cave: its lantern, singing crystals, waking moss and the light on Fuchs (world/big/cave-life.js)
+    // the cave: its lantern, waking moss and the light on Fuchs (world/big/cave-life.js)
     { const room = inGeode() ? visits.room : null, ck = room ? 1 : visits.inside ? 0 : caveEase(), at = room ? visits.place : pos; caveLight.inside.value = ck; caveLife.update(dt, time, at, room ? room.y : base, {ck, room, yaw: fox.rotation.y, moving, busy: visits.busy && !room, reduced, scale: height * renderer.getPixelRatio() / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)))}); }
     ambience.update(dt, time, pos, {dusk: dusk() * (1 - caveK), weather: weather.state, trees: sound.trees, meadow: sound.meadow, swamp: sound.swamp, morning: Math.max(0, 1 - tod * 4), hidden: visits.inside, reduced, height, fov: camera.fov});
     if (bats.update(dt, time, pos, {caveK: visits.inside ? 0 : caveK, dusk: dusk() * (1 - weather.state.rain), reduced})) { sound.cues.push({type: 'bats'}); if (sound.cues.length > 4) sound.cues.shift(); onMove({event: 'wonder_reaction', kind: 'bats', area: 'forest'}); }
@@ -881,14 +880,13 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
       if (id === 'mailman' && mailPos.distanceTo(pos) > 38) summonMailman(); }, summonMailman,
     pick(x, y) {
       raycaster.setFromCamera(new THREE.Vector2(x, y), camera);
-      if (inGeode()) { const k = caveLife.crystal(raycaster.ray, visits.place), way = visits.room.doorAt; if (k >= 0 && raycaster.ray.distanceToPoint(way) > .7) { sing(k); return; } }
       if (visits.busy) { const g = visits.tap(raycaster); if (g) onMove({event: 'movement_destination', destination: visits.kind, x: r1(g.x), z: r1(g.z), area: 'forest'}); return; }
       if (raycaster.intersectObject(courier, true).length) { courierGoal = null; courierPath = []; courierWait = 20; if (mailPos.distanceTo(pos) < 3.2) onAction('mailman'); else walkTo(mailPos.clone(), 'mailman'); return; }
       if (caveK < .5) { const t = thingAt(x, y); if (t?.kind === 'place') { onAction(t.id); return; } if (t) { goTo(t); return; } }
       // In the cave a tap means a spot on its floor (the terrain behind the walls is the hillside's); outside, a tap
       // on the hill over the cave means the hill, not the cave floor underneath it.
       const T = WORLD.terrain, under = (x, z) => T.cave(x, z).roof > .5;
-      if (caveK > .5) { const hid = things.find(t => t.kind === 'geode'); if (hid.touch.some(([a, b, c, r]) => raycaster.ray.distanceToPoint(corner.set(a, b, c)) < r)) { goTo(hid); return; } const k = caveLife.crystal(raycaster.ray, pos); if (k >= 0) { sing(k); return; } const w = caveLife.wall(raycaster.ray); if (w && Math.hypot(w.x - pos.x, w.z - pos.z) < 9) { goTo({kind: 'pawprint', ...w}); return; } const p = raycaster.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -groundY(pos.x, pos.z)), new THREE.Vector3()); if (p) walkTo(nearestWalkable(p, (x, z) => T.cave(x, z).k > .5)); return; }
+      if (caveK > .5) { const hid = things.find(t => t.kind === 'geode'); if (hid.touch.some(([a, b, c, r]) => raycaster.ray.distanceToPoint(corner.set(a, b, c)) < r)) { goTo(hid); return; } const w = caveLife.wall(raycaster.ray); if (w && Math.hypot(w.x - pos.x, w.z - pos.z) < 9) { goTo({kind: 'pawprint', ...w}); return; } const p = raycaster.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -groundY(pos.x, pos.z)), new THREE.Vector3()); if (p) walkTo(nearestWalkable(p, (x, z) => T.cave(x, z).k > .5)); return; }
       const roof = streamer.landmarks.cave?.roof, onRoof = roof && raycaster.intersectObject(roof, false)[0]?.point;
       // The mountain's snow and rock lie over the ground tiles, which leave out what is hidden: there the ray looks for
       // the mountain itself. A tap on its rocks means the nearest place beside them where Fuchs can stand.
