@@ -199,6 +199,8 @@ export function createFoxGear(rig) {
     piece(kind) { return kind.startsWith('apple') ? build(applePieces(+kind[5]), 'present') : kind === 'cup' ? build(cupPieces(), 'cup') : build(mushroomPieces(kind, .15), 'present'); },
     /** Where the thing in his right paw is, in the world. */
     paw(out) { return on ? held.getWorldPosition(out) : null; },
+    /** The top of his nose, in the world: a butterfly sits down there. */
+    nose(out) { const h = rig.parts.head; if (!h) return null; h.updateWorldMatrix(true, false); return h.localToWorld(out.set(0, .205, .44)); },
     /** Holds the right paw out in front of him (0…1), as for the lantern in the cave. */
     raise(k) { carry = k; },
     empty() { store = []; for (const m of shown) { m.removeFromParent(); m.geometry.dispose(); } shown = []; },

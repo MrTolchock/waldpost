@@ -1,11 +1,11 @@
-/* The hidden chamber of the cave: through the crack in the wall of the great hall Fuchs crawls into a geode, a hollow
+/* The hidden chamber of the cave: through the door in the back wall of the great hall Fuchs walks into a geode, a hollow
    stone lined with amethyst (visits.js). It is seen like a geode that has been cut open: round the edge the bands of
    the agate, inside points of crystal on every side, a polished floor, and a nest of moss to lie down in. A chink in the
    rock lets a little daylight in (KEY); the lantern is the only warm light. */
 import {THREE} from '../../../scene/materials.js';
 import {TAU, fbm, rng, sstep} from '../noise.js';
 import {caveLight, LAMP, shared} from './cave-rock.js';
-import {crackLight, crystal, crystalMaterial, meshOf} from './cave-things.js';
+import {archLight, crystal, crystalMaterial, meshOf} from './cave-things.js';
 
 const END = '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n';
 const A = 3.15, B = 2.55, D = 2.75, MID = 1.02, CUT = 1.35;   // the hollow: half its width, height and depth; how high its middle is; where it is cut open
@@ -47,8 +47,8 @@ export function createGeode({x: X, y: Y, z: Z, look}) {
         c=c*light+mix(vec3(.07,.055,.09),vec3(.36,.29,.44),h*point)*fr*(.25+day)+w*pow(max(dot(N,normalize(l+V)),0.),90.)*3.;c*=1.-.45*smoothstep(.42,.1,length(vW.xz-uFoot.xz));c*=1.-.6*smoothstep(.86,.97,d);
         gl_FragColor=vec4(c,1.);${END}}`})); floor.name = 'geode floor'; group.add(floor);
 
-  /* the way back: a crack through which the lake's light comes */
-  const door = new THREE.Vector3(X - 2.3, Y + .5, Z - .72); { const m = crackLight('vec3(.27,.32,.31)', 'vec3(.2,.23,.23)'); m.position.set(door.x + .02, Y + .72, door.z + .02); m.rotation.y = .95; m.name = 'way out'; m.renderOrder = 3; group.add(m); }
+  /* the way back: an arch, and at the end of its passage the hall with its lake */
+  const door = new THREE.Vector3(X - 2.3, Y + .5, Z - .72); { const m = archLight(); m.position.set(door.x + .02, Y + .8, door.z + .02); m.rotation.y = .95; m.name = 'way out'; m.renderOrder = 3; group.add(m); }
 
   /* the nest: moss, with ferns and little lights */
   const NEST = [1.18, -.78]; { const g = new THREE.SphereGeometry(1, 40, 16, 0, TAU, 0, Math.PI / 2), p = g.attributes.position, col = [], c = new THREE.Color(), hi = new THREE.Color('#8ea35c'), lo = new THREE.Color('#3f5a34'); for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), q = Math.hypot(x, z), n = fbm(x * 4 + 3, z * 4), h = .3 * Math.sqrt(Math.max(0, 1 - q ** 6)) - .17 * sstep(.75, .1, q) + (n - .5) * .09; p.setXYZ(i, x * .86 * (1 + (n - .5) * .16), y < .001 ? -.02 : h, z * .7 * (1 + (n - .5) * .16)); c.copy(lo).lerp(hi, sstep(.2, .8, fbm(x * 9, z * 9 + 2)) * .8 + .1); col.push(c.r, c.g, c.b); } g.computeVertexNormals(); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({vertexColors: true, emissive: '#16240c'})); m.position.set(X + NEST[0], Y, Z + NEST[1]); m.name = 'moss nest'; group.add(m);
