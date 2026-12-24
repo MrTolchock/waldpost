@@ -18,7 +18,7 @@ Since **10.0.0** Waldpost exists twice on the same site:
 
 ## «Wer spielt?»
 
-Every fresh app start shows **«Wer spielt?»** (`js/friends/players.js`, `js/core/player.js`): a large card per child with picture, name and whether a letter waits, a small one for a guest, and a lock for the parents. A child can only choose who plays; the leaf with the name in the forest leads back here, and the same player goes straight on. Everything else is behind the [parents' code](#the-parents-area).
+Every fresh app start shows **«Wer spielt?»** (`js/friends/players.js`, `js/core/player.js`): a large card per child with picture, name and whether a letter waits, a small one for a guest, and a lock for the parents. A child can only choose who plays; the leaf with the name in the forest leads back here, and the same player goes straight on. Everything else is behind a small calculation, in the [parents' area](#the-parents-area).
 
 - **The child** (Ahornblatt; the pictures are one set of painted forest finds, never an animal, because the fox is the game's own character; «Kind 1» until a name is typed): the children's version with the existing save and play log.
 - **The kindergarten child** (from version 12, see [below](#the-kindergarten-child-comes-with-version-12); Birkenblatt; «Kind 2» until a name is typed): the children's version with the [kindergarten Rätsel](../design/LEVELS.md), her own save (`farbtupf.friends.child2.v1`, `farbtupf.puzzles.child2.v1`, `farbtupf.ratings.child2.v1`, `farbtupf.kindergarten.child2.v1` for the Rätsel switched on or off) and her own play log.
@@ -28,12 +28,12 @@ The choice lasts one app session and is never remembered. A local test server sh
 
 ### The parents' area
 
-The lock on «Wer spielt?», in the forest and at the end of a round leads to it (`js/ui/code-gate.js`, `js/core/adult.js`, `js/friends/settings.js`).
+The lock on «Wer spielt?», in the forest and at the end of a round leads to it (`js/ui/parent-gate.js`, `js/core/adult.js`, `js/friends/settings.js`).
 
-- **Code.** Four digits on a keypad, chosen once per device after today's calculation, kept in `waldpost.adult-code` for both copies of the app. Five wrong codes pause the keypad for a minute. «Code vergessen?» asks a harder calculation and then for a new code. It keeps children out; it is no protection against an adult.
-- **One minute.** After a correct code the area opens without it for one minute, counted from leaving it, also after a reload and in both copies. It ends early when a round is started or a child starts a Rätsel from a letter.
+- **Calculation.** A small multiplication on a keypad (owner, 24 Dec 2026: simple as before, instead of the four-digit code of 12.0.8 to 12.0.13). Five wrong answers pause the keypad for a minute. It keeps young children out; it is no protection against an adult.
+- **One minute.** After a correct answer nothing is asked for one minute, counted from leaving the area, also after a reload and in both copies. In the children's version it ends early when a round is started or a child starts a Rätsel from a letter; the development copy never ends it early.
 - **Neue Runde** (opens first): the number of letters and the start, for the child chosen at the top. It can hand the device from one child to the other ([letter sessions](LETTER-SESSIONS.md)).
-- **[Lernstand](LERNSTAND.md)**, **Rätsel** (switches per child, recommendations, and on `dev` the Rätsel-Prüfung) and **App** (sounds, names, code, versions and updates, development copy, play log, licences).
+- **[Lernstand](LERNSTAND.md)**, **Rätsel** (switches per child, recommendations, and on `dev` the Rätsel-Prüfung) and **App** (sounds, names, versions and updates, development copy, play log, licences).
 
 ### The development copy
 

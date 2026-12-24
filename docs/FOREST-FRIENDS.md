@@ -41,7 +41,7 @@ The active game follows [letter sessions](LETTER-SESSIONS.md), [visual style](..
 | `js/screens/puzzle.js`, `trace.js` | Shared puzzle page and writing stroke engine |
 | `js/friends/puzzle-review.js`, `js/screens/puzzle-review.js` | Individual editorial decisions, previews, revision gate and backup |
 | `js/friends/players.js`, `js/core/player.js` | «Wer spielt?» and whose game this page is ([channels](CHANNELS.md#wer-spielt)) |
-| `js/core/adult.js`, `js/ui/code-gate.js` | The parents' code, its pause after five wrong ones and the open minute; the keypad |
+| `js/core/adult.js`, `js/ui/parent-gate.js` | The parents' calculation, its pause after five wrong answers and the open minute; the keypad |
 | `js/friends/settings.js`, `versions.js` | The parents' area: new round, Lernstand, Rätsel, App with versions and updates. Children always read upper and lower case |
 | `js/friends/child-stats.js` | The numbers of the [Lernstand](LERNSTAND.md) |
 | `js/friends/choices.js`, `kindergarten.js` | Which Rätsel each child gets, and the recommendations for the kindergarten child |

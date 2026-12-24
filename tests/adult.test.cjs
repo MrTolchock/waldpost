@@ -15,19 +15,13 @@ test('locking, a changed clock and damaged or blocked storage ask again',()=>{
   a.unlock();clock.now-=1000;assert.equal(a.unlocked(),false);
   store.setItem(a.KEY,'x');assert.equal(a.unlocked(),false);
   const fail=()=>{throw new Error('blocked');},blocked=load({getItem:fail,setItem:fail,removeItem:fail},clock);
-  blocked.unlock();blocked.lock();blocked.miss();assert.equal(blocked.unlocked(),false);assert.equal(blocked.hasCode(),false);assert.equal(blocked.setCode('1234'),false);assert.equal(blocked.paused(),0);
+  blocked.unlock();blocked.lock();blocked.miss();assert.equal(blocked.unlocked(),false);assert.equal(blocked.paused(),0);
 });
-test('the parents choose a code of four digits; both copies of the app know it',()=>{
+test('five wrong answers in a row pause the keypad for a minute, also after a reload; a correct one forgets them',()=>{
   const store=storage(),clock={now:1e12},a=load(store,clock);
-  assert.equal(a.hasCode(),false);assert.equal(a.enter(''),false,'no code yet: nothing opens');
-  for(const bad of ['123','12345','12a4',''])assert.equal(a.setCode(bad),false,bad);
-  assert.equal(a.setCode('0258'),true);const other=load(store,clock);assert.equal(other.hasCode(),true);assert.equal(other.enter('0258'),true);assert.equal(other.enter('258'),false);
+  for(let i=0;i<4;i++)a.miss();a.pass();for(let i=0;i<4;i++)a.miss();assert.equal(a.paused(),0);
+  a.miss();const again=load(store,clock);assert.equal(again.paused(),again.PAUSE);clock.now+=again.PAUSE;assert.equal(again.paused(),0);
 });
-test('five wrong codes in a row pause the keypad for a minute, also after a reload',()=>{
-  const store=storage(),clock={now:1e12},a=load(store,clock);a.setCode('1111');
-  for(let i=0;i<4;i++)assert.equal(a.enter('2222'),false);
-  assert.equal(a.enter('1111'),true,'a correct code forgets the wrong ones');
-  for(let i=0;i<5;i++)assert.equal(a.enter('2222'),false);
-  const again=load(store,clock);assert.equal(again.paused(),again.PAUSE);assert.equal(again.enter('1111'),null,'not even the correct code while it pauses');
-  clock.now+=again.PAUSE;assert.equal(again.paused(),0);assert.equal(again.enter('1111'),true);
+test('the code of earlier development builds is removed',()=>{
+  const store=storage();store.setItem('waldpost.adult-code','1234');load(store,{now:1e12});assert.equal(store.getItem('waldpost.adult-code'),null);
 });

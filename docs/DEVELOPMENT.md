@@ -16,7 +16,7 @@ node tools/check-design.cjs
 node --test tests/*.test.cjs
 node tests/design-system-browser.cjs
 node tests/letter-sessions-browser.cjs
-node tests/parents-browser.cjs   # the parents' code (first choice, wrong, paused, forgotten, changed), rounds for either child, Lernstand with invented results, switches; five sizes
+node tests/parents-browser.cjs   # the parents' calculation (wrong, paused, with a keyboard, one minute), rounds for either child, Lernstand with invented results, switches; five sizes
 node tests/review-feedback-2026-11-19-browser.cjs   # neue Reviews, Rätsel/Aufgaben, 74 Aufgaben, Gesten, Symbole und Schweizer Briefkasten
 node tests/ipad-puzzle-layout-browser.cjs   # every finite task/state fits iPad without scrolling or distorted artwork; phone proportions, inline back and competence titles
 node tests/friend-riddle-assignments-browser.cjs   # current assignments at all twelve friends, actual gallery filters/launches, Reh route, fish groups and new activities

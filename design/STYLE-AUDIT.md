@@ -338,3 +338,7 @@ Owner's picks from the forest proposal, part 15 (all five): «build this, it loo
 - **Life**: stone pines under snow, red and white way posts, snow blown off the horns, jackdaws. No butterflies or mossy stones on the snow.
 - Drawing time on a test computer 1 to 24 % below 12.0.10, depending on the place; not measured on the iPad.
 - **Swamp** (owner, the same day: «a bit more foggy that it feels a bit mysterious»): grey-green fog closes in behind the boardwalk, the sun is weaker, and broader veils drift over the pools. The haze over all areas now really takes the area's own colour; it had stayed cream everywhere.
+
+## Simple calculation instead of the code — 24 December 2026, Entwicklung 12.0.14
+
+Owner: the four-digit code goes, the small calculation comes back. The keypad window keeps its look; dots, «Code vergessen?», «Neuer Code» and the App row «Code für Eltern» are gone. One answer counts for one minute, as the owner chose on 23 December.

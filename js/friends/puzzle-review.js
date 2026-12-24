@@ -72,7 +72,7 @@
     }
     Object.assign(next.seen,d.seen);next.history.push(...d.history);if(d.deletedNotes)next.deletedNotes=[...(next.deletedNotes||[]),...d.deletedNotes];return persist(next);
   }
-  // The parents' code once per visit: coming from the parents' area, the Puzzle-Galerie or the Prüfung itself (already past the
+  // The parents' calculation once per visit: coming from the parents' area, the Puzzle-Galerie or the Prüfung itself (already past the
   // gate) opens directly; any other way in asks once.
   const adultHere=()=>authorized&&['settings','puzzle-gallery','puzzle-review'].includes(FK.current?.())||FK.current?.()==='settings';
   function open(){

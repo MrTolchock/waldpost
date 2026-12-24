@@ -1,14 +1,12 @@
-/* Shared by the browser suites: the way past the code for parents, and invented play data for the Lernstand. */
+/* Shared by the browser suites: the way past the calculation for parents, and invented play data for the Lernstand. */
 'use strict';
-const CODE='2580';
 const press=async(page,digits)=>{for(const d of String(digits))await page.getByRole('button',{name:'Ziffer '+d,exact:true}).click();};
-/* Passes the keypad: the calculation and the choice of a code on a new device, otherwise the code. */
+const answer=async page=>{const [a,b]=(await page.locator('.gate-task').innerText()).match(/\d+/g).map(Number);return a*b;};
+/* Solves the parents' calculation, on the keypad or, in releases up to 12.0, in the text field. */
 async function gate(page){
-  await page.locator('.gate-show,.gate-submit').first().waitFor();
-  // Releases before the code (up to 12.0) asked only the calculation, with a text field.
-  if(await page.locator('.gate-submit').count()){const [a,b]=(await page.locator('.gate-task').innerText()).match(/\d+/g).map(Number);await page.locator('.gate-input').fill(String(a*b));await page.locator('.gate-submit').click();return;}
-  if(await page.locator('.gate-task').count()){const [a,b]=(await page.locator('.gate-task').innerText()).match(/\d+/g).map(Number);await press(page,a*b);await page.locator('.gate-body[data-mode=set]').waitFor();}
-  await press(page,CODE);
+  await page.locator('.gate-task').waitFor();const right=await answer(page);
+  if(await page.locator('.gate-submit').count()){await page.locator('.gate-input').fill(String(right));await page.locator('.gate-submit').click();}
+  else await press(page,right);
 }
 /* Rounds of five Aufgaben, played by nobody: plan [{id, results:'11011…' (first tries), seconds, daysAgo}].
    Runs in the page and writes the play log of one child as the game stores it. */
@@ -31,4 +29,4 @@ async function play(page,child,plan){
     localStorage.setItem(FK.player.key('friends',child,true)+'.log',PlayLog.encode(events,definitions,{}));
   },[child,plan]);
 }
-module.exports={CODE,gate,press,play};
+module.exports={answer,gate,press,play};
