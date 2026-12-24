@@ -328,6 +328,17 @@ Owner's sign-off on the tappable proposal («Build it as shown»). Rätsel scree
 - **Parents' area**: flat and denser than the child's screens, because adults read it: a rail with four pages (a bottom row on phones), Baloo 2 only for headings, Andika for the rest. Green marks the chosen child, page and number, rust only «schwer». Dots show ten first tries, filled or open, so they do not depend on colour. No Stufen numbers.
 - Checked at 1080 × 810, 810 × 1080, 844 × 390, 390 × 844 and 320 px: no sideways scrolling, nothing cut off.
 
+## The rock in front of the mountain — 24 December 2026, Entwicklung 12.0.13
+
+Owner's wish: the snowless rock «in the same way», «make it stunning and be ambitious». Shown as part 16 of the forest proposal; the owner picked all five parts. Rätsel screens and every puzzle fingerprint are unchanged; no new pictures.
+
+- **Cliffs**: layered beds that lean out over each other, buttresses, gullies, grass in the joints; dark, wet and mossy beside the waterfall. Before: smooth streaked walls with round mossy boulders.
+- **On top**: alpine turf with beds of alpine roses and gentians and single edelweiss in place of grey-green ground with evenly spread heather. The Steinbock stands on slabs of rock.
+- **Way up**: flat stone steps and the red and white posts. **Cave**: a bastion of rock with a round arch; the hill over it is rock and turf.
+- **Life on the rock**: ivy, ferns, grass and small pines on the ledges.
+- **The owner's two remarks**: the ivy hung in the view out of the cave behind the waterfall (it is hidden while Fuchs is in there), and the rock flickered as the camera moved. The relief of all bare rock, on the snowy mountain too, now comes from its picture (`T.crag`) instead of differences between neighbouring pixels: calm in motion, and its beds and cracks are clearer.
+- Drawing time on a test computer between 6 % less and 3 % more than 12.0.12; not measured on the iPad.
+
 ## The snowy mountain — 24 December 2026, Entwicklung 12.0.12
 
 Owner's picks from the forest proposal, part 15 (all five): «build this, it looks great». Rätsel screens and every puzzle fingerprint are unchanged; no new pictures.

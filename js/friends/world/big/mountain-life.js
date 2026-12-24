@@ -5,12 +5,12 @@ import {THREE} from '../../../scene/materials.js';
 import {TAU, lerp, rng} from '../noise.js';
 import {reach} from '../textures.js';
 
-const TRI = () => { const pos = [], col = []; return {pos, col, tri(a, b, c, ca, cb = ca, cc = ca) { pos.push(...a, ...b, ...c); col.push(...ca, ...cb, ...cc); },
+export const TRI = () => { const pos = [], col = []; return {pos, col, tri(a, b, c, ca, cb = ca, cc = ca) { pos.push(...a, ...b, ...c); col.push(...ca, ...cb, ...cc); },
   mesh(material) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); g.computeBoundingSphere(); return new THREE.Mesh(g, material); }}; };
-const SNOW = [1.36, 1.42, 1.54], SHADE = [.92, 1.03, 1.26], NEEDLE = [.09, .2, .13], DARK = [.04, .1, .08], BARK = [.3, .19, .12];
+const SNOW = [1.36, 1.42, 1.54], SHADE = [.92, 1.03, 1.26], NEEDLE = [.09, .2, .13], DARK = [.04, .1, .08], BARK = [.3, .19, .12], WINTER = [SNOW, SHADE, NEEDLE];
 
 // one pine: tiers of drooping boughs with a ragged hem; the snow lies on them and leaves the tips free
-function pine(out, x, y, z, h, R) {
+export function pine(out, x, y, z, h, R, [SNOW, SHADE, NEEDLE] = WINTER) {
   const N = 9, tiers = 5 + Math.round(h * .6), turn = R() * TAU, lean = (R() - .5) * .08 * h, r0 = h * (.24 + R() * .05);
   for (let k = 0; k < 5; k++) { const a = k / 5 * TAU, b = (k + 1) / 5 * TAU, w = .05 * h; out.tri([x + Math.cos(a) * w, y - .4, z + Math.sin(a) * w], [x + lean * .3, y + h * .4, z], [x + Math.cos(b) * w, y - .4, z + Math.sin(b) * w], BARK); }
   for (let t = 0; t < tiers; t++) {
@@ -32,7 +32,7 @@ export function* mountainLife(world, look, group, tips, clock) {
   // the posts: every few steps beside the trail, from the snow line to the top
   const red = [.75, .06, .05], white = [1.2, 1.2, 1.2], box = (x, y, z, w, h, c, l = 0) => { const p = (i, j, k) => [x + i * w + (j ? l : 0), y + j * h, z + k * w]; for (const [a, b] of [[[-1, -1], [1, -1]], [[1, -1], [1, 1]], [[1, 1], [-1, 1]], [[-1, 1], [-1, -1]]]) { out.tri(p(a[0], 0, a[1]), p(a[0], 1, a[1]), p(b[0], 1, b[1]), c); out.tri(p(a[0], 0, a[1]), p(b[0], 1, b[1]), p(b[0], 0, b[1]), c); } out.tri(p(-1, 1, -1), p(-1, 1, 1), p(1, 1, 1), SNOW); out.tri(p(-1, 1, -1), p(1, 1, 1), p(1, 1, -1), SNOW); };
   for (const tr of T.trails) { let last = null; for (let k = 1; k < tr.samples.length - 1; k++) {
-    const p = tr.samples[k], q = tr.samples[k + 1]; if (T.snow(p.x, p.z) < .3 || last && Math.hypot(p.x - last.x, p.z - last.z) < 5.5) continue; last = p;
+    const p = tr.samples[k], q = tr.samples[k + 1]; if (T.snow(p.x, p.z) < .3 && !/^ibex/.test(tr.id) || last && Math.hypot(p.x - last.x, p.z - last.z) < 5.5) continue; last = p;
     const l = Math.hypot(q.x - p.x, q.z - p.z) || 1, x = p.x - (q.z - p.z) / l * (tr.w / 2 + .3), z = p.z + (q.x - p.x) / l * (tr.w / 2 + .3), y = T.ground(x, z) - .1; box(x, y, z, .035, .55, [.62, .45, .3]); box(x, y + .55, z, .04, .16, red); box(x, y + .71, z, .04, .16, white); box(x, y + .87, z, .04, .16, red); box(x, y + 1.03, z, .05, .05, SNOW); } }
   yield;
   { look.M.alpine ||= reach(new THREE.MeshLambertMaterial({vertexColors: true})); const m = out.mesh(look.M.alpine); m.name = 'pines and posts'; m.castShadow = m.receiveShadow = look.M.shadows; group.add(m); }
