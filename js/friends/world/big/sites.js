@@ -59,7 +59,7 @@ export function siteSteps(site, look, world, group, out) {
   });
   if (site.id === 'falls') steps.push(() => { // stepping stones across the upper brook: round, flat-topped stones, their tops at the crossing's height
     const stones = new Buffer(), tp = templates();
-    for (const c of T.crossings.filter(k => k.kind === 'stones')) { const n = 4; for (let k = 0; k <= n; k++) { const t = k / n, x = c.a[0] + (c.b[0] - c.a[0]) * t + (R() - .5) * .12, z = c.a[1] + (c.b[1] - c.a[1]) * t + (R() - .5) * .12, v = .85 + R() * .2, r = .4 + R() * .08; stones.add(tp.bigStone, {x, y: c.y - .25, z, ry: k * 1.9 + x, sx: r, sy: .4, sz: r * .92, c: new THREE.Color(v, v, v * .95)}); } }
+    for (const c of T.crossings.filter(k => k.kind === 'stones' && !k.cave)) { const n = 4; for (let k = 0; k <= n; k++) { const t = k / n, x = c.a[0] + (c.b[0] - c.a[0]) * t + (R() - .5) * .12, z = c.a[1] + (c.b[1] - c.a[1]) * t + (R() - .5) * .12, v = .85 + R() * .2, r = .4 + R() * .08; stones.add(tp.bigStone, {x, y: c.y - .25, z, ry: k * 1.9 + x, sx: r, sy: .4, sz: r * .92, c: new THREE.Color(v, v, v * .95)}); } }
     mesh(stones, M.rock, 'stepping stones', false);
   });
   if (site.id === 'falls') steps.push(() => { // the bridging stone over the spring on the Rock: one long flat slab from bank to bank, a boulder under each end

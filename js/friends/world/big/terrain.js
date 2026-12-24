@@ -55,7 +55,7 @@ export function createTerrain() {
   /** How far the ground tiles stay below the mountain's own snow and rock (big/mountain.js), so that the two never mix. */
   const under = (x, z, far) => { const s = snow(x, z), c = crag(x, z), b = bluff(x, z); return s > 0 || c > 0 || b > 0 ? Math.max((far ? .6 : .14) * Math.max(sstep(.05, .5, s), sstep(0, .4, c)), b > .45 ? sstep(.45, .8, b) * (.35 + .55 * Math.min(3, slope(x, z))) : 0) : 0; };
   /** Where that covers the ground for good, so that its tiles need not be drawn. */
-  const covered = (x, z) => snow(x, z) > .49 || crag(x, z) > .39 || bluff(x, z) > .85;
+  const covered = (x, z) => { if (snow(x, z) > .49 || crag(x, z) > .39 || bluff(x, z) > .85) return true; const c = cave(x, z, coveredCave); return c.roof > .98 && c.sd < .8; }, coveredCave = {};   // in the cave there is a floor of its own (cave-rock.js)
   /** Bare rock on the snowless front (big/front-rock.js): 1 on its cliffs and steep banks, 0 on all else. Not on the
       trails and the brooks (but behind the waterfall), nor on the cave's floor and roof. */
   const bluff = again((x, z) => {
@@ -173,10 +173,16 @@ export function createTerrain() {
   }
   cave.len = CL[CL.length - 1]; cave.bounds = CB;
   let caveFloor = null;
+  /** In the hall: the bowl of the lake below the floor, and the island in it. */
+  function lakeBed(u, v) {
+    const [pu, pv, ru, rv] = CV.pool, a = (u - pu) / ru, b = (v - pv) / rv; let q = a * a + b * b; if (q > 1.7) return 0; q *= 1 + .22 * (fbm(u * .55 + 3, v * .55) - .5);
+    const bowl = -1.35 * sstep(1.02, .3, q) - .1 * sstep(1.2, .95, q), d = Math.hypot(u - CV.isle[0], v - CV.isle[1]) + (fbm(u * 1.1, v * 1.1 + 4) - .5) * .5;
+    return lerp(bowl, .1 + .16 * sstep(CV.isle[2], .3, d), sstep(CV.isle[2] + .75, CV.isle[2] - .15, d));
+  }
   /** Height before any water is carved. */
   function raw(x, z) {
     let h = rawHill(x, z); cave(x, z);
-    if (cv.k > 0) { if (caveFloor === null) caveFloor = rawHill(CV.x, CV.z) - .15; const f = caveFloor + (fbm(x * 1.3 + 5, z * 1.3) - .5) * .06 - CV.sink * sstep(9, 26, cv.s); if (h > f) h = lerp(h, f, cv.k); }
+    if (cv.k > 0) { if (caveFloor === null) caveFloor = rawHill(CV.x, CV.z) - .15; const f = caveFloor + (fbm(x * 1.3 + 5, z * 1.3) - .5) * .06 - CV.sink * sstep(9, 26, cv.s) + lakeBed(cv.u, cv.v); if (h > f) h = lerp(h, f, cv.k); }
     return h;
   }
   /** The hillside without the cave (the roof's outer surface follows it). */
@@ -372,6 +378,7 @@ export function createTerrain() {
   /* ---------- crossings ---------- */
   const streamOf = id => streams.find(s => s.id === id);
   const crossings = L.CROSSINGS.map(c => {
+    if (c.cave) return {...c, width: 1.45, y: ground(...c.a) + .06, level: ground(...c.a) - CV.pool[4]};
     if (c.kind === 'planks') return {...c, width: 1.25, y: S.level + .34};
     if (c.kind === 'dam') return {...c, a: dam.a, b: dam.b, width: 1.2, y: dam.top};
     const s = streamOf(c.stream); let bi = 0, bd = Infinity; s.samples.forEach((p, i) => { const d = Math.hypot(p.x - c.at[0], p.z - c.at[1]); if (d < bd) { bd = d; bi = i; } });

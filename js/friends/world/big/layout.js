@@ -25,17 +25,23 @@ export const CRAGS = [
 ];
 
 /* A cave in the Rock's south flank, east of the waterfall. The ground is cut flat along `spine`, given as [across,
-   in, half-width] from the foot at (x, z) with `in` running north into the hill: a passage that bends east and opens
-   into a hall with an underground lake. After `open` metres a rock roof covers it (the mouth); by the hall the floor
-   has sunk by `sink`. Inside, as [across, in, …]: crystal clusters [u, v, r, hue], pale mushrooms [u, v], stalagmites
-   [u, v, height], columns from floor to ceiling [u, v, r], the lake [u, v, r] and where the bats hang [u, v, r]. */
+   in, half-width] from the foot at (x, z) with `in` running north into the hill: a passage that bends east, past a wall
+   with old paintings, and opens into a great hall with a lake. After `open` metres a rock roof covers it (the mouth); by
+   the hall the floor has sunk by `sink`. In the hall daylight falls through a hole in the roof (`light` [u, v, r]) onto an
+   island in the lake (`isle`); stepping stones (`stones`, from shore to island) lead there. Inside, as [across, in, …]:
+   crystal clusters [u, v, size, hue, lean across, lean in], pale mushrooms [u, v], stalagmites [u, v, height], columns
+   from floor to ceiling [u, v, r], great stalactites [u, v, r, length], the lake [u, v, half width, half depth, how deep
+   its surface lies below the floor], the terraces water runs down over (`steps`: where they begin, where they run to,
+   height), the crack that leads to the crystal chamber (`crack` [u, v, yaw]) and where the bats hang [u, v, r]. */
 export const CAVE = {x: 88, z: -54, open: 4.8, sink: 1.1,
-  spine: [[0, -1.5, 2.5], [0, 6, 2.3], [.5, 11, 2.1], [2.8, 15.4, 2], [7.2, 18.2, 2.2], [11.6, 19.6, 3.2], [15.2, 20.6, 5.8], [17.2, 23.4, 4.9]],
-  crystals: [[1.86, 7.59, .4, 0], [-.77, 11.94, .42, 1], [5.67, 15.34, .45, 2], [8.91, 21.14, .5, 0], [11.59, 16.82, .55, 1], [19.85, 18.62, .7, 0], [21.2, 24.69, .75, 2], [13.33, 25.61, .6, 1], [16.71, 15.43, .5, 2]],
-  mushrooms: [[-1.95, 6.63], [2.3, 10.13], [.42, 14.9], [4.24, 18.33], [8.62, 16.43], [11.15, 24.21], [18.78, 16.2], [14.54, 26.92]],
-  mites: [[-1.56, 8.73, .6], [2.81, 12.19, .7], [5.98, 19.38, .8], [10.24, 16.78, .65], [12.87, 15.82, .9], [21.14, 21.5, 1.1], [17.69, 27.8, 1]],
-  columns: [[12.8, 23.2, .34], [18.3, 20.6, .3]],
-  pool: [16.3, 23.2, 2.5], roost: [14.6, 19.4, 2.4]};
+  spine: [[0, -1.5, 2.5], [0, 6, 2.3], [.5, 11, 2.1], [2.9, 15.3, 2.6], [7.2, 18.2, 2.2], [11.2, 20.2, 3.6], [15.4, 23.2, 7.2], [18.4, 25.6, 7.4]],
+  crystals: [[1.86, 7.6, .42, 0], [-1.5, 11.6, .46, 1], [6.1, 20, .4, 2], [9.0, 22.4, .5, 1], [10.7, 28.2, .8, 1, .5, -.2], [21.9, 30.9, 1.5, 1, -.55, -.35], [24.6, 27.2, 1.15, 0, -.5, -.1], [24.4, 20.6, .6, 2], [16.9, 31.9, .85, 0, .1, -.4], [25.3, 25.7, .5, 0]],
+  mushrooms: [[-1.95, 6.63], [1.9, 10.6], [.1, 14.4], [4.5, 18.6], [8.1, 20.4], [9.3, 25.2], [12.2, 28.6], [24.9, 23.6], [22.4, 19.2]],
+  mites: [[-1.62, 8.9, .7], [3.1, 11.9, .55], [9.2, 23.3, 1.1], [8.9, 26.3, .8], [23.9, 24.6, 1.5], [22.9, 28.7, 1.1], [18.9, 32, 1.3], [24.9, 21.9, .8]],
+  columns: [[8.2, 24.2, .36], [23.7, 22.7, .46], [19.9, 31.2, .4]],
+  tites: [[12.7, 24.6, .5, 3.4], [15.2, 28.4, .55, 3.9], [21.9, 27.6, .5, 3.1], [16.9, 29.8, .3, 1.7], [24, 26.2, .34, 2.2], [11.4, 26.6, .26, 1.5]],
+  pool: [17.6, 25.7, 5.1, 3.9, .12], isle: [18.7, 25.5, 1.55], light: [18.9, 25.9, 1.25], stones: [[15.5, 20.6], [18.4, 25.1]],
+  steps: {from: [13.6, 31], to: [16.1, 27.5], high: 2.3}, crack: [9.1, 27.6, 2.3], wall: {from: [1.5, 17.9], to: [6.3, 20.6], up: [.55, 2.5]}, roost: [13.4, 20.6, 2.4]};
 
 /* Still water. `plunge` and `pond` are carved bowls; the swamp is a basin whose hollows fill. */
 export const POOLS = [
@@ -114,6 +120,7 @@ export const CROSSINGS = [
   {kind: 'planks', a: [-17.5, 70.5], b: [-17, 77]},
   {kind: 'planks', a: [-17, 77], b: [-22, 82.5]},
   {kind: 'planks', a: [-22, 82.5], b: [-28.5, 84]},
+  {kind: 'stones', cave: true, a: [CAVE.x + CAVE.stones[0][0], CAVE.z - CAVE.stones[0][1]], b: [CAVE.x + CAVE.stones[1][0], CAVE.z - CAVE.stones[1][1]]},   // to the island in the cave's lake
 ];
 
 const pin = (x, y) => ({pu: x / 1024, pv: y / 768});
@@ -176,7 +183,12 @@ export const SOLIDS = [[0, -8, 3.05], [-33.4, 11.2, .95], [37.5, -18.6, 2.3], [2
 if (christmasTime()) SOLIDS.push([CHRISTMAS_TREE.x, CHRISTMAS_TREE.z, CHRISTMAS_TREE.r]);   // the Tannenbaum beside the den stands only at Christmas time
 /* The cave's crystals, stalagmites, columns and lake are in the way too. */
 SOLIDS.push([CAVE.x - 2.95, CAVE.z - CAVE.open + .25, .75], [CAVE.x + 2.95, CAVE.z - CAVE.open + .25, .75]);   // the feet of the rock arch at its mouth
-SOLIDS.push(...CAVE.crystals.map(([u, v, r]) => [CAVE.x + u, CAVE.z - v, r * .8]), ...CAVE.mites.map(([u, v]) => [CAVE.x + u, CAVE.z - v, .3]), ...CAVE.columns.map(([u, v, r]) => [CAVE.x + u, CAVE.z - v, r + .15]), [CAVE.x + CAVE.pool[0], CAVE.z - CAVE.pool[1], CAVE.pool[2] * .9]);
+SOLIDS.push(...CAVE.crystals.map(([u, v, r]) => [CAVE.x + u, CAVE.z - v, r * .8]), ...CAVE.mites.map(([u, v, h]) => [CAVE.x + u, CAVE.z - v, .22 + h * .16]), ...CAVE.columns.map(([u, v, r]) => [CAVE.x + u, CAVE.z - v, r + .2]));
+{ // its lake: round stones of water, but for the island and the way to it; and the terraces behind
+  const [pu, pv, ru, rv] = CAVE.pool, [iu, iv, ir] = CAVE.isle, [[au, av], [bu, bv]] = CAVE.stones, du = bu - au, dv = bv - av;
+  for (let u = pu - ru; u <= pu + ru; u += .8) for (let v = pv - rv; v <= pv + rv; v += .8) { const q = ((u - pu) / ru) ** 2 + ((v - pv) / rv) ** 2, t = Math.max(0, Math.min(1, ((u - au) * du + (v - av) * dv) / (du * du + dv * dv))); if (q < .92 && Math.hypot(u - iu, v - iv) > ir + .55 && Math.hypot(u - au - du * t, v - av - dv * t) > 1.25) SOLIDS.push([CAVE.x + u, CAVE.z - v, .6]); }
+  const {from: [su, sv], to: [tu, tv]} = CAVE.steps; for (let k = 0; k < 5; k++) SOLIDS.push([CAVE.x + su + (tu - su) * k / 5, CAVE.z - sv - (tv - sv) * k / 5, 1.5]);
+}
 
 /* What Biber felled for his dam: gnawed stumps [x, z, radius] and trunks lying beside some of them
    [x, z, radius, yaw, length] (colliders; built with the pond site). Each trunk lies against its own stump and

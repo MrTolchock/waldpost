@@ -353,3 +353,21 @@ Owner's picks from the forest proposal, part 15 (all five): «build this, it loo
 ## Simple calculation instead of the code — 24 December 2026, Entwicklung 12.0.14
 
 Owner: the four-digit code goes, the small calculation comes back. The keypad window keeps its look; dots, «Code vergessen?», «Neuer Code» and the App row «Code für Eltern» are gone. One answer counts for one minute, as the owner chose on 23 December.
+
+## The cave and the friends' homes — 24 December 2026
+
+Owner's picks from the forest proposal, part 17 in its second round (all six) and part 18 (all seven). Rätsel screens and every puzzle fingerprint are unchanged; no new pictures.
+
+- **Natural colours, one believable light.** The first cave was «too colourful and thus unrealistic». Now daylight falls through the roof of the great hall and everything else only gives it back. The crystals, the water and the moss no longer shine by themselves; the paintings stand still. The lamp Fuchs carries is a plain iron lantern with a candle, not a Räbeliechtli.
+- **Cave**: great hall with columns and stalactites, a lake with stepping stones and an olm, glow-worms, moss that wakes under his feet, old paintings beside which he can leave a paw print, and a chamber lined with amethyst behind a crack in the wall.
+- **Homes** («state of the art beautiful, but keep it realistic and dont overdo it»): the dam and Biber's lodge of weathered sticks and mud, Dachs' sett of dug earth, roots and hay, the Eule's tree of old bark, each outside and inside. Before, they were smooth shapes in plain colours. Everything stays where it was, and so do the ways in.
+- **Drawing time on a test computer**: 7 to 52 % more in the cave; 3 % less to 6 % more in front of the dam, the lodge and the sett; the rooms up to twice today's, still less than the forest outside. Not measured on the iPad.
+
+## Little secrets — 24 December 2026
+
+Owner's picks from the proposal, part 19: all eight (dandelion clock, pile of leaves, bark boat, flat stone, puddles after rain, snowball, skipping stones, spider's web). No Rätsel screen, picture or fingerprint changes.
+
+- **Nothing points to them.** No sign, counter or reward: they answer when a child looks closely and taps. What was used up is back when Fuchs returns.
+- **Made of the forest's own things** in its own light; what moves gets a soft shade instead of a shadow of the sun.
+- **The bark boat floats** («animation of swimming boat is not good yet»): the brook's picture ran twice as fast as the boat. Now the current carries it, it turns, rocks and knocks against stones, sends out ripples and is reflected in the water.
+- **Drawing time on a test computer**: 1 to 6 % more beside one of them, measured before the boat was reworked. Not measured on the iPad.
