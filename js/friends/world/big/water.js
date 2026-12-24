@@ -91,9 +91,7 @@ export function waterMaterial(look, fog) {
       vec3 S=(uSun*spark+uSun*crest*.22)*mix(vec3(1.),uDay,.5);
       float shore=mix(smoothstep(-.02,.05,depth),1.,flow)*vA.z,A=thick*(1.-F)+F;
       vec3 K=B*thick*(1.-F)+M*F+bed*(1.-thick)*(1.-F)+S;
-      gl_FragColor=vec4(fogColor,1.);
-      #include <tonemapping_fragment>
-      #include <colorspace_fragment>
+      gl_FragColor=linearToOutputTexel(vec4(fogColor,1.));   // like three.js' own fog: no tone mapping, or water shows pale in the haze
       float haze=smoothstep(fogNear,fogFar,vFog);
       gl_FragColor=vec4(mix(K,gl_FragColor.rgb,haze)*shore,mix(A,1.,haze)*shore);
     }`,
