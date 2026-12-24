@@ -20,6 +20,8 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
    assert.equal(await active().getByRole('button',{name:'Spiel erklären',exact:true}).count(),0,'child puzzle has no read-aloud');assert.equal(await active().locator('.review-reject').count(),0,'review controls are absent from child play');
    for(let n=0;n<5;n++){
      const q=await page.evaluate(id=>FK.puzzleRounds.current(FK.puzzleRounds.start(id)),id);
+     // The Dachs reads one word wrong (version 13): she taps that word first, then the right one.
+     if(q.kind==='correct'){await active().locator('.puzzle-word[data-word="'+q.wrong+'"]').click();await active().locator('[data-answer="'+q.answer+'"]').waitFor();}
      // Muster fortsetzen builds its harder patterns block by block since 10.2.2 (the answer is the row of blocks).
      for(const part of Array.isArray(q.answer)?q.answer:[q.answer])await active().locator('[data-answer]').evaluateAll((nodes,answer)=>{const b=nodes.find(n=>n.dataset.answer===String(answer));if(!b)throw Error('Answer missing');b.click();},part);
     // child play shows progress as five leaves, not a task number

@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const FK=window.FK,h=FK.h,R=FK.puzzleRounds;
-  let root,backButton,body,session,game,host,origin,question,locked=false,timer=0,alive=false,status,scene,answerArea;
+  let root,backButton,body,session,game,host,origin,question,locked=false,timer=0,alive=false,status,scene,answerArea,playing=null;
   const aliases={house:'vocab-house',table:'vocab-table',shoe:'vocab-shoe',leg:'vocab-leg',stone:'vocab-stone',cloth:'vocab-cloth',tower:'vocab-tower',worm:'vocab-worm',pot:'vocab-pot',head:'vocab-head',hand:'vocab-hand',sand:'vocab-sand',scarf:'vocab-scarf',rope:'vocab-rope',arrow:'vocab-arrow',cup:'vocab-cup',till:'vocab-till',bench:'vocab-bench',wardrobe:'vocab-wardrobe',seeds:'vocab-seed',hare:'hare-sit',mouse:'mouse-sit',bird:'bird-sit',fish:'fish-swim',tin:'tin',nut:'forest-nut',feathers:'forest-feather'};
   const labels={...Object.fromEntries(Object.entries(R.wordArt).map(([word,pic])=>[pic,word])),...Object.fromEntries(R.words.map(([word,pic])=>[pic,word.replaceAll('-','')])),
     'mouse-sit':'Maus sitzt','mouse-run':'Maus rennt','mouse-sleep':'Maus schläft','bird-fly':'Vogel fliegt','bird-sit':'Vogel sitzt','fish-swim':'Fisch schwimmt','hare-run':'Hase rennt','hare-sit':'Hase sitzt','fox-sleep':'Fuchs schläft','fox-run':'Fuchs rennt','cat-sleep':'Katze schläft','cat-sit':'Katze sitzt','dog-run':'Hund rennt','dog-sleep':'Hund schläft','duck-swim':'Ente schwimmt','duck-fly':'Ente fliegt','forest-stone':'Stein','forest-apple':'Apfel','forest-feather':'Feder','forest-flower':'Blume','forest-nut':'Eichel','forest-leaf':'Blatt','forest-berry':'Beere'};
@@ -11,6 +11,8 @@
   Object.assign(labels,{'empty-basket':'Leerer Korb','habitat-pond':'Teich','squirrel-nut':'Eichhörnchen mit Eichel',firefly:'Glühwürmchen','watering-can':'Giesskanne'});
   // Pictures of the Rätsel added on 21 Dec 2026 (Muster weiterbauen, Verstecke wiederfinden).
   Object.assign(labels,{'pine-cone':'Tannenzapfen',bowl:'Schüssel',bucket:'Eimer','moss-cushion':'Moos','forest-branch':'Ast','fallen-log':'Stamm'});
+  // Pictures above the sentences that the Dachs misreads (version 13).
+  Object.assign(labels,{blackbird:'Vogel','bee-on-flower':'Biene auf einer Blume','caterpillar-eat-leaf':'Raupe frisst ein Blatt','beaver-gnaw':'Biber nagt an einem Ast','milk-jug':'Milchkrug'});
   // German names for every picture a Rätsel shows; screen readers announce them and the picture library lists them (23 Nov review).
   Object.assign(labels,{frog:'Frosch',sheep:'Schaf',cat:'Katze',pig:'Schwein',spider:'Spinne',bear:'Bär',ladybird:'Marienkäfer',tortoise:'Schildkröte',badger:'Dachs',tomato:'Tomate',fork:'Gabel',banana:'Banane',bell:'Glocke',carrot:'Karotte',camera:'Kamera',cloud:'Wolke',cake:'Kuchen',rain:'Regen',needle:'Nadel',spade:'Schaufel',rabbit:'Kaninchen',squirrel:'Eichhörnchen',egg:'Ei',apple:'Apfel',flower:'Blume',moon:'Mond',leaf:'Blatt',cheese:'Käse',seedling:'Keimling',chick:'Küken',snowman:'Schneemann',water:'Wasser',honey:'Honig',cocoon:'Schmetterlingspuppe',bucket:'Eimer',sunset:'Sonnenuntergang',sunflower:'Sonnenblume',fir:'Tanne',strawberry:'Erdbeere',pear:'Birne','beaver-lodge':'Biberburg','ant-hill':'Ameisenhaufen','badger-sett':'Dachsbau','fox-den-entrance':'Fuchsbau','hollow-tree':'Höhlenbaum','red-clover':'Rotklee','dandelion-flower':'Löwenzahn','rowan-sprig':'Vogelbeeren',icicle:'Eiszapfen','butterfly-eggs':'Schmetterlingseier',snowflake:'Schneeflocke',snowdrop:'Schneeglöckchen',chocolate:'Schokolade','steam-train':'Lokomotive',watermelon:'Wassermelone','fire-engine':'Feuerwehrauto','rainbow-arch':'Regenbogen',daisy:'Gänseblümchen',cherry:'Kirsche',lemon:'Zitrone'});
   const pictureName=id=>id.startsWith('scene:')?id.slice(6).split('+').map(pictureName).join(' und '):id.startsWith('puzzle-flower-')?(['rosa','lila'].includes(id.slice(14))?id.slice(14):id.slice(14)+'e')+' Blume':labels[id]||labels[aliases[id]]||id;
@@ -20,7 +22,7 @@
     if(!FK.visual.has(value)&&FK.visual.supports(value))return h('span',{class:'puzzle-picture',text:value,role:label?'img':null,'aria-label':label||null});
     return h('span',{class:'puzzle-picture'},FK.visual.art(value,'',label));
   }
-  function button(label,fn,cls='',children=null) {return h('button',{type:'button',class:'puzzle-button '+cls,'aria-label':label,onclick:event=>{FK.sound.tick();FK.playLog?.button(label,event.currentTarget);fn();}},children===null?label:children);}
+  function button(label,fn,cls='',children=null) {return h('button',{type:'button',class:'puzzle-button '+cls,'aria-label':label,onclick:event=>{const node=event.currentTarget;FK.sound.tick();FK.playLog?.button(label,node);if(playing&&!locked&&playing.node!==node)still();fn();}},children===null?label:children);}
   function shape(id,rotation=0,outline=false,fitted=false) {
     const paths={circle:'<circle cx="50" cy="50" r="34"/>',square:'<rect x="16" y="16" width="68" height="68" rx="2"/>',rectangle:'<rect x="26" y="9" width="48" height="82" rx="2"/>',triangle:'<path d="M50 10 90 85H10Z"/>'};
     const pieces={circle:'<circle cx="50" cy="50" r="48"/>',square:'<rect x="2" y="2" width="96" height="96" rx="2"/>',rectangle:'<rect x="2" y="2" width="96" height="96" rx="2"/>',triangle:'<path d="M50 2 98 98H2Z"/>'};
@@ -35,32 +37,45 @@
   function announcement(text) {status.textContent=text;}
   function persist() {if(!session.review&&!session.gallery)R.save(session);}
   function work() {return session.work;}
-  function fail(node,text='Schau noch einmal. Du kannst es ändern.',selected) {
-    if(locked)return;
-    node?.classList.add('is-retry');announcement(text);FK.sound.undo();
-    if(!session.review)FK.playLog?.answer(selected===undefined?{control:node?.getAttribute('aria-label'),answer:node?.dataset.answer,shape:node?.dataset.shape,rotation:node?.dataset.rotation,cell:node?.dataset.cell,part:node?.dataset.part,work:session.work}:selected,false,text);
+  /* Version 13: the answer plays out in the picture before the common feedback (js/screens/puzzle-scenes.js). It counts and
+     is saved at the tap. A wrong one ends at once when the child taps something else. */
+  function still() {playing?.stop();playing?.node?.classList.remove('is-chosen');playing=null;}
+  function happens(node,value,right,then,{stays=right,name}={}) {
+    still();FK.puzzleTouch?.answered(right);const act=FK.puzzleScenes?.play({question,value,right,node,scene,paper:body,stays,name});if(!act){then(false);return;}
+    playing=act;act.holds=!!name;if(node?.matches('.puzzle-answer,.puzzle-berry-plate'))node.classList.add('is-chosen');
+    act.done.then(()=>{if(playing!==act||!alive)return;playing=null;node?.classList.remove('is-chosen');then(true);});
   }
-  function solved(node,value=question.answer) {
+  // others: further places that are wrong too; they get the ring together with the first one.
+  function fail(node,text='Schau noch einmal. Du kannst es ändern.',selected,others=[]) {
+    if(locked||playing&&playing.node===node)return;
+    if(!session.review)FK.playLog?.answer(selected===undefined?{control:node?.getAttribute('aria-label'),answer:node?.dataset.answer,shape:node?.dataset.shape,rotation:node?.dataset.rotation,cell:node?.dataset.cell,part:node?.dataset.part,work:session.work}:selected,false,text);
+    happens(node,selected,false,played=>{[node,...others].forEach(n=>n?.classList.add('is-retry'));announcement(text);if(!played)FK.sound.undo();});
+  }
+  // parts: the pieces of the answer that turn green with it.
+  function solved(node,value=question.answer,parts=[]) {
     if(locked)return;
-    if(session.review&&!FK.puzzleReview.sessionDecision(session,'approved')){FK.puzzleReview.saveFailure(()=>solved(node,value));return;}
+    if(session.review&&!FK.puzzleReview.sessionDecision(session,'approved')){FK.puzzleReview.saveFailure(()=>solved(node,value,parts));return;}
     locked=true;session.solved=true;persist();
     root.querySelector('.review-reject')?.setAttribute('disabled','');
     body.querySelectorAll('.is-retry').forEach(el=>el.classList.remove('is-retry'));
-    (node||scene).classList.add('is-correct');
     body.querySelectorAll('button:not(.puzzle-listen):not(.btn-back)').forEach(b=>b.disabled=true);
-    FK.sound.right();announcement('Das passt!');
-    FK.waldbuch?.celebrate(node||scene);
     if(!session.review)FK.playLog?.answer(value===undefined?{work:session.work}:value,true);
-    later(advance);
+    happens(node,value,true,()=>{
+      [node||scene,...parts].forEach(n=>n.classList.add('is-correct'));
+      FK.sound.right();announcement('Das passt!');
+      FK.waldbuch?.celebrate(node||scene);
+      later(advance);
+    });
   }
   function choose(value,node) {
     if(locked)return;
     if(value===question.answer)solved(node,value);else fail(node,undefined,value);
   }
   // A solved row or pattern shows itself complete: the right picture takes the place of its «?» (release review B-6).
-  function fillsGap(node,value,gap) {
-    node.addEventListener('click',()=>{if(!locked||value!==question.answer||!gap?.isConnected)return;
-      gap.classList.remove('gap');gap.classList.add('puzzle-filled-gap','is-correct');gap.setAttribute('aria-label',pictureName(value));gap.replaceChildren(picture(value));});
+  function fillsGap(node,value,gap,look=null) {
+    node.addEventListener('click',()=>{if(!locked||value!==question.answer||!gap?.isConnected)return;gap.setAttribute('aria-label',look||pictureName(value));
+      if(playing)return;   // the picture or the word itself goes into the gap
+      gap.classList.remove('gap');gap.classList.add('puzzle-filled-gap','is-correct');if(look)gap.lastChild.textContent=look;else gap.replaceChildren(picture(value));});
     return node;
   }
   function option(value,visual,label) {
@@ -173,7 +188,7 @@
     function check(){
       if(locked)return;const wrong=counts.map((n,i)=>n===goal[i]?-1:i).filter(i=>i>=0);
       if(!wrong.length){solved(places,counts.slice());return;}
-      fail(places.children[wrong[0]],q.goal?'Lies noch einmal.':undefined,{plates:counts.slice()});wrong.slice(1).forEach(i=>places.children[i].classList.add('is-retry'));
+      fail(places.children[wrong[0]],q.goal?'Lies noch einmal.':undefined,{plates:counts.slice()},wrong.slice(1).map(i=>places.children[i]));
     }
     if(q.goal){scene.classList.add('puzzle-reading');scene.append(h('p',{class:'puzzle-read-text',text:FK.text.word(q.text)}));}
     answerArea.append(button('Prüfen',check,'puzzle-memory-button',FK.icons.element('check')));
@@ -221,7 +236,7 @@
       const label=blocked?'Felsen':current?'Hier ist das Reh':goal?'Wald':acorn?'Eichel':'Freies Feld';
       const cell=h('span',{class:'puzzle-route-cell'+(current?' post':'')+(goal?' goal':'')+(blocked?' hedge':''),role:'img','aria-label':label},blocked?picture('forest-stone'):current?FK.friendsLibrary.portrait('deer'):goal?h('span',{class:'puzzle-woods'},picture('forest-fir'),picture('oak-tree'),picture('forest-fir')):acorn?picture('forest-nut'):view.trail.includes(i)?'·':'');
       cell.dataset.cell=i;board.append(cell);
-    }}
+    }FK.puzzleTouch?.tracks(board);}
     function drawPlan(active=-1){strip.replaceChildren(...Array.from({length:SLOTS},(_,i)=>{
       if(!plan[i])return h('span',{class:'puzzle-plan-slot','aria-hidden':'true'});
       const card=button('Pfeil '+(i+1)+' '+names[plan[i]]+' wegnehmen',()=>{if(locked||walking)return;plan.splice(i,1);edit();},'puzzle-plan-card'+(i===active?' active':''),icon(plan[i]));
@@ -321,8 +336,8 @@
     function update(check){body.querySelectorAll('.is-retry').forEach(n=>n.classList.remove('is-retry'));work().built=built.slice();persist();redraw();
       if(!check||built.includes(null))return;
       const wrong=built.map((v,k)=>v===q.answer[k]?-1:k).filter(k=>k>=0),cells=line.querySelectorAll('.built');
-      if(!wrong.length){cells.forEach(n=>n.classList.add('is-correct'));solved(line,built.slice());return;}
-      fail(cells[wrong[0]],undefined,built.slice());wrong.slice(1).forEach(k=>cells[k].classList.add('is-retry'));
+      if(!wrong.length){solved(line,built.slice(),[...cells]);return;}
+      fail(cells[wrong[0]],undefined,built.slice(),wrong.slice(1).map(k=>cells[k]));
     }
     scene.append(line);
     q.choices.forEach(v=>{const node=button('Bauen: '+pictureName(v),()=>{if(locked)return;const k=built.indexOf(null);if(k<0)return;built[k]=v;FK.playLog?.place?.('dam',{field:k,value:v});update(true);},'puzzle-answer',picture(v));node.dataset.answer=v;answerArea.append(node);});
@@ -441,6 +456,81 @@
     scene.append(picture(q.picture,'Bild: '+pictureName(q.picture)),slots);answerArea.append(chips);redraw();
   }
   function renderColours(q) {scene.append(h('p',{class:'puzzle-read-text',text:FK.text.word(q.text)}));q.choices.forEach(([name])=>option(name,picture('puzzle-flower-'+name),(['rosa','lila'].includes(name)?name:name+'e')+' Blume'));}
+  /* «Now she asks» (version 13, owner's pick of 23 Dec 2026): a friend does the task, sometimes he errs, and the child checks
+     him. What he says stands beside his portrait; answer buttons keep their row from the start, so nothing moves. */
+  function says(text) {const line=body.querySelector('.puzzle-context>span:not(.forest-portrait)');line.classList.add('puzzle-says');line.textContent=FK.text.word(text);}
+  function ask(text) {body.querySelector('.puzzle-prompt').textContent=text;}
+  // The Igel's numbers, a list for each ladybird in the order in which he counts. His slip never hits the first one.
+  function igelCounts(n,{slip,at}) {
+    const odd=slip==='none'?-1:1+Math.floor(at*(n-1));let k=0;
+    const tags=Array.from({length:n},(_,i)=>i!==odd?[++k]:slip==='skip'?[]:slip==='twice'?[++k,++k]:[k+=2]);
+    return {tags,odd,said:k};
+  }
+  function renderJudge(q) {
+    const bugs=new Set((Array.isArray(work().bugs)?work().bugs:q.preset).filter(i=>Number.isInteger(i)&&i>=0&&i<q.places));
+    let step=bugs.size>=q.min&&['ask','find'].includes(work().step)?work().step:'set',count,go;
+    const places=h('div',{class:'puzzle-places'});scene.append(places);answerArea.classList.add('puzzle-check-row');
+    const bug=()=>picture(q.bugs[0]),list=()=>[...bugs].sort((a,b)=>a-b);
+    function put(i,node){
+      if(locked)return;const on=!bugs.has(i);if(on)bugs.add(i);else bugs.delete(i);work().bugs=list();persist();FK.playLog?.place?.('ladybird',{place:i,count:bugs.size});
+      node.classList.toggle('is-free',!on);node.replaceChildren(on?bug():'');node.setAttribute('aria-label',on?'Marienkäfer wegnehmen':'Marienkäfer setzen');go.disabled=bugs.size<q.min;
+    }
+    // He has counted: his numbers stay on the ladybirds, and the empty places step back.
+    function counted(){
+      const order=list();count=igelCounts(order.length,q);
+      places.replaceChildren(...Array.from({length:q.places},(_,i)=>{
+        const k=order.indexOf(i);if(k<0)return h('span',{class:'is-away','aria-hidden':'true'});
+        const tags=count.tags[k].map(n=>h('b',{class:'puzzle-tag',text:n})),label='Marienkäfer '+(k+1)+(tags.length?', Zahl '+count.tags[k].join(' und '):', ohne Zahl');
+        if(step!=='find')return h('span',{class:'has-bug',role:'img','aria-label':label},bug(),...tags);
+        const node=button(label,()=>point(k,node),'has-bug',[bug(),...tags]);node.dataset.cell=k;return node;
+      }));
+    }
+    function verdict(){
+      ask('Hat der Igel richtig gezählt?');says('Es sind '+count.said+'.');
+      const card=(value,icon,text)=>{let node;node=button(text,()=>judge(value,node),'puzzle-answer puzzle-verdict',[FK.icons.element(icon),h('b',{text:FK.text.word(text)})]);node.dataset.answer=value;return node;};
+      answerArea.replaceChildren(card('yes','check','Stimmt'),card('no','close','Stimmt nicht'));
+    }
+    function judge(value,node){
+      if(locked)return;
+      if(value!==q.answer){fail(node,'Der Igel zählt noch einmal. Schau genau zu.',value);return;}
+      if(value==='yes'){solved(node,value);return;}
+      still();FK.playLog?.place?.('igel',{said:count.said,ladybirds:bugs.size});step=work().step='find';persist();find();
+    }
+    function find(){
+      ask('Welchen Käfer hat er falsch gezählt?');says('Oh! Zeig es mir.');counted();
+      answerArea.querySelectorAll('button').forEach(b=>{b.disabled=true;b.classList.remove('is-retry');b.classList.toggle('is-chosen',b.dataset.answer==='no');});
+    }
+    function point(k,node){if(locked)return;if(k===count.odd)solved(node,k);else fail(node,'Diesen hat er richtig gezählt.',k);}
+    if(step!=='set'){counted();verdict();if(step==='find')find();return;}
+    says('Ich zähle sie dann!');
+    for(let i=0;i<q.places;i++){let node;node=button(bugs.has(i)?'Marienkäfer wegnehmen':'Marienkäfer setzen',()=>put(i,node),bugs.has(i)?'':'is-free',bugs.has(i)?bug():'');node.dataset.cell=i;places.append(node);}
+    go=button('Igel, zähl!',()=>{
+      if(locked||bugs.size<q.min)return;step=work().step='ask';persist();counted();
+      ask('Schau genau zu.');says('Eins, zwei …');answerArea.replaceChildren();happens(null,'count',true,verdict,{stays:false,name:'walk'});
+    },'puzzle-plan-go puzzle-friend-go',[FK.friendsLibrary.portrait('hedgehog'),h('span',{text:FK.text.word('Zähl!')})]);
+    go.disabled=bugs.size<q.min;answerArea.append(go);
+  }
+  // The Dachs reads a sentence and gets one word wrong. She taps that word and then gives him the right one.
+  function renderCorrect(q) {
+    const words=q.text.replace(/\.$/,'').split(' '),line=h('p',{class:'puzzle-read-text puzzle-words'});answerArea.classList.add('puzzle-check-row','is-words');
+    scene.append(h('span',{class:'puzzle-true'},q.pictures.map(id=>picture(id,pictureName(id)))),line);
+    const write=word=>line.replaceChildren(...words.map((w,i)=>i<words.length-1?word(w):h('span',{class:'puzzle-word-end'},word(w),'.')));
+    function choices(){
+      ask('Welches Wort passt?');says(q.wrong[0].toUpperCase()+q.wrong.slice(1)+'? Oh nein!');
+      // The gap has room for the longest card, so the sentence stays as it is when a word goes in.
+      const gap=h('span',{class:'puzzle-word gap',role:'img','aria-label':'Lücke'},q.choices.map(v=>h('i',{'aria-hidden':'true',text:FK.text.word(v)})),h('b',{text:'?'}));
+      write(w=>w===q.wrong?gap:h('span',{class:'puzzle-word',text:FK.text.word(w)}));
+      q.choices.forEach(v=>fillsGap(option(v,FK.text.word(v),v),v,gap,FK.text.word(v)));
+    }
+    if(work().step==='choose'){choices();return;}
+    says('Ich lese dir vor.');
+    write(w=>{let node;node=button(w,()=>{
+      if(locked)return;
+      if(w!==q.wrong){says('«'+w+'» stimmt.');fail(node,'«'+w+'» stimmt.',w);return;}
+      FK.playLog?.place?.('word',{word:w});work().step='choose';persist();line.querySelectorAll('.is-retry').forEach(n=>n.classList.remove('is-retry'));
+      locked=true;happens(node,w,true,()=>{locked=false;choices();},{stays:false,name:'mistake'});
+    },'puzzle-word',FK.text.word(w));node.dataset.word=w;return node;});
+  }
   function renderShapeMatch(q) {
     const sample=shape(q.form,q.rotation);
     sample.classList.add('puzzle-form-sample');
@@ -453,16 +543,16 @@
     scene.append(h('p',{class:'puzzle-read-text',text:FK.text.syllable(q.text)}));q.choices.forEach(v=>option(v,h('span',{class:'puzzle-syllable-leaf'},picture('forest-leaf'),h('b',{text:FK.text.syllable(v)})),v));
   }
   function draw() {
-    clearTimeout(timer);locked=false;
+    clearTimeout(timer);still();locked=false;
     if(!session.review&&!session.gallery&&!FK.friendsLibrary.canPlay(game)){FK.go('friends');return;}
     if(!session.review&&!FK.puzzleReview.ready(game)){blocked();return;}
-    if(session.round===session.questions.length){finish();return;}question=R.current(session);
+    if(session.round===session.questions.length){finish();return;}question=R.current(session);FK.puzzleScenes?.prepare(question);
     root.dataset.game=game;root.dataset.host=host;
     if(!session.review)FK.playLog?.show(question);
     body.replaceChildren(context(host,session.round,{total:session.questions.length,back:backButton,showTaskNumber:!!session.review,...(session.review?{taskNumber:FK.puzzleCatalogue.iterations(game).findIndex(it=>it.id===session.iterationIds[session.round])+1,taskTotal:FK.puzzleCatalogue.iterations(game).length}:{})}),progress(session.round,session.questions.length),h('h2',{class:'puzzle-prompt',text:question.prompt}));
     scene=h('div',{class:'puzzle-scene'});answerArea=h('div',{class:'puzzle-answers'});status=h('p',{class:'puzzle-status sr-only',role:'status','aria-live':'polite'});body.append(scene,answerArea,status);
-    const renderers={nuts:renderCount,count:renderCount,reading:renderReading,rhyme:renderReading,add:renderAdd,subtract:renderSubtract,pattern:renderPattern,fireflies:renderFireflies,picnic:renderPicnic,matrix:renderMatrix,syllable:renderSyllable,robot:renderRobot,order:renderOrder,treasure:renderTreasure,neighbours:renderNeighbours,compare:renderCompare,mirror:renderMirror,vowels:renderVowels,syllables:renderSyllables,colours:renderColours,'shape-match':renderShapeMatch,leaves:renderLeaves,hide:renderHide,bridge:renderBridge,dam:renderDam};
-    renderers[question.kind](question);body.scrollTop=0;
+    const renderers={nuts:renderCount,count:renderCount,reading:renderReading,rhyme:renderReading,add:renderAdd,subtract:renderSubtract,pattern:renderPattern,fireflies:renderFireflies,picnic:renderPicnic,matrix:renderMatrix,syllable:renderSyllable,robot:renderRobot,order:renderOrder,treasure:renderTreasure,neighbours:renderNeighbours,compare:renderCompare,mirror:renderMirror,vowels:renderVowels,syllables:renderSyllables,colours:renderColours,'shape-match':renderShapeMatch,leaves:renderLeaves,hide:renderHide,bridge:renderBridge,dam:renderDam,judge:renderJudge,correct:renderCorrect};
+    FK.puzzleTouch?.show(question,scene);renderers[question.kind](question);body.scrollTop=0;
     if(session.review)FK.puzzleReview.attachPreview(root,session,advance);
     // Restore a pending correct transition without accepting the same answer twice.
     if(session.solved){locked=true;scene.classList.add('is-correct');body.querySelectorAll('button:not(.puzzle-listen):not(.btn-back)').forEach(b=>b.disabled=true);later(advance);}
@@ -481,6 +571,7 @@
     }
     FK.playLog?.finish();
     R.complete(game);
+    FK.puzzleDreams?.keep(host,session.questions);
     FK.progress.finish('puzzle',game+':1',0);
     FK.friendsLibrary.complete(host,game);
     complete(host,()=>{
@@ -506,7 +597,9 @@
   FK.puzzleUI={pictureName,picture,shape,progress,context,completion:(...args)=>{cancelCompletion();cancelCompletion=completion(...args);return cancelCompletion;}};
   FK.screen('puzzle',{
     build(el){
-      root=el;backButton=FK.ui.topbar({stars:false,onBack:()=>FK.go(origin,session?.review?{reviewPuzzle:game}:{},{isBack:true})}).querySelector('.btn-back');body=h('div',{class:'puzzle-paper scroll'});root.append(body);FK.play.bindTouch(root);FK.on('puzzle-review-change',()=>{if(alive&&session&&!session.review&&!FK.puzzleReview.ready(game)){clearTimeout(timer);locked=true;blocked();}});
+      root=el;backButton=FK.ui.topbar({stars:false,onBack:()=>FK.go(origin,session?.review?{reviewPuzzle:game}:{},{isBack:true})}).querySelector('.btn-back');body=h('div',{class:'puzzle-paper scroll'});root.append(body);FK.play.bindTouch(root);
+      // A touch ends a wrong scene like the next tap does, but not one that the Aufgabe waits for.
+      FK.puzzleTouch?.bind(body,()=>{if(!alive||locked||playing?.holds)return false;still();return true;});FK.on('puzzle-review-change',()=>{if(alive&&session&&!session.review&&!FK.puzzleReview.ready(game)){clearTimeout(timer);locked=true;blocked();}});
     },
     enter(params){
       alive=true;root.scrollTop=0;game=params.game;const entry=FK.friendsLibrary.catalogue().find(g=>g.id===game);
@@ -520,6 +613,6 @@
       FK.playLog?.begin(session);draw();
       root.querySelector('.btn-back').setAttribute('aria-label',session.review?"Zur Rätsel-Prüfung":session.gallery?"Zur Rätsel-Galerie":origin==='forest-book'?'Zurück zu Waldspiele':'Zurück zum Wald');
     },
-    leave(){FK.playLog?.stop();alive=false;clearTimeout(timer);cancelCompletion();locked=true;}
+    leave(){FK.playLog?.stop();alive=false;clearTimeout(timer);still();cancelCompletion();locked=true;}
   });
 })();

@@ -37,6 +37,10 @@ The active game follows [letter sessions](LETTER-SESSIONS.md), [visual style](..
 | `js/friends/library.js` | Explicit active inventory and current-letter access permit |
 | `js/friends/puzzle-catalogue.js`, `puzzle-rounds.js` | Finite content, revisions, random distinct five-task selection and exact snapshots |
 | `js/screens/puzzle.js`, `trace.js` | Shared puzzle page and writing stroke engine |
+| `js/screens/puzzle-stage.js`, `css/puzzle-scenes.css` | The layer over the paper on which copies of the painted pictures move: actors, their gestures and ways, hidden and marked parts of the Aufgabe. `close()` takes everything back at once |
+| `js/screens/puzzle-scenes.js`, `puzzle-scenes-words.js` | [The answer happens](../design/PUZZLE-BLUEPRINT.md#the-answer-happens): one scene for each kind of Aufgabe (`FK.puzzleScenes.plays`); for words and sentences what each picture does when it wakes up, the 78 scenes of the Dachs and his 13 misread sentences |
+| `js/screens/puzzle-touch.js`, `js/friends/word-syllables.js` | [Everything can be touched](../design/PUZZLE-BLUEPRINT.md#everything-can-be-touched): what a touch beside the buttons leads to; the syllables of every word in the Rätsel (`tests/word-syllables.test.cjs`) |
+| `js/screens/puzzle-dreams.js` | [Fuchs dreams of it](LETTER-SESSIONS.md) at bedtime: remembers one Aufgabe of every letter of the round, one dream for each kind of Aufgabe, the night over the den |
 | `js/friends/puzzle-review.js`, `js/screens/puzzle-review.js` | Individual editorial decisions, previews, revision gate and backup |
 | `js/friends/players.js`, `js/core/player.js` | «Wer spielt?» and whose game this page is ([channels](CHANNELS.md#wer-spielt)) |
 | `js/core/adult.js`, `js/ui/code-gate.js` | The parents' code, its pause after five wrong ones and the open minute; the keypad |

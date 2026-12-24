@@ -7,7 +7,7 @@
   const FK=window.FK;
   const STEPS={
     compare:{'1.1':'Mengen bis 10 vergleichen','1.2':'Mengen bis 20 vergleichen'},
-    count:{'1.1':'Bis 10 zählen','1.2':'Bis 15 zählen'},
+    count:{'1.1':'Bis 10 zählen','1.2':'Bis 15 zählen, Fehler bis 20 finden'},
     add:{'1.1':'Plus bis 5','1.2':'Plus bis 10','1.3':'Plus bis 20 ohne Zehnerübergang','1.4':'Plus bis 20 mit Zehnerübergang'},
     subtract:{'1.2':'Minus bis 5','1.3':'Minus bis 10','1.4':'Minus bis 20 ohne Zehnerübergang','2.1':'Minus bis 20 mit Zehnerübergang'},
     neighbours:{'1.1':'Zahlennachbarn bis 10','1.2':'Zahlennachbarn bis 20','2.1':'Zahlennachbarn bis 100'},
@@ -22,7 +22,7 @@
     syllable:{'1.1':'Silben bei kurzen Wörtern klatschen','1.2':'Drei Silben klatschen','1.3':'Vier oder fünf Silben klatschen'},
     vowels:{'1.2':'Vokale in kurzen Wörtern','1.3':'Vokale in Wörtern bis 6 Buchstaben','1.4':'Vokale in langen Wörtern'},
     'read-puzzle':{'1.2':'Wörter aus zwei Silben lesen','1.3':'Wörter aus drei Silben lesen'},
-    'friends-badger':{'1.2':'Farbsätze lesen','1.3':'Kurze Sätze und Fragen lesen','1.4':'Längere Fragen lesen'},
+    'friends-badger':{'1.2':'Farbsätze lesen','1.3':'Kurze Sätze und Fragen lesen','1.4':'Längere Fragen lesen, falsche Wörter finden'},
     treasure:{M1:'Vier Dinge merken'},
     hide:{M1:'Drei Verstecke merken',M2:'Vier Verstecke merken',M3:'Fünf Verstecke merken'}
   };

@@ -19,7 +19,7 @@
   // [Lernpfad, rule shown to the reviewer, level of one Aufgabe]
   const RULES={
     compare:['zahlen','Mengen bis 10 vergleichen: 1.1; 11–20 Fische: 1.2',q=>Math.max(q.a,q.b)<=10?'1.1':'1.2'],
-    count:['zahlen','Bis 10 Marienkäfer: 1.1; 11–15: 1.2',q=>q.count<=10?'1.1':'1.2'],
+    count:['zahlen','Bis 10 Marienkäfer zählen oder dem Igel beim Zählen zuschauen: 1.1; mehr: 1.2',q=>(q.places||q.count)<=10?'1.1':'1.2'],
     add:['zahlen','Summe bis 5: 1.1; Summe 6–10: 1.2; bis 20 ohne Zehnerübergang: 1.3; mit Zehnerübergang: 1.4',q=>q.answer<=5?'1.1':q.answer<=10?'1.2':q.a%10+q.b<10?'1.3':'1.4'],
     subtract:['zahlen','Wegnehmen von bis zu 5 Fischen: 1.2; von 6–10 Fischen: 1.3; von 11–19 Fischen ohne Zehnerübergang: 1.4; mit Zehnerübergang: 2.1',q=>q.a<=5?'1.2':q.a<=10?'1.3':q.a-q.b>=10?'1.4':'2.1'],
     neighbours:['zahlen','Nachbarn bis 10: 1.1; bis 20: 1.2; bis 100: 2.1',q=>q.n+1<=10?'1.1':q.n+1<=20?'1.2':'2.1'],
@@ -36,7 +36,7 @@
     syllable:['laute','Ein oder zwei Silben: 1.1; drei: 1.2; vier oder fünf: 1.3',q=>q.answer<=2?'1.1':q.answer===3?'1.2':'1.3'],
     vowels:['laute','Wörter bis 4 Buchstaben: 1.2; 5–6: 1.3; länger: 1.4',q=>q.word.length<=4?'1.2':q.word.length<=6?'1.3':'1.4'],
     'read-puzzle':['lesen','Zwei Silben: 1.2; drei Silben: 1.3',q=>q.parts.length<=2?'1.2':'1.3'],
-    'friends-badger':['lesen','Farbsätze: 1.2; Sätze und Fragen bis 5 Wörter: 1.3; längere Fragen: 1.4',q=>q.kind==='colours'?'1.2':words(q.text)<=5?'1.3':'1.4'],
+    'friends-badger':['lesen','Farbsätze: 1.2; Sätze und Fragen bis 5 Wörter: 1.3; längere Fragen und Sätze mit einem falschen Wort: 1.4',q=>q.kind==='colours'?'1.2':q.kind!=='correct'&&words(q.text)<=5?'1.3':'1.4'],
     treasure:['merken','Vier Dinge merken: Merkstufe 1',q=>'M'+Math.max(1,q.objects.length-3)]
   };
   const step=id=>SCALE.find(s=>s.id===id)||MEMORY.find(s=>s.id===id)||null;

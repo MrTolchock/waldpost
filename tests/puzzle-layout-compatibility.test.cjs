@@ -198,7 +198,7 @@ test('the six reading Rätsel are one Rätsel of Dachs and keep every review who
  assert.ok(migration&&/third sign-off/.test(migration.reason),'the owner-approved merge is recorded');
  const games=FK.friendsLibrary.historic();assert.equal(games.length,16); // Mengen zählen retired in 9.4.47
  for(const id of R25.moved)assert.equal(games.some(g=>g.id===id),false,id+' is no longer a separate Rätsel');
- const reading=C.iterations('friends-badger');assert.equal(reading.length,78); // 223 in 9.4.43; one Aufgabe per answer subject since 9.4.44assert.equal(games.find(g=>g.id==='friends-badger').host,'badger');
+ const reading=R31.iterations(C,'friends-badger');assert.equal(reading.length,78); // 223 in 9.4.43; one Aufgabe per answer subject since 9.4.44assert.equal(games.find(g=>g.id==='friends-badger').host,'badger');
  let kept=0,reopened=0,moved=0;
  for(const game of games){
   assert.equal(C.acceptsRevision(game.id,null,release42.puzzles[game.id].revision),!(R25.puzzleChanged(game.id)||R26.puzzleChanged(game.id)||R27.puzzleChanged(game.id)||R28.puzzleChanged(game.id)||(R29.puzzleChanged(game.id)||R31.puzzleChanged(game.id))),game.id);
@@ -219,7 +219,7 @@ test('the 25 November content changes reopen exactly the changed Aufgaben; the p
  const migration=proof.migrations.find(m=>m.baselineCommit===R26.commit),{FK}=setup(),C=FK.puzzleCatalogue;
  assert.ok(migration&&/Owner request 2026-11-25/.test(migration.reason),'the owner-requested bridge is recorded');
  const games=FK.friendsLibrary.historic();assert.equal(games.length,16); // Mengen zählen retired in 9.4.47
- assert.equal(C.iterations('friends-badger').length,78);assert.equal(C.iterations('read-puzzle').length,28);
+ assert.equal(R31.iterations(C,'friends-badger').length,78);assert.equal(C.iterations('read-puzzle').length,28);
  for(const key of R26.retired)assert.equal(games.some(g=>C.iterations(g.id).some(it=>it.id===key)),false,key+' is retired');
  let kept=0,reopened=0;
  for(const game of games){
@@ -275,7 +275,7 @@ test('9.4.47: no repeated reading pictures keeps every unchanged 9.4.46 review; 
  }
  assert.equal(kept,488);assert.equal(reopened,139); /* 10.2.17: the 30 Reh steps are back */
  // A round of «Lesen und verstehen» never shows a picture twice.
- for(let seed=1;seed<=3000;seed++){const items=C.select('friends-badger',seed*7919+13),pics=items.flatMap(it=>it.question.choices.map(c=>Array.isArray(c)?'flower-'+c[0]:c));
+ for(let seed=1;seed<=3000;seed++){const items=C.select('friends-badger',seed*7919+13),pics=items.flatMap(it=>it.question.pictures||it.question.choices.map(c=>Array.isArray(c)?'flower-'+c[0]:c));
   assert.equal(items.length,5);assert.equal(new Set(items.map(it=>it.id)).size,5);assert.equal(new Set(pics).size,pics.length,'seed '+seed);}
 });
 

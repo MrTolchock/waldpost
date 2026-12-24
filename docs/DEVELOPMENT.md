@@ -26,6 +26,7 @@ node tests/review-seen-browser.cjs   # an answered review task is approved even 
 node tests/play-log-browser.cjs
 node tests/review-categories-browser.cjs   # Rätsel-Prüfung: categories, steps side by side, no Stufe numbers
 node tests/single-tap-browser.cjs          # one tap is one action, also when iOS delivers the click late
+node tests/answer-scenes-browser.cjs       # with real movement: answers play out right and wrong and leave nothing behind, she checks Igel and Dachs, touches never answer, Fuchs' dream at bedtime
 node tests/release-channel-browser.cjs   # children's version: released Rätsel only, no review, no GitHub traffic
 node tests/kindergarten-browser.cjs   # second child: name, own save and play log, only her Rätsel, the older child's save untouched
 node tests/puzzle-review-browser.cjs

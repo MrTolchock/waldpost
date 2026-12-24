@@ -147,9 +147,9 @@
     noiseBurst({when, dur: .037, vol: .046 * strength, f0: 1700, f1: 820, q: .65});
   }
 
-  function note(i, when) {
+  function note(i, when, strength) {
     const pitch = NOTES[Math.max(0, Math.min(NOTES.length - 1, i | 0))];
-    wood(pitch * .75, when);
+    wood(pitch * .75, when, strength);
   }
 
   function phrase(notes, spacing) {

@@ -94,7 +94,7 @@ const output=process.env.FARBTUPF_SHOTS||'/tmp/waldpost-friend-assignments';
     await page.screenshot({path:output+'/'+id+'-'+width+'.png'});
     const wrong=question.choices.map(choice=>Array.isArray(choice)?choice[0]:choice).find(choice=>choice!==question.answer);
     await active().locator('[data-answer="'+wrong+'"]').tap();
-    assert.equal(await active().locator('.is-retry').count(),1);
+    await active().locator('.is-retry').first().waitFor();assert.equal(await active().locator('.is-retry').count(),1); // the ring comes when the wrong answer has played out (version 13)
     assert.equal(await page.evaluate(({id,key})=>FK.puzzleReview.status(id,key).status,{id,key}),'pending');
     await active().locator('[data-answer="'+question.answer+'"]').tap();
     assert.equal(await page.evaluate(({id,key})=>FK.puzzleReview.status(id,key).status,{id,key}),'approved');

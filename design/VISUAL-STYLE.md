@@ -52,10 +52,14 @@ All fonts are bundled locally; no network font requests.
 | Utility outlines | Sepia `#75593c`, shared 2.2-unit rounded strokes |
 | Navigation / selection | Sage and moss; warm wood/ochre for card edges |
 | Success / retry | Shared soft green highlight without a check mark / warm brown retry, with accessible status |
+| Answer being tried, touched thing | Warm sand `#f6ead0` with the line `#bb9a54`: her own mark, never a judgement ([The answer happens](PUZZLE-BLUEPRINT.md#the-answer-happens), [Everything can be touched](PUZZLE-BLUEPRINT.md#everything-can-be-touched)) |
+| Fuchs' dream at bedtime | Night blue over the den, a warm glow behind each dream; the last card appears in the dark ([letter sessions](../docs/LETTER-SESSIONS.md)) |
 
 `css/waldbuch.css` supplies the shared paper/wood tokens; `css/puzzle-rounds.css` owns the current puzzle layout. Task colours remain exact when they are the subject (colour reading, shapes, matching); never recolour an answer merely to match decoration. Avoid mixing neon toy gradients, hard black sticker shadows and glossy icon tiles into this page system.
 
 Use one clear task area, generous cream space and a small portrait/context row. A puzzle has exactly five progress leaves; child and gallery rounds have no duplicate numeric round counter. Adult review retains its exact pool position. Keep control positions stable, icons inside the complete button hit area and touch targets at least 48 px. There is no rule speaker: nothing is read aloud since 9.4.40. Use visible focus and accessible names. All iPad puzzle tasks and answers fit without scrolling, with the back arrow directly left of the host portrait and no separate title bar. The task area expands to use the available page height, its contents stay centred and the answers sit below it with comfortable bottom padding. Adapt through wrapping and bounded scrolling on narrow phones, safe areas and browser zoom. Reduced motion keeps meaningful static progress and celebration.
+
+Movement on a Rätsel page belongs to an answer: copies of the painted pictures play out what the child has chosen, for about one and a half seconds, and then the page stands still again. Nothing moves to attract attention. Scenes hop, roll, swim and fly with the shared gestures of `js/screens/puzzle-stage.js`; do not add another animation style.
 
 Scale learning pictures uniformly, preserving each original illustration's proportions. Square atlas cells must remain square even inside shortened rows or paired-picture groups; reduce both dimensions together instead of stretching artwork to fill its container.
 

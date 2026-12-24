@@ -4820,7 +4820,7 @@
         },
         {
           "id": "bee-on-flower",
-          "label": "Biene auf einer Blüte",
+          "label": "Biene auf einer Blume",
           "sheet": "expansion-animal-behaviours",
           "index": 12,
           "column": 0,
@@ -4832,7 +4832,9 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": []
+          "usedBy": [
+            "friends-badger"
+          ]
         },
         {
           "id": "caterpillar-eat-leaf",
@@ -4848,7 +4850,9 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": []
+          "usedBy": [
+            "friends-badger"
+          ]
         },
         {
           "id": "beaver-carry-stick",
@@ -11030,7 +11034,9 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": []
+          "usedBy": [
+            "friends-badger"
+          ]
         },
         {
           "id": "wooden-chair",
@@ -12472,7 +12478,7 @@
         },
         {
           "id": "beaver-gnaw",
-          "label": "Biber nagt",
+          "label": "Biber nagt an einem Ast",
           "sheet": "expansion-woodland-actions",
           "index": 11,
           "column": 3,
@@ -12484,7 +12490,9 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": []
+          "usedBy": [
+            "friends-badger"
+          ]
         },
         {
           "id": "otter-swim",
@@ -12650,7 +12658,7 @@
       "subjects": [
         {
           "id": "blackbird",
-          "label": "Amsel",
+          "label": "Vogel",
           "sheet": "expansion-woodland-birds",
           "index": 0,
           "column": 0,
@@ -12662,7 +12670,9 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": []
+          "usedBy": [
+            "friends-badger"
+          ]
         },
         {
           "id": "chaffinch",
@@ -18648,7 +18658,9 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": []
+          "usedBy": [
+            "friends-badger"
+          ]
         }
       ],
       "manifest": "design/illustrations/review-nature.json",

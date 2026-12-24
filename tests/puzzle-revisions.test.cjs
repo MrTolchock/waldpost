@@ -78,7 +78,7 @@ test('registered but unused artwork does not reopen existing puzzles',()=>{
 });
 test('the actual shared text helper invalidates reading tasks without reopening numeric counting',()=>{
  const text=changed('js/core/util.js',s=>s.replace("mode() { return 'normal'; }","mode() { return 'gross'; }"));
- same(base,text,'count');different(base,text,'friends-bird');different(base,text,'read-puzzle');
+ same(base,text,'rocket');assert.equal(base.iterations['count/6-2'].presentation,text.iterations['count/6-2'].presentation);different(base,text,'friends-bird');different(base,text,'read-puzzle');
 });
 test('approvals from the former shared leaf cannot approve the redrawn gallery artwork',()=>{
  const {FK}=require('../tools/puzzle-catalogue.cjs').setup(),releases=JSON.parse(fs.readFileSync(path.join(__dirname,'../tools/puzzle-review-baselines.json'))).releases;

@@ -1607,7 +1607,7 @@
     },
     {
       "id": "beaver-gnaw",
-      "label": "Biber nagt",
+      "label": "Biber nagt an einem Ast",
       "sheet": "expansion-woodland-actions",
       "index": 11,
       "column": 3,
@@ -1619,7 +1619,9 @@
         "height": 320
       },
       "tokens": [],
-      "usedBy": []
+      "usedBy": [
+        "friends-badger"
+      ]
     },
     {
       "id": "beaver-lodge",
@@ -1684,7 +1686,7 @@
     },
     {
       "id": "bee-on-flower",
-      "label": "Biene auf einer Blüte",
+      "label": "Biene auf einer Blume",
       "sheet": "expansion-animal-behaviours",
       "index": 12,
       "column": 0,
@@ -1696,7 +1698,9 @@
         "height": 320
       },
       "tokens": [],
-      "usedBy": []
+      "usedBy": [
+        "friends-badger"
+      ]
     },
     {
       "id": "beech-leaf",
@@ -2008,7 +2012,7 @@
     },
     {
       "id": "blackbird",
-      "label": "Amsel",
+      "label": "Vogel",
       "sheet": "expansion-woodland-birds",
       "index": 0,
       "column": 0,
@@ -2020,7 +2024,9 @@
         "height": 320
       },
       "tokens": [],
-      "usedBy": []
+      "usedBy": [
+        "friends-badger"
+      ]
     },
     {
       "id": "blackbird-worm",
@@ -2744,7 +2750,9 @@
         "height": 320
       },
       "tokens": [],
-      "usedBy": []
+      "usedBy": [
+        "friends-badger"
+      ]
     },
     {
       "id": "cauliflower",
@@ -7026,7 +7034,9 @@
         "height": 320
       },
       "tokens": [],
-      "usedBy": []
+      "usedBy": [
+        "friends-badger"
+      ]
     },
     {
       "id": "mitten",
@@ -10561,7 +10571,9 @@
         "height": 320
       },
       "tokens": [],
-      "usedBy": []
+      "usedBy": [
+        "friends-badger"
+      ]
     },
     {
       "id": "squirrel-run",

@@ -4,7 +4,7 @@ import {mapPoint,mapPin,extraMapPlaces} from './map-layout.js';
 import {createTestPanel} from './test-panel.js';
 const FK=window.FK,h=FK.h,C=window.FriendsContent;
 let root,canvas,world,state,audio,overlay,hotspots,nav,statusBar,nearButton,letterStatus,caption,fader,doorScene,denEnvelope,framing=false,backdropTap=null,awaited=null;
-let area='den',panel=null,host=null,example=false,feedbackTimer=null,activeMs=0,lastTick=performance.now(),returnArea='den',finalSleep=false;
+let area='den',panel=null,host=null,example=false,feedbackTimer=null,activeMs=0,lastTick=performance.now(),returnArea='den',finalSleep=false,dream=null;
 let tests=null;   // «Orte & Wetter», in the development version only
 const actionPictures={outside:'door'};
 const noLetterYet='Heute ist noch kein Brief da. Du kannst draussen den Wald erkunden.',letterArrived='Oh, ein Brief! Er kommt durch die Briefklappe. Tippe auf den Umschlag.';
@@ -72,13 +72,14 @@ function close({restoreFocus=true}={}){
   const returnLabel=restoreFocus&&['map','letter'].includes(panel)?'Bildkarte':null;backdropTap=null;
   overlay.classList.remove('ff-postcard-overlay','ff-session-end-overlay');
   tick();if(panel==='puzzle'&&host){state.record('task_leave',{host,activeMilliseconds:activeMs});if(activeMs)state.duration(host,activeMs);activeMs=0;}
-  clearTimeout(feedbackTimer);feedbackTimer=null;panel=null;example=false;overlay.hidden=true;overlay.replaceChildren();world.pause(false);nav.hidden=false;renderHotspots();caption.hidden=true;syncMail();
+  clearTimeout(feedbackTimer);feedbackTimer=null;panel=null;example=false;overlay.hidden=true;stopDream();overlay.replaceChildren();world.pause(false);nav.hidden=false;renderHotspots();caption.hidden=true;syncMail();
   // Let the touch-generated click finish before restoring focus to the launcher.
   if(returnLabel)requestAnimationFrame(()=>requestAnimationFrame(()=>{
     if(!panel&&!nav.hidden&&FK.current()==='friends')nav.querySelector('[aria-label="'+returnLabel+'"]')?.focus({preventScroll:true});
   }));
 }
-function open(kind){tests?.close();clearTimeout(feedbackTimer);backdropTap=null;panel=kind;world.pause(true);nav.hidden=true;hotspots.replaceChildren();nearButton.hidden=true;overlay.hidden=false;overlay.setAttribute('aria-label',kind==='map'?'Bildkarte des Waldes':'Waldaktivität');overlay.replaceChildren();}
+function stopDream(){dream?.stop();dream=null;}
+function open(kind){tests?.close();stopDream();clearTimeout(feedbackTimer);backdropTap=null;panel=kind;world.pause(true);nav.hidden=true;hotspots.replaceChildren();nearButton.hidden=true;overlay.hidden=false;overlay.setAttribute('aria-label',kind==='map'?'Bildkarte des Waldes':'Waldaktivität');overlay.replaceChildren();}
 function go(next,restore=false){
   if(next!=='den'&&['sleeping','finished'].includes(state.mail().phase))return;
   close({restoreFocus:false});if(!restore&&next==='forest'&&area==='den')state.position(exitPoints.den.x,exitPoints.den.z);
@@ -168,7 +169,10 @@ function meet(id){
 function sequence(item,finish=false){
   finalSleep=finish;returnArea=area;
   close();open('animation');root.dataset.area='den';world.setArea('den');world.sequence(item,{hold:finish});overlay.classList.add('ff-animation-overlay');
-  if(!finish)overlay.append(button('Animation überspringen','skip',()=>endSequence(true),'ff-skip'));
+  // After the last letter Fuchs dreams of what the child did in this round (js/screens/puzzle-dreams.js).
+  const tonight=finish&&FK.puzzleDreams?.tonight()||[];
+  if(!finish||tonight.length)overlay.append(button('Animation überspringen','skip',()=>endSequence(true),'ff-skip'));
+  if(tonight.length)dream=FK.puzzleDreams.play({place:overlay,from:()=>world.dreamFrom,list:tonight});
   say('Gute Nacht, kleiner Fuchs.');
 }
 function showSessionEnd(){
@@ -178,7 +182,12 @@ function showSessionEnd(){
     h('div',{class:'ff-session-buttons'},h('button',{type:'button',class:'ff-button has-label',onclick:()=>FK.go('players')},FK.playerPicture(who),h('span',{text:'Wer spielt?'})),lockButton('Neue Runde'))));
 }
 function endSequence(skipped=false){
-  if(finalSleep){if(state.mail().phase==='sleeping'&&!state.finishLetterSession()){saveStatus();return;}showSessionEnd();return;}
+  if(finalSleep){
+    const saved=state.mail().phase!=='sleeping'||state.finishLetterSession();if(!saved)saveStatus();
+    // The round is finished and saved while he still dreams; the card comes when it is dark.
+    const now=dream;if(now&&!skipped){now.done.then(dark=>{if(dark&&dream===now)endSequence(true);});return;}
+    if(saved)showSessionEnd();return;
+  }
   world.skip();overlay.classList.remove('ff-animation-overlay');if(state.get().animation&&!state.finishAnimation(skipped)){saveStatus();return;}go(returnArea);
 }
 FK.screen('friends',{
@@ -218,7 +227,7 @@ FK.screen('friends',{
     window.addEventListener('pagehide',()=>{tick();if(panel==='puzzle'&&activeMs){state.duration(host,activeMs);activeMs=0;}state.record('session_end');state.flushLog();});
     root.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel){e.preventDefault();e.stopPropagation();if(panel==='session-end')return;if(panel==='animation')endSequence(true);else close();}if(e.key==='Tab'&&panel){const list=[...overlay.querySelectorAll('button:not(:disabled),a,input')].filter(el=>!el.hidden);const first=list[0],last=list.at(-1);if(e.shiftKey&&document.activeElement===first){last?.focus();e.preventDefault();}else if(!e.shiftKey&&document.activeElement===last){first?.focus();e.preventDefault();}}});
   },
-  enter(){if(state?.mail().phase==='finished'){if(!finalSleep){world.setArea('den');world.sequence('sleep',{hold:true});finalSleep=true;}showSessionEnd();return;}world?.pause(!!panel);if(state?.mail().phase==='to-mailman')world?.summonMailman();renderHotspots();syncMail();},leave(){world?.pause(true);}
+  enter(){if(state?.mail().phase==='finished'){if(!finalSleep){world.setArea('den');world.sequence('sleep',{hold:true});finalSleep=true;}showSessionEnd();return;}world?.pause(!!panel);if(state?.mail().phase==='to-mailman')world?.summonMailman();renderHotspots();syncMail();},leave(){stopDream();world?.pause(true);}
 });
 // Shared book callbacks return to the paused world before opening a round/saved sheet.
 FK.friendsPuzzleCompleted=id=>{
