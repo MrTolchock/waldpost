@@ -227,6 +227,7 @@ export const SITES = [
   {id: 'sett', x: -52, z: -56, r: 26},
   {id: 'cave', x: 95, z: -66, r: 34},
   {id: 'mountain', x: 80, z: -98, r: 62},
+  {id: 'front', x: 85, z: -67, r: 48},   // the cliffs of the Rock, no named area of its own
   {id: 'crossings', x: 10, z: 30, r: 60},
   {id: 'friends', x: 0, z: 0, r: 200},
   ...WONDERS,

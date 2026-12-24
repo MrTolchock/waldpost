@@ -15,6 +15,7 @@ import {caveSteps} from './cave.js';
 import {beaverSteps} from './beaver.js';
 import {settSteps} from './sett.js';
 import {mountainSteps} from './mountain.js';
+import {frontRockSteps} from './front-rock.js';
 import {christmasSteps} from './christmas.js';
 
 /** Give a geometry one colour (the materials multiply their texture by it). */
@@ -33,6 +34,7 @@ export function siteSteps(site, look, world, group, out) {
 
   if (site.id === 'home') return [...landmarkSteps(asRegion(['homeTree', 'bridge']), look, world, group, out), ...christmasSteps(look, world, group, out)];   // in December the Tannenbaum beside the den
   if (site.id === 'mountain') return mountainSteps(site, look, world, group, out);
+  if (site.id === 'front') return frontRockSteps(look, world, group, out);   // the cliffs of the Rock: world/big/front-rock.js
   const steps = [];
   if (site.id === 'swamp') {
     steps.push(...landmarkSteps(asRegion(['logBridge']), look, world, group, out));
@@ -105,11 +107,6 @@ export function siteSteps(site, look, world, group, out) {
     const pts = new THREE.Points(pg, new THREE.ShaderMaterial({transparent: true, depthWrite: false, uniforms: {uTime: water.uniforms.uTime, uMap: {value: soft}, uScale: sprayScale, fogColor: {value: fog.color}, fogNear: {value: fog.near}, fogFar: {value: fog.far}},
       vertexShader: 'attribute vec4 aSeed;uniform float uTime,uScale;varying float vA;varying float vFog;void main(){float cloud=aSeed.x,u=fract(uTime*mix(.95,.16,cloud)*(.75+.5*aSeed.y)+aSeed.y*7.);vec3 p=position;p.xz+=aSeed.zw*mix(.75,1.9,cloud)*u;p.y+=mix((2.6+aSeed.y*1.7)*u*(1.-u)*1.5,u*2.5,cloud);vA=mix((1.-u)*.95,sin(u*3.14159)*.3,cloud);vec4 mv=modelViewMatrix*vec4(p,1.);vFog=-mv.z;gl_PointSize=mix(.13,1.5+2.1*u,cloud)*uScale/-mv.z;gl_Position=projectionMatrix*mv;}',
       fragmentShader: 'uniform sampler2D uMap;uniform vec3 fogColor;uniform float fogNear,fogFar;varying float vA,vFog;void main(){float a=texture2D(uMap,gl_PointCoord).a*vA;if(a<.004)discard;gl_FragColor=vec4(mix(vec3(.97,1.,.98),fogColor,smoothstep(fogNear,fogFar,vFog)*.7),a);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'})); pts.name = 'mist'; pts.renderOrder = 4; group.add(pts); out.mist = pts;
-  }, () => { // boulders flank the fall and lie at the cliff's foot
-    const rocks = new Buffer(), t = templates(), F = T.falls, [dx, dz] = F.dir, sx = -dz, sz = dx;
-    for (let k = 0; k < 26; k++) { const s = -1 + R() * 7.5, side = (R() < .5 ? -1 : 1) * (1.5 + R() * R() * 7), x = F.lip[0] + dx * s + sx * side, z = F.lip[1] + dz * s + sz * side; if (T.slope(x, z) < .8 || world.walkable(x, z, .9) || T.stillDepth(x, z) > .25) continue; const sc = .45 + R() * .8, v = .8 + R() * .25;
-      rocks.add(t.boulder, {x, y: T.ground(x, z) - sc * .3, z, ry: R() * TAU, sx: sc, sy: sc * (.6 + R() * .5), sz: sc * (.8 + R() * .4), c: new THREE.Color(v, v, v * .97)}); }
-    mesh(rocks, M.rock, 'fall boulders');
   });
   if (site.id === 'pond') steps.push(...beaverSteps(site, look, world, group, out, R));   // Biber's dam, lodge and felled trees: world/big/beaver.js
   if (site.id === 'cave') steps.push(...caveSteps(site, look, world, group, out));   // the cave in the Rock: world/big/cave.js

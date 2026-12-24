@@ -14,6 +14,7 @@ import {Buffer, templates} from '../tiles.js';
 import {stony} from './tiles.js';
 import {canvasTex} from '../textures.js';
 import {ATLAS} from './atlas.js';
+import {cavePortal, crags, rockPile, blockGeometry} from './front-rock.js';
 
 /** What the cave's shaders share with the forest: the time, and the daylight at the mouth (forest3d.js sets both). */
 export const caveLight = {time: {value: 0}, day: {value: new THREE.Color(1, .93, .8)}, inside: {value: 0}};   // inside: 0 while Fuchs is out in the open, 1 in the cave
@@ -156,8 +157,8 @@ export function caveSteps(site, look, world, group, out) {
     const over = new Float32Array(W * (NV + 1)); for (let j = 0; j <= NV; j++) { if (j % 8 === 7) yield; for (let i = 0; i <= NU; i++) over[j * W + i] = 2.75 - T.cave(X(B.u0 + i * G), Z(C.open + j * G)).sd; }
     const tp = [], tc = [], ti = [], dark = [], di = [], up = new THREE.Vector3(), c = new THREE.Color(), row0 = [], rim = [];
     const make = (gi, gj) => { const x = X(B.u0 + gi * G), z = Z(C.open + gj * G), h = topAt(x, z), e = .4, hx = topAt(x + e, z) - topAt(x - e, z), hz = topAt(x, z + e) - topAt(x, z - e);
-      up.set(-hx / (2 * e), 1, -hz / (2 * e)).normalize(); T.colour(x, z, c, true); T.cliff(x, z, up.y, c);   // painted as the hillside, not as the cave's floor under it
-      tp.push(x, h + .07, z); tc.push(c.r, c.g, c.b); dark.push(x, h - .3, z); const v = tp.length / 3 - 1; if (gj === 0) row0.push([B.u0 + gi * G, v]); return v; };
+      up.set(-hx / (2 * e), 1, -hz / (2 * e)).normalize(); T.colour(x, z, c, true);   // painted as the hillside, not as the cave's floor under it
+      tp.push(x, h + .07 + .5 * sstep(.6, 1.3, Math.hypot(hx, hz) / (2 * e)) * fbm(x * .8, z * .8 + h * .6), z); tc.push(c.r, c.g, c.b); dark.push(x, h - .3, z); const v = tp.length / 3 - 1; if (gj === 0) row0.push([B.u0 + gi * G, v]); return v; };
     yield* trace(over, make, (gi, gj) => { const v = make(gi, gj); rim.push(v); return v; },
       P => { for (let k = 1; k < P.length - 1; k++) { ti.push(P[0], P[k], P[k + 1]); di.push(P[0], P[k + 1], P[k]); } }, (a, b) => rim.push(-1, a, b));
     // the rock face over the mouth: from the roof's front edge down to the arch (inside) or into the ground (beside it)
@@ -170,8 +171,10 @@ export function caveSteps(site, look, world, group, out) {
     for (const u of us) { yield; const a = archY(u); if (a !== null && arch.length && u === arch[0][0]) colAt(u, null); colAt(u, a); if (a !== null && arch.length && u === arch[arch.length - 1][0]) colAt(u, null); }
     for (let k = 0; k < cols.length - 1; k++) for (let r = 0; r < 4; r++) fi.push(cols[k][r], cols[k + 1][r], cols[k + 1][r + 1], cols[k][r], cols[k + 1][r + 1], cols[k][r + 1]);
     const geo = (p, k, i) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); if (k) g.setAttribute('color', new THREE.Float32BufferAttribute(k, 3)); g.setIndex(i); g.computeVertexNormals(); const uv = new Float32Array(p.length / 3 * 2); for (let n = 0; n < uv.length / 2; n++) { uv[n * 2] = p[n * 3] / 2; uv[n * 2 + 1] = p[n * 3 + 2] / 2; } g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); return g; };
-    yield; const roof = stony(new THREE.Mesh(geo(tp, tc, ti), M.ground), 1); roof.name = 'cave roof'; roof.castShadow = M.shadows; roof.receiveShadow = M.shadows; group.add(roof); out.roof = roof;
-    const face = stony(new THREE.Mesh(geo(fp, fc, fi), M.rock), 1); face.name = 'cave mouth'; face.castShadow = M.shadows; face.receiveShadow = M.shadows; group.add(face);
+    // the rock's own material (big/front-rock.js): turf where it is flat, bare beds where it is steep
+    const rocky = g => { const p = g.attributes.position, a = new Float32Array(p.count * 4); for (let i = 0; i < p.count; i++) a.set([1.4, .25, .2, fbm(p.getX(i) * .12, p.getZ(i) * .12)], i * 4); g.setAttribute('mt', new THREE.BufferAttribute(a, 4)); const q = g.attributes.color, k = new Float32Array(p.count * 4).fill(1); for (let i = 0; i < p.count; i++) { k[i * 4] = q.getX(i); k[i * 4 + 1] = q.getY(i); k[i * 4 + 2] = q.getZ(i); } g.setAttribute('color', new THREE.BufferAttribute(k, 4)); return g; };
+    yield; const roof = new THREE.Mesh(rocky(geo(tp, tc, ti)), crags(look)); roof.name = 'cave roof'; roof.castShadow = M.shadows; roof.receiveShadow = M.shadows; group.add(roof); out.roof = roof;
+    const face = new THREE.Mesh(rocky(geo(fp, fc, fi)), crags(look)); face.name = 'cave mouth'; face.castShadow = M.shadows; face.receiveShadow = M.shadows; group.add(face);
     yield;
     // night: a lid just under the hillside, a curtain from every wall's top up to it, a skirt round the outside, a floor far below
     const lidY = (x, z) => topAt(x, z) - .3, low = F0 - 4;
@@ -180,17 +183,11 @@ export function caveSteps(site, look, world, group, out) {
     { const n = dark.length / 3, x0 = X(B.u0 - 3), x1 = X(B.u1 + 3), za = Z(C.open - 1), zb = Z(B.v1 + 3); dark.push(x0, low, za, x1, low, za, x1, low, zb, x0, low, zb); di.push(n, n + 1, n + 2, n, n + 2, n + 3); }
     const night = new THREE.Mesh(geo(dark, null, di), new THREE.MeshBasicMaterial({color: '#030304', fog: false})); night.name = 'cave night'; group.add(night);
     yield;
-    // the way in: a round arch of rock, thick at its feet, rough and mossy on top, standing in the hillside
-    { const SEG = 26, RAD = 11, ap = [], ac = [], ai = [], moss = new THREE.Color('#7f9a4d'), A = new THREE.Color('#928d80'), Bc = new THREE.Color('#6f6b61'), zc = Z(C.open - .25), fy = T.ground(X(0), zc);
-      for (let i = 0; i <= SEG; i++) { if (i % 8 === 7) yield; const a = lerp(-.16, Math.PI + .16, i / SEG), up = Math.max(0, Math.sin(a)), cx = Math.cos(a) * 2.95, cy = Math.sin(a) * 3.02, r = lerp(.98, .62, up) * (.88 + .3 * fbm(i * .55, 3.3));
-        for (let j = 0; j < RAD; j++) { const b = j / RAD * TAU, k = 1 + (fbm(i * .7 + Math.cos(b) * 1.3, j * .9 + 5) - .5) * .5, ox = Math.cos(b) * r * k, oz = Math.sin(b) * r * k * 1.3, x = X(cx + Math.cos(a) * ox), y = fy + cy + Math.sin(a) * ox, z = zc + oz;
-          ap.push(x, y, z); const n = fbm(x * 1.1 + y, z * 1.1 - y), topness = Math.sin(a) * Math.cos(b) * up + (1 - up) * .2; c.copy(A).lerp(Bc, n).lerp(moss, sstep(.5, .85, topness + (fbm(x * 2.3, z * 2.3 + y) - .5) * .5) * .75); ac.push(c.r, c.g, c.b); } }
-      for (let i = 0; i < SEG; i++) for (let j = 0; j < RAD; j++) { const p0 = i * RAD + j, p1 = i * RAD + (j + 1) % RAD, q0 = p0 + RAD, q1 = p1 + RAD; ai.push(p0, q0, p1, p1, q0, q1); }
-      const ag = geo(ap, ac, ai); if (ag.attributes.normal.getY(Math.floor(SEG / 2) * RAD) < 0) { ag.setIndex(ai.map((v, n) => ai[n - n % 3 + [0, 2, 1][n % 3]])); ag.computeVertexNormals(); }
-      const arch = stony(new THREE.Mesh(ag, M.rock), .9); arch.name = 'cave arch'; arch.castShadow = M.shadows; arch.receiveShadow = M.shadows; group.add(arch); }
+    yield* cavePortal(look, world, group, topAt);   // the way in: big/front-rock.js
     // a few boulders frame the mouth; heather and grass grow on the roof as on the hill around it
-    const rocks = new Buffer(), plants = new Buffer(), t = templates();
-    for (const [u, v, sc] of [[-4.1, C.open - .7, .7], [4, C.open - .6, .8], [-3.3, C.open - 2.2, .45], [3.3, C.open - 2.4, .5], [3.9, C.open - 3.6, .36], [-3.8, C.open - 3.8, .4]]) { const [x, z] = at(u, v), w = .8 + R() * .12; rocks.add(sc > .45 ? t.boulder : t.rock, {x, y: T.ground(x, z) - sc * .25, z, ry: R() * TAU, sx: sc * 1.2, sy: sc, sz: sc, c: c.setRGB(w, w * .97, w * .92)}); }
+    const rocks = new Buffer(), plants = new Buffer(), t = templates(), pile = rockPile(T);
+    for (const [u, v, sc] of [[-4.1, C.open - .7, .7], [4, C.open - .6, .8], [-3.3, C.open - 2.2, .45], [3.3, C.open - 2.4, .5], [3.9, C.open - 3.6, .36], [-3.8, C.open - 3.8, .4]]) { const [x, z] = at(u, v), s = sc * 1.7; pile.add(blockGeometry(R, s * 1.2, s, s), x, T.ground(x, z) - s * .25, z, R() * TAU, (R() - .5) * .3, .35); }
+    { const m = pile.mesh(look, 'cave blocks'); group.add(m); }
     for (let k = 0; k < 520; k++) { if (k % 20 === 0) yield; const u = lerp(B.u0, B.u1, R()), v = lerp(C.open + .3, B.v1, R()), [x, z] = at(u, v); if (T.cave(x, z).sd > 1.85) continue; const e = .5, s = Math.hypot(T.rawHill(x + e, z) - T.rawHill(x - e, z), T.rawHill(x, z + e) - T.rawHill(x, z - e)); if (s > .75 || T.snow(x, z) > .05) continue;
       const y = topAt(x, z) + .05, q = R(), sc = .8 + R() * .6, v2 = .82 + R() * .3;
       if (q < .5) plants.add(t.grass, {x, y, z, ry: R() * TAU, sx: sc, sy: sc * .9, sz: sc, cell: ATLAS.grass, up: true, c: c.setRGB(v2, v2, v2 * .86)});

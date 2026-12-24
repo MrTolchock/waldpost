@@ -10,6 +10,8 @@ import {waterMesh} from './water.js';
 import {ATLAS} from './atlas.js';
 import {DECALS} from './decals.js';
 
+/** Places round a terrain cell (in cells): only where all of them are covered too is the cell left out, because a wall of rock may lean out over its foot. */
+const AROUND = [[-1, -1], [.5, -2], [2, -1], [3, .5], [2, 2], [.5, 3], [-1, 2], [-2, .5]];
 const GRID = 32, FAR_GRID = 8, FAR_PLANTS = 110, SEED = 77123;
 const C = h => new THREE.Color(h), tone = new THREE.Color(), tone2 = new THREE.Color(), settAt = {};
 const WHITE_UV = [ATLAS.white[0] + ATLAS.white[2] / 2, ATLAS.white[1] + ATLAS.white[3] / 2];
@@ -113,8 +115,8 @@ export function* buildBigTile(world, look, i, j, ring) {
       if (up < .93) { tone.setRGB(col[v * 3], col[v * 3 + 1], col[v * 3 + 2]); tone.stone = rk[v]; T.cliff(pos[v * 3], pos[v * 3 + 2], up, tone); rk[v] = tone.stone; col[v * 3] = tone.r; col[v * 3 + 1] = tone.g; col[v * 3 + 2] = tone.b; }
     }
     yield 'terrain mesh';
-    let idx = new Uint16Array(GRID * GRID * 6), q = 0; const deep = v => T.under(pos[v * 3], pos[v * 3 + 2]) > .139;   // under the mountain's own snow there is nothing to draw
-    for (let r = 0; r < GRID; r++) for (let k = 0; k < GRID; k++) { const a = r * N + k, b = a + 1, d = a + N, e = d + 1; if (mix.rock && deep(a) && deep(b) && deep(d) && deep(e)) continue; idx[q++] = a; idx[q++] = d; idx[q++] = b; idx[q++] = b; idx[q++] = d; idx[q++] = e; }
+    let idx = new Uint16Array(GRID * GRID * 6), q = 0; const deep = (v, dx = 0, dz = 0) => T.covered(pos[v * 3] + dx * step, pos[v * 3 + 2] + dz * step);   // under the mountain's own snow there is nothing to draw
+    for (let r = 0; r < GRID; r++) for (let k = 0; k < GRID; k++) { const a = r * N + k, b = a + 1, d = a + N, e = d + 1; if (mix.rock && deep(a) && deep(b) && deep(d) && deep(e) && deep(a, .5, .5) && AROUND.every(([u, w]) => deep(a, u, w))) continue; idx[q++] = a; idx[q++] = d; idx[q++] = b; idx[q++] = b; idx[q++] = d; idx[q++] = e; }
     if (q < idx.length) idx = idx.slice(0, q);
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('rk', new THREE.BufferAttribute(rk, 1)); g.setIndex(new THREE.BufferAttribute(idx, 1)); g.computeBoundingSphere();
     const terrain = new THREE.Mesh(g, M.ground); terrain.name = 'terrain'; terrain.renderOrder = 1;   // after what stands on it: what is hidden need not be painted
@@ -131,7 +133,7 @@ export function* buildBigTile(world, look, i, j, ring) {
   for (let k = 0, n = Math.round(area * 3.2); k < n; k++) {
     if (k % 40 === 39) yield 'grass';
     const [x, z] = spot(), s = T.site(x, z), h = s.h; if (!dry(s, -.1 + (R() - .5) * .3) || T.snow(x, z) > R() * .3) continue;   // no grass on the snow
-    T.biome(x, z, bm); if (R() < bm.spruce * .62 + bm.rock * .8 + bm.swamp * .35) continue;
+    T.biome(x, z, bm); if (R() < bm.spruce * .62 + bm.rock * .62 + bm.swamp * .35 || T.under(x, z) > .02) continue;
     if (world.blocked(x, z, -.2) || T.onCrossing(x, z)) continue;
     const v = .82 + R() * .3, warm = fbm(x * .05 + 9, z * .05), tall = R() < bm.meadow * .7;
     if (tall) foliage.add(bt.tall, {x, y: h - .02, z, ry: R() * TAU, sx: .9 + R() * .5, sy: .9 + R() * .7, sz: .9 + R() * .5, cell: ATLAS.tallgrass, up: true, c: tone.setRGB(v * 1.02, v, v * .8)});
@@ -170,9 +172,12 @@ export function* buildBigTile(world, look, i, j, ring) {
   }
   yield 'shrubs';
   if (mix.rock || mix.meadow) for (let k = 0, n = Math.round(area * .45); k < n; k++) { // heather on the Rock's skirts and here and there in the meadow
-    const [x, z] = spot(); T.biome(x, z, bm); if (R() > bm.rock * .8 + bm.meadow * .05 || bm.snow > .05) continue;
-    const s0 = T.site(x, z); if (!dry(s0, .3) || world.blocked(x, z, 0)) continue; const sc = .8 + R() * .7;
-    foliage.add(bt.heather, {x, y: s0.h - .03, z, ry: R() * TAU, sx: sc, sy: sc, sz: sc, cell: ATLAS.heather, up: true});
+    const [x, z] = spot(); T.biome(x, z, bm); if (R() > bm.rock + bm.meadow * .05 || bm.snow > .05 || T.under(x, z) > .02) continue;
+    const s0 = T.site(x, z); if (!dry(s0, .3) || world.blocked(x, z, 0)) continue; const sc = .8 + R() * .7, bed = bm.rock > .3 ? fbm(x * .2 + 3, z * .2 + 1) + (R() - .5) * .1 : 1;
+    // on the Rock they grow in beds: alpine roses, gentians beside them, single edelweiss between
+    if (bed > .57) foliage.add(bt.heather, {x, y: s0.h - .03, z, ry: R() * TAU, sx: sc * 1.25, sy: sc * .85, sz: sc * 1.25, cell: ATLAS.heather, up: true, c: bm.rock > .3 ? tone.setRGB(1.12, .78, .74) : undefined});
+    else if (bed < .37) foliage.add(t.flower, {x, y: s0.h - .05, z, ry: R() * TAU, sx: sc * .8, sy: sc * .7, sz: sc * .8, cell: ATLAS.cornflower, up: true, c: tone.setRGB(.62, .62, 1.25)});
+    else if (R() < .2) foliage.add(t.flower, {x, y: s0.h - .04, z, ry: R() * TAU, sx: sc * .75, sy: sc * .6, sz: sc * .75, cell: ATLAS.daisy, up: true, c: tone.setRGB(1.05, 1.05, .95)});
   }
   for (let k = 0, n = Math.round(area * .014); k < n; k++) { // brambles at the wood's edge
     const [x, z] = spot(); T.biome(x, z, bm); if (bm.swamp > .3 || bm.rock > .5 || bm.glade > .5 || bm.meadow > .8 || bm.snow > .05) continue;
@@ -200,10 +205,10 @@ export function* buildBigTile(world, look, i, j, ring) {
     else if (depth < -.14 && depth > -.6 && bm.swamp > .3 && R() < .25) { const sc = .7 + R() * .6; foliage.add(t.reeds, {x, y: s0.h - .04, z, ry: R() * TAU, sx: sc, sy: sc * .55, sz: sc, cell: ATLAS.sedge, up: true}); }
   }
   yield 'rocks';
-  for (const [x, z, sz, hh] of L.ROCKS) if (inTile(x, z)) rocks.add(t.boulder, {x, y: T.ground(x, z) - .05, z, ry: x * 1.7, sx: sz * 1.05, sy: sz * hh, sz: sz * .95});
+  for (const [x, z, sz, hh] of L.ROCKS) if (inTile(x, z) && T.rock(x, z).d < -9) rocks.add(t.boulder, {x, y: T.ground(x, z) - .05, z, ry: x * 1.7, sx: sz * 1.05, sy: sz * hh, sz: sz * .95});
   for (let k = 0, n = Math.round(area * (.012 + .09 * mix.rock)); k < n; k++) { // mossy rocks near trees; boulders and scree round the Rock
     const [x, z] = spot(), s0 = T.site(x, z); if (!dry(s0, .8) || s0.sd - s0.sw / 2 < 1) continue; const h = s0.h; T.biome(x, z, bm);
-    const scree = R() < bm.rock; if (bm.snow > .02 || T.crag(x, z) > 0) continue; if ((!scree && treeGap(x, z) > 4) || world.blocked(x, z, .3)) continue;
+    const scree = R() < bm.rock; if (bm.snow > .02 || T.crag(x, z) > 0 || T.under(x, z) > 0) continue; if ((!scree && treeGap(x, z) > 4) || world.blocked(x, z, .3)) continue;
     // rocks here are not colliders: big ones only where Fuchs cannot walk anyway
     let sc = scree ? .12 + R() * R() * .9 : .14 + R() * .2; if (sc > .32 && world.walkable(x, z)) sc = .2 + R() * .12;
     rocks.add(sc > .45 ? t.boulder : t.rock, {x, y: h + .03, z, ry: R() * TAU, sx: sc, sy: sc * (scree ? .7 + R() * .5 : 1), sz: sc});
@@ -337,7 +342,7 @@ export function* buildBigTile(world, look, i, j, ring) {
   function farCover(x, z) {
     const s0 = T.site(x, z); if (s0.pd < s0.pw / 2 + .3 || s0.sd - s0.sw / 2 < .5 || s0.still - s0.h > -.03 || T.cave(x, z).k > .05) return;
     T.biome(x, z, bm); if (bm.snow > .05) return;
-    const md = bm.meadow, grass = Math.max(0, 1 - bm.spruce * .62 - bm.rock * .8 - bm.swamp * .35);
+    const md = bm.meadow, grass = Math.max(0, 1 - bm.spruce * .62 - bm.rock * .62 - bm.swamp * .35);
     tone.lerp(COVER.grass, .32 * grass * (1 - md)).lerp(COVER.meadow, .5 * md);
     if (md > .05) for (const [kind, c] of FAR_FLOWERS) { if (kind > 3 && md < .3) continue; const drift = fbm(x * .16 + kind * 7.1, z * .16 - kind * 3.3) - lerp(.58, .47, md); if (drift > 0) tone.lerp(c, Math.min(.42, drift * 2.6) * md); }
   }

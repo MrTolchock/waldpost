@@ -76,7 +76,7 @@ export function createBigWorld() {
   const nav = createNav({extent: E, walkable, crossings: T.crossings});
 
   /* ---------- named areas (for the save and, later, the map) ---------- */
-  const areas = L.SITES.filter(s => s.id !== 'friends' && s.id !== 'crossings');
+  const areas = L.SITES.filter(s => s.id !== 'friends' && s.id !== 'crossings' && s.id !== 'front');
   function regionAt(x, z) {
     if (x < E.x0 || x >= E.x1 || z < E.z0 || z >= E.z1) return null;
     let best = null, bd = Infinity; for (const s of areas) { const d = Math.hypot(x - s.x, z - s.z) - s.r; if (d < bd) { bd = d; best = s; } }

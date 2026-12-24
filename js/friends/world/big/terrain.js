@@ -53,7 +53,17 @@ export function createTerrain() {
     const pa = pathAt(x, z), wd = streamAt(x, z); return top * sstep(pa.w / 2 + 1, pa.w / 2 + 3, pa.d) * sstep(1.4, 3.6, wd.d - wd.w / 2) * (1 - cave(x, z, cragCave).k);
   }), cragCave = {};
   /** How far the ground tiles stay below the mountain's own snow and rock (big/mountain.js), so that the two never mix. */
-  const under = (x, z, far) => { const s = snow(x, z), c = crag(x, z); return s > 0 || c > 0 ? (far ? .6 : .14) * Math.max(sstep(.05, .5, s), sstep(0, .4, c)) : 0; };
+  const under = (x, z, far) => { const s = snow(x, z), c = crag(x, z), b = bluff(x, z); return s > 0 || c > 0 || b > 0 ? Math.max((far ? .6 : .14) * Math.max(sstep(.05, .5, s), sstep(0, .4, c)), b > .45 ? sstep(.45, .8, b) * (.35 + .55 * Math.min(3, slope(x, z))) : 0) : 0; };
+  /** Where that covers the ground for good, so that its tiles need not be drawn. */
+  const covered = (x, z) => snow(x, z) > .49 || crag(x, z) > .39 || bluff(x, z) > .85;
+  /** Bare rock on the snowless front (big/front-rock.js): 1 on its cliffs and steep banks, 0 on all else. Not on the
+      trails and the brooks (but behind the waterfall), nor on the cave's floor and roof. */
+  const bluff = again((x, z) => {
+    if (x < 48 || x > 122 || z < -92 || z > -43 || rock(x, z, bluffRock).d < -9) return 0; const st = slope(x, z); if (st < .55) return 0;
+    const k = sstep(.78, 1.02, st + (fbm(x * .3 + 2, z * .3) - .5) * .5) * sstep(-9, -5, bluffRock.d) * (1 - sstep(.02, .3, snow(x, z))); if (k <= 0) return 0;
+    const pa = pathAt(x, z), wd = streamAt(x, z), dx = x - falls.lip[0], dz = z - falls.lip[1], s = dx * falls.dir[0] + dz * falls.dir[1], c = cave(x, z, bluffCave);
+    return k * Math.max(sstep(pa.w / 2 + .05, pa.w / 2 + .5, pa.d), onRamp(x, z) ? 0 : sstep(1.15, 1.4, st)) * (s > .3 && Math.hypot(dx, dz) < 9 ? 1 : sstep(.1, .8, wd.d - wd.w / 2)) * (1 - sstep(0, .3, c.roof)) * (c.v > CV.open + .1 ? sstep(2.35, 2.6, c.sd) : 1);
+  }), bluffRock = {d: 0, th: 0}, bluffCave = {};
   const RAMP = 3.22;                                   // the west flank, where a trail climbs to the plateau
   function rockHeight(x, z) {
     rock(x, z); const pk = peak(x, z) * PK.top; if (rk.d < -14) return pk;
@@ -321,7 +331,7 @@ export function createTerrain() {
   const soilA = C('#a8733f'), soilB = C('#8a5a32'), soilC = C('#c39158'), setCol = {h: 0, rn: 9, f: 0, s: 0, dug: 0, top: 0};
   const grassA = C('#5f8f2f'), grassB = C('#86ad45'), sunny = C('#a9b856'), mossC = C('#4c7a2a'), edgeC = C('#9b8a4a'), dirt = C('#b77a49'), dirtL = C('#cf9a66'),
     wetC = C('#6a5237'), sand = C('#bba57f'), bed = C('#7c6c50'), meadowA = C('#8db546'), meadowB = C('#b9c95c'), needle = C('#77683c'), birchC = C('#9db84c'),
-    bog = C('#4d6b33'), mud = C('#54452c'), stoneA = C('#8f8b7e'), stoneB = C('#a9a493'), stoneD = C('#6f6b60'), bm = {},
+    alpA = C('#6f9a3a'), alpB = C('#a3b04e'), alpC = C('#c4b565'), bog = C('#4d6b33'), mud = C('#54452c'), stoneA = C('#8f8b7e'), stoneB = C('#a9a493'), stoneD = C('#6f6b60'), bm = {},
     caveC = C('#6a5b49'), snowC = new THREE.Color(1.5, 1.56, 1.66), snowShade = new THREE.Color(1.12, 1.24, 1.5), snowPath = new THREE.Color(1.05, 1.03, 1);
   /** Painted ground colour (without the rock that shows on steep ground: see `cliff`); `hillside` leaves the cave's floor out (for the roof over it). */
   function colour(x, z, out, hillside = false) {
@@ -333,7 +343,8 @@ export function createTerrain() {
     out.lerp(mossC, sstep(7, 4, Math.hypot(x - L.DEN.x, z - L.DEN.z)) * .7);
     // the badger's sett: a mossy back, warm dug earth on its face and in front of it
     { const st = sett(x, z, setCol); if (st.top > 0) out.lerp(mossC, st.top * (.45 + .3 * n2)); if (st.dug > 0) out.lerp(scratchC.copy(soilA).lerp(soilB, sstep(.3, .75, n2)).lerp(soilC, sstep(.55, .85, fbm(x * 2.1 + 7, z * 2.1)) * .5), st.dug); }
-    out.stone = 0; if (b.rock > 0) { const k = b.rock * sstep(.35, .6, n2 * .5 + b.rock * .45) * .85; out.lerp(stoneA, k); out.stone = k; }   // `stone`: how much bare rock shows (the rock shader draws its bedding and cracks there)
+    out.stone = 0; if (b.rock > 0) { // the Rock's back: alpine turf, fresh in the hollows and tawny on the knolls, with flat slabs of stone in it. `stone`: how much bare rock shows (the rock shader draws its bedding and cracks there)
+      const k = b.rock * sstep(.665, .7, fbm(x * .4 + 7, z * .4) + (n2 - .5) * .12) * .9; out.lerp(scratchC.copy(alpA).lerp(alpB, sstep(.3, .62, fbm(x * .13 + 2, z * .13 + 8))).lerp(alpC, sstep(.56, .74, n2) * .5), b.rock * .88).lerp(stoneB, k); out.stone = k; }
     if (b.swamp > 0) { const above = s.h - S.level; out.lerp(bog, b.swamp * .85); out.lerp(mud, b.swamp * sstep(.28, .02, above) * .9); }
     const pe = s.pd - s.pw / 2 + (n2 - .5) * .35;
     if (pe < .25) out.lerp(edgeC, sstep(.25, 0, pe) * .6);
@@ -397,6 +408,6 @@ export function createTerrain() {
   /** Water too deep to walk in (streams and pools), unless a crossing carries Fuchs over it. */
   function wet(x, z) { const s = site(x, z); return s.sd - s.sw / 2 < .42 || (s.still === s.still && s.still - s.h > .07); }
 
-  return {extent: E, edge, rock, peak, snow, crag, under, cave, rawHill, onRamp, sett, biome, raw, site, ground, slope, colour, cliff, stillDepth, stillLevel, streamAt, pathAt, streams, pools, poolE, swamp: S, swampMask, trails, plaza,
+  return {extent: E, edge, rock, peak, snow, crag, bluff, under, covered, cave, rawHill, onRamp, sett, biome, raw, site, ground, slope, colour, cliff, stillDepth, stillLevel, streamAt, pathAt, streams, pools, poolE, swamp: S, swampMask, trails, plaza,
     crossings, onCrossing, deck, groundY, wet, falls, dam, TAU};
 }
