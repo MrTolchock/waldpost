@@ -3,7 +3,8 @@
    first, with a text to copy. The picture stays at full sharpness meanwhile (perf.watch), so that runs can be compared;
    while playing the game may draw less sharply to stay fluent.
    The places were chosen by measuring drawing time everywhere (23 Dec 2026): water that mirrors the wood is heaviest,
-   then the open views with many plants and friends; the snow and the cave are the lightest. */
+   then the open views with many plants and friends. The rock with the cave's entrance and the snowy mountain are here
+   because they were built afresh for 12.1 (24 Dec 2026). */
 import {forestPlaces as P} from './forest3d.js';
 import {christmasTime} from './world/big/season.js';
 import {fpsLevel} from './perf.js';
@@ -19,6 +20,8 @@ export const STOPS = [
   {name: 'Biber', at: near('beaver'), walk: [38, -8]},
   {name: 'Wasserfall', at: [57, -42.6], walk: [48, -36]},
   {name: 'Höhle hinter dem Wasserfall', room: 'falls'},
+  {name: 'Fels und Höhleneingang', at: [88, -47], walk: [76, -47]},
+  {name: 'Schneeberg', at: [80, -78], walk: [80, -90], settle: 8},   // the sea of fog and the Alps are painted on arrival
   {name: 'Reh', at: near('deer'), walk: [P.deer.x + 9, P.deer.z - 4]},
   {name: 'Aussicht vom Hochsitz', room: 'highseat'},
   {name: 'Sumpf', at: [-13, 65.5], walk: near('frog')},
@@ -29,7 +32,7 @@ export const STOPS = [
   {name: 'Teich im Regen', at: [38, -8], walk: [29, -4], rain: true},
 ];
 // «Genaue Messung»: these few places, taken apart (speed-parts.js).
-const APART = ['Teich', 'Zuhause im Regen', 'Dachs im Regen'];
+const APART = ['Teich', 'Fels und Höhleneingang', 'Schneeberg', 'Sumpf', 'Zuhause im Regen', 'Dachs im Regen'];
 const SETTLE = 1.5, STAND = 3, WALK = 4, ROOM = 4;
 
 /** Pictures per second, the longest picture (ms) and the game's own work per picture (ms) from a stop's frames. */
@@ -74,7 +77,7 @@ export function createSpeedTest({root, go, restore}) {
   async function arrive(stop) {
     const f = forest(); f.weather(!!stop.rain, true, true); f.timeOfDay(stop.hour ?? .5, true);
     if (stop.room) { f.visitRoom(stop.room); await run(8, null, () => f.secret); } else f.teleport(...stop.at);
-    await run(SETTLE);
+    await run(stop.settle || SETTLE);
   }
   async function visit(stop) {
     const f = forest(), got = {frames: [], work: []}; await arrive(stop);

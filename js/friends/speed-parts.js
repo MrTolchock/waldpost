@@ -31,8 +31,9 @@ export async function measureParts({renderer, scene, camera, mirror, rest, stopp
     for (let i = 0; i < 3 && !stopped(); i++) { draw(); with_.push(mean(2)); const undo = change(); draw(); without.push(mean(2)); undo(); draw(); await rest(); }
     return with_.length ? median(with_.map((v, i) => v - without[i])) : 0;
   }
-  const parts = new Map(), meshes = [];
-  scene.traverseVisible(o => { if (!(o.isMesh || o.isPoints || o.isSprite)) return; const k = partOf(o); if (!parts.has(k)) parts.set(k, []); parts.get(k).push(o); if (o.isMesh) meshes.push(o); });
+  const parts = new Map(), meshes = [], view = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+  const outside = o => o.frustumCulled && !(o.isSprite ? view.intersectsSprite(o) : view.intersectsObject(o));   // three.js leaves these out by itself: nothing to measure
+  scene.traverseVisible(o => { if (!(o.isMesh || o.isPoints || o.isSprite) || outside(o)) return; const k = partOf(o); if (!parts.has(k)) parts.set(k, []); parts.get(k).push(o); if (o.isMesh) meshes.push(o); });
   await rest(); draw(); draw(); const full = median([mean(4), mean(4), mean(4)]), out = {full, parts: [], ways: []};
   for (const [name, list] of parts) { if (stopped()) break; out.parts.push([name, await share(() => { const was = list.map(o => o.layers.mask); for (const o of list) o.layers.mask = 0; return () => list.forEach((o, i) => { o.layers.mask = was[i]; }); })]); }
   // other ways to draw the same picture
