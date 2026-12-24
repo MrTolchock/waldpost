@@ -519,12 +519,12 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     const near = tap && spots.reduce((best, q) => { const d = Math.hypot(q.x - tap.x, q.z - tap.z); return d < 8 && (!best || d < best.d) ? {kind: q.kind, d} : best; }, null);
     onMove({event: 'route_failure', reason, area: 'forest', destination: id, ...(tap ? {x: r1(tap.x), z: r1(tap.z)} : {}), foxX: r1(pos.x), foxZ: r1(pos.z), nearWonder: near ? near.kind : null, cave: caveK > .5});
   }
-  /** Where a ray meets the snowy mountain (its ground and rocks) nearer than `far`, or null. */
+  /** Where a ray meets the mountain (its snow, its rocks and the cliffs in front) nearer than `far`, or null. */
   function onMountain(ray, far) {
     const T = WORLD.terrain, p = new THREE.Vector3(), above = d => { ray.at(d, p); return p.y - T.ground(p.x, p.z) - T.crag(p.x, p.z); };
     for (let d = 1.5, last = 1; d < far + .5; last = d, d += .4) {
       if (above(d) > 0) continue; let a = last, b = d; for (let k = 0; k < 6; k++) { const m = (a + b) / 2; if (above(m) > 0) a = m; else b = m; }
-      ray.at(b, p); return T.snow(p.x, p.z) > .05 || T.crag(p.x, p.z) > 0 ? p : null;
+      ray.at(b, p); return T.snow(p.x, p.z) > .05 || T.crag(p.x, p.z) > 0 || T.bluff(p.x, p.z) > 0 ? p : null;
     }
     return null;
   }

@@ -29,8 +29,8 @@ export function createNearGrass({scene, world, look, software}) {
   /** What grows at grid place (i, j) of the wood: always the same. */
   function plant(k, i, j) {
     const h1 = hash(i * 1.13 + 3, j * 1.71), h2 = hash(i * 2.3, j * 3.1 + 7), h3 = hash(i * 5.7 + 1, j * 1.9), x = (i + .5 + (h1 - .5) * .9) * STEP, z = (j + .5 + (h2 - .5) * .9) * STEP, s0 = T.site(x, z);
-    let ok = s0.sd - s0.sw / 2 > .3 && !(s0.still - s0.h > -.03) && s0.pd > s0.pw / 2 + .04 && !(T.snow(x, z) > .05) && T.cave(x, z).k < .05 && T.sett(x, z).dug < .3 && !world.blocked(x, z, -.1) && !T.onCrossing(x, z);
-    if (ok) { T.biome(x, z, bm); ok = h3 >= bm.spruce * .62 + bm.rock * .8 + bm.swamp * .5; }
+    let ok = s0.sd - s0.sw / 2 > .3 && !(s0.still - s0.h > -.03) && s0.pd > s0.pw / 2 + .04 && !(T.snow(x, z) > .05) && !(T.under(x, z) > .02) && T.cave(x, z).k < .05 && T.sett(x, z).dug < .3 && !world.blocked(x, z, -.1) && !T.onCrossing(x, z);
+    if (ok) { T.biome(x, z, bm); ok = h3 >= bm.spruce * .62 + bm.rock * .55 + bm.swamp * .5; }
     const turn = h1 * 40, y = s0.h - .02; q.setFromAxisAngle(up, turn); p.set(x, y, z);
     const v = .84 + h2 * .3, tall = ok ? .62 + h3 * .5 + bm.meadow * .35 : 0; grass.setMatrixAt(k, m.compose(p, q, s.set(ok ? .6 + h1 * .45 : 0, tall, ok ? .6 + h1 * .45 : 0))); grass.setColorAt(k, c.setRGB(v * 1.04, v, v * .82));
     const bloom = ok && hash(i * 7.7, j * 4.3) < .1 + bm.meadow * .12 ? .75 + h3 * .4 : 0; cells.setX(k, Math.floor(h1 * 3.99 % 4) === 2 ? 0 : Math.floor(h1 * 3.99) / 8); flowers.setMatrixAt(k, m.compose(p, q, s.setScalar(bloom)));

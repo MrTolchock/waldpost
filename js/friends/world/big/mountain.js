@@ -75,7 +75,7 @@ export function mountainMaterial(look, plain = false) {
 
 /** One picture for all of the mountain and its sea of fog: soft patches (red), a fine grain (green), ripples the wind has
     combed (blue). One look into it per pixel does what three did. Mirrored at its edges, so it needs none that meet. */
-function* alpsPicture(T) {
+export function* alpsPicture(T) {
   if (T.alps) return; const S = 512, data = new Uint8Array(S * S * 4), n = (x, y) => vnoise(x, y);
   for (let j = 0; j < S; j++) {
     for (let i = 0; i < S; i++) { const x = i / S * 16, y = j / S * 16, o = (j * S + i) * 4, wx = n(x * .5 + 9, y * .5) * 1.6;
