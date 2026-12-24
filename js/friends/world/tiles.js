@@ -21,6 +21,7 @@ export class Buffer {
   get count() { return this.n; }
   /** Append a template, rotated about y by `ry`, scaled and moved; normals `up` keeps foliage lit like the ground. */
   add(t, {x = 0, y = 0, z = 0, ry = 0, sx = 1, sy = 1, sz = 1, c = null, up = false, cell = null}) {
+    if (cell?.box) t = fitted(t, cell);
     const n = t.pos.length / 3, base = this.n; this.grow(base + n, this.ni + t.idx.length);
     const cs = Math.cos(ry), sn = Math.sin(ry), cr = c ? c.r : 1, cg = c ? c.g : 1, cb = c ? c.b : 1, P = this.pos, N = this.nor, U = this.uv, K = this.col;
     for (let i = 0, v = base; i < n; i++, v++) {
@@ -54,6 +55,14 @@ export class Buffer {
   }
 }
 export const template = (g, color = null) => { const t = {pos: [...g.attributes.position.array], nor: [...g.attributes.normal.array], uv: g.attributes.uv ? [...g.attributes.uv.array] : null, idx: g.index ? [...g.index.array] : [...Array(g.attributes.position.count).keys()], col: g.attributes.color ? [...g.attributes.color.array] : null}; if (color) t.col = t.pos.map((_, i) => [color.r, color.g, color.b][i % 3]); return t; };
+/** The same card, only as large as what is painted in its cell of the atlas (`box`: left, right, bottom, top, 0 … 1): the
+    empty rim round a flower looks like nothing, but the graphics card had to look at every pixel of it. */
+function fitted(t, cell) {
+  if (!t.flat) return t; let fit = t.fits?.get(cell); if (fit) return fit;
+  const [l, r, b, h] = cell.box, pos = t.pos.slice(), uv = t.uv.slice(), at = (q, k, u, v) => { const p = i => t.pos[(q + i) * 3 + k]; return (p(0) * (1 - u) + p(1) * u) * v + (p(2) * (1 - u) + p(3) * u) * (1 - v); };   // corners as PlaneGeometry lists them
+  for (let i = 0; i < pos.length / 3; i++) { const q = i & ~3, u = t.uv[i * 2] > .5 ? r : l, v = t.uv[i * 2 + 1] > .5 ? h : b; for (let k = 0; k < 3; k++) pos[i * 3 + k] = at(q, k, u, v); uv[i * 2] = u; uv[i * 2 + 1] = v; }
+  fit = {...t, pos, uv, fits: null}; (t.fits ??= new Map()).set(cell, fit); return fit;
+}
 /** A polyhedron as three.js makes it (every face with its own corners) welded into shared points, so that
     computeVertexNormals shades it smoothly instead of facet by facet. Only the positions are kept. */
 export function weld(g) {
@@ -62,7 +71,7 @@ export function weld(g) {
     let k = seen.get(key); if (k === undefined) { k = pos.length / 3; seen.set(key, k); pos.push(x, y, z); } idx.push(k); }
   g.dispose(); const out = new THREE.BufferGeometry(); out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); out.setIndex(idx); return out;
 }
-export const quads = (w, h, angles, lift = 0) => { const parts = angles.map(a => new THREE.PlaneGeometry(w, h).translate(0, h / 2 + lift, 0).rotateY(a)); const b = new Buffer(false); parts.forEach(p => b.addGeometry(p)); return template(b.geometry()); };
+export const quads = (w, h, angles, lift = 0) => { const parts = angles.map(a => new THREE.PlaneGeometry(w, h).translate(0, h / 2 + lift, 0).rotateY(a)); const b = new Buffer(false); parts.forEach(p => b.addGeometry(p)); return Object.assign(template(b.geometry()), {flat: true}); };
 // Atlas cells as [u0, v0, du, dv] (v from the bottom, as three.js flips canvas textures).
 const cell = (col, row, w = 1, h = 1) => [col / 4, 1 - (row + h) / 4, w / 4, h / 4];
 const ATLAS = {daisy: cell(0, 0), buttercup: cell(1, 0), bell: cell(2, 0), campion: cell(3, 0), clover: cell(0, 1), litter: cell(1, 1), fern: cell(2, 1), reeds: cell(3, 1), grass: cell(0, 2, 2, 1), crownA: cell(0, 3, 2, 1), crownB: cell(2, 3, 2, 1)};
@@ -75,7 +84,7 @@ export function templates() {
   T.grass = quads(.62, .3, [0, Math.PI / 2, Math.PI / 4]);
   T.flower = quads(.3, .3, [0, Math.PI / 2]);
   T.bell = quads(.34, .44, [0, Math.PI / 2]);
-  T.flat = template(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2));
+  T.flat = Object.assign(template(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2)), {flat: true});
   T.reeds = quads(.9, 1.3, [0, Math.PI / 3, -Math.PI / 3], -.05);
   T.crown = quads(1, .5, [0, Math.PI / 2]);
   { const fronds = new Buffer(false); for (let k = 0; k < 8; k++) { const g = new THREE.PlaneGeometry(.34, 1, 1, 5), p = g.attributes.position; g.translate(0, .5, 0); for (let i = 0; i < p.count; i++) { const y = p.getY(i); p.setXYZ(i, p.getX(i), Math.sin(y * 1.9) * .62, y * .9 + y * y * .25); } g.rotateY(k / 8 * TAU + Math.sin(k * 7.3) * .3); fronds.addGeometry(g); } T.fern = template(fronds.geometry()); }

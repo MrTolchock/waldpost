@@ -11,6 +11,16 @@ export const ATLAS = {
   white: [7.4 / 8, 1 - 1.6 / 4, .2 / 8, .2 / 4], tallgrass: cell(4, 2, 2, 1), bush: cell(6, 2), sedge: cell(7, 2), spruceFar: cell(4, 3), birchFar: cell(5, 3), snagFar: cell(6, 3), yellowLeaves: cell(7, 3),
 };
 
+/* What is painted in each cell (left, right, bottom, top, with a small rim for the coarser copies used far away), so that
+   the cards need not be larger (tiles.js, `fitted`). Measured from the finished atlas; after repainting a cell, run
+   `node tools/plants/boxes.cjs`, which compares and prints them. */
+export const BOXES = {
+  daisy: [.17, .83, .16, .84], buttercup: [.18, .82, .21, .83], bell: [.45, .71, 0, .98], campion: [.21, .79, .23, .79], litter: [.02, .94, 0, .98], reeds: [.12, .8, 0, .97],
+  poppy: [.08, .92, .08, .92], cornflower: [.11, .89, .13, .89], heather: [.11, .95, 0, .95], lilypad: [.02, .97, .02, .98], lily: [.05, .95, .05, .95], cattail: [.13, .86, 0, .96],
+  bush: [.01, 1, 0, .88], sedge: [0, 1, 0, .84], spruceFar: [.09, .91, 0, 1], birchFar: [.14, .87, 0, 1], snagFar: [.29, .73, 0, .92],
+};
+for (const k in BOXES) ATLAS[k].box = BOXES[k];
+
 /** Draw the new cells (columns 4–7) onto the atlas canvas. */
 export function drawBigCells(g) {
   const at = (col, row, fn, w = 1) => { g.save(); g.beginPath(); g.rect(col * 256 + 4, row * 256 + 4, 256 * w - 8, 248); g.clip(); g.translate(col * 256 + 128 * w, row * 256 + 128); fn(); g.restore(); };

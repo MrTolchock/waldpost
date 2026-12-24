@@ -39,7 +39,7 @@ export const STOPS = [
 ];
 /* «Genaue Messung», about 20 minutes: first the pictures per second everywhere, at full sharpness and at the
    lowest the game falls to by itself, then these places taken apart (speed-parts.js). Ended early, it shows what it has. */
-const APART = ['Teich', 'Zuhause im Regen', 'Dachs im Regen', 'Fels und Höhleneingang', 'Schneeberg', 'Grosse Höhle', 'Sumpf', 'Höhle hinter dem Wasserfall', 'Biberburg innen', 'Picknicktisch', 'Langer Weg durch den Wald', christmasTime() ? 'Tannenbaum am Abend' : 'Zuhause am Abend'];
+const APART = ['Teich', 'Reh', 'Zuhause im Regen', 'Dachs im Regen', 'Fels und Höhleneingang', 'Schneeberg', 'Grosse Höhle', 'Sumpf', 'Höhle hinter dem Wasserfall', 'Biberburg innen', 'Picknicktisch', 'Langer Weg durch den Wald', christmasTime() ? 'Tannenbaum am Abend' : 'Zuhause am Abend'];
 /* «Bildvergleich»: the ways to smooth the picture's edges that this start can draw (picture.js), each with less and less
    sharpness, at the same spots, standing still; every way twice, there and back, so that something that only happens
    after a while does not count for one of them. */
