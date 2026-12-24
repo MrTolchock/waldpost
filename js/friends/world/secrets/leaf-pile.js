@@ -5,9 +5,9 @@ import {THREE} from '../../../scene/materials.js';
 import {AUTUMN, TAU, ease, leaf, lumpy, mesh, painted, part, trick} from './common.js';
 import {fbm, rng} from '../noise.js';
 
-const AT = [-12.5, 18], WIDE = 1.45, HIGH = .66, COUNT = 720, T = {low: .95, land: 1.45, up: 3.5, out: 6.1, end: 7.4};
+const WIDE = 1.45, HIGH = .66, COUNT = 720, T = {low: .95, land: 1.45, up: 3.5, out: 6.1, end: 7.4};
 
-export function leafPile(c) {
+export function leafPile(c, AT = [-12.5, 18]) {
   const R = rng(18), place = {x: AT[0], z: AT[1], up: .35}, leaves = []; let heap = null, mound = null, run = null, open = 0, lastRustle = 0;
   const m = new THREE.Matrix4(), s = new THREE.Vector3(), e = new THREE.Euler(), q = new THREE.Quaternion(), white = new THREE.Color('#fff');
   const high = r => HIGH * Math.max(0, 1 - (r / WIDE) ** 2) ** 1.25;

@@ -5,7 +5,7 @@ import {THREE} from '../../../scene/materials.js';
 import {TAU, blob, ease, mesh, part, shape, painted, trick, twig} from './common.js';
 import {fbm, rng} from '../noise.js';
 
-const AT = [9.5, 29], RAD = .82, HIGH = .72, ANTS = 84, BEARERS = 11, T = {down: .95, lift: 4.1, top: 8.8, end: 10.2};
+const RAD = .82, HIGH = .72, ANTS = 84, BEARERS = 11, T = {down: .95, lift: 4.1, top: 8.8, end: 10.2};
 /** How high the dome is, `r` from its middle. */
 const dome = r => { const k = Math.min(1, r / RAD); return HIGH * (1 - k * k) ** 1.25 * (1 + .12 * k); };
 
@@ -14,7 +14,7 @@ const ant = () => shape([[new THREE.SphereGeometry(1, 9, 7).scale(.0125, .0115, 
   ...[-1, 1].flatMap(s => [...[[.009, .02], [.003, 0], [-.003, -.022]].map(([z, dz]) => [twig([[s * .005, .013, z], [s * .017, .021, z + dz * .5], [s * .028, .001, z + dz]], .0016, .001, 3), '#3a1c14']), [twig([[s * .004, .02, .028], [s * .01, .028, .037], [s * .013, .021, .05]], .0012, .0008, 3), '#3a1c14']])]);
 const raspberry = () => { const g = new THREE.SphereGeometry(1, 12, 9), p = g.attributes.position, list = []; g.dispose(); void p; for (let k = 0; k < 34; k++) { const v = 1 - (k + .5) / 34 * 1.75, r = Math.sqrt(Math.max(0, 1 - v * v)), a = k * 2.4; list.push([new THREE.SphereGeometry(.0155, 8, 6).translate(Math.cos(a) * r * .034, .04 + v * .036, Math.sin(a) * r * .034), k % 3 ? '#b3243a' : '#c9354a']); } list.push([new THREE.SphereGeometry(.033, 10, 8).translate(0, .04, 0), '#8f1a2e']); return list; };
 
-export function antHill(c) {
+export function antHill(c, AT = [9.5, 29]) {
   const [hx, hz] = AT, g = c.groundY, y0 = g(...AT), stand = {x: hx + 1.42, z: hz - .3}, spot = {x: hx + .98, z: hz + .16}, place = {x: hx + .35, z: hz + .35, up: .3, stand, touch: [[hx, y0 + .35, hz, .75]]}, R = rng(17), ants = [], m = new THREE.Matrix4(), q = new THREE.Quaternion(), q2 = new THREE.Quaternion(), v = new THREE.Vector3(), s = new THREE.Vector3(), n = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0); let swarm = null, loads = null, berry = null, shade = null, run = null, gone = 9;
   // the ground round the hill, looked up once every 25 cm: the ants ask for it hundreds of times in every picture
   const N = 40, STEP = .25, X0 = hx - N * STEP / 2, Z0 = hz - N * STEP / 2, table = new Float32Array((N + 1) * (N + 1)).fill(NaN), corner = (i, j) => { const k = j * (N + 1) + i; if (table[k] !== table[k]) table[k] = g(X0 + i * STEP, Z0 + j * STEP); return table[k]; };

@@ -6,9 +6,9 @@ import {TAU, blob, leaf, lumpy, mesh, trick, twig, AUTUMN} from './common.js';
 import {reach} from '../textures.js';
 import {fbm, rng} from '../noise.js';
 
-const AT = [-6.5, 13], LONG = .58, RINGS = 34, SIDES = 12, ROUND = [[.55, -.22], [.3, .12], [-.05, .36], [-.5, .42], [-.8, .2], [-.66, -.06], [-.28, .02], [.1, -.12], [.42, -.36], [.75, -.46], [.86, -.34]], T = {come: 4.6, look: 7.0, end: 10.2};
+const LONG = .58, RINGS = 34, SIDES = 12, ROUND = [[.55, -.22], [.3, .12], [-.05, .36], [-.5, .42], [-.8, .2], [-.66, -.06], [-.28, .02], [.1, -.12], [.42, -.36], [.75, -.46], [.86, -.34]], T = {come: 4.6, look: 7.0, end: 10.2};
 
-export function fireSalamander(c) {
+export function fireSalamander(c, AT = [-6.5, 13]) {
   const g = c.groundY, y0 = g(...AT), stand = {x: AT[0] - 1.34, z: AT[1] - .16}, place = {x: AT[0] - .3, z: AT[1] + .15, up: .05, stand, off: true}, path = new THREE.CatmullRomCurve3(ROUND.map(([x, z]) => new THREE.Vector3(AT[0] + x, 0, AT[1] + z)), true), len = path.getLength(), spine = Array.from({length: RINGS}, () => new THREE.Vector3()), v = new THREE.Vector3(), a = new THREE.Vector3(); let body = null, eyes = null, legs = [], shade = null, run = null, d = 0, out = 0, pause = 0, lift = 0, step = 0;
   // the body's half width and half height from the snout (0) to the tip of the tail (1)
   const WIDE = [[0, .012], [.03, .034], [.09, .047], [.15, .043], [.2, .034], [.27, .043], [.38, .049], [.5, .042], [.57, .031], [.66, .026], [.82, .016], [1, .003]], FLAT = [[0, .009], [.05, .02], [.1, .026], [.18, .024], [.27, .033], [.4, .036], [.52, .031], [.6, .026], [.8, .016], [1, .003]], on = (list, u) => { let i = 1; while (i < list.length - 1 && list[i][0] < u) i++; const [u0, a0] = list[i - 1], [u1, a1] = list[i], k = Math.max(0, Math.min(1, (u - u0) / (u1 - u0))); return a0 + (a1 - a0) * k * k * (3 - 2 * k); };

@@ -99,6 +99,7 @@ export const TRAILS = [
   // face to the rim and along it to the Steinbock's crag (the first `ramp` points are graded into the slope, see RAMPS;
   // a third number is the way's height there)
   {id: 'ibex-cave', pts: [[86.6, -46.2], [72.6, -47.4, 4.4], [70.9, -49.2, 5.2], [72.8, -50.8, 6], [80.6, -52.4, 10.4], [80.2, -55, 11.3], [77.2, -55.1], [75.6, -54.6], [74.4, -53.8]], w: .7, ramp: 7},
+  {id: 'swamp-birch', pts: [[-42.8, 63.6], [-46.5, 60], [-51, 56.6], [-55.5, 52.2]], w: .75},   // from the far end of the Steg to Blaumeise
 ];
 /* Trails graded into steep ground so that Fuchs can climb it: along the first `ramp` points of the trail the ground
    rises evenly (by the way walked) between the heights given at its points (the hillside's own height at the first and
@@ -120,6 +121,11 @@ export const CROSSINGS = [
   {kind: 'planks', a: [-17.5, 70.5], b: [-17, 77]},
   {kind: 'planks', a: [-17, 77], b: [-22, 82.5]},
   {kind: 'planks', a: [-22, 82.5], b: [-28.5, 84]},
+  // on past Frosch and out on the other side, towards Blaumeise
+  {kind: 'planks', a: [-28.5, 84], b: [-34.5, 81]},
+  {kind: 'planks', a: [-34.5, 81], b: [-35.5, 74]},
+  {kind: 'planks', a: [-35.5, 74], b: [-38.5, 68]},
+  {kind: 'planks', a: [-38.5, 68], b: [-42.8, 63.6]},
 ];
 
 const pin = (x, y) => ({pu: x / 1024, pv: y / 768});

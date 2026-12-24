@@ -30,6 +30,11 @@ export function createAmbience({scene, camera, canvasTex, terrain, groundY, rand
   const veilTex = canvasTex(128, 64, g => { for (let k = 0; k < 9; k++) { const x = 24 + random() * 80, y = 26 + random() * 14, q = g.createRadialGradient(x, y, 0, x, y, 24); q.addColorStop(0, 'rgba(255,255,255,.3)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, 128, 64); } });
   const veils = [], S = terrain.swamp; for (let k = 0; k < 900 && veils.length < 34; k++) { const pool = terrain.pools[k % (terrain.pools.length + 2)], big = pool || {x: S.x, z: S.z, rx: S.rx, rz: S.rz}, x = big.x + r(-1, 1) * big.rx, z = big.z + r(-1, 1) * (big.rz || big.rx); if (terrain.stillDepth(x, z) > .12 && veils.filter(v => Math.hypot(v.x - x, v.z - z) < 3.2).length === 0) veils.push({x, z, y: terrain.stillLevel ? terrain.site(x, z).still : 0, a: r(0, TAU), w: r(5, 8.5), deep: terrain.swampMask(x, z) > .04 ? 1 : 0}); }
   const mist = veils.length ? new THREE.InstancedMesh(new THREE.PlaneGeometry(1, .34), new THREE.MeshBasicMaterial({map: veilTex, color: '#f3f7ef', transparent: true, opacity: .3, depthWrite: false}), veils.length) : null, vm = new THREE.Matrix4();
+  // Over the swamp a veil thins out before it reaches the Steg's boards, which would cut it off along a hard line.
+  if (mist) { mist.geometry.setAttribute('aDeep', new THREE.InstancedBufferAttribute(new Float32Array(veils.map(v => v.deep)), 1));
+    mist.material.onBeforeCompile = s => {
+      s.vertexShader = 'attribute float aDeep;varying float vThin;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvThin=mix(9.,position.y*instanceMatrix[1].y,aDeep);');
+      s.fragmentShader = 'varying float vThin;\n' + s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\ndiffuseColor.a*=smoothstep(-.4,.35,vThin);'); }; }
   if (mist) { mist.name = 'drifting mist'; mist.frustumCulled = false; mist.renderOrder = 4; scene.add(mist);
     veils.forEach((v, i) => mist.setColorAt(i, new THREE.Color(v.deep ? '#9daa97' : '#ffffff'))); }   // greyer over the dark swamp, where white streaks would shine
 

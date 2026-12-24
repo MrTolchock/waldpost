@@ -6,7 +6,7 @@ import {TAU, ease, lumpy, mesh, part, trick, twig} from './common.js';
 import {limb, pelt} from './creature.js';
 import {fbm, rng} from '../noise.js';
 
-const AT = [-2.6, 36.2], OLD = [[-1.5, -.75, .8], [-2.6, -.1, .62]], T = {dig: 1.2, heaves: [1.35, 2.15, 2.85, 3.4], up: 3.9, down: 7.5, away: 8.0, end: 11.0}, CRUMBS = 60, RUN = 3.4;
+const OLD = [[-1.5, -.75, .8], [-2.6, -.1, .62]], T = {dig: 1.2, heaves: [1.35, 2.15, 2.85, 3.4], up: 3.9, down: 7.5, away: 8.0, end: 11.0}, CRUMBS = 60, RUN = 3.4;
 
 /** The mole, as much of it as looks out of the earth: black velvet, a bare pink snout that is never still, eyes as small as
     pinheads, and hands like two shovels. Its face to +z. */
@@ -32,7 +32,7 @@ export function velvetMole() {
   g.add(body); return {g, body, head, snout, paws, coat};
 }
 
-export function moleHill(c) {
+export function moleHill(c, AT = [-2.6, 36.2]) {
   const g = c.groundY, y0 = g(...AT), stand = {x: AT[0] + 1.12, z: AT[1] - .4}, place = {x: AT[0], z: AT[1], up: .15, stand}, R = rng(51), v = new THREE.Vector3(), m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), crumbs = [], HEAP = [.42, .26]; let hill = null, digger = null, ridge = null, pile = null, run = null, grown = .55, dug = 0, next = 0, gone = false;
   const earth = (x, y, z) => new THREE.Color('#5a4029').multiplyScalar(.5 + .95 * fbm(x * 17 + 3, z * 17 + y * 13)), heap = (r, h, seed) => { const o = new THREE.RingGeometry(.001, 1, 64, 22).rotateX(-Math.PI / 2), p = o.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), d = Math.min(1, Math.hypot(x, z)), k = (1 - d * d) ** 1.4, n = fbm(x * 5 + seed, z * 5); p.setXYZ(i, x * r * (1 + (n - .5) * .3), k * h * (1 + (n - .5) * .7) + ((fbm(x * 15, z * 15 + seed) - .5) * .05 + (fbm(x * 34 + 7, z * 34 + seed) - .5) * .05) * (d < .95 ? 1 : 0) - (d > .98 ? .03 : 0), z * r * (1 + (n - .5) * .3)); } o.computeVertexNormals(); return o; };
   const clods = (r, h, n) => { const o = []; for (let k = 0; k < n; k++) { const a = R() * TAU, d = Math.sqrt(R()) * 1.15, z = .012 + R() * R() * .03; o.push([lumpy(new THREE.IcosahedronGeometry(1, 1), .3, 2, k).scale(z, z * .8, z).translate(Math.cos(a) * d * r, Math.max(0, (1 - Math.min(1, d) ** 2) ** 1.4 * h) + z * .55, Math.sin(a) * d * r), new THREE.Color('#644730').multiplyScalar(.55 + R() * .6)]); } return o; };

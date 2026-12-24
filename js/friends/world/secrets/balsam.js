@@ -6,9 +6,9 @@ import {TAU, ease, leaf, mesh, part, shape, painted, trick, twig} from './common
 import {reach} from '../textures.js';
 import {rng} from '../noise.js';
 
-const AT = [16.5, 16], T = {first: 1.15, second: 3.5, end: 6.6}, SEEDS = 72;
+const T = {first: 1.15, second: 3.5, end: 6.6}, SEEDS = 72;
 
-export function touchMeNot(c) {
+export function touchMeNot(c, AT = [16.5, 16]) {
   const g = c.groundY, y0 = g(...AT), stand = {x: AT[0] - .92, z: AT[1] - .42}, place = {x: AT[0], z: AT[1], up: .6, stand, touch: [[AT[0], y0 + .55, AT[1], .65]]}, R = rng(23), pods = [], seeds = [], m = new THREE.Matrix4(), q = new THREE.Quaternion(), q2 = new THREE.Quaternion(), v = new THREE.Vector3(), s = new THREE.Vector3(), X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), uniforms = {uShake: {value: 9}, uTime: {value: 0}}; let shut = null, burst = null, grains = null, run = null, shake = 9, next = 0;
   const lay = () => { for (const p of pods) { p.open = 0; p.at = -1; } };
   const pop = p => { if (p.at >= 0) return; p.at = 0; shake = Math.min(shake, .12); c.cue('pop', .5 + .3 * R()); for (let k = 0; k < 7; k++) { const e = seeds[next = (next + 1) % SEEDS], a = R() * TAU; e.p.set(p.x, p.y - .06, p.z); e.v.set(Math.cos(a) * (.9 + R() * 1.5), 1.5 + R() * 1.9, Math.sin(a) * (.9 + R() * 1.5)); e.life = 4; } };

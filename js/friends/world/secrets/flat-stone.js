@@ -5,12 +5,12 @@ import {THREE} from '../../../scene/materials.js';
 import {TAU, ease, lumpy, mesh, part, shape, painted, trick, twig} from './common.js';
 import {fbm, rng} from '../noise.js';
 
-const AT = [-10, 3.5], T = {hands: .55, up: 1.55, down: 6.1, laid: 7.0, end: 7.6}, OPEN = 1.12, HALF = .56, DEEP = .45, TURN = 1.0;   // TURN: the edge it turns on lies to the back, so that the child sees below it
+const T = {hands: .55, up: 1.55, down: 6.1, laid: 7.0, end: 7.6}, OPEN = 1.12, HALF = .56, DEEP = .45, TURN = 1.0;   // TURN: the edge it turns on lies to the back, so that the child sees below it
 
 const woodlouse = () => { const g = new THREE.SphereGeometry(1, 14, 10).scale(.04, .024, .064), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, Math.max(.001, p.getY(i) + .008)); g.computeVertexNormals(); return shape([[g, (x, y, z) => Math.sin(z * 520) > .55 ? '#26262b' : '#5a5b63'], ...[-1, 1].map(s => [twig([[s * .008, .012, .05], [s * .022, .016, .072], [s * .034, .006, .084]], .0022, .001, 3), '#3c3c42'])]); };
 const beetle = () => shape([[new THREE.SphereGeometry(1, 16, 10).scale(.036, .028, .054).translate(0, .034, -.014), (x, y) => Math.abs(x) < .0022 ? '#0d0d12' : y > .052 ? '#5a6890' : '#23283c'], [new THREE.SphereGeometry(1, 12, 8).scale(.027, .02, .02).translate(0, .031, .044), '#1f2334'], [new THREE.SphereGeometry(1, 10, 8).scale(.015, .013, .014).translate(0, .028, .066), '#14161f'], ...[-1, 1].flatMap(s => [[.03, .02, .5], [0, .028, 0], [-.03, .034, -.6]].map(([z, w, a]) => [twig([[s * .024, .028, z], [s * (.046 + w * .3), .04, z + a * .026], [s * (.062 + w * .4), .002, z + a * .055]], .0036, .002, 4), '#15171f'])), ...[-1, 1].map(s => [twig([[s * .008, .032, .074], [s * .026, .042, .1], [s * .042, .034, .118]], .0024, .0014, 3), '#15171f'])]);
 
-export function flatStone(c) {
+export function flatStone(c, AT = [-10, 3.5]) {
   const R = rng(35), place = {x: AT[0], z: AT[1], up: .1, stand: {x: AT[0] - HALF - .4, z: AT[1] - .05}}; let slab = null, bugs = [], worm = null, run = null, lid = 0, y0 = 0;
   const hinge = new THREE.Vector3(), v = new THREE.Vector3(), m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), WORM = 17;
   const home = b => { b.x = b.hx; b.z = b.hz; b.yaw = b.hy; b.away = 0; b.o.visible = false; b.o.scale.setScalar(1); b.ball = 0; };

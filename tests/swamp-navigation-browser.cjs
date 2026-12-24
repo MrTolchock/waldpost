@@ -24,6 +24,9 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',out=process.en
   await page.screenshot({path:out+'/frog-'+width+'.png'});
   await page.evaluate(()=>FK.friendsForest.walkTo(-9.5,58));await arrive(-9.5,58);
   console.log('PASS Steg return to shore, viewport '+width);
+  // Right through: in at Blaumeise's end, past Frosch, out at the old one.
+  await page.evaluate(()=>FK.friendsForest.teleport(-45,61.5));await page.evaluate(()=>FK.friendsForest.walkTo(-27.2,83.7));await arrive(-27.2,83.7);await page.evaluate(()=>FK.friendsForest.walkTo(-9.5,58));await arrive(-9.5,58);
+  console.log('PASS right through the swamp, viewport '+width);
   // The actual movement engine must stop continuous steering at the deck edge, not enter dry bog.
   const steering=await page.evaluate(()=>{
    const F=FK.friendsForest;F.teleport(-17.25,73.75);const before=F.position,time=FK.friendsView().time;
