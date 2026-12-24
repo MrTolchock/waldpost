@@ -6,9 +6,9 @@ import {THREE} from '../../../scene/materials.js';
 import {TAU, ease, leaf, mesh, part, shape, painted, trick, twig} from './common.js';
 import {fbm, rng} from '../noise.js';
 
-const AT = [-8.5, -19], T = {first: .9, apart: .62, moth: 4.6, end: 11}, OPENING = 1.7;
+const T = {first: .9, apart: .62, moth: 4.6, end: 11}, OPENING = 1.7;
 
-export function nightCatchfly(c) {
+export function nightCatchfly(c, AT = [-8.5, -19]) {
   const g = c.groundY, y0 = g(...AT), stand = {x: AT[0] - .98, z: AT[1] - .35}, place = {x: AT[0], z: AT[1], up: .7, stand, touch: [[AT[0], y0 + .75, AT[1], .65]]}, R = rng(77), flowers = [], TUBE = .043, m = new THREE.Matrix4(), base = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), s = new THREE.Vector3(), a = new THREE.Vector3(), X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0); let petals = null, cups = null, threads = null, moth = null, run = null, dusk = 0, visit = 0;
   return {
     kind: 'catchfly', reach: .5, size: .7, at: AT, places: [place],

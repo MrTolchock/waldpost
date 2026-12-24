@@ -5,7 +5,7 @@ import {TAU, ease, leaf, mesh, part, trick, twig} from './common.js';
 import {reach} from '../textures.js';
 import {rng} from '../noise.js';
 
-const AT = [-24, 4], MANY = 5, T = {off: 1.3, land: 3.6, leave: 7.4, end: 9.0}, S = 256;
+const MANY = 5, T = {off: 1.3, land: 3.6, leave: 7.4, end: 9.0}, S = 256;
 
 /** The right wings of a peacock, seen from above: rust-red, a dark edge, one great eye on each. */
 function wings() {
@@ -19,7 +19,7 @@ function wings() {
   const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4; return map;
 }
 
-export function peacocks(c) {
+export function peacocks(c, AT = [-24, 4]) {
   const g = c.groundY, y0 = g(...AT), stand = {x: AT[0] - 1.0, z: AT[1] - .1}, place = {x: AT[0], z: AT[1], up: .7, stand, touch: [[AT[0], y0 + .75, AT[1], .7]]}, R = rng(31), seats = [], list = [], v = new THREE.Vector3(), nose = new THREE.Vector3(); let run = null;
   const seat = b => { const free = seats.filter(s => !list.some(o => o !== b && o.seat === s)); return free[Math.floor(R() * free.length)]; };
   const fly = (b, to, time) => { b.from.copy(b.p); b.to = to; b.t = 0; b.dur = time; b.seat = to === 'nose' ? null : to; b.turn = R() * TAU; };

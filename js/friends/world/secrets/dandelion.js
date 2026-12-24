@@ -5,7 +5,7 @@ import {TAU, ease, mesh, part, trick, twig} from './common.js';
 import {reach} from '../textures.js';
 import {rng} from '../noise.js';
 
-const AT = [-2.6, 5.4], CLOCKS = [[0, 0, .8], [1.0, .3, .66], [-.95, .5, .7], [.35, -1.0, .82], [-.6, -.85, .6], [.45, 1.1, .56]], SEEDS = 96, BLOW = [1.55, 2.75], LONG = 6.6, FLIGHT = 11;
+const CLOCKS = [[0, 0, .8], [1.0, .3, .66], [-.95, .5, .7], [.35, -1.0, .82], [-.6, -.85, .6], [.45, 1.1, .56]], SEEDS = 96, BLOW = [1.55, 2.75], LONG = 6.6, FLIGHT = 11;
 
 function seedPicture() {
   const S = 128, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'); g.lineCap = 'round'; g.fillStyle = 'rgba(255,255,255,.012)'; g.fillRect(0, 0, S, S);
@@ -15,7 +15,7 @@ function seedPicture() {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; return t;
 }
 
-export function dandelions(c) {
+export function dandelions(c, AT = [-2.6, 5.4]) {
   const R = rng(66), places = CLOCKS.map(([dx, dz, h]) => ({x: AT[0] + dx, z: AT[1] + dz, h, up: h, bare: false, grown: 1, since: 0})), seeds = []; let heads = null, run = null;
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), to = new THREE.Quaternion(), v = new THREE.Vector3(), s = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), spin = new THREE.Quaternion();
   const top = p => c.groundY(p.x, p.z) + p.h;
