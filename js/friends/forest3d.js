@@ -19,6 +19,7 @@ import {alpine} from './world/big/mountain.js';
 import {PEAK as MOUNTAIN} from './world/big/layout.js';
 import {createPanorama} from './world/panorama.js';
 import {createBats} from './world/big/bats.js';
+import {createCaveLife} from './world/big/cave-life.js';
 import {createCastShadows} from './world/shadows.js';
 import {createAppleTree} from './world/apple-tree.js';
 import {createLogWalk} from './world/log-walk.js';
@@ -158,6 +159,17 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     todBase.dir.set(lerp(a.dir[0], b.dir[0], u), lerp(a.dir[1], b.dir[1], u), lerp(a.dir[2], b.dir[2], u)).normalize();
   }
   const dusk = () => THREE.MathUtils.smoothstep(tod, .62, 1);
+  /* In the cave Fuchs stands in the light of what is near him: crystals and lake from all round and from behind, the
+     lantern from the front, and in the shaft of daylight the sun. */
+  const LANTERN = new THREE.Color('#ffa45c'), DIM = new THREE.Color('#5f7391'), caveSky = new THREE.Color(), rimmed = new THREE.Color();
+  function underRock(k) {
+    const l = caveLife.light, g = l.glow, most = Math.max(.001, g.r, g.g, g.b), lum = Math.min(1.4, most), day = Math.min(1, l.day * 1.3);
+    caveSky.copy(DIM).lerp(rimmed.setRGB(g.r / most, g.g / most, g.b / most), Math.min(.72, lum * 1.1)); rimmed.copy(caveSky).lerp(todBase.sun, Math.max(day * .7, l.beam)); caveSky.lerp(todBase.sun, day * .5);
+    sun.color.lerp(rimmed, k); sun.intensity = lerp(sun.intensity, .5 + 1.5 * lum + 1.1 * day + 2.6 * l.beam, k);
+    hemi.color.lerp(caveSky, k); hemi.groundColor.lerp(CAVE_DARK, k * .8); hemi.intensity = lerp(hemi.intensity, .42 + .6 * lum + .55 * day + .7 * l.beam, k);
+    const near = inGeode() ? 1 : lampK;   // not before the rock round the mouth is out of the picture: it would shine on that too
+    fill.color.lerp(LANTERN, k * near * Math.min(1, l.lamp)); fill.intensity = lerp(fill.intensity, .3 + near * (.25 + .62 * l.lamp), k);
+  }
   function updateWeather(dt, time, reduced) {
     const w = weather.state, f = w.fresh; let r = w.rain;
     tod += THREE.MathUtils.clamp(todTo - tod, -dt / 30, dt / 30); blendTod();
@@ -170,8 +182,8 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     // the water takes the light of the hour: the evening sky lies in it, and it darkens with the wood
     { const e = dusk(), day = valley.material.uniforms.uDay.value.setRGB(1 - .38 * e, 1 - .5 * e, 1 - .42 * e).multiplyScalar(1 - .2 * r); if (look.M.water) { const u = look.M.water.uniforms; u.uDay.value.copy(day); u.uSun.value.copy(WATER_SUN).lerp(todBase.sun, e); u.uSky.value.copy(WATER_SKY).lerp(EVENING, e * .9); } }
     // under the rock: no sun and little sky on Fuchs, a cool light as from the crystals; the sky itself goes out
-    { const ck = caveEase(); if (ck > 0) { sun.intensity *= 1 - .9 * ck; hemi.intensity *= 1 - .58 * ck; fill.intensity *= 1 + .5 * ck; skyU.top.value.multiplyScalar(1 - ck); skyU.horizon.value.multiplyScalar(1 - ck); skyU.glow.value *= 1 - ck; }
-      fill.color.copy(FILL).lerp(EVENING_FILL, dusk()).lerp(visits.inside ? DEN_FILL : CAVE_FILL, ck); if (buried()) hemi.color.copy(DEN_SKY); horizon.visible = ck < .97; r *= 1 - ck;
+    { const ck = caveEase(); if (ck > 0 && buried() && !inGeode()) { sun.intensity *= 1 - .9 * ck; hemi.intensity *= 1 - .58 * ck; fill.intensity *= 1 + .5 * ck; } if (ck > 0) { skyU.top.value.multiplyScalar(1 - ck); skyU.horizon.value.multiplyScalar(1 - ck); skyU.glow.value *= 1 - ck; }
+      fill.color.copy(FILL).lerp(EVENING_FILL, dusk()).lerp(visits.inside && !inGeode() ? DEN_FILL : CAVE_FILL, ck); if (buried() && !inGeode()) hemi.color.copy(DEN_SKY); else if (ck > 0) underRock(ck); horizon.visible = ck < .97; r *= 1 - ck;
       caveLight.time.value = reduced ? 0 : time; caveLight.day.value.copy(todBase.sun).multiplyScalar(todBase.si / 2.6 * (1 - .55 * w.rain)); }
     sound.storm = w.rain;
     sound.rain = r;
@@ -242,7 +254,8 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   const foxRig = noCast(characters.fox(FOX_H)), fox = foxRig.group, foxShadow = contact(.42), pos = new THREE.Vector3(forestPlaces.home.x, 0, forestPlaces.home.z), vel = new THREE.Vector2();
   fox.name = 'fox'; scene.add(fox);
   const gear = createFoxGear(foxRig), finds = createFinds({scene, world: WORLD, software});   // his backpack, hat and mittens; mushrooms beside the trails
-  const visits = createVisits({scene, camera, groundY, onIn() { moodSnap = visits.open; if (visits.room.dir) streamer.setView({back: 12, tan: Math.min(3, Math.tan(THREE.MathUtils.degToRad(wideFov / 2)) * camera.aspect * 1.5 + .15), near: .55, far: 68, dir: visits.room.dir}); }, onOut(p, yaw, swim) { moodSnap = true; if (visits.room?.dir) viewWedge(clock, true); if (swim) { pos.set(p.x, 0, p.z); vel.set(0, 0); paddle.start(p.x, p.z, yaw, swim); snapCamera(); return; } const q = nearestWalkable(new THREE.Vector3(p.x, 0, p.z), (a, b) => !crowding(a, b, FOX_BODY, 'fox')); pos.set(q.x, 0, q.z); vel.set(0, 0); fox.rotation.y = yaw; snapCamera(); }, water: WORLD.layout.POOLS?.find(p => p.id === 'pond')?.level ?? .9, falls: WORLD.terrain.falls, noise: () => look.T.noise, cue: k => cue(k)});
+  const caveLife = createCaveLife({scene, world: WORLD, gear, landmark: () => streamer.landmarks.cave, cue: (type, level) => cue(type, level)});
+  const visits = createVisits({scene, camera, groundY, onIn() { moodSnap = visits.open; if (visits.room.dir) streamer.setView({back: 12, tan: Math.min(3, Math.tan(THREE.MathUtils.degToRad(wideFov / 2)) * camera.aspect * 1.5 + .15), near: .55, far: 68, dir: visits.room.dir}); }, onOut(p, yaw, swim) { moodSnap = true; if (visits.room?.dir) viewWedge(clock, true); if (swim) { pos.set(p.x, 0, p.z); vel.set(0, 0); paddle.start(p.x, p.z, yaw, swim); snapCamera(); return; } const q = nearestWalkable(new THREE.Vector3(p.x, 0, p.z), (a, b) => !crowding(a, b, FOX_BODY, 'fox')); pos.set(q.x, 0, q.z); vel.set(0, 0); fox.rotation.y = yaw; snapCamera(); }, water: WORLD.layout.POOLS?.find(p => p.id === 'pond')?.level ?? .9, falls: WORLD.terrain.falls, noise: () => look.T.noise, look: () => look, cue: k => cue(k)});
   const courierRig = noCast(characters.mailman(1.72)), courier = courierRig.group, mailPos = new THREE.Vector3(forestPlaces.mailman.x, 0, forestPlaces.mailman.z), courierShadow = contact(.48, software ? .85 : .5);
   courier.name = 'rabbit-mailman'; scene.add(courier); let courierGoal = null, courierWait = 2, courierPath = [], round = 0;
   /* Personal space: figures on the ground stand next to each other, never inside each other. Each has a body
@@ -338,7 +351,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     if (w.kind === 'picnic') return [{...base, x: w.fire[0], z: w.fire[1]}];
     if (w.kind === 'log') return [1.8, -1.8].map(t => ({...base, x: w.x + Math.cos(w.yaw) * t, z: w.z - Math.sin(w.yaw) * t}));
     return [{...base, x: w.x, z: w.z}]; });
-  { const C = WORLD.layout.CAVE, k = REACT.lake; spots.push({kind: 'lake', trick: k[0], dur: k[1], reach: k[2], cue: k[3], done: false, x: C.x + C.pool[0], z: C.z - C.pool[1]}); }   // he leans over the cave's lake, and a drop rings
+  { const C = WORLD.layout.CAVE, k = REACT.lake; for (const [u, v] of [[14, 23.6], [20.6, 22.6]]) spots.push({kind: 'lake', trick: k[0], dur: k[1], reach: 1.9, cue: k[3], done: false, x: C.x + u, z: C.z - v}); }   // he leans over the cave's lake, and a drop rings
   const paddle = createSwim({world: WORLD, spray: visits.spray, cue: type => cue(type), drop: (x, z, s) => waterLife.drop(x, z, s)});
   let reaction = null, standing = 0, errand = null, noticed = null, dressing = null, hello = null;
   /* How full the coats are (fur.js): thick next to Fuchs, gone where the plainer far model takes over; thinner for all when
@@ -354,14 +367,14 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
      dips a paw into the honey). He climbs onto the seat behind it, so that the child sees his face over the table. `pos`
      stays on the ground meanwhile; only the figure is on the seat, or up an apple tree (perch.k: 0 on the ground … 1).
      held: [what, from, to, from, to …] in shares of the round he goes through until he is sent on (cycle, seconds). */
-  Object.assign(TAPPED, {bench: ['table', Infinity, .7, 1.05], stump: ['honey', Infinity, .7, .95], apple: ['apple', Infinity, .95, .9], log: ['through', Infinity, .5, .85]});
+  Object.assign(TAPPED, {bench: ['table', Infinity, .7, 1.05], stump: ['honey', Infinity, .7, .95], apple: ['apple', Infinity, .95, .9], log: ['through', Infinity, .5, .85], pawprint: ['paint', 2.8, .4, .6]});
   const UP = .62, perch = {k: 0, x: 0, y: 0, z: 0, flat: false}, orchard = createAppleTree({scene, groundY, gear, size: FOX_H, cue}), seats = [],
     through = createLogWalk({site: WORLD.layout.WONDERS.find(w => w.kind === 'log'), walkable, cue, puff: (x, z) => puff(x, groundY(x, z) + .3, z, 3)}); let afterLog = null; let cup = null;
   { const seat = (kind, at, back, stand, high, rest) => { const w = WORLD.layout.WONDERS.find(q => q.kind === at), yaw = w.yaw || 0, y = groundY(w.x, w.z), on = (x, z) => ({x: w.x + x * Math.cos(yaw) + z * Math.sin(yaw), z: w.z - x * Math.sin(yaw) + z * Math.cos(yaw)}); seats.push({kind, x: w.x, z: w.z, up: .7, yaw, stand: on(0, -stand), seat: {...on(0, -back), y: y + high}, ...rest}); return {on, y, yaw}; };
     const t = seat('bench', 'picnic', .8, 1.75, .5, {cycle: 17, held: ['cup', .145, .44]}), at = t.on(.24, -.3); seat('stump', 'table', 1.2, 1.95, .36, {cycle: 14, held: ['honey', .15, .27, .33, .45]});
     cup = gear.piece('cup'); cup.position.set(at.x, t.y + .816, at.z); cup.rotation.y = t.yaw - .5; cup.scale.setScalar(FOX_H); cup.name = 'picnic cup'; scene.add(cup); }
   for (const [k, p] of Object.entries(visits.all)) TAPPED[k] = ['in', 0, 1.0, p.size];
-  const things = [...seats, {kind: 'log', ...through.along(0), touch: [-1.3, -.45, .45, 1.3].map(t => { const {x, z} = through.along(t); return [x, groundY(x, z) + .75, z, 1]; })}, ...spots.filter(p => TAPPED[p.kind] && p.kind !== 'log').map(p => ({...p, berry: WORLD.layout.WONDERS.find(w => w.x === p.x && w.z === p.z)?.berry})), ...Object.entries(visits.all).map(([kind, p]) => ({kind, x: p.hole.x, z: p.hole.z, up: p.up, stand: p.stand, touch: p.touch}))];
+  const things = [...seats, {kind: 'log', ...through.along(0), touch: [-1.3, -.45, .45, 1.3].map(t => { const {x, z} = through.along(t); return [x, groundY(x, z) + .75, z, 1]; })}, ...spots.filter(p => TAPPED[p.kind] && p.kind !== 'log').map(p => ({...p, berry: WORLD.layout.WONDERS.find(w => w.x === p.x && w.z === p.z)?.berry})), ...Object.entries(visits.all).map(([kind, p]) => ({kind, x: p.hole.x, z: p.hole.z, up: p.up, stand: p.stand, touch: p.touch, inCave: !!p.cave}))];
   { const w = WORLD.layout.WONDERS.find(q => q.kind === 'ring'); if (w) for (let k = 0; k < 12; k++) things.push({kind: 'ring', x: w.x + Math.cos(k / 12 * TAU) * 1.35, z: w.z + Math.sin(k / 12 * TAU) * 1.35}); }
   const seen = new THREE.Vector3();
   const den = {kind: 'place', id: 'home', x: forestPlaces.home.x, z: forestPlaces.home.z, touch: DEN_FRONT.map(([dx, y, dz, r]) => [WORLD.layout.DEN.x + dx, groundY(WORLD.layout.DEN.x, WORLD.layout.DEN.z + 3.4) + y, WORLD.layout.DEN.z + dz, r])};
@@ -370,7 +383,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     let best = null, bd = 1; const metre = height / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
     const test = (t, up, kind = t.kind, size = TAPPED[kind][3]) => { if (Math.hypot(t.x - pos.x, t.z - pos.z) > 24) return; seen.set(t.x, groundY(t.x, t.z) + up, t.z).project(camera); if (seen.z > 1) return; const dx = (seen.x - x) * width / 2, dy = (seen.y - y) * height / 2, away = Math.hypot(t.x - camera.position.x, t.z - camera.position.z, 6), d = Math.hypot(dx, dy) / Math.max(kind === 'mushroom' ? 34 : 30, size * metre / away); if (d < bd) { bd = d; best = t; } };
     // the secret places: anywhere on them, and a finger's breadth beside them
-    const touches = t => { if (Math.hypot(t.x - pos.x, t.z - pos.z) > 34) return; for (const [bx, by, bz, r] of t.touch) { const away = Math.hypot(bx - camera.position.x, by - camera.position.y, bz - camera.position.z); seen.set(bx, by, bz).project(camera); if (seen.z > 1) continue; const d = Math.hypot((seen.x - x) * width / 2, (seen.y - y) * height / 2) / (r * metre / away + 14); if (d < bd) { bd = d; best = t; } } };
+    const touches = t => { if (t.inCave || Math.hypot(t.x - pos.x, t.z - pos.z) > 34) return; for (const [bx, by, bz, r] of t.touch) { const away = Math.hypot(bx - camera.position.x, by - camera.position.y, bz - camera.position.z); seen.set(bx, by, bz).project(camera); if (seen.z > 1) continue; const d = Math.hypot((seen.x - x) * width / 2, (seen.y - y) * height / 2) / (r * metre / away + 14); if (d < bd) { bd = d; best = t; } } };
     // the den and the friends: a tap on the door or on the friend does what the round picture floating above does
     touches(den); for (const [id, f] of Object.entries(friends)) if (!f.hidden && forestPlaces[id] && !(gear.count && !f.show && !f.gift)) touches({kind: 'place', id, x: f.x, z: f.z, touch: [[f.x, f.rig.group.position.y + f.h * .5, f.z, f.h * .6]]});
     for (const t of things) { if (t.touch) { touches(t); continue; } test(t, t.kind === 'berries' ? .7 : t.kind === 'ring' ? .15 : t.kind === 'apple' ? 1.1 : t.up ?? .3); if (t.kind === 'apple') test(t, 3.3, 'apple', 1.7); }
@@ -411,6 +424,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     if (sp.find) { if (!r.held && !r.stored && u > .3) { r.held = sp.find.kind; finds.take(sp.find); gear.hold(r.held); cue('sniff'); } if (r.held && u > .86) { gear.store(r.held); gear.hold(null); r.held = null; r.stored = true; } }
     if (sp.f) { sp.x = sp.f.x; sp.z = sp.f.z; if (!r.held && !r.given && u > .2) { r.held = gear.take(); gear.hold(r.held); } if (r.held && u > .56) { r.given = true; present(sp.f, r.held); gear.hold(null); r.held = null; } }
     if (sp.trick === 'munch') { const q = u * 3 % 1, i = Math.floor(u * 3) % 2, on = q > .2 && q < .55 ? (sp.berry || 'red') : null; if (on !== r.held) { r.held = on; gear.hold(null); if (on) gear.hold(on, i === 0); } }
+    if (sp.trick === 'paint' && !r.stored && u > .52) { r.stored = true; caveLife.print(sp); cue('sniff'); if (!reduced) puff(sp.x + (pos.x - sp.x) * .15, sp.y - .1, sp.z + (pos.z - sp.z) * .15, 3); }
     if (tree) return tree.state;
     if (sp.seat) { if (reduced) return {action: 'trick', trick: sp.trick, u: .05}; if (r.t < UP) return {action: 'trick', trick: 'perch', u: r.t / UP}; const q = (r.t - UP) % sp.cycle / sp.cycle, [what, ...when] = sp.held, on = when.some((from, i) => i % 2 === 0 && q > from && q < when[i + 1]) ? what : null; if (on !== (r.held || null)) { r.held = on; gear.hold(on); } return {action: 'trick', trick: sp.trick, u: q}; }
     if (sp.cue && !r.cued && r.t > Math.min(sp.dur, 3.8) * (sp.cue === 'echo' ? .38 : sp.cue === 'knock' ? .3 : .15)) { r.cued = true; cue(sp.cue); }
@@ -547,6 +561,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   let zoomUser = 1, zoomAuto = 1, shot = null, closeK = 0, talkK = 0, talkTo = null, talkLeft = 0, inCave = false, caveK = 0;
   /* In the cave the camera comes down and stands close behind Fuchs, inside the rock if need be: the cave's walls
      are drawn from within only, so the view is into the cave as into a diorama. It starts down in the approach, before the roof. */
+  const inGeode = () => visits.inside && visits.kind === 'geode';
   const buried = () => visits.inside && !visits.open;   // in a room under the ground (the hollow tree is open to the wood)
   const caveEase = () => caveK * caveK * (3 - 2 * caveK);
   function caveCamera(dt) { if (buried()) { caveK = 1; return; } const to = WORLD.terrain.cave(pos.x, pos.z).into; if (caveK === 1 && !to) caveK = 0; caveK = dt < 0 ? to : caveK + THREE.MathUtils.clamp(to - caveK, -dt * 1.1, dt * 1.6); }
@@ -573,7 +588,20 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   }
   // On the mountain the camera comes down behind Fuchs and looks up: to the horns on the way, over the fog at the top.
   const heights = () => Math.max(THREE.MathUtils.smoothstep(focus.y, 11, 17), .45 * THREE.MathUtils.smoothstep(-Math.hypot(focus.x - MOUNTAIN.x, focus.z - MOUNTAIN.z), -44, -26));
-  function placeCamera(k) { const base = narrow ? [0, 10, 14.4] : [0, 9, 14], e = nearK(), z = zoomUser * zoomAuto * lerp(1, .58, e) * lerp(1, narrow ? .72 : .64, talkK), ck = caveEase(), hk = visits.inside ? 0 : heights() * (1 - ck) * (1 - talkK), off = [0, lerp(base[1] * z * lerp(1, .82, e) * lerp(1, .68, talkK) * lerp(1, .56, hk), 2.7 * zoomUser, ck), lerp(base[2] * z * lerp(1, .92, hk), (narrow ? 7.4 : 6.6) * zoomUser, ck)]; const view = visits.inside && visits.room.view || null; if (view) { off[1] = view.up; off[2] = Math.max(view.back * lerp(1, zoomUser, .4), view.fit ? view.fit / (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect) : 0); } else if (visits.inside) { off[1] = 2.75; off[2] = denBack() * zoomUser; } const way = view?.dir; if (way) { off[0] = -way[0] * off[2]; off[2] = -way[1] * off[2]; } camera.position.lerp(new THREE.Vector3(focus.x + off[0], focus.y + off[1], focus.z + off[2]), k); if (ck < .98 && !way) camera.position.y = Math.max(camera.position.y, WORLD.ground(camera.position.x, camera.position.z) + lerp(3.5, 1.4, ck)); camera.lookAt(focus.x + (way ? way[0] * view.ahead : 0), focus.y + (view ? view.look : lerp(lerp(1.4, .95, talkK), 1.25, ck) + 2.1 * hk), focus.z - (way ? -way[1] * view.ahead : view ? view.ahead : lerp(lerp(3.2, .4, talkK), 2.4, ck))); peer(); camera.updateMatrixWorld(); { const p = visits.inside ? visits.place : null; if (p) foxView.value.set(p.x, p.y + .9, p.z); else foxView.value.set(pos.x, groundY(pos.x, pos.z) + .9, pos.z); } foxView.value.applyMatrix4(camera.matrixWorldInverse); fill.position.copy(camera.position).add(new THREE.Vector3(0, 4, 0)); fill.target.position.copy(focus); fill.target.updateMatrixWorld(); horizon.position.set(camera.position.x + (way ? way[0] * 20 : 0), camera.position.y - 4, camera.position.z + (way ? way[1] * 20 : -20)); valley.position.set(horizon.position.x, horizon.position.y - 14.9, horizon.position.z); }
+  /* Deep in the cave nothing of the wood can be seen, so none of it is drawn: the camera then sees only layer UNDER, the
+     cave with Fuchs and what lives there; its lake mirrors layer UNDER + 1 (big/mirror.js). */
+  const UNDER = 4, ABOVE = new Set(['sky', 'light shafts', 'falling leaves', 'sunbeams', 'pollen', 'drifting mist', 'cave portal', 'cave blocks', 'cave roof', 'cave mouth', 'cave night', 'cave rocks', 'cave roof plants', 'cave well', 'backdrop hills', 'horizon', 'woods below', 'grass near']), MIRRORED = new Set(['cave', 'cave wall', 'cave stones', 'cave crystals', 'cave terraces', 'cave green', 'cave sky', 'cave beam', 'cave glow', 'glow-worms', 'lantern']), rockDark = new THREE.Color(.0012, .0016, .0026);
+  let deep = false, deepSeen = -9, lampK = 0;
+  function deepIn(time, dt) {
+    lampK += ((deep ? 1 : 0) - lampK) * Math.min(1, dt * (deep ? 2.4 : 6));
+    const C = WORLD.layout.CAVE, want = caveK === 1 && !visits.inside && !!streamer.landmarks.cave?.lake && camera.position.z < C.z - C.open + 3.2;
+    if (want && (!deep || time - deepSeen > .4 || time < deepSeen)) { deepSeen = time; const mark = (o, cave, rock) => { const mine = cave || /^(cave|glow-worm)/.test(o.name); if (o.userData.under === undefined || !o.userData.under && mine) { const yes = !ABOVE.has(o.name) && (!rock || mine || o.isLight); o.userData.under = yes; if (yes) { o.layers.enable(UNDER); if (o.isLight || o.isSkinnedMesh || o.isInstancedMesh && o.name === 'bats' || MIRRORED.has(o.name) || cave) o.layers.enable(UNDER + 1); } } for (const c of o.children) mark(c, cave || o.name === 'lantern', rock); }; for (const o of scene.children) mark(o, false, o === streamer.root); }
+    if (want === deep) return; deep = want; camera.layers.set(want ? UNDER : 0); scene.background = want ? rockDark : WORLD.fog.color; renderer.shadowMap.needsUpdate = true;
+  }
+  // in the cave's great hall it stands further back and looks up, so that the whole hall is in the picture
+  const hallK = () => caveK * THREE.MathUtils.smoothstep(-Math.hypot((focus.x - WORLD.layout.CAVE.x - 17.6) * .8, focus.z - WORLD.layout.CAVE.z + 23), -8.5, -4) * (1 - nearK()) * (1 - talkK);
+  const sing = k => { caveLife.chime(k); onMove({event: 'wonder_reaction', kind: 'crystal', area: 'forest'}); };
+  function placeCamera(k) { const base = narrow ? [0, 10, 14.4] : [0, 9, 14], e = nearK(), z = zoomUser * zoomAuto * lerp(1, .58, e) * lerp(1, narrow ? .72 : .64, talkK), ck = caveEase(), hk = visits.inside ? 0 : heights() * (1 - ck) * (1 - talkK), vast = visits.inside ? 0 : hallK(), off = [0, lerp(base[1] * z * lerp(1, .82, e) * lerp(1, .68, talkK) * lerp(1, .56, hk), lerp(2.7, 3.1, vast) * zoomUser, ck), lerp(base[2] * z * lerp(1, .92, hk), lerp(narrow ? 7.4 : 6.6, narrow ? 10.4 : 8.6, vast) * zoomUser, ck)]; const view = visits.inside && visits.room.view || null; if (view) { off[1] = view.up; off[2] = Math.max(view.back * lerp(1, zoomUser, .4), view.fit ? view.fit / (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect) : 0); } else if (visits.inside) { off[1] = 2.75; off[2] = denBack() * zoomUser; } const way = view?.dir; if (way) { off[0] = -way[0] * off[2]; off[2] = -way[1] * off[2]; } camera.position.lerp(new THREE.Vector3(focus.x + off[0], focus.y + off[1], focus.z + off[2]), k); if (ck < .98 && !way) camera.position.y = Math.max(camera.position.y, WORLD.ground(camera.position.x, camera.position.z) + lerp(3.5, 1.4, ck)); camera.lookAt(focus.x + (way ? way[0] * view.ahead : 0), focus.y + (view ? view.look : lerp(lerp(1.4, .95, talkK), lerp(1.25, 2.1, vast), ck) + 2.1 * hk), focus.z - (way ? -way[1] * view.ahead : view ? view.ahead : lerp(lerp(3.2, .4, talkK), 2.4, ck))); peer(); camera.updateMatrixWorld(); { const p = visits.inside ? visits.place : null; if (p) foxView.value.set(p.x, p.y + .9, p.z); else foxView.value.set(pos.x, groundY(pos.x, pos.z) + .9, pos.z); } foxView.value.applyMatrix4(camera.matrixWorldInverse); fill.position.copy(camera.position).add(new THREE.Vector3(0, 4, 0)); fill.target.position.copy(focus); fill.target.updateMatrixWorld(); horizon.position.set(camera.position.x + (way ? way[0] * 20 : 0), camera.position.y - 4, camera.position.z + (way ? way[1] * 20 : -20)); valley.position.set(horizon.position.x, horizon.position.y - 14.9, horizon.position.z); }
   function publishMailPosition() { const p = forestPlaces.mailman; p.x = mailPos.x; p.z = mailPos.z; p.pu = THREE.MathUtils.clamp(.5 + mailPos.x * .023, .07, .93); p.pv = THREE.MathUtils.clamp(.49 + mailPos.z * .025, .1, .9); }
   function summonMailman() {
     // He stands a long walk away (28–34 m), preferably ahead of Fuchs where the camera sees him (north), on a straight
@@ -794,9 +822,8 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     streamer.landmarks.home?.christmas?.(time, dusk(), reduced);
     plushDusk.value = dusk() * (1 - weather.state.rain); plushSun.value.copy(sunDir).transformDirection(camera.matrixWorldInverse).multiplyScalar((1 - .85 * weather.state.rain) * (1 + .3 * dusk())); updateWeather(dt, time, reduced); shaftMat.opacity = (reduced ? .19 : .2 + Math.sin(time * .35) * .045) * (1 - weather.state.rain) * (1 + .4 * weather.state.fresh) * (1 - .5 * dusk()) * (1 - caveK) * (1 - .8 * vista); motes.visible = caveK < .5;
     { const lodge = streamer.landmarks.pond?.lodgeGlow; if (lodge) { lodge.material.opacity = dusk() * (reduced ? .8 : .72 + .1 * Math.sin(time * 2.3)); lodge.visible = lodge.material.opacity > .01; } }   // someone is at home in the lodge at dusk
-    // the crystals glow in the dark of the cave; seen from outside by day they are only bright stones (at dusk they show again)
-    { const cv = streamer.landmarks.cave, ck = caveEase(), lit = lerp(lerp(.42, 1, dusk()), 1, ck); caveLight.inside.value = ck;
-      if (cv?.crystals) cv.crystals.material.color.setScalar(lit); if (cv?.halos) cv.halos.material.opacity = (reduced ? .42 : .4 + .07 * Math.sin(time * 1.3)) * lerp(lerp(.12, 1, dusk()), 1, ck); if (cv?.worms) cv.worms.material.opacity = (reduced ? .9 : .78 + .2 * Math.sin(time * .9)) * lerp(.35, 1, ck); }
+    // the cave: its lantern, singing crystals, waking moss and the light on Fuchs (world/big/cave-life.js)
+    { const room = inGeode() ? visits.room : null, ck = room ? 1 : visits.inside ? 0 : caveEase(), at = room ? visits.place : pos; caveLight.inside.value = ck; caveLife.update(dt, time, at, room ? room.y : base, {ck, room, yaw: fox.rotation.y, moving, busy: visits.busy && !room, reduced, scale: height * renderer.getPixelRatio() / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)))}); }
     ambience.update(dt, time, pos, {dusk: dusk() * (1 - caveK), weather: weather.state, trees: sound.trees, meadow: sound.meadow, swamp: sound.swamp, morning: Math.max(0, 1 - tod * 4), hidden: visits.inside, reduced, height, fov: camera.fov});
     if (bats.update(dt, time, pos, {caveK: visits.inside ? 0 : caveK, dusk: dusk() * (1 - weather.state.rain), reduced})) { sound.cues.push({type: 'bats'}); if (sound.cues.length > 4) sound.cues.shift(); onMove({event: 'wonder_reaction', kind: 'bats', area: 'forest'}); }
     if (!reduced) { if (look.M.water) look.M.water.uniforms.uTime.value += dt; motes.position.set(pos.x, Math.sin(time * .35) * .3, pos.z); motes.rotation.y = time * .01; } else motes.position.set(pos.x, 0, pos.z);
@@ -816,7 +843,8 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     fades.update(dt); if (!visits.inside) { fitShadow(); viewWedge(time); }
     if (!reduced) clockNow = time;
     waterNow.value.z = weather.state.rain * (1 - caveK); waterNow.value.w = dusk();
-    mirror?.update(dt, time, pos, {busy: !!perf?.stats && perf.stats.scale <= 1 && (window.devicePixelRatio || 1) > 1, off: visits.inside || caveK > .5});
+    deepIn(time, dt);
+    mirror?.update(dt, time, pos, {busy: !!perf?.stats && perf.stats.scale <= 1 && (window.devicePixelRatio || 1) > 1, off: visits.inside || (caveK > .5 && !(streamer.landmarks.cave?.lake && caveLife.shore(pos.x, pos.z) < 3.2)), cave: !visits.inside && caveK > .5 ? caveLife.LAKE : null, layer: deep ? UNDER + 1 : undefined});
   }
   const mirror = software ? null : createMirror({renderer, scene, camera, terrain: WORLD.terrain});   // the wood upside down in the water
   let animatedCount = 0;
@@ -853,13 +881,14 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
       if (id === 'mailman' && mailPos.distanceTo(pos) > 38) summonMailman(); }, summonMailman,
     pick(x, y) {
       raycaster.setFromCamera(new THREE.Vector2(x, y), camera);
+      if (inGeode()) { const k = caveLife.crystal(raycaster.ray, visits.place), way = visits.room.doorAt; if (k >= 0 && raycaster.ray.distanceToPoint(way) > .7) { sing(k); return; } }
       if (visits.busy) { const g = visits.tap(raycaster); if (g) onMove({event: 'movement_destination', destination: visits.kind, x: r1(g.x), z: r1(g.z), area: 'forest'}); return; }
       if (raycaster.intersectObject(courier, true).length) { courierGoal = null; courierPath = []; courierWait = 20; if (mailPos.distanceTo(pos) < 3.2) onAction('mailman'); else walkTo(mailPos.clone(), 'mailman'); return; }
       if (caveK < .5) { const t = thingAt(x, y); if (t?.kind === 'place') { onAction(t.id); return; } if (t) { goTo(t); return; } }
       // In the cave a tap means a spot on its floor (the terrain behind the walls is the hillside's); outside, a tap
       // on the hill over the cave means the hill, not the cave floor underneath it.
       const T = WORLD.terrain, under = (x, z) => T.cave(x, z).roof > .5;
-      if (caveK > .5) { const p = raycaster.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -groundY(pos.x, pos.z)), new THREE.Vector3()); if (p) walkTo(nearestWalkable(p, (x, z) => T.cave(x, z).k > .5)); return; }
+      if (caveK > .5) { const hid = things.find(t => t.kind === 'geode'); if (hid.touch.some(([a, b, c, r]) => raycaster.ray.distanceToPoint(corner.set(a, b, c)) < r)) { goTo(hid); return; } const k = caveLife.crystal(raycaster.ray, pos); if (k >= 0) { sing(k); return; } const w = caveLife.wall(raycaster.ray); if (w && Math.hypot(w.x - pos.x, w.z - pos.z) < 9) { goTo({kind: 'pawprint', ...w}); return; } const p = raycaster.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -groundY(pos.x, pos.z)), new THREE.Vector3()); if (p) walkTo(nearestWalkable(p, (x, z) => T.cave(x, z).k > .5)); return; }
       const roof = streamer.landmarks.cave?.roof, onRoof = roof && raycaster.intersectObject(roof, false)[0]?.point;
       // The mountain's snow and rock lie over the ground tiles, which leave out what is hidden: there the ray looks for
       // the mountain itself. A tap on its rocks means the nearest place beside them where Fuchs can stand.
@@ -886,7 +915,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     get slideMarks() { return prints.slides; },
     get ambience() { return {...ambience.counts, timeOfDay: tod}; },
     get shadows() { return cast ? cast.count : 0; },
-    get cave() { return {...bats.counts, inside: caveK}; },
+    get cave() { return {...bats.counts, ...caveLife.counts, inside: caveK, deep}; }, caveLife,
     /** The time of day: 0 morning, .5 afternoon, 1 dusk; it eases there unless `snap` (then the light, the haze and
         the sun's shadows are drawn in the new hour at once, with a single shadow redraw). */
     timeOfDay(v, snap = false) { v = THREE.MathUtils.clamp(v, 0, 1); todTo = v; if ((snap && tod !== v) || !todSet) { tod = v; todSet = true; moodSnap = true; } },
