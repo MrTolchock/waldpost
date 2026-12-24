@@ -3,7 +3,8 @@
    first, with a text to copy. The picture stays at full sharpness meanwhile (perf.watch), so that runs can be compared;
    while playing the game may draw less sharply to stay fluent.
    The places were chosen by measuring drawing time everywhere (23 Dec 2026): water that mirrors the wood is heaviest,
-   then the open views with many plants and friends; the snow and the cave are the lightest. */
+   then the open views with many plants and friends. The rock with the cave's entrance and the snowy mountain are here
+   because they were built afresh for 12.1 (24 Dec 2026). */
 import {forestPlaces as P} from './forest3d.js';
 import {christmasTime} from './world/big/season.js';
 import {fpsLevel} from './perf.js';
@@ -19,6 +20,14 @@ export const STOPS = [
   {name: 'Biber', at: near('beaver'), walk: [38, -8]},
   {name: 'Wasserfall', at: [57, -42.6], walk: [48, -36]},
   {name: 'Höhle hinter dem Wasserfall', room: 'falls'},
+  {name: 'Fels und Höhleneingang', at: [88, -47], walk: [76, -47]},
+  {name: 'Schneeberg', at: [80, -78], walk: [80, -90], settle: 8},   // the sea of fog and the Alps are painted on arrival
+  {name: 'Grosse Höhle', at: [99.2, -74.2], walk: [103, -75.5]},
+  {name: 'Kristallkammer', room: 'geode'},
+  {name: 'Biberburg innen', room: 'lodge', settle: 5},   // he shakes himself dry first
+  {name: 'Dachsbau innen', room: 'sett'},
+  {name: 'Eulenbaum innen', room: 'hollow'},
+  {name: 'Rindenboote am Bach', at: [15.7, 2], walk: [6, 6]},
   {name: 'Reh', at: near('deer'), walk: [P.deer.x + 9, P.deer.z - 4]},
   {name: 'Aussicht vom Hochsitz', room: 'highseat'},
   {name: 'Sumpf', at: [-13, 65.5], walk: near('frog')},
@@ -28,8 +37,9 @@ export const STOPS = [
   {name: 'Dachs im Regen', at: near('badger'), walk: near('home', 1.5), rain: true},
   {name: 'Teich im Regen', at: [38, -8], walk: [29, -4], rain: true},
 ];
-// «Genaue Messung»: these few places, taken apart (speed-parts.js).
-const APART = ['Teich', 'Zuhause im Regen', 'Dachs im Regen'];
+/* «Genaue Messung», about a quarter of an hour: first the pictures per second everywhere, at full sharpness and at the
+   lowest the game falls to by itself, then these places taken apart (speed-parts.js). Ended early, it shows what it has. */
+const APART = ['Teich', 'Zuhause im Regen', 'Dachs im Regen', 'Fels und Höhleneingang', 'Schneeberg', 'Grosse Höhle', 'Sumpf', 'Höhle hinter dem Wasserfall', 'Biberburg innen', 'Picknicktisch', 'Langer Weg durch den Wald', christmasTime() ? 'Tannenbaum am Abend' : 'Zuhause am Abend'];
 const SETTLE = 1.5, STAND = 3, WALK = 4, ROOM = 4;
 
 /** Pictures per second, the longest picture (ms) and the game's own work per picture (ms) from a stop's frames. */
@@ -49,16 +59,17 @@ export function device(nav = navigator, scr = screen, dpr = devicePixelRatio) {
 /** iOS shows at most 30 pictures a second in low-power mode: then every place says 30, whatever it costs. */
 export const capped = list => list.length > 2 && list.every(r => r.fps >= 27 && r.fps <= 31);
 
+const lines = list => slowestFirst(list).map(r => `${r.fps} fps  ${r.name}  (längstes Bild ${r.longest} ms, Rechenzeit ${r.work} ms)`);
 export function report(list, about) {
   return [`Waldpost Tempo-Test, Entwicklung ${about.version}`, about.device, `Fenster ${about.window}, Schärfe ${about.scale} (volle Schärfe)`,
     ...(capped(list) ? ['Überall etwa 30: vermutlich ist der Stromsparmodus an.'] : []),
-    ...slowestFirst(list).map(r => `${r.fps} fps  ${r.name}  (längstes Bild ${r.longest} ms, Rechenzeit ${r.work} ms)`)].join('\n');
+    ...lines(list)].join('\n');
 }
 
 /** `go` leads out of the den, `restore` gives weather and hour back to the panel. Returns {start, running}. */
 export function createSpeedTest({root, go, restore}) {
   const forest = () => window.FK.friendsForest, perf = () => window.FK.perf;
-  let cover = null, stopped = false, wake = null;
+  let cover = null, stopped = false, wake = null, sharp;
   const button = (text, onclick) => h('button', {type: 'button', class: 'ff-test-chip', text, onclick});
   const stop = () => { stopped = true; }, hidden = () => { if (document.hidden) stop(); };
 
@@ -68,13 +79,13 @@ export function createSpeedTest({root, go, restore}) {
     perf().watch((ms, work) => {
       if (into) { into.frames.push(ms); into.work.push(work); }
       left -= into ? ms : Math.min(ms, 100);   // the long picture of a jump does not count as settling
-      if (stopped || left <= 0 || until?.()) { perf().watch(null, true); done(); }
-    });
+      if (stopped || left <= 0 || until?.()) { perf().watch(null, true, sharp); done(); }
+    }, false, sharp);
   });
   async function arrive(stop) {
     const f = forest(); f.weather(!!stop.rain, true, true); f.timeOfDay(stop.hour ?? .5, true);
     if (stop.room) { f.visitRoom(stop.room); await run(8, null, () => f.secret); } else f.teleport(...stop.at);
-    await run(SETTLE);
+    await run(stop.settle || SETTLE);
   }
   async function visit(stop) {
     const f = forest(), got = {frames: [], work: []}; await arrive(stop);
@@ -90,19 +101,20 @@ export function createSpeedTest({root, go, restore}) {
     cover = h('div', {class: 'ff-speed'}, h('div', {class: 'ff-speed-bar'}, label, button('Abbrechen', stop))); root.append(cover); root.classList.add('ff-speed-on');
     document.addEventListener('visibilitychange', hidden);
     try { wake = navigator.wakeLock?.request('screen').catch(() => null); } catch { wake = null; }   // or the phone darkens its screen half way
-    const stops = apart ? STOPS.filter(s => APART.includes(s.name)) : STOPS, texts = [];
+    const full = perf().stats.full, texts = [], rounds = apart ? [[full, list], [Math.min(1, full), []]] : [[full, list]], taken = apart ? STOPS.filter(s => APART.includes(s.name)).sort((a, b) => APART.indexOf(a.name) - APART.indexOf(b.name)) : [];
+    const steps = rounds.length * STOPS.length + taken.length; let step = 0; const say = s => { label.textContent = `${apart ? 'Genaue Messung' : 'Tempo-Test'} ${++step}/${steps}: ${s.name}`; };
     try {
-      for (const [i, s] of stops.entries()) {
-        label.textContent = `${apart ? 'Genaue Messung' : 'Tempo-Test'} ${i + 1}/${stops.length}: ${s.name}`;
-        if (apart) { await arrive(s); const f = forest(); texts.push(partsText(s.name, await measureParts({renderer: perf().renderer, scene: f.scene, camera: f.camera, mirror: f.mirror, rest: () => new Promise(requestAnimationFrame), stopped: () => stopped}))); if (stopped) break; continue; }
-        const r = await visit(s); if (stopped) break; list.push(r);
-      }
+      for (const [scale, got] of rounds) { sharp = scale; for (const s of STOPS) { if (stopped) break; say(s); const r = await visit(s); if (!stopped) got.push(r); } }
+      sharp = undefined;
+      for (const s of taken) { if (stopped) break; say(s); await arrive(s); if (stopped) break; const f = forest(); texts.push(partsText(s.name, await measureParts({renderer: perf().renderer, scene: f.scene, camera: f.camera, mirror: f.mirror, rest: () => new Promise(requestAnimationFrame), stopped: () => stopped}))); }
     }
     finally {
-      const scale = perf().stats.full; perf().watch(null); document.removeEventListener('visibilitychange', hidden); wake?.then(w => w?.release()).catch(() => {}); wake = null;
+      sharp = undefined; perf().watch(null); document.removeEventListener('visibilitychange', hidden); wake?.then(w => w?.release()).catch(() => {}); wake = null;
       forest().teleport(from.x, from.z); restore(); cover.remove(); cover = null; root.classList.remove('ff-speed-on');
-      if (texts.length) showText('Genaue Messung', [`Waldpost Genaue Messung, Entwicklung ${window.FK.DEV_VERSION}`, device(), `Fenster ${innerWidth} × ${innerHeight}, Schärfe ${scale}`, ...texts].join('\n'));
-      else if (list.length) show(list, {version: window.FK.DEV_VERSION, device: device(), window: `${innerWidth} × ${innerHeight}`, scale}); else window.FK.ui.toast('Der Tempo-Test wurde abgebrochen.');
+      const about = {version: window.FK.DEV_VERSION, device: device(), window: `${innerWidth} × ${innerHeight}`, scale: full};
+      if (!list.length) window.FK.ui.toast('Der Tempo-Test wurde abgebrochen.');
+      else if (apart) showText('Genaue Messung', [report(list, about), ...(rounds[1][1].length ? [`== Schärfe ${rounds[1][0]}`, ...lines(rounds[1][1])] : []), ...texts].join('\n'));
+      else show(list, about);
     }
   }
   const close = () => { cover?.remove(); cover = null; };

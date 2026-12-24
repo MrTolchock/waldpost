@@ -90,8 +90,8 @@ export function createPerf(renderer, {software = false, canvas = renderer.domEle
       sum += intervalMs; if (++count >= 60) { stats.frameMs = sum / count; stats.fps = 1000 / stats.frameMs; sum = 0; count = 0; }
       if (!software && !locked && scaler.frame(intervalMs, now)) { stats.scale = scaler.scale; renderer.setPixelRatio(stats.scale); }
     },
-    /** The speed test's eye on every drawn frame of the forest; null ends it (`hold` keeps the full sharpness for the next one). */
-    watch(fn, hold = false) { watcher = fn; interval = null; locked = !!fn || hold; sharpness(locked ? max : scaler.scale); },
+    /** The speed test's eye on every drawn frame of the forest; null ends it (`hold` keeps the sharpness for the next one; it is full unless `at` says less). */
+    watch(fn, hold = false, at = max) { watcher = fn; interval = null; locked = !!fn || hold; sharpness(locked ? Math.min(max, at) : scaler.scale); },
     /** Call once per animation frame for the corner number; `drawing` is true while the forest itself is on screen. */
     forest(intervalMs, drawing) {
       if (watcher && drawing) { interval = intervalMs; began = performance.now(); }

@@ -10,6 +10,7 @@ export function partOf(o) {
   if (/^(foliage|near grass|near flowers|leaf cards|home canopy|trunks|terrain|far|rocks|landmark rocks|coat|sky|backdrop hills|horizon|pollen|light shafts|cast shadow|christmas tree|mountain|snowfield|panorama|pines and posts|front rock|front blocks|cave portal|ivy|ledge plants)$/.test(n)) return n;
   if (n === 'water' || n === 'waterfall') return n;
   if (/mist/.test(n)) return 'mist';
+  for (let p = o; p; p = p.parent) if (/^secret |^boat (wash|on the water)$/.test(p.name)) return 'little secrets';
   if (o.parent?.isCamera && m.depthTest === false) return 'vignette';
   if (o.isSkinnedMesh || o.isInstancedMesh && /^mesh_/.test(n) || /Standard|Physical/.test(m.type)) return 'friends';
   if (/decal/.test(n)) return 'decals';
@@ -17,6 +18,8 @@ export function partOf(o) {
   if (o.isSprite) return 'sprites';
   return m.transparent ? 'other clear things' : 'other solid things';
 }
+/** What a thing is called itself, or else what it belongs to. */
+const nameOf = o => { for (let p = o; p?.parent; p = p.parent) if (p.name) return p.name; return 'unnamed ' + (o.material.type || o.type); };
 const median = list => [...list].sort((a, b) => a - b)[list.length >> 1];
 
 /** Measures the picture as it stands now. `rest()` lets the page breathe between two parts; `stopped()` ends it early. */
@@ -31,10 +34,18 @@ export async function measureParts({renderer, scene, camera, mirror, rest, stopp
     for (let i = 0; i < 3 && !stopped(); i++) { draw(); with_.push(mean(2)); const undo = change(); draw(); without.push(mean(2)); undo(); draw(); await rest(); }
     return with_.length ? median(with_.map((v, i) => v - without[i])) : 0;
   }
-  const parts = new Map(), meshes = [];
-  scene.traverseVisible(o => { if (!(o.isMesh || o.isPoints || o.isSprite)) return; const k = partOf(o); if (!parts.has(k)) parts.set(k, []); parts.get(k).push(o); if (o.isMesh) meshes.push(o); });
+  const parts = new Map(), meshes = [], view = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+  const outside = o => o.frustumCulled && !(o.isSprite ? view.intersectsSprite(o) : view.intersectsObject(o));   // three.js leaves these out by itself: nothing to measure
+  scene.traverseVisible(o => { if (!(o.isMesh || o.isPoints || o.isSprite) || outside(o)) return; const k = partOf(o); if (!parts.has(k)) parts.set(k, []); parts.get(k).push(o); if (o.isMesh) meshes.push(o); });
   await rest(); draw(); draw(); const full = median([mean(4), mean(4), mean(4)]), out = {full, parts: [], ways: []};
-  for (const [name, list] of parts) { if (stopped()) break; out.parts.push([name, await share(() => { const was = list.map(o => o.layers.mask); for (const o of list) o.layers.mask = 0; return () => list.forEach((o, i) => { o.layers.mask = was[i]; }); })]); }
+  const without = list => share(() => { const was = list.map(o => o.layers.mask); for (const o of list) o.layers.mask = 0; return () => list.forEach((o, i) => { o.layers.mask = was[i]; }); });
+  for (const [name, list] of parts) {
+    if (stopped()) break; const cost = await without(list); out.parts.push([name, cost]);
+    // a mixed lot that takes more than a twentieth of the picture is taken apart once more, by name
+    if (!/^(other|friends|points|sprites|little)/.test(name) || cost < full * .05) continue;
+    const each = new Map(); for (const o of list) { const k = nameOf(o); if (!each.has(k)) each.set(k, []); each.get(k).push(o); }
+    if (each.size > 1) for (const [k, some] of each) { if (stopped()) break; out.parts.push([`(${name}) ${k}`, await without(some)]); }
+  }
   // other ways to draw the same picture
   const way = async (name, change) => { if (!stopped()) out.ways.push([name, full - await share(change)]); };
   draw(); if (mirror?.again?.()) { const t = []; for (let i = 0; i < 6; i++) { const t0 = performance.now(); mirror.again(); draw(); t.push(performance.now() - t0); } out.parts.push(['the mirrored wood (every second picture)', t.reduce((a, b) => a + b, 0) / t.length - full]); }
@@ -44,7 +55,11 @@ export async function measureParts({renderer, scene, camera, mirror, rest, stopp
   for (const m of plain.values()) m.dispose();
   // plants without their cut-out edges: what it costs that the chip cannot know beforehand which pixels a leaf covers
   await way('plants as whole cards', () => { const l = [...new Set(meshes.map(o => o.material).filter(m => m.isMeshLambertMaterial && m.alphaTest))].map(m => [m, m.alphaTest]); for (const [m] of l) { m.alphaTest = 0; m.needsUpdate = true; } return () => { for (const [m, v] of l) { m.alphaTest = v; m.needsUpdate = true; } }; });
-  await way('textures looked up more simply', () => { const l = [...new Set(meshes.map(o => o.material.map).filter(t => t && t.anisotropy > 1))].map(t => [t, t.anisotropy]); for (const [t] of l) { t.anisotropy = 1; t.needsUpdate = true; } return () => { for (const [t, v] of l) { t.anisotropy = v; t.needsUpdate = true; } }; });
+  await way('textures looked up more simply', () => {   // set on the chip itself: changing the texture would send every picture there again
+    const ext = renderer.extensions.get('EXT_texture_filter_anisotropic'), l = ext ? [...new Set(meshes.map(o => o.material.map).filter(t => t && t.anisotropy > 1))].map(t => [renderer.properties.get(t).__webglTexture, t.anisotropy]).filter(([t]) => t) : [];
+    const set = fine => { for (const [t, v] of l) { renderer.state.bindTexture(gl.TEXTURE_2D, t); gl.texParameterf(gl.TEXTURE_2D, ext.TEXTURE_MAX_ANISOTROPY_EXT, fine ? Math.min(v, renderer.capabilities.getMaxAnisotropy()) : 1); } };
+    set(false); return () => set(true);
+  });
   await way('nothing in the picture', () => { const l = meshes.concat([...parts.values()].flat().filter(o => !o.isMesh)).map(o => [o, o.layers.mask]); for (const [o] of l) o.layers.mask = 0; return () => { for (const [o, m] of l) o.layers.mask = m; }; });
   const sharp = k => () => { renderer.setPixelRatio(k); return () => renderer.setPixelRatio(ratio); };
   for (const k of [1.25, 1, .1]) await way(k === .1 ? 'almost no pixels (shapes only)' : 'sharpness ' + k, sharp(k));
