@@ -37,7 +37,7 @@
     picnic:{'0.2':'Bis 8 gerecht verteilen','0.3':'Bis 12 gerecht verteilen','0.4':'Bis 16 gerecht verteilen','1.1':'Bis 20 gerecht verteilen'},
     'friends-ibex':{'0.3':'Muster aus zwei Dingen fortsetzen','0.4':'Muster aus drei Dingen fortsetzen','1.1':'Muster mit vier Dingen fortsetzen','1.2':'Muster mit drei Dingen weiterbauen'},
     'friends-beaver':{'0.3':'Reihen mit zwei Dingen ergänzen','0.4':'Reihen mit drei Dingen ergänzen'},
-    count:{'0.3':'Bis 8 zählen','0.4':'Bis 10 zählen','1.1':'Bis 12 zählen','1.2':'Bis 15 zählen'},
+    count:{'0.3':'Bis 8 zählen','0.4':'Bis 10 zählen','1.1':'Bis 12 zählen','1.2':'Bis 15 zählen, Fehler bis 20 finden'},
     rocket:{'0.2':'Bis 4 leere Plätze zählen','0.3':'Bis 5 leere Plätze zählen','0.4':'Ergänzen bis 10','1.1':'Kleine Lücken bis 20 ergänzen','1.2':'Ergänzen bis 20'},
     neighbours:{'0.3':'Die Zahl danach (bis 10)','0.4':'Beide Zahlennachbarn bis 10','1.1':'Die Zahl danach (bis 20)','1.2':'Beide Zahlennachbarn bis 20','1.4':'Die Zahl danach (bis 100)','2.1':'Beide Zahlennachbarn bis 100'},
     add:{'0.4':'Plus bis 5','1.1':'Plus bis 10'},

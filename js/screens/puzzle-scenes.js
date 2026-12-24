@@ -184,7 +184,7 @@
   function play({stays,...task}) {
     const act=plays[task.name||task.question.kind];if(!api.on||!act)return null;
     const S=FK.puzzleStage.open(task.paper);let over=false,resolve;const done=new Promise(r=>{resolve=r;});
-    const finish=broken=>{if(over)return;stop(!stays||broken===true,!broken);resolve();},turned=()=>finish(true),limit=setTimeout(turned,task.name?14000:9000);
+    const finish=broken=>{if(over)return;stop(!stays||broken===true,!broken);resolve();},turned=()=>finish(true),limit=setTimeout(turned,14000);   // the longest is the Igel counting to 20 again, 9 s
     function stop(close=true,soft=false){over=true;clearTimeout(limit);removeEventListener('resize',turned);if(close)S.close(soft);}
     addEventListener('resize',turned);
     const late=setTimeout(turned,400);
