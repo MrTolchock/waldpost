@@ -37,7 +37,7 @@ export const STOPS = [
   {name: 'Dachs im Regen', at: near('badger'), walk: near('home', 1.5), rain: true},
   {name: 'Teich im Regen', at: [38, -8], walk: [29, -4], rain: true},
 ];
-/* «Genaue Messung», about a quarter of an hour: first the pictures per second everywhere, at full sharpness and at the
+/* «Genaue Messung», about 20 minutes: first the pictures per second everywhere, at full sharpness and at the
    lowest the game falls to by itself, then these places taken apart (speed-parts.js). Ended early, it shows what it has. */
 const APART = ['Teich', 'Zuhause im Regen', 'Dachs im Regen', 'Fels und Höhleneingang', 'Schneeberg', 'Grosse Höhle', 'Sumpf', 'Höhle hinter dem Wasserfall', 'Biberburg innen', 'Picknicktisch', 'Langer Weg durch den Wald', christmasTime() ? 'Tannenbaum am Abend' : 'Zuhause am Abend'];
 const SETTLE = 1.5, STAND = 3, WALK = 4, ROOM = 4;

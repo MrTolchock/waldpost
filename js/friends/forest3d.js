@@ -18,6 +18,7 @@ import {caveLight} from './world/big/cave.js';
 import {alpine} from './world/big/mountain.js';
 import {PEAK as MOUNTAIN} from './world/big/layout.js';
 import {createPanorama} from './world/panorama.js';
+import {createHaze} from './world/haze.js';
 import {createBats} from './world/big/bats.js';
 import {createCaveLife} from './world/big/cave-life.js';
 import {createCastShadows} from './world/shadows.js';
@@ -109,7 +110,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     try { dissolve = renderer.compileAsync(group, camera, scene); } finally { undo(); }
     return Promise.all([dissolve, renderer.compileAsync(group, camera, scene)]);
   }
-  const streamer = createStreamer(WORLD, look, scene, {onSlice: ms => perf?.slice(ms), fades, prepare, onChange: (group, ring) => shadowChange(group, ring)});
+  const streamer = createStreamer(WORLD, look, scene, {onSlice: ms => perf?.slice(ms), fades, prepare, onChange: (group, ring) => shadowChange(group, ring)}), haze = createHaze(streamer.root);
   streamer.focus(forestPlaces.home.x, forestPlaces.home.z);
   let compiled = false;
   // Everything built so far, once as it is and once as it dissolves (the copies of each material share one program).
@@ -845,6 +846,9 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     // (when frames are already long, a tenth of the frame: the wait for new ground matters more than the slice)
     if (visits.open) streamer.focus(visits.place.x, visits.place.z); else streamer.focus(pos.x, pos.z, pos.x + vel.x * 2, pos.z + vel.y * 2); { const g = streamer.pending() ? streamer.gaps() : null, behind = g && (g.holes || g.plain); streamer.work(behind ? 8 : Math.max(3, Math.min(6, dt * 100))); }
     fades.update(dt); if (!visits.inside) { fitShadow(); viewWedge(time); }
+    camera.updateMatrixWorld(); haze.update(time, camera, scene.fog.far);
+    // the cave's hall is drawn only while Fuchs is in it, or on the hill right above it, where daylight falls in
+    { const C = WORLD.layout.CAVE; streamer.landmarks.cave?.glimpse?.(caveK > 0 || (pos.z < C.z - 6 && Math.hypot(pos.x - C.x - C.light[0], pos.z - C.z + C.light[1]) < 34) ? 2 : Math.hypot(pos.x - C.x, pos.z - C.z) < 32 ? 1 : 0); }
     if (!reduced) clockNow = time;
     waterNow.value.z = weather.state.rain * (1 - caveK); waterNow.value.w = dusk();
     deepIn(time, dt);
