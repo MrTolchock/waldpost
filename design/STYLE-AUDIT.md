@@ -371,3 +371,13 @@ Owner's picks from the proposal, part 19: all eight (dandelion clock, pile of le
 - **Made of the forest's own things** in its own light; what moves gets a soft shade instead of a shadow of the sun.
 - **The bark boat floats** («animation of swimming boat is not good yet»): the brook's picture ran twice as fast as the boat. Now the current carries it, it turns, rocks and knocks against stones, sends out ripples and is reflected in the water.
 - **Drawing time on a test computer**: 1 to 6 % more beside one of them, measured before the boat was reworked. Not measured on the iPad.
+
+## Living nature and a calmer cave — 24 December 2026, Entwicklung 12.0.21
+
+Owner's picks from the proposal, part 20: anthill, tracks of the snow hare, touch-me-not, fire salamander, peacock butterfly, night flower, mole; not the woodpecker. No Rätsel screen, picture or fingerprint changes.
+
+- **Only what lives here.** The evening primrose of the proposal comes from North America. The Nottingham catchfly, which grows in Swiss meadows and light woods and also opens at dusk, stands in its place.
+- **Snow hare** («looks a bit shitty and does not move, fix it»): a new animal in one piece with fur, which nibbles, hops, washes, sits up and bounds away.
+- **Mole** («build mole nicer looks a bit too simple»): velvet fur, a pink snout that sniffs, whiskers, broad digging hands, and a hill of real clods.
+- **Cave** («a bit too much»): the sunlit island with its tree and the stepping stones are gone, the daylight is a faint shaft, and the terraces are two low ledges of plain rock. Lake, reflections and olm stay.
+- **Door to the crystal chamber** («door really not look like real entry»): instead of a dark crack an arch as high as Fuchs, with a passage, crystals round it, light from behind and a trodden way to it. The way out looks the same from inside.

@@ -173,11 +173,10 @@ export function createTerrain() {
   }
   cave.len = CL[CL.length - 1]; cave.bounds = CB;
   let caveFloor = null;
-  /** In the hall: the bowl of the lake below the floor, and the island in it. */
+  /** In the hall: the bowl of the lake below the floor. */
   function lakeBed(u, v) {
     const [pu, pv, ru, rv] = CV.pool, a = (u - pu) / ru, b = (v - pv) / rv; let q = a * a + b * b; if (q > 1.7) return 0; q *= 1 + .22 * (fbm(u * .55 + 3, v * .55) - .5);
-    const bowl = -1.35 * sstep(1.02, .3, q) - .1 * sstep(1.2, .95, q), d = Math.hypot(u - CV.isle[0], v - CV.isle[1]) + (fbm(u * 1.1, v * 1.1 + 4) - .5) * .5;
-    return lerp(bowl, .1 + .16 * sstep(CV.isle[2], .3, d), sstep(CV.isle[2] + .75, CV.isle[2] - .15, d));
+    return -1.35 * sstep(1.02, .3, q) - .1 * sstep(1.2, .95, q);
   }
   /** Height before any water is carved. */
   function raw(x, z) {

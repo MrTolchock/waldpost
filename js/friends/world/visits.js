@@ -2,7 +2,7 @@
    the pond, the hollow of the Eule's tree (big/lookout.js), from which he looks out over the wood, and the Hochsitz at
    the edge of the meadow (big/high-seat.js), from which he watches the Reh, also through field glasses, and
    the cave behind the waterfall (big/fall-cave.js), into which he jumps from the pool, and the crystal chamber behind
-   the crack in the cave's hall (big/geode.js). Into the toadstool house he only
+   the door in the cave's hall (big/geode.js). Into the toadstool house he only
    looks, through its window (big/dwarf-world.js). He goes in, the picture goes dark for a moment, and he comes out in the room, where he walks about on its own small floor;
    a tap on the way out (or walking into it) brings him back. For the rest of the forest he stands in front of the
    place all the while, so friends, tiles, letters and the saved place need to know nothing of it. */
@@ -33,12 +33,12 @@ function places(groundY, falls, noise, look) {
   const house = WONDERS.find(w => w.kind === 'fairyhouse'), before = f => ({x: house.x + Math.sin(house.yaw) * f + Math.cos(house.yaw) * .36, z: house.z + Math.cos(house.yaw) * f - Math.sin(house.yaw) * .36});
   // the waterfall: along its middle, `s` metres from the lip; he comes and goes through the pool it falls into
   const fall = s => ({x: falls.lip[0] + falls.dir[0] * s, z: falls.lip[1] + falls.dir[1] * s});
-  // the crack in the wall of the cave's hall, behind the crystals
-  const crack = (u, v) => ({x: CAVE.x + CAVE.crack[0] + u, z: CAVE.z - CAVE.crack[1] - v}), hall = groundY(crack(1.6, -.6).x, crack(1.6, -.6).z);
+  // the door in the back wall of the cave's hall: `out` metres in front of it
+  const door = out => ({x: CAVE.x + CAVE.crack[0] + Math.sin(CAVE.crack[2]) * out, z: CAVE.z - CAVE.crack[1] + Math.cos(CAVE.crack[2]) * out}), hall = groundY(door(1.4).x, door(1.4).z);
   // the pictures of wood, bark, earth and hay: mostly drawn already, with the homes outside
   const T = () => { const t = look().T; if (!t.craft) for (const _ of craftPictures(t)); return t; };
   return {
-    geode: {cave: true, hole: crack(.55, -.1), stand: crack(1.55, -.6), yaw: 1.05, up: .6, size: 1, touch: [[crack(.6, -.15).x, hall + .6, crack(.6, -.15).z, 1.05]], make: () => createGeode({x: CAVE.x + 9, y: hall - 46, z: CAVE.z - 27, look: look()})},
+    geode: {cave: true, hole: door(-.35), stand: door(1.35), yaw: CAVE.crack[2], up: .9, size: 1, touch: [[door(0).x, hall + .85, door(0).z, 1.2]], make: () => createGeode({x: CAVE.x + 9, y: hall - 46, z: CAVE.z - 27, look: look()})},
     falls: {outside: ['waterfall', 'fall boulders'], hole: fall(4.6), pool: fall(7.1), away: fall(9.6), stand: {x: 57.5, z: -42.3}, yaw: Math.atan2(falls.dir[0], falls.dir[1]), up: 2.6, size: 1.6, water: falls.level, touch: [[5, .7, 1.2], [4, 2.6, 1.7], [3.4, 5, 1.8], [2.6, 7.6, 1.4]].map(([s, h, r]) => [fall(s).x, falls.level + h, fall(s).z, r]), make: () => createFallCave({falls, noise: noise()})},
     toadstool: {hole: before(1.2), stand: before(1.75), yaw: house.yaw + Math.PI, up: .95, size: 1, peek: true, touch: [[house.x, groundY(house.x, house.z) + 1.5, house.z, 1.35], [before(.4).x, groundY(house.x, house.z) + .5, before(.4).z, .9]], make: () => createDwarfWorld({x: house.x, z: house.z})},
     sett: {hole: ahead(2.5), stand: ahead(3.55), yaw: SETT[2], up: .3, size: .85, touch: [[ahead(2.5).x, groundY(ahead(2.5).x, ahead(2.5).z) + .45, ahead(2.5).z, 1.15]], make: () => createSettRoom({x: SETT[0], z: SETT[1], T: T()})},

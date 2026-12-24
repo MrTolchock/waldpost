@@ -14,19 +14,18 @@ import {snowball} from './snowball.js';
 import {skipping} from './skipping.js';
 import {spiderWeb} from './web.js';
 import {antHill} from './ants.js';
-import {woodpecker} from './pecker.js';
 import {hareTracks} from './hare.js';
 import {touchMeNot} from './balsam.js';
 import {fireSalamander} from './salamander.js';
 import {peacocks} from './butterfly.js';
-import {eveningPrimrose} from './primrose.js';
+import {nightCatchfly} from './catchfly.js';
 import {moleHill} from './mole.js';
 
 const ALL = {clock: dandelions, leaves: leafPile, boat: barkBoats, stone: flatStone, puddle: puddles, snowball, pebbles: skipping, web: spiderWeb,
-  ants: antHill, pecker: woodpecker, hare: hareTracks, balsam: touchMeNot, salamander: fireSalamander, butterfly: peacocks, primrose: eveningPrimrose, mole: moleHill};
+  ants: antHill, hare: hareTracks, balsam: touchMeNot, salamander: fireSalamander, butterfly: peacocks, catchfly: nightCatchfly, mole: moleHill};
 export const SECRETS = Object.keys(ALL);
-/** Those that are in the game: Andreas picked these eight (24 December 2026). The others wait for his choice and are only in the proposal. */
-export const PICKED = ['clock', 'leaves', 'boat', 'stone', 'puddle', 'snowball', 'pebbles', 'web'];
+/** Those that are in the game: Andreas picked them on 24 December 2026, in two rounds. A new one waits here for his choice. */
+export const PICKED = ['clock', 'leaves', 'boat', 'stone', 'puddle', 'snowball', 'pebbles', 'web', 'ants', 'hare', 'balsam', 'salamander', 'butterfly', 'catchfly', 'mole'];
 const FAR = 46;
 
 /** `kinds`: which of them exist. c: {scene, world, groundY, gear, cue, spray, drop, puff}. */
