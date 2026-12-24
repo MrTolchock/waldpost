@@ -11,6 +11,7 @@ const PRINTS = 90, SPACING = .4, SIDE = .11, SIZE = .28, SLIDES = 140, STRETCH =
 const KEEP = {snow: [80, [.36, .43, .6], .85], mud: [45, [.14, .09, .05], .62], wet: [32, [.15, .1, .05], .62]};
 
 export function createFootprints({scene, canvasTex, ground}) {
+  const fog = new THREE.Vector2(1e3, 1e4);   // the haze, so that prints do not show through it
   const paw = canvasTex(64, 64, g => { g.fillStyle = '#fff';
     g.beginPath(); g.ellipse(32, 41, 13, 11.5, 0, 0, Math.PI * 2); g.fill();
     for (const [x, y, r] of [[17, 25, 5.4], [27, 17, 5.6], [37, 17, 5.6], [47, 25, 5.4]]) { g.beginPath(); g.ellipse(x, y, r, r * 1.2, 0, 0, Math.PI * 2); g.fill(); } });
@@ -28,8 +29,8 @@ export function createFootprints({scene, canvasTex, ground}) {
     const geo = new THREE.PlaneGeometry(width, length).rotateX(-Math.PI / 2);
     const alpha = new THREE.InstancedBufferAttribute(new Float32Array(count), 1), tint = new THREE.InstancedBufferAttribute(new Float32Array(count * 3), 3);
     geo.setAttribute('aAlpha', alpha); geo.setAttribute('aTint', tint);
-    const mat = new THREE.ShaderMaterial({transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, uniforms: {uMap: {value: map}},
-      vertexShader: 'attribute float aAlpha;attribute vec3 aTint;varying float vA;varying vec3 vT;varying vec2 vUv;void main(){vUv=uv;vA=aAlpha;vT=aTint;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}',
+    const mat = new THREE.ShaderMaterial({transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, uniforms: {uMap: {value: map}, uFog: {value: fog}},
+      vertexShader: 'attribute float aAlpha;attribute vec3 aTint;varying float vA;varying vec3 vT;varying vec2 vUv;uniform vec2 uFog;void main(){vUv=uv;vT=aTint;vec4 mv=modelViewMatrix*instanceMatrix*vec4(position,1.);vA=aAlpha*(1.-smoothstep(uFog.x,uFog.y,-mv.z));gl_Position=projectionMatrix*mv;}',
       fragmentShader: 'uniform sampler2D uMap;varying float vA;varying vec3 vT;varying vec2 vUv;void main(){float a=texture2D(uMap,vUv).a*vA;if(a<.01)discard;gl_FragColor=vec4(vT,a);}'});
     const mesh = new THREE.InstancedMesh(geo, mat, count); mesh.name = name; mesh.frustumCulled = false; mesh.renderOrder = 1; scene.add(mesh);
     const age = new Float32Array(count).fill(Infinity), keep = new Float32Array(count).fill(1), strength = new Float32Array(count);
@@ -58,6 +59,7 @@ export function createFootprints({scene, canvasTex, ground}) {
 
   /** `where` is what the ground under Fuchs keeps: 'snow', 'mud', 'wet' or null; `sliding`: he slides on the snow. */
   function update(dt, pos, heading, where, reduced, sliding = false) {
+    if (scene.fog) fog.set(scene.fog.near, scene.fog.far);
     const d = last ? Math.hypot(pos.x - last.x, pos.z - last.z) : 0;
     if (last && !reduced && where && sliding && d > 1e-4 && d < 4) {
       // the furrow follows the way he actually slid: a piece every STRETCH metres, reaching half a piece back
