@@ -5,7 +5,8 @@ import {THREE} from '../../../scene/materials.js';
 import {TAU, blob, ease, mesh, part, shape, painted, trick, twig} from './common.js';
 import {fbm, rng} from '../noise.js';
 
-const RAD = .82, HIGH = .72, ANTS = 84, BEARERS = 11, T = {down: .95, lift: 4.1, top: 8.8, end: 10.2};
+const RAD = .82, HIGH = .72, ANTS = 84, BEARERS = 11, PACE = .32, T = {down: .95, lift: 4.1, top: 9.8, end: 11.2};
+/* PACE: no ant ever goes faster than that, in metres a second: they walk to the berry and back, none jumps. */
 /** How high the dome is, `r` from its middle. */
 const dome = r => { const k = Math.min(1, r / RAD); return HIGH * (1 - k * k) ** 1.25 * (1 + .12 * k); };
 
@@ -25,6 +26,12 @@ export function antHill(c, AT = [9.5, 29]) {
   /** Lays something small onto the ground or the dome, turned to `yaw`. */
   function put(mesh, i, x, z, yaw, size, up = 0) { const e = .03; n.set(high(x - e, z) - high(x + e, z), 2 * e, high(x, z - e) - high(x, z + e)).normalize(); q.setFromUnitVectors(Y, n).multiply(q2.setFromAxisAngle(Y, yaw)); m.compose(v.set(x, high(x, z) + up, z), q, s.setScalar(size)); mesh.setMatrixAt(i, m); }
   const topple = {x: 0, z: 0};
+  /** The ants that are nearest to the berry find it: each walks there on its own feet and takes the side from which it comes. */
+  function hire() { for (const a of ants) a.job = -1; [...ants].sort((a, b) => Math.hypot(a.x - spot.x, a.z - spot.z) - Math.hypot(b.x - spot.x, b.z - spot.z)).slice(0, BEARERS).map((a, i) => { a.wait = i * .13; return a; }).sort((a, b) => Math.atan2(a.z - spot.z, a.x - spot.x) - Math.atan2(b.z - spot.z, b.x - spot.x)).forEach((a, i) => { a.job = i; }); }
+  /** Back to its road: to the place on it that is nearest, on foot. */
+  function dismiss(a) { let best = 9; for (let k = 0; k <= 60; k++) { roads[a.road].at(k / 60, w); const d = Math.hypot(w.x - a.x, w.z - a.z); if (d < best) { best = d; a.at = k / 60; } } a.job = -1; a.held = false; }
+  /** One step of ant `a` towards a place, into `w`; true when it has arrived. */
+  function walk(a, tx, tz, dt) { const dx = tx - a.x, dz = tz - a.z, d = Math.hypot(dx, dz), k = Math.min(1, PACE * dt / (d || 1)); w.x = a.x + dx * k; w.z = a.z + dz * k; return k === 1; }
   /** Where the berry is on its way: lying, along the road, up to the hole. */
   function carried(t) { const k = ease(part(t, T.lift, T.top)); topple.x = spot.x + (hx + .12 - spot.x) * k + Math.sin(k * 7) * .05 * (1 - k); topple.z = spot.z + (hz + .16 - spot.z) * k - Math.sin(k * 5) * .04 * (1 - k); return k; }
   return {
@@ -40,10 +47,10 @@ export function antHill(c, AT = [9.5, 29]) {
       // two dry twigs that they have not finished covering
       const sticks = mesh([[twig([[.3, .0, .74], [.36, .16, .55], [.3, .4, .3]], .014, .007), '#5b4632'], [twig([[-.7, .02, -.3], [-.45, .3, -.22], [-.3, .52, -.1]], .012, .006), '#65503a']], 'twigs on the hill'); sticks.position.set(hx, y0, hz); group.add(sticks);
       swarm = new THREE.InstancedMesh(ant(), painted(), ANTS); swarm.name = 'ants'; swarm.frustumCulled = false; swarm.receiveShadow = true; group.add(swarm); loads = new THREE.InstancedMesh(shape([[new THREE.BoxGeometry(.006, .004, .075).translate(0, .034, .03), '#c69a5e']]), painted(), 22); loads.name = 'needles they carry'; loads.frustumCulled = false; group.add(loads);
-      for (let k = 0; k < ANTS; k++) ants.push({k, road: k % 5 < 3 ? 0 : 1, at: R(), dir: k % 2 ? 1 : -1, speed: .15 + R() * .09, side: (R() - .5) * .09, size: 1.05 + R() * .45, x: 0, z: 0, yaw: 0, job: k < BEARERS ? k : -1, seed: R() * 9, held: k % 4 === 1});
+      for (let k = 0; k < ANTS; k++) ants.push({k, road: k % 5 < 3 ? 0 : 1, at: R(), dir: k % 2 ? 1 : -1, speed: .15 + R() * .09, side: (R() - .5) * .09, size: 1.05 + R() * .45, x: 0, z: 0, yaw: 0, job: -1, out: false, seed: R() * 9, held: k % 4 === 1});
       berry = mesh(raspberry(), 'raspberry'); berry.visible = false; berry.scale.setScalar(1.35); shade = blob(.45); shade.visible = false; group.add(berry, shade);
     },
-    start() { run = {step: 0}; gone = 9; c.gear.hold?.('red'); },
+    start() { run = {step: 0}; gone = 9; hire(); c.gear.hold?.('red'); },
     update(t, dt, reduced) {
       if (t > (reduced ? 6 : T.end)) return null; run.t = t; if (t > T.down && !run.step) { run.step = 1; c.gear.hold(null); } const k = t > T.lift ? carried(t) : 0, x = run.step ? topple.x || spot.x : spot.x, z = run.step ? topple.z || spot.z : spot.z;
       return {state: t < 1.5 ? trick('laydown', t / 1.5) : trick('squat', reduced ? .5 : part(t, 1.5, T.end)), yaw: Math.atan2(spot.x - .25 * k - stand.x, spot.z - .4 * k - stand.z), look: {x: stand.x + (x - stand.x) * 1.7, z: stand.z + (z - stand.z) * 1.7, up: -.6 + .3 * k}, tight: 1.7};
@@ -53,16 +60,18 @@ export function antHill(c, AT = [9.5, 29]) {
       const t = run ? run.t || 0 : -1, there = t > T.down && t < T.top; if (there) { const k = carried(t), up = ease(part(t, T.lift - .3, T.lift + .2)) * .022, sink = ease(part(t, T.top - .5, T.top)); berry.visible = true; berry.position.set(topple.x, high(topple.x, topple.z) + up - sink * .11, topple.z); berry.rotation.set(Math.sin(time * 5) * .1 * (k > 0 ? 1 : 0), .4 + k * 1.2, Math.cos(time * 4.3) * .1 * (k > 0 ? 1 : 0)); shade.visible = k < .1; shade.position.set(topple.x, high(topple.x, topple.z) + .006, topple.z); shade.scale.setScalar(.075); } else { if (berry.visible) gone = 0; berry.visible = shade.visible = false; } gone += dt;
       let load = 0; for (const a of ants) {
         const r = roads[a.road]; let x, z, yaw, size = a.size, busy = 1;
-        if (a.job >= 0 && there && t > T.down + .5 + a.job * .22) { // round the berry: each has its place, and goes with it
-          const b = a.job / BEARERS * TAU + .3, k = ease(part(t, T.down + .5 + a.job * .22, T.down + 1.5 + a.job * .22)), tx = topple.x + Math.cos(b) * .062, tz = topple.z + Math.sin(b) * .062; if (k < 1) { x = a.x + (tx - a.x) * Math.min(1, dt * 5); z = a.z + (tz - a.z) * Math.min(1, dt * 5); yaw = Math.atan2(tx - a.x, tz - a.z); } else { x = tx; z = tz; yaw = Math.atan2(topple.x - x, topple.z - z) + Math.sin(time * 8 + a.k) * .16; } a.free = false; size *= 1 - ease(part(t, T.top - .45, T.top)); busy = t > T.lift ? 1 : .4;
+        if (a.job >= 0 && !there && (!run || t >= T.top)) { if (t >= T.top) { a.road = 0; a.at = .012 * a.job; a.dir = 1; a.job = -1; a.held = a.out = false; } else dismiss(a); }   // down in the hill, they come out again
+        if (a.job >= 0 && there && t > T.down + .3 + a.wait) { // round the berry: each has its place, and goes with it
+          const b = a.job / BEARERS * TAU - Math.PI, tx = topple.x + Math.cos(b) * .062, tz = topple.z + Math.sin(b) * .062, near = walk(a, tx, tz, dt); x = w.x; z = w.z; yaw = (near ? Math.atan2(topple.x - x, topple.z - z) : Math.atan2(tx - x, tz - z)) + Math.sin(time * 6 + a.seed) * .16; size *= 1 - ease(part(t, T.top - .45, T.top)); busy = !near || t > T.lift ? 1 : .4;
         } else {
           if (!reduced) { const slow = Math.sin(time * .9 + a.seed * 5) > .86 ? .12 : 1; a.at += a.dir * a.speed * slow * dt / r.len; busy = slow; } if (a.at > 1 || a.at < 0) { a.at = Math.max(0, Math.min(1, a.at)); a.dir = -a.dir; a.held = a.dir < 0 && R() < .5; }
-          r.at(a.at, w); const off = a.side + .022 * a.dir + Math.sin(time * 2.1 + a.seed * 4) * .014, tx = w.x - w.dz * off, tz = w.z + w.dx * off; if (a.free === false) { const d = Math.hypot(tx - a.x, tz - a.z), k = Math.min(1, dt * .5 / (d || 1)); x = a.x + (tx - a.x) * k; z = a.z + (tz - a.z) * k; if (d < .04) a.free = true; } else { x = tx; z = tz; } yaw = Math.atan2(w.dx * a.dir, w.dz * a.dir) + Math.sin(time * 3 + a.seed) * .22; size *= Math.min(1, a.at * 14, (1 - a.at) * 8);
+          r.at(a.at, w); const off = a.side + .022 * a.dir + Math.sin(time * 2.1 + a.seed * 4) * .014, tx = w.x - w.dz * off, tz = w.z + w.dx * off; const ahead = Math.atan2(w.dx * a.dir, w.dz * a.dir), grown = Math.min(1, a.at * 14, (1 - a.at) * 8), near = a.out && grown > .1 ? walk(a, tx, tz, dt) : true; x = near ? tx : w.x; z = near ? tz : w.z; a.out = true;
+          yaw = (near || Math.hypot(tx - x, tz - z) < .05 ? ahead : Math.atan2(tx - x, tz - z)) + Math.sin(time * 3 + a.seed) * .22; size *= grown;
         }
         a.x = x; a.z = z; a.yaw += Math.atan2(Math.sin(yaw - a.yaw), Math.cos(yaw - a.yaw)) * Math.min(1, dt * 9); put(swarm, a.k, x, z, a.yaw + (busy > .5 && !reduced ? Math.sin(time * 38 + a.seed * 7) * .07 : 0), Math.max(1e-4, size), reduced ? 0 : Math.abs(Math.sin(time * 31 + a.k)) * .0018);
         if (a.held && a.job < 0 && load < 22) put(loads, load++, x, z, a.yaw, Math.max(1e-4, size)); }
       while (load < 22) { m.makeScale(0, 0, 0); loads.setMatrixAt(load++, m); } swarm.instanceMatrix.needsUpdate = loads.instanceMatrix.needsUpdate = true;
     },
-    renew() { topple.x = topple.z = 0; for (const a of ants) a.free = true; },
+    renew() { topple.x = topple.z = 0; for (const a of ants) { a.job = -1; a.out = false; } },
   };
 }

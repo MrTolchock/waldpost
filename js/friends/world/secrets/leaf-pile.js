@@ -27,14 +27,14 @@ export function leafPile(c, AT = [-12.5, 18]) {
     start(p, x, z) { const l = Math.hypot(p.x - x, p.z - z) || 1; run = {x, z, dx: (p.x - x) / l, dz: (p.z - z) / l, step: 0}; },
     update(t, dt, reduced) {
       const yaw = Math.atan2(run.dx, run.dz), floor = c.groundY(run.x, run.z), mid = c.groundY(...AT), look = {x: AT[0], z: AT[1]};
-      if (reduced) { if (!run.step) { run.step = 1; c.cue('rustle'); } return t > 2.5 ? null : {state: trick('popup', .3), yaw: .2, at: {x: AT[0], y: mid - .2, z: AT[1]}, flat: true, look}; }
+      if (reduced) { if (!run.step) { run.step = 1; c.cue('dryleaves'); } return t > 2.5 ? null : {state: trick('popup', .3), yaw: .2, at: {x: AT[0], y: mid - .2, z: AT[1]}, flat: true, look}; }
       if (t > T.end) return null;
       if (t < T.low) return {state: trick('wriggle', t / T.low), yaw, at: {x: run.x, y: floor, z: run.z}, flat: true, look};
       if (t < T.land) { const u = part(t, T.low, T.land); return {state: trick('headlong', u), yaw, at: {x: run.x + (AT[0] - run.dx * .3 - run.x) * u, y: floor + (mid - .2 - floor) * u + Math.sin(u * Math.PI) * .85, z: run.z + (AT[1] - run.dz * .3 - run.z) * u}, flat: true, look}; }
-      if (run.step < 1) { run.step = 1; place.off = true; open = 1; toss(...AT, WIDE, .55, 3.4, run.dx * .8, run.dz * .8); c.cue('rustle', 1.5); }
-      if (t < T.up) { if (t > 2 + run.step * .45 && run.step < 4) { run.step++; toss(AT[0], AT[1], .8, .16, 1.7); c.cue('rustle', .8); } return {state: trick('burrowed', 1), yaw, at: {x: AT[0] - run.dx * .3, y: mid - .12, z: AT[1] - run.dz * .3}, flat: true, look}; }
-      if (run.step < 5) { run.step = 5; toss(...AT, 1.1, .5, 3); c.cue('rustle', 1.3); }
-      if (t > T.up + 1.35 && run.step < 6) { run.step = 6; toss(...AT, 1.3, .75, 4.4); c.cue('rustle', 1.3); }
+      if (run.step < 1) { run.step = 1; place.off = true; open = 1; toss(...AT, WIDE, .55, 3.4, run.dx * .8, run.dz * .8); c.cue('dryleaves', 1.5); }
+      if (t < T.up) { if (t > 2 + run.step * .45 && run.step < 4) { run.step++; toss(AT[0], AT[1], .8, .16, 1.7); c.cue('dryleaves', .8); } return {state: trick('burrowed', 1), yaw, at: {x: AT[0] - run.dx * .3, y: mid - .12, z: AT[1] - run.dz * .3}, flat: true, look}; }
+      if (run.step < 5) { run.step = 5; toss(...AT, 1.1, .5, 3); c.cue('dryleaves', 1.3); }
+      if (t > T.up + 1.35 && run.step < 6) { run.step = 6; toss(...AT, 1.3, .75, 4.4); c.cue('dryleaves', 1.3); }
       const u = part(t, T.up, T.out), rise = ease(part(t, T.up, T.up + .35)), front = .15;
       if (t < T.out) return {state: trick('popup', u), yaw: front, at: {x: AT[0] - run.dx * .3 * (1 - rise), y: mid - .24 + .1 * rise, z: AT[1] - run.dz * .3 * (1 - rise)}, flat: true, look};
       return {state: {action: 'gesture', gesture: 'giggle', u: part(t, T.out, T.end)}, yaw: front, at: {x: AT[0], y: mid - .14 * (1 - part(t, T.out, T.out + .4)), z: AT[1]}, flat: true, pos: {x: AT[0], z: AT[1]}, look};
@@ -43,7 +43,7 @@ export function leafPile(c, AT = [-12.5, 18]) {
     idle(dt, time, pos, {moving, reduced}) {
       let moved = false; const d = Math.hypot(pos.x - AT[0], pos.z - AT[1]);
       // he can also just wade through it
-      if (!run && moving && d < WIDE * 1.1 && !reduced && time - lastRustle > .3) { lastRustle = time; toss(pos.x, pos.z, .55, .4, 1.6); open = Math.max(open, .5); place.off = false; c.cue('rustle', .6); }
+      if (!run && moving && d < WIDE * 1.1 && !reduced && time - lastRustle > .3) { lastRustle = time; toss(pos.x, pos.z, .55, .4, 1.6); open = Math.max(open, .5); place.off = false; c.cue('dryleaves', .6); }
       const flat = 1 - .62 * open, sinks = Math.abs(flat - mound.scale.y) > .002; mound.scale.y += (flat - mound.scale.y) * Math.min(1, dt * 5);
       if (sinks) { moved = true; for (const o of leaves) if (!o.fly) { o.at.y = c.groundY(o.at.x, o.at.z) + high(Math.hypot(o.at.x - AT[0], o.at.z - AT[1])) * mound.scale.y * (.9 + .16 * o.k) + .02; set(o); } }
       for (const o of leaves) if (o.fly) { moved = true; o.v.y -= 5.5 * dt; const drag = Math.exp(-dt * 1.9); o.v.x *= drag; o.v.z *= drag; if (o.v.y < -.75) o.v.y += (-.75 - o.v.y) * Math.min(1, dt * 9); const down = o.v.y < 0 ? 1 : .2; o.at.x += (o.v.x + Math.sin(time * 3.2 + o.n) * .55 * down) * dt; o.at.y += o.v.y * dt; o.at.z += (o.v.z + Math.cos(time * 2.7 + o.n) * .4 * down) * dt; o.rx += Math.sin(time * 3 + o.n) * o.w * dt * .6; o.rz += Math.cos(time * 2.4 + o.n) * o.w * dt * .6; o.ry += o.w * .25 * dt;

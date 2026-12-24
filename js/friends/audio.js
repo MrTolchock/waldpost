@@ -121,6 +121,9 @@ async function readRecording(ctx, name) {
   return ctx.decodeAudioData(await response.arrayBuffer());
 }
 
+let dryLeaves = null;
+export const loadDryLeaves = ctx => readRecording(ctx, 'dry-leaves').then(b => { dryLeaves = b; }).catch(() => { /* the made-up rustle stands in */ });
+
 // Every file holds two phrases in equal-length slots. Each species alternates them
 // without repeating the same recording on consecutive calls.
 export function createBirdPlayer(ctx) {
@@ -194,8 +197,10 @@ export const details = {
   pop(ctx, out, noise, t, level = 1) { const f = r(900, 1300); hiss(ctx, out, noise, {t, dur: .018, gain: .13 * level, f: f * 2.2, q: 1.1, attack: .001}); tone(ctx, out, {t, dur: .035, f, f1: f * .5, gain: .04 * level, attack: .002}); for (let k = 0; k < 4; k++) hiss(ctx, out, noise, {t: t + r(.15, .5), dur: .01, gain: .025 * level, f: r(3000, 5000), q: 2, attack: .001}); },
   dig(ctx, out, noise, t, level = 1) { for (let k = 0; k < 5; k++) hiss(ctx, out, noise, {t: t + k * r(.05, .09), dur: r(.07, .13), gain: .11 * level * r(.6, 1), type: 'lowpass', f: r(700, 1200), f1: 420, attack: .012}); for (let k = 0; k < 5; k++) hiss(ctx, out, noise, {t: t + .25 + k * r(.05, .1), dur: .012, gain: .03 * level, f: r(1800, 3600), q: 1.5, attack: .001}); },
   knock(ctx, out, noise, t, level = 1) { for (let k = 0; k < 2; k++) { const f = r(150, 175); tone(ctx, out, {t: t + k * .2, dur: .22, f, f1: f * .82, gain: .09 * level, attack: .002, harm: .45}); hiss(ctx, out, noise, {t: t + k * .2, dur: .03, gain: .05 * level, type: 'lowpass', f: 900}); } },
-  // the old stones of the circle: each hums its own low note when Fuchs lands on it (hum0 … hum5)
-  ...Object.fromEntries([196, 220, 261.6, 293.7, 329.6, 392].map((f, k) => ['hum' + k, (ctx, out, noise, t, level = 1) => { tone(ctx, out, {t, dur: 1.7, f, gain: .085 * level, attack: .012, release: 1.6, harm: .22}); tone(ctx, out, {t, dur: .9, f: f * 3.01, gain: .012 * level, attack: .004, release: .85}); hiss(ctx, out, noise, {t, dur: .05, gain: .05 * level, type: 'lowpass', f: 700, f1: 300}); }])),
+  // paws landing on an old stone with moss on it
+  pawstone(ctx, out, noise, t, level = 1) { const w = r(.85, 1.15); hiss(ctx, out, noise, {t, dur: .05, gain: .16 * level, type: 'lowpass', f: 1100 * w, attack: .003}); hiss(ctx, out, noise, {t: t + .035, dur: .03, gain: .07 * level, f: 2300 * w, q: 1.6, attack: .002}); tone(ctx, out, {t, dur: .045, f: 230 * w, f1: 140, gain: .03 * level, attack: .003}); },
+  // dry beech leaves, a recording: eight short pieces of a second each, the last two for a whole heap that flies up
+  dryleaves(ctx, out, noise, t, level = 1) { if (!dryLeaves) return void details.rustle(ctx, out, noise, t, level * .5); const s = ctx.createBufferSource(), g = ctx.createGain(), many = level > 1.2, k = many ? 6 + (Math.random() < .5 ? 0 : 1) : Math.floor(Math.random() * 6); s.buffer = dryLeaves; s.playbackRate.value = r(.9, 1.08); g.gain.value = (many ? .34 : .4) * level; s.connect(g); g.connect(out); s.onended = done(s, g); s.start(t, k, .97); },
   crackle(ctx, out, noise, t, level = 1) { for (let k = 0; k < 14; k++) hiss(ctx, out, noise, {t: t + Math.random() * 2.6, dur: r(.006, .02), gain: r(.04, .12) * level, f: r(1500, 5200), q: r(.8, 2.5), attack: .001}); },
   // a little call down the well that comes back three times, each softer and duller
   echo(ctx, out, noise, t, level = 1) { const call = (at, g, bright) => { tone(ctx, out, {t: at, dur: .2, f: 620 * bright, f1: 760 * bright, gain: g, attack: .02, harm: .3}); tone(ctx, out, {t: at + .22, dur: .28, f: 760 * bright, f1: 560 * bright, gain: g, attack: .02, harm: .3}); };
@@ -277,6 +282,7 @@ export function createAudio(settings, environment = () => null) {
     chain(loop(white, .83), filter('highpass', 320), filter('lowpass', 3500), rain.synthetic, rain.out, room);
     // Gradually bring in the recorded texture while keeping a little of the
     // procedural motion. The place and weather still control both together.
+    loadDryLeaves(ctx);
     const owner = ctx;
     for (const [name, bed, volume] of [['leaves', leaves, 1.05], ['brook', brook, .8], ['rain', rain, 1.1]]) {
       readRecording(ctx, name).then(buffer => {

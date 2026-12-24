@@ -4,7 +4,7 @@ import {THREE} from '../../../scene/materials.js';
 import {TAU, ease, part, trick} from './common.js';
 import {fbm} from '../noise.js';
 
-const AT = [[8, -3.05, .85], [0, 10, .9], [-17, 4.2, .95], [20.5, 2.5, .85], [5.5, 21.5, .85], [-8, -12, .85], [68.6, -37.1, .9], [-63.8, 32.5, .85], [29.9, 68.2, .9]], HOP = 1.05, T = {first: .2, end: 4.1}, DEEP = .035;
+const AT = [[8, -3.05, .85], [0, 10, .9], [-17, 4.2, .95], [20.5, 2.5, .85], [5.5, 21.5, .85], [-8, -12, .85], [68.6, -37.1, .9], [-63.8, 32.5, .85], [29.9, 68.2, .9], [59, 6.1, .9], [-8.6, 57.1, .85], [-29.1, 35, .9]], HOP = 1.05, T = {first: .2, end: 4.1}, DEEP = .035;
 
 export function puddles(c) {
   const places = AT.map(([x, z, r]) => ({x, z, r, up: .05, off: true})); let run = null, pool = null, lastStep = 0, level = 0;
