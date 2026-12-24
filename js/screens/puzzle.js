@@ -569,6 +569,7 @@
     }
     FK.playLog?.finish();
     R.complete(game);
+    FK.puzzleDreams?.keep(host,session.questions);
     FK.progress.finish('puzzle',game+':1',0);
     FK.friendsLibrary.complete(host,game);
     complete(host,()=>{

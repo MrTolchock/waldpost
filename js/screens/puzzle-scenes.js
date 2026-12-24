@@ -5,7 +5,9 @@
    scene lasts about one and a half seconds; every picture comes from the painted library. */
 (function () {
   'use strict';
-  const FK=window.FK,h=FK.h,all=list=>Promise.all(list),note=i=>FK.sound.note(Math.max(0,Math.min(17,i))),miss=()=>FK.sound.undo();
+  const FK=window.FK,h=FK.h,all=list=>Promise.all(list),miss=()=>FK.sound.undo();
+  // With reduced motion everything happens at once: then the first note stands for all of them.
+  let last=0;const note=(i,strength=1)=>{const now=performance.now();if(FK.reduced&&now-last<200)return;last=now;FK.sound.note(Math.max(0,Math.min(17,i)),0,strength);};
   const SEE=850;   // how long a wrong answer stays to be looked at
 
   /* ---- numbers: Frosch, Fisch, Igel ---- */

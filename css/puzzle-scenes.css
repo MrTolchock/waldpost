@@ -84,9 +84,16 @@ body .screen-puzzle .puzzle-paper :is(.puzzle-touch-text,.puzzle-touch-text *){f
 body .screen-puzzle .puzzle-paper .puzzle-track>.puzzle-picture{width:calc(var(--pv-cell) * .5) !important;height:calc(var(--pv-cell) * .5) !important;opacity:.75}
 
 /* «Fuchs dreams of it»: the night over the den, and a warm glow behind every dream. */
-.puzzle-night{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 28% 55%,#2a3266,#0b1030);opacity:0;transition:opacity 1.4s ease}
-.puzzle-night.is-on{opacity:.66}
-.puzzle-night.is-dark{opacity:.94;transition-duration:2s}
+.ff-animation-overlay:has(>.puzzle-night){overflow:hidden;background:none !important}
+.puzzle-night{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at var(--x,28%) var(--y,50%),rgb(42 50 102/.12),rgb(34 41 88/.72) 150px,rgb(11 16 48/.82) 70%);opacity:0;transition:opacity 1.4s ease}
+.puzzle-night::after{content:'';position:absolute;inset:0;background:rgb(13 17 46/.86);opacity:0;transition:opacity 2s ease}
+.puzzle-night:is(.is-on,.is-dark){opacity:1}
+.puzzle-night.is-dark::after{opacity:1}
+/* The light is out: the card appears in the dark. */
+.friends-interface .ff-overlay.ff-session-end-overlay{background:rgb(13 17 46/.92)}
+.ff-session-end-overlay>.ff-card{animation:puzzle-good-night .9s ease both}
+@keyframes puzzle-good-night{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){.ff-session-end-overlay>.ff-card{animation:none}}
 .puzzle-stage.puzzle-dream{overflow:visible;will-change:transform,opacity}
 .puzzle-dream-glow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgb(255 214 140/.3),rgb(255 205 130/.13) 55%,rgb(255 200 120/0))}
 .puzzle-dream .puzzle-actor-look>*{filter:drop-shadow(0 0 10px rgb(255 226 150/.8))}

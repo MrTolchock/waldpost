@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   const FK=window.FK,h=FK.h,P=FK.puzzleScenes,all=list=>Promise.all(list),MOST=5;
-  let quiet=false;const note=i=>{if(!quiet)FK.sound.note(Math.max(0,Math.min(17,i)),0,.7);};
+  let quiet=false;const note=i=>{if(!quiet)P.note(i,.7);};
 
   /* ---- remembering: one Aufgabe of every letter ---- */
   const key=()=>FK.friendsLibrary.own('dream'),big=q=>({count:q.count,judge:q.places,add:q.answer,subtract:q.answer,compare:Math.max(q.a,q.b),fireflies:q.total,picnic:q.total}[q.kind]||0);
@@ -44,8 +44,8 @@
     for(let k=0;k<2;k++)for(const [i,a] of row.entries()){note(P.pitch(ids[i])+(k?3:0));S.gesture(a,'hop',340,{size:w*.3});await S.wait(Math.min(170,1300/n));}
     await S.wait(260);
   }
-  const written=(S,b,text)=>S.actor(h('b',{class:'puzzle-dream-word',text:FK.text.word(text)}),{x:b.x,y:b.y+b.h/2-10,w:44});
-  const word=async(S,b,c,id,text)=>{written(S,b,text);const a=c.add(id,0,.22,1.05);await S.wait(200);if(P.wakes[id])await P.wakes[id](c,a);else for(const n of [6,9]){c.note(n);await c.do(a,'hop',380,{size:20});}};
+  const written=(S,b,text)=>S.actor(h('b',{class:'puzzle-dream-word',text:FK.text.word(text)}),{x:b.x,y:b.y+b.h/2+28,w:44});
+  const word=async(S,b,c,id,text)=>{written(S,b,text);const a=c.add(id,0,0,1.15);await S.wait(200);if(P.wakes[id])await P.wakes[id](c,a);else for(const n of [6,9]){c.note(n);await c.do(a,'hop',380,{size:20});}};
   const dreams={
     count:async(S,b,c,q)=>{await swarm(S,b,'ladybird',q.count,{buzz:12});await S.wait(500);},
     async judge(S,b,c,q){const n=q.preset?.length?Math.max(q.min,q.preset.length):q.min,top={...b,y:b.y-b.h*.12,h:b.h*.7},igel=c.add('hedgehog-walk',-c.side,0,.8,{still:true,o:0});c.go(igel,c.side*.7,0,2600,{o:1,hops:9,hop:.05,ease:'line'});await swarm(S,top,'ladybird',n,{size:72,buzz:12});await S.wait(500);},
@@ -102,7 +102,7 @@
     vowels:(S,b,c,q)=>word(S,b,c,q.picture,q.word),syllable:(S,b,c,q)=>word(S,b,c,q.picture,q.word),syllables:(S,b,c,q)=>word(S,b,c,q.picture,q.word),
     // What rhymes belongs together: one leaps over the other, and then both hop to the same note.
     async rhyme(S,b,c,q){
-      written(S,b,q.text+' – '+q.answer);const one=c.add(q.picture,-.55,.22,.95),two=c.add(FK.puzzleRounds.wordArt[q.answer],-1.7,.22,.95,{still:true,o:0});await S.wait(260);await c.go(two,.55,.22,620,{o:1,arc:.7});
+      written(S,b,q.text+' – '+q.answer);const one=c.add(q.picture,-.6,0,1.05),two=c.add(FK.puzzleRounds.wordArt[q.answer],-1.7,0,1.05,{still:true,o:0});await S.wait(260);await c.go(two,.6,0,620,{o:1,arc:.7});
       for(const n of [5,5,9]){c.note(n);await all([one,two].map(a=>c.do(a,'hop',400,{size:20})));}
     },
     async reading(S,b,c,q){const [who,then]=P.tales[q.answer]||[[]],cast=who.map(p=>c.add(...p));if(then)await then(c,...cast);else{await c.come(0,0,1.1);c.note(6);await (P.verbs[q.answer]||P.wakes[q.answer])?.(c,c.me);}},
@@ -127,7 +127,7 @@
     const night=h('div',{class:'puzzle-night','aria-hidden':'true'}),stages=new Set();let over=false,resolve;const done=new Promise(r=>{resolve=r;}),later=ms=>new Promise(r=>setTimeout(r,ms));
     place.append(night);
     async function one({host,q},i) {
-      const W=place.clientWidth,H=place.clientHeight,tall=H>W,S=FK.puzzleStage.open(place),head=from(),calm=S.calm();stages.add(S);S.layer.classList.add('puzzle-dream');S.layer.style.height=H+'px';
+      const W=place.clientWidth,H=place.clientHeight,tall=H>W,S=FK.puzzleStage.open(place),head=from()||{x:W*.2,y:H*.45},calm=S.calm();stages.add(S);S.layer.classList.add('puzzle-dream');S.layer.style.height=H+'px';
       // Upper half, on the side where Fuchs is not; every second dream a little elsewhere.
       const w=Math.min(tall?W*.92:W*.64,760),ht=Math.min(H*(tall?.36:.48),400),b={head,w,h:ht,x:tall?W/2:W*(i%2?.62:.56),y:H*(tall?(i%2?.27:.3):(i%2?.34:.38))};
       const unit=Math.min(ht/1.6,w/3.3),c=P.stage(S,{x:b.x,floor:b.y+b.h/2,w:unit,side:w/2/unit+.2,head:1.45,home:size=>S.actor(comes(q),{x:head.x,y:head.y,w:size,s:.1})});
@@ -142,6 +142,7 @@
     function stop(){if(over)return;over=true;stages.forEach(S=>S.close());night.remove();resolve(false);}
     (async()=>{
       await all([later(wait),Promise.race([pictures(list).then(P.load).catch(()=>{}),later(2500)])]);if(over)return;
+      const head=from();if(head){night.style.setProperty('--x',head.x+'px');night.style.setProperty('--y',head.y+'px');}
       night.classList.add('is-on');
       for(const [i,d] of list.entries()){await one(d,i);if(over)return;}
       await later(300);if(over)return;night.classList.add('is-dark');for(const [k,n] of [4,2,0].entries())later(k*480).then(()=>{if(!over)note(n);});
