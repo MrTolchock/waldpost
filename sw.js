@@ -473,7 +473,7 @@ const HASHES = {
   './js/friends/world/big/terrain.js':'770a10660d76336f',
   './js/friends/world/big/index.js':'1db42962115da0ff',
   './js/friends/world/big/nav.js':'84d35efb35ca8888',
-  './js/friends/world/big/tiles.js':'f2ed1c1cd3f5397f',
+  './js/friends/world/big/tiles.js':'9008e223fc842cea',
   './js/friends/world/big/water.js':'be3ad1fc734c37b2',
   './js/friends/world/big/mirror.js':'d3cd45518f61f2bb',
   './js/friends/world/big/mountain.js':'ce5434468c0efd32',
