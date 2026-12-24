@@ -9,7 +9,7 @@ import {FOX_TRICKS} from './fox-gear.js';
 import {SECRET_TRICKS} from './world/secrets/tricks.js';
 import {createFace} from './faces.js';
 import {createGestures} from './gestures.js';
-import {createCoat} from './fur.js';
+import {createCoat,coatsReady} from './fur.js';
 
 const TAU=Math.PI*2,SPHERE=new THREE.SphereGeometry(1,32,22);
 const smooth=(a,b,x)=>THREE.MathUtils.smoothstep(x,a,b);
@@ -295,7 +295,7 @@ let plainMap=null;
 function plushGloss(source,face){if(!plainMap){plainMap=new THREE.DataTexture(new Uint8Array([255,255,255,255]),1,1);plainMap.needsUpdate=true;}
   const m=Object.assign(source.clone(),{map:plainMap,roughness:.12});m.onBeforeCompile=sh=>face?.gloss(sh);m.customProgramCacheKey=()=>'plush-gloss-face';return m;}
 const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-export const castReady=Promise.all(CAST.map(id=>loader.loadAsync(new URL('../../assets/characters/'+id+'.glb',import.meta.url).href).then(g=>{baked[id]=g.scene;}).catch(()=>{/* keep the procedural model */}))).then(()=>CAST.filter(id=>baked[id]));
+export const castReady=Promise.all([coatsReady,...CAST.map(id=>loader.loadAsync(new URL('../../assets/characters/'+id+'.glb',import.meta.url).href).then(g=>{baked[id]=g.scene;}).catch(()=>{/* keep the procedural model */}))]).then(()=>CAST.filter(id=>baked[id]));
 
 // Sleep pose for the plush Fuchs: lying stretched out, head resting on his front paws, legs tucked
 // under, the brush tail lying behind him (body turned first, then lowered: Euler order YXZ).

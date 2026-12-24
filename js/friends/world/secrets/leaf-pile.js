@@ -19,7 +19,7 @@ export function leafPile(c) {
     kind: 'leaves', reach: 1.75, size: 1.1, at: AT, clear: [...AT, WIDE], places: [place],
     build(group) {
       const y = c.groundY(...AT), g = lumpy(new THREE.SphereGeometry(1, 28, 12, 0, TAU, 0, Math.PI / 2), .05, 3, 4).scale(WIDE * .93, HIGH * .9, WIDE * .93); mound = mesh([[g, (x, yy, z) => new THREE.Color('#7d4f28').lerp(new THREE.Color('#b0752f'), Math.max(0, fbm(x * 13, z * 13) * 2.4 - 1)).multiplyScalar(.42 + .85 * fbm(x * 21, z * 21 + yy * 5))]], 'leaf heap'); mound.position.set(AT[0], y - .02, AT[1]); group.add(mound);
-      heap = new THREE.InstancedMesh(leaf(.27, .64, .3), painted(), COUNT); heap.name = 'leaves of the heap'; heap.frustumCulled = false; heap.receiveShadow = true; heap.castShadow = false; group.add(heap);
+      heap = new THREE.InstancedMesh(leaf(.27, .64, .3), painted(), COUNT); heap.name = 'leaves of the heap'; heap.boundingSphere = new THREE.Sphere(new THREE.Vector3(AT[0], y, AT[1]), 7); heap.receiveShadow = true; heap.castShadow = false; group.add(heap);
       for (let i = 0; i < COUNT; i++) { const out = i > COUNT * .84, r = out ? WIDE * (.95 + R() * .75) : WIDE * Math.sqrt(R()) * .99, a = R() * TAU, slope = r < WIDE ? high(Math.max(0, r - .1)) - high(r + .1) : 0;
         const o = {i, hr: r, hx: AT[0] + Math.cos(a) * r, hz: AT[1] + Math.sin(a) * r, k: R(), hrx: (R() - .5) * .8 + Math.sin(a) * slope * 2.2, hrz: (R() - .5) * .8 - Math.cos(a) * slope * 2.2, ry: R() * TAU, size: .75 + R() * .5, at: new THREE.Vector3(), v: new THREE.Vector3(), fly: false}; leaves.push(o); rest(o); set(o);
         heap.setColorAt(i, white.set(AUTUMN[Math.floor(R() * AUTUMN.length)]).multiplyScalar(.85 + R() * .4)); }

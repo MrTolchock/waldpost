@@ -44,6 +44,7 @@ export function spiderWeb(c) {
     },
     stop() { run = null; },
     idle(dt, time, pos, {reduced}) {
+      dew.visible = Math.hypot(pos.x - AT[0], pos.z - AT[1]) < 20;   // a drop is a centimetre wide
       shake += dt; uniforms.uShake.value = shake; uniforms.uTime.value = time % 1000; if (goal && shake > 5.2) goal = 0; const before = walk; walk += Math.max(-dt * .28, Math.min(dt * 1.7, (shake > .35 || !goal ? goal : 0) - walk)); if (reduced) walk = goal;
       const k = 1 - walk, busy = Math.abs(walk - before) > 1e-5, x = home[0] * k * SIZE + .0, yy = home[1] * k * SIZE + .01, z = sway(x, yy, time); spider.position.set(AT[0] + x, y + MID + yy, AT[1] + z + .012); spider.rotation.z = walk > .97 ? Math.PI * (1 - 0) : Math.atan2(home[1], home[0]) + (goal ? Math.PI / 2 : -Math.PI / 2) + Math.PI * 0; legs.forEach((o, i) => { o.rotation.z = busy ? Math.sin(time * 34 + i * 2.1) * .28 : Math.sin(time * .7 + i) * .03; o.scale.setScalar(k > .97 ? .72 : 1); });
       let i = 0, any = false; for (const d of drops) { let dy = 0, size = d.size; if (d.fall >= 0) { any = true; d.fall += dt; const f = d.fall - d.fly; if (f > 0) dy = -4.6 * f * f; if (MID + d.y + dy < .02) { d.fall = -1; d.size = size = 0; } } m.compose(v.set(AT[0] + d.x, y + MID + d.y + dy, AT[1] + sway(d.x, d.y, time)), q, s.set(d.r, d.r * (dy ? 1.35 : 1.1), d.r).multiplyScalar(Math.max(1e-4, size))); dew.setMatrixAt(i++, m); } dew.instanceMatrix.needsUpdate = true;

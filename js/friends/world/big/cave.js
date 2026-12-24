@@ -17,6 +17,7 @@ import {alpsPicture} from './mountain.js';
 import {foxView} from '../textures.js';
 import {caveLight, caveField, caveMaterial, hollow, lightOf, lit, stones, drip, boulder} from './cave-rock.js';
 import {thingSteps} from './cave-things.js';
+import {glimpse} from './glimpse.js';
 export {caveLight};
 
 /** The top of the rock over the cave: the hillside, raised to a rounded outcrop over the mouth so that the way in
@@ -138,5 +139,6 @@ export function caveSteps(site, look, world, group, out) {
   });
 
   steps.push(...thingSteps({look, world, group, out, R, get: () => ({H, light, wallAt, outward, topAt, rockTone})}));   // cave-things.js
+  steps.push(function* () { out.glimpse = yield* glimpse(group, world, H); });
   return steps;
 }
