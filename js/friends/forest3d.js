@@ -780,6 +780,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
       // the grass he has just walked through gets up again slowly
       const last = b[4 + (wakeAt + 3) % 4]; if (moving && !visits.busy && Math.hypot(pos.x - last.x, pos.z - last.y) > .62) { b[4 + wakeAt].set(pos.x, pos.z, .62, .85); wakeAt = (wakeAt + 1) % 4; } for (let i = 4; i < BENDS; i++) b[i].w = b[i].w > 1.5 ? 0 : Math.max(0, b[i].w - dt * .42);
       if (visits.inside && visits.room.dir) b[4].set(visits.room.group.position.x, visits.room.group.position.z, 2.9, 2);   // no plants of the slope in the cave behind the waterfall
+      { const ivy = streamer.landmarks.front?.ivy; if (ivy) ivy.visible = !(visits.inside && visits.room.dir); }   // nor the ivy beside the water: it would hang in the view
       let far = 0; for (const q of b) if (q.w > 0) far = Math.max(far, Math.hypot(q.x - pos.x, q.y - pos.z) + q.z); bendReach.value = far + .1; }
     // the shade of the leaves wanders with the wind; none in the open, in the rain or late in the evening
     { const w = windAt.value, sway = reduced ? 0 : 1, open = (sound.trees ?? 1) * (1 - weather.state.rain) * (1 - .55 * dusk()) * (1 - caveK); dappleAt.value.set(Math.sin(time * .37) * .5 * sway * (.5 + w.y) + time * .03 * sway, Math.cos(time * .29) * .4 * sway * (.5 + w.y), dappleAt.value.z + (open * .85 - dappleAt.value.z) * Math.min(1, dt * 1.2), .055); }

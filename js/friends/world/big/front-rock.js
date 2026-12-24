@@ -9,7 +9,7 @@ import {TAU, clamp, fbm, lerp, rng, sstep} from '../noise.js';
 import {Buffer, templates} from '../tiles.js';
 import {reach} from '../textures.js';
 import {ATLAS} from './atlas.js';
-import {alpine, alpsPicture} from './mountain.js';
+import {RELIEF, alpine, alpsPicture} from './mountain.js';
 import {TRI, pine} from './mountain-life.js';
 
 const BOX = {x0: 48, x1: 122, z0: -92, z1: -43}, STEP = .25, BED = 1.9;
@@ -20,41 +20,40 @@ export function crags(look) {
   if (look.M.crags) return look.M.crags;
   const m = new THREE.MeshLambertMaterial({vertexColors: true}); m.name = 'crags';
   m.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, {uRock: {value: look.T.rock}, uAlps: {value: look.T.alps}, uAlp: alpine});
+    Object.assign(sh.uniforms, {uRock: {value: look.T.crag}, uAlps: {value: look.T.alps}, uAlp: alpine});
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 mt;varying vec4 vMt;varying vec3 vMw,vMn;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvMt=mt;vMw=transformed;vMn=normal;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uRock,uAlps;uniform vec3 uAlp;varying vec4 vMt;varying vec3 vMw,vMn;float mRel,mTurf,mBed;')
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uRock,uAlps;uniform vec3 uAlp;varying vec4 vMt;varying vec3 vMw,vMn;float mTurfed;vec3 mN;\n' + RELIEF)
       .replace('#include <color_fragment>', `
       vec3 w=vMw,gn=normalize(vMn);float dist=length(vViewPosition);vec4 a=texture2D(uAlps,w.xz*.13+w.y*vec2(.06,.04));
       float mid=a.r-.5,fine=a.g-.5,rag=mid*.5+fine*.3;if(vMt.x+rag<.25)discard;
-      // seen from its broadest side; whole steps of sharpness, frayed by the grain
-      vec3 b=abs(gn)*vec3(1.,.85,1.05)+vec3(.3,0.,-.3)*rag;float lod=floor(log2(max(1.,dist*.11))+.5+rag);
-      vec2 u=b.y>max(b.x,b.z)?w.xz*.12:b.x>b.z?vec2(w.z*.12+w.y*.02,w.y*.15+w.z*.012):vec2(w.x*.12,w.y*.15+w.x*.016)+.37;
-      vec3 q=textureLod(uAlps,u*1.7,lod+1.).rgb;vec2 r=textureLod(uRock,u*1.25,lod).rg;float m2=q.r-.5,f2=q.g-.5;
-      mRel=mix(r.g,r.r,.5)*.62+q.r*.34+f2*.08+.05;
+      // seen from its broadest side; whole steps of sharpness, frayed by the grain, softer where a wall is seen from the side
+      vec3 b=abs(gn)*vec3(1.,.85,1.05)+vec3(.3,0.,-.3)*rag;float lod=floor(log2(max(1.,dist*.11/max(.22,dot(gn,cameraPosition-w)/dist)))+.5+rag);
+      vec2 u=b.y>max(b.x,b.z)?w.xz*.12:b.x>b.z?vec2(w.z*.12+w.y*.02,w.y*.15+w.z*.012):vec2(w.x*.12,w.y*.15+w.x*.016)+.37;u+=mid*vec2(.012,.026);   // the beds wander a little
+      vec3 q=textureLod(uAlps,u*1.7,lod+1.).rgb;vec4 r=textureLod(uRock,u*1.25,lod);float m2=q.r-.5,f2=q.g-.5;
+      float mRel=mix(r.r,r.g,.5)*.62+q.r*.34+f2*.08+.05;
       float side=w.x*.31+w.z*.27,layer=.5+.5*sin(w.y*3.3+side*.6+vMt.w*9.+m2*2.2);
       float band=smoothstep(.25,.75,.5+.5*sin(w.y*.95+side*.35+vMt.w*7.));vec3 rock=mix(mix(vec3(.4,.41,.44),vec3(.56,.52,.47),band),mix(vec3(.6,.57,.52),vec3(.86,.76,.6),band),layer*layer);rock*=(.32+1.22*mRel)*vColor.a;
       rock*=1.-.38*smoothstep(.1,-.16,m2)*(1.-layer);                                       // the soft beds lie deeper, in shade
       rock=mix(rock,vec3(.78,.56,.24)*(.5+mRel),smoothstep(.2,.3,m2+f2*.5)*.4*(1.-vMt.y));    // lichen
       // thick beds: each leans out over the one below it, which lies in its shade; grass has taken root in some of the joints
-      float e=fract((w.y+side*.22+vMt.w*4.5+mid*.4+m2*.22)/1.55),strong=smoothstep(.2,-.12,mid)*(1.-smoothstep(.55,.8,gn.y));mBed=smoothstep(0.,.07,e)*(1.-.8*smoothstep(.5,.95,e))*strong;
+      float e=fract((w.y+side*.22+vMt.w*4.5+mid*.4+m2*.22)/1.55),strong=smoothstep(.2,-.12,mid)*(1.-smoothstep(.55,.8,gn.y));float soft=max(.05,dist*.004);
       rock*=1.-strong*(.62*smoothstep(.66,.97,e)*smoothstep(1.,.985,e)-.16*smoothstep(.3,.02,e));
       // water runs down in dark threads and leaves moss beside them
       float thread=texture2D(uAlps,vec2(side*.55,w.y*.035+.2)).g-.5,run=clamp(vMt.y*1.25-.25+thread*1.5,0.,1.);
       rock*=mix(vec3(1.),vec3(.42,.46,.5),run*.85);
       float moss=smoothstep(.12,.3,vMt.y*.42+mid*.7+gn.y*.28-.16+fine*.3);rock=mix(rock,vec3(.2,.33,.09)*(.55+.95*q.g+fine*.8),moss*.85);
       // turf: on what is flat enough, thick at its edge, with a dark shade right under it
-      float hold=gn.y+mid*.24+fine*.16+(mRel-.62)*.2,need=.74-vMt.z*.3;mTurf=max(smoothstep(need,need+.05,hold),strong*smoothstep(.84,.9,e+fine*.12)*smoothstep(.03,.09,a.g-.5+q.r*.3-.15)*step(0.,vMt.z));
+      float hold=gn.y+mid*.24+fine*.16+(mRel-.62)*.2,need=.74-vMt.z*.3,mTurf=max(smoothstep(need,need+soft,hold),strong*smoothstep(.84,.84+soft,e+fine*.12)*smoothstep(.03,.03+soft,a.g-.5+q.r*.3-.15)*step(0.,vMt.z));
       rock*=mix(1.,.55,smoothstep(need-.17,need-.01,hold)*(1.-mTurf));
       vec3 turf=vColor.rgb*(.66+.72*a.g)*mix(vec3(1.),vec3(1.16,1.1,.7),smoothstep(-.02,.2,mid)*.7);
-      diffuseColor.rgb=mix(rock,turf,mTurf);`)
-      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-      { float hh=mix(mRel*1.15+mBed*.34,a.g*.1,mTurf)+mTurf*.14;
-        vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float det=dot(sx,r1);
-        vec3 grad=sign(det)*(dFdx(hh)*r1+dFdy(hh)*r2);normal=normalize(abs(det)*normal-clamp(grad,-abs(det)*1.4,abs(det)*1.4)); }`)
+      diffuseColor.rgb=mix(rock,turf,mTurf);mTurfed=mTurf;
+      // relief: the picture's, and the beds' (a bed's back leans to the sky, its lip hangs over)
+      mN=crag(gn,b,r,vec2(.15,.1875));mN.y+=strong*(.42*smoothstep(.45,.65,e)*smoothstep(1.,.93,e)-.5*smoothstep(.09,.02,e));mN=normalize(mix(mN,gn,mTurf*.85));`)
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal=normalize((viewMatrix*vec4(mN,0.)).xyz);')
       .replace('#include <opaque_fragment>', `
       { float lum=dot(reflectedLight.directDiffuse,vec3(.33)),all=lum+dot(reflectedLight.indirectDiffuse,vec3(.33)),lit=smoothstep(.1,.6,lum/max(all,.001));
-        outgoingLight*=mix(mix(vec3(.84,.94,1.14),vec3(1.1,1.03,.92),lit),vec3(1.),mTurf);
+        outgoingLight*=mix(mix(vec3(.84,.94,1.14),vec3(1.1,1.03,.92),lit),vec3(1.),mTurfed);
         outgoingLight*=mix(vec3(1.),vec3(1.14,.95,.86),uAlp.x*smoothstep(6.,14.,w.y)*lit); }
       #include <opaque_fragment>`);
   };
@@ -98,7 +97,7 @@ export function rockPile(T) {
   };
 }
 
-export function frontRockSteps(look, world, group) {
+export function frontRockSteps(look, world, group, out) {
   const T = world.terrain, L = world.layout, F = T.falls, R = rng(4807), nx = Math.round((BOX.x1 - BOX.x0) / STEP) + 1, nz = Math.round((BOX.z1 - BOX.z0) / STEP) + 1, tone = new THREE.Color();
   /** How wet the rock is: along the fall and round its pool. */
   const wetAt = (x, z, y) => { const dx = x - F.lip[0], dz = z - F.lip[1], s = clamp(dx * F.dir[0] + dz * F.dir[1], -2, 7), d = Math.hypot(dx - F.dir[0] * s, dz - F.dir[1] * s); return Math.max(sstep(5.2, 1, d), sstep(1.4, .1, y - F.level) * sstep(9, 5, Math.hypot(x - F.base[0], z - F.base[1]))); };
@@ -121,7 +120,7 @@ export function frontRockSteps(look, world, group) {
       if (R() < .12 + wet * .6) green.add(t.fern, {x, y: y - .02, z, ry: R() * TAU, sx: sc * .8, sy: sc * .8, sz: sc * .8, cell: ATLAS.fern, up: true, c: tint.setRGB(c * .8, c, c * .7)}); else green.add(t.grass, {x, y: y - .02, z, ry: R() * TAU, sx: sc, sy: sc, sz: sc, cell: ATLAS.grass, up: true, c: tint.setRGB(c * 1.02, c, c * .8)}); if (++s % 30 === 0) yield; }
     // stone pines, bent by the wind, on ledges high up
     for (let s = 0, tries = 0, had = []; s < 11 && tries < 6000; tries++) { const k = cell[(R() * cell.length) | 0], v = at[k], x = p.getX(v), y = p.getY(v), z = p.getZ(v); if (n.getY(v) < .55 || y < 5 || D[k] < .4 || world.walkable(x, z, .5) || T.pathAt(x, z).d < 2.2 || Math.hypot(x - F.lip[0], z - F.lip[1]) < 3 || had.some(([a, b]) => Math.hypot(a - x, b - z) < 2)) continue; had.push([x, z]); pine(leaves, x, y - .1, z, 1.1 + R() * 1.3, R, SUMMER); s++; }
-    yield; look.M.alpine ||= reach(new THREE.MeshLambertMaterial({vertexColors: true})); const m = leaves.mesh(look.M.alpine); m.name = 'ivy'; m.castShadow = false; m.receiveShadow = look.M.shadows; group.add(m);
+    yield; look.M.alpine ||= reach(new THREE.MeshLambertMaterial({vertexColors: true})); const m = leaves.mesh(look.M.alpine); m.name = 'ivy'; out.ivy = m; m.castShadow = false; m.receiveShadow = look.M.shadows; group.add(m);
     yield; { const q = green.geometry(), f = new THREE.Mesh(q, look.M.plants); f.name = 'ledge plants'; f.receiveShadow = look.M.shadows; group.add(f); }
   }
   return [function* () {

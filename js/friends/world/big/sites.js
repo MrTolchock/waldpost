@@ -34,7 +34,7 @@ export function siteSteps(site, look, world, group, out) {
 
   if (site.id === 'home') return [...landmarkSteps(asRegion(['homeTree', 'bridge']), look, world, group, out), ...christmasSteps(look, world, group, out)];   // in December the Tannenbaum beside the den
   if (site.id === 'mountain') return mountainSteps(site, look, world, group, out);
-  if (site.id === 'front') return frontRockSteps(look, world, group);   // the cliffs of the Rock: world/big/front-rock.js
+  if (site.id === 'front') return frontRockSteps(look, world, group, out);   // the cliffs of the Rock: world/big/front-rock.js
   const steps = [];
   if (site.id === 'swamp') {
     steps.push(...landmarkSteps(asRegion(['logBridge']), look, world, group, out));

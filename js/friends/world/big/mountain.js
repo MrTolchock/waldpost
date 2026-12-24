@@ -21,13 +21,13 @@ export function mountainMaterial(look, plain = false) {
   const name = plain ? 'snowfield' : 'mountain'; if (look.M[name]) return look.M[name];
   const m = new THREE.MeshLambertMaterial({color: '#ffffff', polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1}); m.name = name; if (plain) m.defines = {...m.defines, PLAIN: 1};
   m.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, {uRock: {value: look.T.rock}, uAlps: {value: look.T.alps}, uAlp: alpine});
+    Object.assign(sh.uniforms, {uRock: {value: look.T.crag}, uAlps: {value: look.T.alps}, uAlp: alpine});
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 mt;varying vec4 vMt;varying vec3 vMw,vMn;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvMt=mt;vMw=transformed;vMn=normal;')
       .replace('#include <fog_vertex>', '#include <fog_vertex>\nvFogDepth*=mix(.92,.5,smoothstep(12.,30.,vMw.y));');   // high up the air is clear
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uRock,uAlps;uniform vec3 uAlp;varying vec4 vMt;varying vec3 vMw,vMn;float mSnow;vec4 mA;')
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uRock,uAlps;uniform vec3 uAlp;varying vec4 vMt;varying vec3 vMw,vMn;float mSnow;vec4 mA;vec3 mN;\n' + RELIEF)
       .replace('#include <color_fragment>', `
-      vec3 w=vMw,gn=normalize(vMn);float dist=length(vViewPosition),mRel=.6;mA=texture2D(uAlps,w.xz*.11+w.y*vec2(.05,.03));
+      vec3 w=vMw,gn=normalize(vMn);float dist=length(vViewPosition),mRel=.6;mA=texture2D(uAlps,w.xz*.11+w.y*vec2(.05,.03));mN=gn;
       float mid=mA.r-.5,fine=mA.g-.5,rag=mid*.5+fine*.28;
       #ifndef PLAIN
       if(max(vMt.x,vMt.y)+rag<.2)discard;
@@ -37,10 +37,10 @@ export function mountainMaterial(look, plain = false) {
       // rock only where some can show
       if(mSnow<.999||vMt.y>.002||gn.y<.8){
         // seen from its broadest side (the grain breaks up the seams), the beds dipping to the east
-        vec3 b=abs(gn)*vec3(1.,.9,1.)+vec3(.3,0.,-.3)*rag;float lod=floor(log2(max(1.,dist*.11))+.5+rag);   // whole steps, frayed by the grain: half the looks into the pictures
+        vec3 b=abs(gn)*vec3(1.,.9,1.)+vec3(.3,0.,-.3)*rag;float lod=floor(log2(max(1.,dist*.11/max(.22,dot(gn,cameraPosition-w)/dist)))+.5+rag);   // whole steps, frayed by the grain: half the looks into the pictures
         vec2 u=b.y>max(b.x,b.z)?w.xz*.12:b.x>b.z?vec2(w.z*.11+w.y*.03,w.y*.13+w.z*.035):vec2(w.x*.11,w.y*.13+w.x*.04)+.37;
-        vec3 q=textureLod(uAlps,u*1.9,lod+1.).rgb;vec2 r=textureLod(uRock,u*1.15,lod).rg;mid=q.r-.5;fine=q.g-.5;
-        mRel=mix(r.g,r.r,.16)*.62+q.r*.34+fine*.06+.05;
+        vec3 q=textureLod(uAlps,u*1.9,lod+1.).rgb;vec4 r=textureLod(uRock,u*1.15,lod);mN=crag(gn,b,r,vec2(.127,.15));mid=q.r-.5;fine=q.g-.5;
+        mRel=mix(r.r,r.g,.16)*.62+q.r*.34+fine*.06+.05;
         float layer=.5+.5*sin(w.y*2.1+w.x*.5+w.z*.18+vMt.w*14.+mid*2.5);
         rock=mix(vec3(.34,.35,.39),vec3(.56,.5,.43),layer*layer);rock*=(.3+1.3*mRel)*mix(1.,.72,smoothstep(-.02,.2,mid)*(1.-layer));
         // snow: where it is flat enough; on rock only what a ledge can hold, more of it higher up
@@ -51,13 +51,14 @@ export function mountainMaterial(look, plain = false) {
       #endif
       diffuseColor.rgb=mix(rock,snow,mSnow);`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-      { // relief: the rock's cracks, and ripples the wind has combed into the snow
+      { // relief: ripples the wind has combed into the snow; the rock's own comes from its picture
         float hh=mA.b*.045*smoothstep(60.,14.,dist)*(1.-path*.6)+path*mA.r*.22;
-        #ifndef PLAIN
-        hh=mix(mRel*1.15,hh,mSnow)+mSnow*.12;
-        #endif
         vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float det=dot(sx,r1);
-        vec3 grad=sign(det)*(dFdx(hh)*r1+dFdy(hh)*r2);normal=normalize(abs(det)*normal-clamp(grad,-abs(det)*1.4,abs(det)*1.4)); }`)
+        vec3 grad=sign(det)*(dFdx(hh)*r1+dFdy(hh)*r2);normal=normalize(abs(det)*normal-clamp(grad,-abs(det)*1.4,abs(det)*1.4));
+        #ifndef PLAIN
+        normal=normalize(mix((viewMatrix*vec4(mN,0.)).xyz,normal,mSnow));
+        #endif
+      }`)
       .replace('#include <opaque_fragment>', `
       { float lum=dot(reflectedLight.directDiffuse,vec3(.33)),all=lum+dot(reflectedLight.indirectDiffuse,vec3(.33)),lit=smoothstep(.12,.62,lum/max(all,.001));
         outgoingLight*=mix(vec3(1.),mix(vec3(.7,.86,1.2),vec3(1.04,1.01,.95),lit),mSnow);
@@ -73,10 +74,22 @@ export function mountainMaterial(look, plain = false) {
   return look.M[name] = m;
 }
 
+/** The rock's relief on a wall seen from its broadest side: `r`, the look into T.crag there (blue and alpha: how its height
+    changes across and up). It is read from the picture, not worked out from one pixel to the next: that flickered
+    as soon as the camera moved. `s`: the picture's repeats per metre, across and up. */
+export const RELIEF = `vec3 crag(vec3 n,vec3 b,vec4 r,vec2 s){vec2 g=(r.ba-.5)*92.*s;g/=1.+.45*length(g);return normalize(n-(b.y>max(b.x,b.z)?vec3(g.x,0.,g.y):b.x>b.z?vec3(0.,g.y,g.x):vec3(g.x,g.y,0.)));}`;
+/** T.crag: the wrapping rock picture (red: seen from above, green: from the side, with its beds) with its relief. */
+function* cragPicture(T) {
+  if (T.crag || !T.rock) return; const c = T.rock.image, N = c.width, src = c.getContext('2d').getImageData(0, 0, N, N).data, data = new Uint8Array(N * N * 4); yield;
+  const h = (x, y) => { const o = (((y + N) % N) * N + (x + N) % N) * 4; return (src[o + 1] * .6 + src[o] * .4) / 255; }, code = d => Math.max(0, Math.min(255, 127.5 + 255 * d * N / 256));
+  for (let y = 0; y < N; y++) { for (let x = 0; x < N; x++) { const o = (y * N + x) * 4; data[o] = src[o + 1]; data[o + 1] = src[o]; data[o + 2] = code(h(x + 1, y) - h(x - 1, y)); data[o + 3] = code(h(x, y + 1) - h(x, y - 1)); } if (y % 16 === 15) yield; }
+  const t = new THREE.DataTexture(data, N, N); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; T.crag = t;
+}
+
 /** One picture for all of the mountain and its sea of fog: soft patches (red), a fine grain (green), ripples the wind has
     combed (blue). One look into it per pixel does what three did. Mirrored at its edges, so it needs none that meet. */
 export function* alpsPicture(T) {
-  if (T.alps) return; const S = 512, data = new Uint8Array(S * S * 4), n = (x, y) => vnoise(x, y);
+  yield* cragPicture(T); if (T.alps) return; const S = 512, data = new Uint8Array(S * S * 4), n = (x, y) => vnoise(x, y);
   for (let j = 0; j < S; j++) {
     for (let i = 0; i < S; i++) { const x = i / S * 16, y = j / S * 16, o = (j * S + i) * 4, wx = n(x * .5 + 9, y * .5) * 1.6;
       data[o] = 255 * (n(x, y) * .55 + n(x * 2 + 7, y * 2) * .3 + n(x * 4, y * 4 + 3) * .15); data[o + 1] = 255 * (n(x * 5.7 + 3, y * 5.7) * .5 + n(x * 11, y * 11 + 5) * .3 + n(x * 21, y * 21) * .2);
