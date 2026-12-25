@@ -3,7 +3,7 @@ const SCOPE=self.registration.scope;
 // The development copy lives inside the children's site (…/dev/). Each copy keeps its own cache, and the children's
 // worker leaves everything under dev/ alone: it neither answers those requests nor removes their cached files.
 const NESTED=new URL('dev/',SCOPE).href,DEV=/\/dev\/$/.test(new URL(SCOPE).pathname);
-const CACHE = 'farbtupf-v12.1-d12.1.5-waldpost'+(DEV?'-dev':'');
+const CACHE = 'farbtupf-v12.1-d12.1.6-waldpost'+(DEV?'-dev':'');
 const own=url=>url.startsWith(SCOPE)&&(DEV||!url.startsWith(NESTED));
 const INDEX=new URL('index.html',SCOPE).href;
 const ACTIVE_MARKER=new URL('.farbtupf-active-cache',SCOPE).href;
@@ -251,6 +251,7 @@ const ASSETS = [
   './js/friends/test-panel.js',
   './js/friends/speed-test.js',
   './js/friends/speed-parts.js',
+  './js/friends/speed-live.js',
   './js/friends/picture.js',
   './js/friends/weather.js',
   './js/friends/soundscape.js',
@@ -543,9 +544,10 @@ const HASHES = {
   './js/friends/fox-gear.js':'412835b5a49029a6',
   './js/friends/audio.js':'90afacabb055485a',
   './js/friends/recordings.js':'fe7dc5ec028f1c6d',
-  './js/friends/test-panel.js':'8c90946e4bef18a2',
-  './js/friends/speed-test.js':'712ed59d2ee41e53',
+  './js/friends/test-panel.js':'398a54c0bdadcd7a',
+  './js/friends/speed-test.js':'45b88ae510dc2a08',
   './js/friends/speed-parts.js':'842a2c823da303e3',
+  './js/friends/speed-live.js':'dd216339eb9a9099',
   './js/friends/picture.js':'efda326e0e8cba24',
   './js/friends/weather.js':'93d0460f4638174b',
   './js/friends/soundscape.js':'bb6e805bea1bf9e6',
@@ -570,7 +572,7 @@ const HASHES = {
   './assets/waldatelier/discovery.webp':'41b72e4e03b70976',
   './assets/waldatelier/people.webp':'f718a68c558c538d',
   './assets/waldatelier/alphabet.webp':'0d6613bbf5c54cbc',
-  './js/core/util.js':'9634a392c28a5adb',
+  './js/core/util.js':'9447a881dc0d91bb',
   './js/core/store.js':'3b34e0a8b53de9e6',
   './js/core/sound.js':'9285b43ed456a155',
   './js/learn/glyphs.js':'ab725f1136abe9b5',
