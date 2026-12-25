@@ -411,6 +411,15 @@ The little room behind the toadstool house's window is a working lantern factory
 - **Recorded sounds**, placed where they happen.
 - Fuchs still only looks in from outside. Not measured on the iPad.
 
-## The spring on the snowy mountain · 12.1.11
+## One kind of puddle — 25 December 2026, Entwicklung 12.1.11
+
+The owner's wish («there are two types of puddles, the nice ones where you can jump into the less nice looking ones that show up when it is raining. unify them but make them run on the ipad»). No Rätsel screen, picture or fingerprint changes.
+
+- **The flat grey puddles are gone.** Every puddle now mirrors sky and trees, catches drops in rings, splashes when Fuchs runs through and can be hopped into.
+- **64 smaller ones** lie in dips of the paths between the twelve larger ones, always in the same places; none under the tall grass of the meadows.
+- **The splash is louder** (3.4 for a hop, 1.1 for running through), because the rain covered it.
+- **Kept light**: beside the den in the rain 8 draw calls and 3,700 triangles for puddles instead of 13 and 13,500. They are made one at a time as Fuchs comes near, and the shader is ready before the first rain. Not measured on the iPad.
+
+## The spring on the snowy mountain · 12.1.12
 
 The brook on the mountain no longer begins as a broad, straight ditch in the snow. It slides out of a low, dark vault in a mossy boulder, runs down as a thread of water in long, calm bends and is about a metre wide at the waterfall. The boulder uses the cliffs' own material; wet gravel, pebbles and marsh marigolds replace the cattails up there. The waterfall, the bridging stone and the way to the Steinbock are unchanged. No Rätsel picture is affected.
