@@ -10,9 +10,9 @@
   "quality": 92,
   "provenance": {
     "date": "2026-12-25",
-    "tool": "tools/map/new-paths.py; the owner's wish for new ways through the empty corners, drawn onto the painting of 2026-12-24",
-    "sourceSha256": "f9c87e6bc1d8542e073761fda86966e9af4498707490aa7f472e1e870c405ae8",
-    "generationRecord": "generation-records/world-map-new-paths.json",
+    "tool": "tools/map/retouch.py; the owner's wish for new ways through the empty corners and the brook as it runs since 12.2, drawn onto the painting of 2026-12-24",
+    "sourceSha256": "9800ad767fd7397ab6e17a826354fd52f084788f9c280cc9eb7598b3592a5fe8",
+    "generationRecord": "generation-records/world-map-retouch.json",
     "styleContract": "../illustrations/style.json",
     "forwardPrompt": "prompts/world-map.txt"
   }

@@ -428,7 +428,8 @@ The brook on the mountain no longer begins as a broad, straight ditch in the sno
 
 The first of six corners of the forest that had no way and nothing to find. No Rätsel screen, picture or fingerprint changes.
 
-- **A loop** leaves the way at the Igel, climbs the hill and comes back below; the painted map shows it (`tools/map/new-paths.py`, a drawn retouch, no generated picture).
+- **A loop** leaves the way at the Igel, climbs the hill and comes back below; the painted map shows it with the swing, the hurdles and the hazel (`tools/map/retouch.py`, a drawn retouch, no generated picture).
+- **The painted map also follows 12.2**: the brook on the snowy hill starts at its stone as a thread, and the summit is white.
 - **A swing** on the old oak, **a fitness trail** of three stops (balance log, hurdles, rings) and **a hazel dormouse** with her woven nest in the hazel. Natural sounds only.
 - **Nothing passes through anything**: `tools/secrets/contact.cjs` measures a whole movement. Hurdles clean, grip and paws up to 3 cm, the dormouse grazes the nest's rim by about 1 cm.
 - **Declined by the owner**: a lookout tower («too big and intrusive to landscape»). Nothing that dominates the landscape is to be added.

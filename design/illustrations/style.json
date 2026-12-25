@@ -291,7 +291,7 @@
       "references": [
         {
           "path": "design/artwork/sources/world-map.png",
-          "sha256": "f9c87e6bc1d8542e073761fda86966e9af4498707490aa7f472e1e870c405ae8",
+          "sha256": "9800ad767fd7397ab6e17a826354fd52f084788f9c280cc9eb7598b3592a5fe8",
           "purpose": "approved flat top-down map: preserve its geography, projection and sparse detail",
           "usage": "composition-only"
         }
