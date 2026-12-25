@@ -660,7 +660,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   }
   /* What the place sounds like where Fuchs stands (for js/friends/audio.js): the ground under his feet, how close
      the brook and the waterfall are, and how much wood, meadow and swamp is around. */
-  const sound = {cues: [], works: [], at: -1, moving: false, speed: 0, ground: 'grass', trees: 1, meadow: 0, swamp: 0, spruce: 0, brook: 0, falls: 0, fallsPan: 0}, soundBiome = {};
+  const sound = {cues: [], works: [], peek: 0, at: -1, moving: false, speed: 0, ground: 'grass', trees: 1, meadow: 0, swamp: 0, spruce: 0, brook: 0, falls: 0, fallsPan: 0}, soundBiome = {};
   function listen() {
     const T = WORLD.terrain, b = T.biome(pos.x, pos.z, soundBiome), c = T.onCrossing(pos.x, pos.z), pa = T.pathAt(pos.x, pos.z);
     sound.ground = c ? (c.c.kind === 'dam' ? 'sticks' : ['slab', 'stones'].includes(c.c.kind) ? 'rock' : 'wood') : b.snow > .5 ? 'snow' : b.rock > .6 || b.cave > .5 ? 'rock' : b.swamp > .5 ? 'wet' : pa.d < pa.w / 2 + .15 ? 'earth' : b.meadow > .5 ? 'meadow' : b.spruce > .5 ? 'needles' : 'grass';
@@ -777,7 +777,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
       else { const sp = speedMax * (path.length ? 1 : Math.min(1, .25 + d / 1.2)); want.set(ddx / d * sp, ddz / d * sp); } }
     if (!afloat) vel.lerp(want, 1 - Math.exp(-dt * (sliding ? 3 : want.lengthSq() ? 9 : 12))); const speed = vel.length(), moving = speed > .15;   // on snow he glides on a little
     if (sliding && moving && !afloat && !(time - glided < 1.1)) { glided = time; cue('glide', Math.min(1, speed / 6)); }
-    sound.moving = moving && !afloat && !sliding; sound.speed = speed; if (time - sound.at > .15 || time < sound.at) { sound.at = time; listen(); }
+    sound.peek = visits.inside && visits.room.loud || 0; sound.moving = moving && !afloat && !sliding; sound.speed = speed; if (time - sound.at > .15 || time < sound.at) { sound.at = time; listen(); }
     if (speed > .02 && !afloat) { let nx = pos.x + vel.x * dt, nz = pos.z + vel.y * dt;
       // the last step lands on the target instead of overshooting it (long frames, fast walking)
       if (destination && !path.length && !manual && Math.hypot(destination.x - pos.x, destination.z - pos.z) <= speed * dt) { nx = destination.x; nz = destination.z; } { const b = crowding(nx, nz, FOX_BODY, 'fox'); if (b) {   // someone in the way: step round them on the nearer side, not into them

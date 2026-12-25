@@ -130,6 +130,7 @@ export function createVisits({scene, camera, groundY, onIn, onOut, water = 0, fa
       if (phase === 'dive' || phase === 'ashore') { const v = dip(dt, reduced); veil.material.opacity = dark; veil.visible = dark > .01; veil.scale.set(2 * camera.aspect, 2, 1); if (v) return v; if (!phase) return null; }
       const last = climb ? IN + climb / 2 : IN;
       if (phase === 'in') { t += dt; dark = ease((t - last + .55) / .45);
+        if (t >= last && room.ready === false) { if (t > last + 6) { end(); return null; } return {x: hole.x, z: hole.z, y: groundY(hole.x, hole.z), yaw: at.yaw, moving: false, speed: 0, state: {}}; }   // still loading: the dark holds until everything is there
         if (t >= last) { phase = 'room'; onIn?.(kind); room.group.visible = true; outside(false); at.x = room.mouth.x; at.z = room.mouth.z; at.yaw = Math.atan2(room.hall.x - at.x, room.hall.z - at.z); goal = free(room.hall.x, room.hall.z); dark = 1; if (room.still) { goal = null; at.yaw = room.facing; t = 0; room.begin(); } if (place.pool) { room.begin(); at.yaw = place.yaw + Math.PI; at.x = room.mouth.x; at.z = room.mouth.z; dry = reduced ? -1 : 0; } } }
       else if (phase === 'out') { t += dt; dark = ease((t - .2) / .45); if (t >= OUT) { dark = 1; if (place.dive) { room.group.visible = false; phase = 'ashore'; t = 0; speed = 0; } else end(); onOut(place.pool || stand, place.yaw, place.away); } }
       veil.material.opacity = dark; veil.visible = dark > .01; veil.scale.set(2 * camera.aspect, 2, 1);

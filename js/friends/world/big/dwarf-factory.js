@@ -24,7 +24,7 @@ export function createDwarfFactory({x: cx, z: cz, renderer = null, scene = null,
   const DAY = new THREE.Color('#ffffff'), DUSK = new THREE.Color(.42, .36, .46), eye = V(-.7, 1.35, .3), local = V(), view = {up: 2.05, back: 4, look: 1.0, ahead: 3, fit: HOLE + .12, eye: {at: V(0, 2.05, 4), to: V(0, 1, -3)}};
   let turned = 0, raised = 0, yaw = 0, pitch = 0, free = 0, rest = 0, narrow = false;   // where he looks: by the finger, or slowly from side to side
   const taps = [];   // [name, place, radius, what happens]
-  loadWorks().then(f => { works = createWorks(f, renderer); group.add(works.group); step = animate(works); }).catch(e => console.warn('dwarf works', e));
+  loadWorks().then(f => { works = createWorks(f, renderer); group.add(works.group); step = animate(works); if (renderer && scene) renderer.compileAsync(works.group, new THREE.PerspectiveCamera(), scene).catch(() => {}); }).catch(e => console.warn('dwarf works', e));
 
   function animate(W) {
     const {part, root, light} = W, air = createAir(W.group, () => (renderer ? renderer.getDrawingBufferSize(S2).y : 900) / (2 * Math.tan(fovNow * Math.PI / 360))), S2 = new THREE.Vector2(), p0 = V(), p1 = V(), p2 = V(), q0 = new THREE.Quaternion();
@@ -153,7 +153,7 @@ export function createDwarfFactory({x: cx, z: cz, renderer = null, scene = null,
       /* the fires breathe with the bellows; the day comes from outside */
       flare = Math.max(0, flare - dt * 1.3); flash = Math.max(0, flash - dt * 6); hatFire += (.86 + .1 * Math.sin(t * 9.1) * Math.sin(t * 5.3) + .06 * Math.sin(t * 17.7) + .34 * Math.min(1.6, flare) + (stream.visible ? .14 : 0) + .2 * flash - hatFire) * Math.min(1, dt * 14); light.uK.value.set((reduced ? 1 : .97 + .03 * Math.sin(t * 7.3)) * .74, reduced ? .95 : hatFire, 1 - .86 * dusk); light.uGlow.value = 2.9 + .9 * (hatFire - .9);
       /* the dwarfs */
-      dwarfs.forEach((d, i) => { d.rest(); if (d.sleeps) { d.body.scale.z = 1 + (reduced ? 0 : .04 * Math.sin(t * 1.6)); d.face(dt, t, reduced, true); d.arms.forEach((a, k) => d.reach(k, p0.set((k ? 1 : -1) * .06, .3, .2))); return; } d.act(d, dw); const from = 2.8 + (i * 5 % dwarfs.length) * .34, first = open > from && open < from + 3 && i % 2 === 0; d.wave = Math.max(0, d.wave - dt); d.notice += ((first || d.wave > 0 ? 1 : 0) - d.notice) * Math.min(1, dt * 5); if (d.notice > .01 && d.root.visible) d.greet(reduced ? 0 : t + i, eye, d.notice); d.face(dt, t, reduced); });
+      dwarfs.forEach((d, i) => { d.rest(); if (d.sleeps) { d.turnOver = Math.max(0, (d.turnOver || 0) - dt / 2.4); d.body.rotation.z = .5 * Math.sin(Math.PI * sstep(0, 1, d.turnOver)); d.body.scale.z = 1 + (reduced ? 0 : .04 * Math.sin(t * 1.6)); d.face(dt, t, reduced, true); d.arms.forEach((a, k) => d.reach(k, p0.set((k ? 1 : -1) * .06, .3, .2))); return; } d.act(d, dw); const from = 2.8 + (i * 5 % dwarfs.length) * .34, first = open > from && open < from + 3 && i % 2 === 0; d.wave = Math.max(0, d.wave - dt); d.notice += ((first || d.wave > 0 ? 1 : 0) - d.notice) * Math.min(1, dt * 5); if (d.notice > .01 && d.root.visible) d.greet(reduced ? 0 : t + i, eye, d.notice); d.face(dt, t, reduced); });
       /* halos: every flame has one; they show what is hot */
       let k = 0; const f = (q, i) => reduced ? q : q * (.93 + .07 * Math.sin(t * (6 + i % 5) + i * 2.1)); for (const [i, l] of L.LAMPS.entries()) air.halo(k++, p1.set(l[0], l[1] + .01, l[2] + .02), .62, 1, .62, .26, f(.62, i)); air.halo(k++, p1.set(L.FURNACE.x, L.FURNACE.mouth + .38, L.FURNACE.front + .25), 2.5, 1, .42, .12, .34 * hatFire); air.halo(k++, kiln, .75, 1, .5, .18, .4 * hatFire); air.halo(k++, p1.copy(ladle.position).setY(ladle.position.y + .2), .95, 1, .55, .2, .3 * (1 - .4 * tip)); air.halo(k++, p1.set(L.LADLE.x, goal + .1, L.TABLE.z - .55), 1.0, 1, .6, .22, stream.visible ? .75 : 0); for (const h of hammers) air.halo(k++, p1.set(h.x, h.anvil + .06, h.z + h.head + .05), .6 + .7 * flash, 1, .55, .2, h.plate.visible ? h.hot * .35 + flash * .4 : 0); spark.getWorldPosition(p1); air.halo(k++, p1, .22, 1, .7, .3, .6);
       for (const h of hooks) { const q = h.o.position; const c = C2.set(TINTS[h.tint]); air.halo(k++, p1.set(q.x, q.y - .22, q.z + .03), .72, lerp(1, c.r, .4), lerp(.66, c.g, .4), lerp(.3, c.b, .4), h.flame.visible ? f(.72, h.k) * h.lit : 0); }
@@ -167,6 +167,8 @@ export function createDwarfFactory({x: cx, z: cz, renderer = null, scene = null,
   return {
     group, y: ROOM_Y, still: true, dwarfs, facing: Math.PI, mouth: {x: cx - 1.28, z: cz + .85}, hall: {x: cx - 1.28, z: cz + .85}, sunk: .42, doorAt: V(cx, ROOM_Y - 5, cz + 3), gazeAt: V(cx, ROOM_Y + 1.2, cz - 2.4), view, centred: true, get ready() { return !!step; }, get works() { return works; }, taps,
     inside: () => true,
+    /** How much of the works one hears (0 … 1): more, the closer he leans to the window. */
+    get loud() { return step ? .45 * sstep(0, 1.2, open) + .55 * sstep(1.5, 5, open) : 0; },
     /** He has come to the window: nobody has noticed him yet. */
     begin() { open = 0; free = rest = yaw = pitch = 0; for (const d of dwarfs) d.notice = d.wave = 0; },
     /** The camera: first over his shoulder, then he leans in until the works fill the picture, and looks about. */
@@ -180,8 +182,8 @@ export function createDwarfFactory({x: cx, z: cz, renderer = null, scene = null,
     poke(ray) {
       const k = (cz - ray.origin.z) / ray.direction.z, x = ray.origin.x + ray.direction.x * k - cx, y = ray.origin.y + ray.direction.y * k - ROOM_Y; if (Math.hypot(x, y - EYE) > HOLE + .1) return false; if (!step) return true;
       let best = null, score = 1; const near = (p, r, f, k = 1) => { const q = ray.distanceToPoint(local.copy(p).add(group.position)) / r * k; if (q < score) { score = q; best = f; } };
-      for (const d of dwarfs) { if (!d.root.visible) continue; d.root.getWorldPosition(local); const p = local.clone(); p.y += .45 * d.h; near(p, .36, () => { if (d.sleeps) { cue('snore', p); return; } d.wave = 3.2; cue('hello', p); }, .8); }
-      works.root.traverse(o => { if (o.piece !== 'lanternframe' || !o.visible || o.parent === works.root) return; o.getWorldPosition(local); const p = local.clone(); p.y -= .22; near(p, .22, () => { swingAt(o); cue('chime', p); }, .8); });
+      for (const d of dwarfs) { if (!d.root.visible) continue; d.root.getWorldPosition(local); const p = local.clone(); p.y += .45 * d.h; near(p, .36, () => { if (d.sleeps) { d.turnOver = 1; cue('snore', p.sub(group.position)); return; } d.wave = 3.2; cue('hello', p.sub(group.position)); }, .8); }
+      works.root.traverse(o => { if (o.piece !== 'lanternframe' || !o.visible || o.parent === works.root) return; o.getWorldPosition(local); const p = local.clone(); p.y -= .22; near(p, .22, () => { swingAt(o); cue('chime', p.sub(group.position)); }, .8); });
       for (const [, p, r, f] of taps) near(p, r, f); best?.(); return true;
     },
     update(dt, time, fox, reduced, dusk = 0) {
