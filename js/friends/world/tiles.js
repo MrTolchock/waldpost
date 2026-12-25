@@ -149,5 +149,11 @@ export function instanced(geometry, material, list, {cast = false, receive = tru
   list.forEach((it, i) => { dummy.position.set(it.x, it.y, it.z); dummy.rotation.set(it.rx || 0, it.ry || 0, it.rz || 0); dummy.scale.set(it.sx ?? it.s ?? 1, it.sy ?? it.s ?? 1, it.sz ?? it.s ?? 1); dummy.updateMatrix(); m.setMatrixAt(i, dummy.matrix); if (it.c != null) m.setColorAt(i, typeof it.c === 'number' ? tint.setScalar(it.c) : it.c); });
   m.castShadow = cast; m.receiveShadow = receive; if (depth) m.customDepthMaterial = depth; m.computeBoundingSphere(); return m;
 }
-let cardGeo = null;
-const leafCardGeometry = () => { if (!cardGeo) { cardGeo = new THREE.PlaneGeometry(1, 1); const n = cardGeo.attributes.normal; for (let i = 0; i < n.count; i++) n.setXYZ(i, 0, 1, 0); } return cardGeo; };
+/** A card of leaves (one unit wide, facing z, lit from above), cut to the bunch painted in the middle of its picture (`T.leaf`):
+    of a whole card two thirds of what is painted would be thrown away again, close to the camera several screens of it. */
+const LEAF_CUT = [[.048, .573], [-.454, .283], [-.306, -.414], [.277, -.475], [.545, .126]];
+export function leafCard() {
+  const g = new THREE.BufferGeometry(), set = (name, size, of) => g.setAttribute(name, new THREE.Float32BufferAttribute(LEAF_CUT.flatMap(of), size));
+  set('position', 3, ([x, y]) => [x, y, 0]); set('normal', 3, () => [0, 1, 0]); set('uv', 2, ([x, y]) => [x + .5, y + .5]);
+  g.setIndex([0, 1, 2, 0, 2, 3, 0, 3, 4]); return g;
+}

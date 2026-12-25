@@ -97,6 +97,12 @@ const NEAR_CLIP = `#include <clipping_planes_fragment>
  vec3 ffP=-vViewPosition;vec2 ffD=ffP.xy*(ffFox.z/min(ffP.z,-.2))-ffFox.xy;ffD.y*=ffD.y>0.?.45:1.;
  float ffLine=(1.-smoothstep(.95,2.5,length(ffD)))*smoothstep(ffFox.z+.6,ffFox.z+2.4,ffP.z)*.92;
  float nearFade=max(ffLine,clamp((6.5-vViewPosition.z)/2.4,0.,1.));if(nearFade>0.&&ffNoise(gl_FragCoord.xy)<nearFade)discard;`;
+// A card of leaves that lies wholly within the reach where NEAR_CLIP leaves nothing (4.1 m before the camera) is not painted
+// at all: under a crown such cards fill the screen several times over. (.6: how far a card's farthest corner is from its middle, as a share of its size.)
+const GONE = `#include <project_vertex>
+#ifdef USE_INSTANCING
+ mat4 ffM = modelViewMatrix * instanceMatrix; if (-ffM[3].z + .6 * length(vec2(ffM[0].z, ffM[1].z)) < 4.08) gl_Position = vec4(0., 0., 2., 1.);
+#endif`;
 // Bare rock: where a mesh says so (`rk` per vertex: the Rock's cliffs and stony ground, boulders), the wrapping rock
 // texture is laid on from three sides (cracks and blotches, the level beds only faintly) and is read as relief too.
 const ROCK_VERT = '#include <begin_vertex>\nffRk = rk; ffRw = (modelMatrix * vec4(transformed, 1.)).xyz; ffRn = normal;';
@@ -150,7 +156,8 @@ export function patch(material, {foliage = false, near = false, rock = null, dap
       if (rock) sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D ffShade;\nuniform vec4 ffSun;\n' + DAPPLE).replace('#include <opaque_fragment>', 'outgoingLight *= ffDapple(ffShade, ffSun, ffRw.xz);\n#include <opaque_fragment>');
       else sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform sampler2D ffShade;\nuniform vec4 ffSun;\n' + DAPPLE); }
     if (near) { sh.uniforms.ffFox = foxView; sh.fragmentShader = sh.fragmentShader.replace('#include <common>', NEAR_COMMON).replace('#include <clipping_planes_fragment>', NEAR_CLIP); }
-    if (foliage) { sh.fragmentShader = leafFragment(sh.fragmentShader).replace('#include <common>', '#include <common>\nvarying vec3 leafSun, leafSky;'); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 leafSun, leafSky;\n#include <lights_pars_begin>').replace('#include <fog_vertex>', LEAF_LIGHT.replace('FF_SHADE', dapple ? 'ffDapple(ffShade, ffSun, ffDw)' : 'vec3(1.)')); sh.uniforms.ffBend = bendAt; sh.uniforms.ffBendReach = bendReach; sh.uniforms.ffWind = windAt; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvec2 ffDw = vec2(0.);\nuniform vec4 ffBend[8];\nuniform float ffBendReach;\nuniform vec2 ffWind;').replace('#include <begin_vertex>', BEND); }
+    if (foliage) { sh.fragmentShader = leafFragment(sh.fragmentShader).replace('#include <common>', '#include <common>\nvarying vec3 leafSun, leafSky;'); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 leafSun, leafSky;\n#include <lights_pars_begin>').replace('#include <fog_vertex>', LEAF_LIGHT.replace('FF_SHADE', dapple ? 'ffDapple(ffShade, ffSun, ffDw)' : 'vec3(1.)')); sh.uniforms.ffBend = bendAt; sh.uniforms.ffBendReach = bendReach; sh.uniforms.ffWind = windAt; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvec2 ffDw = vec2(0.);\nuniform vec4 ffBend[8];\nuniform float ffBendReach;\nuniform vec2 ffWind;').replace('#include <begin_vertex>', near ? BEND.replace('ffK *= ffK;', 'ffK = 0.;') : BEND);   // (the crowns' cards hang still)
+      if (near) sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', GONE); }
   };
   material.customProgramCacheKey = () => key;
   return material;

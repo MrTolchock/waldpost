@@ -6,7 +6,7 @@
    materials; the solid ones have colliders (layout.js SOLIDS) and a small clearing (GLADES). */
 import {THREE} from '../../../scene/materials.js';
 import {rng} from '../noise.js';
-import {Buffer, trunkGeometry, rootGeometries, crownCards, instanced, weld} from '../tiles.js';
+import {Buffer, trunkGeometry, rootGeometries, crownCards, leafCard, instanced, weld} from '../tiles.js';
 import {canvasTex, patch} from '../textures.js';
 import {wellWorks} from './well.js';
 
@@ -46,7 +46,7 @@ export function wonderSteps(site, look, world, group) {
     for (let k = 0; k < 4; k++) { const a = k * 1.6 + r(0, .6), out = r(.9, 1.4), pts = [[0, -1.1, 0], [Math.cos(a) * out * .35, -.45, Math.sin(a) * out * .35], [Math.cos(a) * out, .25, Math.sin(a) * out]].map(([x, y, z]) => new THREE.Vector3(x0 + x, crownY + y, z0 + z));
       add('bark', new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 8, .085, 6), [1, .78, .6]); }
     const list = crownCards(x0, crownY + .15, z0, crown, cards, R, world.sunDir, size, .82); if (shade) for (const c of list) c.c = shade(c.c);
-    const card = new THREE.PlaneGeometry(1, 1), n = card.attributes.normal; for (let i = 0; i < n.count; i++) n.setXYZ(i, 0, 1, 0);
+    const card = leafCard();
     const m = instanced(card, M.leaves, list, {cast: M.shadows, receive: false, depth: M.leafDepth, name: site.kind + ' leaves'}); if (m) group.add(m);
     return {crownY, list, card};
   }
@@ -92,7 +92,7 @@ export function wonderSteps(site, look, world, group) {
         const dome = crownCards(x, y + s2 * .55, z, s2 * .82, Math.round(26 * s2 + 8), R, world.sunDir, [.42, .3], .8); for (const c of dome) { c.c = new THREE.Color(c.c * .95, c.c * 1.08, c.c * .8); cards.push(c); }
         for (let k = 0; k < Math.round(16 * s2); k++) { const c = dome[(k * 5) % dome.length], ox = c.x - x, oz = c.z - z, d = Math.hypot(ox, oz) || 1, bx = c.x + ox / d * .07, by = c.y + r(-.06, .1), bz = c.z + oz / d * .07;
           for (let j = 0; j < 3; j++) add('rock', new THREE.SphereGeometry(r(.035, .05), 7, 5), j ? berry : dark, bx + r(-.05, .05), by + r(-.05, .05), bz + r(-.05, .05)); } }
-      const card = new THREE.PlaneGeometry(1, 1), n = card.attributes.normal; for (let i = 0; i < n.count; i++) n.setXYZ(i, 0, 1, 0);
+      const card = leafCard();
       const m = instanced(card, M.leaves, cards, {cast: M.shadows, receive: false, depth: M.leafDepth, name: 'berry bush leaves'}); if (m) group.add(m); },
   };
   Object.assign(kinds, {
