@@ -256,6 +256,8 @@ const madeUp = {
   snow(ctx, out, noise, t, level = 1) { for (let k = 0; k < 3; k++) hiss(ctx, out, noise, {t: t + k * r(.05, .08), dur: .1, gain: .13 * level, type: 'lowpass', f: r(1500, 2300), f1: 800, attack: .014}); },
   tick(ctx, out, noise, t, level = 1) { for (let k = 0; k < 6; k++) { const f = r(1700, 3100); tone(ctx, out, {t: t + .25 + k * r(.07, .13), dur: .05, f, f1: f * 1.25, gain: .012 * level, attack: .003}); } },
   bubble(ctx, out, noise, t, level) { const f = r(480, 1500), dur = r(.035, .09); tone(ctx, out, {t, dur, f, f1: f * r(1.4, 2.1), gain: r(.008, .026) * level, attack: .006}); },
+  // the green woodpecker's laugh: ten clear notes, a little lower towards the end
+  yaffle(ctx, out, noise, t, level = 1) { for (let k = 0; k < 10; k++) syllable(ctx, out, {t: t + .05 + k * .204, dur: .15, path: [[0, 1500 - k * 22], [.35, 2050 - k * 30], [1, 1450 - k * 22]], gain: .03 * level * (1 - k / 16)}); },
   // at the well: the crank runs back and the bucket hits the water, one turn of the crank, lapping, water poured out
   unwind(ctx, out, noise, t, level = 1) { for (let k = 0; k < 10; k++) madeUp.windlass(ctx, out, noise, t + 1.8 * Math.sqrt(k / 10), level * .5); },
   windlass(ctx, out, noise, t, level = 1) { hiss(ctx, out, noise, {t, dur: .07, gain: .07 * level, f: r(700, 950), q: 2}); hiss(ctx, out, noise, {t: t + .2, dur: .05, gain: .05 * level, f: r(900, 1200), q: 2.5}); },
