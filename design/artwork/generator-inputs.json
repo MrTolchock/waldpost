@@ -21595,6 +21595,7 @@
     }
   ],
   "offlineImages": [
+    "assets/factory/surfaces.webp",
     "assets/forest-friends/character-portraits.webp",
     "assets/forest-friends/den-v2.webp",
     "assets/forest-friends/puzzle-badger-sett.webp",
@@ -21690,6 +21691,14 @@
       "id": "live-world",
       "source": "js/friends/world",
       "method": "Geometry, code-painted textures, materials and shaders."
+    },
+    {
+      "id": "dwarf-works",
+      "source": "tools/factory",
+      "files": [
+        "assets/factory/surfaces.webp"
+      ],
+      "method": "Tiling surfaces of the 3D dwarf works, computed by textures.py; no image generator."
     },
     {
       "id": "task-geometry-and-writing",

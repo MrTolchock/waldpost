@@ -1,4 +1,4 @@
-/* The dwarfs who live in the toadstool house (dwarf-world.js): round tunics, pointed felt hats, big noses, beards or
+/* The dwarfs who live in the toadstool house before the lantern works (dwarf-factory.js); the cave behind the waterfall still shapes with `clay`: round tunics, pointed felt hats, big noses, beards or
    plaits. Each is put together from a few smooth shapes with painted colours; body, head, arms and legs move on their
    own. Their light is that of the room's lamps, worked out in the shader, so that they grow warm when they pass one. */
 import {THREE} from '../../../scene/materials.js';

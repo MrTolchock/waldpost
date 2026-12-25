@@ -402,7 +402,16 @@ The owner's wish («also polish the cave behind the waterfall but dont overdo th
 - **Ferns** with full fronds that stir a little; a puddle that mirrors the falling water.
 - Drawing time on a test computer about 15 % less, because the rock is drawn first and the wood behind it is not painted; not measured on the iPad.
 
-## One kind of puddle — 25 December 2026, Entwicklung 12.1.10
+## The dwarfs' lantern works · 12.1.10
+
+The little room behind the toadstool house's window is a working lantern factory (owner, 25 Dec 2026: «eye watering state of the art dwarf factory»; after the first look «make sure that machine is physically correct»; then «It is great put to dev»).
+
+- **Natural colours, one believable light.** Wood, stone, iron, copper and brass in their own colours. Only flames, glowing metal, lit lanterns and the daylight from above give light; it is worked out beforehand (`node tools/factory/build.mjs 256`).
+- **A machine that could run.** Water wheel, gears, belts, cams, hammers, bucket lift, ladle and ore cart move as real ones would, and nothing passes through anything else. `node tools/factory/check.mjs 210` measures it; run it after every change.
+- **Recorded sounds**, placed where they happen.
+- Fuchs still only looks in from outside. Not measured on the iPad.
+
+## One kind of puddle — 25 December 2026, Entwicklung 12.1.11
 
 The owner's wish («there are two types of puddles, the nice ones where you can jump into the less nice looking ones that show up when it is raining. unify them but make them run on the ipad»). No Rätsel screen, picture or fingerprint changes.
 

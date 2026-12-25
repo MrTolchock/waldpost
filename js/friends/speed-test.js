@@ -31,6 +31,7 @@ export const STOPS = [
   {name: 'Rindenboote am Bach', at: [15.7, 2], walk: [6, 6]},
   {name: 'Reh', at: near('deer'), walk: [P.deer.x + 9, P.deer.z - 4], calm: 20},
   {name: 'Aussicht vom Hochsitz', room: 'highseat'},
+  {name: 'Zwergenwerkstatt', room: 'toadstool', settle: 6},   // he leans in to the window first
   {name: 'Sumpf', at: [-13, 65.5], walk: near('frog')},
   {name: 'Langer Weg durch den Wald', at: near('home', 1.5), walk: near('squirrel'), walkFor: 12},
   {name: christmasTime() ? 'Tannenbaum am Abend' : 'Zuhause am Abend', at: [4, 2], walk: [2, 12], hour: 1},

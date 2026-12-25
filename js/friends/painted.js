@@ -95,13 +95,13 @@ export function createPaintedWorld(canvas,{position,onPosition,onNear,onAction,o
   }
   function project(p){const q=p.clone().project(camera);return {x:(q.x*.5+.5)*width,y:(-q.y*.5+.5)*height,visible:q.z<1&&Math.abs(q.x)<1.02&&q.y>-1.02&&q.y<1.12};}
   // Two fingers pinch the view a little closer or further (a narrow range); a pinch is not a tap to walk.
-  const touches=new Map();let pinchFrom=0,zoomFrom=1,pinched=false;
+  const touches=new Map();let pinchFrom=0,zoomFrom=1,pinched=false,leant=0;
   const spread=()=>{const [a,b]=[...touches.values()];return Math.hypot(a.x-b.x,a.y-b.y);};
-  function down(event){touches.set(event.pointerId,{x:event.clientX,y:event.clientY});if(touches.size===1)pinched=false;if(touches.size===2){pinchFrom=spread();zoomFrom=forest.zoom;pinched=true;}}
-  function move(event){if(!touches.has(event.pointerId))return;touches.set(event.pointerId,{x:event.clientX,y:event.clientY});if(touches.size===2&&pinchFrom>0&&area==='forest')forest.zoom=zoomFrom*pinchFrom/Math.max(1,spread());}
+  function down(event){touches.set(event.pointerId,{x:event.clientX,y:event.clientY});if(touches.size===1){pinched=false;leant=0;}if(touches.size===2){pinchFrom=spread();zoomFrom=forest.zoom;pinched=true;}}
+  function move(event){const was=touches.get(event.pointerId);if(!was)return;if(touches.size===1&&area==='forest'&&forest.leans){const dx=event.clientX-was.x,dy=event.clientY-was.y;leant+=Math.hypot(dx,dy);if(leant>10)forest.lean(dx/canvas.clientWidth,dy/canvas.clientHeight);}touches.set(event.pointerId,{x:event.clientX,y:event.clientY});if(touches.size===2&&pinchFrom>0&&area==='forest')forest.zoom=zoomFrom*pinchFrom/Math.max(1,spread());}
   function up(event){touches.delete(event.pointerId);if(touches.size<2)pinchFrom=0;}
   function wheel(event){if(area!=='forest'||paused)return;event.preventDefault();forest.zoom=forest.zoom*Math.exp(event.deltaY*(event.ctrlKey?.01:.0012));}
-  function pick(event){const wasPinch=pinched;up(event);if(wasPinch){if(!touches.size)pinched=false;return;}if(paused||anim||event.button>0||area!=='forest')return;const rect=canvas.getBoundingClientRect();forest.pick((event.clientX-rect.left)/rect.width*2-1,-(event.clientY-rect.top)/rect.height*2+1);}
+  function pick(event){const wasPinch=pinched;up(event);if(wasPinch){if(!touches.size)pinched=false;return;}if(paused||anim||event.button>0||area!=='forest'||leant>10&&forest.leans)return;const rect=canvas.getBoundingClientRect();forest.pick((event.clientX-rect.left)/rect.width*2-1,-(event.clientY-rect.top)/rect.height*2+1);}
   canvas.addEventListener('pointerdown',down);canvas.addEventListener('pointermove',move);canvas.addEventListener('pointercancel',up);canvas.addEventListener('wheel',wheel,{passive:false});
   canvas.addEventListener('pointerup',pick);
   const visibility=()=>{last=performance.now();keys.clear();stick={x:0,z:0};};document.addEventListener('visibilitychange',visibility);
