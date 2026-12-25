@@ -142,7 +142,13 @@ test('a bird stays where it sits: nearer and to the side as Fuchs walks, and it 
 
 test('each step sounds when the foot comes down', async () => {
   const {createDirector} = await load('js/friends/soundscape.js'), d = createDirector({random: seeded(5)}), heard = [], every = .37, down = k => 100.21 + k * every;
-  for (let i = 0; i < 300; i++) { const now = 100 + i / 10, k = Math.ceil((now - 100.21) / every); for (const e of d.step(now, {...WOOD, moving: true, speed: 2.6, footfalls: () => [down(k) - now, down(k + 1) - now]}).events) if (e.type === 'step') heard.push(e.at); }
+  for (let i = 0; i < 300; i++) { const now = 100 + i / 10, k = Math.ceil((now - 100.21) / every); for (const e of d.step(now, {...WOOD, moving: true, speed: 2.6, footfalls: () => [down(k - 1) - now, down(k) - now, down(k + 1) - now]}).events) if (e.type === 'step') heard.push(e.at); }
   assert.ok(Math.abs(heard.length - 30 / every) <= 2, 'every step once: ' + heard.length);
   for (const at of heard) { const off = Math.abs((at - 100.21) / every - Math.round((at - 100.21) / every)) * every; assert.ok(off < .005, 'late by ' + off); }
+});
+
+test('no step is lost when the clock looks late', async () => {
+  const {createDirector} = await load('js/friends/soundscape.js'), random = seeded(11), d = createDirector({random}), every = .31, down = k => 100.21 + k * every; let n = 0, now = 100;
+  while (now < 130) { const k = Math.ceil((now - 100.21) / every); n += d.step(now, {...WOOD, ground: 'wood', moving: true, speed: 3.2, footfalls: () => [down(k - 1) - now, down(k) - now, down(k + 1) - now]}).events.filter(e => e.type === 'step').length; now += .1 + random() * .18; }
+  assert.ok(Math.abs(n - 30 / every) <= 2, 'every step is heard: ' + n + ' of ' + Math.round(30 / every));
 });

@@ -13,8 +13,10 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const EDGE = .05, SPARE = .1, REST = 50;   // seconds: where a loop begins in its file, what the file has too much at each end, and how long a silent one is kept
 /** How loud each recording is at its fullest (they are all cut to the same loudness). */
-const FULL = {dawn: .25, day: .16, canopy: .26, needles: .31, meadow: .15, crickets: .27, reeds: .34, swamp: .26, frogs: .13, stream: .5, torrent: 1.35, cave: .18, drops: .2};
+const FULL = {dawn: .25, day: .16, canopy: .26, needles: .31, meadow: .15, crickets: .27, reeds: .34, swamp: .26, frogs: .13, stream: .5, torrent: 1.35, cave: .18, drops: .2, rainmeadow: .42};
 
+/** How much open sky there is over the grass: the rain falls on the meadow there, not on leaves. */
+export const open = env => clamp(Math.max(env.meadow || 0, .6 * (env.swamp || 0)) * (1 - .8 * (env.trees || 0)) * (1 - (env.snow || 0)));
 /** What can be heard where Fuchs stands: {name: 0…1}. `wind`: 0…1, the gusts one sees. */
 export function around(env, wind = .3) {
   const on = k => clamp(env[k] || 0), out = 1 - on('cave'), day = 1 - on('dusk'), dry = 1 - .85 * on('rain'), snow = on('snow'), leafy = on('trees') * (1 - on('spruce') * .75), firs = Math.max(on('spruce') * on('trees'), snow * 1.9, on('rock') * .5),
@@ -25,7 +27,7 @@ export function around(env, wind = .3) {
     meadow: env.indoors ? 0 : on('meadow') * (1 - .85 * on('dusk')) * dry * out * (1 - snow), crickets: Math.max(on('meadow'), on('swamp') * .5, on('trees') * .4) * Math.max(sstep(.45, 1, env.dusk || 0), .3 * on('meadow')) * dry * out * (1 - snow) * (env.indoors ? .4 : 1),
     reeds: env.indoors ? 0 : on('swamp') * blow * out, swamp: env.indoors ? 0 : on('swamp') * (1 - .5 * on('rain')) * out, frogs: env.indoors ? 0 : on('swamp') * (.35 + .65 * sstep(.1, .5, env.dusk || 0)) * out,
     stream: env.indoors ? 0 : clamp(near ** 1.8) * (1 - .6 * on('falls')) * out, torrent: env.indoors ? 0 : (env.falls || 0) ** 1.7 * out,
-    cave: env.indoors ? 0 : sstep(.3, 1, env.cave || 0), drops: env.indoors ? 0 : on('fresh') * (1 - on('rain')) * on('trees') * out,
+    rainmeadow: env.indoors ? 0 : on('rain') * open(env) * out, cave: env.indoors ? 0 : sstep(.3, 1, env.cave || 0), drops: env.indoors ? 0 : on('fresh') * (1 - on('rain')) * on('trees') * out,
   };
 }
 /** How much the wood, the cave and the gorge answer. */

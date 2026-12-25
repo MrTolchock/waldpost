@@ -3,7 +3,7 @@
    also stand in until the files have loaded. soundscape.js
    schedules each source. Recording credits and licences are in assets/audio/credits.html. */
 import {createDirector, heardFrom} from './soundscape.js';
-import {createSurround} from './surround.js';
+import {createSurround, open} from './surround.js';
 import {createRecordings} from './recordings.js';
 
 const r = (a, b) => a + (b - a) * Math.random(), pick = list => list[Math.floor(Math.random() * list.length)];
@@ -210,7 +210,7 @@ const madeUp = {
   // paws landing on an old stone with moss on it
   pawstone(ctx, out, noise, t, level = 1) { const w = r(.85, 1.15); hiss(ctx, out, noise, {t, dur: .05, gain: .16 * level, type: 'lowpass', f: 1100 * w, attack: .003}); hiss(ctx, out, noise, {t: t + .035, dur: .03, gain: .07 * level, f: 2300 * w, q: 1.6, attack: .002}); tone(ctx, out, {t, dur: .045, f: 230 * w, f1: 140, gain: .03 * level, attack: .003}); },
   // dry beech leaves, a recording: eight short pieces of a second each, the last two for a whole heap that flies up
-  dryleaves(ctx, out, noise, t, level = 1) { if (!dryLeaves) return void madeUp.rustle(ctx, out, noise, t, level * .5); const s = ctx.createBufferSource(), g = ctx.createGain(), many = level > 1.2, k = many ? 6 + (Math.random() < .5 ? 0 : 1) : Math.floor(Math.random() * 6); s.buffer = dryLeaves; s.playbackRate.value = r(.9, 1.08); g.gain.value = (many ? .34 : .4) * level; s.connect(g); g.connect(out); s.onended = done(s, g); s.start(t, k, .97); },
+  dryleaves(ctx, out, noise, t, level = 1) { if (!dryLeaves) return void madeUp.rustle(ctx, out, noise, t, level * .5); const s = ctx.createBufferSource(), g = ctx.createGain(), many = level > 1.2, k = many ? 6 + (Math.random() < .5 ? 0 : 1) : Math.floor(Math.random() * 6); s.buffer = dryLeaves; s.playbackRate.value = r(.9, 1.08); g.gain.value = (many ? .34 : .4) * level; s.connect(g); g.connect(out); s.onended = done(s, g); s.start(t, k + .14, .83); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime((many ? .34 : .4) * level, t + .02); },   // each take begins with a stretch of near silence: he would land before it is heard
   crackle(ctx, out, noise, t, level = 1) { for (let k = 0; k < 14; k++) hiss(ctx, out, noise, {t: t + Math.random() * 2.6, dur: r(.006, .02), gain: r(.04, .12) * level, f: r(1500, 5200), q: r(.8, 2.5), attack: .001}); },
   // stepping into the cave: water splashes somewhere further in
   cavesplash(ctx, out, noise, t, level = 1) { madeUp.plop(ctx, out, noise, t, level); },
@@ -364,7 +364,7 @@ export function createAudio(settings, environment = () => null) {
       // by the Rock: the same phrase comes back off the cliff, later, softer, duller and from the other side
       if (e.echo) { const d = ctx.createDelay(1), lp = filter('lowpass', 2400, .4), g = level(e.echo); d.delayTime.value = e.echoDelay || .4; chain(out, d, lp, g, place(-e.pan * .6, 1, end - ctx.currentTime + 1)); setTimeout(() => { d.disconnect(); lp.disconnect(); g.disconnect(); }, (end - ctx.currentTime + 2) * 1000); } }
     else if (e.type === 'step') { if (inside()) footstep(ctx, place(e.side * .05 + (e.pan || 0), .1, .4, near), noise, e.ground, t, e.level * .22);   // Fuchs pottering about the den
-      else { footstep(ctx, place(e.side * .07, 0, .4), noise, e.ground, t, e.level * (surround?.loaded.length ? .34 + .44 * Math.min(1, (here.trees || 0) + (here.meadow || 0)) * (1 - (e.cave || 0)) : .3), foliage); /* steps stay well under the birds and the water, but can be heard above the wood around */
+      else { footstep(ctx, place(e.side * .07, 0, .4), noise, e.ground, t, e.level * (e.ground === 'wood' || e.ground === 'sticks' ? 2.3 : 1) * (surround?.loaded.length ? .34 + .44 * Math.min(1, (here.trees || 0) + (here.meadow || 0)) * (1 - (e.cave || 0)) : .3), foliage); /* steps stay well under the birds and the water, but can be heard above the wood around */
         if (e.cave > .3 && !surround?.spaces) footstep(ctx, place(-e.side * .3, .8, .8), noise, e.ground, t + .16, e.level * .11 * e.cave); }   // in the cave each step rings back
       steps++; }
     else details[e.type]?.(ctx, place(e.pan || 0, e.far ?? .2, e.lasts || 1.5, e.near && inside() ? near : room), noise, t, e.level);
@@ -386,10 +386,13 @@ export function createAudio(settings, environment = () => null) {
     // those who sing stay where they sit while Fuchs walks past them
     if (here.x !== undefined) singing = singing.filter(s => { if (now2 > s.until) return false; const h = heardFrom(s.where, here); s.p?.pan.setTargetAtTime(h.pan, now2, .15); s.g.gain.setTargetAtTime(1.1 * (1 - .68 * h.far), now2, .15); s.lp.frequency.setTargetAtTime(9500 - 6000 * h.far, now2, .15); s.wet?.gain.setTargetAtTime(.14 + .75 * h.far, now2, .15); return true; });
     if (!s.ambience) { here.cues?.splice(0); return; }
-    setBeds(b, (here.rain || 0) * (1 - .75 * (here.snow || 0)));
+    setBeds(b, (here.rain || 0) * (1 - .75 * (here.snow || 0)) * (surround?.loaded.includes('rainmeadow') ? 1 - .92 * open(here) : 1));   // out in the open there are no leaves for the rain to fall on
     for (const e of events) play(e);
     if (here.cues?.length) for (const c of here.cues.splice(0)) cue(c);
+    if (here.told && !here.told.has(hear)) { here.told.clear(); here.told.add(hear); }
   }
+  // what Fuchs does is heard at once, not at the next look at the clock
+  function hear() { if (!ctx || ctx.state !== 'running' || document.hidden || inside() || !settings().ambience) return; for (const c of environment()?.cues?.splice(0) || []) cue(c); }
   function teardown() { clearInterval(timer); timer = null; waking = 0; sources.forEach(s => { try { s.stop(); } catch { /* already stopped */ } }); sources = []; const old = ctx; ctx = null; beds = null; birds = null; foliage = null; surround?.stop(); surround = null; singing = []; if (old && old.state !== 'closed') old.close().catch(() => {}); if (old) old.onstatechange = null; }
   function build() {
     const Audio = window.AudioContext || window.webkitAudioContext; if (!Audio || document.hidden) return;

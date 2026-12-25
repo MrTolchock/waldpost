@@ -141,12 +141,12 @@ export function createDirector({random = Math.random} = {}) {
       nextFar = now + uneven(5, 26) * rarely(env) / lively * (now < quietUntil ? 2 : 1); }
 
     // footsteps, in time with the walk, softer on a long walk
-    const tread = at => { side = -side; events.push({type: 'step', ground: env.wade ? 'water' : env.ground, at, side, level: (1 - .45 * sstep(4, 14, walked)) * settled * (1 + .3 * (env.cave || 0)), cave: env.cave || 0});
+    const tread = at => { side = -side; events.push({type: 'step', ground: env.wade ? 'water' : env.ground, at, side, level: (1 - (env.ground === 'wood' ? .1 : .45) * sstep(4, 14, walked)) * settled * (1 + .3 * (env.cave || 0)), cave: env.cave || 0});
       if (!env.wade && (env.ground === 'grass' || env.ground === 'needles') && random() < .012) events.push({type: 'twig', at: at + .03, level: settled}); };
     if (env.moving && !env.sleeping) {
       if (!wasMoving) nextStep = now + .04; walked = Math.min(14, walked + dt);
       // the ground sounds when the foot comes down: the walk itself says when that is
-      const falls = env.footfalls?.(); if (falls) { for (const f of falls) { const at = now + f; if (f < .13 && f > -.15 && at - lastFall > .15) { lastFall = at; nextStep = at; tread(Math.max(now, at)); } } }
+      const falls = env.footfalls?.(); if (falls) { for (const f of falls) { const at = now + f; if (f < .2 && f > (lastFall < start ? 0 : -.12) && at - lastFall > .15) { lastFall = at; nextStep = at; tread(Math.max(now, at)); } } }
       else if (now >= nextStep) { const every = Math.PI / Math.max(4, env.speed * 3.2); if (nextStep < now - .3) nextStep = now;
         // steps are planned a moment ahead, so they fall between two looks at the clock and keep their own rhythm
         tread(nextStep + .12);

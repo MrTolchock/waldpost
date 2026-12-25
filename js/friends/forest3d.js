@@ -363,7 +363,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
      (in the rooms, in scenes): there one would see the few layers as rings round his tail. */
   const coatShare = () => software ? 0 : perf?.stats && perf.stats.scale <= 1 && (window.devicePixelRatio || 1) > 1 && !visits.inside ? Math.round(11 * (1 - .45 * THREE.MathUtils.smoothstep(camera.position.distanceTo(fox.position), 9, 13))) / 11 : 1;
   const coatAt = d => Math.round(12 * coatShare() * THREE.MathUtils.clamp((8 - d) / 4, 0, 1)) / 12;
-  function cue(type, level) { sound.cues.push(level ? {type, level} : {type}); if (sound.cues.length > 4) sound.cues.shift(); }
+  function cue(type, level) { sound.cues.push(level ? {type, level} : {type}); if (sound.cues.length > 4) sound.cues.shift(); for (const hear of sound.told) hear(); }
   /* What a tap can send him to: the bushes (he eats a few berries), the fire (he sits down and warms his paws for as
      long as he likes), the mushrooms (he picks one for his backpack; a red toadstool is not for eating), the other
      wonders, the seats, an apple tree (he shakes it or climbs it; he goes there by himself when he stops close by), a friend (who gets a mushroom, if there is one in the backpack), and the secret places (visits.js). [trick, seconds, how far from it he stops, how big it is to the finger (m)] */
@@ -660,7 +660,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   }
   /* What the place sounds like where Fuchs stands (for js/friends/audio.js): the ground under his feet, how close
      the brook and the waterfall are, and how much wood, meadow and swamp is around. */
-  let gaitAt = 0; const sound = {cues: [], at: -1, /** When Fuchs' next two feet come down, in seconds from now. */ footfalls() { const g = foxRig.parts?.gait?.(); if (!g?.[1]) return null; const first = g[0] / g[1] - (performance.now() - gaitAt) / 1000; return [first, first + Math.PI / g[1]]; }, moving: false, speed: 0, ground: 'grass', trees: 1, meadow: 0, swamp: 0, spruce: 0, brook: 0, falls: 0, fallsPan: 0}, soundBiome = {};
+  let gaitAt = 0; const sound = {cues: [], /** Who wants to hear at once that there is a cue. */ told: new Set(), at: -1, /** When Fuchs' last foot came down and the next two will, in seconds from now. */ footfalls() { const g = foxRig.parts?.gait?.(); if (!g?.[1]) return null; const first = g[0] / g[1] - (performance.now() - gaitAt) / 1000; const every = Math.PI / g[1]; return [first - every, first, first + every]; }, moving: false, speed: 0, ground: 'grass', trees: 1, meadow: 0, swamp: 0, spruce: 0, brook: 0, falls: 0, fallsPan: 0}, soundBiome = {};
   function listen() {
     const T = WORLD.terrain, b = T.biome(pos.x, pos.z, soundBiome), c = T.onCrossing(pos.x, pos.z), pa = T.pathAt(pos.x, pos.z);
     sound.ground = c ? (c.c.kind === 'dam' ? 'sticks' : ['slab', 'stones'].includes(c.c.kind) ? 'rock' : 'wood') : b.snow > .5 ? 'snow' : b.rock > .6 || b.cave > .5 ? 'rock' : b.swamp > .5 ? 'wet' : pa.d < pa.w / 2 + .15 ? 'earth' : b.meadow > .5 ? 'meadow' : b.spruce > .5 ? 'needles' : 'grass';
@@ -777,7 +777,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
       else { const sp = speedMax * (path.length ? 1 : Math.min(1, .25 + d / 1.2)); want.set(ddx / d * sp, ddz / d * sp); } }
     if (!afloat) vel.lerp(want, 1 - Math.exp(-dt * (sliding ? 3 : want.lengthSq() ? 9 : 12))); const speed = vel.length(), moving = speed > .15;   // on snow he glides on a little
     if (sliding && moving && !afloat && !(time - glided < 1.1)) { glided = time; cue('glide', Math.min(1, speed / 6)); }
-    sound.moving = moving && !afloat && !sliding; sound.speed = speed; if (time - sound.at > .15 || time < sound.at) { sound.at = time; listen(); }
+    sound.moving = moving && !afloat && !sliding; sound.speed = speed; if (time - sound.at > .1 || time < sound.at) { sound.at = time; listen(); }
     if (speed > .02 && !afloat) { let nx = pos.x + vel.x * dt, nz = pos.z + vel.y * dt;
       // the last step lands on the target instead of overshooting it (long frames, fast walking)
       if (destination && !path.length && !manual && Math.hypot(destination.x - pos.x, destination.z - pos.z) <= speed * dt) { nx = destination.x; nz = destination.z; } { const b = crowding(nx, nz, FOX_BODY, 'fox'); if (b) {   // someone in the way: step round them on the nearer side, not into them
