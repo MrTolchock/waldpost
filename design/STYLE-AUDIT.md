@@ -424,7 +424,11 @@ The owner's wish («there are two types of puddles, the nice ones where you can 
 
 The brook on the mountain no longer begins as a broad, straight ditch in the snow. It slides out of a low, dark vault in a mossy boulder, runs down as a thread of water in long, calm bends and is about a metre wide at the waterfall. The boulder uses the cliffs' own material; wet gravel, pebbles and marsh marigolds replace the cattails up there. The waterfall, the bridging stone and the way to the Steinbock are unchanged. No Rätsel picture is affected.
 
-## The hill in the south-east — 25 December 2026, Entwicklung 12.2.1
+## Quieter fireflies on the way · 12.2.1
+
+The owner's wish: the lights that show Fuchs the way a bit more subtle, then a shorter string as long as the direction stays clear. Seven instead of thirteen, about a fifth smaller, 1 m apart, reaching about 7.5 m ahead instead of 10.7 m; the running wave of light is only a gentle shimmer. Compared at the den, the bridge and the forks towards Waldkauz and Blaumeise, by day and at dusk. At about half of the old size they disappeared in the bright grass, so do not go much smaller.
+
+## The hill in the south-east — 25 December 2026, Entwicklung 12.2.3
 
 The first of six corners of the forest that had no way and nothing to find. No Rätsel screen, picture or fingerprint changes.
 
