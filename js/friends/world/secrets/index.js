@@ -23,6 +23,7 @@ import {moleHill} from './mole.js';
 import {grassSnake} from './snake.js';
 import {bulrushes} from './cattail.js';
 import {stoneCircle} from './stone-circle.js';
+import {fitLoose} from '../loose.js';
 
 const ALL = {clock: dandelions, leaves: leafPile, boat: barkBoats, stone: flatStone, puddle: puddles, snowball, pebbles: skipping, web: spiderWeb,
   ants: antHill, hare: hareTracks, balsam: touchMeNot, salamander: fireSalamander, butterfly: peacocks, catchfly: nightCatchfly, mole: moleHill,
@@ -42,14 +43,14 @@ const FAR = 46;
 /** `kinds`: which of them exist. c: {scene, world, groundY, gear, cue, spray, drop, puff}. */
 export function createSecrets(c, kinds = PICKED) {
   const list = kinds.filter(k => ALL[k]).map(k => { const s = ALL[k](c); s.built = false; s.group = new THREE.Group(); s.group.name = 'secret ' + k; s.group.visible = false; return s; }), of = Object.fromEntries(list.map(s => [s.kind, s])); let busy = null;
-  const near = (s, pos, by) => s.places.some(p => Math.hypot(p.x - pos.x, p.z - pos.z) < by), ready = s => { if (s.built) return; s.built = true; s.build(s.group); c.scene.add(s.group); };
+  const near = (s, pos, by) => s.places.some(p => Math.hypot(p.x - pos.x, p.z - pos.z) < by), ready = s => { if (s.built) return; s.built = true; s.build(s.group); s.loose = []; s.group.traverse(o => { if (o.isInstancedMesh && !o.frustumCulled) s.loose.push(o); }); c.scene.add(s.group); };
   return {
     of, things: list.flatMap(s => s.places.map(p => Object.assign(p, {kind: s.kind, secret: true}))), tapped: Object.fromEntries(list.map(s => [s.kind, ['secret', Infinity, s.reach, s.size]])),
     start(kind, place, x, z) { this.stop(); busy = of[kind]; ready(busy); busy.group.visible = true; busy.start(busy.places.find(p => p.x === place.x && p.z === place.z) || busy.places[0], x, z); },
     update(t, dt, reduced) { return busy ? busy.update(t, dt, reduced) : null; },
     stop() { const s = busy; busy = null; s?.stop(); },
     /** Every frame, wherever Fuchs is. env: {moving, reduced, rain, wet, dusk}. */
-    idle(dt, time, pos, env) { for (const s of list) { const on = s === busy || s.built && s.away?.() || near(s, pos, s.group.visible ? FAR + 4 : FAR); if (on) ready(s); s.group.visible = on; if (on) s.idle(dt, time, pos, env); } },
+    idle(dt, time, pos, env) { for (const s of list) { const on = s === busy || s.built && s.away?.() || near(s, pos, s.group.visible ? FAR + 4 : FAR); if (on) ready(s); s.group.visible = on; if (on) { s.idle(dt, time, pos, env); for (const o of s.loose) if (o.visible) fitLoose(o); } } },
     /** Where no grass may stand: [x, z, radius] round the nearest secret that lies on the ground, or null. */
     clearing(pos) { let best = null, bd = 22; for (const s of list) if (s.clear) { const d = Math.hypot(s.clear[0] - pos.x, s.clear[1] - pos.z); if (d < bd) { bd = d; best = s.clear; } } return best; },
     renew(kind) { const s = of[kind]; if (s?.built) s.renew(); },
