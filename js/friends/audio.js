@@ -363,8 +363,9 @@ export function createAudio(settings, environment = () => null) {
     if (e.type === 'call') { const out = level(e.level), end = birds.play(e.kind, out, t, noise); out.connect(place(e.pan, e.far, end - ctx.currentTime, room, e.where)); setTimeout(() => out.disconnect(), (end - ctx.currentTime + 2) * 1000); birdCalls++;
       // by the Rock: the same phrase comes back off the cliff, later, softer, duller and from the other side
       if (e.echo) { const d = ctx.createDelay(1), lp = filter('lowpass', 2400, .4), g = level(e.echo); d.delayTime.value = e.echoDelay || .4; chain(out, d, lp, g, place(-e.pan * .6, 1, end - ctx.currentTime + 1)); setTimeout(() => { d.disconnect(); lp.disconnect(); g.disconnect(); }, (end - ctx.currentTime + 2) * 1000); } }
+    else if (e.type === 'step' && e.of) { if (!inside()) footstep(ctx, place(e.pan, e.far, .6), noise, e.ground, t, e.level * .5, foliage); }   // someone else walks by
     else if (e.type === 'step') { if (inside()) footstep(ctx, place(e.side * .05 + (e.pan || 0), .1, .4, near), noise, e.ground, t, e.level * .22);   // Fuchs pottering about the den
-      else { footstep(ctx, place(e.side * .07, 0, .4), noise, e.ground, t, e.level * (e.ground === 'wood' || e.ground === 'sticks' ? 2.3 : 1) * (surround?.loaded.length ? .34 + .44 * Math.min(1, (here.trees || 0) + (here.meadow || 0)) * (1 - (e.cave || 0)) : .3), foliage); /* steps stay well under the birds and the water, but can be heard above the wood around */
+      else { footstep(ctx, place(e.side * .07, 0, .4), noise, e.ground, t, e.level * (surround?.loaded.length ? .34 + .44 * Math.min(1, (here.trees || 0) + (here.meadow || 0)) * (1 - (e.cave || 0)) : .3), foliage); /* steps stay well under the birds and the water, but can be heard above the wood around */
         if (e.cave > .3 && !surround?.spaces) footstep(ctx, place(-e.side * .3, .8, .8), noise, e.ground, t + .16, e.level * .11 * e.cave); }   // in the cave each step rings back
       steps++; }
     else details[e.type]?.(ctx, place(e.pan || 0, e.far ?? .2, e.lasts || 1.5, e.near && inside() ? near : room), noise, t, e.level);

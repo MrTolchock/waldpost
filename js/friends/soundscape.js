@@ -67,7 +67,7 @@ export function createDirector({random = Math.random} = {}) {
   let start = null, last = 0, gust = .2, gustTo = .2, nextGust = 0, breezy = false, nextMood = 0;
   let nextSinger = 0, quietUntil = 0, lastKind = '', nextStep = 0, side = 1, walked = 0, wasMoving = false;
   let lastFall = -1, startled = 0, flutter = 1, nextFar = 0, nextKnock = 0, nextGustSound = 0, nextDrip = 0, nextCreak = 0, nextTrickle = 0, nextBreath = 0;
-  const singers = [], sangAt = {};
+  const singers = [], sangAt = {}, trod = {};
 
   const seat = (env, near, off) => { if (env.x === undefined) return null; const a = range(-1.9, 1.9), d = range(near, off); return [env.x + Math.sin(a) * d, env.z - Math.cos(a) * d]; };
   function chooseKind(now, env) {
@@ -153,6 +153,10 @@ export function createDirector({random = Math.random} = {}) {
         nextStep += every * range(.93, 1.07); }
     } else walked = Math.max(0, walked - dt * 3);
     wasMoving = env.moving && !env.sleeping;
+
+    // the postman and the friends walk, too: softer the further away, gone at some twenty metres
+    if (!env.indoors && !env.sleeping) for (const w of env.treads?.() || []) { const h = heardFrom([w.x, w.z], env), near = 1 - sstep(2, 20, h.d); if (near < .03) continue;
+      for (const f of w.falls) { const at = now + f; if (f < .2 && f > -.12 && at - (trod[w.id] ?? 0) > .15) { trod[w.id] = at; events.push({type: 'step', of: w.id, ground: w.ground, at: Math.max(now, at), pan: h.pan, far: clamp(h.d / 26), level: settled * w.weight * near ** 1.4}); } } }
 
     // the brook's bubbles and the swamp's plops
     if (beds.brook > .25 && !env.indoors && !env.wide) { let n = dt * (1.5 + 4.5 * env.brook) * env.brook; while (n > 0) { if (random() < n) events.push({type: 'bubble', at: now + random() * Math.max(dt, .05), level: env.brook, pan: clamp(env.brookPan * .75 + range(-.22, .22), -1, 1)}); n--; } }

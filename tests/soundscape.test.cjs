@@ -152,3 +152,10 @@ test('no step is lost when the clock looks late', async () => {
   while (now < 130) { const k = Math.ceil((now - 100.21) / every); n += d.step(now, {...WOOD, ground: 'wood', moving: true, speed: 3.2, footfalls: () => [down(k - 1) - now, down(k) - now, down(k + 1) - now]}).events.filter(e => e.type === 'step').length; now += .1 + random() * .18; }
   assert.ok(Math.abs(n - 30 / every) <= 2, 'every step is heard: ' + n + ' of ' + Math.round(30 / every));
 });
+
+test('the postman is heard when he walks by, softer the further away, on the ground he walks on', async () => {
+  const walk = async (x, z) => { const every = .78; return (await play(t => { const f = every - t % every; return {...WOOD, x: 0, z: 0, treads: () => [{id: 'mailman', x, z, weight: 1, ground: 'wood', falls: [f - every, f, f + every]}]}; }, 1)).of('step'); };
+  const near = await walk(3, -2), far = await walk(12, -8), gone = await walk(20, -15);
+  assert.ok(Math.abs(near.length - 60 / .78) <= 2, 'every step once: ' + near.length); assert.ok(near.every(s => s.of === 'mailman' && s.ground === 'wood' && s.pan > 0));
+  assert.ok(far[0].level < near[0].level * .6 && far[0].far > near[0].far); assert.equal(gone.length, 0);
+});

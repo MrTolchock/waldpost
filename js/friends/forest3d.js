@@ -658,12 +658,21 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     }
     p.needsUpdate = true; const u = fireflies.material.uniforms; u.uTime.value = reduced ? 0 : time; u.opacity.value = 1; u.uScale.value = height / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
   }
+  /* The postman and the friends are heard when they walk, too: where each one is, what is under his feet, how heavy he
+     is, and when his feet come down (as `footfalls`). Only those near enough to be heard. */
+  const HEARD = 20, lastGait = {}, falls = rig => { const g = rig.parts?.gait?.(); return g && [g[0] - g[1], g[0], g[0] + g[1]]; };
+  function treads() { const list = [], add = (id, rig, x, z, weight) => { const d = Math.hypot(x - pos.x, z - pos.z), when = d < HEARD && falls(rig); if (!when || !rig.group.visible) return; const at = lastGait[id] ||= {ground: 'grass', x: 1e9, z: 0};
+      if (Math.hypot(at.x - x, at.z - z) > .25) { at.x = x; at.z = z; at.ground = groundAt(x, z); } list.push({id, x, z, weight, ground: at.ground, falls: when}); };
+    add('mailman', courierRig, mailPos.x, mailPos.z, 1); for (const id in friends) { const f = friends[id]; if (f.moving && f.roam) add(id, f.rig, f.x, f.z, clampTo(f.h / 1.7, .3, 1)); } return list; }
+  const clampTo = (v, a, b) => Math.min(b, Math.max(a, v)), treadBiome = {};
+  function groundAt(x, z) { const c = WORLD.terrain.onCrossing(x, z), b = WORLD.terrain.biome(x, z, treadBiome), pa = WORLD.terrain.pathAt(x, z); return groundOf(c, b, pa); }
+  const groundOf = (c, b, pa) => c ? (c.c.kind === 'dam' ? 'sticks' : ['slab', 'stones'].includes(c.c.kind) ? 'rock' : 'wood') : b.snow > .5 ? 'snow' : b.rock > .6 || b.cave > .5 ? 'rock' : b.swamp > .5 ? 'wet' : pa.d < pa.w / 2 + .15 ? 'earth' : b.meadow > .5 ? 'meadow' : b.spruce > .5 ? 'needles' : 'grass';
   /* What the place sounds like where Fuchs stands (for js/friends/audio.js): the ground under his feet, how close
      the brook and the waterfall are, and how much wood, meadow and swamp is around. */
-  let gaitAt = 0; const sound = {cues: [], /** Who wants to hear at once that there is a cue. */ told: new Set(), at: -1, /** When Fuchs' last foot came down and the next two will, in seconds from now. */ footfalls() { const g = foxRig.parts?.gait?.(); if (!g?.[1]) return null; const first = g[0] / g[1] - (performance.now() - gaitAt) / 1000; const every = Math.PI / g[1]; return [first - every, first, first + every]; }, moving: false, speed: 0, ground: 'grass', trees: 1, meadow: 0, swamp: 0, spruce: 0, brook: 0, falls: 0, fallsPan: 0}, soundBiome = {};
+  const sound = {treads, cues: [], /** Who wants to hear at once that there is a cue. */ told: new Set(), at: -1, /** When Fuchs' last foot came down and the next two will, in seconds from now. */ footfalls() { return falls(foxRig); }, moving: false, speed: 0, ground: 'grass', trees: 1, meadow: 0, swamp: 0, spruce: 0, brook: 0, falls: 0, fallsPan: 0}, soundBiome = {};
   function listen() {
     const T = WORLD.terrain, b = T.biome(pos.x, pos.z, soundBiome), c = T.onCrossing(pos.x, pos.z), pa = T.pathAt(pos.x, pos.z);
-    sound.ground = c ? (c.c.kind === 'dam' ? 'sticks' : ['slab', 'stones'].includes(c.c.kind) ? 'rock' : 'wood') : b.snow > .5 ? 'snow' : b.rock > .6 || b.cave > .5 ? 'rock' : b.swamp > .5 ? 'wet' : pa.d < pa.w / 2 + .15 ? 'earth' : b.meadow > .5 ? 'meadow' : b.spruce > .5 ? 'needles' : 'grass';
+    sound.ground = groundOf(c, b, pa);
     sound.crossing = c ? c.c.kind : null;
     { const st = T.site(pos.x, pos.z); sound.wade = st.still === st.still && st.still - st.h > .005 && !c; sound.bank = (st.sd - st.sw / 2 < 1.1) || (st.still === st.still && b.swamp < .5 && st.h - st.still < .4); }
     sound.trees = (1 - b.meadow) * (1 - b.swamp * .6) * (1 - b.rock * .7) * (1 - b.snow); sound.snow = b.snow; sound.rock = b.rock; sound.cave = b.caveRoof || 0; sound.meadow = b.meadow; sound.swamp = b.swamp; sound.spruce = b.spruce;
@@ -796,12 +805,12 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     if (moving && !afloat && time - lastSample > 1) { lastSample = time; onPosition(pos.x, pos.z, WORLD.regionAt(pos.x, pos.z)?.id); }
     let closest = null, best = 3.2; if (!visits.busy) for (const [id, p] of Object.entries(forestPlaces)) { const d = Math.hypot(p.x - pos.x, p.z - pos.z); if (d < best) { closest = id; best = d; } } if (closest !== near) { near = closest; onNear(near); }
     const base = afloat && !afloat.landed ? afloat.y : feetY(pos.x, pos.z, .2), others = [...Object.entries(friends).map(([id, f]) => ({id, f, d: Math.hypot(f.x - pos.x, f.z - pos.z)})), {id: 'mailman', d: mailPos.distanceTo(pos)}].sort((a, b) => a.d - b.d); nearestFriend = others.find(o => o.f) || null;
-    if (visit) { sound.moving = visit.moving; sound.speed = visit.speed; fox.position.set(visit.x, visit.y + .01, visit.z); fox.rotation.y = visit.yaw; foxRig.lod(0, coatShare()); gaitAt = performance.now(); foxRig.update(dt, {moving: visit.moving, speed: visit.speed, reduced, ...visit.state}); foxShadow.position.set(visit.x, (visit.floor ?? visit.y) + .05, visit.z); }
+    if (visit) { sound.moving = visit.moving; sound.speed = visit.speed; fox.position.set(visit.x, visit.y + .01, visit.z); fox.rotation.y = visit.yaw; foxRig.lod(0, coatShare()); foxRig.update(dt, {moving: visit.moving, speed: visit.speed, reduced, ...visit.state}); foxShadow.position.set(visit.x, (visit.floor ?? visit.y) + .05, visit.z); }
     else {
       const doing = afloat && !afloat.landed ? afloat.state : react(dt, moving, reduced) || dress(dt, reduced) || moods(dt, time, moving, base, reduced) || answer(dt, moving, others, time) || (reduced ? null : applaud(dt, moving, others)) || together(dt, moving, others, time, reduced);
       const up = reaction?.at ? 1 : 0; if (up) Object.assign(perch, {x: reaction.at.x, y: reaction.at.y, z: reaction.at.z, flat: reaction.flat}); perch.k = reduced ? up : THREE.MathUtils.clamp(perch.k + Math.sign(up - perch.k) * dt / (up && reaction.sp.seat ? UP : .4), 0, 1); cup.visible = reaction?.held !== 'cup' && Math.hypot(cup.position.x - pos.x, cup.position.z - pos.z) < 45;
       const k = THREE.MathUtils.smoothstep(perch.k, 0, 1), arc = perch.flat ? 0 : Math.sin(perch.k * Math.PI) * .32;
-      fox.position.set(lerp(pos.x, perch.x, k), lerp(base + hopY(dt, time, moving, reduced), perch.y, k) + arc, lerp(pos.z, perch.z, k)); foxRig.lod(0, coatShare()); gaitAt = performance.now(); foxRig.update(dt, {moving, speed, reduced, lookAt: foxGaze(others), rest: foxRest(others), ...(doing || {})}); foxShadow.position.set(fox.position.x, base + .04, fox.position.z);
+      fox.position.set(lerp(pos.x, perch.x, k), lerp(base + hopY(dt, time, moving, reduced), perch.y, k) + arc, lerp(pos.z, perch.z, k)); foxRig.lod(0, coatShare()); foxRig.update(dt, {moving, speed, reduced, lookAt: foxGaze(others), rest: foxRest(others), ...(doing || {})}); foxShadow.position.set(fox.position.x, base + .04, fox.position.z);
     }
     visits.spray.update(dt); gear.update(dt); finds.update(time, pos, reaction ? null : noticed, reduced); secrets.idle(dt, time, pos, {moving, reduced, rain: weather.state.rain, wet: weather.state.wet, dusk: dusk()});
     { const g = sound.ground, soft = g === 'earth' || g === 'grass' || g === 'meadow' || g === 'needles', where = g === 'snow' ? 'snow' : g === 'wet' || (sound.bank && soft) ? 'mud' : soft && weather.state.wet > .25 ? 'wet' : null;
