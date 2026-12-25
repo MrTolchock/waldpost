@@ -7,7 +7,7 @@ import {THREE} from '../../../scene/materials.js';
 import {TAU, clamp, lerp, sstep, fbm, rng, tileSeed} from '../noise.js';
 import {craftPictures} from './craft.js';
 import {oldTree} from './old-tree.js';
-import {TILE, Buffer, quads, templates, trunkGeometry, rootGeometries, crownCards, instanced} from '../tiles.js';
+import {TILE, Buffer, quads, templates, trunkGeometry, rootGeometries, crownCards, leafCard, instanced} from '../tiles.js';
 import {waterMesh} from './water.js';
 import {ATLAS} from './atlas.js';
 import {DECALS} from './decals.js';
@@ -98,7 +98,7 @@ export function* buildBigTile(world, look, i, j, ring) {
   }
   yield 'leaves';
   meshOf(trunks, M.bark, {cast: true, name: 'trunks'});
-  { const m = instanced(leafCardGeometry(), M.leaves, leaves, {cast: M.shadows, receive: false, depth: M.leafDepth, name: 'leaf cards'}); if (m) { m.userData.shared = true; group.add(m); } }
+  { const m = instanced(cardGeo ??= leafCard(), M.leaves, leaves.sort((a, b) => b.z - a.z), {cast: M.shadows, receive: false, depth: M.leafDepth, name: 'leaf cards'}); if (m) { m.userData.shared = true; group.add(m); } }
   yield 'stand';
   meshOf(stand, M.plants, {cast: true, depth: M.plantDepth, name: 'stand'});
 
@@ -406,4 +406,3 @@ export function* buildBigTile(world, look, i, j, ring) {
 /** Mark the grey of a mesh as bare stone (the rock shader draws bedding and cracks there; moss, mushrooms and earth stay plain). */
 export function stony(mesh, amount = .85) { if (!mesh) return mesh; const c = mesh.geometry.attributes.color, rk = new Float32Array(c.count); for (let i = 0; i < c.count; i++) { const r = c.getX(i), g = c.getY(i), b = c.getZ(i); rk[i] = amount * (1 - sstep(.05, .15, Math.max(r, g, b) - Math.min(r, g, b))); } mesh.geometry.setAttribute('rk', new THREE.BufferAttribute(rk, 1)); return mesh; }
 let cardGeo = null;
-const leafCardGeometry = () => { if (!cardGeo) { cardGeo = new THREE.PlaneGeometry(1, 1); const n = cardGeo.attributes.normal; for (let i = 0; i < n.count; i++) n.setXYZ(i, 0, 1, 0); } return cardGeo; };

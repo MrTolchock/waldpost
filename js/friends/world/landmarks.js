@@ -4,7 +4,7 @@
 import {THREE} from '../../scene/materials.js';
 import {TAU, lerp, sstep, fbm, rng} from './noise.js';
 import {canvasTex, reach} from './textures.js';
-import {trunkGeometry, rootGeometries, crownCards, instanced} from './tiles.js';
+import {trunkGeometry, rootGeometries, crownCards, leafCard, instanced} from './tiles.js';
 
 const C = h => new THREE.Color(h);
 function tint(g, color) { const n = g.attributes.position.count, c = typeof color === 'function' ? null : C(color), out = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const k = c || color(g.attributes.position.getX(i), g.attributes.position.getY(i), g.attributes.position.getZ(i), i); out.set([k.r, k.g, k.b], i * 3); } g.setAttribute('color', new THREE.BufferAttribute(out, 3)); return g; }
@@ -120,8 +120,8 @@ export function landmarkSteps(region, look, world, group, out) {
   const mk = (geos, material, name, cast = true) => { const g = merge(geos); if (!g) return; const m = new THREE.Mesh(g, material); m.name = name; m.castShadow = cast && M.shadows; m.receiveShadow = M.shadows; group.add(m); };
   steps.push(() => mk(bark, M.bark, 'landmark bark'), () => mk(rocks, M.rock, 'landmark rocks', false), () => mk(logs, M.log, 'log bridge'), () => mk(wood, M.wood, 'bridge'));
   steps.push(() => {
-    const leaves = instanced(new THREE.PlaneGeometry(1, 1), M.leaves, leafCards, {cast: M.shadows, receive: false, depth: M.leafDepth, name: 'home canopy'});
-    if (leaves) { const n = leaves.geometry.attributes.normal; for (let i = 0; i < n.count; i++) n.setXYZ(i, 0, 1, 0); group.add(leaves); out.canopy = leaves; }
+    const leaves = instanced(leafCard(), M.leaves, leafCards.sort((a, b) => b.z - a.z), {cast: M.shadows, receive: false, depth: M.leafDepth, name: 'home canopy'});
+    if (leaves) { group.add(leaves); out.canopy = leaves; }
     if (lamps.length) { const g = merge(lamps); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({color: '#ffd889', toneMapped: false})); m.name = 'lanterns'; group.add(m); }
     if (halos.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(halos, 3)); const p = new THREE.Points(g, new THREE.PointsMaterial({map: T.glow, size: 1.1, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .55, toneMapped: false})); p.name = 'lantern halos'; group.add(p); out.halos = p; }
   });
