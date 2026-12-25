@@ -348,9 +348,9 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   }
 
   /* Fuchs at the things to discover: when he stops close to one he faces it and reacts once (until he has walked
-     away again): he sniffs a berry bush, warms his paws at the picnic fire, leans over the well and hears his call
-     come back, pokes his head into the hollow log, goes to shake or climb an apple tree (world/apple-tree.js). Walking on ends it at once. */
-  const REACT = {lake: ['lean', 3.4, 3.4, 'drip'], berries: ['sniff', 2.4, 2.3, 'sniff'], picnic: ['warm', 3.8, 2.8, 'crackle'], well: ['lean', 3.6, 2.2, 'echo'], log: ['poke', 3.2, 1.8, 'knock'], apple: ['lookup', 2.4, 2.6, null]};
+     away again): he sniffs a berry bush, warms his paws at the picnic fire, leans over the well and hears a
+     pebble fall in, pokes his head into the hollow log, goes to shake or climb an apple tree (world/apple-tree.js). Walking on ends it at once. */
+  const REACT = {lake: ['lean', 3.4, 3.4, 'drip'], berries: ['sniff', 2.4, 2.3, 'sniff'], picnic: ['warm', 3.8, 2.8, 'crackle'], well: ['lean', 3.6, 2.2, 'wellsplash'], log: ['poke', 3.2, 1.8, 'knock'], apple: ['lookup', 2.4, 2.6, null]};
   const spots = WORLD.layout.WONDERS.flatMap(w => { const k = REACT[w.kind]; if (!k) return []; const base = {kind: w.kind, trick: k[0], dur: k[1], reach: k[2], cue: k[3], done: false, id: w.id};
     if (w.kind === 'picnic') return [{...base, x: w.fire[0], z: w.fire[1]}];
     if (w.kind === 'log') return [1.8, -1.8].map(t => ({...base, x: w.x + Math.cos(w.yaw) * t, z: w.z - Math.sin(w.yaw) * t}));
@@ -435,7 +435,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     if (sp.trick === 'paint' && !r.stored && u > .52) { r.stored = true; caveLife.print(sp); cue('sniff'); if (!reduced) puff(sp.x + (pos.x - sp.x) * .15, sp.y - .1, sp.z + (pos.z - sp.z) * .15, 3); }
     if (tree) return tree.state;
     if (sp.seat) { if (reduced) return {action: 'trick', trick: sp.trick, u: .05}; if (r.t < UP) return {action: 'trick', trick: 'perch', u: r.t / UP}; const q = (r.t - UP) % sp.cycle / sp.cycle, [what, ...when] = sp.held, on = when.some((from, i) => i % 2 === 0 && q > from && q < when[i + 1]) ? what : null; if (on !== (r.held || null)) { r.held = on; gear.hold(on); } return {action: 'trick', trick: sp.trick, u: q}; }
-    if (sp.cue && !r.cued && r.t > Math.min(sp.dur, 3.8) * (sp.cue === 'echo' ? .38 : sp.cue === 'knock' ? .3 : .15)) { r.cued = true; cue(sp.cue); }
+    if (sp.cue && !r.cued && r.t > Math.min(sp.dur, 3.8) * (sp.cue === 'wellsplash' ? .38 : sp.cue === 'knock' ? .3 : .15)) { r.cued = true; cue(sp.cue); }
     return {action: 'trick', trick: sp.trick, u: reduced ? .5 : u};
   }
   /* A mushroom for a friend: it flies the last bit from Fuchs' paw, the friend eats it in three bites and hops for joy. */
@@ -584,8 +584,8 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   function framing(dt) {
     const open = Math.max(sound.meadow || 0, Math.min(1, (sound.rock || 0) * 1.2), sound.snow || 0, sound.swamp * .6 || 0, 1 - Math.min(1, (sound.trees ?? 1) * 1.15), (sound.falls || 0) * .7);
     zoomAuto += (lerp(lerp(.9, 1.2, open), .8, sound.cave || 0) - zoomAuto) * Math.min(1, dt * .6);   // closer in the cave
-    // stepping into the cave Fuchs calls out, and the cave answers
-    if ((sound.cave || 0) > .5 && !inCave) { inCave = true; sound.cues.push({type: 'echo', level: 1.2}); } else if ((sound.cave || 0) < .1) inCave = false;
+    // stepping into the cave: water splashes somewhere further in
+    if ((sound.cave || 0) > .5 && !inCave) { inCave = true; sound.cues.push({type: 'cavesplash'}); } else if ((sound.cave || 0) < .1) inCave = false;
     // the camera comes closer while he does something with his paws, and backs away softly when he walks on
     const close = reaction && TAPPED[reaction.sp.kind] ? 1 : dressing || visits.diving ? .75 : hello ? .85 : duet ? .8 : visits.busy && (visits.inside || visits.kind === 'sett') ? .6 : 0; closeK += (close - closeK) * (1 - Math.exp(-dt * (close > closeK ? 1.9 : 1.3))); tightK += ((reaction?.tight || 0) - tightK) * (1 - Math.exp(-dt * 1.5));
     // while two are talking it comes down to them, near enough to read their faces, and stays for the pause in between

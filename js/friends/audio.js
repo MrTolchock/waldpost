@@ -92,9 +92,6 @@ export const voices = {
     return t; },
   // Tannenmeise (in the spruce): a quick, high see-saw, sitüi sitüi, lighter than the great tit's
   coalTit(ctx, out, t) { const hi = r(6000, 6800), lo = hi * r(.68, .74); for (let k = Math.floor(r(3, 6)); k > 0; k--) { t = syllable(ctx, out, {t, dur: .07, path: [[0, hi], [1, hi * .96]], gain: .03}) + .02; t = syllable(ctx, out, {t, dur: .09, path: [[0, lo], [1, lo * 1.12]], gain: .03}) + .09; } return t; },
-  // Wintergoldhähnchen (in the spruce): very high, very thin, si-si-sisi with a little flourish at the end
-  goldcrest(ctx, out, t) { const f = r(7200, 7900); for (let k = Math.floor(r(5, 8)); k > 0; k--) { t = syllable(ctx, out, {t, dur: .05, path: [[0, f], [1, f * .9]], gain: .014}) + .02; t = syllable(ctx, out, {t, dur: .045, path: [[0, f * .82], [1, f * .78]], gain: .013}) + .045; }
-    for (let k = 0; k < 4; k++) t = syllable(ctx, out, {t, dur: .04, path: [[0, f * (.7 + k * .08)], [1, f * (.78 + k * .08)]], gain: .014}) + .01; return t; },
   // Eichelhäher, now and then and far: a hoarse screech
   jay(ctx, out, t, noise) { for (let k = Math.floor(r(1, 3)); k > 0; k--) { for (let p = 0; p < 7; p++) hiss(ctx, out, noise, {t: t + p * .028, dur: .03, gain: .09 * (1 - p / 9), f: r(1700, 2400), q: 2.5, attack: .003}); t += .45; } return t; },
   owl(ctx, out, t) {
@@ -114,7 +111,7 @@ export const voices = {
   bee(ctx, out, t) { const f = r(150, 185), dur = r(1.4, 2.2), o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(f, t); o.frequency.linearRampToValueAtTime(f * r(.9, 1.12), t + dur);
     lp.type = 'lowpass'; lp.frequency.value = 700; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.035, t + dur * .45); g.gain.linearRampToValueAtTime(0, t + dur); o.connect(lp); lp.connect(g); g.connect(out); o.start(t); o.stop(t + dur + .02); o.onended = done(o, lp, g); return t + dur; },
 };
-const recordedBirds = ['blackbird', 'blackcap', 'blueTit', 'chaffinch', 'coalTit', 'greatTit', 'robin', 'thrush', 'wren'];
+const recordedBirds = ['blackbird', 'blackcap', 'blueTit', 'chaffinch', 'coalTit', 'cuckoo', 'greatTit', 'jay', 'nuthatch', 'robin', 'thrush', 'wren'];
 
 async function readRecording(ctx, name) {
   const url = new URL(`../../assets/audio/${name}.mp3`, import.meta.url);
@@ -212,9 +209,8 @@ const madeUp = {
   // dry beech leaves, a recording: eight short pieces of a second each, the last two for a whole heap that flies up
   dryleaves(ctx, out, noise, t, level = 1) { if (!dryLeaves) return void madeUp.rustle(ctx, out, noise, t, level * .5); const s = ctx.createBufferSource(), g = ctx.createGain(), many = level > 1.2, k = many ? 6 + (Math.random() < .5 ? 0 : 1) : Math.floor(Math.random() * 6); s.buffer = dryLeaves; s.playbackRate.value = r(.9, 1.08); g.gain.value = (many ? .34 : .4) * level; s.connect(g); g.connect(out); s.onended = done(s, g); s.start(t, k, .97); },
   crackle(ctx, out, noise, t, level = 1) { for (let k = 0; k < 14; k++) hiss(ctx, out, noise, {t: t + Math.random() * 2.6, dur: r(.006, .02), gain: r(.04, .12) * level, f: r(1500, 5200), q: r(.8, 2.5), attack: .001}); },
-  // a little call down the well that comes back three times, each softer and duller
-  echo(ctx, out, noise, t, level = 1) { const call = (at, g, bright) => { tone(ctx, out, {t: at, dur: .2, f: 620 * bright, f1: 760 * bright, gain: g, attack: .02, harm: .3}); tone(ctx, out, {t: at + .22, dur: .28, f: 760 * bright, f1: 560 * bright, gain: g, attack: .02, harm: .3}); };
-    call(t, .07 * level, 1); for (let k = 1; k <= 3; k++) call(t + k * .55, .07 * level * Math.pow(.42, k), 1 - k * .03); },
+  // stepping into the cave: water splashes somewhere further in
+  cavesplash(ctx, out, noise, t, level = 1) { madeUp.plop(ctx, out, noise, t, level); },
   twig(ctx, out, noise, t, level) { for (let k = 0; k < 2 + (Math.random() < .5); k++) hiss(ctx, out, noise, {t: t + k * r(.025, .05), dur: .016, gain: .2 * level * r(.6, 1), f: 2600, q: .7, attack: .001}); },
   /* ---- inside the den ---- */
   // the old tree the den is dug under gives a slow, soft creak now and then

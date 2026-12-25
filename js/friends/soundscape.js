@@ -36,7 +36,6 @@ export const SPECIES = {
   thrush: {phrases: [1, 2], gap: [3, 6], rest: 24},
   nuthatch: {phrases: [1, 2], gap: [5, 9], rest: 30},
   coalTit: {phrases: [2, 3], gap: [3, 6], rest: 16},
-  goldcrest: {phrases: [1, 3], gap: [4, 7], rest: 18},
   jay: {phrases: [1, 1], gap: [0, 0], rest: 140, far: true},
   owl: {phrases: [1, 1], gap: [0, 0], rest: 65, far: true},
   frog: {phrases: [1, 3], gap: [5, 9], rest: 22},
@@ -51,10 +50,10 @@ export function voicesAt(env) {
   if (night > .78) return {owl: env.indoors ? .5 : env.trees, frog: 6 * env.swamp || 0,
     cricket: (4 * env.meadow + env.swamp) * (1 - env.snow) || 0};
   if (env.indoors) return {blackbird: 2, robin: 1.5, greatTit: 1, dove: 1};
-  // the birds of a Swiss mixed wood, by how common they are: chaffinch first; coal tit and goldcrest in the spruce
+  // the birds of a Swiss mixed wood, by how common they are: chaffinch first; the coal tit in the spruce
   const f = env.trees, sp = env.spruce || 0, broad = 1 - sp * .6, snowy = 1 - (env.snow || 0);
   return {chaffinch: 3.2 * f * (1 - sp * .3), blackbird: 2.6 * f + .4, robin: 2.4 * f + .2, wren: 1.9 * f, blackcap: 2 * f * broad, greatTit: 2 * f + .3, blueTit: 1.4 * f * broad + .1,
-    thrush: 1.3 * f, nuthatch: 1.1 * f * broad, coalTit: 3 * sp * f, goldcrest: 2.4 * sp * f,
+    thrush: 1.3 * f, nuthatch: 1.1 * f * broad, coalTit: 4.4 * sp * f,
     dove: .9 * f, cuckoo: .3 * f, woodpecker: .45 * f * (1 - env.meadow), jay: .25 * f, frog: (5 + 3 * night) * env.swamp, cricket: (4 + 4 * night) * env.meadow * snowy, bee: 1.1 * env.meadow * snowy * (1 - (env.dusk || 0))};
 }
 export function createDirector({random = Math.random} = {}) {
