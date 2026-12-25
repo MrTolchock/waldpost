@@ -8,6 +8,7 @@ import {THREE} from '../../../scene/materials.js';
 import {rng} from '../noise.js';
 import {Buffer, trunkGeometry, rootGeometries, crownCards, instanced, weld} from '../tiles.js';
 import {canvasTex, patch} from '../textures.js';
+import {wellWorks} from './well.js';
 
 const TAU = Math.PI * 2;
 function tinted(g, [r, gr, b]) { const c = new Float32Array(g.attributes.position.count * 3); for (let k = 0; k < c.length; k += 3) { c[k] = r; c[k + 1] = gr; c[k + 2] = b; } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); return g; }
@@ -96,21 +97,22 @@ export function wonderSteps(site, look, world, group) {
   };
   Object.assign(kinds, {
     // the well: a wall of single stones in three courses with a rim of cap stones, moss and paving round it,
-    // a timber frame with braces, a shingled roof, a windlass with rope and crank, and a hooped bucket
+    // a timber frame with braces, a shingled roof and the beam; crank, rope and bucket move (well.js)
     *well() { const rot = g => g.rotateY(yaw), off = (dx, dz) => [x0 + Math.cos(yaw) * dx + Math.sin(yaw) * dz, z0 - Math.sin(yaw) * dx + Math.cos(yaw) * dz];
       const greys = [[.74, .72, .68], [.66, .65, .62], [.8, .76, .7], [.6, .6, .58]], timber = [1.02, .8, .6], dark = [.7, .52, .38];
       yield; for (let row = 0; row < 3; row++) for (let k = 0; k < 12; k++) { const a = (k + row * .5) / 12 * TAU, s2 = r(.9, 1.1); add('rock', lump(R, .15, 1, .12).scale(1.55 * s2, .78, 1.05).rotateY(-a + Math.PI / 2), greys[(k + row) % 4], x0 + Math.cos(a) * .84, y0 + .12 + row * .215, z0 + Math.sin(a) * .84); }
       yield; for (let k = 0; k < 12; k++) { const a = (k + .25) / 12 * TAU; add('rock', lump(R, .15, 1, .1).scale(1.7, .42, 1.35).rotateY(-a + Math.PI / 2), greys[(k * 3) % 4], x0 + Math.cos(a) * .85, y0 + .76, z0 + Math.sin(a) * .85); }
-      const inner = new THREE.CylinderGeometry(.74, .74, .8, 16, 1, true).scale(-1, 1, 1); inner.computeVertexNormals(); add('rock', inner, [.26, .26, .27], x0, y0 + .4, z0);
+      { // the shaft: a wall of flat stones, and the light is soon gone in it
+        const shaft = new THREE.CylinderGeometry(.65, .69, .78, 60, 13, true).scale(-1, 1, 1), p = shaft.attributes.position, tone = []; shaft.computeVertexNormals();
+        for (let i = 0; i < p.count; i++) { const h = p.getY(i) / .78 + .5, row = Math.min(4, Math.floor(h * 5)), a = Math.atan2(p.getZ(i), p.getX(i)) / TAU * 10 + row * .5 + 20, seam = Math.min(a % 1, 1 - a % 1) < .07 || Math.min(h * 5 % 1, 1 - h * 5 % 1) < .12, k = .5 * h ** 1.7 * (.78 + .3 * Math.sin(Math.floor(a) % 10 * 7.1 + row * 3.3)) * (seam ? .45 : 1); tone.push(k, k * .98, k * .94); }
+        shaft.setAttribute('color', new THREE.Float32BufferAttribute(tone, 3)); shaft.translate(x0, y0 + .39, z0); buf('rock').addGeometry(shaft); shaft.dispose(); }
       add('rock', new THREE.CylinderGeometry(.8, .84, .7, 16, 1, true), [.5, .5, .48], x0, y0 + .35, z0);
-      add('rock', new THREE.CircleGeometry(.74, 16).rotateX(-Math.PI / 2), [.1, .32, .48], x0, y0 + .5, z0); add('rock', new THREE.RingGeometry(.3, .36, 14).rotateX(-Math.PI / 2), [.4, .62, .74], x0 + .12, y0 + .505, z0 - .1);
+      add('rock', new THREE.CircleGeometry(.72, 24).rotateX(-Math.PI / 2), [.012, .02, .024], x0, y0 + .03, z0);
       yield; for (let k = 0; k < 6; k++) { const a = r(0, TAU); add('rock', lump(R, r(.09, .15), 1, .25).scale(1.3, .4, 1), [.3, .5, .17], x0 + Math.cos(a) * .9, y0 + r(.3, .82), z0 + Math.sin(a) * .9); }
       yield; for (let k = 0; k < 11; k++) { const a = k / 11 * TAU + r(-.1, .1), d = r(1.2, 1.5), x = x0 + Math.cos(a) * d, z = z0 + Math.sin(a) * d; add('rock', lump(R, r(.17, .25), 0, .15).scale(1, .16, .85).rotateY(r(0, 3)), greys[k % 4], x, ground(x, z) + .02, z); }
       yield; for (const sd of [-1, 1]) { const [x, z] = off(sd * .98, 0); add('wood', new THREE.CylinderGeometry(.065, .08, 2.0, 8), timber, x, y0 + 1, z);
         for (const fb of [-1, 1]) { const [bx, bz] = off(sd * .98, fb * .2); add('wood', rot(new THREE.CylinderGeometry(.035, .035, .62, 6).rotateX(fb * -.7)), dark, bx, y0 + 1.72, bz); } }
       add('wood', rot(new THREE.CylinderGeometry(.075, .075, 2.3, 10).rotateZ(Math.PI / 2)), dark, x0, y0 + 1.42, z0);                       // windlass
-      yield; for (let k = -2; k <= 2; k++) { const [x, z] = off(k * .05, 0); add('rock', rot(new THREE.TorusGeometry(.09, .022, 5, 12).rotateY(Math.PI / 2)), [1.05, .9, .62], x, y0 + 1.42, z); }
-      yield; { const [x, z] = off(1.2, 0), [x2, z2] = off(1.2, .16), [x3, z3] = off(1.3, .16); add('wood', rot(new THREE.CylinderGeometry(.022, .022, .34, 6).rotateX(Math.PI / 2)), [.5, .42, .36], x, y0 + 1.42, z + 0); add('wood', new THREE.CylinderGeometry(.03, .03, .2, 6).rotateZ(Math.PI / 2).rotateY(yaw), timber, (x2 + x3) / 2, y0 + 1.42, (z2 + z3) / 2); }
       // the roof: rows of single shingles in mixed reds over dark boards, a ridge cap with knobs, timber gables
       // with trim boards, and a little moss
       yield; { const TH = .7, cs = Math.cos(TH), sn = Math.sin(TH), ridge = 2.66, put = (name, g, colour, lx, ly, lz) => add(name, rot(g.translate(lx, ly, lz)), colour, x0, y0, z0);
@@ -124,10 +126,7 @@ export function wonderSteps(site, look, world, group) {
         for (const end of [-1, 1]) { const tri = new THREE.Shape(); tri.moveTo(-.86, 0); tri.lineTo(.86, 0); tri.lineTo(0, .86 * sn / cs); tri.closePath(); put('wood', new THREE.ExtrudeGeometry(tri, {depth: .04, bevelEnabled: false}).translate(0, 0, -.02).rotateY(Math.PI / 2), [1.1, .86, .64], end * 1.02, ridge - .78, 0);
           put('rock', new THREE.CylinderGeometry(.1, .1, .05, 12).rotateZ(Math.PI / 2), [.3, .22, .18], end * 1.03, ridge - .42, 0); put('wood', new THREE.BoxGeometry(.07, .07, 1.74), dark, end * 1.02, ridge - .8, 0); }
         for (let k = 0; k < 3; k++) put('rock', lump(R, r(.12, .2), 1, .25).scale(1.3, .3, 1).rotateX(TH), [.32, .52, .18], r(-.9, .9), ridge + .05 - r(.5, .9) * sn, r(.5, .9) * cs); }
-      // rope and bucket, hanging a little to one side
-      yield; { const [x, z] = off(.12, 0); add('rock', new THREE.CylinderGeometry(.014, .014, .42, 5), [1.05, .9, .62], x, y0 + 1.2, z);
-        add('wood', new THREE.CylinderGeometry(.17, .13, .26, 12), [1.15, .9, .64], x, y0 + .88, z); for (const h of [.8, .95]) add('rock', new THREE.TorusGeometry(h > .9 ? .163 : .143, .014, 5, 14).rotateX(Math.PI / 2), [.34, .32, .32], x, y0 + h, z);
-        add('rock', rot(new THREE.TorusGeometry(.15, .012, 5, 12, Math.PI)), [.34, .32, .32], x, y0 + 1.0, z); add('rock', new THREE.CircleGeometry(.15, 12).rotateX(-Math.PI / 2), [.12, .34, .5], x, y0 + .97, z); }
+      yield; { const works = wellWorks(yaw); works.position.set(x0, y0, z0); group.add(works); }
       // flowers at its foot
       yield; for (let k = 0; k < 9; k++) { const a = r(0, TAU), d = r(1.0, 1.15), x = x0 + Math.cos(a) * d, z = z0 + Math.sin(a) * d, y = ground(x, z); add('rock', new THREE.CylinderGeometry(.008, .008, .16, 4), [.3, .55, .18], x, y + .08, z); add('rock', new THREE.SphereGeometry(.035, 6, 5), [[1.3, 1.05, .25], [.5, .55, 1.3], [1.3, 1.25, 1.2]][k % 3], x, y + .17, z); } },
     lanterns() { const lights = [];

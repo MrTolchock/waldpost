@@ -256,12 +256,21 @@ const madeUp = {
   snow(ctx, out, noise, t, level = 1) { for (let k = 0; k < 3; k++) hiss(ctx, out, noise, {t: t + k * r(.05, .08), dur: .1, gain: .13 * level, type: 'lowpass', f: r(1500, 2300), f1: 800, attack: .014}); },
   tick(ctx, out, noise, t, level = 1) { for (let k = 0; k < 6; k++) { const f = r(1700, 3100); tone(ctx, out, {t: t + .25 + k * r(.07, .13), dur: .05, f, f1: f * 1.25, gain: .012 * level, attack: .003}); } },
   bubble(ctx, out, noise, t, level) { const f = r(480, 1500), dur = r(.035, .09); tone(ctx, out, {t, dur, f, f1: f * r(1.4, 2.1), gain: r(.008, .026) * level, attack: .006}); },
+  // at the well: the crank runs back and the bucket hits the water, one turn of the crank, lapping, water poured out
+  unwind(ctx, out, noise, t, level = 1) { for (let k = 0; k < 10; k++) madeUp.windlass(ctx, out, noise, t + 1.8 * Math.sqrt(k / 10), level * .5); },
+  windlass(ctx, out, noise, t, level = 1) { hiss(ctx, out, noise, {t, dur: .07, gain: .07 * level, f: r(700, 950), q: 2}); hiss(ctx, out, noise, {t: t + .2, dur: .05, gain: .05 * level, f: r(900, 1200), q: 2.5}); },
+  wellsplash(ctx, out, noise, t, level = 1) { madeUp.splash(ctx, out, noise, t, level); madeUp.splash(ctx, out, noise, t + .4, level * .35); },
+  lap(ctx, out, noise, t, level = 1) { for (let k = 0; k < 6; k++) hiss(ctx, out, noise, {t: t + k * .45, dur: .09, gain: .05 * level, f: r(1300, 1900), q: 1.4, attack: .02}); },
+  pour(ctx, out, noise, t, level = 1) { hiss(ctx, out, noise, {t, dur: 1.4, gain: .05 * level, f: 2100, f1: 1500, q: .7, attack: .15}); },
+  hush() { /* only recordings are long enough to be cut short */ },
   plop(ctx, out, noise, t, level) { const f = r(260, 420); tone(ctx, out, {t, dur: .09, f, f1: f * 2.2, gain: .05 * level, attack: .006}); hiss(ctx, out, noise, {t: t + .02, dur: .08, gain: .02 * level, type: 'lowpass', f: 1200, f1: 500}); },
 };
 /* What the game plays: the recording where there is one, otherwise the made-up sound. Some are put together here. */
 const composed = {
   // the drop, and the rock giving it back twice
   drip(ctx, out, t, level) { const pitch = r(.85, 1.12); let end = 0; for (let k = 0; k < 3; k++) end = recorded(ctx, 'drip', out, t + k * .23, {level: level * .38 ** k, low: pitch, high: pitch}); return end; },
+  // Fuchs walks off from the well: what was still sounding there ends
+  hush(ctx) { recordingsOf.get(ctx)?.hush(['unwind', 'wellsplash', 'lap', 'pour']); return true; },
   knock(ctx, out, t, level) { return recorded(ctx, 'knock', out, t, {level}) && recorded(ctx, 'knock', out, t + .24, {level: level * .8}); },
   hollow(ctx, out, t, level) { let end = 0; for (let k = Math.floor(r(1, 4)); k > 0; k--) { end = recorded(ctx, 'hollow', out, t, {level: level * r(.6, 1)}); t += r(.28, .5); } return end; },
   // timed to the den-letter animation in css/friends.css: it slides through, the flap claps shut, the letter lands

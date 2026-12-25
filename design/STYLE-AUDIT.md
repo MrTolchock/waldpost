@@ -382,3 +382,12 @@ Owner's picks from the proposal, part 20: anthill, tracks of the snow hare, touc
 - **Cave** («a bit too much»): the sunlit island with its tree and the stepping stones are gone, the daylight is a faint shaft, and the terraces are two low ledges of plain rock. Lake, reflections and olm stay.
 - **Camera beside a little secret**: on a wide screen (iPad held sideways) it aims lower, so that what Fuchs bends over no longer lies on the edge of the picture.
 - **Door to the crystal chamber** («door really not look like real entry»): instead of a dark crack an arch as high as Fuchs, with a passage, crystals round it, light from behind and a trodden way to it. The way out looks the same from inside.
+
+## At the well — 25 December 2026, Entwicklung 12.1.4
+
+The owner's wish («pulls up basket and drinks from it or something like that»), all four parts picked on a playable page.
+
+- **The well**: a dark, deep shaft of stone instead of bright blue water near the rim, an oak bucket with iron hoops, and a crank that really turns the rope.
+- **Fuchs draws water**: from a mossy boulder he lets the bucket down, winds it up, takes it in both paws, drinks facing the child, pours the rest on the forget-me-nots and hangs it back. With reduced motion he only stands there and drinks.
+- **Sounds**: real recordings (crank, splash in a well, lapping, water), credited under Tonaufnahmen und Lizenzen.
+- Drawing time beside the well on a test computer about 6 % more, with much scatter between runs; not measured on the iPad.
