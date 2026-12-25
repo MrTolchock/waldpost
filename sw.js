@@ -505,7 +505,7 @@ const HASHES = {
   './js/friends/world/secrets/woodpecker.js':'c7b6705c92af06cc',
   './js/friends/world/secrets/woodpecker-body.js':'f03471ece1f131e2',
   './js/friends/world/secrets/fossil.js':'2e18c76aee27b084',
-  './js/friends/world/secrets/stone-wall.js':'3f92ed37d8c23f67',
+  './js/friends/world/secrets/stone-wall.js':'c15d349ce93e5b41',
   './js/friends/world/secrets/stag-beetle.js':'f8d64b501b4b8231',
   './js/friends/world/secrets/ants.js':'0641ece1d28b84f5',
   './js/friends/world/secrets/hare.js':'40503565f6127bd2',

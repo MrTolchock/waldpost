@@ -438,3 +438,13 @@ The first of six corners of the forest that had no way and nothing to find. No R
 - **Nothing passes through anything**: `tools/secrets/contact.cjs` measures a whole movement. Hurdles clean, grip and paws up to 3 cm, the dormouse grazes the nest's rim by about 1 cm.
 - **Declined by the owner**: a lookout tower («too big and intrusive to landscape»). Nothing that dominates the landscape is to be added.
 - **Drawing cost** beside them on a test computer: 1 to 3 %, beside the dormouse 17 %. Not measured on the iPad.
+
+## The green woodpecker and the wood behind the owl — 25 December 2026, for 12.3
+
+The second of the six corners, shown to the owner on a page first. No Rätsel screen, picture or fingerprint changes.
+
+- **A green woodpecker** at the ant hill on the hilltop: one skin over a skeleton, tongue, hop and waving flight; it clings to the beech. Its laugh is a recording.
+- **A loop** from the owl's way through the wood: **a bank with six fossils** that Fuchs brushes free with his tail, **a dry-stone wall** to balance on with a wall lizard, **a stag beetle** on the oak, 1.6 times life size on a patch of bare wood so that it can be seen.
+- **The painted map** shows the loop, the wall, an ammonite, the oak with the beetle and the ant hill (`tools/map/retouch.py`, a drawn retouch, no generated picture).
+- **Nothing passes through anything**: `tools/secrets/contact.cjs`; paws on the wall up to 2 cm, his tail's fur on the slab about 4 cm.
+- **Drawing cost** beside them on a test computer: 5 to 15 %, in total like the old orchard. Not measured on the iPad.

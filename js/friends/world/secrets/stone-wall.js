@@ -75,7 +75,7 @@ export function stoneWall(c) {
     start(p, x, z) { run = {x, z, y: g(x, z), done: -1}; },
     /** Up at one end, along it with his arms out, a wild wobble on the loose stone, and down at the other. */
     update(t, dt, reduced) {
-      const yaw = Math.PI / 2, foot = stand, end = {x: b + 1.75, z: WALL.z}, up = leap(g(foot.x, foot.z), top, 4.3), down = leap(top, g(end.x, end.z), 1.9), look = x => ({x: 2 * x - foot.x + .2, z: WALL.z + 1.0, up: .1});
+      const yaw = Math.PI / 2, foot = stand, end = {x: b + 1.75, z: WALL.z}, up = leap(g(foot.x, foot.z), top + .025, 4.7), down = leap(top, g(end.x, end.z), 1.9), look = x => ({x: 2 * x - foot.x + .2, z: WALL.z + 1.0, up: .1});
       if (reduced) return t > 4 ? null : {state: {}, yaw: .2, at: {x: WALL.x - .8, y: top, z: WALL.z}, flat: true, look: look(WALL.x)};
       const reach = Math.hypot(foot.x - run.x, foot.z - run.z) / 2.8, UP = reach + .3 + up.air, WALK = UP + 5.8, DOWN = WALK + down.air;
       if (t < reach) { const u = t / reach; return {state: {moving: true, speed: 2.8}, yaw: Math.atan2(foot.x - run.x, foot.z - run.z), at: null, pos: {x: mix(run.x, foot.x, u), z: mix(run.z, foot.z, u)}, look: look(a)}; }
