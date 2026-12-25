@@ -1,13 +1,13 @@
-/* The spring on the snowy mountain (layout STREAMS `spring`): it comes out of a cleft in a stone, drops into a small
+/* The spring on the snowy mountain (layout STREAMS `spring`): it comes out of a low vault in a boulder, drops into a small
    basin and runs down as a thread of water that grows into the brook of the waterfall. The water itself is drawn with
-   the tiles (tiles.js, water.js) and its fold in the hill is part of the ground (terrain.js). Here: the stone round the
-   cleft, the wet gravel the water runs over, the pebbles it has washed free, and what flowers beside it below the snow. */
+   the tiles (tiles.js, water.js) and its fold in the hill is part of the ground (terrain.js). Here: the boulder with the
+   vault, the wet gravel the water runs over, the pebbles it has washed free, and what flowers beside it below the snow. */
 import {THREE} from '../../../scene/materials.js';
 import {TAU, fbm, lerp, rng, sstep} from '../noise.js';
 import {Buffer, templates} from '../tiles.js';
 import {reach} from '../textures.js';
 import {ATLAS} from './atlas.js';
-import {blockGeometry, rockPile} from './front-rock.js';
+import {crags} from './front-rock.js';
 import {stony} from './tiles.js';
 
 export function springSteps(look, world, group) {
@@ -15,18 +15,32 @@ export function springSteps(look, world, group) {
   /** A place beside the water: sample `k`, `off` metres from its middle (left of the current is positive). */
   const beside = (k, off) => { const p = s.samples[k], q = s.samples[Math.min(s.N, k + 1)], o = s.samples[Math.max(0, k - 1)], dx = q.x - o.x, dz = q.z - o.z, l = Math.hypot(dx, dz) || 1; return [p.x + dz / l * off, p.z - dx / l * off]; };
   /** Just over the drawn ground, also between two points of the bed. */
-  const over = (x, z) => { const e = .1, y = T.surface(x, z); return Math.max(y, (T.surface(x + e, z) + T.surface(x - e, z)) / 2, (T.surface(x, z + e) + T.surface(x, z - e)) / 2) + .025; };
+  const over = (x, z) => T.over(x, z) + .025;
   const onWay = (x, z) => { const pa = T.pathAt(x, z); return pa.d < pa.w / 2 + .1 || T.onCrossing(x, z); };
   return [function* () {
-    // the stone: two blocks beside the cleft, one across them, broken pieces at their feet
-    const pile = rockPile(T), y = s.level[0], turn = Math.atan2(s.samples[3].x - s.samples[0].x, s.samples[3].z - s.samples[0].z), c = Math.cos(turn), n = Math.sin(turn);
-    const put = (across, out, up, sx, sy, sz, ry, tilt, wet) => { const x = s.samples[0].x + across * c + out * n, z = s.samples[0].z - across * n + out * c; pile.add(blockGeometry(R, sx, sy, sz), x, up ? y + up : T.surface(x, z) - sy * .42, z, turn + ry, tilt, wet, -.05); };
-    put(-.68, -.25, 0, .8, 1.45, 1.2, .3, .08, .6); put(.7, -.3, 0, .85, 1.35, 1.25, -.35, -.1, .6); put(.03, -.55, .62, 1.85, .7, 1.3, .1, -.06, .4);
-    put(-1.35, -.2, 0, .85, .75, .95, .9, .14, .2); put(1.4, -.2, 0, .8, .85, .9, -.7, -.16, .2); put(-.52, .8, 0, .42, .4, .45, .5, .1, .9); put(.5, 1.05, 0, .34, .34, .36, 1.1, 0, .9);
-    group.add(pile.mesh(look, 'spring stone'));
-    // the dark of the cleft
-    const dark = new THREE.Mesh(new THREE.CircleGeometry(.6, 18).rotateY(turn).translate(s.samples[0].x - n * .1, y + .35, s.samples[0].z - c * .1), new THREE.MeshBasicMaterial({color: '#0b1216'})); dark.name = 'spring cleft'; group.add(dark);
-    yield;
+    // the stone: one boulder, half sunk in the snow, with a low vault washed out of its foot. The water slides over the
+    // vault's floor and off its lip. Rows (`j`) run up the front, over the back and down into the hill.
+    const y = s.level[0] - .06, turn = Math.atan2(s.samples[5].x - s.samples[0].x, s.samples[5].z - s.samples[0].z), c = Math.cos(turn), n = Math.sin(turn), at = (across, out) => [s.samples[0].x + across * c + out * n, s.samples[0].z - across * n + out * c];
+    const COLS = 72, ROWS = 46, LEFT = -2.1, RIGHT = 2.15, HIGH = 1.75, DEEP = 1.15, P = [], K = [], A = [], I = [], tone = new THREE.Color();
+    for (let i = 0; i <= COLS; i++) {
+      const u0 = Math.sin((i / COLS - .5) * Math.PI) * .5 + (i / COLS - .5), across = u0 < 0 ? -u0 * LEFT : u0 * RIGHT, w = Math.sqrt(Math.max(0, 1 - Math.abs(u0) ** 2.3)), brow = 1 + (fbm(across * .8 + 4, 2) - .5) * .75;
+      for (let j = 0; j <= ROWS; j++) {
+        const t = j / ROWS * 1.18 - .18, a = Math.max(0, t) * 2.35, below = Math.max(0, -t) / .18; let h = Math.sin(a) ** .85 * HIGH * brow * w, out = Math.cos(a) * DEEP * (.08 + .92 * w) - .12 * h;
+        if (a > Math.PI / 2) out *= 1.6;
+        // beds, cracks and lumps push the face in and out
+        const lump = fbm(across * .95 + 3, h * .95 + 8) - .5, small = fbm(across * 3.1, h * 3.1 + a) - .5, bed = (h + across * .16 + lump * .7) / .46, f = bed - Math.floor(bed), crack = Math.abs(2 * fbm(across * 1.2 + 8.3, h * .6 + a * .3 + 2) - 1);
+        out += (lump * .85 + small * .16 + (sstep(.25, .85, f) - f) * .17 - sstep(.13, .01, crack) * .16) * sstep(0, .35, w); h += (sstep(.2, .8, f) - f) * .12 * w;
+        // the vault: low and wide, its roof ragged, its floor level
+        const e = Math.hypot((across - .02) / (.52 + .16 * small), (h - .47) / (h > .47 ? .27 + .22 * lump : .21)), hole = a < 1.35 ? sstep(1.22, .82, e) : 0, near = a < 1.35 ? sstep(2.6, 1.1, e) : 0; out = lerp(out, .24, hole);
+        const [x, z] = at(across, out - .3), Y = y + h - below * 1.3; T.colour(x, z, tone, true); P.push(x, Y, z); K.push(tone.r, tone.g, tone.b, lerp((.82 + .25 * sstep(0, .8, h)) * (1 - .28 * sstep(.05, .16, f) * sstep(.42, .24, f)), .035, hole * sstep(.95, .5, out)));
+        A.push(1.4, .08 + .6 * near * (1 - hole), a > .8 ? .15 : -1.5, fbm(x * .4, Y * .4));
+        if (i < COLS && j < ROWS) { const v = i * (ROWS + 1) + j, o = v + ROWS + 1; I.push(v, o, o + 1, v, o + 1, v + 1); }
+      }
+      if (i % 10 === 9) yield;
+    }
+    const rock = new THREE.BufferGeometry(); rock.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); rock.setAttribute('color', new THREE.Float32BufferAttribute(K, 4)); rock.setAttribute('mt', new THREE.Float32BufferAttribute(A, 4)); rock.setIndex(I); rock.computeVertexNormals(); rock.computeBoundingSphere();
+    const stone = new THREE.Mesh(rock, crags(look)); stone.name = 'spring stone'; stone.castShadow = stone.receiveShadow = M.shadows; group.add(stone);
+  }, function* () {
     // the bed: wet gravel that thins out into the snow or the grass
     const P = [], C = [], I = [], W = 11, HALF = 5;
     for (let k = 0; k <= s.N; k++) {

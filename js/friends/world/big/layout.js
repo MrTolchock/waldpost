@@ -54,7 +54,7 @@ export const SWAMP = {x: -18, z: 80, rx: 31, rz: 25, level: -1.2};
 /* Running water, upstream first. `from`/`to` name the pool a stream leaves or enters; `drop` is
    the fall below the source pool (the beaver dam). */
 export const STREAMS = [
-  {id: 'spring', pts: [[88.7, -84.4], [88.8, -83], [88, -81.4], [88.3, -80], [87, -78.9], [86.8, -77.5], [85.1, -76.8], [84.6, -75.3], [82.9, -74.6], [82.3, -73], [80.4, -72.4], [79.9, -70.7], [78.2, -69.7], [77.6, -67.9], [75.7, -67], [74, -65], [68.6, -59.6]], grow: [.13, 1.02]},   // it comes out of a stone in the snow as a thread of water and grows down to the waterfall (spring.js)
+  {id: 'spring', pts: [[88.7, -84.5], [88.6, -82.3], [88, -80.1], [86.6, -78.1], [84.6, -76.7], [82.9, -74.8], [81.7, -72.4], [80, -70.2], [77.8, -68.7], [75.8, -66.9], [74, -65], [68.6, -59.6]], grow: [.13, 1.02]},   // it comes out of a stone in the snow as a thread of water and grows down to the waterfall (spring.js)
   {id: 'upper', from: 'plunge', to: 'pond', pts: [[58.2, -46.6], [53.5, -41], [48, -35.5], [44, -29], [41.5, -24.5], [39.5, -21.5]], width: [1.25, .3, .15], meander: .6},
   {id: 'brook', from: 'pond', drop: 1.0, to: 'swamp', pts: [[26.6, -8.6], [21.5, -10.2], [16.8, -9.2], [13.8, -6.4], [13, -3], [13.4, 4], [14.6, 12], [15, 22], [13, 32], [9, 42], [4, 52], [-2, 61], [-8, 68.5], [-12, 73]], width: [1.15, .38, .2], meander: .9, pin: [13, -3]},
 ];

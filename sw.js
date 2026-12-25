@@ -3,7 +3,7 @@ const SCOPE=self.registration.scope;
 // The development copy lives inside the children's site (…/dev/). Each copy keeps its own cache, and the children's
 // worker leaves everything under dev/ alone: it neither answers those requests nor removes their cached files.
 const NESTED=new URL('dev/',SCOPE).href,DEV=/\/dev\/$/.test(new URL(SCOPE).pathname);
-const CACHE = 'farbtupf-v12.1-d12.1.10-waldpost'+(DEV?'-dev':'');
+const CACHE = 'farbtupf-v12.1-d12.1.11-waldpost'+(DEV?'-dev':'');
 const own=url=>url.startsWith(SCOPE)&&(DEV||!url.startsWith(NESTED));
 const INDEX=new URL('index.html',SCOPE).href;
 const ACTIVE_MARKER=new URL('.farbtupf-active-cache',SCOPE).href;
@@ -505,17 +505,17 @@ const HASHES = {
   './js/friends/world/big/wonders.js':'5167917064334e7a',
   './js/friends/world/tiles.js':'2a37fafe49336068',
   './js/friends/world/landmarks.js':'269700a1992ab8fa',
-  './js/friends/world/big/layout.js':'0ab77908d677a219',
-  './js/friends/world/big/terrain.js':'eeb10180de8e1837',
+  './js/friends/world/big/layout.js':'8233c38ad52165fa',
+  './js/friends/world/big/terrain.js':'ae9c17e3f3b4c11f',
   './js/friends/world/big/index.js':'1db42962115da0ff',
   './js/friends/world/big/nav.js':'84d35efb35ca8888',
-  './js/friends/world/big/tiles.js':'b734c97750caadee',
+  './js/friends/world/big/tiles.js':'e5e8f1df308ea153',
   './js/friends/world/big/water.js':'c67f2a5ad8405059',
   './js/friends/world/big/mirror.js':'27be026bceb30e9b',
   './js/friends/world/big/mountain.js':'ce5434468c0efd32',
   './js/friends/world/big/mountain-life.js':'dab8e3146e765d92',
   './js/friends/world/big/front-rock.js':'28b9cd9b8756492f',
-  './js/friends/world/big/spring.js':'b7b26b1fb4b3278d',
+  './js/friends/world/big/spring.js':'7bd2183ad6778e2b',
   './js/friends/world/waves.js':'850d8d243c1f837b',
   './js/friends/world/big/atlas.js':'f9df426e906fc017',
   './js/friends/world/big/decals.js':'e1c79728042f89c8',
@@ -592,7 +592,7 @@ const HASHES = {
   './assets/waldatelier/discovery.webp':'41b72e4e03b70976',
   './assets/waldatelier/people.webp':'f718a68c558c538d',
   './assets/waldatelier/alphabet.webp':'0d6613bbf5c54cbc',
-  './js/core/util.js':'0c1b93812cd90c03',
+  './js/core/util.js':'d075bed53d103ff1',
   './js/core/store.js':'3b34e0a8b53de9e6',
   './js/core/sound.js':'9285b43ed456a155',
   './js/learn/glyphs.js':'ab725f1136abe9b5',

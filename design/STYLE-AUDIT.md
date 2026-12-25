@@ -410,3 +410,7 @@ The little room behind the toadstool house's window is a working lantern factory
 - **A machine that could run.** Water wheel, gears, belts, cams, hammers, bucket lift, ladle and ore cart move as real ones would, and nothing passes through anything else. `node tools/factory/check.mjs 210` measures it; run it after every change.
 - **Recorded sounds**, placed where they happen.
 - Fuchs still only looks in from outside. Not measured on the iPad.
+
+## The spring on the snowy mountain · 12.1.11
+
+The brook on the mountain no longer begins as a broad, straight ditch in the snow. It slides out of a low, dark vault in a mossy boulder, runs down as a thread of water in long, calm bends and is about a metre wide at the waterfall. The boulder uses the cliffs' own material; wet gravel, pebbles and marsh marigolds replace the cattails up there. The waterfall, the bridging stone and the way to the Steinbock are unchanged. No Rätsel picture is affected.

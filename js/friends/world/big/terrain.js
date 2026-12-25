@@ -241,7 +241,7 @@ export function createTerrain() {
     const N = Math.max(40, Math.round(len / .2)), samples = curve.getSpacedPoints(N), [w0, w1, w2] = def.width || [0, 0, 0], grow = def.grow;
     const stream = {id: def.id, def, samples, N, len, nearest: sampleIndex(samples, 3), level: new Float32Array(N + 1),
       // a spring grows from a thread to a brook, with a small basin under its first drop
-      width: grow ? i => { const u = i / N, m = i * .2; return lerp(grow[0], grow[1], u) * (1 + .16 * Math.sin(m * 1.1) + .1 * Math.sin(m * 2.3 + 1)) + .3 * Math.exp(-(((m - 1.5) / .4) ** 2)); } : i => w0 + w1 * Math.sin(i * .2 * .33) + w2 * Math.sin(i * .2 * .81 + 1.3),
+      width: grow ? i => { const u = i / N, m = i * .2; return lerp(grow[0], grow[1], u) * (1 + .16 * Math.sin(m * 1.1) + .1 * Math.sin(m * 2.3 + 1)) + .3 * Math.exp(-(((m - 1.75) / .45) ** 2)); } : i => w0 + w1 * Math.sin(i * .2 * .33) + w2 * Math.sin(i * .2 * .81 + 1.3),
       // how young the water still is: 1 a thread that Fuchs steps over, 0 a brook with banks
       young: grow ? i => sstep(.62, .22, i / N) : () => 0};
     // the water runs downhill along the uncarved ground, starting at its source pool
@@ -250,8 +250,9 @@ export function createTerrain() {
     const floor = def.to === 'swamp' ? S.level : def.to ? poolOf(def.to).level : -Infinity;
     for (let i = 0; i <= N; i++) stream.level[i] = Math.max(stream.level[i], floor);
     for (let pass = 0; pass < 3; pass++) for (let i = N - 1; i > 0; i--) stream.level[i] = Math.min(stream.level[i - 1], (stream.level[i - 1] + stream.level[i] * 2 + stream.level[i + 1]) / 4);
-    if (grow) { // young water runs down in small steps: a quiet stretch, then a little drop. `lift`: how far above its bed it still is where it falls out of the stone
-      stream.lift = i => .4 * sstep(1, .4, i * .2);
+    if (grow) { // young water runs down in small steps: a quiet stretch, then a little drop. `lift`: how far above its bed it still is
+      // where it slides out of the stone and falls into its basin
+      const spout = 1, high = .25, fallTo = 1.4; stream.lift = i => { const m = i * .2, top = stream.level[0] + high - stream.level[Math.min(i, N)]; return m <= spout ? top : m >= fallTo ? 0 : top * (1 - ((m - spout) / (fallTo - spout)) ** 2); };
       const even = stream.level.slice(), at = m => { const q = clamp(m / .2, 0, N), k = Math.min(N - 1, Math.floor(q)); return lerp(even[k], even[k + 1], q - k); };
       for (let i = 0; i <= N; i++) { const m = i * .2, y = stream.young(i), f = m / 1.9 - Math.floor(m / 1.9); stream.level[i] = at(m + (sstep(.35, .95, f) - f + .1) * 1.9 * y * .8); }
       for (let i = 1; i <= N; i++) stream.level[i] = Math.min(stream.level[i], stream.level[i - 1]);
@@ -261,7 +262,7 @@ export function createTerrain() {
     // into the brook with no edge; other loose ends fade over the first or last metres.
     const fromPool = def.from && !def.drop ? poolOf(def.from) : null, toPool = def.to && def.to !== 'swamp' ? poolOf(def.to) : null;
     stream.fade = Float32Array.from({length: N + 1}, (_, i) => Math.min(1,
-      fromPool ? sstep(.8, .97, poolE(fromPool, samples[i].x, samples[i].z)) : grow ? 1 : i / 9,
+      fromPool ? sstep(.8, .97, poolE(fromPool, samples[i].x, samples[i].z)) : grow ? sstep(.5, 4, i) : i / 9,
       toPool ? sstep(.8, .97, poolE(toPool, samples[i].x, samples[i].z)) : def.id === 'spring' ? 1 : (N - i) / 14));
     return stream;
   });
@@ -346,6 +347,8 @@ export function createTerrain() {
   /** Depth of still water here (pond, plunge pool, swamp); negative on dry land. */
   const stillDepth = (x, z) => { const s = site(x, z); return s.still === s.still ? s.still - s.h : -1; };
   const stillLevel = (x, z) => site(x, z).still;
+  /** What lies on the ground as drawn, a flat ribbon say, must be at least this high not to dip under a crease between two points. */
+  const over = (x, z, e = .25) => Math.max(surface(x, z), (surface(x + e, z) + surface(x - e, z)) / 2, (surface(x, z + e) + surface(x, z - e)) / 2);
   /** How steep the ground is (rise over run). */
   function slope(x, z) { const e = .45, hx = ground(x + e, z) - ground(x - e, z), hz = ground(x, z + e) - ground(x, z - e); return Math.hypot(hx, hz) / (2 * e); }
 
@@ -431,6 +434,6 @@ export function createTerrain() {
   /** Water too deep to walk in (streams and pools; the spring's thread of water is stepped over), unless a crossing carries Fuchs over it. */
   function wet(x, z) { const s = site(x, z); return (s.sd - s.sw / 2 < .42 && s.young < .55) || (s.still === s.still && s.still - s.h > .07); }
 
-  return {extent: E, edge, rock, peak, snow, crag, bluff, under, covered, cave, rawHill, onRamp, sett, biome, raw, site, ground, surface, slope, colour, cliff, stillDepth, stillLevel, streamAt, pathAt, streams, pools, poolE, swamp: S, swampMask, trails, plaza,
+  return {extent: E, edge, rock, peak, snow, crag, bluff, under, covered, cave, rawHill, onRamp, sett, biome, raw, site, ground, surface, over, slope, colour, cliff, stillDepth, stillLevel, streamAt, pathAt, streams, pools, poolE, swamp: S, swampMask, trails, plaza,
     crossings, onCrossing, deck, groundY, wet, falls, dam, TAU};
 }
