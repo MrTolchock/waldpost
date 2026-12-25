@@ -3,7 +3,7 @@ const SCOPE=self.registration.scope;
 // The development copy lives inside the children's site (…/dev/). Each copy keeps its own cache, and the children's
 // worker leaves everything under dev/ alone: it neither answers those requests nor removes their cached files.
 const NESTED=new URL('dev/',SCOPE).href,DEV=/\/dev\/$/.test(new URL(SCOPE).pathname);
-const CACHE = 'farbtupf-v12.1-d12.1.13-waldpost'+(DEV?'-dev':'');
+const CACHE = 'farbtupf-v12.1-d12.1.14-waldpost'+(DEV?'-dev':'');
 const own=url=>url.startsWith(SCOPE)&&(DEV||!url.startsWith(NESTED));
 const INDEX=new URL('index.html',SCOPE).href;
 const ACTIVE_MARKER=new URL('.farbtupf-active-cache',SCOPE).href;
@@ -509,14 +509,14 @@ const HASHES = {
   './js/friends/world/finds.js':'6130368adbacbf6d',
   './js/friends/world/near-grass.js':'016e98f1454b72c8',
   './js/friends/world/water-life.js':'acd953b22631d01d',
-  './js/friends/world/visits.js':'3e85e1fa270c99d9',
+  './js/friends/world/visits.js':'a830cb99849d1986',
   './js/friends/world/spray.js':'91bd7eb7504843b5',
   './js/friends/world/big/burrow.js':'62f80a473556a834',
   './js/friends/world/big/sett-room.js':'36f3e8e1b92a4795',
   './js/friends/world/big/lodge-room.js':'74baf6551ed21ba8',
   './js/friends/world/big/high-seat.js':'f5e671f239e48f75',
   './js/friends/world/big/dwarfs.js':'196cbe942826716f',
-  './js/friends/world/big/dwarf-factory.js':'85574d9440a29122',
+  './js/friends/world/big/dwarf-factory.js':'71aefedcb2df99a3',
   './js/friends/world/big/factory/plan.js':'11a822617f1ff4a6',
   './js/friends/world/big/factory/works.js':'2ac068b1deb02826',
   './js/friends/world/big/factory/workers.js':'9764f7063ac37877',
@@ -624,7 +624,7 @@ const HASHES = {
   './assets/waldatelier/discovery.webp':'41b72e4e03b70976',
   './assets/waldatelier/people.webp':'f718a68c558c538d',
   './assets/waldatelier/alphabet.webp':'0d6613bbf5c54cbc',
-  './js/core/util.js':'af7caeee06ee4590',
+  './js/core/util.js':'f08e727fac47d7ac',
   './js/core/store.js':'3b34e0a8b53de9e6',
   './js/core/sound.js':'9285b43ed456a155',
   './js/learn/glyphs.js':'ab725f1136abe9b5',
