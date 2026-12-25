@@ -16,7 +16,7 @@ export function createHaze(root) {
   const forward = new THREE.Vector3(), box = new THREE.Box3(), list = []; let listedAt = -9, hidden = 0;
   function collect() {
     list.length = 0; root.updateMatrixWorld();
-    root.traverse(o => { if (!o.isMesh || !o.frustumCulled || o.isSkinnedMesh || GROUND.has(o.name) || Array.isArray(o.material) || !(o.material.fog ?? true) || CLEAR.has(o.material.name)) return;
+    root.traverse(o => { if (!o.isMesh || !o.frustumCulled || o.userData.loose || o.isSkinnedMesh || GROUND.has(o.name) || Array.isArray(o.material) || !(o.material.fog ?? true) || CLEAR.has(o.material.name)) return;
       let s = o.userData.hazeAt; if (!s) { const g = o.isInstancedMesh ? o : o.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); s = o.userData.hazeAt = g.boundingSphere.clone().applyMatrix4(o.matrixWorld); if (!g.boundingBox) g.computeBoundingBox(); s.top = box.copy(g.boundingBox).applyMatrix4(o.matrixWorld).max.y; } list.push(o); });
   }
   return {

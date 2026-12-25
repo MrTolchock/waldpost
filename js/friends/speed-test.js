@@ -9,7 +9,6 @@ import {forestPlaces as P} from './forest3d.js';
 import {christmasTime} from './world/big/season.js';
 import {fpsLevel} from './perf.js';
 import {measureParts, partsText} from './speed-parts.js';
-import {waterWays} from './speed-water.js';
 const {h} = window.FK;
 
 /* Each stop: name, spot [x, z] or room (a place Fuchs goes into), walk (where he strolls to), rain, hour (0 morning … 1 evening). */
@@ -47,9 +46,6 @@ const APART = ['Teich', 'Reh', 'Zuhause im Regen', 'Dachs im Regen', 'Fels und H
 const NAMES = {msaa: 'vom Browser geglättet', after: 'nachgeglättet', none: 'ungeglättet'};
 export const waysOf = mode => (mode === 'msaa' ? ['msaa'] : ['after', 'none']).flatMap(m => [1.5, 1.25, 1].map(scale => [NAMES[m], m, scale]));
 const COMPARED = ['Teich', 'Zuhause im Regen', christmasTime() ? 'Tannenbaum am Abend' : 'Zuhause am Abend', 'Reh', 'Fels und Höhleneingang', 'Picknicktisch', 'Sumpf', 'Höhle hinter dem Wasserfall'];
-/* «Wasser-Messung», about 7 minutes: at the slowest places, all by the water, the same comparison with things left out of the
-   mirror or drawn differently (speed-water.js), and two of the places taken apart. */
-const WET = ['Teich', 'Biber', 'Picknicktisch', 'Eisvogel'], WET_APART = ['Biber', 'Eisvogel'];
 const SETTLE = 1.5, STAND = 3, WALK = 4, ROOM = 4;
 
 /** Pictures per second, the longest picture (ms) and the game's own work per picture (ms) from a stop's frames. */
@@ -80,8 +76,8 @@ export function report(list, about) {
     measurements, there and back. */
 export function compareText(rows, ways, about) {
   const both = (r, k) => [r.fps[k], r.fps[2 * ways.length - 1 - k]];
-  const line = ([name, , scale], k) => { const s = rows.map(r => { const [a, b] = both(r, k); return Math.round((a + b) / 2); }).sort((a, b) => a - b); return `${name}${scale ? `, Schärfe ${scale}` : ''}: meist ${s[Math.floor(s.length / 2)]}, am wenigsten ${s[0]} fps  (${rows.map(r => `${r.name} ${both(r, k).join('/')}`).join(', ')})`; };
-  return [`Waldpost ${about.title || 'Bildvergleich'}, Entwicklung ${about.version}`, about.device, `Fenster ${about.window}`, ...ways.map(line)].join('\n');
+  const line = ([name, , scale], k) => { const s = rows.map(r => { const [a, b] = both(r, k); return Math.round((a + b) / 2); }).sort((a, b) => a - b); return `${name}, Schärfe ${scale}: meist ${s[Math.floor(s.length / 2)]}, am wenigsten ${s[0]} fps  (${rows.map(r => `${r.name} ${both(r, k).join('/')}`).join(', ')})`; };
+  return [`Waldpost Bildvergleich, Entwicklung ${about.version}`, about.device, `Fenster ${about.window}`, ...ways.map(line)].join('\n');
 }
 
 /** `go` leads out of the den, `restore` gives weather and hour back to the panel. Returns {start, running}. */
@@ -111,31 +107,30 @@ export function createSpeedTest({root, go, restore}) {
     else { await run(STAND, got); if (!stopped) f.walkTo(...stop.walk); await run(stop.walkFor || WALK, got); f.stop(); }
     return {name: stop.name, ...summary(got.frames, got.work)};
   }
-  /** `apart`: «Genaue Messung»; `compare`: 'edges' for «Bildvergleich», 'water' for «Wasser-Messung»; neither: «Tempo-Test». */
-  async function start(apart = false, compare = null) {
+  async function start(apart = false, compare = false) {
     if (cover) return;
     go(); if (window.FK.friendsView?.().area !== 'forest') { window.FK.ui.toast('Der Tempo-Test geht nur im Wald.'); return; }
-    const from = forest().position, list = [], rows = [], picture = perf().picture, mode = picture?.mode, wet = compare === 'water', title = wet ? 'Wasser-Messung' : 'Bildvergleich', ways = wet ? waterWays(forest()) : waysOf(mode), label = h('p', {role: 'status'}); stopped = false;
+    const from = forest().position, list = [], rows = [], picture = perf().picture, mode = picture?.mode, ways = waysOf(mode), label = h('p', {role: 'status'}); stopped = false;
     // The cover takes all taps, so nothing else opens while the game walks by itself.
     cover = h('div', {class: 'ff-speed'}, h('div', {class: 'ff-speed-bar'}, label, button('Abbrechen', stop))); root.append(cover); root.classList.add('ff-speed-on');
     document.addEventListener('visibilitychange', hidden);
     try { wake = navigator.wakeLock?.request('screen').catch(() => null); } catch { wake = null; }   // or the phone darkens its screen half way
-    const full = perf().stats.full, texts = [], rounds = apart ? [[full, list], [Math.min(1, full), []]] : [[full, list]], taken = apart ? STOPS.filter(s => APART.includes(s.name)).sort((a, b) => APART.indexOf(a.name) - APART.indexOf(b.name)) : wet ? STOPS.filter(s => WET_APART.includes(s.name)) : [];
-    const steps = (wet ? 0 : rounds.length * STOPS.length) + taken.length; let step = 0; const say = s => { label.textContent = `${wet ? 'Wasser-Messung, Teil 2:' : apart ? 'Genaue Messung' : 'Tempo-Test'} ${++step}/${steps}: ${s.name}`; };
+    const full = perf().stats.full, texts = [], rounds = apart ? [[full, list], [Math.min(1, full), []]] : [[full, list]], taken = apart ? STOPS.filter(s => APART.includes(s.name)).sort((a, b) => APART.indexOf(a.name) - APART.indexOf(b.name)) : [];
+    const steps = rounds.length * STOPS.length + taken.length; let step = 0; const say = s => { label.textContent = `${apart ? 'Genaue Messung' : 'Tempo-Test'} ${++step}/${steps}: ${s.name}`; };
     try {
-      if (compare) { const places = STOPS.filter(s => (wet ? WET : COMPARED).includes(s.name)); let n = 0;
-        for (const s of places) { if (stopped) break; label.textContent = `${title} ${++n}/${places.length}: ${s.name}`; sharp = undefined; await arrive(s); await run(s.calm || 3); const fps = [];
-          for (const [, way, scale] of [...ways, ...[...ways].reverse()]) { if (stopped) break; if (wet) way.on(); else { picture.mode = way; sharp = scale; } await run(.7); const got = {frames: [], work: []}; await run(2.5, got); fps.push(summary(got.frames, got.work).fps); if (wet) way.off(); }
+      if (compare) { const places = STOPS.filter(s => COMPARED.includes(s.name)); let n = 0;
+        for (const s of places) { if (stopped) break; label.textContent = `Bildvergleich ${++n}/${places.length}: ${s.name}`; sharp = undefined; await arrive(s); await run(s.calm || 3); const fps = [];
+          for (const [, way, scale] of [...ways, ...[...ways].reverse()]) { if (stopped) break; picture.mode = way; sharp = scale; await run(.7); const got = {frames: [], work: []}; await run(2.5, got); fps.push(summary(got.frames, got.work).fps); }
           if (!stopped) rows.push({name: s.name, fps}); } }
       else for (const [scale, got] of rounds) { sharp = scale; for (const s of STOPS) { if (stopped) break; say(s); const r = await visit(s); if (!stopped) got.push(r); } }
       sharp = undefined;
       for (const s of taken) { if (stopped) break; say(s); await arrive(s); if (stopped) break; const f = forest(); texts.push(partsText(s.name, await measureParts({renderer: perf().renderer, scene: f.scene, camera: f.camera, mirror: f.mirror, rest: () => new Promise(requestAnimationFrame), stopped: () => stopped}))); }
     }
     finally {
-      sharp = undefined; if (wet) for (const [, way] of ways) way.off(); if (picture) picture.mode = mode; perf().watch(null); document.removeEventListener('visibilitychange', hidden); wake?.then(w => w?.release()).catch(() => {}); wake = null;
+      sharp = undefined; if (picture) picture.mode = mode; perf().watch(null); document.removeEventListener('visibilitychange', hidden); wake?.then(w => w?.release()).catch(() => {}); wake = null;
       forest().teleport(from.x, from.z); restore(); cover.remove(); cover = null; root.classList.remove('ff-speed-on');
-      const about = {version: window.FK.DEV_VERSION, device: device(), window: `${innerWidth} × ${innerHeight}`, scale: full, title};
-      if (rows.length) showText(title, [compareText(rows, ways, about), ...texts].join('\n'));
+      const about = {version: window.FK.DEV_VERSION, device: device(), window: `${innerWidth} × ${innerHeight}`, scale: full};
+      if (rows.length) showText('Bildvergleich', compareText(rows, ways, about));
       else if (!list.length) window.FK.ui.toast('Der Tempo-Test wurde abgebrochen.');
       else if (apart) showText('Genaue Messung', [report(list, about), ...(rounds[1][1].length ? [`== Schärfe ${rounds[1][0]}`, ...lines(rounds[1][1])] : []), ...texts].join('\n'));
       else show(list, about);

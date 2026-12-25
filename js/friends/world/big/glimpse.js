@@ -26,7 +26,9 @@ export function* glimpse(group, world, {rock, sky}) {
     if (!back.length || o.material.transparent) { if (!first.length && !front.length) list.push([o, 0]); continue; }   // (what is clear keeps its order)
     was.array.set(first); was.array.set(front, first.length); was.array.set(back, first.length + front.length); was.needsUpdate = true; list.push([o, first.length + front.length, first.length]); yield;
   }
-  let drawn = 2;
-  /** `much`: 2 everything; 1 what the mouth shows; 0 from far away, only its first metres: the rest is a few dark pixels there. */
-  return much => { if (much === drawn) return; drawn = much; for (const [o, some, few] of list) { if (some) { o.geometry.setDrawRange(0, much === 2 ? Infinity : much ? some : few); if (!few) o.visible = much > 0; } else o.visible = much === 2; } };
+  const inside = group.children.filter(o => o.geometry && !OUTSIDE.has(o.name)); let drawn = 2;
+  /** `much`: 2 everything; 1 what the mouth shows; 0 from far away, only its first metres: the rest is a few dark pixels there;
+      -1 from so far that the mouth itself is only a few pixels in the haze: nothing of the inside. */
+  return much => { if (much === drawn) return; drawn = much; for (const o of inside) o.visible = much >= 0;
+    for (const [o, some, few] of list) { if (some) { o.geometry.setDrawRange(0, much === 2 ? Infinity : much > 0 ? some : few); if (!few) o.visible = much > 0; } else o.visible = much === 2; } };
 }

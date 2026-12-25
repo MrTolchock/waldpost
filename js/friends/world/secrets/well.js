@@ -81,7 +81,7 @@ export function drawWell(c) {
     },
     /** The empty bucket sways itself still on its rope. */
     swings(dt, m) { sway += dt; swing = Math.max(0, swing - dt * .22); m.hang(REST, .3 * swing * swing * Math.sin(sway * 4.2), 0); },
-    stop() { if (run?.m && !run.free) { run.m.crank.rotation.x = 0; swing = .7; sway = 0; } run = null; },
+    stop() { if (run?.m && !run.free) { c.cue('hush'); run.m.crank.rotation.x = 0; swing = .7; sway = 0; } run = null; },
     idle(dt, time, pos, {reduced}) {
       if (!run && swing) { const m = works(); if (m) this.swings(reduced ? 9 : dt, m); }
       wet = Math.max(0, wet - dt * .35); beds.forEach((f, k) => { f.rotation.x = reduced ? 0 : .03 * Math.sin(time * 1.3 + k) + .13 * wet * Math.sin(time * 9 + k * 2); f.rotation.z = reduced ? 0 : .03 * Math.sin(time * 1.1 + k * 2) + .1 * wet * Math.sin(time * 7.3 + k); });

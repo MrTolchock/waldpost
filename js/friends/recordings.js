@@ -44,10 +44,16 @@ export const TAKES = {
   'step-den': [0.12, [[62.749, 0.198], [63.097, 0.181], [63.428, 0.176], [63.754, 0.189], [64.093, 0.182], [64.425, 0.211]]],
   breath: [0.05, [[64.786, 0.705], [65.641, 0.677], [66.468, 0.742]]],
   dove: [0.59, [[67.36, 11.145]]],
+  // Fuchs at the well: the bucket runs down, hits the water, is wound up turn by turn; he drinks and pours the rest out
+  unwind: [0.1, [[79.294, 1.9]]],
+  wellsplash: [0.16, [[81.394, 2.6]]],
+  windlass: [0.09, [[84.194, 0.42], [84.814, 0.42], [85.434, 0.4], [86.034, 0.4]]],
+  lap: [0.09, [[86.634, 2.95]]],
+  pour: [0.045, [[89.784, 1.7]]],
 };
 
 export function createRecordings(ctx, read) {
-  let buffer = null; const last = {};
+  let buffer = null; const last = {}, playing = new Map();
   const ready = read(ctx, 'forest-sounds').then(b => { buffer = b; }).catch(() => { /* the made-up sounds stand in */ });
   /** Plays one take of `name` at time t and returns when it ends, or 0 when there is no recording to play. */
   function play(name, out, t, {level = 1, low = .96, high = 1.04} = {}) {
@@ -55,8 +61,10 @@ export function createRecordings(ctx, read) {
     const [volume, takes] = entry; let k = Math.floor(Math.random() * takes.length); if (takes.length > 1 && k === last[name]) k = (k + 1) % takes.length; last[name] = k;
     const [start, length] = takes[k], source = ctx.createBufferSource(), gain = ctx.createGain(), rate = low + (high - low) * Math.random();
     source.buffer = buffer; source.playbackRate.value = rate; gain.gain.value = volume * level; source.connect(gain); gain.connect(out);
-    source.onended = () => { source.disconnect(); gain.disconnect(); };
+    playing.set(gain, name); source.onended = () => { playing.delete(gain); source.disconnect(); gain.disconnect(); };
     source.start(t, start, length + .06); return t + length / rate;     // the pause between two takes is longer than this
   }
-  return {play, ready, get loaded() { return !!buffer; }};
+  /** Fades out what is still playing of `names`: Fuchs walked off in the middle of it. */
+  function hush(names) { for (const [gain, name] of playing) if (names.includes(name)) gain.gain.setTargetAtTime(0, ctx.currentTime, .08); }
+  return {play, hush, ready, get loaded() { return !!buffer; }};
 }
