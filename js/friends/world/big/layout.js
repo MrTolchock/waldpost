@@ -22,6 +22,7 @@ export const PEAK = {x: 80, z: -95, top: 10.5, r: 27};
 export const CRAGS = [
   [61, -109, 19, 15, .5, 25, 1.55], [70, -112, 12, 8, .15, 13, 1.3], [104, -110, 17, 13, -.4, 19, 1.5], [95, -113, 11, 7, 0, 9, 1.2],
   [66.5, -97, 7.5, 3.4, 1.15, 6.2, 1.1], [61.5, -91.5, 4.2, 2.6, .9, 4.4, 1], [95, -99.5, 6.5, 3.2, -1, 5.6, 1.1], [101, -95.5, 4.6, 2.6, -.8, 4, 1],
+  [88.9, -86.3, 3.1, 2.1, .25, 3.1, .9],   // the stone the spring comes out of (spring.js)
 ];
 
 /* A cave in the Rock's south flank, east of the waterfall. The ground is cut flat along `spine`, given as [across,
@@ -53,7 +54,7 @@ export const SWAMP = {x: -18, z: 80, rx: 31, rz: 25, level: -1.2};
 /* Running water, upstream first. `from`/`to` name the pool a stream leaves or enters; `drop` is
    the fall below the source pool (the beaver dam). */
 export const STREAMS = [
-  {id: 'spring', pts: [[97, -89], [90, -82], [82, -73], [74, -65], [68.6, -59.6]], width: [.85, .2, .1], meander: .5},
+  {id: 'spring', pts: [[88.7, -84.5], [88.6, -82.3], [88, -80.1], [86.6, -78.1], [84.6, -76.7], [82.9, -74.8], [81.7, -72.4], [80, -70.2], [77.8, -68.7], [75.8, -66.9], [74, -65], [68.6, -59.6]], grow: [.13, 1.02]},   // it comes out of a stone in the snow as a thread of water and grows down to the waterfall (spring.js)
   {id: 'upper', from: 'plunge', to: 'pond', pts: [[58.2, -46.6], [53.5, -41], [48, -35.5], [44, -29], [41.5, -24.5], [39.5, -21.5]], width: [1.25, .3, .15], meander: .6},
   {id: 'brook', from: 'pond', drop: 1.0, to: 'swamp', pts: [[26.6, -8.6], [21.5, -10.2], [16.8, -9.2], [13.8, -6.4], [13, -3], [13.4, 4], [14.6, 12], [15, 22], [13, 32], [9, 42], [4, 52], [-2, 61], [-8, 68.5], [-12, 73]], width: [1.15, .38, .2], meander: .9, pin: [13, -3]},
 ];
