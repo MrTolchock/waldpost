@@ -119,3 +119,22 @@ test('recordings: every take is on its own, and every sound in the file belongs 
     assert.ok(name.startsWith('step-') || ['paper', 'flap', 'land'].includes(name) || details[name] || voices[name], `${name} is played somewhere`);
   }
 });
+
+test('surround: every place has its own recordings, and they are all there and kept offline', async () => {
+  const {around, spaceAt} = await load('js/friends/surround.js'), fs = require('node:fs'), path = require('node:path'), root = path.join(__dirname, '..');
+  const base = {trees: 1, tod: .45, dusk: 0}, day = around(base), night = around({...base, dusk: 1, tod: 1}), cave = around({cave: 1}), meadow = around({meadow: 1});
+  assert.ok(day.day > day.dawn && around({...base, tod: 0}).dawn > around({...base, tod: 0}).day);
+  assert.ok(night.crickets > .1 && day.crickets === 0 && night.day === 0);
+  assert.ok(cave.cave === 1 && cave.day === 0 && cave.canopy === 0 && meadow.meadow > 0);
+  assert.ok(around({...base, rain: 1}).drops === 0 && around({...base, fresh: 1}).drops > .9);
+  assert.ok(spaceAt({cave: 1}).wood === 0 && spaceAt({trees: 1}).cave === 0);
+  const worker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+  for (const name of [...Object.keys(day), 'spaces']) { assert.ok(fs.existsSync(path.join(root, `assets/audio/beds/${name}.mp3`)), name); assert.ok(worker.includes(`./assets/audio/beds/${name}.mp3`), `${name} offline`); }
+});
+
+test('a bird stays where it sits: nearer and to the side as Fuchs walks, and it flies off when he runs up to it', async () => {
+  const {heardFrom} = await load('js/friends/soundscape.js');
+  const far = heardFrom([10, -30], {x: 0, z: 0}), beside = heardFrom([10, -30], {x: 2, z: -28});
+  assert.ok(beside.far < far.far && beside.pan > far.pan);
+  assert.ok(heardFrom([10, -30], {x: 18, z: -30}).pan < 0);
+});
