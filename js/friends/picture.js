@@ -27,6 +27,10 @@ void main(){
   gl_FragColor=vec4(l<lo||l>hi?a:b,1.);
 }`;
 
+/** After drawing into a picture of its own: what was near and what was far is not needed any more, so the chip need not keep it. */
+const DEPTH = [0x8D00];   // DEPTH_ATTACHMENT
+export function forgetDepth(renderer) { const gl = renderer.getContext(); gl.invalidateFramebuffer?.(gl.FRAMEBUFFER, DEPTH); }
+
 /** `start` is how the canvas was made (edgesAtStart). */
 export function createPicture(renderer, start = 'after') {
   let mode = start, target = null, sheet = null; const size = new THREE.Vector2();
@@ -49,7 +53,7 @@ export function createPicture(renderer, start = 'after') {
     /** `fine`: for the little there is to draw at home, smoothed while drawing, so that the painting keeps every stroke. */
     render(scene, camera, fine = false) {
       if (mode !== 'after') { renderer.render(scene, camera); return; }
-      ready(fine); renderer.setRenderTarget(target); renderer.render(scene, camera); renderer.setRenderTarget(null);
+      ready(fine); renderer.setRenderTarget(target); renderer.render(scene, camera); if (!fine) forgetDepth(renderer); renderer.setRenderTarget(null);
       const info = renderer.info, r = {...info.render}; renderer.render(sheet.scene, sheet.camera); info.render.calls = r.calls; info.render.triangles = r.triangles;   // the counters keep telling of the forest
     },
     dispose() { target?.dispose(); target = null; },
