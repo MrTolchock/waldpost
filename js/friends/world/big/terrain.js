@@ -50,7 +50,8 @@ export function createTerrain() {
       top = Math.max(top, h * sstep(0, .1, t));
     }
     if (top <= 0) return 0;
-    const pa = pathAt(x, z), wd = streamAt(x, z); return top * sstep(pa.w / 2 + 1, pa.w / 2 + 3, pa.d) * sstep(1.4, 3.6, wd.d - wd.w / 2) * (1 - cave(x, z, cragCave).k);
+    const pa = pathAt(x, z), wd = streamAt(x, z), head = wd.stream?.def.grow && wd.i < 2;   // the spring's own stone stands right behind its first drop
+    return top * sstep(pa.w / 2 + 1, pa.w / 2 + 3, pa.d) * (head ? sstep(.6, 1.5, wd.d) : sstep(1.4, 3.6, wd.d - wd.w / 2)) * (1 - cave(x, z, cragCave).k);
   }), cragCave = {};
   /** How far the ground tiles stay below the mountain's own snow and rock (big/mountain.js), so that the two never mix. */
   const under = (x, z, far) => { const s = snow(x, z), c = crag(x, z), b = bluff(x, z); return s > 0 || c > 0 || b > 0 ? Math.max((far ? .6 : .14) * Math.max(sstep(.05, .5, s), sstep(0, .4, c)), b > .45 ? sstep(.45, .8, b) * (.35 + .55 * Math.min(3, slope(x, z))) : 0) : 0; };
@@ -237,29 +238,38 @@ export function createTerrain() {
     }
     ctrl.push(pts[pts.length - 1]);
     const curve = new THREE.CatmullRomCurve3(ctrl.map(([x, z]) => V3(x, z)), false, 'centripetal'), len = curve.getLength();
-    const N = Math.max(40, Math.round(len / .2)), samples = curve.getSpacedPoints(N), [w0, w1, w2] = def.width;
+    const N = Math.max(40, Math.round(len / .2)), samples = curve.getSpacedPoints(N), [w0, w1, w2] = def.width || [0, 0, 0], grow = def.grow;
     const stream = {id: def.id, def, samples, N, len, nearest: sampleIndex(samples, 3), level: new Float32Array(N + 1),
-      width: i => w0 + w1 * Math.sin(i * .2 * .33) + w2 * Math.sin(i * .2 * .81 + 1.3)};
+      // a spring grows from a thread to a brook, with a small basin under its first drop
+      width: grow ? i => { const u = i / N, m = i * .2; return lerp(grow[0], grow[1], u) * (1 + .16 * Math.sin(m * 1.1) + .1 * Math.sin(m * 2.3 + 1)) + .3 * Math.exp(-(((m - 1.5) / .4) ** 2)); } : i => w0 + w1 * Math.sin(i * .2 * .33) + w2 * Math.sin(i * .2 * .81 + 1.3),
+      // how young the water still is: 1 a thread that Fuchs steps over, 0 a brook with banks
+      young: grow ? i => sstep(.62, .22, i / N) : () => 0};
     // the water runs downhill along the uncarved ground, starting at its source pool
     let lv = def.from ? poolOf(def.from).level - (def.drop || .04) : Infinity;
-    for (let i = 0; i <= N; i++) { lv = Math.min(lv, raw(samples[i].x, samples[i].z) - .34); stream.level[i] = lv; }
+    for (let i = 0; i <= N; i++) { lv = Math.min(lv, raw(samples[i].x, samples[i].z) - lerp(.34, .1, stream.young(i))); stream.level[i] = lv; }
     const floor = def.to === 'swamp' ? S.level : def.to ? poolOf(def.to).level : -Infinity;
     for (let i = 0; i <= N; i++) stream.level[i] = Math.max(stream.level[i], floor);
     for (let pass = 0; pass < 3; pass++) for (let i = N - 1; i > 0; i--) stream.level[i] = Math.min(stream.level[i - 1], (stream.level[i - 1] + stream.level[i] * 2 + stream.level[i + 1]) / 4);
+    if (grow) { // young water runs down in small steps: a quiet stretch, then a little drop. `lift`: how far above its bed it still is where it falls out of the stone
+      stream.lift = i => .4 * sstep(1, .4, i * .2);
+      const even = stream.level.slice(), at = m => { const q = clamp(m / .2, 0, N), k = Math.min(N - 1, Math.floor(q)); return lerp(even[k], even[k + 1], q - k); };
+      for (let i = 0; i <= N; i++) { const m = i * .2, y = stream.young(i), f = m / 1.9 - Math.floor(m / 1.9); stream.level[i] = at(m + (sstep(.35, .95, f) - f + .1) * 1.9 * y * .8); }
+      for (let i = 1; i <= N; i++) stream.level[i] = Math.min(stream.level[i], stream.level[i - 1]);
+    }
     // How much the flowing water shows (tiles.js). Where it leaves or enters a pool without a dam between them it
     // comes in across the pool's mouth while the pool's still water gives way to it (`fade` in site), so the pond runs
     // into the brook with no edge; other loose ends fade over the first or last metres.
     const fromPool = def.from && !def.drop ? poolOf(def.from) : null, toPool = def.to && def.to !== 'swamp' ? poolOf(def.to) : null;
     stream.fade = Float32Array.from({length: N + 1}, (_, i) => Math.min(1,
-      fromPool ? sstep(.8, .97, poolE(fromPool, samples[i].x, samples[i].z)) : i / 9,
+      fromPool ? sstep(.8, .97, poolE(fromPool, samples[i].x, samples[i].z)) : grow ? 1 : i / 9,
       toPool ? sstep(.8, .97, poolE(toPool, samples[i].x, samples[i].z)) : def.id === 'spring' ? 1 : (N - i) / 14));
     return stream;
   });
-  const hit = {d: Infinity, i: 0, t: 0}, st = {d: Infinity, w: 1, level: 0, i: 0, stream: null};
+  const hit = {d: Infinity, i: 0, t: 0}, st = {d: Infinity, w: 1, level: 0, i: 0, young: 0, stream: null};
   /** The nearest stream within 6 m: {d, w, level, i, stream}; `d` is Infinity when there is none. */
   function streamAt(x, z, out = st) {
     out.d = Infinity; out.stream = null; let best = Infinity;
-    for (const s of streams) { s.nearest(x, z, 2, hit); if (hit.d === Infinity) continue; const w = s.width(hit.i); if (hit.d - w / 2 < best) { best = hit.d - w / 2; out.d = hit.d; out.w = w; out.i = hit.i; out.level = s.level[hit.i]; out.stream = s; } }
+    for (const s of streams) { s.nearest(x, z, 2, hit); if (hit.d === Infinity) continue; const w = s.width(hit.i); if (hit.d - w / 2 < best) { best = hit.d - w / 2; out.d = hit.d; out.w = w; out.i = hit.i; out.level = s.level[hit.i]; out.young = s.young(hit.i); out.stream = s; } }
     return out;
   }
   falls.top = streams[0].level[streams[0].N]; falls.level = poolOf('plunge').level;
@@ -286,23 +296,24 @@ export function createTerrain() {
   // The dam's normal towards the pond: the pond's water ends at the dam, the brook below it runs lower.
   { const dx = dam.b[0] - dam.a[0], dz = dam.b[1] - dam.a[1], l = Math.hypot(dx, dz), p = poolOf('pond'), side = Math.sign((p.x - dam.a[0]) * dz - (p.z - dam.a[1]) * dx) || 1; dam.n = [dz / l * side, -dx / l * side]; dam.len = l; }
   // One spot is usually asked several times in a row (height, colour, water): remember the last answer.
-  const memo = {x: NaN, z: NaN, h: 0, raw: 0, sd: Infinity, sw: 1, sl: 0, pd: Infinity, pw: 1, still: NaN, fade: 1};
+  const memo = {x: NaN, z: NaN, h: 0, raw: 0, sd: Infinity, sw: 1, sl: 0, young: 0, pd: Infinity, pw: 1, still: NaN, fade: 1};
   // The answers of the last few thousand spots too: every frame asks for the ground under the same feet several times, and
   // neighbouring tiles share their edges. (One place per spot; a newcomer takes the place over.)
-  const KEPT = 8192, FIELDS = 11, kept = new Float64Array(KEPT * FIELDS).fill(NaN), bits = new Float32Array(2), bitsOf = new Int32Array(bits.buffer);
+  const KEPT = 8192, FIELDS = 12, kept = new Float64Array(KEPT * FIELDS).fill(NaN), bits = new Float32Array(2), bitsOf = new Int32Array(bits.buffer);
   function site(x, z) {
     if (x === memo.x && z === memo.z) return memo;
     bits[0] = x; bits[1] = z; const at = ((Math.imul(bitsOf[0], 73856093) ^ Math.imul(bitsOf[1], 19349663)) >>> 13 & KEPT - 1) * FIELDS;
     if (kept[at] === x && kept[at + 1] === z) {
-      memo.x = x; memo.z = z; memo.h = kept[at + 2]; memo.raw = kept[at + 3]; memo.sd = kept[at + 4]; memo.sw = kept[at + 5]; memo.sl = kept[at + 6]; memo.pd = kept[at + 7]; memo.pw = kept[at + 8]; memo.still = kept[at + 9]; memo.fade = kept[at + 10]; return memo;
+      memo.x = x; memo.z = z; memo.h = kept[at + 2]; memo.raw = kept[at + 3]; memo.sd = kept[at + 4]; memo.sw = kept[at + 5]; memo.sl = kept[at + 6]; memo.pd = kept[at + 7]; memo.pw = kept[at + 8]; memo.still = kept[at + 9]; memo.fade = kept[at + 10]; memo.young = kept[at + 11]; return memo;
     }
     let h = raw(x, z), still = NaN, fade = 1; memo.raw = h;
     streamAt(x, z); const sd = st.d, hw = st.w / 2;
-    if (sd < hw + 5) {
-      const top = st.level + .34;
-      h = lerp(h, Math.max(top, Math.min(h, top + .25)), sstep(hw + 5, hw + .9, sd));
-      if (sd < hw + .9) h = lerp(top, st.level - .05, sstep(hw + .9, hw - .05, sd));
-      if (sd < hw) h = st.level - .05 - .32 * (1 - (sd / hw) ** 2) + (fbm(x * 2.3, z * 2.3) - .5) * .06;
+    const yg = st.young, bank = lerp(.9, .65, yg), reach = lerp(5, 1.7, yg);   // young water lies in a shallow fold of the hill, not in a ditch
+    if (sd < hw + reach) {
+      const top = st.level + lerp(.34, .1, yg);
+      h = lerp(h, Math.max(top, Math.min(h, top + lerp(.25, .6, yg))), sstep(hw + reach, hw + bank, sd));
+      if (sd < hw + bank) h = lerp(top, st.level - .05, sstep(hw + bank, hw - .05, sd));
+      if (sd < hw) h = st.level - .05 - lerp(.32, .06, yg) * (1 - (sd / hw) ** 2) + (fbm(x * 2.3, z * 2.3) - .5) * .06;
     }
     const nearStream = sstep(hw + 1.6, hw + .3, sd);
     for (const p of pools) {
@@ -321,11 +332,17 @@ export function createTerrain() {
     // shows no toothed line where it ends
     if (!(still === still)) { const m = swampMask(x, z); if (m > .04) { still = S.level; fade = sstep(.04, .2, m); } }
     pathAt(x, z); if (pa.d < pa.w / 2 + .35) h -= .045 * sstep(pa.w / 2 + .35, pa.w / 2 - .1, pa.d);
-    memo.x = x; memo.z = z; memo.h = h; memo.sd = sd; memo.sw = st.w; memo.sl = st.level; memo.pd = pa.d; memo.pw = pa.w; memo.still = still; memo.fade = fade;
-    kept[at] = x; kept[at + 1] = z; kept[at + 2] = h; kept[at + 3] = memo.raw; kept[at + 4] = sd; kept[at + 5] = memo.sw; kept[at + 6] = memo.sl; kept[at + 7] = memo.pd; kept[at + 8] = memo.pw; kept[at + 9] = still; kept[at + 10] = fade;
+    memo.x = x; memo.z = z; memo.h = h; memo.sd = sd; memo.sw = st.w; memo.sl = st.level; memo.pd = pa.d; memo.pw = pa.w; memo.still = still; memo.fade = fade; memo.young = sd < Infinity ? st.young : 0;
+    kept[at] = x; kept[at + 1] = z; kept[at + 2] = h; kept[at + 3] = memo.raw; kept[at + 4] = sd; kept[at + 5] = memo.sw; kept[at + 6] = memo.sl; kept[at + 7] = memo.pd; kept[at + 8] = memo.pw; kept[at + 9] = still; kept[at + 10] = fade; kept[at + 11] = memo.young;
     return memo;
   }
   const ground = (x, z) => site(x, z).h;
+  /** The ground as it is drawn: straight between the points of its half-metre grid. For what lies flat on it. */
+  function surface(x, z) {
+    const i = Math.floor(x * 2), j = Math.floor(z * 2), u = x * 2 - i, v = z * 2 - j, b = ground((i + 1) / 2, j / 2), d = ground(i / 2, (j + 1) / 2);
+    if (u + v < 1) { const a = ground(i / 2, j / 2); return a + u * (b - a) + v * (d - a); }
+    const e = ground((i + 1) / 2, (j + 1) / 2); return e + (1 - u) * (d - e) + (1 - v) * (b - e);
+  }
   /** Depth of still water here (pond, plunge pool, swamp); negative on dry land. */
   const stillDepth = (x, z) => { const s = site(x, z); return s.still === s.still ? s.still - s.h : -1; };
   const stillLevel = (x, z) => site(x, z).still;
@@ -354,7 +371,7 @@ export function createTerrain() {
     const pe = s.pd - s.pw / 2 + (n2 - .5) * .35;
     if (pe < .25) out.lerp(edgeC, sstep(.25, 0, pe) * .6);
     if (pe < 0) { out.copy(dirt).lerp(dirtL, n2 * .7); out.stone = 0; if (b.rock > .5) { out.lerp(stoneB, .5); out.stone = .4; } }
-    if (s.sd < 8) { const be = s.sd - s.sw / 2; if (be < 1.1) out.lerp(wetC, sstep(1.1, .25, be + (n2 - .5) * .3)); if (be < .35) out.lerp(sand, sstep(.35, .05, be) * (.5 + .5 * n2)); if (be < 0) out.copy(bed).lerp(sand, n2 * .5); }
+    if (s.sd < 8) { const be = (s.sd - s.sw / 2) * (1 + 2.2 * s.young); if (be < 1.1) out.lerp(wetC, sstep(1.1, .25, be + (n2 - .5) * .3)); if (be < .35) out.lerp(sand, sstep(.35, .05, be) * (.5 + .5 * n2)); if (be < 0) out.copy(bed).lerp(sand, n2 * .5); }
     // a pool's shore and bed (where it gives way to a brook, the brook's bed: see `fade` in site); in the bog its own
     // mud takes over, gradually, so no line is drawn where it does
     if (s.still === s.still && b.swamp < .5) { const above = s.h - s.still, f = s.fade * sstep(.5, .3, b.swamp); if (above < .45) out.lerp(wetC, sstep(.45, .1, above + (n2 - .5) * .2) * f); if (above < .12) out.lerp(sand, sstep(.12, 0, above) * (.4 + .6 * n2) * f); if (above < -.05) out.lerp(scratchC.copy(bed).lerp(stoneD, sstep(-.1, -.9, above) * .6), f); }
@@ -411,9 +428,9 @@ export function createTerrain() {
     for (const c of crossings) if (c.kind === 'log') for (const end of [c.a, c.b]) { const d = Math.hypot(x - end[0], z - end[1]); if (d < .7) { segment(x, z, c.a[0], c.a[1], c.b[0], c.b[1], seg); if (seg.d < c.width / 2 + .1) return lerp(deck(c, end === c.a ? 0 : 1), ground(x, z), sstep(0, .7, d)); } }
     return ground(x, z);
   }
-  /** Water too deep to walk in (streams and pools), unless a crossing carries Fuchs over it. */
-  function wet(x, z) { const s = site(x, z); return s.sd - s.sw / 2 < .42 || (s.still === s.still && s.still - s.h > .07); }
+  /** Water too deep to walk in (streams and pools; the spring's thread of water is stepped over), unless a crossing carries Fuchs over it. */
+  function wet(x, z) { const s = site(x, z); return (s.sd - s.sw / 2 < .42 && s.young < .55) || (s.still === s.still && s.still - s.h > .07); }
 
-  return {extent: E, edge, rock, peak, snow, crag, bluff, under, covered, cave, rawHill, onRamp, sett, biome, raw, site, ground, slope, colour, cliff, stillDepth, stillLevel, streamAt, pathAt, streams, pools, poolE, swamp: S, swampMask, trails, plaza,
+  return {extent: E, edge, rock, peak, snow, crag, bluff, under, covered, cave, rawHill, onRamp, sett, biome, raw, site, ground, surface, slope, colour, cliff, stillDepth, stillLevel, streamAt, pathAt, streams, pools, poolE, swamp: S, swampMask, trails, plaza,
     crossings, onCrossing, deck, groundY, wet, falls, dam, TAU};
 }

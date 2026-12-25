@@ -56,6 +56,7 @@ function frontFirst(buf, z0) {
 
 /** What grows and lies beside running water at its sample `k`: reeds, perhaps a stone, a pebble in the bed. The bark boat (secrets/drift.js) bumps against the same stones. */
 export function bankAt(T, s, k) {
+  if (s.def.grow) return {reeds: [], stone: null, pebble: null};   // the spring has its own banks (spring.js)
   const p = s.samples[k], Rs = rng(tileSeed(SEED + 2, k, s.N)), tt = k / s.N, w = s.width(k) / 2, q = s.samples[Math.min(s.N, k + 1)], o = s.samples[Math.max(0, k - 1)], dx = q.x - o.x, dz = q.z - o.z, l = Math.hypot(dx, dz) || 1, out = {reeds: [], stone: null, pebble: null};
   if (fbm(tt * 30 + s.N, 2) > .55 && T.snow(p.x, p.z) < .05) for (const side of [-1, 1]) { if (Rs() < .45) continue; const off = w + .05 + Rs() * .4, x = p.x - dz / l * off * side, z = p.z + dx / l * off * side; if (T.pathAt(x, z).d < 1.2 || T.onCrossing(x, z) || T.stillDepth(x, z) > .05) continue; out.reeds.push({x, z, sc: .8 + Rs() * .5, ry: Rs() * TAU}); }
   if (k % 8 === 0 && fbm(tt * 22, 7 + s.N) > .5) { const side = Rs() < .5 ? -1 : 1, off = w + (Rs() - .3) * .6, x = p.x - dz / l * off * side, z = p.z + dx / l * off * side; if (T.pathAt(x, z).d > 1 && !T.onCrossing(x, z)) out.stone = {x, z, sc: .22 + Rs() * .4, ry: Rs() * TAU}; }
@@ -202,7 +203,7 @@ export function* buildBigTile(world, look, i, j, ring) {
       if (k % 32 === 0) yield 'brook';
       const bank = bankAt(T, s, k); for (const r of bank.reeds) foliage.add(t.reeds, {x: r.x, y: T.ground(r.x, r.z) - .05, z: r.z, ry: r.ry, sx: r.sc, sy: r.sc, sz: r.sc, cell: ATLAS.reeds, up: true});
       if (bank.stone) { const {x, z, ry, sc} = bank.stone; rocks.add(sc > .45 ? t.boulder : t.rock, {x, y: T.ground(x, z) + .02, z, ry, sx: sc, sy: sc, sz: sc}); }
-      { const {x, z, v, sc, ry} = bank.pebble; rocks.add(t.pebble, {x, y: T.ground(x, z) + .02, z, ry, sx: sc, sy: sc, sz: sc, c: tone.setRGB(v, v * .95, v * .85)}); }
+      if (bank.pebble) { const {x, z, v, sc, ry} = bank.pebble; rocks.add(t.pebble, {x, y: T.ground(x, z) + .02, z, ry, sx: sc, sy: sc, sz: sc, c: tone.setRGB(v, v * .95, v * .85)}); }
     }
   }
   yield 'shore';
@@ -317,8 +318,8 @@ export function* buildBigTile(world, look, i, j, ring) {
       }
     }
     function section(s, k) {
-      const p = s.samples[k], q = s.samples[Math.min(s.N, k + 1)], o = s.samples[Math.max(0, k - 1)], dx = q.x - o.x, dz = q.z - o.z, l = Math.hypot(dx, dz) || 1, hw = s.width(k) / 2 + .16, y = s.level[k], fall = clamp((s.level[Math.max(0, k - 3)] - s.level[Math.min(s.N, k + 3)]) / 1.2 * 5, 0, 1);
-      for (const side of [-1, 1]) { pos.push(p.x - dz / l * hw * side, y, p.z + dx / l * hw * side); uv.push(side < 0 ? 0 : 1, k * .2); wa.push(1, fall, s.fade[k]); }
+      const p = s.samples[k], q = s.samples[Math.min(s.N, k + 1)], o = s.samples[Math.max(0, k - 1)], dx = q.x - o.x, dz = q.z - o.z, l = Math.hypot(dx, dz) || 1, young = s.young(k), hw = s.width(k) / 2 + lerp(.16, .03, young), y = s.level[k], fall = clamp((s.level[Math.max(0, k - 3)] - s.level[Math.min(s.N, k + 3)]) / 1.2 * 5, 0, 1) * (s.def.grow ? 1 - lerp(.55, .72, young) * sstep(4, 8, k) : 1);   // (the spring is white only in its first drop)
+      for (const side of [-1, 1]) { const x = p.x - dz / l * hw * side, z = p.z + dx / l * hw * side; pos.push(x, young > 0 ? Math.max(y, T.surface(x, z) + .05) + s.lift(k) : y, z); uv.push(side < 0 ? 0 : 1, k * .2); wa.push(1 + young, fall, s.fade[k]); }
     }
     // still water: half-metre cells wherever the ground lies below a pool's level (a corner without still water also
     // has no fade: depth and fade are each interpolated, and their product must not light up between such corners)
@@ -392,7 +393,7 @@ export function* buildBigTile(world, look, i, j, ring) {
     yield 'far water';
     for (const s of T.streams) for (let k = 0; k + 6 <= s.N; k += 6) { // streams as flat ribbons
       const p = s.samples[k]; if (!inTile(p.x, p.z)) continue; const P = [];
-      for (const [kk, side] of [[k, -1], [k, 1], [k + 6, 1], [k + 6, -1]]) { const a = s.samples[kk], q = s.samples[Math.min(s.N, kk + 1)], o = s.samples[Math.max(0, kk - 1)], dx = q.x - o.x, dz = q.z - o.z, l = Math.hypot(dx, dz) || 1, hw = s.width(kk) / 2 + .1; P.push(a.x - dz / l * hw * side, s.level[kk] + .02, a.z + dx / l * hw * side); }
+      for (const [kk, side] of [[k, -1], [k, 1], [k + 6, 1], [k + 6, -1]]) { const a = s.samples[kk], q = s.samples[Math.min(s.N, kk + 1)], o = s.samples[Math.max(0, kk - 1)], dx = q.x - o.x, dz = q.z - o.z, l = Math.hypot(dx, dz) || 1, hw = s.width(kk) / 2 + lerp(.1, 0, s.young(kk)); P.push(a.x - dz / l * hw * side, s.level[kk] + .02, a.z + dx / l * hw * side); }
       quad(far, P, ATLAS.white, .36, .62, .64); for (let v = far.n - 4; v < far.n; v++) { far.uv[v * 2] = WHITE_UV[0]; far.uv[v * 2 + 1] = WHITE_UV[1]; }
     }
     if (mix.swamp || T.pools.some(p => Math.abs(p.x - x0 - 8) < p.rx + 12 && Math.abs(p.z - z0 - 8) < p.rx + 12)) for (let r = 0; r < TILE; r += 2) for (let k = 0; k < TILE; k += 2) { // still water as 2 m squares
