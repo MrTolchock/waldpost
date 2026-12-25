@@ -356,7 +356,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     if (w.kind === 'log') return [1.8, -1.8].map(t => ({...base, x: w.x + Math.cos(w.yaw) * t, z: w.z - Math.sin(w.yaw) * t}));
     return [{...base, x: w.x, z: w.z}]; });
   { const C = WORLD.layout.CAVE, k = REACT.lake; for (const [u, v] of [[14, 23.6], [20.6, 22.6]]) spots.push({kind: 'lake', trick: k[0], dur: k[1], reach: 1.9, cue: k[3], done: false, x: C.x + u, z: C.z - v}); }   // he leans over the cave's lake, and a drop rings
-  const paddle = createSwim({world: WORLD, spray: visits.spray, cue: type => cue(type), drop: (x, z, s) => waterLife.drop(x, z, s)});
+  const paddle = createSwim({world: WORLD, spray: visits.spray, cue, drop: (x, z, s) => waterLife.drop(x, z, s)});
   let reaction = null, standing = 0, errand = null, noticed = null, dressing = null, hello = null;
   /* How full the coats are (fur.js): thick next to Fuchs, gone where the plainer far model takes over; thinner for all when
      the device has already lowered the picture's resolution as far as it goes, but never where the camera is close to Fuchs
@@ -376,7 +376,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   const UP = .62, perch = {k: 0, x: 0, y: 0, z: 0, flat: false}, orchard = createAppleTree({scene, groundY, gear, size: FOX_H, cue}), seats = [],
     through = createLogWalk({site: WORLD.layout.WONDERS.find(w => w.kind === 'log'), walkable, cue, puff: (x, z) => puff(x, groundY(x, z) + .3, z, 3)}); let afterLog = null; let cup = null;
   { const seat = (kind, at, back, stand, high, rest) => { const w = WORLD.layout.WONDERS.find(q => q.kind === at), yaw = w.yaw || 0, y = groundY(w.x, w.z), on = (x, z) => ({x: w.x + x * Math.cos(yaw) + z * Math.sin(yaw), z: w.z - x * Math.sin(yaw) + z * Math.cos(yaw)}); seats.push({kind, x: w.x, z: w.z, up: .7, yaw, stand: on(0, -stand), seat: {...on(0, -back), y: y + high}, ...rest}); return {on, y, yaw}; };
-    const t = seat('bench', 'picnic', .8, 1.75, .5, {cycle: 17, held: ['cup', .145, .44]}), at = t.on(.24, -.3); seat('stump', 'table', 1.2, 1.95, .36, {cycle: 14, held: ['honey', .15, .27, .33, .45]});
+    const t = seat('bench', 'picnic', .8, 1.75, .5, {cycle: 17, held: ['cup', .145, .44], sips: [.195, .22, .315, .34]}), at = t.on(.24, -.3); seat('stump', 'table', 1.2, 1.95, .36, {cycle: 14, held: ['honey', .15, .27, .33, .45]});
     cup = gear.piece('cup'); cup.position.set(at.x, t.y + .816, at.z); cup.rotation.y = t.yaw - .5; cup.scale.setScalar(FOX_H); cup.name = 'picnic cup'; scene.add(cup); }
   for (const [k, p] of Object.entries(visits.all)) TAPPED[k] = ['in', 0, 1.0, p.size];
   // the little secrets: dandelions, leaves, a boat of bark (world/secrets)
@@ -429,13 +429,15 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     const tree = sp.trick === 'apple' ? orchard.update(r.t, reduced) : sp.trick === 'through' ? through.update(dt, reduced) : sp.trick === 'secret' ? secrets.update(r.t, dt, reduced) : null; if (['apple', 'through', 'secret'].includes(sp.trick) && !tree) { endReaction(); return null; } if (tree?.pos) { pos.x = tree.pos.x; pos.z = tree.pos.z; } r.at = sp.seat || tree?.at || null; r.flat = !!tree?.flat;
     r.tight = tree?.tight || 0; if (tree?.look) { const k = 1 - Math.exp(-dt * 3); sp.x += (tree.look.x - sp.x) * k; sp.z += (tree.look.z - sp.z) * k; r.up = lerp(r.up || 0, tree.look.up || 0, k); }   // the camera goes along with what he looks at
     const u = sp.dur === Infinity ? Math.min(1, r.t / 3.8) : r.t / sp.dur, yaw = tree ? tree.yaw : sp.seat ? sp.yaw : Math.atan2(sp.x - pos.x, sp.z - pos.z), d = Math.atan2(Math.sin(yaw - fox.rotation.y), Math.cos(yaw - fox.rotation.y)); fox.rotation.y += d * Math.min(1, dt * 6);
-    if (sp.find) { if (!r.held && !r.stored && u > .3) { r.held = sp.find.kind; finds.take(sp.find); gear.hold(r.held); cue('sniff'); } if (r.held && u > .86) { gear.store(r.held); gear.hold(null); r.held = null; r.stored = true; } }
+    if (sp.find) { if (!r.held && !r.stored && u > .3) { r.held = sp.find.kind; finds.take(sp.find); gear.hold(r.held); cue('twig', .8); } if (r.held && u > .86) { gear.store(r.held); gear.hold(null); r.held = null; r.stored = true; } }
     if (sp.f) { sp.x = sp.f.x; sp.z = sp.f.z; if (!r.held && !r.given && u > .2) { r.held = gear.take(); gear.hold(r.held); } if (r.held && u > .56) { r.given = true; present(sp.f, r.held); gear.hold(null); r.held = null; } }
-    if (sp.trick === 'munch') { const q = u * 3 % 1, i = Math.floor(u * 3) % 2, on = q > .2 && q < .55 ? (sp.berry || 'red') : null; if (on !== r.held) { r.held = on; gear.hold(null); if (on) gear.hold(on, i === 0); } }
-    if (sp.trick === 'paint' && !r.stored && u > .52) { r.stored = true; caveLife.print(sp); cue('sniff'); if (!reduced) puff(sp.x + (pos.x - sp.x) * .15, sp.y - .1, sp.z + (pos.z - sp.z) * .15, 3); }
+    if (sp.trick === 'munch') { const q = u * 3 % 1, i = Math.floor(u * 3) % 2, on = q > .2 && q < .55 ? (sp.berry || 'red') : null; if (on !== r.held) { r.held = on; gear.hold(null); if (on) gear.hold(on, i === 0); else if (q > .5) cue('bite', .5); } }
+    if (sp.trick === 'paint' && !r.cued && u > .4) { r.cued = true; cue('blow', .7); }   // he blows the colour round his paw
+    if (sp.trick === 'paint' && !r.stored && u > .52) { r.stored = true; caveLife.print(sp); if (!reduced) puff(sp.x + (pos.x - sp.x) * .15, sp.y - .1, sp.z + (pos.z - sp.z) * .15, 3); }
     if (tree) return tree.state;
-    if (sp.seat) { if (reduced) return {action: 'trick', trick: sp.trick, u: .05}; if (r.t < UP) return {action: 'trick', trick: 'perch', u: r.t / UP}; const q = (r.t - UP) % sp.cycle / sp.cycle, [what, ...when] = sp.held, on = when.some((from, i) => i % 2 === 0 && q > from && q < when[i + 1]) ? what : null; if (on !== (r.held || null)) { r.held = on; gear.hold(on); } return {action: 'trick', trick: sp.trick, u: q}; }
+    if (sp.seat) { if (reduced) return {action: 'trick', trick: sp.trick, u: .05}; if (r.t < UP) return {action: 'trick', trick: 'perch', u: r.t / UP}; const q = (r.t - UP) % sp.cycle / sp.cycle, [what, ...when] = sp.held, on = when.some((from, i) => i % 2 === 0 && q > from && q < when[i + 1]) ? what : null, sips = sp.sips?.filter(s => q > s).length; if (sips && sips !== r.sips) cue('sip', .7); r.sips = sips; if (on !== (r.held || null)) { r.held = on; gear.hold(on); } return {action: 'trick', trick: sp.trick, u: q}; }
     if (sp.cue && !r.cued && r.t > Math.min(sp.dur, 3.8) * (sp.cue === 'wellsplash' ? .38 : sp.cue === 'knock' ? .3 : .15)) { r.cued = true; cue(sp.cue); }
+    if (sp.cue === 'crackle' && r.t > (r.crackles || 1) * 3.2 + .6) { r.crackles = (r.crackles || 1) + 1; cue('crackle'); }   // the fire goes on for as long as he warms himself
     return {action: 'trick', trick: sp.trick, u: reduced ? .5 : u};
   }
   /* A mushroom for a friend: it flies the last bit from Fuchs' paw, the friend eats it in three bites and hops for joy. */
@@ -472,7 +474,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
 
   /* Fuchs' own manners: a little hop onto the log bridge and from stone to stone, white splashes while he wades, a
      sliding pose on the snow, and when he has been rained on or has waded he shakes himself dry once he stands still. */
-  let gaitK = 1, sliding = false, hop = -1, lastCross = null, lastHop = 0, soaked = 0, shaking = -1, stillFor = 0, lastSplash = 0;
+  let gaitK = 1, sliding = false, hop = -1, lastCross = null, lastHop = 0, glided = -9, soaked = 0, shaking = -1, stillFor = 0, lastSplash = 0;
   function hopY(dt, time, moving, reduced) {
     const kind = sound.crossing, onStones = kind === 'stones' || kind === 'log';
     if (!reduced && moving && onStones && hop < 0 && (kind !== lastCross || (kind === 'stones' && time - lastHop > .5))) { hop = 0; lastHop = time; }
@@ -514,7 +516,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     if ((weather.state.rain > .3 && !gear.coated) || sound.wade) soaked = Math.min(1, soaked + dt * .25);
     stillFor = moving ? 0 : stillFor + dt;
     if (sound.wade && moving && !reduced && time - lastSplash > .22) { lastSplash = time; const p = puffs.find(q => q.life <= 0); if (p) { p.life = .5; p.s.visible = true; p.s.material.color.set('#e8f2ff'); p.s.position.set(pos.x + (R() - .5) * .4, base + .08, pos.z + (R() - .5) * .3); } }
-    if (shaking < 0 && soaked > .5 && !sound.wade && weather.state.rain < .05 && stillFor > .5 && !reduced) { shaking = 0; soaked = 0; }
+    if (shaking < 0 && soaked > .5 && !sound.wade && weather.state.rain < .05 && stillFor > .5 && !reduced) { shaking = 0; soaked = 0; cue('shake'); }
     if (shaking >= 0) { if (moving) { shaking = -1; return null; } shaking += dt / 1.3;
       if (shaking > .25 && shaking < .7 && R() < dt * 14) { const p = puffs.find(q => q.life <= 0); if (p) { p.life = .45; p.s.visible = true; p.s.material.color.set('#eef6ff'); p.s.position.set(pos.x + (R() - .5) * .9, base + .4 + R() * .5, pos.z + (R() - .5) * .9); } }
       if (shaking >= 1) { shaking = -1; return null; } return {action: 'trick', trick: 'shake', u: shaking}; }
@@ -774,7 +776,8 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
       if (!path.length && (d < .1 || (d < .9 && crowding(destination.x, destination.z, FOX_BODY, 'fox')))) { destination = null; ring.visible = false; vel.set(0, 0); onPosition(pos.x, pos.z, WORLD.regionAt(pos.x, pos.z)?.id); const reached = arrival; arrival = null; if (reached) onAction(reached); }
       else { const sp = speedMax * (path.length ? 1 : Math.min(1, .25 + d / 1.2)); want.set(ddx / d * sp, ddz / d * sp); } }
     if (!afloat) vel.lerp(want, 1 - Math.exp(-dt * (sliding ? 3 : want.lengthSq() ? 9 : 12))); const speed = vel.length(), moving = speed > .15;   // on snow he glides on a little
-    sound.moving = moving; sound.speed = speed; if (time - sound.at > .15 || time < sound.at) { sound.at = time; listen(); }
+    if (sliding && moving && !afloat && !(time - glided < 1.1)) { glided = time; cue('glide', Math.min(1, speed / 6)); }
+    sound.moving = moving && !afloat && !sliding; sound.speed = speed; if (time - sound.at > .15 || time < sound.at) { sound.at = time; listen(); }
     if (speed > .02 && !afloat) { let nx = pos.x + vel.x * dt, nz = pos.z + vel.y * dt;
       // the last step lands on the target instead of overshooting it (long frames, fast walking)
       if (destination && !path.length && !manual && Math.hypot(destination.x - pos.x, destination.z - pos.z) <= speed * dt) { nx = destination.x; nz = destination.z; } { const b = crowding(nx, nz, FOX_BODY, 'fox'); if (b) {   // someone in the way: step round them on the nearer side, not into them

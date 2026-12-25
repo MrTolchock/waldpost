@@ -40,7 +40,7 @@ export function barkBoats(c) {
     idle(dt, time, pos, {reduced}) {
       for (const b of boats) if (b.sails) {
         const said = drift.move(b, dt, reduced ? .3 : 1); b.o.position.set(b.x, b.y + .046 + Math.max(-.02, b.lift), b.z); b.o.rotation.set(b.pitch, b.yaw, b.roll); b.sail.rotation.y = .22 * Math.sin(time * 1.3 + b.k) - Math.max(-.5, Math.min(.5, b.spin * .3)) + .05 * Math.sin(time * 7.3); b.wet.show(b, Math.min(1, b.age * 3));
-        const d = Math.hypot(b.x - pos.x, b.z - pos.z); if (said && d < 12) { c.cue('tick', .5); c.drop(b.x, b.z, .4); } else if (b.age - b.ring > .9 && d < 16) { b.ring = b.age; c.drop(b.x, b.z, .16 + .2 * b.stir); } if (d > LOST) sink(b); }
+        const d = Math.hypot(b.x - pos.x, b.z - pos.z); if (said && d < 12) { c.cue('bonk', .12); c.drop(b.x, b.z, .4); } else if (b.age - b.ring > .9 && d < 16) { b.ring = b.age; c.drop(b.x, b.z, .16 + .2 * b.stir); } if (d > LOST) sink(b); }
       if (place.off && (boats.every(b => !b.sails) || Math.hypot(pos.x - place.x, pos.z - place.z) > 20)) this.renew();
     },
     renew() { place.off = false; for (const b of boats) if (b.gone && !b.sails) lay(b); },

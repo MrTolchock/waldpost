@@ -5,7 +5,7 @@
    Who recorded what: the audio-credits-content template in index.html. */
 export const TAKES = {
   bats: [0.13, [[0.1, 2.431]]],
-  blow: [0.09, [[2.681, 0.523]]],
+  blow: [0.09, [[96.304, 1.3]]],   // as long as Fuchs blows (made from one puff, 2.681 in the file)
   splash: [0.14, [[3.355, 0.758]]],
   plop: [0.28, [[4.263, 0.823]]],
   skip: [0.19, [[5.236, 0.218]]],
@@ -51,17 +51,24 @@ export const TAKES = {
   lap: [0.09, [[86.634, 2.95]]],
   pour: [0.045, [[89.784, 1.7]]],
   cavesplash: [0.2, [[92.016, 2.95]]],
+  // made to the length of what Fuchs does
+  inhale: [0.12, [[95.595, 0.559]]],
+  bush: [0.1, [[97.754, 1.05], [98.954, 1.193]]],
+  stroke: [0.1, [[100.297, 0.497], [100.945, 0.6], [101.695, 0.58], [102.425, 0.62]]],
+  shake: [0.11, [[103.195, 1.2]]],
+  glide: [0.11, [[104.545, 1.7]]],
 };
 
 export function createRecordings(ctx, read) {
   let buffer = null; const last = {}, playing = new Map();
   const ready = read(ctx, 'forest-sounds').then(b => { buffer = b; }).catch(() => { /* the made-up sounds stand in */ });
-  /** Plays one take of `name` at time t and returns when it ends, or 0 when there is no recording to play. */
-  function play(name, out, t, {level = 1, low = .96, high = 1.04} = {}) {
+  /** Plays one take of `name` at time t and returns when it ends, or 0 when there is no recording to play. `lasts`: only
+      its first seconds (one stroke of several), faded out. */
+  function play(name, out, t, {level = 1, low = .96, high = 1.04, lasts = Infinity} = {}) {
     const entry = TAKES[name]; if (!buffer || !entry) return 0;
     const [volume, takes] = entry; let k = Math.floor(Math.random() * takes.length); if (takes.length > 1 && k === last[name]) k = (k + 1) % takes.length; last[name] = k;
-    const [start, length] = takes[k], source = ctx.createBufferSource(), gain = ctx.createGain(), rate = low + (high - low) * Math.random();
-    source.buffer = buffer; source.playbackRate.value = rate; gain.gain.value = volume * level; source.connect(gain); gain.connect(out);
+    const [start, whole] = takes[k], length = Math.min(whole, lasts), source = ctx.createBufferSource(), gain = ctx.createGain(), rate = low + (high - low) * Math.random();
+    source.buffer = buffer; source.playbackRate.value = rate; gain.gain.value = volume * level; if (length < whole) { gain.gain.setValueAtTime(volume * level, t + length / rate * .7); gain.gain.linearRampToValueAtTime(0, t + length / rate); } source.connect(gain); gain.connect(out);
     playing.set(gain, name); source.onended = () => { playing.delete(gain); source.disconnect(); gain.disconnect(); };
     source.start(t, start, length + .06); return t + length / rate;     // the pause between two takes is longer than this
   }

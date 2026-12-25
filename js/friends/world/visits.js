@@ -84,14 +84,14 @@ export function createVisits({scene, camera, groundY, onIn, onOut, water = 0, fa
     // 'ashore'
     if (reduced || t >= RISE + SHAKE + .15) { end(); return null; }
     over(.03, () => splash(sea, 40, .85)); if (t < RISE) { at.yaw = there + Math.PI; const p = arc({...sea, y: water - .9}, bank, ease(t / RISE), 1.0); return {...p, floor: Math.min(p.y, bank.y), yaw: at.yaw, moving: false, speed: 0, state: {action: 'trick', trick: 'surface', u: t / RISE}}; }
-    turn(.35, dt * 7); const u = Math.min(1, (t - RISE) / SHAKE); fling(dt, u, bank.x, bank.y, bank.z); return {...bank, yaw: at.yaw, moving: false, speed: 0, state: {action: 'trick', trick: 'shake', u}};
+    over(RISE, () => cue('shake')); turn(.35, dt * 7); const u = Math.min(1, (t - RISE) / SHAKE); fling(dt, u, bank.x, bank.y, bank.z); return {...bank, yaw: at.yaw, moving: false, speed: 0, state: {action: 'trick', trick: 'shake', u}};
   }
   /** Up through the hole in the lodge's floor and a shake; null once he is dry. */
   function emerge(dt, time, reduced, dusk) {
     const was = arrive; arrive += dt; const y = room.y, m = room.mouth, pool = {x: room.pool.x, z: room.pool.z, y: y - 1.5}, edge = {x: m.x, z: m.z, y}; room.update(dt, time, at, reduced, dusk);
     if (was <= .05 && arrive > .05) { splash({x: pool.x, y: y + .08, z: pool.z}, 20, .55); room.splash(); }
     if (arrive < RISE) { const p = arc(pool, edge, ease(arrive / RISE), .95); at.x = p.x; at.z = p.z; return {...p, floor: Math.min(p.y, y), yaw: at.yaw, moving: false, speed: 0, state: {action: 'trick', trick: 'surface', u: arrive / RISE}}; }
-    at.x = m.x; at.z = m.z; const u = (arrive - RISE) / SHAKE; room.wet(u > .2 && u < .9); turn(.25, dt * 6); if (u >= 1) { arrive = -1; room.wet(false); goal = free(room.hall.x, room.hall.z); return null; }
+    at.x = m.x; at.z = m.z; if (was < RISE) cue('shake'); const u = (arrive - RISE) / SHAKE; room.wet(u > .2 && u < .9); turn(.25, dt * 6); if (u >= 1) { arrive = -1; room.wet(false); goal = free(room.hall.x, room.hall.z); return null; }
     fling(dt, u, at.x, y, at.z); return {x: at.x, y, z: at.z, yaw: at.yaw, moving: false, speed: 0, state: {action: 'trick', trick: 'shake', u}};
   }
   /** Through the falling water: from the pool into the cave behind it (u 0…1), or `back` out again. */
@@ -138,7 +138,7 @@ export function createVisits({scene, camera, groundY, onIn, onOut, water = 0, fa
       if (phase === 'room' && arrive >= 0) { const v = emerge(dt, time, reduced, dusk); if (v) return v; }
       if (phase === 'in' && place.pool) return burst(dt, reduced, false);
       if (phase === 'in') { const u = ease(t / (climb ? .4 : IN)), v = climb ? ease((t - .3) / (last - .3)) : 0, x = from.x + (hole.x - from.x) * u + (top.x - hole.x) * v, z = from.z + (hole.z - from.z) * u + (top.z - hole.z) * v, to = place.peek ? place.yaw : Math.atan2(hole.x - from.x, hole.z - from.z); turn(to, dt * 9); return {x, y: (from.y ?? groundY(from.x, from.z)) + climb * v, z, yaw: at.yaw, moving: false, speed: 1.6, state: {action: 'trick', trick: place.peek ? 'peek' : climb ? 'climb' : 'crawl', u: Math.min(1, t / last)}}; }
-      if (dry >= 0) { dry += dt; const u = Math.min(1, dry / SHAKE); room.update(dt, time, at, reduced, dusk); if (u >= 1) dry = -1; else { fling(dt, u, at.x, room.y, at.z); return {x: at.x, y: room.y, z: at.z, yaw: at.yaw, moving: false, speed: 0, state: {action: 'trick', trick: 'shake', u}}; } }
+      if (dry >= 0) { if (!dry) cue('shake'); dry += dt; const u = Math.min(1, dry / SHAKE); room.update(dt, time, at, reduced, dusk); if (u >= 1) dry = -1; else { fling(dt, u, at.x, room.y, at.z); return {x: at.x, y: room.y, z: at.z, yaw: at.yaw, moving: false, speed: 0, state: {action: 'trick', trick: 'shake', u}}; } }
       // a room that looks another way than north: the stick means left, right, on and back as the child sees them
       if (room.dir) { const [fx, fz] = room.dir, x = dx, z = dz; dx = -fz * x - fx * z; dz = fx * x - fz * z; }
       let vx = 0, vz = 0; const push = Math.hypot(dx, dz);
