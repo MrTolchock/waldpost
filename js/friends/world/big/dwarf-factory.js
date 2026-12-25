@@ -180,7 +180,7 @@ export function createDwarfFactory({x: cx, z: cz, renderer = null, scene = null,
     lean(dx, dy) { if (free < .5) { turned = yaw; raised = pitch; } free = 1; rest = 9; const w = narrow ? .4 : .2; turned = clamp(turned - dx * (narrow ? .55 : .5), -w, w); raised = clamp(raised + dy * .35, -.12, .12); },
     /** A tap, as a ray: a dwarf waves, a lantern swings, a machine shows what it can do; false: beside the window, he goes on. */
     poke(ray) {
-      const k = (cz - ray.origin.z) / ray.direction.z, x = ray.origin.x + ray.direction.x * k - cx, y = ray.origin.y + ray.direction.y * k - ROOM_Y; if (Math.hypot(x, y - EYE) > HOLE + .1) return false; if (!step) return true;
+      const k = (cz - ray.origin.z) / ray.direction.z, x = ray.origin.x + ray.direction.x * k - cx, y = ray.origin.y + ray.direction.y * k - ROOM_Y; if (Math.hypot(x, y - EYE) > HOLE - .02) return false; if (!step) return true;
       let best = null, score = 1; const near = (p, r, f, k = 1) => { const q = ray.distanceToPoint(local.copy(p).add(group.position)) / r * k; if (q < score) { score = q; best = f; } };
       for (const d of dwarfs) { if (!d.root.visible) continue; d.root.getWorldPosition(local); const p = local.clone(); p.y += .45 * d.h; near(p, .36, () => { if (d.sleeps) { d.turnOver = 1; cue('hammock', p); return; } d.wave = 3.2; cue('hop', p); }, .8); }
       works.root.traverse(o => { if (o.piece !== 'lanternframe' || !o.visible || o.parent === works.root) return; o.getWorldPosition(local); const p = local.clone(); p.y -= .22; near(p, .22, () => { swingAt(o); cue('chime', p); }, .8); });
