@@ -391,3 +391,13 @@ The owner's wish («pulls up basket and drinks from it or something like that»)
 - **Fuchs draws water**: from a mossy boulder he lets the bucket down, winds it up, takes it in both paws, drinks facing the child, pours the rest on the forget-me-nots and hangs it back. With reduced motion he only stands there and drinks.
 - **Sounds**: real recordings (crank, splash in a well, lapping, water), credited under Tonaufnahmen und Lizenzen.
 - Drawing time beside the well on a test computer about 6 % more, with much scatter between runs; not measured on the iPad.
+
+## The cave behind the waterfall — 25 December 2026, Entwicklung 12.1.9
+
+The owner's wish («also polish the cave behind the waterfall but dont overdo that one»), taken as shown on a playable page beside today's cave. No Rätsel screen, picture or fingerprint changes.
+
+- **Same place**: the room, its opening, the view, the paw in the water and the sound stay as they were.
+- **Rock** in beds with cracks, wet shine and patches of moss, with the relief of the cliff outside, instead of blurred walls with bright lines. The only light comes in through the water.
+- **Dipper** with feathers, a short tail and feet, standing on a ledge; a shaggy nest of moss with the three young ones inside its door.
+- **Ferns** with full fronds that stir a little; a puddle that mirrors the falling water.
+- Drawing time on a test computer about 15 % less, because the rock is drawn first and the wood behind it is not painted; not measured on the iPad.
