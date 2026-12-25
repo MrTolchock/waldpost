@@ -609,7 +609,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     if (!aimed) aimed = {x: pos.x, z: pos.z, eye: new THREE.Vector3()};
     if (aimed.on !== far) { aimed.on = far; moodSnap = true;
       if (far.back) { aimed.id = null; pos.set(aimed.x, 0, aimed.z); wideView(); }
-      else { const id = aimed.id = REACHED[far.n % REACHED.length], f = friends[id]; f.to = null; f.moving = false; pos.set(f.x, 0, f.z + 2.4); streamer.setView({back: 14, tan: 1, near: .8, far: 64}); } }
+      else { const id = aimed.id = REACHED[far.n % REACHED.length], f = friends[id]; f.to = null; f.moving = false; pos.set(f.x, 0, f.z + 2.4); streamer.setView({back: 9, tan: .6, near: .45, far: 44}); } }
     const f = friends[aimed.id]; if (f) { const y = f.rig.group.position.y, e = aimed.eye.set(f.x + .9, 0, f.z + 6.4); e.y = Math.max(y + f.h * .5 + 1, groundY(e.x, e.z) + 1); visits.seen.set(f.x, y + f.h * .55 + .32, f.z); }
     if (!far.ready) { streamer.focus(pos.x, pos.z); const g = streamer.pending() ? streamer.gaps() : null; if (!g || !g.holes && !g.plain) { far.ready = true; shadow.force = true; } }
   }
@@ -925,7 +925,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
       raycaster.setFromCamera(new THREE.Vector2(x, y), camera);
       if (visits.busy) { const g = visits.tap(raycaster); if (g) onMove({event: 'movement_destination', destination: visits.kind, x: r1(g.x), z: r1(g.z), area: 'forest'}); return; }
       if (raycaster.intersectObject(courier, true).length) { courierGoal = null; courierPath = []; courierWait = 20; if (mailPos.distanceTo(pos) < 3.2) onAction('mailman'); else walkTo(mailPos.clone(), 'mailman'); return; }
-      if (caveK < .5) { const t = thingAt(x, y); if (t?.kind === 'place') { onAction(t.id); return; } if (t) { goTo(t); return; } }
+      if (caveK < .5) { const t = thingAt(x, y); if (t?.kind === 'place') { onAction(t.id); return; } if (t?.secret && reaction && secrets.again(t.kind)) return; if (t) { goTo(t); return; } }
       // In the cave a tap means a spot on its floor (the terrain behind the walls is the hillside's); outside, a tap
       // on the hill over the cave means the hill, not the cave floor underneath it.
       const T = WORLD.terrain, under = (x, z) => T.cave(x, z).roof > .5;

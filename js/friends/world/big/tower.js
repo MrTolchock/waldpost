@@ -78,8 +78,8 @@ export function createTower({x: cx, y: Y, z: cz}) {
   const rail = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.round(l / .34); for (let i = 0; i <= n; i++) { const u = i / n, x = a[0] + (b[0] - a[0]) * u, z = a[1] + (b[1] - a[1]) * u; pole([x, 0, z], [x, .86, z], .024, '#94704b'); } pole([a[0], .12, a[1]], [b[0], .12, b[1]], .03, '#94704b'); pole([a[0], .88, a[1]], [b[0], .88, b[1]], .05, light); };
   rail([-HW, FRONT], [HW, FRONT]); rail([HW, FRONT], [HW + .5, 1.6]); rail([-HW, FRONT], [-HW - .12, -.25]);
   // the posts of the roof and the edge of it overhead
-  for (const s of [-1, 1]) { pole([s * HW, -.05, FRONT], [s * HW, 2.95, FRONT], .1); pole([s * HW, 2.15, FRONT], [s * (HW - .6), 2.78, FRONT], .05, '#94704b'); }
-  board(HW * 2 + 1.4, .17, .15, 0, 2.86, FRONT, null, '#a07a54');
+  for (const s of [-1, 1]) { pole([s * HW, -.05, FRONT], [s * HW, 3.25, FRONT], .1); pole([s * HW, 2.45, FRONT], [s * (HW - .6), 3.08, FRONT], .05, '#94704b'); }
+  board(HW * 2 + 1.4, .17, .15, 0, 3.16, FRONT, null, '#a07a54');
   // the stairs come up on the left
   for (const z of [.02, .92]) { pole([-HW - .1, -.05, z], [-HW - .1, .95, z], .055); pole([-HW - .1, .88, z], [-HW - 1.3, -.1, z], .038, light); } for (let k = 0; k < 4; k++) board(.3, .05, .84, -HW - .42 - k * .3, -.16 - k * .22, .47);
 
