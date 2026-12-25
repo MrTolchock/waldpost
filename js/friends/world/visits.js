@@ -115,7 +115,7 @@ export function createVisits({scene, camera, groundY, onIn, onOut, water = 0, fa
     get kind() { return kind; }, get open() { return inside() && !!room.open; },
     get inside() { return inside(); }, /** In the leap, under water or climbing out of the pond. */ get diving() { return phase === 'dive' || phase === 'ashore'; }, get busy() { return !!phase; }, get place() { return room && {x: at.x, y: room.y, z: at.z}; }, get room() { return room; },
     /** Fuchs stands in front of place `k` at `pos` and goes in. */
-    enter(k, pos, yaw, afloat = false) { if (phase) return; kind = k; place = all[k]; room = build(k); floor.constant = -room.y; phase = place.dive ? 'dive' : 'in'; t = 0; ducks = afloat; if (afloat) t = RUN + LEAP - DUCK; from = {x: pos.x, z: pos.z}; at.yaw = yaw; },
+    enter(k, pos, yaw, afloat = false) { if (phase) return; kind = k; place = all[k]; room = build(k); room.load?.(); floor.constant = -room.y; phase = place.dive ? 'dive' : 'in'; t = 0; ducks = afloat; if (afloat) t = RUN + LEAP - DUCK; from = {x: pos.x, z: pos.z}; at.yaw = yaw; },
     /** Out through the tunnel; `now`: at once, without the way (a letter, a teleport). */
     leave(now = false) { if (!phase) return; if (now) { const was = inside(); end(); dark = 0; veil.visible = false; if (was || place.pool || ducks) onOut(place.stand, place.yaw); return; } if (phase === 'room') { phase = 'out'; t = 0; goal = null; } },
     /** A tap in the room, as a ray from the camera. */
