@@ -276,12 +276,12 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   const ROUND = [[21.5, -8.2], [30, 14], [7, 22], [2, 8], [-18, 4.6], [-9, -14], [3.2, -.8]];
 
   /* ---------- guidance: fireflies from Fuchs toward the invited friend ---------- */
-  // A string of fireflies along the way: the near ones large and bright, the far ones small, each with a bright
-  // heart and a soft halo, swaying on its own, and a wave of light that runs along them towards the friend.
-  const FLIES = 13, flyTex = canvasTex(64, 64, (g) => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,245,1)'); r.addColorStop(.16, 'rgba(255,250,205,.98)'); r.addColorStop(.34, 'rgba(255,226,120,.6)'); r.addColorStop(.62, 'rgba(226,236,120,.22)'); r.addColorStop(1, 'rgba(200,230,110,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); });
+  // A short string of small fireflies along the way: the near ones a little larger and brighter than the far ones, each
+  // with a bright heart and a soft halo, swaying on its own, and a gentle shimmer that runs along them towards the friend.
+  const FLIES = 7, FLY_FIRST = 1.4, FLY_GAP = 1.02, flyTex = canvasTex(64, 64, (g) => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,245,1)'); r.addColorStop(.16, 'rgba(255,250,205,.98)'); r.addColorStop(.34, 'rgba(255,226,120,.6)'); r.addColorStop(.62, 'rgba(226,236,120,.22)'); r.addColorStop(1, 'rgba(200,230,110,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); });
   const fireflies = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(new Array(FLIES * 3).fill(0), 3)).setAttribute('aK', new THREE.Float32BufferAttribute(Array.from({length: FLIES}, (_, k) => k / (FLIES - 1)), 1)),
     new THREE.ShaderMaterial({transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, uniforms: {uMap: {value: flyTex}, uTime: {value: 0}, uScale: {value: 600}, opacity: {value: 1}},
-      vertexShader: 'attribute float aK;uniform float uTime,uScale;varying float vGlow;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);float wave=pow(max(0.,sin(aK*7.5-uTime*2.6)),3.),twinkle=.85+.15*sin(uTime*5.+aK*41.);vGlow=(.62+.38*wave)*twinkle*(1.-.35*aK);gl_PointSize=(.8-.36*aK)*(1.+.35*wave)*uScale/-mv.z;gl_Position=projectionMatrix*mv;}',
+      vertexShader: 'attribute float aK;uniform float uTime,uScale;varying float vGlow;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);float wave=pow(max(0.,sin(aK*5.-uTime*2.6)),3.),twinkle=.85+.15*sin(uTime*5.+aK*41.);vGlow=(.76+.24*wave)*twinkle*(1.-.25*aK);gl_PointSize=(.64-.2*aK)*(1.+.15*wave)*uScale/-mv.z;gl_Position=projectionMatrix*mv;}',
       fragmentShader: 'uniform sampler2D uMap;uniform float opacity;varying float vGlow;void main(){vec4 c=texture2D(uMap,gl_PointCoord);gl_FragColor=vec4(c.rgb*c.a*vGlow*opacity*1.02,1.);}'}));
   fireflies.name = 'letter-fireflies'; fireflies.visible = false; fireflies.frustumCulled = false; fireflies.renderOrder = 6; scene.add(fireflies);
   let guideTarget = null, guidePoints = [], guideFrom = new THREE.Vector3(Infinity, 0, Infinity), guideEnd = new THREE.Vector3(Infinity, 0, Infinity), guideNext = 0;
@@ -669,13 +669,13 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     while (guidePoints.length > 1 && guidePoints[0].distanceTo(pos) < 1.9) guidePoints.shift();
     // fireflies spaced along the route ahead of Fuchs
     const line = [pos.clone().setY(0), ...guidePoints], p = fireflies.geometry.attributes.position, reduced = window.FK.reduced;
-    let seg = 0, along = 0, target = 1.1;
-    for (let k = 0; k < FLIES; k++, target += .8) {
+    let seg = 0, along = 0, target = FLY_FIRST;
+    for (let k = 0; k < FLIES; k++, target += FLY_GAP) {
       while (seg < line.length - 1 && along + line[seg].distanceTo(line[seg + 1]) < target) { along += line[seg].distanceTo(line[seg + 1]); seg++; }
       const a = line[Math.min(seg, line.length - 1)], b = line[Math.min(seg + 1, line.length - 1)], l = a.distanceTo(b) || 1, u = Math.min(1, (target - along) / l), t = reduced ? 0 : time, x = a.x + (b.x - a.x) * u + Math.sin(k * 1.9 + t * .9) * .22 + Math.sin(k * 5.1 + t * 2.3) * .06, z = a.z + (b.z - a.z) * u + Math.cos(k * 2.7 + t * .7) * .14;
       p.setXYZ(k, x, groundY(x, z) + .5 + k * .012 + Math.sin(k * 2.3 + t * 1.9) * .15, z);
     }
-    p.needsUpdate = true; const u = fireflies.material.uniforms; u.uTime.value = reduced ? 0 : time; u.opacity.value = 1; u.uScale.value = height / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+    p.needsUpdate = true; const u = fireflies.material.uniforms; u.uTime.value = reduced ? 0 : time; u.opacity.value = .92; u.uScale.value = height / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
   }
   /* The postman and the friends are heard when they walk, too: where each one is, what is under his feet, how heavy he
      is, and when his feet come down (as `footfalls`). Only those near enough to be heard. */
