@@ -68,7 +68,7 @@ export const HILLS = [[-10, -90, 30, 5], [-62, -82, 34, 6.5], [30, -94, 24, 4], 
 /* Clearings without trees: [x, z, radius]. Those of the small things to discover are centred a little to the south
    of them, the side the camera looks from, so tree crowns do not hang in front of them. */
 export const GLADES = [[1, -3, 15], [52, 44, 11], [-30, -61, 6.5], [86, -6, 7], [-57, 53, 7], [-32, 10, 6], [61, -50, 10], [33, -15, 15], [13, 22, 4], [-51, -54.5, 6], [-49.5, -47, 8], [-10.5, -30.5, 5.5], [52, 14, 5], [-17, 12, 4.5], [-70, 23.5, 6.5], [27, 19.5, 5.5], [-12.5, -32, 4], [2.5, 32.5, 4.5], [41, 24, 4.5], [-6.5, 43.5, 6.5], [-83, 16.5, 4],
-  [90, 60.5, 8.5], [72, 50, 6], [83, 79.5, 5], [76.5, 84.5, 5], [69.5, 88, 4.5], [58, 89.6, 4.2]];   // the hill in the south-east: lookout tower, swing, the three stops of the fitness trail, the dormouse's hazel
+  [72, 50, 6], [83, 79.5, 5], [76.5, 84.5, 5], [69.5, 88, 4.5], [58, 89.6, 4.2]];   // the hill in the south-east: swing, the three stops of the fitness trail, the dormouse's hazel
 
 /* Views without trees [x, z, radius]: the ground stays wood, but no tree stands between the camera (some 14 m south of
    Fuchs and 9 m up) and what he looks at. The first one: the waterfall and its pool. */
@@ -102,7 +102,7 @@ export const TRAILS = [
   // a third number is the way's height there)
   {id: 'ibex-cave', pts: [[86.6, -46.2], [72.6, -47.4, 4.4], [70.9, -49.2, 5.2], [72.8, -50.8, 6], [80.6, -52.4, 10.4], [80.2, -55, 11.3], [77.2, -55.1], [75.6, -54.6], [74.4, -53.8]], w: .7, ramp: 7},
   {id: 'swamp-birch', pts: [[-42.8, 63.6], [-46.5, 60], [-51, 56.6], [-55.5, 52.2]], w: .75},   // from the far end of the Steg to Blaumeise
-  {id: 'hill', pts: [[51, 42.5], [60, 45], [72, 49.6], [82, 56], [89.5, 62.5], [90, 72], [84, 82], [72, 88], [58, 90], [46, 82], [38, 74], [30, 68]], w: .75},   // over the hill in the south-east: past the swing and the lookout tower, along the fitness trail and home by the hazels
+  {id: 'hill', pts: [[51, 42.5], [60, 45], [72, 49.6], [82, 56], [89.5, 62.5], [90, 72], [84, 82], [72, 88], [58, 90], [46, 82], [38, 74], [30, 68]], w: .75},   // over the hill in the south-east: past the swing, along the fitness trail and home by the hazels
 ];
 /* Trails graded into steep ground so that Fuchs can climb it: along the first `ramp` points of the trail the ground
    rises evenly (by the way walked) between the heights given at its points (the hillside's own height at the first and
@@ -188,8 +188,7 @@ export const TREES = [
 export const ROCKS = [[74.2, -56.3, 1.45, 1.05], [76.7, -56.7, .8, .9], [72.6, -55.6, .7, .8], [-5.2, -4.2, 1.05, 1.6], [-2, 9, .65, .9], [9.6, 1.2, .6, .8], [57.6, -54.4, 1.5, 1.7], [66.4, -47.6, 1.2, 1.3], [-70, 8, .9, 1], [50.5, 48.4, .8, .9]];
 /* Further colliders [x, z, radius]: the den tree, the stump, the lodge, the beaver's stack of poles, the badger's sett. */
 export const SOLIDS = [[0, -8, 3.05], [-33.4, 11.2, .95], [37.5, -18.6, 2.3], [20.8, -16.9, .6], [-53.4, -58.3, 2.6], [50.75, 13.18, 0.82], [51.58, 12.73, 0.82], [52.42, 12.27, 0.82], [53.25, 11.82, 0.82], [-67.61, 22.74, 0.5], [-69.45, 24.44, 0.5], [-71.83, 23.7, 0.5], [-72.39, 21.26, 0.5], [-70.55, 19.56, 0.5], [-68.17, 20.3, 0.5], [-17, 10, 0.42], [-22, 31.5, 0.75], [-34, 36, 0.75], [38, 29, 0.75], [6.2, 9.5, 1], [5, -1.4, .15], [-5, 1.8, .15], [3.6, 6, .15], [27, 17.5, 1], [-8.6, 41.3, .95], [-7.4, 41.7, .95], [-4.6, 42.3, .85], [-2.9, 41.2, .45], [31.4, 12, .16], [-30.5, 12.3, .16], [-12.5, -33.5, .85], [2.5, 30.5, .42], [41, 22, .42], [80.6, -95.6, .3], [84.6, -91.6, .5], [-82.4, 4.6, .55], [-85.3, 3.7, .16], [-85.3, 5.5, .16], [-83.15, 5.55, .16],
-  [90, 56.3, 2.7], [88.3, 59.9, .95], [90, 59.9, .95], [91.8, 59.9, 1.05],
-  [80.4, 77.2, 0.35], [81.5, 77.2, 0.35], [82.6, 77.2, 0.35], [83.7, 77.2, 0.35], [84.8, 77.2, 0.35], [74.85, 81.65, 0.2], [74.85, 82.4, 0.2], [74.85, 83.15, 0.2], [76.6, 81.65, 0.2], [76.6, 82.4, 0.2], [76.6, 83.15, 0.2], [78.35, 81.65, 0.2], [78.35, 82.4, 0.2], [78.35, 83.15, 0.2], [67.95, 85.8, .25], [70.85, 85.8, .25], [79.3, 76.45, .15], [73.95, 81.35, .15], [67.2, 85.5, .15], [58, 87.4, .8]];
+  [80.4, 77.2, 0.35], [81.5, 77.2, 0.35], [82.6, 77.2, 0.35], [83.7, 77.2, 0.35], [84.8, 77.2, 0.35], [73.9, 81.65, 0.2], [73.9, 82.4, 0.2], [73.9, 83.15, 0.2], [76.6, 81.65, 0.2], [76.6, 82.4, 0.2], [76.6, 83.15, 0.2], [79.3, 81.65, 0.2], [79.3, 82.4, 0.2], [79.3, 83.15, 0.2], [67.95, 85.8, .25], [70.85, 85.8, .25], [79.3, 76, .15], [73, 81.35, .15], [67.2, 85.5, .15], [58, 87.4, .8]];
 
 if (christmasTime()) SOLIDS.push([CHRISTMAS_TREE.x, CHRISTMAS_TREE.z, CHRISTMAS_TREE.r]);   // the Tannenbaum beside the den stands only at Christmas time
 /* The cave's crystals, stalagmites, columns and lake are in the way too. */
@@ -238,7 +237,6 @@ export const WONDERS = [
   {id: 'wonder-14', kind: 'apple', x: 2.5, z: 30.5, r: 24},
   {id: 'wonder-15', kind: 'apple', x: 41, z: 22, r: 24},
   {id: 'wonder-17', kind: 'highseat', x: -82.4, z: 4.6, r: 40, box: [-1.75, 0], floor: 3.05},   // the Hochsitz at the edge of the meadow, south of the Reh; its box [across, along] from the tree and how high its floor is
-  {id: 'wonder-18', kind: 'tower', x: 90, z: 56.6, r: 52},   // the lookout tower on the hill in the south-east (tower.js)
 ];
 
 /* Landmark sites: objects built when Fuchs comes near (centre and radius decide when). */

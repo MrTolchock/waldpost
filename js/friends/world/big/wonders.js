@@ -9,7 +9,6 @@ import {rng} from '../noise.js';
 import {Buffer, trunkGeometry, rootGeometries, crownCards, leafCard, instanced, weld} from '../tiles.js';
 import {canvasTex, patch} from '../textures.js';
 import {wellWorks} from './well.js';
-import {towerParts} from './tower.js';
 
 const TAU = Math.PI * 2;
 function tinted(g, [r, gr, b]) { const c = new Float32Array(g.attributes.position.count * 3); for (let k = 0; k < c.length; k += 3) { c[k] = r; c[k + 1] = gr; c[k + 2] = b; } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); return g; }
@@ -244,8 +243,6 @@ export function wonderSteps(site, look, world, group) {
       for (const e of [-1, 1]) { add('wood', new THREE.CylinderGeometry(.014, .02, .55, 5).rotateZ(e * -1.05), [.5, .36, .24], sx + e * .5, sy + 1.03, sz); add('wood', new THREE.CylinderGeometry(.01, .012, .16, 4).rotateZ(e * -.2), [.5, .36, .24], sx + e * .66, sy + 1.2, sz); }
       add('rock', new THREE.CylinderGeometry(.26, .26, .03, 14), [.16, .15, .17], sx, sy + 1.55, sz); add('rock', new THREE.CylinderGeometry(.16, .17, .26, 14), [.16, .15, .17], sx, sy + 1.69, sz); add('rock', new THREE.CylinderGeometry(.172, .172, .05, 14), [1.2, .2, .16], sx, sy + 1.6, sz);
       add('rock', new THREE.TorusGeometry(.2, .05, 6, 14).rotateX(Math.PI / 2), [1.25, .22, .18], sx, sy + 1.17, sz); add('rock', new THREE.BoxGeometry(.09, .34, .04).rotateZ(.2), [1.25, .22, .18], sx + .14, sy + 1.02, sz + .2); },
-    // the lookout tower: tower.js
-    *tower() { yield* towerParts((name, g, colour, x, y, z) => { if (!g.attributes.uv) g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2)); add(name, g, colour, x0 + x, y0 + y, z0 + z); }, (x, z) => ground(x0 + x, z0 + z) - y0, R); },
     sign() { add('wood', new THREE.CylinderGeometry(.06, .085, 1.9, 7), [.85, .66, .5], x0, y0 + .95, z0);
       site.arms.forEach((a, k) => { const sh = new THREE.Shape(); sh.moveTo(0, -.1); sh.lineTo(.62, -.1); sh.lineTo(.8, 0); sh.lineTo(.62, .1); sh.lineTo(0, .1); sh.closePath();
         add('wood', new THREE.ExtrudeGeometry(sh, {depth: .045, bevelEnabled: false}).translate(.02, 0, -.022).rotateY(-a), [1.25, 1, .72], x0, y0 + 1.68 - k * .27, z0); });

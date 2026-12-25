@@ -56,7 +56,7 @@ export function pelt({fine = 260, sheen = '#ffffff', shine = .35, deep = .6}) {
   };
   m.customProgramCacheKey = () => 'pelt';
   return {
-    over(mesh) { const g = new THREE.InstancedBufferGeometry(); Object.assign(g.attributes, mesh.geometry.attributes); g.setIndex(mesh.geometry.index); g.instanceCount = LAYERS - 1; const o = new THREE.Mesh(g, m); o.name = 'pelt'; o.frustumCulled = false; mesh.add(o); parts.push(o); return mesh; },
+    over(mesh) { const g = new THREE.InstancedBufferGeometry(); Object.assign(g.attributes, mesh.geometry.attributes); g.setIndex(mesh.geometry.index); g.instanceCount = LAYERS - 1; const o = mesh.isSkinnedMesh ? new THREE.SkinnedMesh(g, m) : new THREE.Mesh(g, m); if (mesh.isSkinnedMesh) o.bind(mesh.skeleton, mesh.bindMatrix); o.name = 'pelt'; o.frustumCulled = false; mesh.add(o); parts.push(o); return mesh; },
     /** Fewer layers from further away, none from afar. */
     far(d) { const n = d < 9 ? LAYERS : d < 15 ? 6 : 0; uniforms.peLayers.value = n || 1; for (const o of parts) { o.visible = n > 0; o.geometry.instanceCount = Math.max(1, n - 1); } },
   };

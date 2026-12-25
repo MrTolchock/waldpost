@@ -47,7 +47,8 @@ export function oakSwing(c) {
       if (!run.off) {
         const level = Math.min(HIGH.length - 1, run.taps); swing(dt, HIGH[level]);
         // he lets go on the way up at the front: after the last tap, or by himself when nobody taps any more
-        const leave = run.taps >= HIGH.length || t - Math.max(run.last, UP) > ALONE; if (leave && omega > 0 && theta > .55 * HIGH[level] && theta < .8 * HIGH[level]) { const s = seat(), v = Math.min(3.3, omega * LONG); run.off = {t, x: s.x, y: s.y - SIT[0], z: s.z, h: v * Math.cos(theta), v: v * Math.sin(theta) + .5}; let y = 0, q = 0; do { q += .01; y = run.off.y + run.off.v * q - G / 2 * q * q; } while (y > g(run.off.x + FACE[0] * run.off.h * q, run.off.z + FACE[1] * run.off.h * q)); run.off.air = q; }
+        const leave = run.taps >= HIGH.length || t - Math.max(run.last, UP) > ALONE; if (leave && omega > 0 && theta > .55 * HIGH[level] && theta < .8 * HIGH[level]) { const s = seat(), v = Math.min(3.3, omega * LONG); run.off = {t, x: s.x, y: s.y - SIT[0], z: s.z, h: v * Math.cos(theta), v: v * Math.sin(theta) + .5}; let y = 0, q = 0; do { q += .01; y = run.off.y + run.off.v * q - G / 2 * q * q; } while (y > g(run.off.x + FACE[0] * run.off.h * q, run.off.z + FACE[1] * run.off.h * q)); run.off.air = q; omega *= .7; }   // as he pushes off, the board falls back
+       
         else { const s = seat(LONG + SIT[0]), pump = Math.max(-1, Math.min(1, omega / (.35 + 1.3 * HIGH[level]))); return {state: trick('swing', {tilt: theta, pump}), yaw: YAW, at: {x: s.x - FACE[0] * SIT[1], y: s.y, z: s.z - FACE[1] * SIT[1]}, flat: true, look: {x: at.x + FACE[0] * Math.sin(theta) * .9, z: at.z + .3, up: 1}}; }
       }
       swing(dt, null); const o = run.off, q = t - o.t, w = Math.min(q, o.air), x = o.x + FACE[0] * o.h * w, z = o.z + FACE[1] * o.h * w, foot = {x, z};

@@ -1,7 +1,6 @@
 /* The secret places Fuchs can visit: Dachs' sett (big/sett-room.js), Biber's lodge (big/lodge-room.js) by a dive into
    the pond, the hollow of the Eule's tree (big/lookout.js), from which he looks out over the wood, and the Hochsitz at
-   the edge of the meadow (big/high-seat.js), from which he watches the Reh, also through field glasses, the lookout
-   tower (big/tower.js), up whose stairs he runs and whose telescope reaches his friends all over the forest, and
+   the edge of the meadow (big/high-seat.js), from which he watches the Reh, also through field glasses, and
    the cave behind the waterfall (big/fall-cave.js), into which he jumps from the pool, and the crystal chamber behind
    the door in the cave's hall (big/geode.js). Into the toadstool house he only
    looks, through its window (big/dwarf-factory.js). He goes in, the picture goes dark for a moment, and he comes out in the room, where he walks about on its own small floor;
@@ -13,27 +12,25 @@ import {createSettRoom} from './big/sett-room.js';
 import {createLodgeRoom} from './big/lodge-room.js';
 import {createLookout} from './big/lookout.js';
 import {createHighSeat} from './big/high-seat.js';
-import {TOWER, climbing, createTower} from './big/tower.js';
 import {createDwarfFactory} from './big/dwarf-factory.js';
 import {createFallCave} from './big/fall-cave.js';
 import {createGeode} from './big/geode.js';
 import {craftPictures} from './big/craft.js';
 import {createSpray} from './spray.js';
 
-const IN = .95, OUT = .75, SPEED = 2.3, STAIRS = 3.7, ease = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u);
+const IN = .95, OUT = .75, SPEED = 2.3, ease = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u);
 const ahead = f => ({x: SETT[0] + Math.sin(SETT[2]) * f, z: SETT[1] + Math.cos(SETT[2]) * f});
 
 /* The lookout stands a little west of the tree and higher than it is, where the view is widest: nobody can tell.
    hole: where he goes in; stand: where he stops in front of it; yaw: how he faces when he is out again; up: how high
    above the ground the hole is to the finger; dive: where he leaps into the pond from there; climb: how far he climbs
-   (top: where the ladder ends); way: points along which he runs up the stairs; touch: what a finger may hit to send him in, as balls [x, height, z, radius (m)], for the whole of a place counts, not only
+   (top: where the ladder ends); touch: what a finger may hit to send him in, as balls [x, height, z, radius (m)], for the whole of a place counts, not only
    its small door; outside: what must not be seen from the room, which stands in its place;
    peek: he does not go in but looks through the window of the toadstool house, from outside;
    pool, away, water: into the cave behind the waterfall he jumps from the water, and back into it. */
 function places(groundY, falls, look, {renderer, scene, heard}) {
   const oak = TREES.find(t => t[3]?.kind === 'hollow'), lodge = {x: 37, z: -17.75}, seat = WONDERS.find(w => w.kind === 'highseat'), box = {x: seat.x + seat.box[0], z: seat.z + seat.box[1]};
   const house = WONDERS.find(w => w.kind === 'fairyhouse'), before = f => ({x: house.x + Math.sin(house.yaw) * f + Math.cos(house.yaw) * .36, z: house.z + Math.cos(house.yaw) * f - Math.sin(house.yaw) * .36});
-  const tower = WONDERS.find(w => w.kind === 'tower'), foot = groundY(tower.x, tower.z), up = climbing(tower, groundY);
   // the waterfall: along its middle, `s` metres from the lip; he comes and goes through the pool it falls into
   const fall = s => ({x: falls.lip[0] + falls.dir[0] * s, z: falls.lip[1] + falls.dir[1] * s});
   // the door in the back wall of the cave's hall: `out` metres in front of it
@@ -49,8 +46,6 @@ function places(groundY, falls, look, {renderer, scene, heard}) {
     hollow: {hole: {x: oak[0] + .1, z: oak[1] + 1.35}, stand: {x: oak[0] + .1, z: oak[1] + 1.95}, yaw: 0, up: 2.6, size: .8, climb: 1.5, touch: [.8, 1.9, 3.1].map((y, k) => [oak[0] + .1, groundY(oak[0], oak[1]) + y, oak[1] + 1.2, [1, 1.1, 1.4][k]]), make: () => createLookout({T: T(), x: oak[0] - 17, z: oak[1] - 6, y: groundY(oak[0], oak[1]) + 17.5})},
     // the Hochsitz: up the ladder at its back (from its foot to its top), and out of the window over the meadow to the Reh
     highseat: {hole: {x: box.x, z: box.z + 2.05}, top: {x: box.x, z: box.z + .8}, stand: {x: box.x, z: box.z + 2.85}, yaw: .3, up: 2.6, size: 1.6, climb: seat.floor, outside: 'landmarks ' + seat.id, touch: [[box.x, groundY(box.x, box.z) + 4.2, box.z, 2], [box.x, groundY(box.x, box.z) + 2.3, box.z + 1.4, 1.2], [box.x, groundY(box.x, box.z) + 1, box.z + 1.9, 1.1]], make: () => createHighSeat({x: box.x, z: box.z, y: groundY(box.x, box.z) + 5})},
-    // the lookout tower: all of it is there for the finger, from the stairs to the roof
-    tower: {hole: up[up.length - 1], stand: {x: up[0].x - .6, z: up[0].z + .55}, yaw: .35, up: 3, size: 1.6, way: up, outside: 'landmarks ' + tower.id, touch: [[0, 1.2, 3.2, 2.1], [0, 3.6, 2, 2.6], [0, 7, 1.5, 2.8], [0, 10.6, 1, 3], [0, 13.5, 0, 3]].map(([x, h, z, r]) => [tower.x + x, foot + h, tower.z + z, r]), make: () => createTower({x: tower.x, z: tower.z, y: foot + TOWER.floor})},
   };
 }
 
@@ -61,24 +56,17 @@ export function createVisits({scene, camera, groundY, onIn, onOut, water = 0, fa
   const all = places(groundY, falls, look, {renderer, scene, heard}), floor = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
   const veil = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({color: '#0d0805', transparent: true, opacity: 0, depthTest: false, depthWrite: false, fog: false, toneMapped: false}));
   veil.name = 'veil'; veil.position.z = -.9; veil.renderOrder = 40; veil.frustumCulled = false; veil.visible = false; camera.add(veil);
-  /* What one sees through the field glasses of the Hochsitz: two round pictures that run into each other; through the telescope (uOne) one. */
-  const lenses = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({transparent: true, depthTest: false, depthWrite: false, fog: false, toneMapped: false, uniforms: {uAspect: {value: 1}, uOne: {value: 0}},
+  /* What one sees through the field glasses of the Hochsitz: two round pictures that run into each other. */
+  const lenses = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({transparent: true, depthTest: false, depthWrite: false, fog: false, toneMapped: false, uniforms: {uAspect: {value: 1}},
     vertexShader: 'varying vec2 vP;void main(){vP=position.xy;gl_Position=vec4(position.xy,0.,1.);}',
-    fragmentShader: 'varying vec2 vP;uniform float uAspect,uOne;void main(){vec2 p=vP;p.x*=uAspect;float r=mix(min(.86,uAspect*.62),min(.9,uAspect*.94),uOne),s=mix(min(r*.62,uAspect*.96-r),0.,uOne),d=min(length(p-vec2(s,0.)),length(p+vec2(s,0.)))-r;float w=max(fwidth(d),.004);gl_FragColor=vec4(vec3(.045,.035,.03),mix(.34*smoothstep(-.3,0.,d),1.,smoothstep(-w*2.,w*2.,d)));}'}));
+    fragmentShader: 'varying vec2 vP;uniform float uAspect;void main(){vec2 p=vP;p.x*=uAspect;float r=min(.86,uAspect*.62),s=min(r*.62,uAspect*.96-r),d=min(length(p-vec2(s,0.)),length(p+vec2(s,0.)))-r;float w=max(fwidth(d),.004);gl_FragColor=vec4(vec3(.045,.035,.03),mix(.34*smoothstep(-.3,0.,d),1.,smoothstep(-w*2.,w*2.,d)));}'}));
   lenses.name = 'lenses'; lenses.renderOrder = 39; lenses.frustumCulled = false; lenses.visible = false; scene.add(lenses);
-  /* The telescope of the lookout tower goes from friend to friend. far: {n: the how manieth, t: seconds since he sees him, back: he puts it
-     away, ready: what it points at has been built (forest3d.js says so); it stays dark until then}. */
-  const LOOK = 7.5, ROUND = 4; let far = null, looks = 0;
-  /** On to the next friend; after `ROUND` of them he puts the telescope away. */
-  const onward = () => { looks++; if (looks % ROUND) { far = {n: looks, t: 0}; dark = 1; } else lower(); };
   const RAISE = .65, seen = new THREE.Vector3(); let spy = -1;   // seconds since he took the field glasses, -1: they lie on the sill
-  const lower = () => { if (spy < 0) return; if (spy > RAISE) dark = 1; if (far) far = {back: true}; spy = -1; if (room?.glasses) room.glasses.visible = true; };
+  const lower = () => { if (spy < 0) return; if (spy > RAISE) dark = 1; spy = -1; if (room?.glasses) room.glasses.visible = true; };
   const spray = createSpray(scene); let arrive = -1, wetT = 0;
   let kind = 'sett', place = all.sett, room = null, phase = null, t = 0, dark = 0, from = null, goal = null, speed = 0; const at = {x: 0, z: 0, yaw: 0}; let dry = -1, ducks = false;   // he is swimming already, and only dives under
   function build(k) { const p = all[k]; if (!p.room) { p.room = p.make(); scene.add(p.room.group); } return p.room; }
   const inside = () => phase === 'room' || phase === 'out';
-  /** `d` metres along the way `w` ([{x, y, z}, …]) from `from`: where that is and which way it goes; `last`: how long the whole way is. */
-  function along(w, from, d) { let a = from, last = 0, at = null; for (const b of w) { const l = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z) || 1e-6; if (!at && d < last + l) { const u = (d - last) / l; at = {x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, z: a.z + (b.z - a.z) * u, yaw: Math.atan2(b.x - a.x, b.z - a.z)}; } last += l; a = b; } return {...(at || {...a, yaw: null}), last}; }
   /** From a to b in an arc, `h` high; u 0…1. */
   const arc = (a, b, u, h) => ({x: a.x + (b.x - a.x) * u, z: a.z + (b.z - a.z) * u, y: a.y + (b.y - a.y) * u + Math.sin(u * Math.PI) * h});
   const splash = (p, n, big = 1) => { spray.burst(p.x, p.y, p.z, n, {out: 1.7 * big, up: 4 * big, wide: .35, floor: p.y - .05, drop: .17}); spray.ring(p.x, p.y + .03, p.z, 1.7 * big, 1.5); spray.ring(p.x, p.y + .03, p.z, .9 * big, 1.1); cue('splash'); };
@@ -118,13 +106,12 @@ export function createVisits({scene, camera, groundY, onIn, onOut, water = 0, fa
   function aim(g) { if (!g) return null; for (let k = 1; k < 20; k++) { const u = k / 20; if (!room.inside(at.x + (g.x - at.x) * u, at.z + (g.z - at.z) * u, .4) && Math.hypot(at.x + (g.x - at.x) * u - g.x, at.z + (g.z - at.z) * u - g.z) > .3) return {...room.hall, then: g}; } return g; }
   function turn(to, k) { const d = Math.atan2(Math.sin(to - at.yaw), Math.cos(to - at.yaw)); at.yaw += d * Math.min(1, k); }
   function outside(on) { for (const name of [place.outside || []].flat()) { const o = scene.getObjectByName(name); if (o) o.visible = on; } }
-  function end() { lower(); far = null; dry = -1; lenses.visible = false; outside(true); phase = null; arrive = -1; goal = null; speed = 0; if (room) room.group.visible = false; }
+  function end() { lower(); dry = -1; lenses.visible = false; outside(true); phase = null; arrive = -1; goal = null; speed = 0; if (room) room.group.visible = false; }
   return {
     all, spray,
     build() { for (const k in all) build(k); },
     /** Where the Reh is (its head), for the field glasses; and how long he has been looking at it through them (0: he is not). */
-    seen, get far() { return far; }, get through() { return room?.telescope ? far?.ready && !far.back ? Math.max(.001, far.t) : 0 : Math.max(0, spy - RAISE); },
-    /** He is on the stairs of the lookout tower. */ get running() { return phase === 'in' && !!place.way; },
+    seen, get through() { return Math.max(0, spy - RAISE); },
     get kind() { return kind; }, get open() { return inside() && !!room.open; },
     get inside() { return inside(); }, /** In the leap, under water or climbing out of the pond. */ get diving() { return phase === 'dive' || phase === 'ashore'; }, get busy() { return !!phase; }, get place() { return room && {x: at.x, y: room.y, z: at.z}; }, get room() { return room; },
     /** Fuchs stands in front of place `k` at `pos` and goes in. */
@@ -132,8 +119,8 @@ export function createVisits({scene, camera, groundY, onIn, onOut, water = 0, fa
     /** Out through the tunnel; `now`: at once, without the way (a letter, a teleport). */
     leave(now = false) { if (!phase) return; if (now) { const was = inside(); end(); dark = 0; veil.visible = false; if (was || place.pool || ducks) onOut(place.stand, place.yaw); return; } if (phase === 'room') { phase = 'out'; t = 0; goal = null; } },
     /** A tap in the room, as a ray from the camera. */
-    tap(raycaster) { if (phase !== 'room' || arrive >= 0) return null; if (room.still) { if (!room.poke(raycaster.ray)) this.leave(); return null; } if (far?.back) return null; if (spy >= 0) { if (!room.telescope) lower(); else if (far?.t > .8) onward(); return null; }
-      if ((room.glasses || room.telescope) && (raycaster.ray.distanceToPoint(room.glassAt) < (room.telescope ? .55 : .3) || !room.telescope && raycaster.ray.distanceToPoint(seen) < 1.3)) { goal = {...room.spot, spy: true}; return goal; }
+    tap(raycaster) { if (phase !== 'room' || arrive >= 0) return null; if (room.still) { if (!room.poke(raycaster.ray)) this.leave(); return null; } if (spy >= 0) { lower(); return null; }
+      if (room.glasses && (raycaster.ray.distanceToPoint(room.glassAt) < .3 || raycaster.ray.distanceToPoint(seen) < 1.3)) { goal = {...room.spot, spy: true}; return goal; }
       const d = room.doorAt, m = room.mouth, near = raycaster.ray.distanceToPoint(d) < (room.doorSize || .75), p = raycaster.ray.intersectPlane(floor, new THREE.Vector3()); const to = near || room.leads?.(raycaster.ray) ? {x: m.x, z: m.z, out: true} : p ? free(p.x, p.z) : null; goal = aim(to); return to; },
     get goal() { return goal; },
     /** Moves Fuchs on; returns where he is and what he does while the visit lasts, else null. */
@@ -141,7 +128,7 @@ export function createVisits({scene, camera, groundY, onIn, onOut, water = 0, fa
       const {hole, stand, climb = 0, top = hole} = place;
       if (phase !== 'in' && phase !== 'out') dark = Math.max(0, dark - dt / .55);
       if (phase === 'dive' || phase === 'ashore') { const v = dip(dt, reduced); veil.material.opacity = dark; veil.visible = dark > .01; veil.scale.set(2 * camera.aspect, 2, 1); if (v) return v; if (!phase) return null; }
-      const run = place.way && phase === 'in' ? along(place.way, {x: from.x, y: from.y ?? groundY(from.x, from.z), z: from.z}, reduced ? 1e3 : t * STAIRS) : null, last = run ? (reduced ? IN : run.last / STAIRS) : climb ? IN + climb / 2 : IN;
+      const last = climb ? IN + climb / 2 : IN;
       if (phase === 'in') { t += dt; dark = ease((t - last + .55) / .45);
         if (t >= last && room.ready === false) { if (t > last + 6) { end(); return null; } return {x: hole.x, z: hole.z, y: groundY(hole.x, hole.z), yaw: at.yaw, moving: false, speed: 0, state: {}}; }   // still loading: the dark holds until everything is there
         if (t >= last) { phase = 'room'; onIn?.(kind); room.group.visible = true; outside(false); at.x = room.mouth.x; at.z = room.mouth.z; at.yaw = Math.atan2(room.hall.x - at.x, room.hall.z - at.z); goal = free(room.hall.x, room.hall.z); dark = 1; if (room.still) { goal = null; at.yaw = room.facing; t = 0; room.begin(); } if (place.pool) { room.begin(); at.yaw = place.yaw + Math.PI; at.x = room.mouth.x; at.z = room.mouth.z; dry = reduced ? -1 : 0; } } }
@@ -151,18 +138,17 @@ export function createVisits({scene, camera, groundY, onIn, onOut, water = 0, fa
       if (phase === 'ashore') { t = 0; return dip(0, reduced); }
       if (phase === 'room' && arrive >= 0) { const v = emerge(dt, time, reduced, dusk); if (v) return v; }
       if (phase === 'in' && place.pool) return burst(dt, reduced, false);
-      if (run) { if (run.yaw != null) turn(run.yaw, dt * 12); return {x: run.x, y: run.y, z: run.z, yaw: at.yaw, moving: true, speed: STAIRS, state: {}}; }
       if (phase === 'in') { const u = ease(t / (climb ? .4 : IN)), v = climb ? ease((t - .3) / (last - .3)) : 0, x = from.x + (hole.x - from.x) * u + (top.x - hole.x) * v, z = from.z + (hole.z - from.z) * u + (top.z - hole.z) * v, to = place.peek ? place.yaw : Math.atan2(hole.x - from.x, hole.z - from.z); turn(to, dt * 9); return {x, y: (from.y ?? groundY(from.x, from.z)) + climb * v, z, yaw: at.yaw, moving: false, speed: 1.6, state: {action: 'trick', trick: place.peek ? 'peek' : climb ? 'climb' : 'crawl', u: Math.min(1, t / last)}}; }
       if (dry >= 0) { if (!dry) cue('shake'); dry += dt; const u = Math.min(1, dry / SHAKE); room.update(dt, time, at, reduced, dusk); if (u >= 1) dry = -1; else { fling(dt, u, at.x, room.y, at.z); return {x: at.x, y: room.y, z: at.z, yaw: at.yaw, moving: false, speed: 0, state: {action: 'trick', trick: 'shake', u}}; } }
       // a room that looks another way than north: the stick means left, right, on and back as the child sees them
       if (room.dir) { const [fx, fz] = room.dir, x = dx, z = dz; dx = -fz * x - fx * z; dz = fx * x - fz * z; }
-      let vx = 0, vz = 0; let push = Math.hypot(dx, dz);
+      let vx = 0, vz = 0; const push = Math.hypot(dx, dz);
       // at the window he stays where he is; the stick, or a tap beside the window, and he goes on
       if (room.still) { if (phase === 'room') { t += dt; if (push > 0 && t > .5) { phase = 'out'; t = 0; } } room.update(dt, time, at, reduced, dusk); return {x: at.x, y: room.y - room.sunk, z: at.z, yaw: at.yaw, moving: false, speed: 0, state: {action: 'trick', trick: 'peek', u: 1}}; }
       // through the field glasses: up to his eyes, a blink, and the Reh is close
-      if (spy >= 0 && (push > 0 || phase !== 'room')) lower(); if (far?.back) { if (far.ready) far = null; else { dark = 1; push = 0; } }
-      if (spy >= 0) { const was = spy; spy += dt; if (spy <= RAISE) dark = ease((spy - RAISE + .25) / .25); else if (was <= RAISE) { dark = 1; if (room.telescope) far = {n: looks, t: 0}; } if (far) { if (!far.ready) dark = 1; else if ((far.t += dt) > LOOK) onward(); } veil.material.opacity = dark; veil.visible = dark > .01; }
-      lenses.visible = spy > RAISE; lenses.material.uniforms.uOne.value = room.telescope ? 1 : 0; if (room.glasses) room.glasses.visible = spy < 0;
+      if (spy >= 0 && (push > 0 || phase !== 'room')) lower();
+      if (spy >= 0) { const was = spy; spy += dt; if (spy <= RAISE) dark = ease((spy - RAISE + .25) / .25); else if (was <= RAISE) dark = 1; veil.material.opacity = dark; veil.visible = dark > .01; }
+      lenses.visible = spy > RAISE; if (room.glasses) room.glasses.visible = spy < 0;
       if (spy >= 0) { lenses.material.uniforms.uAspect.value = camera.aspect; turn(room.facing, dt * 9); room.update(dt, time, at, reduced, dusk); return {x: at.x, y: room.y, z: at.z, yaw: at.yaw, moving: false, speed: 0, state: {action: 'trick', trick: 'spy', u: Math.min(1, spy / RAISE)}}; }
       if (phase === 'out' && room.pool) { const u = Math.min(1, t / (OUT * .8)), y = room.y, p = arc({x: at.x, z: at.z, y}, {x: room.pool.x, z: room.pool.z, y: y - 1.5}, u, .8); if (t - dt < OUT * .55 && t >= OUT * .55) { splash({x: room.pool.x, y: y + .08, z: room.pool.z}, 16, .5); room.splash(); } turn(Math.atan2(room.pool.x - at.x, room.pool.z - at.z), dt * 12); room.update(dt, time, at, reduced, dusk); return {...p, floor: Math.min(p.y, y), yaw: at.yaw, moving: false, speed: 0, state: {action: 'trick', trick: 'divein', u: .25 + .75 * u}}; }
       if (phase === 'out' && place.pool) { const {away} = place, u = ease(t / OUT), a = {x: at.x, z: at.z, y: room.y}, p = arc(a, {x: a.x + (away.x - a.x) * .5, z: a.z + (away.z - a.z) * .5, y: room.y - .4}, u, .7); turn(place.yaw, dt * 14); room.update(dt, time, at, reduced, dusk); if (t - dt < OUT * .35 && t >= OUT * .35) { spray.burst(a.x + room.dir[0] * 1.2, room.y + 1, a.z + room.dir[1] * 1.2, 40, {out: 2, up: 2, wide: .5, floor: room.y - 1, drop: .12}); cue('splash'); } return {...p, floor: room.y, yaw: at.yaw, moving: false, speed: 0, state: {action: 'trick', trick: 'divein', u: .25 + .75 * u}}; }
