@@ -23,10 +23,11 @@ import {moleHill} from './mole.js';
 import {grassSnake} from './snake.js';
 import {bulrushes} from './cattail.js';
 import {stoneCircle} from './stone-circle.js';
+import {drawWell} from './well.js';
 
 const ALL = {clock: dandelions, leaves: leafPile, boat: barkBoats, stone: flatStone, puddle: puddles, snowball, pebbles: skipping, web: spiderWeb,
   ants: antHill, hare: hareTracks, balsam: touchMeNot, salamander: fireSalamander, butterfly: peacocks, catchfly: nightCatchfly, mole: moleHill,
-  snake: grassSnake, cattail: bulrushes, circle: stoneCircle};
+  snake: grassSnake, cattail: bulrushes, circle: stoneCircle, bucket: drawWell};
 /* A second place for some of them, on the long paths where one met nothing for a while: [which, x, z]. Each is a secret of its
    own, built only when Fuchs comes near it. */
 const SECOND = {ants2: ['ants', 45, -69.5], catchfly2: ['catchfly', 55.5, -85], salamander2: ['salamander', 24.5, 68.5], leaves2: ['leaves', 41, 58.5],
