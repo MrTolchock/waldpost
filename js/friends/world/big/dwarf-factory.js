@@ -25,7 +25,13 @@ export function createDwarfFactory({x: cx, z: cz, renderer = null, scene = null,
   const DAY = new THREE.Color('#ffffff'), DUSK = new THREE.Color(.42, .36, .46), eye = V(-.7, 1.35, .3), local = V(), view = {up: 2.05, back: 4, look: 1.0, ahead: 3, fit: HOLE + .12, eye: {at: V(0, 2.05, 4), to: V(0, 1, -3)}};
   let turned = 0, raised = 0, yaw = 0, pitch = 0, free = 0, rest = 0, narrow = false;   // where he looks: by the finger, or slowly from side to side
   const taps = [];   // [name, place, radius, what happens]
-  loadWorks().then(f => { works = createWorks(f, renderer); group.add(works.group); step = animate(works); if (renderer && scene) renderer.compileAsync(works.group, new THREE.PerspectiveCamera(), scene).catch(() => {}); }).catch(e => console.warn('dwarf works', e));
+  let asked = false;
+  /** Fetches the works; asked again at every visit, because the first time the connection may have failed. */
+  function load() {
+    if (asked) return; asked = true;
+    loadWorks().then(f => { works = createWorks(f, renderer); group.add(works.group); step = animate(works); if (renderer && scene) renderer.compileAsync(works.group, new THREE.PerspectiveCamera(), scene).catch(() => {}); }).catch(e => { asked = !!works; console.warn('dwarf works', e); });
+  }
+  load();
 
   function animate(W) {
     const {part, root, light} = W, air = createAir(W.group, () => (renderer ? renderer.getDrawingBufferSize(S2).y : 900) / (2 * Math.tan(fovNow * Math.PI / 360))), S2 = new THREE.Vector2(), p0 = V(), p1 = V(), p2 = V(), q0 = new THREE.Quaternion();
@@ -193,6 +199,7 @@ export function createDwarfFactory({x: cx, z: cz, renderer = null, scene = null,
     /** How much of the works one hears (0 … 1): more, the closer he leans to the window. */
     get loud() { return step ? .45 * sstep(0, 1.2, open) + .55 * sstep(1.5, 5, open) : 0; },
     /** He has come to the window: nobody has noticed him yet. */
+    load,
     begin() { open = 0; free = rest = yaw = pitch = 0; for (const d of dwarfs) d.notice = d.wave = 0; },
     /** The camera: first over his shoulder, then he leans in until the works fill the picture, and looks about. */
     look(aspect, fov, zoom, reduced) {

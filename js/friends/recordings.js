@@ -57,6 +57,7 @@ export const TAKES = {
   stroke: [0.1, [[100.297, 0.497], [100.945, 0.6], [101.695, 0.58], [102.425, 0.62]]],
   shake: [0.11, [[103.195, 1.2]]],
   glide: [0.11, [[104.545, 1.7]]],
+  flutter: [0.07, [[106.723, 0.486], [107.359, 0.474]]],   // a small bird flies off
 };
 
 export function createRecordings(ctx, read) {
