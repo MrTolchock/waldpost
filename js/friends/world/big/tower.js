@@ -102,6 +102,8 @@ export function createTower({x: cx, y: Y, z: cz}) {
     mouth: {x: cx - HW + .45, z: cz + .45}, hall: {x: cx - .1, z: cz - .3}, doorAt: new THREE.Vector3(cx - HW - .15, Y + .35, cz + .47), gazeAt: new THREE.Vector3(cx, Y + 1.1, cz - 3),
     glasses: null, glassAt: new THREE.Vector3(cx + T.x, Y + 1.0, cz + T.z), spot: {x: cx + T.x - .06, z: cz + T.z + .72}, eye: new THREE.Vector3(cx + T.x, Y + 1.1, cz + T.z),
     inside(x, z) { const u = x - cx, w = z - cz; return u > -HW + .4 && u < HW - .2 && w > FRONT + .62 && w < 1.0 && Math.hypot(u - T.x, w - T.z) > .5; },
+    /** Down again: a tap on the stairs, or on the near edge of the floor, which is easier to hit on a phone. */
+    leads(ray) { const k = (Y - ray.origin.y) / ray.direction.y; if (!(k > 0)) return false; const x = ray.origin.x + ray.direction.x * k - cx, z = ray.origin.z + ray.direction.z * k - cz; return z > .2 || x < -HW + .9 && z > -.75; },
     update(dt, time, fox, reduced, dusk) { mesh.material.color.copy(DAY).lerp(EVENING, dusk); scope.material.color.copy(mesh.material.color); },
   };
 }
