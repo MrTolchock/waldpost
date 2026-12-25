@@ -21,11 +21,15 @@ export function createWorker(W, {head = 'long', h = .86, coat = '#3f6f8c', hat =
     rest() { body.position.set(0, 0, 0); body.rotation.set(0, 0, 0); body.scale.set(1, 1, 1); top.rotation.set(0, 0, 0); legs.forEach((l, i) => { l.rotation.set(0, 0, 0); l.position.set(legs[i].x0 ??= l.position.x, .168, 0); }); arms.forEach(a => { a.up.quaternion.setFromEuler(E.set(.1, 0, a.side * .32)); a.fore.quaternion.setFromEuler(E.set(-.35, 0, -a.side * .1)); }); },
     /** Hand i goes to a point of the body's own room (1 = the dwarf's height); k: how far on its way. */
     reach(i, p, k = 1) { const a = arms[i], s = a.up.position; v0.copy(p).sub(s); const l = clamp(v0.length(), .06, UPPER + FORE - .002); v0.normalize(); const c = clamp((UPPER * UPPER + l * l - FORE * FORE) / (2 * UPPER * l), -1, 1), b = Math.acos(c); pole.set(a.side * .75, -.8, -.35); v1.crossVectors(v0, pole).normalize(); v2.copy(v0).applyAxisAngle(v1, b); /* the upper arm */ q0.setFromUnitVectors(down, v2); pole.copy(v0).multiplyScalar(l).addScaledVector(v2, -UPPER).normalize(); q1.setFromUnitVectors(down, pole); pole.set(0, 0, 0); q1.premultiply(q2.copy(q0).invert()); if (k >= 1) { a.up.quaternion.copy(q0); a.fore.quaternion.copy(q1); } else { a.up.quaternion.slerp(q0, k); a.fore.quaternion.slerp(q1, k); } },
+    /** A point of the hall, seen from his body. */
+    local(p) { root.updateMatrix(); body.updateMatrix(); m0.multiplyMatrices(root.matrix, body.matrix).invert(); return p.applyMatrix4(m0); },
     /** The same for a point of the hall. */
     grasp(i, p, k = 1) { root.updateMatrix(); body.updateMatrix(); m0.multiplyMatrices(root.matrix, body.matrix).invert(); d.reach(i, t0.copy(p).applyMatrix4(m0), k); },
     /** Holds a tool of his at points of the tool's own room. */
     hold(tool, ...grips) { tool.updateMatrix(); grips.forEach((g, i) => { if (g) d.reach(i, t0.set(...g).multiply(tool.scale).applyQuaternion(tool.quaternion).add(tool.position)); }); },
     walk(t, k = 1) { legs.forEach((l, i) => { l.rotation.x = Math.sin(t + i * Math.PI) * .7 * k; }); body.position.y = Math.abs(Math.sin(t)) * .03 * k; body.rotation.z = Math.sin(t) * .05 * k; arms.forEach((a, i) => { a.up.quaternion.setFromEuler(E.set(-Math.sin(t + i * Math.PI) * .7 * k, 0, a.side * .3)); }); },
+    /** How far a step carries him, in metres for each unit of `walk`'s time: feet that stand on the ground do not slide. */
+    stride: (k = 1) => 2 * Math.sin(.7 * k) * .168 * h / Math.PI,
     sit() { legs.forEach((l, i) => { l.rotation.set(-1.5, i ? .2 : -.2, 0); }); },
     /** Looks towards a point of the hall. */
     look(p, k = 1) { const w = t0.copy(p); root.updateMatrix(); body.updateMatrix(); m0.multiplyMatrices(root.matrix, body.matrix).invert(); w.applyMatrix4(m0); w.y -= .6; const yaw = clamp(Math.atan2(w.x, w.z), -1.15, 1.15), pitch = clamp(-Math.atan2(w.y, Math.hypot(w.x, w.z)), -.55, .5); top.rotation.y = lerp(top.rotation.y, yaw, k); top.rotation.x = lerp(top.rotation.x, pitch, k); },

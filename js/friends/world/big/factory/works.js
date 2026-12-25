@@ -4,8 +4,10 @@
    holds where every part is, so that a hundred machines and dwarfs cost no more than one. What moves takes its light
    from a grid of points in the air of the hall. */
 import {THREE} from '../../../../scene/materials.js';
-import {AIR} from './plan.js';
+import {AIR, LIFT} from './plan.js';
 
+/** The belts and how fast each runs when the long shaft turns: 128 + the radius of the wheel that moves it, in centimetres. */
+const BELTS = {9: 128 + 31, 10: 128 + 13, 11: 128 - Math.round(100 * (LIFT.r + .01) * LIFT.by / LIFT.pulley)};
 const TYPES = {u8: Uint8Array, i8: Int8Array, u16: Uint16Array, i16: Int16Array, u32: Uint32Array}, PICTURES = 8;
 let loading = null, files = {bin: () => fetch(new URL('../../../../../assets/factory/works.bin', import.meta.url)).then(r => { if (!r.ok) throw new Error('works ' + r.status); return r.arrayBuffer(); }), picture: () => new URL('../../../../../assets/factory/surfaces.webp', import.meta.url).href};
 /** For a page that keeps its files elsewhere. */
@@ -73,7 +75,7 @@ export function createWorks(files, renderer) {
       const pos = new Float32Array(nv * 3), uv = new Int16Array(nv * 2), nor = new Int8Array(nv * 2), mat = new Uint8Array(nv * 4), col = new Uint8Array(nv * 4), num = new Uint16Array(nv), belt = new Uint8Array(nv), idx = new Uint32Array(ni), c = new THREE.Color(); let v = 0, i = 0;
       for (const p of want) { const q = pieces[p.piece], k = q.size / 32767, tone = {}; for (const s in p.colours || {}) { c.set(p.colours[s]); tone[s] = [c.r, c.g, c.b].map(x => Math.sqrt(x)); }
         for (let a = 0; a < q.position.length; a++) pos[v * 3 + a] = q.position[a] * k; uv.set(q.uv, v * 2); nor.set(q.normal, v * 2); mat.set(q.aMat, v * 4); col.set(q.color, v * 4); num.fill(p.number, v, v + q.corners);
-        for (let a = 0; a < q.corners; a++) { const s = q.slot[a], t = tone[s]; if (t) for (let b = 0; b < 3; b++) col[(v + a) * 4 + b] = Math.min(255, q.color[a * 4 + b] * t[b]); belt[v + a] = s === 9 ? 1 : 0; }
+        for (let a = 0; a < q.corners; a++) { const s = q.slot[a], t = tone[s]; if (t) for (let b = 0; b < 3; b++) col[(v + a) * 4 + b] = Math.min(255, q.color[a * 4 + b] * t[b]); belt[v + a] = BELTS[s] || 0; }
         for (let a = 0; a < q.index.length; a++) idx[i + a] = q.index[a] + v; v += q.corners; i += q.index.length; }
       const m = new THREE.BufferGeometry(); m.setAttribute('position', attr(pos, 3)); m.setAttribute('uv', attr(uv, 2)); m.setAttribute('aN', attr(nor, 2, true)); m.setAttribute('aMat', attr(mat, 4)); m.setAttribute('color', attr(col, 4, true)); m.setAttribute('aPart', attr(num, 1)); m.setAttribute('aBelt', attr(belt, 1)); m.setIndex(attr(idx, 1));
       const from = new THREE.Vector3(...AIR.from), size = new THREE.Vector3(...AIR.to).sub(from);
@@ -84,7 +86,7 @@ export function createWorks(files, renderer) {
             vec4 o=vec4(position,1.);vec3 p=vec3(dot(a,o),dot(b,o),dot(c,o)),q=fromOct(aN),n=normalize(vec3(dot(a.xyz,q),dot(b.xyz,q),dot(c.xyz,q))+1e-6);
             vec3 s=clamp((p-uFrom)/uSize,.01,.99);float ao=color.a;
             vL=(vec3(1.32,.82,.38)*from(texture(uA,s),uTop.x,n)*uK.x+uFireC*from(texture(uB,s),uTop.y,n)*uK.y+uDayC*from(texture(uD,s),uTop.z,n)*uK.z)*(.25+.75*ao)*1.15;
-            vec4 w=modelMatrix*vec4(p,1.);vP=w.xyz;vN=mat3(modelMatrix)*n;vC=color.rgb*color.rgb*1.4*e.gba;vM=vec4(aMat.x,aMat.yzw/255.);vUv=uv/600.;vBelt=aBelt>.5?vUv.y+uBelt:-1.;
+            vec4 w=modelMatrix*vec4(p,1.);vP=w.xyz;vN=mat3(modelMatrix)*n;vC=color.rgb*color.rgb*1.4*e.gba;vM=vec4(aMat.x,aMat.yzw/255.);vUv=uv/600.;vBelt=aBelt>.5?vUv.y+fract(uBelt*(aBelt-128.)*.08)*.25:-1.;
             float h=e.r;vHeat=h*h*vec3(3.4,1.25*h,.5*h*h*h)*1.3;gl_Position=projectionMatrix*viewMatrix*w;}`,
         fragmentShader: `varying vec3 vHeat;${PAINT}void main(){gl_FragColor=painted(vHeat,${glassy ? '.3' : '1.'});${END}}`})); mesh.frustumCulled = false; mesh.name = glassy ? 'works glass' : 'works parts'; mesh.renderOrder = glassy ? 5 : 0; group.add(mesh); return mesh; });
     return made;
