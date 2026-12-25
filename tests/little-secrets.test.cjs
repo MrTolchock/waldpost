@@ -33,3 +33,12 @@ test('every stone of the circle can be walked up to from every side',async()=>{
   const way=W.plan(...from,p.stand.x,p.stand.z);assert.ok(way,'a way to stone '+p.k);assert.ok(Math.hypot(way.at(-1)[0]-p.stand.x,way.at(-1)[1]-p.stand.z)<.3);
  }
 });
+test('there is one kind of puddle: many, all to hop into, made one by one and only once it rains',async()=>{
+ const {W,S,c}=await forest(),made=[],{THREE}=await load('js/scene/materials.js');c.scene.fog={color:new THREE.Color('#889988')};const P=S.createSecrets(c,['puddle']).of.puddle,T=W.terrain;P.build({add(m){made.push(m);}});
+ assert.ok(P.places.length>60);
+ for(const p of P.places){assert.ok(!T.onCrossing(p.x,p.z)&&T.snow(p.x,p.z)<.1);assert.ok(p.finger>.35&&p.finger<=.75);for(const q of P.places)if(p!==q)assert.ok(Math.hypot(p.x-q.x,p.z-q.z)>2.4,'puddles do not run into each other');for(const w of W.layout.WONDERS)assert.ok(Math.hypot(p.x-w.x,p.z-w.z)>1.8,'clear of the '+w.kind);}
+ const at={x:0,z:8},env={moving:false,reduced:false,rain:0,wet:0};let t=0;const go=(n,e)=>{for(let k=0;k<n;k++){const before=made.length;P.idle(.1,t+=.1,at,{...env,...e});assert.ok(made.length-before<=1,'at most one in a picture');}};
+ go(20);assert.equal(made.length,0,'none in dry weather');assert.ok(P.places.every(p=>p.off));
+ go(80,{rain:1,wet:1});assert.ok(made.length>10&&made.length<P.places.length,'only those near him');assert.ok(made.reduce((n,m)=>n+m.geometry.index.count/3,0)<14000);assert.ok(P.places.some(p=>!p.off));
+ go(400);assert.ok(P.places.every(p=>p.off)&&made.every(m=>!m.visible),'dry again');
+});

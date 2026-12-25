@@ -1,13 +1,14 @@
 /* Light and air that change with the journey and the weather (forest3d.js drives it):
    - dusk: the den's round window and the lanterns glow brighter, and fireflies dance round Fuchs in the wood
      and the meadow (not in the rain);
-   - puddles gather in the dips of the paths while it rains and dry up slowly afterwards.
-   Everything is drawn from small pictures made here; with reduced motion it holds still. - thin veils of mist drift over the swamp and the pond: hardly there by day, a little more in the morning and at
+   - thin veils of mist drift over the swamp and the pond: hardly there by day, a little more in the morning and at
      dusk. They stay thin and low on purpose: a thick mist makes still water look pale beside the brook (the swamp also
-     keeps its own mist, world/big/sites.js). */
+     keeps its own mist, world/big/sites.js).
+   Everything is drawn from small pictures made here; with reduced motion it holds still. The puddles are little secrets
+   (secrets/puddles.js). */
 import {THREE} from '../../scene/materials.js';
 
-const TAU = Math.PI * 2, FLIES = 36, PUDDLES = 14;
+const TAU = Math.PI * 2, FLIES = 36;
 
 export function createAmbience({scene, camera, canvasTex, terrain, groundY, random}) {
   const r = (a, b) => a + (b - a) * random();
@@ -44,24 +45,9 @@ export function createAmbience({scene, camera, canvasTex, terrain, groundY, rand
   let lights = [], denWindow = null, nextLook = 0; const out = new THREE.Vector3();
   function findLights() { lights = []; scene.traverse(o => { if (o.name === 'lantern glow' || o.name === 'home halos' || o.name === 'lantern halos') { o.userData.day = o.userData.day || {opacity: o.material.opacity, size: o.material.size}; lights.push(o); } if (o.name === 'den-window') denWindow = o; }); }
 
-  /* ---------- puddles on the paths ---------- */
-  const pudTex = canvasTex(64, 64, g => { g.fillStyle = '#fff'; g.beginPath(); for (let k = 0; k <= 24; k++) { const a = k / 24 * TAU, rr = 24 + 4 * Math.sin(a * 3 + 1) + 3 * Math.sin(a * 5); g.lineTo(32 + Math.cos(a) * rr, 32 + Math.sin(a) * rr * .8); } g.fill(); });
-  const pudMat = new THREE.MeshBasicMaterial({map: pudTex, color: '#9fb2bb', transparent: true, depthWrite: false, opacity: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2});
-  const pudShine = new THREE.MeshBasicMaterial({map: soft, color: '#ffffff', transparent: true, depthWrite: false, opacity: 0, blending: THREE.AdditiveBlending, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3});
-  const puddles = Array.from({length: PUDDLES}, () => { const g = new THREE.Group(), base = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), pudMat), shine = new THREE.Mesh(new THREE.PlaneGeometry(.5, .18).rotateX(-Math.PI / 2), pudShine);
-    shine.position.set(-.1, .005, -.1); g.add(base, shine); g.name = 'puddle'; g.visible = false; g.renderOrder = 1; scene.add(g); return {g, life: 0, on: false}; });
-  let pudLevel = 0, nextPud = 0;
-  function placePuddle(p, pos) {
-    for (let k = 0; k < 12; k++) { const a = r(0, TAU), d = r(3, 22), x = pos.x + Math.sin(a) * d, z = pos.z - 4 + Math.cos(a) * d, pa = terrain.pathAt(x, z);
-      if (pa.d > pa.w / 2 - .05 || terrain.slope(x, z) > .18 || terrain.snow(x, z) > .1 || terrain.onCrossing(x, z)) continue;
-      if (puddles.some(q => q.on && Math.hypot(q.g.position.x - x, q.g.position.z - z) < 2)) continue;
-      const s = r(.9, 1.7); p.g.position.set(x, groundY(x, z) + .06, z); p.g.scale.set(s * r(.9, 1.4), 1, s); p.g.rotation.y = r(0, TAU); p.on = true; p.g.visible = true; return true; }
-    return false;
-  }
-
   /** dusk 0…1, weather state, Fuchs' position. */
   function update(dt, time, pos, {dusk = 0, weather, trees = 1, meadow = 0, swamp = 0, morning = 0, hidden = false, reduced = false, height = 800, fov = 42}) {
-    const rain = weather.rain, wet = weather.wet;
+    const rain = weather.rain;
     // fireflies
     const want = dusk * (1 - Math.min(1, rain * 3)) * Math.max(trees, meadow * .8, swamp);
     flies.visible = want > .02; if (flies.visible) { const u = flies.material.uniforms; u.uTime.value = reduced ? 0 : time; u.uAmount.value = want; u.uCentre.value.set(pos.x, groundY(pos.x, pos.z), pos.z - 3); u.uScale.value = height / (2 * Math.tan(THREE.MathUtils.degToRad(fov / 2))); }
@@ -70,12 +56,6 @@ export function createAmbience({scene, camera, canvasTex, terrain, groundY, rand
     if (time > nextLook) { nextLook = time + 2; findLights(); }
     for (const o of lights) { const d = o.userData.day; o.material.opacity = Math.min(1, d.opacity * (1 + dusk * .9)); o.material.size = d.size * (1 + dusk * .7); }
     if (denWindow && dusk > .02) { denWindow.getWorldPosition(windowGlow.position); windowGlow.position.addScaledVector(denWindow.getWorldDirection(out), .45); windowGlow.visible = true; windowGlow.material.opacity = dusk * (reduced ? .75 : .7 + .08 * Math.sin(time * 2.3)); } else windowGlow.visible = false;
-    // puddles: gather while it rains, shrink and dry when it stops
-    pudLevel = rain > .3 ? Math.min(1, pudLevel + dt / 25) : Math.max(0, pudLevel - dt / 140 * (wet > .2 ? .5 : 1.5));
-    if (pudLevel > .1 && time > nextPud) { nextPud = time + .7; const free = puddles.find(p => !p.on); if (free) placePuddle(free, pos); }
-    for (const p of puddles) { if (!p.on) continue; if (pudLevel <= 0 || Math.hypot(p.g.position.x - pos.x, p.g.position.z - pos.z) > 45) { p.on = false; p.g.visible = false; } }
-    pudMat.opacity = .78 * Math.min(1, pudLevel * 1.6); pudShine.opacity = .3 * Math.min(1, pudLevel * 1.6) * (1 - rain * .6) * (1 - dusk * .5);
-    for (const p of puddles) if (p.on) p.g.children[0].scale.setScalar(.5 + .5 * Math.min(1, pudLevel * 1.4));
   }
-  return {update, get counts() { return {fireflies: flies.visible, puddles: puddles.filter(p => p.on).length}; }};
+  return {update, get counts() { return {fireflies: flies.visible}; }};
 }
