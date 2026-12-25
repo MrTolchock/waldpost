@@ -423,3 +423,13 @@ The owner's wish («there are two types of puddles, the nice ones where you can 
 ## The spring on the snowy mountain · 12.1.13
 
 The brook on the mountain no longer begins as a broad, straight ditch in the snow. It slides out of a low, dark vault in a mossy boulder, runs down as a thread of water in long, calm bends and is about a metre wide at the waterfall. The boulder uses the cliffs' own material; wet gravel, pebbles and marsh marigolds replace the cattails up there. The waterfall, the bridging stone and the way to the Steinbock are unchanged. No Rätsel picture is affected.
+
+## The hill in the south-east — 25 December 2026, Entwicklung 12.2.1
+
+The first of six corners of the forest that had no way and nothing to find. No Rätsel screen, picture or fingerprint changes.
+
+- **A loop** leaves the way at the Igel, climbs the hill and comes back below; the painted map shows it (`tools/map/new-paths.py`, a drawn retouch, no generated picture).
+- **A swing** on the old oak, **a fitness trail** of three stops (balance log, hurdles, rings) and **a hazel dormouse** with her woven nest in the hazel. Natural sounds only.
+- **Nothing passes through anything**: `tools/secrets/contact.cjs` measures a whole movement. Hurdles clean, grip and paws up to 3 cm, the dormouse grazes the nest's rim by about 1 cm.
+- **Declined by the owner**: a lookout tower («too big and intrusive to landscape»). Nothing that dominates the landscape is to be added.
+- **Drawing cost** beside them on a test computer: 1 to 3 %, beside the dormouse 17 %. Not measured on the iPad.
