@@ -71,8 +71,11 @@ function ear(parent,{r,h,outer,inner,tip=null,tipFrom=.72,depth=.42,innerScale=.
 function animator(parts){
   let phase=0,blink=2+Math.random()*3,blinkT=0,time=Math.random()*10,flick=0,flickT=3+Math.random()*4,tailLag=0,hopV=0,squash=0;
   const tailBase=parts.tail?{x:parts.tail.rotation.x,y:parts.tail.rotation.y}:null;
+  // a foot comes down whenever the swing is widest: gait = [seconds to the next one, seconds from one to the next], for the sound
+  // of the steps; null while he stands or is not being moved
+  parts.gait=()=>{const since=(performance.now()-seen)/1000;return rate&&since<.4?[(Math.PI-((phase+Math.PI/2)%Math.PI))/rate-since,Math.PI/rate]:null;};let rate=0,seen=-1e9;
   return function update(dt,{moving=false,speed=0,action='',reduced=false}={}){
-    time+=dt;const t=reduced?0:time;phase+=dt*(moving?Math.max(4,speed*3.2):0);
+    time+=dt;seen=performance.now();rate=moving?Math.max(4,speed*3.2):0;const t=reduced?0:time;phase+=dt*(moving?Math.max(4,speed*3.2):0);
     const walk=moving&&!reduced?1:0,s=Math.sin(phase),c=Math.cos(phase);
     blink-=dt;if(blink<0){blinkT=.16;blink=Math.random()<.22?.24:2.2+Math.random()*3.2;}blinkT=Math.max(0,blinkT-dt);
     const closed=action==='sleep'||blinkT>0,happyEyes=action==='happy'&&!reduced;for(const e of parts.eyes||[])e.scale.y=blinkT>0&&action!=='sleep'?1-.92*Math.sin(Math.min(1,blinkT/.16)*Math.PI):closed?.1:happyEyes?.55+Math.abs(Math.sin(t*6))*.1:1;
