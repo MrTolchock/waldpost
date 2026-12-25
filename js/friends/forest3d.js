@@ -611,10 +611,10 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
       if (far.back) { aimed.id = null; pos.set(aimed.x, 0, aimed.z); wideView(); }
       else { const id = aimed.id = REACHED[far.n % REACHED.length], f = friends[id]; f.to = null; f.moving = false; pos.set(f.x, 0, f.z + 2.4); streamer.setView({back: 9, tan: .6, near: .45, far: 44}); } }
     const f = friends[aimed.id]; if (f) { const y = f.rig.group.position.y, e = aimed.eye.set(f.x + .9, 0, f.z + 6.4); e.y = Math.max(y + f.h * .5 + 1, groundY(e.x, e.z) + 1); visits.seen.set(f.x, y + f.h * .55 + .32, f.z); }
-    if (!far.ready) { streamer.focus(pos.x, pos.z); const g = streamer.pending() ? streamer.gaps() : null; if (!g || !g.holes && !g.plain) { far.ready = true; shadow.force = true; } }
+    if (!far.ready) { streamer.focus(pos.x, pos.z); streamer.work(22); const g = streamer.pending() ? streamer.gaps() : null; if (!g || !g.holes && !g.plain) { far.ready = true; shadow.force = true; } }
   }
   /** From the platform one sees far, over all the trees. */
-  const wideView = () => streamer.setView({back: 14, tan: Math.min(3, Math.tan(THREE.MathUtils.degToRad(wideFov / 2)) * camera.aspect * 1.15 + .1), near: .5, far: 116});
+  const wideView = () => streamer.setView({back: 14, tan: Math.min(3, Math.tan(THREE.MathUtils.degToRad(wideFov / 2)) * camera.aspect * 1.15 + .1), near: .5, far: 90});
   function peer() {
     const t = visits.through, on = t > 0 && visits.room, p = visits.seen, fov = on ? THREE.MathUtils.radToDeg(Math.atan((aimed ? Math.max(.75, friends[aimed.id]?.h * .85) : 1.35) / p.distanceTo(eyeOf()))) * 2 * (narrow ? 1.5 : 1) : wideFov;
     if (Math.abs(camera.fov - fov) > .01) { camera.fov = fov; camera.updateProjectionMatrix(); }

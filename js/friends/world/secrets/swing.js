@@ -41,7 +41,7 @@ export function oakSwing(c) {
     again() { if (run && !run.off) { run.taps++; run.last = run.t || 0; } return true; },
     update(t, dt, reduced) {
       run.t = t; const face = {x: at.x + .35, z: at.z + .1, up: .9};
-      if (reduced) { theta = omega = 0; if (t > 5) return null; const s = seat(); return {state: {}, yaw: YAW - .7, at: {x: s.x, y: s.y + .03 - SIT[0], z: s.z}, flat: true, look: face}; }
+      if (reduced) { theta = omega = 0; if (t > 5) return null; const s = seat(); return {state: {}, yaw: YAW - .7, at: {x: s.x, y: s.y + .03, z: s.z}, flat: true, look: face}; }
       if (t < UP) { const u = t / UP, k = part(u, .26, .82), s = seat(); theta *= 1 - Math.min(1, dt * 5); omega = 0; return {state: trick('hopin', u), yaw: YAW, at: {x: run.x + (s.x - run.x) * k, y: run.y + (s.y - SIT[0] - run.y) * k + Math.sin(k * Math.PI) * .4, z: run.z + (s.z - run.z) * k}, flat: true, look: face}; }
       if (!run.on) { run.on = true; omega = .75; c.cue('creak', .5); }
       if (!run.off) {
