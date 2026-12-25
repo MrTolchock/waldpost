@@ -15,9 +15,9 @@ from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = ROOT / 'design/artwork/sources'
-# ids of the new loops, in the order they were made, with the pixel where the painted old way lets them off if that is
-# not where the calibration puts it (the Igel stands beside the old way in the world, but east of it in the painting)
-TRAILS = {'hill': [984, 700]}
+# ids of the new loops, in the order they were made, with the pixels where the painted old ways let them off and take them up again
+# if that is not where the calibration puts it (the Igel stands beside the old way in the world, but east of it in the painting)
+TRAILS = {'hill': ([984, 700], None), 'owl-wood': ([1147, 500], [962, 556])}
 S = 6                                                          # drawn larger, then made smaller for soft edges
 OCHRE, BANK = (253, 205, 131), (168, 112, 44)
 
@@ -27,6 +27,7 @@ ways = json.loads(subprocess.run(['node', '--input-type=module', '-e', node], ca
 
 src = Image.open(HERE / 'preparation/world-map-before-retouch.png').convert('RGB')
 W, H = src.size
+before = src.copy()
 
 
 def smooth(pts, n=14):
@@ -38,8 +39,22 @@ def smooth(pts, n=14):
     return out + [pts[-1]]
 
 
-for start, way in zip(TRAILS.values(), ways):
-    line = smooth(([start] if start else []) + [(u * W, v * H) for u, v in way])
+def clone(centre, radius, to, scale, change=None, soft=.8):
+    """A round piece of the painting (a tree, a bush) once more in another place."""
+    r = radius + 6; piece = before.crop((centre[0] - r, centre[1] - r, centre[0] + r, centre[1] + r)); size = int(2 * r * scale)
+    if change: piece = change(piece)
+    piece = piece.resize((size, size), Image.LANCZOS); mask = Image.new('L', (size * 4, size * 4), 0); q = (r - radius) * scale * 4
+    ImageDraw.Draw(mask).ellipse((q, q, size * 4 - q, size * 4 - q), fill=255); mask = mask.resize((size, size), Image.LANCZOS).filter(ImageFilter.GaussianBlur(soft))
+    src.paste(piece, (int(to[0] - size / 2), int(to[1] - size / 2)), mask)
+
+
+# the oak of the stag beetle, east of the old way: the new loop runs where it was painted, so it moves up a little
+clone((1284, 700), 42, (1193, 653), 1, soft=5)
+
+
+for (start, end), way in zip(TRAILS.values(), ways):
+    way = [(u * W, v * H) for u, v in way]
+    line = smooth(([start] if start else []) + way + ([end] if end else []))
     x0, y0 = int(min(p[0] for p in line)) - 24, int(min(p[1] for p in line)) - 24
     x1, y1 = int(max(p[0] for p in line)) + 24, int(max(p[1] for p in line)) + 24
     big = Image.new('RGBA', ((x1 - x0) * S, (y1 - y0) * S), (0, 0, 0, 0)); d = ImageDraw.Draw(big)
@@ -88,15 +103,6 @@ def draw(box, shapes):
     put(layer, box)
 
 
-def clone(centre, radius, to, scale, change=None):
-    """A round piece of the painting (a tree, a bush) once more in another place."""
-    r = radius + 6; piece = src.crop((centre[0] - r, centre[1] - r, centre[0] + r, centre[1] + r)); size = int(2 * r * scale)
-    if change: piece = change(piece)
-    piece = piece.resize((size, size), Image.LANCZOS); mask = Image.new('L', (size * 4, size * 4), 0); q = (r - radius) * scale * 4
-    ImageDraw.Draw(mask).ellipse((q, q, size * 4 - q, size * 4 - q), fill=255); mask = mask.resize((size, size), Image.LANCZOS).filter(ImageFilter.GaussianBlur(.8))
-    src.paste(piece, (int(to[0] - size / 2), int(to[1] - size / 2)), mask)
-
-
 # snow on the upper hill, which was bare rock when it was painted: inside the second line, strongest at the top
 cap = Image.new('L', src.size, 0); ImageDraw.Draw(cap).polygon([(1066, 74), (1074, 62), (1122, 46), (1140, 30), (1180, 23), (1216, 30), (1232, 40), (1258, 50), (1271, 70), (1270, 88), (1256, 108), (1240, 120), (1222, 124), (1200, 122), (1160, 132), (1146, 126), (1112, 126), (1096, 112), (1088, 96), (1068, 86)], fill=170)
 ImageDraw.Draw(cap).ellipse((1134, 48, 1218, 102), fill=235); k = np.asarray(cap.filter(ImageFilter.GaussianBlur(5)), np.float32)[..., None] / 255
@@ -122,6 +128,8 @@ new = smooth([(1213, 134), (1212, 143), (1207, 153), (1199, 163), (1188, 170), (
 draw(box, [(new[:-9], 6, 17, SHORE), (new, 3.4, 13.8, WATER)])
 draw((1190, 105, 1240, 150), [([(1207, 129), (1220, 128)], 17, 19, EDGE), ([(1207, 129), (1220, 128)], 14, 16, STONE), ([(1206, 126), (1214, 124)], 5, 4, (203, 197, 190)), ([(1212, 134), (1214, 134)], 6, 6, (74, 62, 54))])
 
+clone((1193, 653), 37, (1204, 632), .86)
+
 # the hill in the south-east: the old oak with its swing, the hurdles of the fitness trail, the dormouse's hazel
 clone((1004, 602), 29, (1146, 690), .94)
 BARK, WOOD, ROPE = (112, 62, 24), (190, 120, 58), (150, 108, 60)
@@ -138,4 +146,19 @@ def nuts(piece):
 
 
 clone((877, 624), 27, (1006, 888), .9, nuts)
+
+# the wood behind the owl: the old wall of loose stones, the bank with the ammonites, the stag beetle on its oak
+rows = [[(1250, 520, 8), (1259, 523, 7), (1268, 527, 9), (1278, 532, 8), (1287, 537, 7)], [(1254, 514, 7), (1263, 518, 8), (1273, 523, 7), (1282, 528, 7)]]
+for row in rows:
+    for x, y, w in row:
+        draw((x - 12, y - 12, x + 12, y + 12), [([(x - w / 4, y - w / 8), (x + w / 4, y + w / 8)], w + 2.6, w + 2, EDGE), ([(x - w / 4, y - w / 8), (x + w / 4, y + w / 8)], w, w - .6, STONE), ([(x - w / 4, y - w / 4)], w / 2.6, w / 2.6, (203, 197, 190))])
+turn = [(1307 + (1.2 + .92 * q) * np.cos(q), 613 + (1.2 + .92 * q) * np.sin(q)) for q in np.linspace(0, 4.5 * np.pi, 90)]
+draw((1280, 585, 1336, 641), [([(1300, 622), (1314, 605)], 35, 33, EDGE), ([(1300, 622), (1314, 605)], 32, 30, (214, 198, 164)), (turn, 1.4, 3, (138, 100, 62))])
+SHELL = (96, 48, 26)
+draw((1190, 615, 1222, 650), [([(1206 + a, 634 + b), (1206 + a * 2.1, 634 + b * 1.7)], 1.3, 1, SHELL) for a, b in [(-4, -3), (4, -3), (-5, 1), (5, 1), (-4, 4), (4, 4)]]
+     + [([(1206, 632), (1206, 638)], 9, 8, SHELL), ([(1206, 627)], 7, 7, SHELL), ([(1204.5, 625), (1201, 620), (1203.5, 616.5)], 2.2, 1.2, SHELL), ([(1207.5, 625), (1211, 620), (1208.5, 616.5)], 2.2, 1.2, SHELL), ([(1206, 631), (1206, 641)], .8, .8, (214, 160, 96))])
+
+# the ant hill of the green woodpecker on the hilltop
+draw((1246, 768, 1300, 814), [([(1272, 779), (1272, 795)], 11, 30, (106, 72, 38)), ([(1272, 780), (1272, 794)], 8, 26, (166, 118, 68))]
+     + [([(1272 + a, 791 + b * .75), (1276 + a, 788.5 + b * .75 + c * .7)], 1.3, 1.1, (112, 72, 38)) for a, b, c in [(-10, 6, 2), (-4, 1, 5), (4, 8, 0), (-8, -3, -1), (1, -8, 3), (7, 0, 6), (-3, 12, 1), (-11, 12, 3)]])
 src.save(HERE / 'world-map.png')

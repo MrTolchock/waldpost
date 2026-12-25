@@ -2,7 +2,7 @@
    Each has its own file and says what it is called (`kind`), how near Fuchs goes (`reach`, m), how big it is to a finger (`size`, m),
    where it is (`places`: {x, z, up, stand?, touch?, off: nothing to do there now}), and how the deed goes: start(place, x, z),
    update(t, dt, reduced) → {state: what Fuchs does, yaw, at: where the figure is while it is off the ground, pos: where he then
-   stands, look: what the camera looks at, tight: how much closer it comes (0…1)} or null when it is over, stop(). `clear` [x, z, radius]: no grass there. idle() lets things go on by themselves (a boat drifts,
+   stands, look: what the camera looks at, tight: how much closer it comes (0…1), close: from how near the camera a tree dissolves (m), when he looks at one} or null when it is over, stop(). `clear` [x, z, radius]: no grass there. idle() lets things go on by themselves (a boat drifts,
    seeds fly); away() says that something is still under way far from its place; renew() puts everything back. A secret is only built when Fuchs first comes near, and only drawn while he is. */
 import {THREE} from '../../../scene/materials.js';
 import {dandelions} from './dandelion.js';
@@ -30,11 +30,12 @@ import {dormouseBush} from './dormouse.js';
 import {hillWoodpecker} from './woodpecker.js';
 import {fossilBank} from './fossil.js';
 import {stoneWall} from './stone-wall.js';
+import {stagBeetle} from './stag-beetle.js';
 import {fitLoose} from '../loose.js';
 
 const ALL = {clock: dandelions, leaves: leafPile, boat: barkBoats, stone: flatStone, puddle: puddles, snowball, pebbles: skipping, web: spiderWeb,
   ants: antHill, hare: hareTracks, balsam: touchMeNot, salamander: fireSalamander, butterfly: peacocks, catchfly: nightCatchfly, mole: moleHill,
-  snake: grassSnake, cattail: bulrushes, circle: stoneCircle, bucket: drawWell, swing: oakSwing, fitness: fitnessTrail, dormouse: dormouseBush, woodpecker: hillWoodpecker, fossil: fossilBank, wall: stoneWall};
+  snake: grassSnake, cattail: bulrushes, circle: stoneCircle, bucket: drawWell, swing: oakSwing, fitness: fitnessTrail, dormouse: dormouseBush, woodpecker: hillWoodpecker, fossil: fossilBank, wall: stoneWall, stag: stagBeetle};
 /* A second place for some of them, on the long paths where one met nothing for a while: [which, x, z]. Each is a secret of its
    own, built only when Fuchs comes near it. */
 const SECOND = {ants2: ['ants', 45, -69.5], catchfly2: ['catchfly', 55.5, -85], salamander2: ['salamander', 24.5, 68.5], leaves2: ['leaves', 41, 58.5],
@@ -44,7 +45,7 @@ export const SECRETS = Object.keys(ALL);
 /** Those that are in the game: Andreas picked them on 24 December 2026, in two rounds; the last three and the
     second places came the same evening, when he asked for something in the swamp and on the quiet paths; the well (`bucket`) followed on 25 December. A new one waits here for his choice. */
 export const PICKED = ['clock', 'leaves', 'boat', 'stone', 'puddle', 'snowball', 'pebbles', 'web', 'ants', 'hare', 'balsam', 'salamander', 'butterfly', 'catchfly', 'mole',
-  'snake', 'cattail', 'circle', 'bucket', 'swing', 'fitness', 'dormouse', 'woodpecker', 'fossil', 'wall', ...Object.keys(SECOND)];
+  'snake', 'cattail', 'circle', 'bucket', 'swing', 'fitness', 'dormouse', 'woodpecker', 'fossil', 'wall', 'stag', ...Object.keys(SECOND)];
 const FAR = 46;
 
 /** `kinds`: which of them exist. c: {scene, world, groundY, gear, cue, spray, drop, puff}. */

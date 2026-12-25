@@ -2,7 +2,7 @@
    off with his tail, blows away the rest, and there is something that lived in the sea long ago: an ammonite, or a sea
    urchin or a scallop. Next time crumbs trickle down from the bank again, and below them lies another one. */
 import {THREE} from '../../../scene/materials.js';
-import {TAU, ease, leaf, lumpy, mesh, painted, part, trick, twig} from './common.js';
+import {TAU, ease, lumpy, mesh, painted, part, trick, twig} from './common.js';
 import {fbm, rng} from '../noise.js';
 
 const BANK = [109, 21], SLAB = [109.15, 22.72], HALF = .47, DEEP = .4, TILT = .5, HIGH = .25, NX = 118, NY = 100, T = {fall: 1.1, brush: .55, strokes: 6, stroke: .52, blow: 3.75, out: .92, gone: 1.7, end: 8.6};

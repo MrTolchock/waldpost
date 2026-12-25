@@ -185,7 +185,7 @@ export const TREES = [
   [-54.6, -60.4, 1.45, {kind: 'oak'}],   // the old oak above the badger's sett
   [98.8, 55, 1],   // the beech that the green woodpecker flies to (secrets/woodpecker.js)
   [72, 45.2, 1.45, {kind: 'oak'}],   // the old oak with the swing (secrets/swing.js)
-  [84, 33, 1.5, {kind: 'oak'}],   // the old oak of the stag beetle (secrets/stag-beetle.js)
+  [84, 33, 1.5, {kind: 'oak', bare: true}],   // the old oak of the stag beetle (secrets/stag-beetle.js)
   [78.5, -36.5, 1, {}], [78, -20, 1, {}],   // two of the beeches that used to hide the waterfall (VIEWS), moved aside
 ];
 /* Big rocks [x, z, size, height] (colliders). */

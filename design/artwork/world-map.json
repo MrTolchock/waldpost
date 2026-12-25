@@ -11,7 +11,7 @@
   "provenance": {
     "date": "2026-12-25",
     "tool": "tools/map/retouch.py; the owner's wish for new ways through the empty corners and the brook as it runs since 12.2, drawn onto the painting of 2026-12-24",
-    "sourceSha256": "9800ad767fd7397ab6e17a826354fd52f084788f9c280cc9eb7598b3592a5fe8",
+    "sourceSha256": "f6122a3a14a80f85b7a897de2e7bb3dd2bb9a2f54f40c40ba97fcac38a9c672a",
     "generationRecord": "generation-records/world-map-retouch.json",
     "styleContract": "../illustrations/style.json",
     "forwardPrompt": "prompts/world-map.txt"

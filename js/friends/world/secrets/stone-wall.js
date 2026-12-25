@@ -2,7 +2,7 @@
    fallen down. Fuchs jumps up and balances along it. One stone on top is loose and rocks below his feet. On a flat stone at its
    foot a wall lizard basks: when he comes it darts up the wall into a crack, and looks out again when all is quiet. */
 import {THREE} from '../../../scene/materials.js';
-import {TAU, blob, ease, leaf, lumpy, mesh, painted, part, shape, trick, twig} from './common.js';
+import {TAU, blob, ease, leaf, lumpy, mesh, painted, part, trick, twig} from './common.js';
 import {fbm, rng} from '../noise.js';
 
 const G = 9.4, WALL = {x: 101, z: 2.9, from: -2.45, to: 1.7, high: .6, deep: .25}, AWAY = 1.2, LOOSE = {x: .42, half: .3}, BASK = [101.42, 3.84], CRACK = {x: 100.42, y: .362};
