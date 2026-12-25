@@ -190,7 +190,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     sound.storm = w.rain;
     sound.rain = r;
     sound.fresh = w.fresh;
-    sound.dusk = dusk();
+    sound.dusk = dusk(); sound.tod = tod;
     rain.update(dt, time, pos, {rain: r, snow: sound.snow || 0, reduced, height, width, pixelRatio: renderer.getPixelRatio(), fov: camera.fov});
   }
   /* A soft reveal: walking into a big open area (the meadow, the Rock, the peak, the swamp) for the first time in a
@@ -820,7 +820,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
       if (!f.show && !f.shown && d < 4.4 && !moving) { f.shown = true; const p = forestPlaces[guideTarget]; f.show = {t: 0, toward: p ? [p.x, p.z] : null, puffed: false}; onMove({event: 'wonder_reaction', kind: id, area: 'forest'}); } }
     // the wind in the plants and leaves: slow gusts and calm spells, more in the rain and high up; still with reduced motion
     { const g = .5 + .5 * Math.sin(time * .13) * Math.sin(time * .071 + 1.3), up = Math.max(sound.snow || 0, (sound.rock || 0) * .6, sound.meadow * .4);
-      windAt.value.set(time, reduced ? 0 : (.35 + .65 * g * g) * (1 + .8 * weather.state.rain + .6 * up)); }
+      windAt.value.set(time, reduced ? 0 : (.35 + .65 * g * g) * (1 + .8 * weather.state.rain + .6 * up)); sound.x = pos.x; sound.z = pos.z; sound.wind = Math.min(1, ((.35 + .65 * g * g) * (1 + .8 * weather.state.rain + .6 * up) - .3) / 1.1); }
     // the grass bends aside round Fuchs and the three friends nearest him
     { const b = bendAt.value; b[0].set(pos.x, pos.z, .75, 1); let k = 1; for (const o of others) { if (k > 3) break; if (o.id === 'mailman') { if (o.d < 14) b[k++].set(mailPos.x, mailPos.z, .7, .9); continue; } if (o.d < 14 && !o.f.onWater && !o.f.y) b[k++].set(o.f.x, o.f.z, o.f.h * .55, .9); } for (; k < 4; k++) b[k].set(1e4, 1e4, 1, 0);
       { const c = secrets.clearing(pos); if (c) b[3].set(c[0], c[1], c[2], 1.7); }   // no grass through the stone or the heap of leaves

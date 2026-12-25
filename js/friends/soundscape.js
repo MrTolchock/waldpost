@@ -52,17 +52,22 @@ export function voicesAt(env) {
   if (env.indoors) return {blackbird: 2, robin: 1.5, greatTit: 1, dove: 1};
   // the birds of a Swiss mixed wood, by how common they are: chaffinch first; the coal tit in the spruce
   const f = env.trees, sp = env.spruce || 0, broad = 1 - sp * .6, snowy = 1 - (env.snow || 0);
-  return {chaffinch: 3.2 * f * (1 - sp * .3), blackbird: 2.6 * f + .4, robin: 2.4 * f + .2, wren: 1.9 * f, blackcap: 2 * f * broad, greatTit: 2 * f + .3, blueTit: 1.4 * f * broad + .1,
-    thrush: 1.3 * f, nuthatch: 1.1 * f * broad, coalTit: 4.4 * sp * f,
+  const low = Math.max(sstep(.2, .5, night), .7 * (1 - sstep(.05, .35, env.tod ?? .45))), eve = 1 + 1.2 * low, noon = 1 - .5 * low;   // blackbird, robin and thrush own the first and the last hour
+  return {chaffinch: 3.2 * noon * f * (1 - sp * .3), blackbird: (2.6 * f + .4) * eve, robin: (2.4 * f + .2) * eve, wren: 1.9 * f, blackcap: 2 * f * broad * noon, greatTit: (2 * f + .3) * noon, blueTit: 1.4 * f * broad + .1,
+    thrush: 1.3 * f * eve, nuthatch: 1.1 * f * broad, coalTit: 4.4 * sp * f,
     dove: .9 * f, cuckoo: .3 * f, woodpecker: .45 * f * (1 - env.meadow), jay: .25 * f, frog: (5 + 3 * night) * env.swamp, cricket: (4 + 4 * night) * env.meadow * snowy, bee: 1.1 * env.meadow * snowy * (1 - (env.dusk || 0))};
 }
+/* A singer sits somewhere in the wood and stays there: he is heard from where he sits, nearer or further as Fuchs walks.
+   The camera looks north, so most places are ahead and to the sides. */
+export function heardFrom(where, env) { const dx = where[0] - env.x, dz = where[1] - env.z, d = Math.hypot(dx, dz); return {pan: clamp(dx / (d + 3) * .95, -.95, .95), far: clamp((d - 5) / 50 + (dz > 0 ? .06 : 0)), d}; }
 export function createDirector({random = Math.random} = {}) {
   const range = (a, b) => a + (b - a) * random(), whole = (a, b) => Math.floor(range(a, b + 1));
   let start = null, last = 0, gust = .2, gustTo = .2, nextGust = 0, breezy = false, nextMood = 0;
   let nextSinger = 0, quietUntil = 0, lastKind = '', nextStep = 0, side = 1, walked = 0, wasMoving = false;
-  let flutter = 1, nextFar = 0, nextKnock = 0, nextGustSound = 0, nextDrip = 0, nextCreak = 0, nextTrickle = 0, nextBreath = 0;
+  let startled = 0, flutter = 1, nextFar = 0, nextKnock = 0, nextGustSound = 0, nextDrip = 0, nextCreak = 0, nextTrickle = 0, nextBreath = 0;
   const singers = [], sangAt = {};
 
+  const seat = (env, near, off) => { if (env.x === undefined) return null; const a = range(-1.9, 1.9), d = range(near, off); return [env.x + Math.sin(a) * d, env.z - Math.cos(a) * d]; };
   function chooseKind(now, env) {
     const w = voicesAt(env), varied = Object.values(w).filter(weight => weight > .02).length > 1; let total = 0; const open = [];
     for (const [kind, weight] of Object.entries(w)) { if (weight <= .02 || (kind === lastKind && varied) || now - (sangAt[kind] ?? -1e9) < SPECIES[kind].rest || singers.some(s => s.kind === kind)) continue; open.push([kind, weight]); total += weight; }
@@ -89,19 +94,24 @@ export function createDirector({random = Math.random} = {}) {
     const wetQuiet = (1 - .85 * (env.rain || 0)) * (1 - .8 * (env.cave || 0)), lively = Math.max(.05, settled * (1 - .48 * env.dusk) * (env.indoors ? (env.sleeping ? .2 : .4) : 1) * wetQuiet * (1 + .7 * (env.fresh || 0)));   // quiet in the rain, a burst of song after it
     if (now >= nextSinger && now >= quietUntil && singers.length < 2) {
       const kind = chooseKind(now, env);
-      if (kind) { const sp = SPECIES[kind]; singers.push({kind, left: whole(...sp.phrases), next: now, pan: range(-.85, .85), far: sp.far ? range(.7, 1) : range(.15, .95)}); lastKind = kind; sangAt[kind] = now; }
-      nextSinger = now + (kind ? range(5, 14) / lively : 2);
+      if (kind) { const sp = SPECIES[kind]; singers.push({kind, left: whole(...sp.phrases), next: now, pan: range(-.85, .85), far: sp.far ? range(.7, 1) : range(.15, .95), where: seat(env, ...(sp.far ? [40, 56] : [8, 36]))}); lastKind = kind; sangAt[kind] = now; }
+      nextSinger = now + (kind ? range(5, 14) * (env.wide ? 1.5 : 1) / lively : 2);
       if (kind && random() < .14) quietUntil = now + range(22, 42);
     }
-    for (let i = singers.length - 1; i >= 0; i--) { const s = singers[i]; if (now < s.next) continue;
+    for (let i = singers.length - 1; i >= 0; i--) { const s = singers[i];
+      if (s.where && env.x !== undefined) { const h = heardFrom(s.where, env); s.pan = h.pan; s.far = h.far;
+        // Fuchs comes running: the bird flies off, and for a moment it is quieter there; out of earshot it is forgotten
+        if (h.d < 6.5 && env.moving && env.speed > 1.6) { singers.splice(i, 1); if (now - startled > 25) { startled = now; events.push({type: 'flutter', at: now + .05, pan: h.pan, far: .12, level: 1, lasts: 1}); } nextSinger = Math.max(nextSinger, now + range(4, 8)); continue; }
+        if (h.d > 75) { singers.splice(i, 1); continue; } }
+      if (now < s.next) continue;
       if (!(voicesAt(env)[s.kind] > .02)) { singers.splice(i, 1); continue; }
-      events.push({type: 'call', kind: s.kind, at: now + .05, pan: s.pan, far: s.far, level: settled}); sangAt[s.kind] = now;
+      events.push({type: 'call', kind: s.kind, at: now + .05, pan: s.pan, far: s.far, where: s.where, level: settled}); sangAt[s.kind] = now;
       if (--s.left <= 0) singers.splice(i, 1); else s.next = now + range(...SPECIES[s.kind].gap); }
 
     // in the cave: water drips here and there, and every drip rings back from the rock
-    if (!env.indoors && (env.cave || 0) > .3 && now >= nextDrip) { events.push({type: 'drip', at: now + .05, pan: range(-.7, .7), far: range(.1, .6), level: env.cave, lasts: 2.5}); nextDrip = now + range(.85, 3.7) / (1 + .7 * (env.storm || 0)); }
+    if (!env.indoors && (env.cave || 0) > .3 && now >= nextDrip) { events.push({type: 'drip', at: now + .05, pan: range(-.7, .7), far: range(.1, .6), level: env.cave, lasts: 2.5}); nextDrip = now + range(.85, 3.7) * (env.wide ? 2.5 : 1) / (1 + .7 * (env.storm || 0)); }
     // by the Rock the cliff throws a song back a moment later, softer and duller
-    if (!env.indoors && env.rock > .25) for (const e of events) if (e.type === 'call' && !e.chorus) { e.echo = .4 * Math.min(1, env.rock * 1.4); e.echoDelay = range(.32, .5); }
+    if (!env.indoors && env.rock > .25) for (const e of events) if (e.type === 'call' && !e.chorus && !env.wide) { e.echo = .4 * Math.min(1, env.rock * 1.4); e.echoDelay = range(.32, .5); }
     // a hollow knock now and then in the old wood (rare, never on a beat)
     if (!env.indoors && now >= nextKnock) { if (env.trees > .7 && (env.rain || 0) < .3 && nextKnock) events.push({type: 'hollow', at: now + .05, pan: range(-.8, .8), far: range(.4, .8), level: .8 * settled, lasts: 2.5}); nextKnock = now + range(35, 80); }
     // high on the peak: a gust of wind comes and goes (there is no steady wind sound)
@@ -119,7 +129,7 @@ export function createDirector({random = Math.random} = {}) {
     // the chorus: birds further off, soft and often, so the wood is never empty (there is no wind or other steady sound)
     if (now >= nextFar && (env.rain || 0) < .5) { const w = voicesAt(env), kinds = Object.keys(w).filter(k => w[k] > .3 && !SPECIES[k].far && k !== 'dove' && k !== 'bee');
       if (kinds.length) events.push({type: 'call', chorus: true, kind: kinds[Math.floor(random() * kinds.length)], at: now + .05, pan: range(-1, 1), far: range(.8, 1), level: .6 * settled});
-      nextFar = now + range(1.6, 5) / lively * (now < quietUntil ? 2 : 1); }
+      nextFar = now + range(1.6, 5) * (env.wide ? 2.4 : 1) / lively * (now < quietUntil ? 2 : 1); }
 
     // footsteps, in time with the walk, softer on a long walk
     if (env.moving && !env.sleeping) {
@@ -133,7 +143,7 @@ export function createDirector({random = Math.random} = {}) {
     wasMoving = env.moving && !env.sleeping;
 
     // the brook's bubbles and the swamp's plops
-    if (beds.brook > .25 && !env.indoors) { let n = dt * (1.5 + 4.5 * env.brook) * env.brook; while (n > 0) { if (random() < n) events.push({type: 'bubble', at: now + random() * Math.max(dt, .05), level: env.brook, pan: clamp(env.brookPan * .75 + range(-.22, .22), -1, 1)}); n--; } }
+    if (beds.brook > .25 && !env.indoors && !env.wide) { let n = dt * (1.5 + 4.5 * env.brook) * env.brook; while (n > 0) { if (random() < n) events.push({type: 'bubble', at: now + random() * Math.max(dt, .05), level: env.brook, pan: clamp(env.brookPan * .75 + range(-.22, .22), -1, 1)}); n--; } }
     if (env.swamp > .4 && random() < dt * .06 * env.swamp) events.push({type: 'plop', at: now + .02, level: settled, pan: range(-.7, .7)});
 
     return {beds, events};
