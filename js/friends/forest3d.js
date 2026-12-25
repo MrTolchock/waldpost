@@ -393,7 +393,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     const touches = t => { if (t.inCave || Math.hypot(t.x - pos.x, t.z - pos.z) > 34) return; for (const [bx, by, bz, r] of t.touch) { const away = Math.hypot(bx - camera.position.x, by - camera.position.y, bz - camera.position.z); seen.set(bx, by, bz).project(camera); if (seen.z > 1) continue; const d = Math.hypot((seen.x - x) * width / 2, (seen.y - y) * height / 2) / (r * metre / away + 14); if (d < bd) { bd = d; best = t; } } };
     // the den and the friends: a tap on the door or on the friend does what the round picture floating above does
     touches(den); for (const [id, f] of Object.entries(friends)) if (!f.hidden && forestPlaces[id] && !(gear.count && !f.show && !f.gift)) touches({kind: 'place', id, x: f.x, z: f.z, touch: [[f.x, f.rig.group.position.y + f.h * .5, f.z, f.h * .6]]});
-    for (const t of things) { if (t.off) continue; if (t.touch) { touches(t); continue; } test(t, t.kind === 'berries' ? .7 : t.kind === 'ring' ? .15 : t.kind === 'apple' ? 1.1 : t.up ?? .3); if (t.kind === 'apple') test(t, 3.3, 'apple', 1.7); }
+    for (const t of things) { if (t.off) continue; if (t.touch) { touches(t); continue; } test(t, t.kind === 'berries' ? .7 : t.kind === 'ring' ? .15 : t.kind === 'apple' ? 1.1 : t.up ?? .3, t.kind, t.finger); if (t.kind === 'apple') test(t, 3.3, 'apple', 1.7); }
     for (const p of finds.places) if (!p.gone) test(p, .15, 'mushroom');
     if (gear.count) for (const [id, f] of Object.entries(friends)) if (!f.show && !f.gift) test({kind: 'friend', id, f, x: f.x, z: f.z}, f.y - groundY(f.x, f.z) + f.h * .5, 'friend', f.h * .6);
     return best && (best.grow ? {kind: 'mushroom', x: best.x, z: best.z, find: best} : best);

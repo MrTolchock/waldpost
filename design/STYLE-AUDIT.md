@@ -401,3 +401,11 @@ The owner's wish («also polish the cave behind the waterfall but dont overdo th
 - **Dipper** with feathers, a short tail and feet, standing on a ledge; a shaggy nest of moss with the three young ones inside its door.
 - **Ferns** with full fronds that stir a little; a puddle that mirrors the falling water.
 - Drawing time on a test computer about 15 % less, because the rock is drawn first and the wood behind it is not painted; not measured on the iPad.
+
+## One kind of puddle — 25 December 2026, Entwicklung 12.1.10
+
+The owner's wish («there are two types of puddles, the nice ones where you can jump into the less nice looking ones that show up when it is raining. unify them but make them run on the ipad»). No Rätsel screen, picture or fingerprint changes.
+
+- **The flat grey puddles are gone.** Every puddle now mirrors sky and trees, catches drops in rings, splashes when Fuchs runs through and can be hopped into.
+- **64 smaller ones** lie in dips of the paths between the twelve larger ones, always in the same places; none under the tall grass of the meadows.
+- **Kept light**: beside the den in the rain 8 draw calls and 3,700 triangles for puddles instead of 13 and 13,500. They are made one at a time as Fuchs comes near, and the shader is ready before the first rain. Not measured on the iPad.
