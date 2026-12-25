@@ -182,8 +182,8 @@ export function createDwarfFactory({x: cx, z: cz, renderer = null, scene = null,
     poke(ray) {
       const k = (cz - ray.origin.z) / ray.direction.z, x = ray.origin.x + ray.direction.x * k - cx, y = ray.origin.y + ray.direction.y * k - ROOM_Y; if (Math.hypot(x, y - EYE) > HOLE + .1) return false; if (!step) return true;
       let best = null, score = 1; const near = (p, r, f, k = 1) => { const q = ray.distanceToPoint(local.copy(p).add(group.position)) / r * k; if (q < score) { score = q; best = f; } };
-      for (const d of dwarfs) { if (!d.root.visible) continue; d.root.getWorldPosition(local); const p = local.clone(); p.y += .45 * d.h; near(p, .36, () => { if (d.sleeps) { d.turnOver = 1; cue('hammock', p.sub(group.position)); return; } d.wave = 3.2; cue('hop', p.sub(group.position)); }, .8); }
-      works.root.traverse(o => { if (o.piece !== 'lanternframe' || !o.visible || o.parent === works.root) return; o.getWorldPosition(local); const p = local.clone(); p.y -= .22; near(p, .22, () => { swingAt(o); cue('chime', p.sub(group.position)); }, .8); });
+      for (const d of dwarfs) { if (!d.root.visible) continue; d.root.getWorldPosition(local); const p = local.clone(); p.y += .45 * d.h; near(p, .36, () => { if (d.sleeps) { d.turnOver = 1; cue('hammock', p); return; } d.wave = 3.2; cue('hop', p); }, .8); }
+      works.root.traverse(o => { if (o.piece !== 'lanternframe' || !o.visible || o.parent === works.root) return; o.getWorldPosition(local); const p = local.clone(); p.y -= .22; near(p, .22, () => { swingAt(o); cue('chime', p); }, .8); });
       for (const [, p, r, f] of taps) near(p, r, f); best?.(); return true;
     },
     update(dt, time, fox, reduced, dusk = 0) {
