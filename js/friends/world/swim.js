@@ -31,7 +31,7 @@ export function createSwim({world, spray, cue = () => {}, drop = () => {}}) {
   /** The best place on the bank between (x, z) on land and `field` in the water. */
   function shore(q, field, x, z) { const [ox, oz] = q.at(0), i = Math.round((x - ox) / STEP), j = Math.round((z - oz) / STEP), side = i >= 0 && j >= 0 && i < q.w && j < q.w && q.part[i + j * q.w] || q.main; let best = null, bd = Infinity; for (const [b, k] of q.bank) { if (q.part[b] !== side) continue; const [u, v] = q.at(b), d = field.far[k] * STEP * 1.4 + Math.hypot(u - x, v - z); if (d < bd) { bd = d; best = {cell: k, x: u, z: v}; } } return best; }
 
-  let pool = null, route = [], after = null, vx = 0, vz = 0, t = 0, flat = 0, wet = false, lastRing = 0, lastStroke = 0; const at = {x: 0, z: 0, y: 0, yaw: 0};
+  let pool = null, route = [], after = null, vx = 0, vz = 0, t = 0, flat = 0, wet = false, lastRing = 0, lastStroke = 0, strokes = 0; const at = {x: 0, z: 0, y: 0, yaw: 0};
   const api = {
     get on() { return !!pool; }, at, poolAt, pools: T.pools,
     /** Where a ray from the camera meets the water of a pool: {x, z}, or null. */
@@ -60,7 +60,7 @@ export function createSwim({world, spray, cue = () => {}, drop = () => {}}) {
         if (!wet && deep > .6) { wet = true; cue('splash'); spray.burst(at.x, p.level, at.z, 26, {out: 1.5, up: 2.5, wide: .35, floor: p.level - .05, drop: .11}); spray.ring(at.x, p.level + .03, at.z, 1.5, 1.4); }
         if (deep < .3) wet = false;
         if (t - lastRing > (speed > .5 ? .42 : 1.3) || t < lastRing) { lastRing = t; drop(at.x + Math.sin(at.yaw) * .3, at.z + Math.cos(at.yaw) * .3, speed > .5 ? .85 : .5); }
-        if (floats && speed > .5 && t - lastStroke > .36 || t < lastStroke) { lastStroke = t; const s = Math.floor(t / .36) % 2 ? 1 : -1, c = Math.cos(at.yaw), n = Math.sin(at.yaw); spray.burst(at.x + n * .5 + c * s * .34, p.level, at.z + c * .5 - n * s * .34, 4, {out: .5, up: 1.1, wide: .1, floor: p.level - .04, drop: .055}); }
+        if (floats && speed > .5 && t - lastStroke > .36 || t < lastStroke) { lastStroke = t; if (++strokes % 2) cue('stroke', .8); const s = Math.floor(t / .36) % 2 ? 1 : -1, c = Math.cos(at.yaw), n = Math.sin(at.yaw); spray.burst(at.x + n * .5 + c * s * .34, p.level, at.z + c * .5 - n * s * .34, 4, {out: .5, up: 1.1, wide: .1, floor: p.level - .04, drop: .055}); }
       }
       const out = {x: at.x, y: at.y, z: at.z, yaw: at.yaw, vx, vz, speed, deep, moving: speed > .15, state: deep > .3 ? {action: 'trick', trick: 'swim', u: flat} : null, landed: false, then: null};
       if (done || (t > .6 && world.walkable(at.x, at.z) && (push > 0 || !route.length))) { out.landed = world.walkable(at.x, at.z); out.then = done; if (out.landed) pool = null; }

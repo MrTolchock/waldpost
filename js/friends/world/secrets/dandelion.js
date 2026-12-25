@@ -5,7 +5,7 @@ import {TAU, ease, mesh, part, trick, twig} from './common.js';
 import {reach} from '../textures.js';
 import {rng} from '../noise.js';
 
-const CLOCKS = [[0, 0, .8], [1.0, .3, .66], [-.95, .5, .7], [.35, -1.0, .82], [-.6, -.85, .6], [.45, 1.1, .56]], SEEDS = 96, BLOW = [1.55, 2.75], LONG = 6.6, FLIGHT = 11;
+const CLOCKS = [[0, 0, .8], [1.0, .3, .66], [-.95, .5, .7], [.35, -1.0, .82], [-.6, -.85, .6], [.45, 1.1, .56]], SEEDS = 96, BLOW = [1.8, 3.0], LONG = 6.6, FLIGHT = 11;
 
 function seedPicture() {
   const S = 128, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'); g.lineCap = 'round'; g.fillStyle = 'rgba(255,255,255,.012)'; g.fillRect(0, 0, S, S);
@@ -40,6 +40,7 @@ export function dandelions(c, AT = [-2.6, 5.4]) {
     start(p, x, z) { const l = Math.hypot(p.x - x, p.z - z) || 1; run = {p, dx: (p.x - x) / l, dz: (p.z - z) / l, blown: false, x: p.x, z: p.z, n: 0}; },
     update(t, dt, reduced) {
       if (t > (reduced ? 2.5 : LONG)) return null; const yaw = Math.atan2(run.dx, run.dz);
+      if (t > .95 && !run.inhaled) { run.inhaled = true; c.cue('inhale'); }   // he fills his cheeks, then blows for as long as the seeds fly up
       if (t > BLOW[0] && !run.blown) { run.blown = true; run.p.bare = run.p.off = true; run.p.since = 0; c.cue('blow');
         for (const o of seeds) if (o.p === run.p) { const early = .5 - .5 * (o.dir.x * run.dx + o.dir.z * run.dz), wait = Math.min(1, early * .45 + o.r * .55); o.fly = 0; o.wait = reduced ? 0 : wait * (BLOW[1] - BLOW[0]); const push = 1.5 + o.r * 1.6; o.v.set(run.dx * push + o.dir.x * .5, .35 + o.dir.y * .5 + o.r * .3, run.dz * push + o.dir.z * .5); } }
       // the child looks after them a little way

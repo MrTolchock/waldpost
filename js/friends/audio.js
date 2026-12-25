@@ -266,13 +266,30 @@ const composed = {
   // the drop, and the rock giving it back twice
   drip(ctx, out, t, level) { const pitch = r(.85, 1.12); let end = 0; for (let k = 0; k < 3; k++) end = recorded(ctx, 'drip', out, t + k * .23, {level: level * .38 ** k, low: pitch, high: pitch}); return end; },
   // Fuchs walks off from the well: what was still sounding there ends
-  hush(ctx) { recordingsOf.get(ctx)?.hush(['unwind', 'wellsplash', 'lap', 'pour']); return true; },
+  hush(ctx) { recordingsOf.get(ctx)?.hush(['unwind', 'wellsplash', 'lap', 'pour', 'inhale', 'blow', 'crackle']); return true; },
+  // one push from below, one pat on the snow, one bite, one sip: the first part of a longer recording
+  heave(ctx, out, t, level) { return recorded(ctx, 'dig', out, t, {level, lasts: .42}); },
+  pat(ctx, out, t, level) { return recorded(ctx, 'snow', out, t, {level, lasts: .34}); },
+  bite(ctx, out, t, level) { return recorded(ctx, 'crunch', out, t, {level, lasts: .3, low: .85, high: 1}); },
+  sip(ctx, out, t, level) { return recorded(ctx, 'lap', out, t, {level, lasts: .5, low: .9, high: 1}); },
+  // the ball grows as it rolls, and so its crunching gets deeper: `level` .3 … 1
+  roll(ctx, out, t, level) { const pitch = 1.15 - .5 * level; return recorded(ctx, 'step-snow', out, t, {level: 1.6 * level, low: pitch, high: pitch * 1.08}); },
+  // paws on bark, and all fours in the hollow trunk
+  bark(ctx, out, t, level) { return recorded(ctx, 'step-wood', out, t, {level: level * .5, low: .95, high: 1.15}); },
+  hollowstep(ctx, out, t, level) { return recorded(ctx, 'step-wood', out, t, {level: level * .7, low: .66, high: .76}); },
+  // the apple on his head: once, and lighter than a knock on the trunk; then it falls into the grass
+  bonk(ctx, out, t, level) { return recorded(ctx, 'knock', out, t, {level, low: 1.45, high: 1.55}); },
+  thud(ctx, out, t, level) { return recorded(ctx, 'step-earth', out, t, {level, low: .8, high: .9}) && recorded(ctx, 'step-grass', out, t, {level: level * .7}); },
+  // drops shaken out of the spider's web, one after another
+  tick(ctx, out, t, level) { let end = 0; for (let k = 0; k < 7; k++) end = recorded(ctx, 'drip', out, t + .2 + k * r(.09, .15), {level: level * r(.1, .22), low: 1.3, high: 2}); return end; },
   knock(ctx, out, t, level) { return recorded(ctx, 'knock', out, t, {level}) && recorded(ctx, 'knock', out, t + .24, {level: level * .8}); },
   hollow(ctx, out, t, level) { let end = 0; for (let k = Math.floor(r(1, 4)); k > 0; k--) { end = recorded(ctx, 'hollow', out, t, {level: level * r(.6, 1)}); t += r(.28, .5); } return end; },
   // timed to the den-letter animation in css/friends.css: it slides through, the flap claps shut, the letter lands
   letterbox(ctx, out, t, level) { return recorded(ctx, 'paper', out, t + .85, {level: level * .45}) && recorded(ctx, 'flap', out, t + 1.72, {level}) && recorded(ctx, 'land', out, t + 2.2, {level: level * .5}); },
 };
-export const details = Object.fromEntries(Object.entries(madeUp).map(([name, play]) => [name, (ctx, out, noise, t, level = 1) => {
+// What stands in for a sound that has no made-up one of its own.
+const instead = {inhale: 'sniff', bush: 'rustle', stroke: 'plop', shake: 'rustle', glide: 'snow', heave: 'dig', pat: 'snow', bite: 'crunch', sip: 'lap', roll: 'snow', bark: 'twig', hollowstep: 'twig', bonk: 'knock', thud: 'twig'};
+export const details = Object.fromEntries(Object.entries({...madeUp, ...Object.fromEntries(Object.entries(instead).map(([name, other]) => [name, madeUp[other]]))}).map(([name, play]) => [name, (ctx, out, noise, t, level = 1) => {
   if (!(composed[name] ? composed[name](ctx, out, t, level) : recorded(ctx, name, out, t, {level}))) play(ctx, out, noise, t, level);
 }]));
 /* ---------- the game's sound ---------- */

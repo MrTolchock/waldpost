@@ -48,7 +48,7 @@ export function moleHill(c, AT = [-2.6, 36.2]) {
     },
     start() { run = {t: 0, n: 0}; dug = 0; grown = .55; gone = false; },
     update(t, dt, reduced) {
-      if (t > (reduced ? 7 : T.end)) return null; run.t = t; if (run.n < 4 && t > T.heaves[run.n]) { run.n++; run.push = 0; throwUp(reduced ? 0 : 7 + run.n * 2); c.cue('dig', .5 + .12 * run.n); } if (t > T.up && run.n === 4) { run.n = 5; throwUp(reduced ? 0 : 14); c.cue('dig'); } if (t > T.down && run.n === 5) { run.n = 6; throwUp(reduced ? 0 : 5); c.cue('dig', .6); gone = true; }
+      if (t > (reduced ? 7 : T.end)) return null; run.t = t; if (run.n < 4 && t > T.heaves[run.n]) { run.n++; run.push = 0; throwUp(reduced ? 0 : 7 + run.n * 2); c.cue('heave', .5 + .12 * run.n); } if (t > T.up && run.n === 4) { run.n = 5; throwUp(reduced ? 0 : 14); c.cue('dig'); } if (t > T.down && run.n === 5) { run.n = 6; throwUp(reduced ? 0 : 5); c.cue('heave', .8); gone = true; }
       const away = part(t, T.away, T.end - .4), [rx, rz] = path(away), look = away > 0 ? {x: rx, z: rz} : {x: AT[0], z: AT[1]};
       return {state: t < T.up ? trick('listen', t / T.up) : t < T.down ? trick('squat', .1 + .75 * part(t, T.up, T.down)) : trick('gaze', .05 + .8 * part(t, T.down, T.end)), yaw: Math.atan2(look.x - stand.x, look.z - stand.z), look: {x: stand.x + (look.x - stand.x) * 1.15, z: stand.z + (look.z - stand.z) * 1.15 + .1, up: -.85}, tight: away > 0 ? .9 : 1.7};
     },

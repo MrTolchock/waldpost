@@ -25,10 +25,10 @@ export function createLogWalk({site, walkable, cue = () => {}, puff = () => {}})
       if (!run) return null; run.t += dt; const {from, to, dir} = run, yaw = side + dir * Math.PI / 2, len = Math.abs(to.t - from.t), gap = Math.abs(site.opening - from.t), trick = (name, u) => ({action: 'trick', trick: name, u});
       if (run.out) { run.out += dt; const u = (run.out - dt) / OUT; if (u >= 1 || reduced) { run = null; return null; } at.x = to.x; at.z = to.z; return {state: trick('logout', u), yaw: yaw + (side - yaw) * ease(u * 2.2) * .8, pos: at}; }
       const peeks = !reduced && run.s >= gap && run.held < PEEK;
-      if (peeks) { if (!run.held) cue('knock'); run.held += dt; }
-      else if (run.t > DUCK) run.s = Math.min(len, run.s + dt * PACE * Math.min(1, .25 + (len - run.s) * 2));
+      if (peeks) { if (!run.held) cue('sniff'); run.held += dt; }
+      else if (run.t > DUCK) { run.s = Math.min(len, run.s + dt * PACE * Math.min(1, .25 + (len - run.s) * 2)); const paw = Math.floor(run.t * 9 / Math.PI), wood = Math.abs(run.s - Math.abs(from.t)) < 1.75; if (paw !== run.paw && run.s < len - .1) { run.paw = paw; cue(wood ? 'hollowstep' : 'pat', wood ? 1 : .3); } }
       const t = from.t + dir * run.s, q = along(t), k = ease(run.t / DUCK); at.x = run.x + (q.x - run.x) * k; at.z = run.z + (q.z - run.z) * k;
-      const mouth = 1.75; for (const [name, when] of [['in', run.s > Math.abs(from.t) - mouth], ['gone', run.s > Math.abs(from.t) + mouth]]) if (when && !run[name]) { run[name] = true; const m = along(dir * (name === 'in' ? -mouth : mouth)); if (!reduced) puff(m.x, m.z); cue('sniff'); }
+      const mouth = 1.75; for (const [name, when] of [['in', run.s > Math.abs(from.t) - mouth], ['gone', run.s > Math.abs(from.t) + mouth]]) if (when && !run[name]) { run[name] = true; const m = along(dir * (name === 'in' ? -mouth : mouth)); if (!reduced) puff(m.x, m.z); cue('rustle', .6); }
       if (run.s >= len - .02) { run.out = .0001; return {state: trick('logout', 0), yaw, pos: at}; }
       const look = run.held / PEEK; return {state: peeks ? trick('logpeek', look) : trick('logwalk', k), yaw: peeks ? yaw + (side - yaw) * .8 * ease(look * 6) * (1 - ease((look - .84) / .16)) : yaw, pos: at};
     }
