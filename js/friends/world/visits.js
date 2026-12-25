@@ -3,7 +3,7 @@
    the edge of the meadow (big/high-seat.js), from which he watches the Reh, also through field glasses, and
    the cave behind the waterfall (big/fall-cave.js), into which he jumps from the pool, and the crystal chamber behind
    the door in the cave's hall (big/geode.js). Into the toadstool house he only
-   looks, through its window (big/dwarf-world.js). He goes in, the picture goes dark for a moment, and he comes out in the room, where he walks about on its own small floor;
+   looks, through its window (big/dwarf-factory.js). He goes in, the picture goes dark for a moment, and he comes out in the room, where he walks about on its own small floor;
    a tap on the way out (or walking into it) brings him back. For the rest of the forest he stands in front of the
    place all the while, so friends, tiles, letters and the saved place need to know nothing of it. */
 import {THREE} from '../../scene/materials.js';
@@ -12,7 +12,7 @@ import {createSettRoom} from './big/sett-room.js';
 import {createLodgeRoom} from './big/lodge-room.js';
 import {createLookout} from './big/lookout.js';
 import {createHighSeat} from './big/high-seat.js';
-import {createDwarfWorld} from './big/dwarf-world.js';
+import {createDwarfFactory} from './big/dwarf-factory.js';
 import {createFallCave} from './big/fall-cave.js';
 import {createGeode} from './big/geode.js';
 import {craftPictures} from './big/craft.js';
@@ -28,7 +28,7 @@ const ahead = f => ({x: SETT[0] + Math.sin(SETT[2]) * f, z: SETT[1] + Math.cos(S
    its small door; outside: what must not be seen from the room, which stands in its place;
    peek: he does not go in but looks through the window of the toadstool house, from outside;
    pool, away, water: into the cave behind the waterfall he jumps from the water, and back into it. */
-function places(groundY, falls, noise, look) {
+function places(groundY, falls, noise, look, {renderer, scene, heard}) {
   const oak = TREES.find(t => t[3]?.kind === 'hollow'), lodge = {x: 37, z: -17.75}, seat = WONDERS.find(w => w.kind === 'highseat'), box = {x: seat.x + seat.box[0], z: seat.z + seat.box[1]};
   const house = WONDERS.find(w => w.kind === 'fairyhouse'), before = f => ({x: house.x + Math.sin(house.yaw) * f + Math.cos(house.yaw) * .36, z: house.z + Math.cos(house.yaw) * f - Math.sin(house.yaw) * .36});
   // the waterfall: along its middle, `s` metres from the lip; he comes and goes through the pool it falls into
@@ -40,7 +40,7 @@ function places(groundY, falls, noise, look) {
   return {
     geode: {cave: true, hole: door(-.35), stand: door(1.35), yaw: CAVE.crack[2], up: .9, size: 1, touch: [[door(0).x, hall + .85, door(0).z, 1.2]], make: () => createGeode({x: CAVE.x + 9, y: hall - 46, z: CAVE.z - 27, look: look()})},
     falls: {outside: ['waterfall', 'fall boulders'], hole: fall(4.6), pool: fall(7.1), away: fall(9.6), stand: {x: 57.5, z: -42.3}, yaw: Math.atan2(falls.dir[0], falls.dir[1]), up: 2.6, size: 1.6, water: falls.level, touch: [[5, .7, 1.2], [4, 2.6, 1.7], [3.4, 5, 1.8], [2.6, 7.6, 1.4]].map(([s, h, r]) => [fall(s).x, falls.level + h, fall(s).z, r]), make: () => createFallCave({falls, noise: noise()})},
-    toadstool: {hole: before(1.2), stand: before(1.75), yaw: house.yaw + Math.PI, up: .95, size: 1, peek: true, touch: [[house.x, groundY(house.x, house.z) + 1.5, house.z, 1.35], [before(.4).x, groundY(house.x, house.z) + .5, before(.4).z, .9]], make: () => createDwarfWorld({x: house.x, z: house.z})},
+    toadstool: {hole: before(1.2), stand: before(1.75), yaw: house.yaw + Math.PI, up: .95, size: 1, peek: true, touch: [[house.x, groundY(house.x, house.z) + 1.5, house.z, 1.35], [before(.4).x, groundY(house.x, house.z) + .5, before(.4).z, .9]], make: () => createDwarfFactory({x: house.x, z: house.z, renderer, scene, cue: heard})},
     sett: {hole: ahead(2.5), stand: ahead(3.55), yaw: SETT[2], up: .3, size: .85, touch: [[ahead(2.5).x, groundY(ahead(2.5).x, ahead(2.5).z) + .45, ahead(2.5).z, 1.15]], make: () => createSettRoom({x: SETT[0], z: SETT[1], T: T()})},
     lodge: {hole: {x: 36.98, z: -16.5}, stand: {x: 37.3, z: -10.1}, yaw: 0, up: .5, size: 1.7, dive: {x: 38.75, z: -13.1}, touch: [[37.5, 1.7, -18.6, 2.7], [37.3, 1.1, -16.6, 2]], make: () => createLodgeRoom({...lodge, T: T()})},
     hollow: {hole: {x: oak[0] + .1, z: oak[1] + 1.35}, stand: {x: oak[0] + .1, z: oak[1] + 1.95}, yaw: 0, up: 2.6, size: .8, climb: 1.5, touch: [.8, 1.9, 3.1].map((y, k) => [oak[0] + .1, groundY(oak[0], oak[1]) + y, oak[1] + 1.2, [1, 1.1, 1.4][k]]), make: () => createLookout({T: T(), x: oak[0] - 17, z: oak[1] - 6, y: groundY(oak[0], oak[1]) + 17.5})},
@@ -52,8 +52,8 @@ function places(groundY, falls, noise, look) {
 /* Into Biber's lodge he dives, as beavers do: a run-up, a leap, under water to the lodge, up through the hole in the floor and a good shake; the same way back. */
 const DUCK = .5, RUN = .38, LEAP = .78, UNDER = 1.15, RISE = .6, SHAKE = 1.55;
 
-export function createVisits({scene, camera, groundY, onIn, onOut, water = 0, falls, noise = () => null, look = () => null, cue = () => {}}) {
-  const all = places(groundY, falls, noise, look), floor = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+export function createVisits({scene, camera, groundY, onIn, onOut, water = 0, falls, noise = () => null, look = () => null, cue = () => {}, renderer = null, heard = () => {}}) {
+  const all = places(groundY, falls, noise, look, {renderer, scene, heard}), floor = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
   const veil = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({color: '#0d0805', transparent: true, opacity: 0, depthTest: false, depthWrite: false, fog: false, toneMapped: false}));
   veil.name = 'veil'; veil.position.z = -.9; veil.renderOrder = 40; veil.frustumCulled = false; veil.visible = false; camera.add(veil);
   /* What one sees through the field glasses of the Hochsitz: two round pictures that run into each other. */
