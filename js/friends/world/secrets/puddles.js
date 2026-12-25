@@ -47,10 +47,11 @@ export function puddles(c) {
       if (reduced) { splash(1); return t > 2 ? null : {state: {action: 'gesture', gesture: 'giggle', u: .5}, yaw: .3, look}; }
       const yaw = run.dx > 0 ? .55 : -.55, first = t - T.first, second = first - HOP - .12;
       if (first < 0) return {state: trick('hopin', 0), yaw: Math.atan2(run.dx, run.dz), at: {x: run.x, y: floor, z: run.z}, flat: true, look};
-      if (first < HOP) { const u = first / HOP, k = ease(part(u, .22, .82)); if (u > .8) splash(1); return {state: trick('hopin', u), yaw: Math.atan2(run.dx, run.dz) * (1 - k) + yaw * k, at: {x: run.x + (p.x - run.x) * k, y: floor + (water - floor) * k + Math.sin(part(u, .22, .82) * Math.PI) * .62, z: run.z + (p.z - run.z) * k}, flat: true, look, tight}; }
+      if (second > .8 * HOP) splash(2); else if (first > .8 * HOP) splash(1);   // also when a slow picture skips the moment itself
+      if (first < HOP) { const u = first / HOP, k = ease(part(u, .22, .82)); return {state: trick('hopin', u), yaw: Math.atan2(run.dx, run.dz) * (1 - k) + yaw * k, at: {x: run.x + (p.x - run.x) * k, y: floor + (water - floor) * k + Math.sin(part(u, .22, .82) * Math.PI) * .62, z: run.z + (p.z - run.z) * k}, flat: true, look, tight}; }
       const on = {at: {x: p.x, y: water, z: p.z}, pos: {x: p.x, z: p.z}, flat: true, yaw, look, tight};
       if (second < 0) return {state: trick('hopin', 0), ...on};
-      if (second < HOP) { const u = second / HOP; if (u > .8) splash(2); on.at.y += Math.sin(part(u, .22, .82) * Math.PI) * .5; return {state: trick('hopin', u), ...on}; }
+      if (second < HOP) { const u = second / HOP; on.at.y += Math.sin(part(u, .22, .82) * Math.PI) * .5; return {state: trick('hopin', u), ...on}; }
       return {state: {action: 'gesture', gesture: 'giggle', u: part(t, T.first + 2 * HOP + .12, T.end)}, ...on};
     },
     stop() { run = null; },

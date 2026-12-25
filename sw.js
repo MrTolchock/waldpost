@@ -442,7 +442,7 @@ const HASHES = {
   './js/friends/world/secrets/flat-stone.js':'219fb527dc3f0b00',
   './js/friends/world/secrets/index.js':'80e838659b2a56d7',
   './js/friends/world/secrets/leaf-pile.js':'b6f14f6955564fac',
-  './js/friends/world/secrets/puddles.js':'9580d0f6650df0fd',
+  './js/friends/world/secrets/puddles.js':'b28eba322d9a15d1',
   './js/friends/world/secrets/skipping.js':'cc58b6239346f062',
   './js/friends/world/secrets/snowball.js':'d753c652c7eb4cc9',
   './js/friends/world/secrets/tricks.js':'1217515349fa846e',
