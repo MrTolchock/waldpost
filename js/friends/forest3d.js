@@ -859,7 +859,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     fades.update(dt); if (!visits.inside) { fitShadow(); viewWedge(time); }
     camera.updateMatrixWorld(); haze.update(time, camera, scene.fog.far);
     // the cave's hall is drawn only while Fuchs is in it, or on the hill right above it, where daylight falls in
-    { const C = WORLD.layout.CAVE; streamer.landmarks.cave?.glimpse?.(caveK > 0 || (pos.z < C.z - 6 && Math.hypot(pos.x - C.x - C.light[0], pos.z - C.z + C.light[1]) < 34) ? 2 : Math.hypot(pos.x - C.x, pos.z - C.z) < 32 ? 1 : 0); }
+    { const C = WORLD.layout.CAVE; streamer.landmarks.cave?.glimpse?.(caveK > 0 || (pos.z < C.z - 6 && Math.hypot(pos.x - C.x - C.light[0], pos.z - C.z + C.light[1]) < 34) ? 2 : Math.hypot(pos.x - C.x, pos.z - C.z) < 32 ? 1 : Math.hypot(pos.x - C.x, pos.z - C.z) < 75 ? 0 : -1); }
     if (!reduced) clockNow = time;
     waterNow.value.z = weather.state.rain * (1 - caveK); waterNow.value.w = dusk();
     deepIn(time, dt);
