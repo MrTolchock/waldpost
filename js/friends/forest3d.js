@@ -290,12 +290,17 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   const pins = Object.entries(WORLD.pins).map(([id, [x, y, z]]) => ({id, point: new THREE.Vector3(x, y + groundY(x, z), z), x, z, up: y}));
   /* The friends who live on the ground stroll a little round their home spot (the Reh further than the others):
      a few slow steps, a pause, a few more. They stand still and turn to Fuchs when he comes close. */
+  // One who lives beside an entrance Fuchs can go into (Dachs) stays on his side of it, never in front of the hole.
+  function clearOfDoor(f, x, z) {
+    f.door ??= Object.values(visits.all).map(p => p.hole).find(h => Math.hypot(h.x - f.hx, h.z - f.hz) < 5) || false;
+    return !f.door || (x - f.door.x) * Math.sign(f.hx - f.door.x) >= 1.2;
+  }
   function stroll(f, id, dt) {
     const dF = Math.hypot(pos.x - f.x, pos.z - f.z), turn = (to, k) => { const g = f.rig.group, d = Math.atan2(Math.sin(to - g.rotation.y), Math.cos(to - g.rotation.y)); g.rotation.y += d * Math.min(1, dt * k); };
     f.moving = false; if (f.show) return; if (f.startled > 0) f.startled -= dt; if (clock < (f.alertUntil || 0)) { f.to = null; return; }
     if (dF < 4.2 && !(f.startled > 0)) { f.to = null; f.wait = Math.max(f.wait, 2.5); if (duet?.f !== f) turn(Math.atan2(pos.x - f.x, pos.z - f.z), 4); return; }
     if (!f.to) { if ((f.wait -= dt) > 0) return;
-      for (let k = 0; k < 6 && !f.to; k++) { const a = Math.random() * Math.PI * 2, r = f.roam * (.35 + .65 * Math.random()), x = f.hx + Math.sin(a) * r, z = f.hz + Math.cos(a) * r; if (walkable(x, z) && !WORLD.terrain.onCrossing(x, z) && WORLD.terrain.pathAt(x, z).d > .9) f.to = [x, z]; }
+      for (let k = 0; k < 6 && !f.to; k++) { const a = Math.random() * Math.PI * 2, r = f.roam * (.35 + .65 * Math.random()), x = f.hx + Math.sin(a) * r, z = f.hz + Math.cos(a) * r; if (walkable(x, z) && clearOfDoor(f, x, z) && !WORLD.terrain.onCrossing(x, z) && WORLD.terrain.pathAt(x, z).d > .9) f.to = [x, z]; }
       if (!f.to) { f.wait = 2; return; } }
     const dx = f.to[0] - f.x, dz = f.to[1] - f.z, d = Math.hypot(dx, dz), sp = id === 'deer' ? .7 : id === 'squirrel' ? (f.startled > 0 ? 2.6 : 1.45) : .5;   // the squirrel dashes, then stops to look
     if (d < .08) { f.to = null; f.wait = id === 'squirrel' ? .6 + Math.random() * 3.5 : 3 + Math.random() * 9; return; }
@@ -385,6 +390,18 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   { const w = WORLD.layout.WONDERS.find(q => q.kind === 'ring'); if (w) for (let k = 0; k < 12; k++) things.push({kind: 'ring', x: w.x + Math.cos(k / 12 * TAU) * 1.35, z: w.z + Math.sin(k / 12 * TAU) * 1.35}); }
   const seen = new THREE.Vector3();
   const den = {kind: 'place', id: 'home', x: forestPlaces.home.x, z: forestPlaces.home.z, touch: DEN_FRONT.map(([dx, y, dz, r]) => [WORLD.layout.DEN.x + dx, groundY(WORLD.layout.DEN.x, WORLD.layout.DEN.z + 3.4) + y, WORLD.layout.DEN.z + dz, r])};
+  /** The friend whose body, or the air between him and his round picture, is under the finger. */
+  function friendAt(x, y, metre) {
+    let best = null, bd = 1;
+    for (const [id, f] of Object.entries(friends)) {
+      const pin = !f.hidden && forestPlaces[id] && pins.find(p => p.id === id); if (!pin || Math.hypot(f.x - pos.x, f.z - pos.z) > 34) continue;
+      const away = seen.set(f.x, f.rig.group.position.y + f.h * .3, f.z).distanceTo(camera.position), px = q => [(q.x - x) * width / 2, (q.y - y) * height / 2];
+      if (seen.project(camera).z > 1) continue; const [ax, ay] = px(seen), [bx, by] = px(seen.copy(pin.point).project(camera)), dx = bx - ax, dy = by - ay;
+      const k = THREE.MathUtils.clamp(-(ax * dx + ay * dy) / (dx * dx + dy * dy || 1), 0, 1), d = Math.hypot(ax + k * dx, ay + k * dy) / (f.h * .38 * metre / away + 6);
+      if (d < bd) { bd = d; best = gear.count && !f.show && !f.gift ? {kind: 'friend', id, f, x: f.x, z: f.z} : {kind: 'place', id, x: f.x, z: f.z}; }
+    }
+    return best;
+  }
   /** The thing under the finger at (x, y) in screen units, if Fuchs can see it from here. */
   function thingAt(x, y) {
     let best = null, bd = 1; const metre = height / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
@@ -396,6 +413,8 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     for (const t of things) { if (t.off) continue; if (t.touch) { touches(t); continue; } test(t, t.kind === 'berries' ? .7 : t.kind === 'ring' ? .15 : t.kind === 'apple' ? 1.1 : t.up ?? .3, t.kind, t.finger); if (t.kind === 'apple') test(t, 3.3, 'apple', 1.7); }
     for (const p of finds.places) if (!p.gone) test(p, .15, 'mushroom');
     if (gear.count) for (const [id, f] of Object.entries(friends)) if (!f.show && !f.gift) test({kind: 'friend', id, f, x: f.x, z: f.z}, f.y - groundY(f.x, f.z) + f.h * .5, 'friend', f.h * .6);
+    // a friend beside his house: on him, and between him and the round picture above him, the finger means him
+    if (!best || best.stand) best = friendAt(x, y, metre) || best;
     return best && (best.grow ? {kind: 'mushroom', x: best.x, z: best.z, find: best} : best);
   }
   /** Go there, stop beside it (on his side, a little behind it, so that the child sees his face) and do what one does there. */

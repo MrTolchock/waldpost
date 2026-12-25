@@ -53,6 +53,12 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
    /* Every place he can stand in leads home: between the old stones too, and a saved place that has since been closed in is left. */
    {const c=wonder('stones');at(c.x+4,c.z+4);F.walkTo(c.x,c.z);out.walksBetweenTheStones=step(6,()=>Math.hypot(F.position.x-c.x,F.position.z-c.z)<.6);F.route('home');out.leavesTheStones=!!F.destination&&step(8,()=>Math.hypot(F.position.x-c.x,F.position.z-c.z)>5);
     F.enter({x:c.x,z:c.z});F.route('home');out.wayHomeFromTheStones=!!F.destination;F.stop();F.enter({x:100,z:-99});F.route('deer');out.neverWakesClosedIn=!!F.destination;F.stop();}
+   /* Dachs beside his sett: on him and up to his round picture a tap means him, in the hole it means the sett, and he never strolls in front of it. */
+   {const [bx,bz,by]=W.layout.SETT,hole={x:bx+Math.sin(by)*2.5,z:bz+Math.cos(by)*2.5};out.badgerTaps=out.settTaps=true;
+    for(const [x,z] of [[-49,-50],[-50,-52.6],[-50.5,-50.5],[-53,-53]]){at(x,z);const b=F.friend('badger'),pin=F.pins().find(p=>p.id==='badger'),v=new THREE.Vector3(b.x,W.groundY(b.x,b.z)+.55,b.z).project(F.camera),py=1-pin.y/innerHeight*2,px=pin.x/innerWidth*2-1;
+     for(let k=0;k<=1;k+=.1)if(F.under(v.x+(px-v.x)*k,v.y+(py-v.y)*k)!=='badger')out.badgerTaps=false;
+     const h=new THREE.Vector3(hole.x,W.groundY(hole.x,hole.z)+.3,hole.z).project(F.camera);if(F.under(h.x,h.y)!=='sett')out.settTaps=false;}
+    at(-50,-44);out.leavesTheHoleFree=true;for(let i=0;i<400;i++){step(.5);const b=F.friend('badger');if(b.x-hole.x<1.15)out.leavesTheHoleFree=false;}}
    const n=F.finds.find(q=>!q.gone);at(n.x+1.6,n.z+1.6);tap(n.x,n.z,.15);out.packed=step(8,()=>F.fox.mushrooms===1);
    F.enter({x:2,z:-2});out.emptied=F.fox.mushrooms===0;out.regrown=!F.finds.some(q=>q.gone);
    return out;});
