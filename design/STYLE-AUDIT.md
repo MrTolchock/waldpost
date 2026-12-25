@@ -401,3 +401,21 @@ The owner's wish («also polish the cave behind the waterfall but dont overdo th
 - **Dipper** with feathers, a short tail and feet, standing on a ledge; a shaggy nest of moss with the three young ones inside its door.
 - **Ferns** with full fronds that stir a little; a puddle that mirrors the falling water.
 - Drawing time on a test computer about 15 % less, because the rock is drawn first and the wood behind it is not painted; not measured on the iPad.
+
+## The dwarfs' lantern works · 12.1.10
+
+The little room behind the toadstool house's window is a working lantern factory (owner, 25 Dec 2026: «eye watering state of the art dwarf factory»; after the first look «make sure that machine is physically correct»; then «It is great put to dev»).
+
+- **Natural colours, one believable light.** Wood, stone, iron, copper and brass in their own colours. Only flames, glowing metal, lit lanterns and the daylight from above give light; it is worked out beforehand (`node tools/factory/build.mjs 256`).
+- **A machine that could run.** Water wheel, gears, belts, cams, hammers, bucket lift, ladle and ore cart move as real ones would, and nothing passes through anything else. `node tools/factory/check.mjs 210` measures it; run it after every change.
+- **Recorded sounds**, placed where they happen.
+- Fuchs still only looks in from outside. Not measured on the iPad.
+
+## One kind of puddle — 25 December 2026, Entwicklung 12.1.11
+
+The owner's wish («there are two types of puddles, the nice ones where you can jump into the less nice looking ones that show up when it is raining. unify them but make them run on the ipad»). No Rätsel screen, picture or fingerprint changes.
+
+- **The flat grey puddles are gone.** Every puddle now mirrors sky and trees, catches drops in rings, splashes when Fuchs runs through and can be hopped into.
+- **64 smaller ones** lie in dips of the paths between the twelve larger ones, always in the same places; none under the tall grass of the meadows.
+- **The splash is louder** (3.4 for a hop, 1.1 for running through), because the rain covered it.
+- **Kept light**: beside the den in the rain 8 draw calls and 3,700 triangles for puddles instead of 13 and 13,500. They are made one at a time as Fuchs comes near, and the shader is ready before the first rain. Not measured on the iPad.
