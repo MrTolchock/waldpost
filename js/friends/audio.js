@@ -4,6 +4,7 @@
    schedules each source. Recording credits and licences are in assets/audio/credits.html. */
 import {createDirector} from './soundscape.js';
 import {createRecordings} from './recordings.js';
+import {createWorksSounds} from './works-sounds.js';
 
 const r = (a, b) => a + (b - a) * Math.random(), pick = list => list[Math.floor(Math.random() * list.length)];
 
@@ -300,7 +301,7 @@ export const details = Object.fromEntries(Object.entries({...madeUp, ...Object.f
    this after the screen locks, a call, Siri, another app's sound or speech), it is woken again when the page comes
    back, and a context that is closed or stopped running is replaced on the next tap. */
 export function createAudio(settings, environment = () => null) {
-  let ctx, ambience, room, near, analyser, timer, area = 'den', birdCalls = 0, steps = 0, cues = 0, noise, beds = null, director, birds, foliage;
+  let ctx, ambience, room, near, analyser, timer, area = 'den', birdCalls = 0, steps = 0, cues = 0, noise, beds = null, director, birds, foliage, wood, works = null;
   let lastClock = -1, clockMoved = 0, stalled = 0, recoveries = 0, sources = [], waking = 0;
   function gain(node, value) { node.gain.cancelScheduledValues(ctx.currentTime); if (document.hidden) node.gain.setValueAtTime(0, ctx.currentTime); else node.gain.setTargetAtTime(value, ctx.currentTime, .3); }
   function update() { if (!ctx || ctx.state === 'closed') return; const s = settings(), audible = !document.hidden;
@@ -373,20 +374,21 @@ export function createAudio(settings, environment = () => null) {
     if (ctx.state !== 'running') { clockMoved = now; waking ||= now; if (ctx.state !== 'closed') ctx.resume().catch(() => {}); return; }
     waking = 0; watchClock(now); const s = settings();
     const here = environment() || {}, {beds: b, events} = director.step(ctx.currentTime, {...here, indoors: inside()});
-    if (!s.ambience) { here.cues?.splice(0); return; }
+    if (!s.ambience) { here.cues?.splice(0); here.works?.splice(0); works.hear(0, []); return; }
+    works.hear(here.peek || 0, here.works || []); wood.gain.setTargetAtTime(1 - .72 * (here.peek || 0), ctx.currentTime, .4);   // at the dwarfs' window the wood steps back
     setBeds(b, (here.rain || 0) * (1 - (here.snow || 0)));
     for (const e of events) play(e);
     if (here.cues?.length) for (const c of here.cues.splice(0)) cue(c);
   }
-  function teardown() { clearInterval(timer); timer = null; waking = 0; sources.forEach(s => { try { s.stop(); } catch { /* already stopped */ } }); sources = []; const old = ctx; ctx = null; beds = null; birds = null; foliage = null; if (old && old.state !== 'closed') old.close().catch(() => {}); if (old) old.onstatechange = null; }
+  function teardown() { clearInterval(timer); timer = null; waking = 0; sources.forEach(s => { try { s.stop(); } catch { /* already stopped */ } }); sources = []; const old = ctx; ctx = null; beds = null; birds = null; foliage = null; works = null; if (old && old.state !== 'closed') old.close().catch(() => {}); if (old) old.onstatechange = null; }
   function build() {
     const Audio = window.AudioContext || window.webkitAudioContext; if (!Audio || document.hidden) return;
     try {
       ctx = new Audio(); const master = ctx.createGain(), limiter = ctx.createDynamicsCompressor(); master.gain.value = .55; limiter.threshold.value = -14; limiter.ratio.value = 6; limiter.attack.value = .004; limiter.release.value = .25;
       analyser = ctx.createAnalyser(); analyser.fftSize = 1024; chain(master, limiter, analyser, ctx.destination);
       ambience = ctx.createGain(); ambience.gain.value = 0; ambience.connect(master);
-      room = filter('lowpass', 2000, .3); room.connect(ambience); near = level(1); near.connect(ambience);
-      noise = makeNoise(ctx, 'white', 5); beds = buildBeds(makeNoise(ctx, 'brown', 7), noise); director = createDirector(); birds = createBirdPlayer(ctx);   // a new clock starts at zero, so the director starts afresh too
+      room = filter('lowpass', 2000, .3); wood = level(1); chain(room, wood, ambience); near = level(1); near.connect(ambience);
+      noise = makeNoise(ctx, 'white', 5); beds = buildBeds(makeNoise(ctx, 'brown', 7), noise); director = createDirector(); birds = createBirdPlayer(ctx); works = createWorksSounds(ctx, ambience, readRecording);   // a new clock starts at zero, so the director starts afresh too
       ctx.onstatechange = () => { if (ctx?.state === 'running') { stalled = 0; clockMoved = performance.now(); update(); } };
       lastClock = -1; clockMoved = performance.now(); stalled = 0; timer = setInterval(tick, 100); update(); ctx.resume().catch(() => {});
     } catch { teardown(); }

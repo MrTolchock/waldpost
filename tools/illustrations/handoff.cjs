@@ -71,7 +71,7 @@ async function bundle(){
    assets.push(await assetRecord(record,kind));
   }
  }
- const offlineImages=assertCoverage(assets,read('sw.js').toString());
+ const offlineImages=assertCoverage([...assets,...inventory.codePipelines.map(p=>({files:(p.files||[]).map(path=>({path}))}))],read('sw.js').toString());
  return {format:'waldpost-generator-inputs',version:1,guide:'design/artwork/GENERATOR-INPUTS.md',
   style:{id:spec.id,contract:inventory.styleContract,guide:spec.canonicalGuide},
   pathConvention:'All paths are repository-relative, except paths inside embedded preparation settings, which are relative to their manifest. Rebase request.referenced_image_paths to the checkout root or upload those files in exactly that order.',
