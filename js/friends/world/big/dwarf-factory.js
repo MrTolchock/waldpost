@@ -129,7 +129,7 @@ export function createDwarfFactory({x: cx, z: cz, renderer = null, scene = null,
       ['gears', V(-1.75, .5, -8.3), 1.0, () => { rush = 7; cue('sluice', p0.set(L.WHEEL.x, L.WHEEL.y + 1.6, L.WHEEL.z)); }],
       ['glass', V(-2.35, L.DECK.y + .65, -5.6), .95, () => { nextTint = (nextTint + 1) % 4; wantBig = 1; const u = fract(tw / 12); if (u > .3 && u < .8) { bubbleTint = nextTint; blower.big = 1; } cue('blow', p0.set(-2, L.DECK.y, -5.4)); }],
       ['bell', bell.position.clone(), .5, () => { ring = 3.2; cue('bell', bell.position); for (const d of dwarfs) if (!d.sleeps) d.wave = 3.4; }],
-      ['cart', cart.position, .7, () => { busy(rider, 4); cue('giggle', cart.position); }],
+      ['cart', cart.position, .7, () => { busy(rider, 4); cue('rattle', cart.position); }],
       ['bench', V(1.9, -.4, -3.3), .42, () => { rush = Math.max(rush, 5); }]);
 
     let hatFire = .9;
@@ -182,7 +182,7 @@ export function createDwarfFactory({x: cx, z: cz, renderer = null, scene = null,
     poke(ray) {
       const k = (cz - ray.origin.z) / ray.direction.z, x = ray.origin.x + ray.direction.x * k - cx, y = ray.origin.y + ray.direction.y * k - ROOM_Y; if (Math.hypot(x, y - EYE) > HOLE + .1) return false; if (!step) return true;
       let best = null, score = 1; const near = (p, r, f, k = 1) => { const q = ray.distanceToPoint(local.copy(p).add(group.position)) / r * k; if (q < score) { score = q; best = f; } };
-      for (const d of dwarfs) { if (!d.root.visible) continue; d.root.getWorldPosition(local); const p = local.clone(); p.y += .45 * d.h; near(p, .36, () => { if (d.sleeps) { d.turnOver = 1; cue('snore', p.sub(group.position)); return; } d.wave = 3.2; cue('hello', p.sub(group.position)); }, .8); }
+      for (const d of dwarfs) { if (!d.root.visible) continue; d.root.getWorldPosition(local); const p = local.clone(); p.y += .45 * d.h; near(p, .36, () => { if (d.sleeps) { d.turnOver = 1; cue('hammock', p.sub(group.position)); return; } d.wave = 3.2; cue('hop', p.sub(group.position)); }, .8); }
       works.root.traverse(o => { if (o.piece !== 'lanternframe' || !o.visible || o.parent === works.root) return; o.getWorldPosition(local); const p = local.clone(); p.y -= .22; near(p, .22, () => { swingAt(o); cue('chime', p.sub(group.position)); }, .8); });
       for (const [, p, r, f] of taps) near(p, r, f); best?.(); return true;
     },

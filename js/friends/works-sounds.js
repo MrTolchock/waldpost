@@ -3,11 +3,33 @@
    hall (the fire, the water at the wheel, the shaft that turns); everything else sounds at the moment it happens, from
    where it happens: left or right, near or far, and the hall gives a little of it back.
    Who recorded what: the audio-credits-content template in index.html. */
-export const TAKES = /*takes*/{}/*takes*/;
+export const TAKES = /*takes*/{
+  fire: [0.085, [[0.2, 9.6]]],
+  water: [0.08, [[10.15, 9.12]]],
+  shaft: [0.05, [[19.62, 6.6]]],
+  hammer: [0.62, [[26.47, 0.636], [27.256, 0.647], [28.052, 0.69], [28.892, 0.522], [29.564, 0.636]]],
+  bellows: [0.19, [[30.35, 0.777], [31.277, 0.835], [32.262, 0.817]]],
+  stoke: [0.36, [[33.229, 1.787], [35.166, 1.751]]],
+  roar: [0.6, [[37.068, 4.976]]],
+  pour: [0.3, [[42.194, 1.983]]],
+  hiss: [0.3, [[44.327, 1.906], [46.383, 1.849]]],
+  light: [0.36, [[48.382, 0.535], [49.067, 0.538]]],
+  tap: [0.22, [[49.755, 0.135], [50.04, 0.119], [50.309, 0.155]]],
+  rail: [0.05, [[50.614, 0.335], [51.1, 0.338]]],
+  tip: [0.36, [[51.587, 1.296]]],
+  sluice: [0.34, [[53.033, 2.568]]],
+  blow: [0.16, [[55.752, 1.212]]],
+  bell: [0.8, [[57.113, 2.285]]],
+  chime: [0.4, [[59.548, 0.37], [60.068, 0.2], [60.418, 0.331]]],
+  sweep: [0.08, [[60.899, 0.454], [61.503, 0.452], [62.105, 0.453]]],
+  rattle: [0.3, [[62.708, 0.643]]],
+  hop: [0.36, [[63.5, 0.153], [63.803, 0.159], [64.112, 0.158]]],
+  hammock: [0.16, [[64.42, 1.256]]],
+}/*takes*/;
 const LOOPS = {fire: [0, -.8, -9.4], water: [-3.6, -.5, -9], shaft: [1.2, .2, -8.6]}, EYE = [0, 1.86, 1.5];
 
 /* The least time (s) between two of a kind, so that a busy hall does not become a din. */
-const PAUSE = {hammer: .16, bellows: .9, rail: .3, tap: .2, sweep: .8, chime: .12, hello: .15};
+const PAUSE = {hammer: .16, bellows: .9, rail: .3, tap: .2, sweep: .8, chime: .12, hop: .15};
 
 export function createWorksSounds(ctx, out, read) {
   const all = ctx.createGain(), dry = ctx.createGain(), hall = ctx.createConvolver(), wet = ctx.createGain(); all.gain.value = 0; wet.gain.value = .3;
