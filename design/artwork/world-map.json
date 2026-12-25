@@ -9,10 +9,10 @@
   "transparent": false,
   "quality": 92,
   "provenance": {
-    "date": "2026-12-24",
-    "tool": "tools/map/swamp-path.py; the owner's wish to walk through the swamp, drawn onto the 2026-11-20 painting",
-    "sourceSha256": "a58b59907be0d1f2de0438448adc3a8d6e6b5f4a136bdc947242e6d0c4386a02",
-    "generationRecord": "generation-records/world-map-swamp-path.json",
+    "date": "2026-12-25",
+    "tool": "tools/map/retouch.py; the owner's wish for new ways through the empty corners and the brook as it runs since 12.2, drawn onto the painting of 2026-12-24",
+    "sourceSha256": "9800ad767fd7397ab6e17a826354fd52f084788f9c280cc9eb7598b3592a5fe8",
+    "generationRecord": "generation-records/world-map-retouch.json",
     "styleContract": "../illustrations/style.json",
     "forwardPrompt": "prompts/world-map.txt"
   }

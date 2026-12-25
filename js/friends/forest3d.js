@@ -936,7 +936,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
       raycaster.setFromCamera(new THREE.Vector2(x, y), camera);
       if (visits.busy) { const g = visits.tap(raycaster); if (g) onMove({event: 'movement_destination', destination: visits.kind, x: r1(g.x), z: r1(g.z), area: 'forest'}); return; }
       if (raycaster.intersectObject(courier, true).length) { courierGoal = null; courierPath = []; courierWait = 20; if (mailPos.distanceTo(pos) < 3.2) onAction('mailman'); else walkTo(mailPos.clone(), 'mailman'); return; }
-      if (caveK < .5) { const t = thingAt(x, y); if (t?.kind === 'place') { onAction(t.id); return; } if (t) { goTo(t); return; } }
+      if (caveK < .5) { const t = thingAt(x, y); if (t?.kind === 'place') { onAction(t.id); return; } if (t?.secret && reaction && secrets.again(t.kind)) return; if (t) { goTo(t); return; } }
       // In the cave a tap means a spot on its floor (the terrain behind the walls is the hillside's); outside, a tap
       // on the hill over the cave means the hill, not the cave floor underneath it.
       const T = WORLD.terrain, under = (x, z) => T.cave(x, z).roof > .5;

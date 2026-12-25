@@ -427,3 +427,14 @@ The brook on the mountain no longer begins as a broad, straight ditch in the sno
 ## Quieter fireflies on the way · 12.2.1
 
 The owner's wish: the lights that show Fuchs the way a bit more subtle, then a shorter string as long as the direction stays clear. Seven instead of thirteen, about a fifth smaller, 1 m apart, reaching about 7.5 m ahead instead of 10.7 m; the running wave of light is only a gentle shimmer. Compared at the den, the bridge and the forks towards Waldkauz and Blaumeise, by day and at dusk. At about half of the old size they disappeared in the bright grass, so do not go much smaller.
+
+## The hill in the south-east — 25 December 2026, Entwicklung 12.2.3
+
+The first of six corners of the forest that had no way and nothing to find. No Rätsel screen, picture or fingerprint changes.
+
+- **A loop** leaves the way at the Igel, climbs the hill and comes back below; the painted map shows it with the swing, the hurdles and the hazel (`tools/map/retouch.py`, a drawn retouch, no generated picture).
+- **The painted map also follows 12.2**: the brook on the snowy hill starts at its stone as a thread, and the summit is white.
+- **A swing** on the old oak, **a fitness trail** of three stops (balance log, hurdles, rings) and **a hazel dormouse** with her woven nest in the hazel. Natural sounds only.
+- **Nothing passes through anything**: `tools/secrets/contact.cjs` measures a whole movement. Hurdles clean, grip and paws up to 3 cm, the dormouse grazes the nest's rim by about 1 cm.
+- **Declined by the owner**: a lookout tower («too big and intrusive to landscape»). Nothing that dominates the landscape is to be added.
+- **Drawing cost** beside them on a test computer: 1 to 3 %, beside the dormouse 17 %. Not measured on the iPad.
