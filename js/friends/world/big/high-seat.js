@@ -3,26 +3,17 @@
    of the Eule (lookout.js) it stands in the forest itself, so what he sees is the real meadow at the real time of day.
    Inside: a bench with a checked cushion, a flask, field glasses on the sill, and the ladder that leads down again. */
 import {THREE} from '../../../scene/materials.js';
-import {TAU, rng, fbm, clamp, sstep} from '../noise.js';
+import {rng, clamp} from '../noise.js';
+import {timber} from './timber.js';
 
 const HW = 2.05, SILL = .5, TOP = 2.3, WALL = -.78;   // the window: half its width, its lower and upper edge, and how far in front of the room's middle it is
 
 export function createHighSeat({x: cx, y: Y, z: cz}) {
-  const group = new THREE.Group(), R = rng(71), r = (a, b) => a + (b - a) * R(), C = h => new THREE.Color(h), P = new THREE.Vector3(), N = new THREE.Vector3(), out = new THREE.Color();
+  const group = new THREE.Group(), R = rng(71);
   group.name = 'highseat room'; group.position.set(cx, Y, cz); group.visible = false;
-  let pos = [], col = [], idx = [];
   /** Daylight falls in through the window; what faces it is bright, the rest lies in warm shade. */
-  function lit(p, n, c) { const dx = clamp(p.x, -HW * .8, HW * .8) - p.x, dy = 1.5 - p.y, dz = WALL - .5 - p.z, d = Math.hypot(dx, dy, dz), k = Math.max(0, (dx * n.x + dy * n.y + dz * n.z) / d * .7 + .3) * 1.6 / (1 + d * d * .16), low = .34 + .12 * n.y; return out.setRGB(c.r * (low * 1.05 + k * 1.02), c.g * (low * .92 + k * .97), c.b * (low * .8 + k * .84)); }
-  function add(g, colour) { const flat = typeof colour === 'string' ? C(colour) : null, p = g.attributes.position, n = g.attributes.normal, base = pos.length / 3; for (let i = 0; i < p.count; i++) { P.fromBufferAttribute(p, i); N.fromBufferAttribute(n, i); lit(P, N, flat || colour(P)); pos.push(P.x, P.y, P.z); col.push(out.r, out.g, out.b); } if (g.index) for (const k of g.index.array) idx.push(base + k); else for (let i = 0; i < p.count; i++) idx.push(base + i); g.dispose(); }
-  function flush(name) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({vertexColors: true, side: THREE.DoubleSide, fog: false})); m.name = name; m.frustumCulled = false; group.add(m); pos = []; col = []; idx = []; return m; }
-  const tones = ['#b08a62', '#a37c56', '#bb966d', '#98744f'], tone = new THREE.Color();
-  /** A board of size (w, h, d) along its longest side, with grain and a knot or two, its edges a little worn. */
-  function board(w, h, d, x, y, z, turn = null, tint = tones[Math.floor(R() * tones.length)]) {
-    const long = w >= h && w >= d ? 0 : h >= d ? 1 : 2, n = [w, h, d].map((s, i) => i === long ? Math.max(6, Math.round(s * 9)) : Math.max(2, Math.round(s * 18))), g = new THREE.BoxGeometry(w, h, d, ...n), seed = r(0, 50), kx = r(-.4, .4), base = C(tint), dark = C('#6d4c32'), q = g.attributes.position, shade = [];
-    for (let i = 0; i < q.count; i++) { const v = [q.getX(i), q.getY(i), q.getZ(i)], along = v[long], across = v[(long + 1) % 3] + v[(long + 2) % 3], grain = fbm(along * 1.3 + seed, across * 13 + seed), knot = Math.exp(-(((along - kx * [w, h, d][long]) / .05) ** 2 + ((across - .02) / .025) ** 2)); shade.push(clamp((grain - .42) * 1.5, 0, .55) + knot * .5); }
-    if (turn) turn(g); g.translate(x, y, z); let i = 0; add(g, () => tone.copy(base).lerp(dark, Math.min(.8, shade[i++])));
-  }
-  const pole = (a, b, w, tint = '#a8835a') => { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A), g = new THREE.CylinderGeometry(w, w, d.length(), 14, 12).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())), m = A.add(B).multiplyScalar(.5), base = C(tint), dark = C('#6d4c32'); g.translate(m.x, m.y, m.z); add(g, p => tone.copy(base).lerp(dark, clamp((fbm(p.x * 9 + p.y * 1.2, p.z * 9 + p.y * 1.4) - .45) * 1.6, 0, .6))); };
+  function lit(p, n, c, out) { const dx = clamp(p.x, -HW * .8, HW * .8) - p.x, dy = 1.5 - p.y, dz = WALL - .5 - p.z, d = Math.hypot(dx, dy, dz), k = Math.max(0, (dx * n.x + dy * n.y + dz * n.z) / d * .7 + .3) * 1.6 / (1 + d * d * .16), low = .34 + .12 * n.y; return out.setRGB(c.r * (low * 1.05 + k * 1.02), c.g * (low * .92 + k * .97), c.b * (low * .8 + k * .84)); }
+  const {C, r, tone, add, flush, board, pole} = timber(group, R, lit);
 
   /* the floor, the front wall under the window with its sill, and the beam and roof edge above it */
   for (let k = 0; k < 13; k++) board(7.4, .05, .33, 0, -.025, WALL + .16 + k * .34);

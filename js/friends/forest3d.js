@@ -74,16 +74,17 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     fillRidge(ridge(178, 44, 5, 2.1, false), '#94ab9a', 0);         // the hills of the Mittelland
     fillRidge(ridge(206, 22, 11, 4.3, false), '#7b9466', 0);        // the wooded edge, close
     g.fillStyle = '#7b9466'; g.fillRect(0, 214, w, h - 214); });
+  const behindAll = {value: 0}, LAST = 'if(uLast>.5)gl_Position.z=gl_Position.w*.99995;';   // from the lookout tower one sees further than the band is away: there it is drawn behind everything
   const horizon = new THREE.Mesh(new THREE.CylinderGeometry(84, 84, 30, 64, 1, true), new THREE.ShaderMaterial({side: THREE.BackSide, fog: false, depthWrite: false, transparent: true,
-    uniforms: {uMap: {value: ridgeTex}, uHaze: {value: WORLD.fog.color}, uClear: {value: 0}},
-    vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    uniforms: {uLast: behindAll, uMap: {value: ridgeTex}, uHaze: {value: WORLD.fog.color}, uClear: {value: 0}},
+    vertexShader: 'uniform float uLast;varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);' + LAST + '}',
     fragmentShader: 'uniform sampler2D uMap;uniform vec3 uHaze;uniform float uClear;varying vec2 vUv;void main(){vec4 t=texture2D(uMap,vUv);float far=1.-smoothstep(.0,.55,1.-vUv.y);vec3 c=mix(t.rgb,uHaze,min(1.,(.26+.24*far)*(1.-.55*uClear)));gl_FragColor=vec4(mix(uHaze,c,t.a),max(t.a,step(vUv.y,.62))*.95);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'}));
   horizon.position.y = 4; horizon.renderOrder = -9; horizon.name = 'horizon'; scene.add(horizon);
   // From the top of the hill one looks down on more woods than the world has: a disc of tree tops far below, which
   // meets the foot of the painted band. Only seen up there.
   const valley = new THREE.Mesh(new THREE.CircleGeometry(84, 48).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({fog: false, depthWrite: false, transparent: true,
-    uniforms: {uNoise: {value: null}, uHaze: {value: WORLD.fog.color}, uClear: {value: 0}, uDay: {value: new THREE.Color(1, 1, 1)}},
-    vertexShader: 'varying vec3 vW;varying float vR;void main(){vR=length(position.xz)/84.;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
+    uniforms: {uLast: behindAll, uNoise: {value: null}, uHaze: {value: WORLD.fog.color}, uClear: {value: 0}, uDay: {value: new THREE.Color(1, 1, 1)}},
+    vertexShader: 'uniform float uLast;varying vec3 vW;varying float vR;void main(){vR=length(position.xz)/84.;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;' + LAST + '}',
     fragmentShader: 'uniform sampler2D uNoise;uniform vec3 uHaze,uDay;uniform float uClear;varying vec3 vW;varying float vR;void main(){vec2 p=vW.xz;float big=texture2D(uNoise,p*.0035).r,mid=texture2D(uNoise,p*.021+.3).r,top=texture2D(uNoise,p*.075).r;vec3 wood=mix(vec3(.045,.12,.06),vec3(.2,.34,.1),smoothstep(.38,.62,mid*.45+top*.55));vec3 open=mix(vec3(.36,.46,.17),vec3(.5,.5,.22),mid);vec3 c=mix(wood,open,smoothstep(.61,.65,big+.14*(mid-.5)))*uDay;c=mix(c,uHaze,.07+.36*smoothstep(.3,1.,vR));gl_FragColor=vec4(c,uClear);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'}));
   valley.renderOrder = -8.5; valley.frustumCulled = false; valley.visible = false; valley.name = 'woods below'; scene.add(valley);
   // Up on the snowy mountain a sea of fog and the Alps take their place (world/panorama.js); painted while Fuchs walks towards it.
@@ -212,7 +213,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     const ck = caveEase(); WORLD.fog.color.copy(mood.colour).lerp(CAVE_DARK, ck);
     const lift = reveal * reveal * (3 - 2 * reveal); scene.fog.near = lerp(mood.near * lerp(.75, 1, lift), 8, ck); scene.fog.far = lerp(mood.far * lerp(.85, 1, lift), 32, ck); 
     // up on the snow (and high in the Eule's tree) the air is clear: the whole wood lies below and the Alps stand behind it
-    vista += ((visits.open ? 1 : sound.snow || 0) * (1 - rain) - vista) * (k === 1 ? 1 : Math.min(1, dt * .7)); const clearK = vista * (1 - ck); horizon.material.uniforms.uClear.value = clearK - (1.9 + 2.9 * rain) * (1 - ck) * (visits.open ? 0 : b.swamp); valley.material.uniforms.uClear.value = clearK; valley.material.uniforms.uNoise.value = look.T.noise || null; valley.visible = clearK > .01 && !!look.T.noise; if (clearK > .01) { scene.fog.near = lerp(scene.fog.near, 62, clearK); scene.fog.far = lerp(scene.fog.far, 250, clearK); }
+    vista += ((visits.open && !aimed ? 1 : sound.snow || 0) * (1 - rain) - vista) * (k === 1 ? 1 : Math.min(1, dt * .7)); const clearK = vista * (1 - ck); horizon.material.uniforms.uClear.value = clearK - (1.9 + 2.9 * rain) * (1 - ck) * (visits.open && !aimed ? 0 : b.swamp); valley.material.uniforms.uClear.value = clearK; valley.material.uniforms.uNoise.value = look.T.noise || null; valley.visible = clearK > .01 && !!look.T.noise; if (clearK > .01) { scene.fog.near = lerp(scene.fog.near, 62, clearK); scene.fog.far = lerp(scene.fog.far, 250, clearK); }
     if (!panorama.ready && Math.hypot(pos.x - MOUNTAIN.x, pos.z - MOUNTAIN.z) < 75) { panoramaSteps ||= panorama.steps(); const end = performance.now() + ((sound.snow || 0) > .3 ? 7 : 3); do if (panoramaSteps.next().done) break; while (performance.now() < end); }
     { const want = panorama.ready && !visits.inside ? (sound.snow || 0) * (1 - ck) : 0; alps += (want - alps) * (k === 1 ? 1 : Math.min(1, dt * .9)); }
     alpine.value.set(dusk() * (1 - rain), (1 - rain) * (1 - .6 * dusk()), clockNow);
@@ -257,7 +258,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   fox.name = 'fox'; scene.add(fox);
   const gear = createFoxGear(foxRig), finds = createFinds({scene, world: WORLD, software});   // his backpack, hat and mittens; mushrooms beside the trails
   const caveLife = createCaveLife({scene, world: WORLD, gear, landmark: () => streamer.landmarks.cave, cue: (type, level) => cue(type, level)});
-  const visits = createVisits({scene, camera, groundY, renderer, heard: (type, p, level = 1) => { sound.works.push({type, x: p.x, y: p.y, z: p.z, level}); if (sound.works.length > 24) sound.works.shift(); }, onIn() { moodSnap = visits.open; if (visits.room.dir) streamer.setView({back: 12, tan: Math.min(3, Math.tan(THREE.MathUtils.degToRad(wideFov / 2)) * camera.aspect * 1.5 + .15), near: .55, far: 68, dir: visits.room.dir}); }, onOut(p, yaw, swim) { moodSnap = true; if (visits.room?.dir) viewWedge(clock, true); if (swim) { pos.set(p.x, 0, p.z); vel.set(0, 0); paddle.start(p.x, p.z, yaw, swim); snapCamera(); return; } const q = nearestWalkable(new THREE.Vector3(p.x, 0, p.z), (a, b) => !crowding(a, b, FOX_BODY, 'fox')); pos.set(q.x, 0, q.z); vel.set(0, 0); fox.rotation.y = yaw; snapCamera(); }, water: WORLD.layout.POOLS?.find(p => p.id === 'pond')?.level ?? .9, falls: WORLD.terrain.falls, look: () => look, cue: k => cue(k)});
+  const visits = createVisits({scene, camera, groundY, renderer, heard: (type, p, level = 1) => { sound.works.push({type, x: p.x, y: p.y, z: p.z, level}); if (sound.works.length > 24) sound.works.shift(); }, onIn() { moodSnap = visits.open; if (visits.room.telescope) wideView(); if (visits.room.dir) streamer.setView({back: 12, tan: Math.min(3, Math.tan(THREE.MathUtils.degToRad(wideFov / 2)) * camera.aspect * 1.5 + .15), near: .55, far: 68, dir: visits.room.dir}); }, onOut(p, yaw, swim) { moodSnap = true; aimed = null; if (visits.room?.dir || visits.room?.telescope) viewWedge(clock, true); if (swim) { pos.set(p.x, 0, p.z); vel.set(0, 0); paddle.start(p.x, p.z, yaw, swim); snapCamera(); return; } const q = nearestWalkable(new THREE.Vector3(p.x, 0, p.z), (a, b) => !crowding(a, b, FOX_BODY, 'fox')); pos.set(q.x, 0, q.z); vel.set(0, 0); fox.rotation.y = yaw; snapCamera(); }, water: WORLD.layout.POOLS?.find(p => p.id === 'pond')?.level ?? .9, falls: WORLD.terrain.falls, look: () => look, cue: k => cue(k)});
   const courierRig = noCast(characters.mailman(1.72)), courier = courierRig.group, mailPos = new THREE.Vector3(forestPlaces.mailman.x, 0, forestPlaces.mailman.z), courierShadow = contact(.48, software ? .85 : .5);
   courier.name = 'rabbit-mailman'; scene.add(courier); let courierGoal = null, courierWait = 2, courierPath = [], round = 0;
   /* Personal space: figures on the ground stand next to each other, never inside each other. Each has a body
@@ -338,8 +339,8 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   const hidden = f => { const e = visits.room.eye, dx = f.x - e.x, dz = f.z - e.z, l = Math.hypot(dx, dz); return WORLD.layout.TREES.some(([x, z, s]) => { const u = ((x - e.x) * dx + (z - e.z) * dz) / l / l; return u > 0 && u < 1 && Math.hypot(e.x + dx * u - x, e.z + dz * u - z) < .5 + .5 * s; }); };
   /* From the window one sees only its head above the flowers: while it stands still it shows its face from the side, not the back of its head. */
   function seenFrom(f, dt) { if (f.moving) return; const e = visits.room.eye, g = f.rig.group, a = facing(e.x - f.x, e.z - f.z, g.rotation.y); if (Math.abs(a) > .9) g.rotation.y += Math.sign(a) * Math.min(Math.abs(a) - .8, f.faced ? dt * 1.6 : 9); f.faced = true; }
-  function sensed(f, dt) { f.hidden = hidden(f); if (f.hidden) { f.alertUntil = 0; f.to = [f.hx, f.hz]; return; } if (visits.through < 1.2) return; f.alertUntil = clock + 1; f.moving = false; const e = visits.room.eye, g = f.rig.group, d = facing(e.x - f.x, e.z - f.z, g.rotation.y); g.rotation.y += d * Math.min(1, dt * 2.4); }
-  function watched(f) { if (f.hidden) return ''; const t = visits.through, e = visits.room.eye, a = facing(e.x - f.x, e.z - f.z, f.rig.group.rotation.y); return {action: t < 1.2 ? '' : t > 2.6 && t % 9 < 6 ? 'wave' : 'look', mood: t < 1.2 ? 'calm' : t < 2.4 ? 'surprised' : 'happy', lookAt: t > 1.2 && Math.abs(a) < 1.8 ? {yaw: a, pitch: -.12} : null}; }
+  function sensed(f, dt) { f.hidden = !aimed && hidden(f); if (f.hidden) { f.alertUntil = 0; f.to = [f.hx, f.hz]; return; } if (visits.through < 1.2) return; f.alertUntil = clock + 1; f.moving = false; const e = eyeOf(), g = f.rig.group, d = facing(e.x - f.x, e.z - f.z, g.rotation.y); g.rotation.y += d * Math.min(1, dt * 2.4); }
+  function watched(f) { if (f.hidden) return ''; const t = visits.through, e = eyeOf(), a = facing(e.x - f.x, e.z - f.z, f.rig.group.rotation.y); return {action: t < 1.2 ? '' : t > 2.6 && t % 9 < 6 ? 'wave' : 'look', mood: t < 1.2 ? 'calm' : t < 2.4 ? 'surprised' : 'happy', lookAt: t > 1.2 && Math.abs(a) < 1.8 ? {yaw: a, pitch: -.12} : null}; }
   function greeting(f, id, d, time) {
     if (time < (f.alertUntil || 0) && d > 4.2) return 'look';
     if (d > 4.2) { if (d > 6.5) f.metAt = null; return ''; }
@@ -599,10 +600,25 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   const nearK = () => Math.max(shotK(), closeK * .82);
   /* Through the field glasses of the Hochsitz (visits.js) the picture is that of the Reh, close by; the hands shake a little. */
   let wideFov = 42; const spied = new THREE.Vector3();
+  /* Through the telescope of the lookout tower the picture is one of the friends, wherever in the forest he is: the forest is built round him
+     while it is dark, as if Fuchs stood there (`pos`), and round the tower again when he puts the telescope away. */
+  const REACHED = ['hedgehog', 'owl', 'beaver', 'mouse', 'deer', 'squirrel', 'badger', 'bird', 'kingfisher', 'frog', 'ibex', 'fish'].filter(id => friends[id]); let aimed = null;
+  const eyeOf = () => aimed?.eye || visits.room.eye;
+  function aimAt() {
+    const far = visits.far; if (!far) { if (aimed) { pos.set(aimed.x, 0, aimed.z); aimed = null; moodSnap = true; } return; }
+    if (!aimed) aimed = {x: pos.x, z: pos.z, eye: new THREE.Vector3()};
+    if (aimed.on !== far) { aimed.on = far; moodSnap = true;
+      if (far.back) { aimed.id = null; pos.set(aimed.x, 0, aimed.z); wideView(); }
+      else { const id = aimed.id = REACHED[far.n % REACHED.length], f = friends[id]; f.to = null; f.moving = false; pos.set(f.x, 0, f.z + 2.4); streamer.setView({back: 14, tan: 1, near: .8, far: 64}); } }
+    const f = friends[aimed.id]; if (f) { const y = f.rig.group.position.y, e = aimed.eye.set(f.x + .9, 0, f.z + 6.4); e.y = Math.max(y + f.h * .5 + 1, groundY(e.x, e.z) + 1); visits.seen.set(f.x, y + f.h * .55 + .32, f.z); }
+    if (!far.ready) { streamer.focus(pos.x, pos.z); const g = streamer.pending() ? streamer.gaps() : null; if (!g || !g.holes && !g.plain) { far.ready = true; shadow.force = true; } }
+  }
+  /** From the platform one sees far, over all the trees. */
+  const wideView = () => streamer.setView({back: 14, tan: Math.min(3, Math.tan(THREE.MathUtils.degToRad(wideFov / 2)) * camera.aspect * 1.15 + .1), near: .5, far: 116});
   function peer() {
-    const t = visits.through, on = t > 0 && visits.room, p = visits.seen, fov = on ? THREE.MathUtils.radToDeg(Math.atan(1.35 / p.distanceTo(visits.room.eye))) * 2 * (narrow ? 1.5 : 1) : wideFov;
+    const t = visits.through, on = t > 0 && visits.room, p = visits.seen, fov = on ? THREE.MathUtils.radToDeg(Math.atan((aimed ? Math.max(.75, friends[aimed.id]?.h * .85) : 1.35) / p.distanceTo(eyeOf()))) * 2 * (narrow ? 1.5 : 1) : wideFov;
     if (Math.abs(camera.fov - fov) > .01) { camera.fov = fov; camera.updateProjectionMatrix(); }
-    if (!on) return; if (t < .1) spied.copy(p); else spied.lerp(p, .06); camera.position.copy(visits.room.eye); const s = window.FK.reduced ? 0 : 1; camera.lookAt(spied.x + Math.sin(t * .9) * .05 * s, spied.y - .32 + Math.sin(t * 1.4 + 1) * .035 * s, spied.z);
+    if (!on) return; if (t < .1) spied.copy(p); else spied.lerp(p, .06); camera.position.copy(eyeOf()); const s = window.FK.reduced ? 0 : 1; camera.lookAt(spied.x + Math.sin(t * .9) * .05 * s, spied.y - .32 + Math.sin(t * 1.4 + 1) * .035 * s, spied.z);
   }
   // On the mountain the camera comes down behind Fuchs and looks up: to the horns on the way, over the fog at the top.
   const heights = () => Math.max(THREE.MathUtils.smoothstep(focus.y, 11, 17), .45 * THREE.MathUtils.smoothstep(-Math.hypot(focus.x - MOUNTAIN.x, focus.z - MOUNTAIN.z), -44, -26));
@@ -672,7 +688,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     sound.brookPan = THREE.MathUtils.clamp((brookX - pos.x) / 6, -1, 1);
     sound.brook = THREE.MathUtils.clamp(1 - (Math.sqrt(near) - 1.2) / 13, 0, 1);
     const fx = T.falls.base[0] - pos.x, fz = T.falls.base[1] - pos.z; sound.falls = THREE.MathUtils.clamp(1 - (Math.hypot(fx, fz) - 5) / 42, 0, 1); sound.fallsPan = THREE.MathUtils.clamp(fx / 22, -1, 1);
-    if (visits.open) { sound.ground = visits.room.ground || 'wood'; sound.crossing = null; sound.wade = sound.bank = false; }   // high up he still hears the wood
+    if (visits.open || visits.running) { sound.ground = visits.open && visits.room.ground || 'wood'; sound.crossing = null; sound.wade = sound.bank = false; }   // high up he still hears the wood
     if (buried()) { sound.ground = 'earth'; sound.crossing = null; sound.wade = sound.bank = false; for (const k of ['trees', 'snow', 'rock', 'meadow', 'swamp', 'spruce', 'brook', 'falls']) sound[k] = 0; }   // quiet, down in the sett
   }
   /* ---------- what the far ring must cover ----------
@@ -757,7 +773,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     clock = time;
     const reduced = window.FK.reduced;
     let dx = Number(keys.has('ArrowRight') || keys.has('d')) - Number(keys.has('ArrowLeft') || keys.has('a')) + stick.x, dz = Number(keys.has('ArrowDown') || keys.has('s')) - Number(keys.has('ArrowUp') || keys.has('w')) + stick.z;
-    { const f = friends.deer; if (f) visits.seen.set(f.x, f.rig.group.position.y + f.h * .8, f.z); }
+    aimAt(); { const f = friends.deer; if (f && !aimed) visits.seen.set(f.x, f.rig.group.position.y + f.h * .8, f.z); }
     const visit = visits.update(dt, time, {dx, dz, reduced, dusk: dusk()}); if (visit) { dx = dz = 0; destination = null; path = []; ring.visible = false; vel.set(0, 0); }   // Fuchs is in one of the secret places: here he stands still in front of it
     if (through.inside) { dx = dz = 0; vel.set(0, 0); } else if (afterLog) { const go = afterLog; afterLog = null; go(); }   // in the hollow log he can only go on
     /* In the water he swims (world/swim.js); on the bank he goes on with what he was sent to do. */
@@ -810,7 +826,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     let animated = 1;
     for (const o of others) { const show = o.d < NEAR, anim = show && animated < MAX_ANIMATED; if (anim) animated++;
       if (o.id === 'mailman') { courier.visible = courierShadow.visible = show; courierRig.lod(o.d < 8 ? 0 : 1, coatAt(o.d)); updateMailman(dt, reduced, anim); }
-      else { o.f.rig.group.visible = show; if (o.f.shadow) o.f.shadow.visible = show; const watching = o.id === 'deer' && visits.kind === 'highseat' && visits.open, spied = watching && visits.through > 0; o.f.rig.lod(o.d < 8 || watching ? 0 : 1, spied ? coatShare() : coatAt(o.d)); if (spied) sensed(o.f, dt); else if (watching) seenFrom(o.f, dt); else o.f.faced = false; if (!anim && o.f.gift) { drop(o.f.gift); o.f.gift = null; } if (anim && o.f.roam && !reduced && !o.f.gift && !(reaction?.sp.f === o.f)) stroll(o.f, o.id, dt); if (anim && o.f.swim && !reduced) swim(o.f, o.id, dt, time); if (anim) { const st = o.f.gift ? enjoy(o.f, dt, reduced) : o.f.show ? perform(o.f, o.id, dt, time) : duet?.f === o.f && duet.friend ? duet.friend : spied ? watched(o.f) : {action: visits.busy ? '' : greeting(o.f, o.id, o.d, time)}; o.f.rig.update(dt, {rest: o.d < 4.4 ? 'friendly' : dusk() > .75 ? 'sleepy' : clock < (o.f.alertUntil || 0) ? 'curious' : 'calm', lookAt: towardFox(o.f.x, o.f.rig.group.position.y, o.f.z, o.f.h * .75, o.f.rig.group.rotation.y, o.d), moving: o.f.moving && !o.f.show, speed: o.id === 'squirrel' ? 1.6 : o.id === 'deer' ? .75 : .9, reduced, ...(typeof st === 'string' ? {action: st} : st)}); } } }
+      else { o.f.rig.group.visible = show; if (o.f.shadow) o.f.shadow.visible = show; const watching = visits.open && (o.id === 'deer' && visits.kind === 'highseat' || o.id === aimed?.id), spied = watching && visits.through > 0; o.f.rig.lod(o.d < 8 || watching ? 0 : 1, spied ? coatShare() : coatAt(o.d)); if (spied) sensed(o.f, dt); else if (watching) seenFrom(o.f, dt); else o.f.faced = false; if (!anim && o.f.gift) { drop(o.f.gift); o.f.gift = null; } if (anim && o.f.roam && !reduced && !o.f.gift && !(reaction?.sp.f === o.f)) stroll(o.f, o.id, dt); if (anim && o.f.swim && !reduced) swim(o.f, o.id, dt, time); if (anim) { const st = o.f.gift ? enjoy(o.f, dt, reduced) : o.f.show ? perform(o.f, o.id, dt, time) : duet?.f === o.f && duet.friend ? duet.friend : spied ? watched(o.f) : {action: visits.busy ? '' : greeting(o.f, o.id, o.d, time)}; o.f.rig.update(dt, {rest: o.d < 4.4 ? 'friendly' : dusk() > .75 ? 'sleepy' : clock < (o.f.alertUntil || 0) ? 'curious' : 'calm', lookAt: towardFox(o.f.x, o.f.rig.group.position.y, o.f.z, o.f.h * .75, o.f.rig.group.rotation.y, o.d), moving: o.f.moving && !o.f.show, speed: o.id === 'squirrel' ? 1.6 : o.id === 'deer' ? .75 : .9, reduced, ...(typeof st === 'string' ? {action: st} : st)}); } } }
     animatedCount = animated;
     if (cast) { const who = [{group: fox, x: pos.x, y: fox.position.y, z: pos.z, h: FOX_H}]; for (const o of others) { if (who.length > 3 || o.d > 15) break; if (o.id === 'mailman') who.push({group: courier, x: mailPos.x, y: courier.position.y, z: mailPos.z, h: 1.72}); else if (!o.f.onWater && o.f.y < 1.2) who.push({group: o.f.rig.group, x: o.f.x, y: o.f.rig.group.position.y, z: o.f.z, h: o.f.h}); }
       // at dusk on the way home the low sun no longer throws long, sharp shadows: they fade out with the light
@@ -848,18 +864,19 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     if (!reduced) { if (look.M.water) look.M.water.uniforms.uTime.value += dt; motes.position.set(pos.x, Math.sin(time * .35) * .3, pos.z); motes.rotation.y = time * .01; } else motes.position.set(pos.x, 0, pos.z);
     if (ring.visible) ring.material.opacity = .55 + Math.sin(time * 4) * .25;
     updateGuide(time);
-    { revealArea(dt, time); updateMood(dt, pos.x, pos.z); backdrop.material.uniforms.uFox.value.copy(visits.open ? visits.place : pos); backdrop.visible = !skyDone && !(visits.inside && visits.room.dir); const sw = streamer.landmarks.swamp; if (sw?.glow) sw.glow.material.opacity = reduced ? .8 : .55 + .4 * Math.sin(time * 1.7); if (sw?.mist && !reduced) sw.mist.position.x = Math.sin(time * .12) * 1.5; }
+    { revealArea(dt, time); updateMood(dt, pos.x, pos.z); backdrop.material.uniforms.uFox.value.copy(visits.open && !aimed ? visits.place : pos); backdrop.visible = !skyDone && !(visits.inside && visits.room.dir); const sw = streamer.landmarks.swamp; if (sw?.glow) sw.glow.material.opacity = reduced ? .8 : .55 + .4 * Math.sin(time * 1.7); if (sw?.mist && !reduced) sw.mist.position.x = Math.sin(time * .12) * 1.5; }
     framing(dt); caveCamera(dt); const sf = shot && friends[shot.id], e = shotK(), aim = swing.set(pos.x + vel.x * .5, base * lift, pos.z + vel.y * .5);
     if (sf) aim.lerp(new THREE.Vector3((pos.x + sf.x) / 2, (base + groundY(sf.x, sf.z)) / 2, (pos.z + sf.z) / 2 + 1), e);
     if (reaction && closeK > .01) aim.lerp(corner.set((pos.x + reaction.sp.x) / 2, base * lift + (reaction.up || 0) - (reaction.sp.trick === 'secret' && !narrow ? .6 + .5 * tightK : 0), (pos.z + reaction.sp.z) / 2), closeK);   // (a wide picture is low: what he bends over would lie on its lower edge)
     if (talkK > .01 && talkTo && !reaction) aim.lerp(corner.set((pos.x + talkTo.x) / 2, lerp(base * lift, (base + Math.min(talkTo.rig.group.position.y, base + 1.6)) / 2, talkK), (pos.z + talkTo.z) / 2), talkK);
-    if (visit && !visits.inside) aim.set(visit.x, lerp(base, Math.max(visit.y, visit.floor ?? visit.y), .5), visit.z);   // in the leap, up the ladder
+    if (visit && !visits.inside) aim.set(visit.x, lerp(base, Math.max(visit.y, visit.floor ?? visit.y), visits.running ? .88 : .5), visit.z);   // in the leap, up the ladder
     if (visits.inside) roomFocus(); else if (reduced) { focus.copy(aim); focusV.set(0, 0, 0); } else follow(aim, dt, .52); placeCamera(1);
     // stream tiles around Fuchs and ahead of him (≤ 4 ms per frame; 8 ms while ground near him is missing or plain,
     // which shows more than a slower frame); move the static shadow with him
     // (when frames are already long, a tenth of the frame: the wait for new ground matters more than the slice)
-    if (visits.open) streamer.focus(visits.place.x, visits.place.z); else streamer.focus(pos.x, pos.z, pos.x + vel.x * 2, pos.z + vel.y * 2); { const g = streamer.pending() ? streamer.gaps() : null, behind = g && (g.holes || g.plain); streamer.work(behind ? 8 : Math.max(3, Math.min(6, dt * 100))); }
-    fades.update(dt); if (!visits.inside) { fitShadow(); viewWedge(time); }
+    behindAll.value = visits.open && visits.room.telescope && !aimed ? 1 : 0;
+    if (visits.open && !aimed) streamer.focus(visits.place.x, visits.place.z); else streamer.focus(pos.x, pos.z, pos.x + vel.x * 2, pos.z + vel.y * 2); { const g = streamer.pending() ? streamer.gaps() : null, behind = g && (g.holes || g.plain); streamer.work(aimed && !visits.far?.ready ? 14 : behind ? 8 : Math.max(3, Math.min(6, dt * 100))); }
+    fades.update(dt); if (!visits.inside) { fitShadow(); viewWedge(time); } else if (aimed) fitShadow();
     camera.updateMatrixWorld(); haze.update(time, camera, scene.fog.far);
     // the cave's hall is drawn only while Fuchs is in it, or on the hill right above it, where daylight falls in
     { const C = WORLD.layout.CAVE; streamer.landmarks.cave?.glimpse?.(caveK > 0 || (pos.z < C.z - 6 && Math.hypot(pos.x - C.x - C.light[0], pos.z - C.z + C.light[1]) < 34) ? 2 : Math.hypot(pos.x - C.x, pos.z - C.z) < 32 ? 1 : Math.hypot(pos.x - C.x, pos.z - C.z) < 75 ? 0 : -1); }
@@ -948,7 +965,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     budget() { const c = streamer.counts, g = streamer.gaps(); return {liveTiles: c.near, farTiles: c.far, animated: animatedCount, holes: g.holes, plain: g.plain, jobs: c.jobs, slowestStep: streamer.slowest.kind, slowestStepMs: streamer.slowest.ms, dissolving: fades.count, shadowDraws: shadow.draws, shadowRefits: shadow.refits, shadowReach: shadow.reach, farReach: streamer.far}; },
     set speed(k) { speedScale = k; },
     pins() { return [...pins, {id: 'mailman', point: new THREE.Vector3(mailPos.x, groundY(mailPos.x, mailPos.z) + 2.2, mailPos.z)}].map(p => { const q = p.point.clone().project(camera); return {id: p.id, x: (q.x * .5 + .5) * width, y: (-q.y * .5 + .5) * height, visible: !visits.inside && q.z < 1 && Math.abs(q.x) < 1.02 && q.y > -1.02 && q.y < 1.12 && p.point.distanceTo(pos) < NEAR}; }); },
-    get mailman() { return {x: mailPos.x, z: mailPos.z}; }, get guideTarget() { return guideTarget; }, get position() { return {x: pos.x, z: pos.z}; }, get destination() { return destination; }, get near() { return near; },
+    get mailman() { return {x: mailPos.x, z: mailPos.z}; }, get guideTarget() { return guideTarget; }, get position() { const p = aimed || pos; return {x: p.x, z: p.z}; }, get destination() { return destination; }, get near() { return near; },
     get world() { return WORLD; },
     get region() { return WORLD.regionAt(pos.x, pos.z)?.id || 'wild'; },
   };
