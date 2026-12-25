@@ -123,14 +123,14 @@ export function thingSteps({look, world, group, out, R, get}) {
           vec3 warm=lamp(vW,N,l),L=normalize(vL.xyz),light=vec3(.05,.054,.06)+(vG.rgb*1.2+uDay*vG.a*1.3)*(.4+.75*max(dot(N,L),0.))+warm;
           vec3 stone=mix(vec3(.4,.34,.27),vec3(.66,.59,.49),clamp(vE.z*.8+a.g*.6,0.,1.))*(.6+.5*a.r);
           vec3 water=mix(vec3(.08,.15,.15),vec3(.24,.36,.35),clamp(w1*.8+net(vW.xz*1.3,uTime)*.5,0.,1.));
-          float run=texture2D(uNoise,vec2(vE.w*.9,vW.y*.55+uTime*.34)).r*.6+texture2D(uNoise,vec2(vE.w*2.3+.4,vW.y*.9+uTime*.62)).r*.5;
-          vec3 c=mix(stone,water*1.1+.02,pool)*light;c=mix(c,vec3(.7,.76,.76)*light,fall*smoothstep(.55,.8,run)*.3);
+          float run=texture2D(uNoise,vec2(vE.w*.9,vW.y*.55+uTime*.08)).r*.6+texture2D(uNoise,vec2(vE.w*2.3+.4,vW.y*.9+uTime*.13)).r*.5;
+          vec3 c=mix(stone,water*1.1+.02,pool)*light;c=mix(c,vec3(.7,.76,.76)*light,fall*smoothstep(.68,.85,run)*.16);
           float fr=pow(1.-max(dot(N,V),0.),4.);c+=(vG.rgb+uDay*vG.a)*(fr*pool*.8+pow(max(dot(N,normalize(L+V)),0.),40.)*(1.2+pool))+warm*pow(max(dot(N,normalize(l+V)),0.),50.)*2.5;
           c=mix(c,${HAZE},(1.-exp(-dist*dist*.0011))*mix(.3,1.,uIn));gl_FragColor=vec4(c,1.);${END}}`})); m.name = 'cave terraces'; group.add(m);
-    // and a thread of water that falls from the rock above into the topmost pool
+    // and water that drips from the rock above into the topmost pool: single drops, each falls faster and faster
     { const [x, z] = at(su + .25, sv - .3), top = Math.min(F.ceil(x, z) + .4, low + 5.4), y0 = low + C.steps.high - .1, p = [], uv = [], id = []; for (let k = 0; k <= 16; k++) { const q = k / 16, y = lerp(top, y0, q), w = .05 + .07 * q; for (const s of [-1, 1]) { p.push(x + s * w, y, z + .5 * q * q * .6); uv.push(s, (top - y)); } if (k) id.push(k * 2 - 2, k * 2, k * 2 - 1, k * 2 - 1, k * 2, k * 2 + 1); }
       const g2 = new THREE.BufferGeometry(); g2.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g2.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g2.setIndex(id); g2.computeBoundingSphere();
-      const f = new THREE.Mesh(g2, new THREE.ShaderMaterial({transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: {uTime: caveLight.time, uDay: caveLight.day, uNoise: {value: look.T.noise}}, vertexShader: 'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: `uniform float uTime;uniform vec3 uDay;uniform sampler2D uNoise;varying vec2 vU;void main(){float a=texture2D(uNoise,vec2(vU.x*.22,vU.y*.09-uTime*.55)).r,b=texture2D(uNoise,vec2(vU.x*.6+.3,vU.y*.2-uTime*.9)).r,k=smoothstep(.4,.7,a*.6+b*.5)*smoothstep(1.,.35,abs(vU.x));gl_FragColor=vec4(vec3(.42,.48,.5)+uDay*.2,k*.3);${END}}`})); f.name = 'cave trickle'; f.renderOrder = 3; group.add(f); }
+      const f = new THREE.Mesh(g2, new THREE.ShaderMaterial({transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: {uTime: caveLight.time, uDay: caveLight.day, uNoise: {value: look.T.noise}}, vertexShader: 'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: `uniform float uTime;uniform vec3 uDay;uniform sampler2D uNoise;varying vec2 vU;float bead(float per,float from,float x){float t=mod(uTime+from,per),d=4.9*t*t,l=.05+t*.1,y=(vU.y-d)/l;return smoothstep(1.,.2,length(vec2((vU.x-x)*2.2,y)));}void main(){float k=max(bead(2.3,0.,-.3),max(bead(3.7,1.1,.35),bead(5.3,2.9,0.)));gl_FragColor=vec4(vec3(.5,.58,.6)+uDay*.3,k*.75);${END}}`})); f.name = 'cave trickle'; f.renderOrder = 3; group.add(f); }
   });
 
   steps.push(function* () { // the lake: clear down to its ground near the shore, deep and dark in the middle; it mirrors the hall (big/mirror.js)

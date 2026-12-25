@@ -13,17 +13,18 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const EDGE = .05, SPARE = .1, REST = 50;   // seconds: where a loop begins in its file, what the file has too much at each end, and how long a silent one is kept
 /** How loud each recording is at its fullest (they are all cut to the same loudness). */
-const FULL = {dawn: .19, day: .16, canopy: .18, needles: .25, meadow: .13, crickets: .27, reeds: .34, stream: .5, torrent: .78, cave: .18, drops: .2};
+const FULL = {dawn: .25, day: .16, canopy: .26, needles: .31, meadow: .15, crickets: .27, reeds: .34, swamp: .26, frogs: .13, stream: .5, torrent: 1.35, cave: .18, drops: .2};
 
 /** What can be heard where Fuchs stands: {name: 0…1}. `wind`: 0…1, the gusts one sees. */
 export function around(env, wind = .3) {
   const on = k => clamp(env[k] || 0), out = 1 - on('cave'), day = 1 - on('dusk'), dry = 1 - .85 * on('rain'), snow = on('snow'), leafy = on('trees') * (1 - on('spruce') * .75), firs = Math.max(on('spruce') * on('trees'), snow * 1.9, on('rock') * .5),
-    morning = 1 - sstep(.05, .5, env.tod ?? .45), blow = .3 + .7 * wind, wood = Math.max(on('trees'), on('swamp') * .6, .35 * on('meadow')) * (1 - snow * .9), indoors = env.indoors ? .55 : 1, near = env.brook || 0;
+    morning = 1 - sstep(.05, .5, env.tod ?? .45), blow = .3 + .7 * wind, wood = Math.max(on('trees'), on('swamp') * .6, .12 * on('meadow')) * (1 - snow), birds = wood * (1 - .75 * on('spruce')) * (1 - .6 * on('falls')) * (1 - .5 * on('rock')), indoors = env.indoors ? .55 : 1, near = env.brook || 0;
   return {
-    dawn: wood * day * dry * out * (.25 + .75 * morning) * indoors, day: wood * day * dry * out * (1 - .6 * morning) * indoors,
-    canopy: Math.max(leafy, .7 * on('meadow')) * blow * out * (.75 + .5 * on('rain')) * (1 - .35 * on('dusk')) * indoors, needles: firs * blow * out * indoors,
-    meadow: env.indoors ? 0 : on('meadow') * (1 - .85 * on('dusk')) * dry * out * (1 - snow), crickets: Math.max(on('meadow'), on('swamp') * .5, on('trees') * .4) * sstep(.45, 1, env.dusk || 0) * dry * out * (1 - snow) * (env.indoors ? .4 : 1),
-    reeds: env.indoors ? 0 : on('swamp') * blow * out, stream: env.indoors ? 0 : clamp(near ** 1.8) * out, torrent: env.indoors ? 0 : (env.falls || 0) ** 2 * out,
+    dawn: .9 * birds * day * dry * out * (.25 + .75 * morning) * indoors, day: .55 * birds * day * dry * out * (1 - .6 * morning) * indoors,
+    canopy: Math.max(leafy, on('meadow')) * blow * out * (.75 + .5 * on('rain')) * (1 - .35 * on('dusk')) * indoors, needles: firs * blow * out * indoors * (1 + .5 * on('spruce')),
+    meadow: env.indoors ? 0 : on('meadow') * (1 - .85 * on('dusk')) * dry * out * (1 - snow), crickets: Math.max(on('meadow'), on('swamp') * .5, on('trees') * .4) * Math.max(sstep(.45, 1, env.dusk || 0), .3 * on('meadow')) * dry * out * (1 - snow) * (env.indoors ? .4 : 1),
+    reeds: env.indoors ? 0 : on('swamp') * blow * out, swamp: env.indoors ? 0 : on('swamp') * (1 - .5 * on('rain')) * out, frogs: env.indoors ? 0 : on('swamp') * (.35 + .65 * sstep(.1, .5, env.dusk || 0)) * out,
+    stream: env.indoors ? 0 : clamp(near ** 1.8) * (1 - .6 * on('falls')) * out, torrent: env.indoors ? 0 : (env.falls || 0) ** 1.7 * out,
     cave: env.indoors ? 0 : sstep(.3, 1, env.cave || 0), drops: env.indoors ? 0 : on('fresh') * (1 - on('rain')) * on('trees') * out,
   };
 }
@@ -52,7 +53,9 @@ export function createSurround(ctx, {bus, read}) {
     /** Ten times a second. env as in soundscape.js. */
     update(env) { const now = ctx.currentTime, wind = env.wind ?? .3; if (slow === null) slow = wind; const rising = wind - slow; slow += (wind - slow) * .06;
       const want = around(env, clamp(wind));
-      for (const name in want) { const v = want[name] * FULL[name], b = v > .003 ? bed(name) : beds[name]; if (!b) continue; if (v > .003) b.last = now; else if (now - b.last > REST && !b.busy) { drop(name); continue; } else if (b.lost && now - b.tried > 20) { drop(name); continue; }
+      // the birds of the background come and go too, over minutes: never the same amount twice
+      const breath = .62 + .38 * Math.sin(now / 17 + 1) * Math.sin(now / 41);
+      for (const name in want) { const v = want[name] * FULL[name] * (name === 'day' ? breath : name === 'dawn' ? .5 + .5 * breath : 1), b = v > .003 ? bed(name) : beds[name]; if (!b) continue; if (v > .003) b.last = now; else if (now - b.last > REST && !b.busy) { drop(name); continue; } else if (b.lost && now - b.tried > 20) { drop(name); continue; }
         b.want = v; if (b.source) b.gain.gain.setTargetAtTime(v, now, name === 'stream' || name === 'torrent' ? .5 : 1.3); }
       if (beds.canopy?.pan.pan) beds.canopy.pan.pan.setTargetAtTime(clamp(-rising * 1.6, -.45, .45), now, 1.6);   // a gust comes from the left and leaves to the right
       if (beds.stream?.pan.pan) beds.stream.pan.pan.setTargetAtTime((env.brookPan || 0) * .6 * (1 - .5 * (env.brook || 0)), now, .4); if (beds.torrent?.pan.pan) beds.torrent.pan.pan.setTargetAtTime((env.fallsPan || 0) * .6, now, .5);

@@ -381,7 +381,7 @@ export function createAudio(settings, environment = () => null) {
     here = {...environment(), indoors: inside()}; const now2 = ctx.currentTime, wide = !!surround?.loaded.length; if (settings().ambience) surround?.update(here); const {beds: b, events} = director.step(now2, {...here, wide});
     if (surround?.spaces && recordingsOf.get(ctx)) recordingsOf.get(ctx).space = true;
     // a recording of the place itself plays: what stood in for it goes
-    if (wide) { const on = new Set(surround.loaded); if (on.has('needles') || on.has('canopy')) b.wind *= .15; if (on.has('canopy') || on.has('meadow')) b.grass = 0; if (on.has('reeds')) b.reeds = 0; if (on.has('canopy') || on.has('needles')) b.leaves = 0; if (on.has('stream')) b.brook = 0; if (on.has('torrent')) b.falls *= .7; }
+    if (wide) { const on = new Set(surround.loaded); if (on.has('needles') || on.has('canopy')) b.wind *= .15; if (on.has('canopy') || on.has('meadow')) b.grass = 0; if (on.has('reeds')) b.reeds = 0; if (on.has('canopy') || on.has('needles')) b.leaves = 0; if (on.has('stream')) b.brook = 0; if (on.has('torrent')) b.falls *= 1.2; }
     rainTone.frequency.setTargetAtTime((here.snow || 0) > .5 ? 900 : inside() ? 12000 : 5200 + 4500 * (1 - (here.trees ?? 1)), now2, 1);
     // those who sing stay where they sit while Fuchs walks past them
     if (here.x !== undefined) singing = singing.filter(s => { if (now2 > s.until) return false; const h = heardFrom(s.where, here); s.p?.pan.setTargetAtTime(h.pan, now2, .15); s.g.gain.setTargetAtTime(1.1 * (1 - .68 * h.far), now2, .15); s.lp.frequency.setTargetAtTime(9500 - 6000 * h.far, now2, .15); s.wet?.gain.setTargetAtTime(.14 + .75 * h.far, now2, .15); return true; });

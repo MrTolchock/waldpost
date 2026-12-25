@@ -12,21 +12,21 @@ async function play(env, minutes = 20, seed = 7) {
 const WOOD = {trees: .9, meadow: 0, swamp: 0, spruce: .2, brook: 0, falls: 0};
 const gaps = list => list.slice(1).map((e, i) => e.now - list[i].now);
 
-test('birds: a few phrases a minute, never more than two singers, with quiet stretches and no fixed beat', async () => {
+test('birds: a few phrases a minute, never more than two singers, with long uneven rests', async () => {
   for (const seed of [7, 99, 2024]) {
     const run = await play(WOOD, 20, seed), calls = run.of('call'), g = gaps(calls);
     const perMinute = m => calls.filter(c => c.now >= m * 60 && c.now < (m + 1) * 60).length;
-    for (let m = 0; m < 20; m++) assert.ok(perMinute(m) <= 22, `minute ${m}: ${perMinute(m)} phrases`);
-    // the soft chorus further off keeps the wood alive: never more than 16 s without any voice at all
-    const all = [...calls, ...run.of('chorus')].sort((a, b) => a.now - b.now); assert.ok(Math.max(...gaps(all)) <= 16, 'never empty for long: ' + Math.max(...gaps(all)));
+    for (let m = 0; m < 20; m++) assert.ok(perMinute(m) <= 12, `minute ${m}: ${perMinute(m)} phrases`);
+    // the owner, 25 Dec 2026: fewer birds and less regular, so that the wood itself can be heard. The recorded place (surround.js) fills the rests.
+    const all = [...calls, ...run.of('chorus')].sort((a, b) => a.now - b.now), rest = gaps(all); assert.ok(Math.max(...rest) >= 25 && Math.max(...rest) <= 150, 'long rests, but not forever: ' + Math.max(...rest));
     assert.ok(run.of('chorus').every(c => c.far >= .8 && c.level <= .6), 'the chorus stays far and soft');
-    assert.ok(calls.length / 20 >= 5 && calls.length / 20 <= 16, `phrases a minute: ${calls.length / 20}`);
+    assert.ok(calls.length / 20 >= 1 && calls.length / 20 <= 5, `phrases a minute: ${calls.length / 20}`);
     assert.ok(run.most <= 2, 'at most two singers at once');
     assert.ok(Math.max(...g) >= 20, 'nearby birds pause now and then');
     const mean = g.reduce((a, b) => a + b, 0) / g.length, spread = Math.sqrt(g.reduce((a, b) => a + (b - mean) ** 2, 0) / g.length);
     assert.ok(spread > 2.5, 'the pauses vary');
     // the first five minutes are livelier than the last five
-    const early = calls.filter(c => c.now < 300).length, late = calls.filter(c => c.now >= 900).length; assert.ok(late <= early * 1.15, `settles: ${early} then ${late}`);
+    const early = calls.filter(c => c.now < 300).length, late = calls.filter(c => c.now >= 900).length; assert.ok(late <= early * 1.6, `settles: ${early} then ${late}`);
     assert.ok(calls.filter(c => c.kind === 'cuckoo').length <= 7, 'the cuckoo stays rare'); assert.ok(calls.filter(c => c.kind === 'woodpecker').length <= 14, 'the woodpecker stays rare');
     const kinds = new Set(calls.map(c => c.kind)); assert.ok(kinds.size >= 5, 'several kinds of bird: ' + [...kinds]);
     for (let i = 3; i < calls.length; i++) assert.ok(!(calls[i].kind === calls[i - 1].kind && calls[i].kind === calls[i - 2].kind && calls[i].kind === calls[i - 3].kind && calls[i].pan !== calls[i - 3].pan && calls[i - 1].pan !== calls[i - 2].pan), 'one kind does not take over');
@@ -41,6 +41,7 @@ test('the place decides the voices', async () => {
   assert.ok(!kinds(meadow).has('woodpecker') || meadow.of('call').filter(c => c.kind === 'woodpecker').length <= 2);
   assert.deepEqual([...kinds(den)].filter(k => !['blackbird', 'robin', 'greatTit', 'dove'].includes(k)), [], 'only a few voices reach the den');
   assert.ok(den.of('call').length < wood.of('call').length * .7, 'the den is quieter'); assert.equal(den.of('step').length, 0);
+  assert.equal((await play({trees: 0, snow: 1, rock: 1})).of('call').length, 0, 'no bird sings up in the snow');
   assert.ok(swamp.of('plop').length > 0 && wood.of('plop').length === 0);
 });
 
@@ -137,4 +138,11 @@ test('a bird stays where it sits: nearer and to the side as Fuchs walks, and it 
   const far = heardFrom([10, -30], {x: 0, z: 0}), beside = heardFrom([10, -30], {x: 2, z: -28});
   assert.ok(beside.far < far.far && beside.pan > far.pan);
   assert.ok(heardFrom([10, -30], {x: 18, z: -30}).pan < 0);
+});
+
+test('each step sounds when the foot comes down', async () => {
+  const {createDirector} = await load('js/friends/soundscape.js'), d = createDirector({random: seeded(5)}), heard = [], every = .37, down = k => 100.21 + k * every;
+  for (let i = 0; i < 300; i++) { const now = 100 + i / 10, k = Math.ceil((now - 100.21) / every); for (const e of d.step(now, {...WOOD, moving: true, speed: 2.6, footfalls: () => [down(k) - now, down(k + 1) - now]}).events) if (e.type === 'step') heard.push(e.at); }
+  assert.ok(Math.abs(heard.length - 30 / every) <= 2, 'every step once: ' + heard.length);
+  for (const at of heard) { const off = Math.abs((at - 100.21) / every - Math.round((at - 100.21) / every)) * every; assert.ok(off < .005, 'late by ' + off); }
 });
