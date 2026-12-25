@@ -50,6 +50,7 @@ export const TAKES = {
   windlass: [0.09, [[84.194, 0.42], [84.814, 0.42], [85.434, 0.4], [86.034, 0.4]]],
   lap: [0.09, [[86.634, 2.95]]],
   pour: [0.045, [[89.784, 1.7]]],
+  cavesplash: [0.2, [[92.016, 2.95]]],
 };
 
 export function createRecordings(ctx, read) {
