@@ -68,7 +68,7 @@ export function puddles(c) {
     start(p, x, z) { if (!p.pool) make(p); const l = Math.hypot(p.x - x, p.z - z) || 1; run = {p, x, z, dx: (p.x - x) / l, dz: (p.z - z) / l, hits: 0}; },
     update(t, dt, reduced) {
       const {p} = run, water = p.y - DEEP, floor = c.groundY(run.x, run.z), look = {x: p.x, z: p.z, up: .1}, tight = .55; if (t > T.end) return null;
-      const splash = k => { if (run.hits >= k) return; run.hits = k; uniforms.uHit.value.set(p.x, p.z, 0, 1); c.cue('splash', 1.3); if (reduced) return; for (const [n, up, out, drop] of [[30, 3.0, 2.3, .09], [22, 4.2, 1.0, .075]]) c.spray.burst(p.x, p.y + .05, p.z, n, {up, out, wide: .32, floor: p.y, drop}); c.spray.ring(p.x, p.y + .02, p.z, p.r * 1.05, .8); };
+      const splash = k => { if (run.hits >= k) return; run.hits = k; uniforms.uHit.value.set(p.x, p.z, 0, 1); c.cue('splash', 3.4); if (reduced) return; for (const [n, up, out, drop] of [[30, 3.0, 2.3, .09], [22, 4.2, 1.0, .075]]) c.spray.burst(p.x, p.y + .05, p.z, n, {up, out, wide: .32, floor: p.y, drop}); c.spray.ring(p.x, p.y + .02, p.z, p.r * 1.05, .8); };
       if (reduced) { splash(1); return t > 2 ? null : {state: {action: 'gesture', gesture: 'giggle', u: .5}, yaw: .3, look}; }
       const yaw = run.dx > 0 ? .55 : -.55, first = t - T.first, second = first - HOP - .12;
       if (first < 0) return {state: trick('hopin', 0), yaw: Math.atan2(run.dx, run.dz), at: {x: run.x, y: floor, z: run.z}, flat: true, look};
@@ -86,7 +86,7 @@ export function puddles(c) {
       for (const p of places) { const d = Math.hypot(p.x - pos.x, p.z - pos.z); if (p.wide && d < bd) { bd = d; wide = p; } if (p.pool) p.pool.visible = level > .02 && d < SEEN; else if (level > 0 && d < nearest) { nearest = d; first = p; } p.off = level < .45 || !p.pool; }
       if (first) make(first);
       this.clear = level > .1 ? [wide.x, wide.z, wide.r * .85] : null;   // the small ones lie where no grass grows
-      if (!run && moving && level > .4 && !reduced && time - lastStep > .27) for (const p of places) if (p.pool && Math.hypot(p.x - pos.x, p.z - pos.z) < p.r * .75) { lastStep = time; c.spray.burst(pos.x, p.y + .03, pos.z, 7, {up: 1.5, out: 1.1, wide: .18, floor: p.y, drop: .05}); uniforms.uHit.value.set(pos.x, pos.z, 0, .5); c.cue('splash', .5); }
+      if (!run && moving && level > .4 && !reduced && time - lastStep > .27) for (const p of places) if (p.pool && Math.hypot(p.x - pos.x, p.z - pos.z) < p.r * .75) { lastStep = time; c.spray.burst(pos.x, p.y + .03, pos.z, 7, {up: 1.5, out: 1.1, wide: .18, floor: p.y, drop: .05}); uniforms.uHit.value.set(pos.x, pos.z, 0, .5); c.cue('splash', 1.1); }
     },
     fill() { level = 1; }, renew() {},
   };
