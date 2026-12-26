@@ -70,7 +70,7 @@ export function charcoalPile(c) {
     },
     start() { if (holes.every(h => h.open > .5)) holes.forEach(h => { h.shut = true; }); const h = holes[next % HOLES.length]; h.shut = false; h.open = 0; next++; blue = Math.min(blue, .02); run = {hole: h, jab: 0}; },
     update(t, dt, reduced) {
-      const {hole} = run, yaw = Math.atan2(hole.p.x - stand.x, hole.p.z - stand.z), look = {x: K[0] + .75, z: K[1] + .6, up: .9}, cue = (when, name, level) => { if (t >= when && t - dt < when) c.cue(name, level); }; run.t = t; if (t > T.end) return null;
+      const {hole} = run, yaw = Math.atan2(hole.p.x - stand.x, hole.p.z - stand.z), look = {x: K[0] + .5, z: K[1] + .6, up: .9}, cue = (when, name, level) => { if (t >= when && t - dt < when) c.cue(name, level); }; run.t = t; if (t > T.end) return null;
       if (reduced) { hole.open = 1; blue = 1; return {state: trick('marvel', t / T.end), yaw, look, tight: .6}; }
       cue(.45, 'twig', .8); cue(T.jabs[0], 'dig', .55); cue(T.jabs[1], 'dig', .8); cue(T.jabs[2], 'dig', 1); cue(T.jabs[2] + .15, 'crackle', 1); cue(T.lay + .55, 'twig', .7);
       const jab = T.jabs.reduce((m, w) => Math.max(m, Math.max(0, 1 - Math.abs(t - w) / (t < w ? .3 : .22))), 0), back = ease((t - T.jabs[2] - .25) / .5) * (1 - ease((t - T.lay + .3) / .5)); run.thrust = jab;

@@ -76,7 +76,7 @@ GLADES.push([-86.8, -76.4, 6.4], [-68.5, -69.2, 5], [-101.2, -49.6, 4.6]);   // 
 
 /* Views without trees [x, z, radius]: the ground stays wood, but no tree stands between the camera (some 14 m south of
    Fuchs and 9 m up) and what he looks at. The first one: the waterfall and its pool. */
-export const VIEWS = [[62.5, -29.5, 7.5], [-11.5, -68, 3.5], [28.5, -75, 3.5], [-87, -66.5, 4], [-68.5, -61.5, 3.5], [-101, -41.5, 3.5]];
+export const VIEWS = [[62.5, -29.5, 7.5], [-11.5, -68, 3.5], [28.5, -75, 3.5], [-87, -66.5, 4], [-68.5, -61.5, 3.5], [-101, -41.5, 3.5], [-62, -53.5, 3], [-69.5, -57.5, 3], [-81.5, -64, 3.5], [-73.5, -63, 2.5]];
 
 /* Trails: polylines through the points, drawn as wandering earth paths. */
 export const TRAILS = [

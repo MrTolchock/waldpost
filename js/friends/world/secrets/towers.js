@@ -69,6 +69,6 @@ export function stoneTowers(c) {
     },
     renew() { fallen = null; FIRST.forEach((n, k) => { towers[k].n = n; }); if (built) show(); aim(); },
     /** Development and tests: how many stones lie on each. */
-    get now() { return {counts: towers.map(t => t.n), stand: place.stand}; }, set now(counts) { counts.forEach((n, k) => { towers[k].n = n; }); if (built) show(); aim(); },
+    get now() { return {counts: towers.map(t => t.n), stand: place.stand}; }, set now(counts) { fallen = null; counts.forEach((n, k) => { towers[k].n = n; }); if (built) show(); aim(); },
   };
 }
