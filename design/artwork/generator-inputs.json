@@ -646,7 +646,7 @@
         },
         {
           "path": "design/artwork/sources/world-map.png",
-          "sha256": "9a2cf99c965ab385769f586778feb9b2b739375a879a88f116fb141ad1e80d18",
+          "sha256": "85e11c3ace4f21d48c646c1925b6df682f2683e701a8d9abe11eaf910d458700",
           "purpose": "approved flat top-down map: preserve its geography, projection and sparse detail",
           "usage": "composition-only"
         }
@@ -20530,7 +20530,7 @@
       "files": [
         {
           "path": "assets/forest-friends/world-map.webp",
-          "sha256": "284066c52848cb7e3af026c4669d8440568ac5d5ac2454bdb182ba70b5722b1b",
+          "sha256": "61046d79d4420e06bf196e482e23b2c1c8e468e86a86e98748f4c9d129bb028f",
           "width": 1536,
           "height": 1024,
           "hasAlpha": false
@@ -20552,7 +20552,7 @@
           "provenance": {
             "date": "2026-12-25",
             "tool": "tools/map/retouch.py; the owner's wish for new ways through the empty corners and the brook as it runs since 12.2, drawn onto the painting of 2026-12-24",
-            "sourceSha256": "9a2cf99c965ab385769f586778feb9b2b739375a879a88f116fb141ad1e80d18",
+            "sourceSha256": "85e11c3ace4f21d48c646c1925b6df682f2683e701a8d9abe11eaf910d458700",
             "generationRecord": "generation-records/world-map-retouch.json",
             "styleContract": "../illustrations/style.json",
             "forwardPrompt": "prompts/world-map.txt"
@@ -20562,7 +20562,7 @@
       },
       "source": {
         "path": "design/artwork/sources/world-map.png",
-        "sha256": "9a2cf99c965ab385769f586778feb9b2b739375a879a88f116fb141ad1e80d18"
+        "sha256": "85e11c3ace4f21d48c646c1925b6df682f2683e701a8d9abe11eaf910d458700"
       }
     },
     {

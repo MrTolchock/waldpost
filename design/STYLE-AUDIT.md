@@ -461,3 +461,13 @@ The third of the six corners. No Rätsel screen, picture or fingerprint changes.
 - **Nothing passes through anything**: `tools/secrets/contact.cjs`; under the fallen spruce he lies flat on his belly, and only the needles on the ground touch him (under 2 cm). The first round had missed that he went 30 cm through the trunk, because its surface was inside out; the tool now measures both ways round.
 - **Fuchs' shadow** stays below him while he lies on his belly.
 - **Drawing cost** on a test computer: beside the wallow 433,000 triangles in all (230,000 without it), still a third less than at the old orchard; the spruce and the stag cost much less. Not measured on the iPad.
+
+## The boulders in the north-west — 26 December 2026
+
+The fourth of the six corners. No Rätsel screen, picture or fingerprint changes.
+
+- **A way** from Dachs past the boulders round to the deer meadow; the painted map shows the way only (one painted tree stands a little further up for it).
+- **A giant boulder** left by the glacier, 2.55 m high so that it does not rule the landscape: Fuchs hops up over three ledges, looks out, sits down and slides down the mossy side into the leaves. **Stone towers**: each visit lays one more flat stone, three towers of seven; one stone too many and the last one tumbles.
+- **Kept**: the towers stay as they are after the game is closed (`waldpost.stone-towers`, a key of its own beside the saved games; without it three, one and no stones lie there).
+- **Nothing passes through anything**: `tools/secrets/contact.cjs`; the deepest is his seat in the thick moss, 3.3 cm.
+- **Drawing cost** on a test computer: 345,000 to 389,000 triangles in all at the two places (272,000 to 361,000 without them), a third less than at the old orchard. Not measured on the iPad.

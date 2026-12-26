@@ -3,7 +3,7 @@ const SCOPE=self.registration.scope;
 // The development copy lives inside the children's site (…/dev/). Each copy keeps its own cache, and the children's
 // worker leaves everything under dev/ alone: it neither answers those requests nor removes their cached files.
 const NESTED=new URL('dev/',SCOPE).href,DEV=/\/dev\/$/.test(new URL(SCOPE).pathname);
-const CACHE = 'farbtupf-v12.2-d12.2.5-waldpost'+(DEV?'-dev':'');
+const CACHE = 'farbtupf-v12.2-d12.2.6-waldpost'+(DEV?'-dev':'');
 const own=url=>url.startsWith(SCOPE)&&(DEV||!url.startsWith(NESTED));
 const INDEX=new URL('index.html',SCOPE).href;
 const ACTIVE_MARKER=new URL('.farbtupf-active-cache',SCOPE).href;
@@ -181,6 +181,8 @@ const ASSETS = [
   './js/friends/world/secrets/boar-body.js',
   './js/friends/world/secrets/wallow.js',
   './js/friends/world/secrets/windfall.js',
+  './js/friends/world/secrets/towers.js',
+  './js/friends/world/secrets/boulder.js',
   './js/friends/world/secrets/red-deer-body.js',
   './js/friends/world/secrets/stag.js',
   './js/friends/world/secrets/ants.js',
@@ -476,7 +478,7 @@ const HASHES = {
   './js/friends/versions.js':'6144f903ea869fa5',
   './js/friends/settings.js':'e3b44507ee3ff71a',
   './js/friends/players.js':'694c877a5f140fb4',
-  './assets/forest-friends/world-map.webp':'284066c52848cb7e',
+  './assets/forest-friends/world-map.webp':'61046d79d4420e06',
   './assets/forest-friends/den-v2.webp':'64d409b3ec6da974',
   './css/friends.css':'7a97c1630378ccb2',
   './js/friends/content.js':'518ed08ce681e7e5',
@@ -497,12 +499,12 @@ const HASHES = {
   './js/friends/world/secrets/dandelion.js':'a2b4599dda83426e',
   './js/friends/world/secrets/drift.js':'271fe2a1dae377ac',
   './js/friends/world/secrets/flat-stone.js':'219fb527dc3f0b00',
-  './js/friends/world/secrets/index.js':'8cd065e7685fa3b2',
+  './js/friends/world/secrets/index.js':'92f6d86970a5edeb',
   './js/friends/world/secrets/leaf-pile.js':'b6f14f6955564fac',
   './js/friends/world/secrets/puddles.js':'809af29ee167a615',
   './js/friends/world/secrets/skipping.js':'cc58b6239346f062',
   './js/friends/world/secrets/snowball.js':'d753c652c7eb4cc9',
-  './js/friends/world/secrets/tricks.js':'67f1edb272ed917d',
+  './js/friends/world/secrets/tricks.js':'d12a7f3b06b41bb6',
   './js/friends/world/secrets/well.js':'158dfb3bed741d29',
   './js/friends/world/secrets/swing.js':'23a6a6de08c93910',
   './js/friends/world/secrets/parcours.js':'fe4c59a81a345c14',
@@ -517,6 +519,8 @@ const HASHES = {
   './js/friends/world/secrets/boar-body.js':'65ef8b2a438322e0',
   './js/friends/world/secrets/wallow.js':'39911451e76ca7c7',
   './js/friends/world/secrets/windfall.js':'58d9aef9ef92ddfe',
+  './js/friends/world/secrets/towers.js':'d3ecc6c1980b6315',
+  './js/friends/world/secrets/boulder.js':'828bc3f5590a46e2',
   './js/friends/world/secrets/red-deer-body.js':'cd68eff88c22974d',
   './js/friends/world/secrets/stag.js':'fb09053042e8a414',
   './js/friends/world/secrets/ants.js':'0641ece1d28b84f5',
@@ -566,7 +570,7 @@ const HASHES = {
   './js/friends/world/big/wonders.js':'5167917064334e7a',
   './js/friends/world/tiles.js':'2a37fafe49336068',
   './js/friends/world/landmarks.js':'269700a1992ab8fa',
-  './js/friends/world/big/layout.js':'b3000a140fa28996',
+  './js/friends/world/big/layout.js':'40ba5b25e2398755',
   './js/friends/world/big/terrain.js':'ae9c17e3f3b4c11f',
   './js/friends/world/big/index.js':'a59b649d67bf29aa',
   './js/friends/world/big/nav.js':'84d35efb35ca8888',
@@ -654,7 +658,7 @@ const HASHES = {
   './assets/waldatelier/discovery.webp':'41b72e4e03b70976',
   './assets/waldatelier/people.webp':'f718a68c558c538d',
   './assets/waldatelier/alphabet.webp':'0d6613bbf5c54cbc',
-  './js/core/util.js':'b41ee811d6d631fa',
+  './js/core/util.js':'df21178c245e013b',
   './js/core/store.js':'3b34e0a8b53de9e6',
   './js/core/sound.js':'9285b43ed456a155',
   './js/learn/glyphs.js':'ab725f1136abe9b5',
