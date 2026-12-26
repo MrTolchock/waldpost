@@ -63,7 +63,7 @@ export function stagAtDusk(c) {
       stag.pose({at: V(f.x, f.y + stag.tall + Math.abs(Math.sin(f.beat * TAU * (fast ? 1 : 2))) * (mode === 'here' ? 0 : fast ? .05 : .014) + breath * .3, f.z), yaw: f.yaw, pitch: f.pitch, feet: f.feet, loin: [Math.sin(f.beat * TAU) * .03 * (mode === 'here' ? 0 : 1), 0, 0], chest: [0, breath, 0],
         neck: [gaze * .3, .34 * (1 - head) + nod + lift * .34 - .04 * alert, 0], nape: [gaze * .32, -.1 * (1 - head) + lift * .1 + breath, 0], head: [gaze * .38 + Math.sin(time * .37) * .05 * alert * go, -.2 * (1 - head) - nod - lift * .86 + shake + .06 * alert, 0], tail: [Math.sin(time * 6) * .35 * Math.max(0, Math.sin(time * .8) - .6) * go * 2, .1 + .5 * fast]});
       stag.jaw.rotation.x = .5 * o * (1 + .07 * Math.sin(time * 19)); const back = Math.max(lift, fast * .7); stag.ears.forEach((e, i) => { const a = i ? 1 : -1; e.rotation.set(-.25 - .75 * back, a * (.55 - .3 * alert) + .3 * alert * Math.sin(time * .9 + i * 2) * Math.max(0, Math.sin(time * .53 + i)) * go, a * -(1.15 - .25 * alert * (gaze ? 1 : .5))); });
-      const d = [Math.sin(f.yaw) * .42, Math.cos(f.yaw) * .42]; stag.shade.position.set(f.x + d[0], g(f.x + d[0], f.z + d[1]) + .03, f.z + d[1]); stag.shade.rotation.set(f.pitch, f.yaw, 0, 'YXZ'); stag.shade.scale.set(.36, 1, .85); stag.coat.far(2 + far);
+      const d = [Math.sin(f.yaw) * .42, Math.cos(f.yaw) * .42]; stag.shade.position.set(f.x + d[0], g(f.x + d[0], f.z + d[1]) + .03, f.z + d[1]); stag.shade.rotation.set(f.pitch, f.yaw, 0, 'YXZ'); stag.shade.scale.set(.36, 1, .85); stag.coat.far(3.5 + far);
     },
     renew() { mode = 'gone'; wait = 0; call = -1; now = null; gaze = lift = 0; },
     get now() { return {mode, s, x: now?.x, z: now?.z, yaw: now?.yaw, call, evening}; },

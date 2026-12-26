@@ -60,8 +60,8 @@ export const TAKES = {
   flutter: [0.07, [[106.723, 0.486], [107.359, 0.474]]],   // a small bird flies off
   // the green woodpecker's laugh; its beak opens with every note (NOTES in world/secrets/woodpecker.js)
   // the dark spruce wood: the red stag's call (his mouth opens with it: CALL in world/secrets/stag.js), wild boar and piglets
-  roar: [0.3, [[119.105, 8.3]]],
-  grunt: [0.2, [[127.655, .33], [128.235, .37], [128.855, .33], [129.435, .3]]],
+  roar: [0.2, [[119.105, 8.3]]],
+  grunt: [0.14, [[127.655, .33], [128.235, .37], [128.855, .33], [129.435, .3]]],
   snuffle: [0.1, [[129.985, .72], [130.955, .44]]],
   piglet: [0.13, [[131.645, .189], [132.083, .195], [132.528, .2]]],
   hum: [0.05, [[114.063, 4.5]]],   // the stag beetle's flight, as long as it lasts: nearest after 2 s, as quiet as the bee

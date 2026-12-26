@@ -93,9 +93,9 @@ export function boarWallow(c) {
           const goes = Math.sin(time * .55 + a.seed) + Math.sin(time * 1.3 + a.seed * 2) * .5 > -.1 && still && !(hero && t > T.notice - .8), seen = hero && t > T.notice - .4 ? 1 : 0; a.pace += ((goes ? .34 : 0) - a.pace) * Math.min(1, dt * 4); a.s += a.pace * dt; if (hero) a.s = to(a.s, a.s > a.way.long / 2 ? a.way.long : 0, 1.2); if (a.s >= a.way.long) a.s -= a.way.long; a.root += ((goes ? .35 : seen ? 0 : 1) - a.root) * Math.min(1, dt * 3);
           f = a.way.at(a.s); o = {...o, root: a.root, look: seen * -.5, fast: 0};
         }
-        small(a, f, o); a.shade.position.set(f.x, floor(f.x, f.z) + .02, f.z); a.shade.rotation.y = f.yaw; a.shade.position.x += Math.sin(f.yaw) * .13; a.shade.position.z += Math.cos(f.yaw) * .13; a.shade.scale.set(.11, 1, .24); a.now = f; a.coat.far(4 + far);
+        small(a, f, o); a.shade.position.set(f.x, floor(f.x, f.z) + .02, f.z); a.shade.rotation.y = f.yaw; a.shade.position.x += Math.sin(f.yaw) * .13; a.shade.position.z += Math.cos(f.yaw) * .13; a.shade.scale.set(.11, 1, .24); a.now = f; a.coat.far(8 + Math.hypot(pos.x - f.x, pos.z - f.z) * .9);
       });
-      sow.coat.far(3 + far);
+      sow.coat.far(6 + far);
     },
     renew() { low = 1; turnOver = shaking = 0; for (const f of flung) { f.on = false; f.p.y = -50; } young.forEach((a, i) => { a.s = i * .9; a.root = 0; }); },
     get now() { return {low, over: turnOver, hero: young[2]?.now}; },

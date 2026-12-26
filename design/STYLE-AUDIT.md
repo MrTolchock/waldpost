@@ -449,3 +449,14 @@ The second of the six corners, approved by the owner on a page first. No Rätsel
 - **The stag beetle's hum** is as quiet as the bee and swells only as it passes Fuchs; the first one sounded like a helicopter to the owner.
 - **Nothing passes through anything**: `tools/secrets/contact.cjs`; paws on the wall up to 2 cm, his tail's fur on the slab about 4 cm.
 - **Drawing cost** beside them on a test computer: 5 to 15 %, in total like the old orchard. Not measured on the iPad.
+
+## The dark spruce wood — 26 December 2026, shown on a page first
+
+The third of the six corners. No Rätsel screen, picture or fingerprint changes.
+
+- **A way** from Eichhörnchen through the spruces to the mountain; the painted map shows the way only.
+- **Wild boar in the mud**: a sow and three striped piglets, one of which comes to sniff Fuchs behind his trunk. **A fallen spruce** with its roots standing up, to crawl under from either side. **A stag** that steps out, calls and turns his head; by day only his prints and a rubbed young spruce are there, at dusk he comes by himself.
+- **Hoofed animals** are one skin over a skeleton (`secrets/beast.js`), and no hoof slides while they walk. Where the stag goes grow no ferns and no brambles.
+- **Sounds** are recordings, about as loud as the owl's; the mouth of the stag opens with his call.
+- **Nothing passes through anything**: `tools/secrets/contact.cjs`; his fur brushes the bark by under 2 cm while he crawls.
+- **Drawing cost** on a test computer: beside the wallow 433,000 triangles in all (230,000 without it), still a third less than at the old orchard; the spruce and the stag cost much less. Not measured on the iPad.
