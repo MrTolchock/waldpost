@@ -471,3 +471,15 @@ The fourth of the six corners. No Rätsel screen, picture or fingerprint changes
 - **Kept**: the towers stay as they are after the game is closed (`waldpost.stone-towers`, a key of its own beside the saved games; without it three, one and no stones lie there).
 - **Nothing passes through anything**: `tools/secrets/contact.cjs`; the deepest is his seat in the thick moss, 3.3 cm.
 - **Drawing cost** on a test computer: 345,000 to 389,000 triangles in all at the two places (272,000 to 361,000 without them), a third less than at the old orchard. Not measured on the iPad.
+
+## Behind the meadow — 26 December 2026
+
+The fifth of the six corners. No Rätsel screen, picture or fingerprint changes.
+
+- **A way** from the boulders' way along the wood's edge behind the meadow to the Blaumeise's way; the painted map shows the way only, its last stretch passing below the painted stone circle.
+- **A hollow tree** with a knot-hole and a painted flap: Fuchs reaches through it, takes out a rolled-up drawing, turns round and pulls it open with both paws. Six crayon drawings (fox, lodge, apple tree, night wood, snail, boat), every fourth time a hazelnut. **A field cricket**, native and glossy black with golden veined wings and red thighs, that he tickles out of its burrow with a blade of grass; it sings turned towards the child. A postman's house was tried and taken out: too much.
+- **Real movement**: `reachTo` in `secrets/tricks.js` brings a paw to a place in the world. The sheet runs from palm to palm and what is left over stays rolled up; the flap lies on whatever goes through under it and swings out as a pendulum.
+- **Surfaces**: bark, moss and turf are three computed pictures (`tools/meadow/textures.py`, 510 KB together), no image generator.
+- **Sound**: a recording of a real field cricket, whose wings lift and rub with each chirp of it.
+- **Nothing passes through anything**: `tools/secrets/contact.cjs`; at most 1.4 cm. It counts his paw inside the open knot-hole as inside the tree; there it keeps 2.5 cm from the edge all round.
+- **Drawing cost** on a test computer: 385,000 and 402,000 triangles in all beside the two (348,000 and 358,000 without them), below the old orchard. Not measured on the iPad.
