@@ -13,3 +13,4 @@ The loop over the hill (2026-12-25) is an ochre path like the others: it leaves 
 The brook on the snowy hill (12.2) starts as a thread of water under a small grey stone at (1214,129) and grows down through (1207,153), (1188,170) and (1168,189) into its old bed at (1150,208). Snow whitens the summit and the ring round it.
 The loop through the wood behind the owl (2026-12-25) is an ochre path too: it leaves the eastern trail at (1147,500), runs south-east through (1213,522) to its far bend near (1281,630), back west through (1212,681) and (1140,640), and joins the same trail again at (962,556).
 The oak that stood where this loop runs is now at (1204,632). Nothing that can be found on the loops is drawn: it stays a secret.
+The way through the dark spruce wood (2026-12-26) is an ochre path too: it leaves the way beside Eichhörnchen at (619,226), runs north-east in one long bend through (720,157) and (828,128) and joins the way on the mountain's skirts at (945,155).

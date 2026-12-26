@@ -1,0 +1,85 @@
+/* Red deer in the dark spruce wood. By day only what a stag leaves behind is there: a young spruce he has rubbed bare with his
+   antlers, and his prints. Fuchs stands still, a paw at his mouth; then the stag steps out between the trees, lifts his
+   head and calls, and when Fuchs moves he turns his head to him. He stays for a while, his eyes on Fuchs, and walks off
+   the other side; if Fuchs comes too near, he trots away. At dusk he comes by himself and calls now and then. */
+import {THREE} from '../../../scene/materials.js';
+import {TAU, blob, ease, loud, lumpy, mesh, part, trick, twig} from './common.js';
+import {standing, walk} from './beast.js';
+import {DEER_PATHS} from '../big/layout.js';
+import {redStag} from './red-deer-body.js';
+import {fbm, rng} from '../noise.js';
+
+/** The rubbed spruce; the stag's way in and his way out again, one after the other in a straight line where he stands. */
+export const RUBBED = [25.7, -84.9], [IN, OUT] = DEER_PATHS;
+/** He comes from SKIP metres on at PACE (m/s). Seconds: from when he stands to his call; from its end until he shakes, paws the ground, Fuchs waves, and it is over. */
+const PACE = 1.05, SKIP = 4.6, CALLS = 1.6, SHAKES = .3, PAWS = 1.5, MOVES = 3.5, END = 7.4;
+/** His two calls, as loud as the recordings of the same name (recordings.js), tenth by tenth of a second. */
+const CALL = {roar: '003579976676200099966662000577899987300003566677655452000000', bellow: '0379865556555788887889999999988400067789897200038998889620006989995000496000000'};
+const V = (...a) => new THREE.Vector3(...a), clamp = (k, a = 0, b = 1) => Math.max(a, Math.min(b, k)), mix = (a, b, k) => a + (b - a) * k, C = c => new THREE.Color(c), near = (v, w, k, dt) => v + (w - v) * Math.min(1, k * dt), turn = a => Math.atan2(Math.sin(a), Math.cos(a));
+
+export function stagAtDusk(c) {
+  const g = c.groundY, stand = {x: 27.6, z: -81.3}, [rx, rz] = RUBBED, [ex, ez] = OUT[0], still = [rx, g(rx, rz) + 1, rz, .9], him = [ex, g(ex, ez) - 60, ez, 1.3], place = {x: rx, z: rz, up: 1.2, stand, touch: [still, him]};
+  let stag = null, ways = null, run = null, mode = 'gone', s = 0, v = 0, wait = 0, call = -1, words = 'bellow', head = 0, gaze = 0, lift = 0, down = 0, here = 0, now = null, evening = 0, mist = [], breath = 0, sinceCall = 99, paw = -1;
+  const arrive = () => { const d = ways.in.long - SKIP; return d / PACE + .5; };   // how long he walks before he stands
+  const speak = level => { words = words === 'roar' ? 'bellow' : 'roar'; call = 0; c.cue(words, level, {lasts: 9, far: .25}); }, long = () => CALL[words].length / 10;
+  const enter = from => { mode = 'in'; s = from; v = 0; call = -1; here = 0; };
+
+  return {
+    kind: 'deer', reach: .6, size: 1.2, at: [28.6, -85], clear: [28.7, -86.8, 2.6], places: [place],
+    build(group) {
+      const R = rng(4711), r = (a, b) => a + (b - a) * R(), parts = [], q = C('#000'), y0 = g(rx, rz), bare = (x, y, z) => { const h = y - y0, k = ease((h - .42) / .12) * (1 - ease((h - 1.32) / .14)) * ease((fbm(x * 14, y * 5 + z * 14) - .22) / .1); return q.set('#6a4c3b').lerp(C('#94775f'), fbm(x * 22, y * 16 + z * 22)).lerp(C('#e2b777').lerp(C('#b9803f'), fbm(x * 40, y * 5) * .8), k); };
+      // the young spruce: its bark in shreds where he rubbed, the lower boughs broken off
+      const line = [0, .5, 1, 1.5, 2, 2.45, 2.8].map((h, i) => [rx + .02 * Math.sin(i * 1.7), y0 - .05 + h, rz + .02 * Math.cos(i * 2.1)]); parts.push([twig(line, .062, .012, 12), bare]);
+      for (let i = 0; i < 13; i++) { const a = r(0, TAU), h = r(.45, 1.35), l = r(.08, .22), p = [rx + Math.cos(a) * .06, y0 + h, rz + Math.sin(a) * .06]; parts.push([twig([p, [p[0] + Math.cos(a) * .05, p[1] - l * .4, p[2] + Math.sin(a) * .05], [p[0] + Math.cos(a) * .035, p[1] - l, p[2] + Math.sin(a) * .035]], .009, .003, 4), i % 2 ? '#8a6248' : '#c79a62']); }
+      for (let i = 0; i < 9; i++) { const a = r(0, TAU), h = r(.5, 1.5), l = r(.07, .2), p = [rx + Math.cos(a) * .05, y0 + h, rz + Math.sin(a) * .05]; parts.push([twig([p, [p[0] + Math.cos(a) * l * .6, p[1] + .02, p[2] + Math.sin(a) * l * .6], [p[0] + Math.cos(a) * l, p[1] - .01, p[2] + Math.sin(a) * l]], .012, .006, 5), '#7a5a45']); }
+      const bough = (h, a, l) => { const n = 9, P = [], w = l * .34; for (let i = 0; i < n; i++) for (const o of [-1, 1]) { const u0 = i / n, u1 = (i + 1.9) / n, d = [Math.cos(a), Math.sin(a)], e = [-d[1], d[0]], at = (u, k) => [rx + d[0] * l * u + e[0] * k, y0 + h - l * .42 * u * u + .05 * Math.sin(u * 3) - Math.abs(k) * .35, rz + d[1] * l * u + e[1] * k], wide = w * (1 - u0 * .82) * (i % 2 ? 1 : .8); P.push(...at(u0, 0), ...at(Math.min(1.06, u1), o * wide), ...at(Math.min(1, u0 + 1.15 / n), 0)); } const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); b.computeVertexNormals(); const N = b.attributes.normal; for (let i = 0; i < N.count; i++) if (N.getY(i) < 0) N.setXYZ(i, -N.getX(i), -N.getY(i), -N.getZ(i)); return b; };
+      for (let k = 0; k < 7; k++) { const h = 1.5 + k * .185, m = 7 - Math.floor(k / 2), l = .72 - k * .085; for (let i = 0; i < m; i++) { const b = bough(h + r(-.05, .05), i / m * TAU + k * .7 + r(-.15, .15), l * r(.85, 1.1)); parts.push([b, (x, y, z) => { const d = Math.hypot(x - rx, z - rz) / l; return q.set('#1f4a2a').lerp(C('#4d8a45'), clamp(d * .75 + (fbm(x * 20, z * 20) - .5) * .4)); }]); } }
+      for (let i = 0; i < 26; i++) { const a = r(0, TAU), d = r(.1, .6), x = rx + Math.cos(a) * d, z = rz + Math.sin(a) * d, b = r(0, TAU), l = r(.04, .1); parts.push([twig([[x, g(x, z) + .012, z], [x + Math.cos(b) * l / 2, g(x, z) + .022, z + Math.sin(b) * l / 2], [x + Math.cos(b) * l, g(x, z) + .01, z + Math.sin(b) * l]], .009, .004, 4), i % 3 ? '#8a6248' : '#d3a567']); }
+      // his prints: two pointed halves each, a scrape of dark earth where he pawed the ground
+      const scrape = lumpy(new THREE.SphereGeometry(1, 26, 10), .25, 2.2, 3); { const p = scrape.attributes.position; for (let i = 0; i < p.count; i++) { const x = rx + .95 + p.getX(i) * .42, z = rz + .75 + p.getZ(i) * .3; p.setXYZ(i, x, g(x, z) + p.getY(i) * .016, z); } scrape.computeVertexNormals(); } parts.push([scrape, (x, y, z) => q.set('#4a3322').lerp(C('#6f5034'), fbm(x * 12, z * 12))]);
+      for (let i = 0; i < 11; i++) { const u = i / 10, x = mix(28.9, 26.1, u) + (i % 2 ? .1 : -.1), z = mix(-86.9, -84.2, u) + Math.sin(u * 5) * .2 + (i % 2 ? -.09 : .09), a = Math.atan2(-2.8, 2.7) + r(-.12, .12); for (const o of [-1, 1]) parts.push([new THREE.SphereGeometry(1, 8, 5).scale(.021, .007, .05).translate(o * .025, 0, 0).rotateX(.05).rotateY(a).translate(x, g(x, z) + .006, z), '#2f2015']); }
+      group.add(mesh(parts, 'rubbed spruce', true));
+      stag = redStag(); stag.g.visible = false; group.add(stag.g); stag.shade = blob(.45); stag.shade.visible = false; group.add(stag.shade);
+      { const cloud = document.createElement('canvas'), n = cloud.width = cloud.height = 64, x = cloud.getContext('2d'), soft = x.createRadialGradient(n / 2, n / 2, 2, n / 2, n / 2, n / 2); soft.addColorStop(0, 'rgba(255,255,255,1)'); soft.addColorStop(.5, 'rgba(255,255,255,.45)'); soft.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = soft; x.fillRect(0, 0, n, n); const map = new THREE.CanvasTexture(cloud);
+        mist = Array.from({length: 14}, () => { const m = new THREE.Sprite(new THREE.SpriteMaterial({map, transparent: true, depthWrite: false, opacity: 0})); m.name = 'breath'; m.visible = false; group.add(m); return m; }); }
+      const W = (points, o) => walk({points, floor: g, homes: stag.homes, ...o}); ways = {in: W(IN, {stride: 1.25, high: .13}), out: W(OUT, {stride: 1.25, high: .13}), flee: W(OUT, {stride: 2, off: [0, .5, .5, 0], duty: .46, high: .22, fold: 1})};
+    },
+    start() { run = {t: 0, called: false, long: CALL[words === 'roar' && call < 0 || words === 'bellow' && call >= 0 ? 'bellow' : 'roar'].length / 10}; if (mode === 'gone' || mode === 'out' || mode === 'flee') { enter(SKIP); run.due = arrive() + CALLS; } else run.due = mode === 'in' ? Math.max(0, ways.in.long - s) / PACE + CALLS + .4 : 1.4; if (call >= 0) run.due = 0; },
+    update(t, dt, reduced) {
+      const due = run.due, moves = due + run.long + MOVES, end = due + run.long + END; if (t > end) return null; run.t = t; run.turned = t > moves;
+      if (!run.called && t >= due) { run.called = true; if (call < 0) speak(1); } if (t >= .25 && t - dt < .25 && mode === 'in') c.cue('twig', .7); if (t >= 2.2 && t - dt < 2.2 && mode === 'in') c.cue('rustle', .4); if (t >= moves && t - dt < moves) c.cue('rustle', .35);
+      const p = now || {x: ex, z: ez}, k = ease(t / 1.5), tx = clamp(mix(p.x, ex, .55), 27, 32.5), tz = clamp(mix(p.z, ez, .55), -91, ez), yaw = Math.atan2(p.x - stand.x, p.z - stand.z), quiet = 3.4;
+      const what = reduced ? {} : t < quiet && due > 2 ? trick('hush', t / quiet) : t < moves ? trick('watch', {k: due > 2 ? ease((t - quiet) / .6) : ease(t / .6), up: .3 * ease((t - due) / 1.2)}) : {action: 'gesture', gesture: 'wave', u: part(t, moves, end)};
+      return {state: what, yaw, look: {x: 2 * mix(stand.x, tx, mix(.75, .5, ease((t - due + 4) / 3))) - stand.x, z: 2 * mix(stand.z, tz, .28) - stand.z, up: .5 * k}, tight: mix(.8, 1.05, ease((t - due + 2) / 2.5))};
+    },
+    stop() { run = null; },
+    idle(dt, time, pos, {reduced, dusk = 0}) {
+      dt = Math.min(dt, .1); evening = dusk; wait -= dt; const far = now ? Math.hypot(pos.x - now.x, pos.z - now.z) : 99, eve = dusk > .3, home = Math.hypot(pos.x - ex, pos.z - ez);
+      if (mode === 'gone') { if (eve && !run && wait < 0 && home > 6 && home < 34 && pos.z > -90) enter(0); else { stag.g.visible = stag.shade.visible = false; him[1] = g(ex, ez) - 60; now = null; return; } }
+      // where he is on his way
+      if (mode === 'in') { const left = ways.in.long - s, full = PACE * (far < 4 ? 1.8 : 1); v = near(v, Math.min(full, .16 + left * 1.3), 4, dt); s += v * dt; if (left < .02) { mode = 'here'; here = 0; s = 0; v = 0; } }
+      else if (mode === 'here') { here += dt; if (!run && far < 3.4 && call < 0) { mode = 'flee'; s = 0; v = .4; c.cue('twig', .9); } else if (!run && call < 0 && here > (eve ? 150 : 34)) { mode = 'out'; s = 0; v = 0; } else if (!run && eve && call < 0 && here > 3 && wait < 0 && home < 30) { speak(clamp(1.1 - home / 30, .25, .8)); wait = long() + 22 + Math.random() * 14; } }
+      else { const w = ways[mode], full = mode === 'flee' ? 3.8 : PACE; v = near(v, full, 2.2, dt); s += v * dt; if (mode === 'out' && !run && far < 2.6) v = near(v, 2.2, 3, dt); if (s >= w.long - .02) { mode = 'gone'; wait = 45; stag.g.visible = stag.shade.visible = false; for (const m of mist) m.visible = false; return; } }
+      const f = mode === 'here' ? ways.in.at(ways.in.long) : ways[mode].at(s), stands = mode === 'here'; if (mode !== 'in') { const k = stands ? ease(here / .5) : 1 - ease(s / .5), q = k ? standing(f, stag.homes, g).feet : null; if (q) f.feet = f.feet.map((a, i) => ({at: a.at.clone().lerp(q[i].at, k), tilt: a.tilt * (1 - k)})); } now = f; stag.g.visible = stag.shade.visible = true; him[0] = f.x; him[1] = g(f.x, f.z) + 1; him[2] = f.z;
+      // the call: he draws breath, his neck shoots forward, the mouth opens as wide as the recording is loud, his belly pumps
+      if (call >= 0) { call += dt; if (call > long()) { call = -1; sinceCall = 0; } } else sinceCall += dt; const o = call < 0 ? 0 : loud(CALL[words], call), soon = call < 0 ? 0 : loud(CALL[words], call + .28), draws = Math.max(0, soon - o) + (run && !run.called && stands ? ease((run.t - run.due + .7) / .6) : 0), up = call < 0 ? 0 : ease(call / .35) * (1 - ease((call - long() + .9) / .8)); lift = near(lift, up, 7, dt); breath = near(breath, o, 16, dt);
+      const go = reduced ? 0 : 1, fast = mode === 'flee' ? 1 : 0, w = f.beat * TAU, step = stands ? 0 : clamp(v / .8), shake = go * Math.max(0, 1 - Math.abs(sinceCall - SHAKES - .55) / .6), swing = Math.sin((sinceCall - SHAKES) * 21);
+      // afterwards a foreleg paws the ground, three strokes; earth flies
+      const pawing = stands && sinceCall > PAWS && sinceCall < PAWS + 1.8 && go ? (sinceCall - PAWS) / .6 : -1; if (pawing >= 0) { const n = Math.floor(pawing), u = pawing - n, a = f.feet[0], fw = [Math.sin(f.yaw), Math.cos(f.yaw)], ahead = u < .45 ? mix(n ? -.16 : 0, .2, ease(u / .45)) : mix(.2, n < 2 ? -.16 : 0, ease((u - .45) / .4)), high = u < .45 ? Math.sin(u / .45 * Math.PI) * .17 : 0; const x = a.at.x + fw[0] * ahead, z = a.at.z + fw[1] * ahead; f.feet[0] = {at: V(x, g(x, z) + high, z), tilt: u < .45 ? .75 * Math.sin(u / .45 * Math.PI) : -.25 * Math.sin((u - .45) / .55 * Math.PI)}; if (n !== paw && u > .5) { paw = n; c.cue('dig', .35); c.puff?.(x, g(x, z) + .05, z, 3); } } else paw = -1;
+      const lean = pawing >= 0 ? ease(pawing / .4) * (1 - ease((pawing - 2.6) / .4)) : 0, turned = run && run.turned, sees = stands && lift < .4 && (run ? turned : here > 1.5 && far < 16) || fast && s < 1, look = clamp(turn(Math.atan2(pos.x - f.x, pos.z - f.z) - f.yaw), -1.9, 1.9), glance = n => (Math.sin(n * 12.9898) * 43758.5453 % 1) * .55, idle = stands && !sees ? glance(Math.floor(time / 2.7)) * (1 - lift) * go : 0; gaze = near(gaze, sees ? look : idle, sees ? 4.5 : 3, dt); head = near(head, stands ? 1 : 0, 2.4, dt);
+      // on his way he carries his nose low and takes the scent; left alone he bends down to graze
+      const scent = mode === 'in' ? .8 * ease((s - 5.4) / 1.2) * (1 - ease((s - ways.in.long + 2.6) / 1.4)) : 0, grazes = stands && !run && call < 0 && sinceCall > 6 && far > 5 && Math.sin(time * .32) > .15 ? 1 : 0; down = near(down, Math.max(scent, grazes), 1.9, dt); const eats = down * (stands ? 1 : 0) * Math.max(0, Math.sin(time * 9)) * go, alert = head * (1 - lift) * (1 - down), nod = Math.sin(w * 2 + .5) * .06 * step, ribs = Math.sin(time * 1.7) * go;
+      const fwd = -.07 * draws * lift + .09 * breath * lift - .05 * lean, rock = stands ? Math.sin(time * .41) * .018 * go : 0;
+      stag.pose({at: V(f.x + Math.sin(f.yaw) * fwd + Math.cos(f.yaw) * (rock + .035 * lean), f.y + stag.tall - .015 * step + Math.cos(w * 2) * .02 * step * (1 - fast) + Math.abs(Math.sin(w)) * .085 * fast - .022 * breath * lift + ribs * .003, f.z + Math.cos(f.yaw) * fwd - Math.sin(f.yaw) * (rock + .035 * lean)), yaw: f.yaw + Math.sin(w) * .035 * step, pitch: f.pitch + Math.sin(w * 2 + 1.1) * (.022 + .05 * fast) * step - .035 * draws * lift + .03 * breath * lift, roll: Math.sin(w) * .035 * step + rock * 1.4 - .03 * lean, feet: f.feet,
+        loin: [-Math.sin(w) * .06 * step, .035 * breath * lift - .03 * draws * lift + ribs * .006, -Math.sin(w) * .03 * step], chest: [-Math.sin(w + .5) * .05 * step, -.05 * draws * lift + .03 * breath * lift + ribs * .012 + .12 * down, shake * swing * .05],
+        neck: [gaze * .3 + shake * swing * .1, .16 * (1 - head) + nod + lift * (.3 + .3 * breath - .2 * draws) + down * 1.02 - .08 * alert, shake * swing * .16], nape: [gaze * .34 + Math.sin(w + .8) * .03 * step, -.06 * (1 - head) + lift * (.04 + .16 * breath) + down * .46 + ribs * .008, shake * swing * .22], head: [gaze * .4 + Math.sin(time * .9) * .06 * down, -.1 * (1 - head) - nod * 1.2 - lift * (.5 + .52 * breath - .2 * draws) - down * .42 + eats * .06 + .07 * alert + Math.sin(call * 60) * .012 * o * go, shake * swing * .3], tail: [Math.sin(time * 6) * .35 * Math.max(0, Math.sin(time * .8) - .6) * go * 2 + Math.sin(w) * .12 * step, .1 + .5 * fast + .5 * breath * lift]});
+      stag.jaw.rotation.x = .62 * breath * (1 + .06 * Math.sin(time * 41) * go) + .1 * eats; const back = Math.max(lift, fast * .7, shake * .5); stag.ears.forEach((e, i) => { const a = i ? 1 : -1, flick = Math.max(0, Math.sin(time * 1.1 + i * 2.6) - .82) * 5 * Math.sin(time * 26) * go; e.rotation.set(-.25 - .75 * back + shake * swing * .5 * a, a * (.55 - .3 * alert) + .35 * alert * Math.sin(time * .9 + i * 2) * Math.max(0, Math.sin(time * .53 + i)) * go, a * -(1.15 - .3 * alert * (Math.abs(gaze) > .1 ? 1 : .5)) + flick * .18); });
+      // his breath in the cool air
+      if (o > .45 && go && Math.random() < dt * 16) { const m = mist.find(q => !q.visible); if (m) { stag.g.updateMatrixWorld(true); m.position.copy(stag.mouth).applyMatrix4(stag.head.matrixWorld); m.position.sub(stag.g.parent.position); const a = f.yaw + gaze; m.go = V(Math.sin(a) * .75, .32, Math.cos(a) * .75); m.age = 0; m.visible = true; } }
+      for (const m of mist) if (m.visible) { m.age += dt; m.go.multiplyScalar(1 - 1.7 * dt); m.position.addScaledVector(m.go, dt); m.scale.setScalar(.1 + m.age * .34); m.material.opacity = .34 * ease(m.age / .15) * (1 - ease(m.age / 1.5)); if (m.age > 1.5) m.visible = false; }
+      const d = [Math.sin(f.yaw) * .42, Math.cos(f.yaw) * .42]; stag.shade.position.set(f.x + d[0], g(f.x + d[0], f.z + d[1]) + .03, f.z + d[1]); stag.shade.rotation.set(f.pitch, f.yaw, 0, 'YXZ'); stag.shade.scale.set(.36, 1, .85); stag.coat.far(3.5 + far);
+    },
+    renew() { mode = 'gone'; wait = 0; call = -1; now = null; gaze = lift = down = 0; sinceCall = 99; for (const m of mist) m.visible = false; },
+    get now() { return {mode, s, x: now?.x, z: now?.z, yaw: now?.yaw, call, evening}; },
+  };
+}

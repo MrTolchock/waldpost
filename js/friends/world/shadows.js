@@ -5,7 +5,7 @@
    at dusk and fades under clouds. Four at most; only Fuchs' is redrawn every frame. */
 import {THREE} from '../../scene/materials.js';
 
-const SLOTS = 4, SIZE = 128, G = 6, LIFT = .2;   // the shadow lies a hand above the ground, so that it falls on the grass too
+const SLOTS = 4, SIZE = 128, G = 6, LIFT = .2;   // the shadow lies a hand above the ground, so that it falls on the grass too; under someone who lies on his belly it must stay below him
 
 export function createCastShadows({renderer, scene, sunDir, groundY}) {
   const dark = new THREE.MeshBasicMaterial({color: '#000000', fog: false}), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 40), right = new THREE.Vector3(), up = new THREE.Vector3(), o = new THREE.Vector3(), swapped = [], hidden = [];   // hidden: the coats, whose layers all lie exactly on the skin in this plain material
@@ -21,16 +21,16 @@ export function createCastShadows({renderer, scene, sunDir, groundY}) {
           #include <colorspace_fragment>
         }`}));
     mesh.name = 'cast shadow'; mesh.renderOrder = 1; mesh.frustumCulled = false; mesh.visible = false; scene.add(mesh);
-    return {target, mesh, uniforms, at: new THREE.Vector3(Infinity, 0, 0), sun: new THREE.Vector3(), tick: k};
+    return {target, mesh, uniforms, at: new THREE.Vector3(Infinity, 0, 0), sun: new THREE.Vector3(), tick: k, lift: 0};
   });
   let frame = 0;
-  /** `who`: [{group, x, y, z, h}] nearest first (Fuchs first); `strength` 0…1 (clouds, the cave). */
+  /** `who`: [{group, x, y, z, h, lies}] nearest first (Fuchs first; lies: 1 when he lies flat); `strength` 0…1 (clouds, the cave). */
   function update(who, strength) {
     frame++;
     const keepTarget = renderer.getRenderTarget();
     for (let k = 0; k < SLOTS; k++) {
       const s = slots[k], c = who[k]; if (!c || strength < .02 || sunDir.y < .08) { s.mesh.visible = false; continue; }
-      const half = c.h * .78, cy = c.y + c.h * .5; s.mesh.visible = true; s.uniforms.uStrength.value = strength * (.42 + .26 * Math.min(1, sunDir.y * 2.2));
+      const lift = LIFT - .16 * (c.lies || 0), half = c.h * .78, cy = c.y + c.h * .5; s.mesh.visible = true; s.uniforms.uStrength.value = strength * (.42 + .26 * Math.min(1, sunDir.y * 2.2));
       cam.left = -half; cam.right = half; cam.top = half; cam.bottom = -half; cam.updateProjectionMatrix(); cam.position.set(c.x, cy, c.z).addScaledVector(sunDir, 14); cam.lookAt(c.x, cy, c.z); cam.updateMatrixWorld();
       // the picture: Fuchs' every frame, the others' every third (they mostly stand)
       if (k === 0 || (frame + s.tick) % 3 === 0) {
@@ -40,12 +40,12 @@ export function createCastShadows({renderer, scene, sunDir, groundY}) {
         for (const m of hidden) m.visible = true;
       }
       // the grid on the ground, when the character or the sun has moved
-      if (Math.abs(s.at.x - c.x) + Math.abs(s.at.z - c.z) + Math.abs(s.at.y - c.y) > .015 || s.sun.distanceToSquared(sunDir) > 1e-6) {
-        s.at.set(c.x, c.y, c.z); s.sun.copy(sunDir); right.setFromMatrixColumn(cam.matrixWorld, 0); up.setFromMatrixColumn(cam.matrixWorld, 1);
+      if (Math.abs(s.at.x - c.x) + Math.abs(s.at.z - c.z) + Math.abs(s.at.y - c.y) + Math.abs(s.lift - lift) > .015 || s.sun.distanceToSquared(sunDir) > 1e-6) {
+        s.at.set(c.x, c.y, c.z); s.lift = lift; s.sun.copy(sunDir); right.setFromMatrixColumn(cam.matrixWorld, 0); up.setFromMatrixColumn(cam.matrixWorld, 1);
         const p = s.mesh.geometry.attributes.position, uv = s.mesh.geometry.attributes.uv;
         for (let i = 0; i < p.count; i++) { const u = uv.getX(i) * 2 - 1, v = uv.getY(i) * 2 - 1; o.set(c.x, cy, c.z).addScaledVector(right, u * half).addScaledVector(up, v * half);
           let t = (o.y - c.y) / sunDir.y, x = o.x - sunDir.x * t, z = o.z - sunDir.z * t; const g = groundY(x, z); t = (o.y - Math.max(g, c.y - .8)) / sunDir.y; x = o.x - sunDir.x * t; z = o.z - sunDir.z * t;
-          p.setXYZ(i, x, Math.max(g, c.y - .8) + LIFT, z); }
+          p.setXYZ(i, x, Math.max(g, c.y - .8) + lift, z); }
         p.needsUpdate = true;
       }
     }

@@ -3,7 +3,7 @@
    each foot stands and where its tail lies, and the legs follow by themselves. */
 import {THREE} from '../../../scene/materials.js';
 import {ease, mesh, painted, twig} from './common.js';
-import {pelt, skin} from './creature.js';
+import {pelt, skin, weigh} from './creature.js';
 import {fbm} from '../noise.js';
 
 /** Its measures (m), along z: where the joints of its back lie, how long the parts of its legs are, and those of its tail. */
@@ -24,11 +24,7 @@ export function hazelDormouse() {
   const eye = (x, y, z) => Math.hypot(Math.abs(x) - .0494, y - .03, z - .2474), foot = (y, z) => z > -.06 && y < -.112;
   const g0 = skin(bones.flatMap(b => b.shapes), {melt: .034, cell: .0125, colour: (x, y, z, n) => { if (foot(y, z)) return C.set(rose); fur(x, y, z, n); if (z > .17 && y < 0) C.lerp(cream, .85 * ease((-y + .008) / .02)); return z > .17 && eye(x, y, z) < .033 ? C.lerp(deep, .55) : C; },
     hair: (x, y, z) => z < -.07 ? .026 : z > .17 ? (z > .284 ? .002 : z > .252 ? .0075 : .0175) * Math.min(1, Math.max(0, (eye(x, y, z) - .0247) / .018)) : foot(y, z) ? 0 : y < -.07 ? .011 : .021, comb: (x, y, z) => z < -.07 ? [x * 9, y * 9, -1] : y < -.07 ? [0, -1, -.3] : [x * 3, y * 3 - .3, -1]});
-  { // each corner follows the bones whose shapes it lies on
-    const P = g0.attributes.position, n = P.count, I = new Uint16Array(n * 4), W = new Float32Array(n * 4), v = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
-    const off = s => { if (s.at) { a.set(...s.at); const k = c.copy(v).sub(a).divide(b.set(...s.r)).length(); return Math.max(0, (k - 1) * Math.min(...s.r)); } a.set(...s.from); b.set(...s.to).sub(a); const t = Math.max(0, Math.min(1, c.copy(v).sub(a).dot(b) / b.lengthSq())); return Math.max(0, c.copy(a).addScaledVector(b, t).distanceTo(v) - s.r[0] - (s.r[1] - s.r[0]) * t); };
-    for (let i = 0; i < n; i++) { v.fromBufferAttribute(P, i); const l = bones.map((q, k) => [k, 1 / (Math.min(...q.shapes.map(off)) ** 2 + 6e-5) ** 2]).sort((p, q) => q[1] - p[1]).slice(0, 4), sum = l.reduce((s, q) => s + q[1], 0); l.forEach(([k, w], j) => { I[i * 4 + j] = k; W[i * 4 + j] = w / sum; }); }
-    g0.setAttribute('skinIndex', new THREE.BufferAttribute(I, 4)); g0.setAttribute('skinWeight', new THREE.BufferAttribute(W, 4)); }
+  weigh(g0, bones);
   const g = new THREE.Group(), frame = bones.map(b => { const o = new THREE.Bone(); o.matrixAutoUpdate = false; g.add(o); return o; }), skeleton = new THREE.Skeleton(frame, bones.map(b => new THREE.Matrix4().makeTranslation(-b.at.x, -b.at.y, -b.at.z)));
   const body = new THREE.SkinnedMesh(g0, painted()); body.name = 'dormouse'; body.frustumCulled = false; body.receiveShadow = true; body.bind(skeleton, new THREE.Matrix4()); g.add(body); coat.over(body); body.children[0].frustumCulled = false;
   // face, ears and feet are firm and ride on the bones

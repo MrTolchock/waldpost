@@ -18,7 +18,8 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = ROOT / 'design/artwork/sources'
 # ids of the new loops, in the order they were made, with the pixels where the painted old ways let them off and take them up again
 # if that is not where the calibration puts it (the Igel stands beside the old way in the world, but east of it in the painting)
-TRAILS = {'hill': ([984, 700], None), 'owl-wood': ([1147, 500], [962, 556])}
+TRAILS = {'hill': ([984, 700], None), 'owl-wood': ([1147, 500], [962, 556]), 'spruce-wood': ([619, 226], [945, 155])}
+INSTEAD = {'spruce-wood'}                                      # here those pixels take the place of the way's own first and last point
 S = 6                                                          # drawn larger, then made smaller for soft edges
 OCHRE, BANK = (253, 205, 131), (168, 112, 44)
 
@@ -52,8 +53,10 @@ def clone(centre, radius, to, scale, soft=.8):
 clone((1284, 700), 42, (1193, 653), 1, soft=5)
 
 
-for (start, end), way in zip(TRAILS.values(), ways):
+for (name, (start, end)), way in zip(TRAILS.items(), ways):
     way = [(u * W, v * H) for u, v in way]
+    if name in INSTEAD:
+        way = way[1:-1]
     line = smooth(([start] if start else []) + way + ([end] if end else []))
     x0, y0 = int(min(p[0] for p in line)) - 24, int(min(p[1] for p in line)) - 24
     x1, y1 = int(max(p[0] for p in line)) + 24, int(max(p[1] for p in line)) + 24
