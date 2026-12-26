@@ -471,3 +471,13 @@ The fourth of the six corners. No Rätsel screen, picture or fingerprint changes
 - **Kept**: the towers stay as they are after the game is closed (`waldpost.stone-towers`, a key of its own beside the saved games; without it three, one and no stones lie there).
 - **Nothing passes through anything**: `tools/secrets/contact.cjs`; the deepest is his seat in the thick moss, 3.3 cm.
 - **Drawing cost** on a test computer: 345,000 to 389,000 triangles in all at the two places (272,000 to 361,000 without them), a third less than at the old orchard. Not measured on the iPad.
+
+## Behind the meadow — 26 December 2026
+
+The fifth of the six corners. No Rätsel screen, picture or fingerprint changes.
+
+- **A way** from the boulders' way along the wood's edge behind the meadow to the Blaumeise's way; the painted map shows the way only, its last stretch passing below the painted stone circle.
+- **The postman's house**, 2.7 m to the ridge, half in the trees: Fuchs looks at the pigeonholes, stamps an envelope twice and pushes the bell; the shutters open and the postman takes the letter. **A hollow tree** with a flap: six crayon drawings (fox, lodge, apple tree, night wood, snail, boat), every fourth time a hazelnut. **A field cricket**, native and glossy black, that Fuchs tickles out of its hole with a blade of grass.
+- **Sounds**: a recording of a real field cricket, whose wings lift and rub with each chirp of it, and a small bell from the dwarfs' recording.
+- **Nothing passes through anything**: `tools/secrets/contact.cjs`; the deepest are his feet on the uneven stones at the house, 3.5 cm.
+- **Drawing cost** on a test computer: 377,000 to 395,000 triangles in all beside the three (349,000 to 371,000 without them), well below the old orchard. Not measured on the iPad.

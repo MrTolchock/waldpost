@@ -19,8 +19,10 @@ HERE = ROOT / 'design/artwork/sources'
 # ids of the new loops, in the order they were made, with the pixels where the painted old ways let them off and take them up again
 # if that is not where the calibration puts it (the Igel stands beside the old way in the world, but east of it in the painting)
 TRAILS = {'hill': ([984, 700], None), 'owl-wood': ([1147, 500], [962, 556]), 'spruce-wood': ([619, 226], [945, 155]),
-          'boulders': ([460, 243], [250, 411])}
-INSTEAD = {'spruce-wood': (1, 1), 'boulders': (3, 1)}           # here those pixels take the place of so many of the way's own first and last points
+          'boulders': ([460, 243], [250, 411]),
+          'postman': ([250, 411], [410, 694])}
+INSTEAD = {'spruce-wood': (1, 1), 'boulders': (3, 1), 'postman': (1, 5)}           # here those pixels take the place of so many of the way's own first and last points
+ROUND = {'postman': [[260, 648], [300, 686], [352, 700]]}      # painted things in the way: the last stretch passes below the stone circle
 S = 6                                                          # drawn larger, then made smaller for soft edges
 OCHRE, BANK = (253, 205, 131), (168, 112, 44)
 
@@ -61,7 +63,7 @@ for (name, (start, end)), way in zip(TRAILS.items(), ways):
     way = [(u * W, v * H) for u, v in way]
     if name in INSTEAD:
         way = way[INSTEAD[name][0]:-INSTEAD[name][1]]
-    line = smooth(([start] if start else []) + way + ([end] if end else []))
+    line = smooth(([start] if start else []) + way + ROUND.get(name, []) + ([end] if end else []))
     x0, y0 = int(min(p[0] for p in line)) - 24, int(min(p[1] for p in line)) - 24
     x1, y1 = int(max(p[0] for p in line)) + 24, int(max(p[1] for p in line)) + 24
     big = Image.new('RGBA', ((x1 - x0) * S, (y1 - y0) * S), (0, 0, 0, 0)); d = ImageDraw.Draw(big)

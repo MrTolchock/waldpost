@@ -74,9 +74,12 @@ GLADES.push([101.2, 4.4, 4.6], [109, 22.6, 5], [84.2, 35.6, 4.6]);   // the wood
 GLADES.push([-12, -76.5, 4.8], [8.4, -86.6, 5], [28.6, -84.4, 5.2]);   // the dark spruce wood: the fallen spruce, the wallow of the wild boar, where the stag steps out
 GLADES.push([-86.8, -76.4, 6.4], [-101.2, -49.6, 4.6]);   // the boulders in the north-west: the giant boulder, the stone towers
 
+GLADES.push([-102.5, -9, 4.4], [-106.6, 10.6, 5.8], [-86.3, 32, 4.6]);   // behind the meadow: the letter tree, the postman's house, the field cricket
+
 /* Views without trees [x, z, radius]: the ground stays wood, but no tree stands between the camera (some 14 m south of
    Fuchs and 9 m up) and what he looks at. The first one: the waterfall and its pool. */
-export const VIEWS = [[62.5, -29.5, 7.5], [-11.5, -68, 3.5], [28.5, -75, 3.5], [-87, -66.5, 4], [-68.5, -61.5, 3.5], [-101, -41.5, 3.5], [-62, -53.5, 3], [-69.5, -57.5, 3], [-81.5, -64, 3.5], [-73.5, -63, 2.5]];
+export const VIEWS = [[62.5, -29.5, 7.5], [-11.5, -68, 3.5], [28.5, -75, 3.5], [-87, -66.5, 4], [-68.5, -61.5, 3.5], [-101, -41.5, 3.5], [-62, -53.5, 3], [-69.5, -57.5, 3], [-81.5, -64, 3.5], [-73.5, -63, 2.5],
+  [-101.5, .5, 3.4], [-105, 20, 3.6], [-101.4, 23.5, 4], [-97.5, 30.5, 3.4], [-92, 38.5, 3.2], [-79, 41.5, 3.2], [-72.5, 41, 3.4], [-86, 41, 5], [-82, 38.5, 2.6]];
 
 /* Trails: polylines through the points, drawn as wandering earth paths. */
 export const TRAILS = [
@@ -110,6 +113,7 @@ export const TRAILS = [
   {id: 'owl-wood', pts: [[84.5, -4.5], [92, -.4], [99, 5.4], [105, 13.6], [106.4, 23.4], [101, 31], [93, 35.4], [85, 36.4], [75, 31.6], [66, 26], [56, 20.6], [48.6, 16.8], [44, 10]], w: .75},   // through the wood behind Waldkauz: past the dry-stone wall, the fossil bank and the oak of the stag beetle
   {id: 'spruce-wood', pts: [[-29.5, -59], [-24, -66.5], [-14.5, -72], [-4, -77.4], [8, -82], [19, -81.4], [28, -78.2], [36, -76], [42.5, -77]], w: .7},   // through the dark spruce wood in the north, from Eichhörnchen to the mountain: past the fallen spruce, the wallow and the stag's glade
   {id: 'boulders', pts: [[-48.4, -49.4], [-56, -52], [-62, -59.4], [-68, -66], [-77, -71.4], [-86, -72.4], [-93, -67], [-97, -57.6], [-98, -47], [-97, -35.6], [-94, -27], [-92, -20]], w: .7},   // among the boulders in the north-west, from Dachs round to the deer meadow: past the giant boulder and the stone towers
+  {id: 'postman', pts: [[-92, -20], [-97, -14.5], [-100, -6], [-101.8, 3], [-102.4, 12], [-101, 20], [-96.5, 27.4], [-90, 32.6], [-82, 35], [-73, 35.2], [-63.2, 33]], w: .7},   // behind the deer meadow, round to the way to Blaumeise: past the letter tree, the postman's house and the field cricket
 ];
 /* Trails graded into steep ground so that Fuchs can climb it: along the first `ramp` points of the trail the ground
    rises evenly (by the way walked) between the heights given at its points (the hillside's own height at the first and
@@ -223,6 +227,8 @@ SOLIDS.push([-10.91, -74.49, 0.42], [-10.57, -75.04, 0.42], [-10.2, -75.64, 0.42
 SOLIDS.push([25.7, -84.9, .2]);   // the young spruce the stag has rubbed bare (secrets/stag.js)
 SOLIDS.push([-86.6, -79.3, 1.8], [-85.3, -79.2, 1.6], [-84.9, -78.5, 1.1], [-87.5, -79.7, 1.1], [-86.4, -77.8, 1.45], [-87.65, -77.3, 0.7], [-88.15, -76.7, 0.6], [-88.6, -76.15, 0.5], [-83.45, -78.05, 0.55], [-89.8, -79.7, 0.42], [-83.8, -77.05, 0.28], [-82.9, -79.6, 0.36]);   // the giant boulder (secrets/boulder.js)
 SOLIDS.push([-101, -51.2, .32], [-102.62, -51.1, .24], [-99.26, -51.1, .24], [-101.75, -52.65, .24], [-102.95, -53.05, .3], [-99.65, -52.9, .26], [-103.35, -52.25, .2], [-98.7, -52.3, .6]);   // the stone towers and the heap between them (secrets/towers.js)
+SOLIDS.push([-108.04, 8.64, 0.62], [-107.55, 9.14, 0.62], [-107.55, 8.15, 0.62], [-107.05, 8.65, 0.62], [-107.05, 7.66, 0.62], [-106.56, 8.16, 0.62], [-107.09, 9.67, 0.2], [-106.85, 9.39, 0.2], [-108.01, 10.67, 0.2], [-107.83, 10.31, 0.22], [-107.67, 9.95, 0.2]);   // the postman's house, its counter and the pigeonholes (secrets/post-house.js)
+SOLIDS.push([-103.7, -10.8, .66], [-86.6, 30.2, .42]);   // the letter tree, the hole of the field cricket
 /* What Biber felled for his dam: gnawed stumps [x, z, radius] and trunks lying beside some of them
    [x, z, radius, yaw, length] (colliders; built with the pond site). Each trunk lies against its own stump and
    points towards the pond. The pieces stand at least 4 m apart, south-west of his place and off the trails, so
