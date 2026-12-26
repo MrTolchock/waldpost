@@ -1,5 +1,6 @@
 """Brings the approved map painting up to date with the forest (from 25 December 2026): the new loops through its once
-empty corners and what there is to find on them, and the brook on the snowy hill as it has run since 12.2.
+empty corners, and the brook on the snowy hill as it has run since 12.2. Only ways, water and land: what there is to find
+on the loops is a secret and stays off the map (the owner, 26 December 2026).
 
 Small local retouches in the painting's own colours, pieces of itself or its own pencil line; every other pixel stays as
 it was. The ways come from TRAILS in
@@ -39,10 +40,9 @@ def smooth(pts, n=14):
     return out + [pts[-1]]
 
 
-def clone(centre, radius, to, scale, change=None, soft=.8):
+def clone(centre, radius, to, scale, soft=.8):
     """A round piece of the painting (a tree, a bush) once more in another place."""
     r = radius + 6; piece = before.crop((centre[0] - r, centre[1] - r, centre[0] + r, centre[1] + r)); size = int(2 * r * scale)
-    if change: piece = change(piece)
     piece = piece.resize((size, size), Image.LANCZOS); mask = Image.new('L', (size * 4, size * 4), 0); q = (r - radius) * scale * 4
     ImageDraw.Draw(mask).ellipse((q, q, size * 4 - q, size * 4 - q), fill=255); mask = mask.resize((size, size), Image.LANCZOS).filter(ImageFilter.GaussianBlur(soft))
     src.paste(piece, (int(to[0] - size / 2), int(to[1] - size / 2)), mask)
@@ -130,35 +130,4 @@ draw((1190, 105, 1240, 150), [([(1207, 129), (1220, 128)], 17, 19, EDGE), ([(120
 
 clone((1193, 653), 37, (1204, 632), .86)
 
-# the hill in the south-east: the old oak with its swing, the hurdles of the fitness trail, the dormouse's hazel
-clone((1004, 602), 29, (1146, 690), .94)
-BARK, WOOD, ROPE = (112, 62, 24), (190, 120, 58), (150, 108, 60)
-draw((1158, 680, 1208, 730), [([(1171, 691), (1184, 700)], 1.8, 1.8, ROPE), ([(1166, 699), (1179, 708)], 1.8, 1.8, ROPE), ([(1186, 698), (1179, 710)], 8.5, 8.5, BARK), ([(1186, 698), (1179, 710)], 6, 6, WOOD)])
-for k in range(3):
-    x, y = 1104 + k * 15, 941 - k * 5
-    draw((x - 15, y - 20, x + 15, y + 20), [([(x - 3, y - 10), (x + 3, y + 10)], 6.4, 6.4, BARK), ([(x - 3, y - 10), (x + 3, y + 10)], 4, 4, WOOD), ([(x - 3, y - 10)], 6, 6, BARK), ([(x + 3, y + 10)], 6, 6, BARK)])
-
-
-def nuts(piece):
-    """The bush with the red berries becomes a hazel with brown nuts."""
-    a = np.asarray(piece, np.float32).copy(); red = np.clip((a[..., 0] - a[..., 1] - 35) / 60, 0, 1)[..., None]; light = a.max(-1, keepdims=True) / 235
-    return Image.fromarray((a * (1 - red) + np.array([201, 150, 88]) * light * red).clip(0, 255).astype(np.uint8))
-
-
-clone((877, 624), 27, (1006, 888), .9, nuts)
-
-# the wood behind the owl: the old wall of loose stones, the bank with the ammonites, the stag beetle on its oak
-rows = [[(1250, 520, 8), (1259, 523, 7), (1268, 527, 9), (1278, 532, 8), (1287, 537, 7)], [(1254, 514, 7), (1263, 518, 8), (1273, 523, 7), (1282, 528, 7)]]
-for row in rows:
-    for x, y, w in row:
-        draw((x - 12, y - 12, x + 12, y + 12), [([(x - w / 4, y - w / 8), (x + w / 4, y + w / 8)], w + 2.6, w + 2, EDGE), ([(x - w / 4, y - w / 8), (x + w / 4, y + w / 8)], w, w - .6, STONE), ([(x - w / 4, y - w / 4)], w / 2.6, w / 2.6, (203, 197, 190))])
-turn = [(1307 + (1.2 + .92 * q) * np.cos(q), 613 + (1.2 + .92 * q) * np.sin(q)) for q in np.linspace(0, 4.5 * np.pi, 90)]
-draw((1280, 585, 1336, 641), [([(1300, 622), (1314, 605)], 35, 33, EDGE), ([(1300, 622), (1314, 605)], 32, 30, (214, 198, 164)), (turn, 1.4, 3, (138, 100, 62))])
-SHELL = (96, 48, 26)
-draw((1190, 615, 1222, 650), [([(1206 + a, 634 + b), (1206 + a * 2.1, 634 + b * 1.7)], 1.3, 1, SHELL) for a, b in [(-4, -3), (4, -3), (-5, 1), (5, 1), (-4, 4), (4, 4)]]
-     + [([(1206, 632), (1206, 638)], 9, 8, SHELL), ([(1206, 627)], 7, 7, SHELL), ([(1204.5, 625), (1201, 620), (1203.5, 616.5)], 2.2, 1.2, SHELL), ([(1207.5, 625), (1211, 620), (1208.5, 616.5)], 2.2, 1.2, SHELL), ([(1206, 631), (1206, 641)], .8, .8, (214, 160, 96))])
-
-# the ant hill of the green woodpecker on the hilltop
-draw((1246, 768, 1300, 814), [([(1272, 779), (1272, 795)], 11, 30, (106, 72, 38)), ([(1272, 780), (1272, 794)], 8, 26, (166, 118, 68))]
-     + [([(1272 + a, 791 + b * .75), (1276 + a, 788.5 + b * .75 + c * .7)], 1.3, 1.1, (112, 72, 38)) for a, b, c in [(-10, 6, 2), (-4, 1, 5), (4, 8, 0), (-8, -3, -1), (1, -8, 3), (7, 0, 6), (-3, 12, 1), (-11, 12, 3)]])
 src.save(HERE / 'world-map.png')

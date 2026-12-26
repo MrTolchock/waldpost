@@ -445,6 +445,7 @@ The second of the six corners, shown to the owner on a page first. No Rätsel sc
 
 - **A green woodpecker** at the ant hill on the hilltop: one skin over a skeleton, tongue, hop and waving flight; it clings to the beech. Its laugh is a recording.
 - **A loop** from the owl's way through the wood: **a bank with six fossils** that Fuchs brushes free with his tail, **a dry-stone wall** to balance on with a wall lizard, **a stag beetle** on the oak, 1.6 times life size on a patch of bare wood so that it can be seen.
-- **The painted map** shows the loop, the wall, an ammonite, the oak with the beetle and the ant hill (`tools/map/retouch.py`, a drawn retouch, no generated picture).
+- **The painted map** shows the ways only. The owner, 26 December: what there is to find is a hidden secret and stays off the map; the swing, hurdles and hazel drawn with 12.2.3 are gone again.
+- **The stag beetle's hum** is as quiet as the bee and swells only as it passes Fuchs; the first one sounded like a helicopter to the owner.
 - **Nothing passes through anything**: `tools/secrets/contact.cjs`; paws on the wall up to 2 cm, his tail's fur on the slab about 4 cm.
 - **Drawing cost** beside them on a test computer: 5 to 15 %, in total like the old orchard. Not measured on the iPad.
