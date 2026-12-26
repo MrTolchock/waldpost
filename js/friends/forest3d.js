@@ -355,7 +355,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   /* Fuchs at the things to discover: when he stops close to one he faces it and reacts once (until he has walked
      away again): he sniffs a berry bush, warms his paws at the picnic fire, leans over the well and hears a
      pebble fall in, pokes his head into the hollow log, goes to shake or climb an apple tree (world/apple-tree.js). Walking on ends it at once. */
-  const REACT = {lake: ['lean', 3.4, 3.4, 'drip'], berries: ['sniff', 2.4, 2.3, 'sniff'], picnic: ['warm', 3.8, 2.8, 'crackle'], well: ['lean', 3.6, 2.2, 'wellsplash'], log: ['poke', 3.2, 1.8, 'knock'], apple: ['lookup', 2.4, 2.6, null]};
+  const REACT = {lake: ['lean', 3.4, 3.4, 'drip'], berries: ['sniff', 2.4, 2.3, 'sniff'], picnic: ['warm', 3.8, 2.8, 'crackle'], well: ['lean', 3.6, 2.2, 'wellsplash'], log: ['peep', 3.2, 1.8, 'knock'], apple: ['lookup', 2.4, 2.6, null]};
   const spots = WORLD.layout.WONDERS.flatMap(w => { const k = REACT[w.kind]; if (!k) return []; const base = {kind: w.kind, trick: k[0], dur: k[1], reach: k[2], cue: k[3], done: false, id: w.id};
     if (w.kind === 'picnic') return [{...base, x: w.fire[0], z: w.fire[1]}];
     if (w.kind === 'log') return [1.8, -1.8].map(t => ({...base, x: w.x + Math.cos(w.yaw) * t, z: w.z - Math.sin(w.yaw) * t}));

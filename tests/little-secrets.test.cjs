@@ -42,3 +42,9 @@ test('there is one kind of puddle: many, all to hop into, made one by one and on
  go(80,{rain:1,wet:1});assert.ok(made.length>10&&made.length<P.places.length,'only those near him');assert.ok(made.reduce((n,m)=>n+m.geometry.index.count/3,0)<14000);assert.ok(P.places.some(p=>!p.off));
  go(400);assert.ok(P.places.every(p=>p.off)&&made.every(m=>!m.visible),'dry again');
 });
+test('no two of Fuchs’ tricks share a name, for the later one would silently take the place of the first',()=>{
+ const fs=require('node:fs'),names=[];
+ for(const [file,from,to] of [['js/friends/characters3d.js','const TRICKS=','Object.assign(TRICKS'],['js/friends/fox-gear.js','FOX_TRICKS =','\n};'],['js/friends/world/secrets/tricks.js','SECRET_TRICKS =','\n};']]){
+  const s=fs.readFileSync(path.join(__dirname,'..',file),'utf8'),a=s.indexOf(from),own=[...s.slice(a,s.indexOf(to,a+from.length)).matchAll(/^\s*(\w+)\(p\b[^)]*\)\s*\{/gm)].map(m=>m[1]);assert.ok(a>=0&&own.length>10,file+' was read');names.push(...own);}
+ assert.deepEqual(names.filter((n,i)=>names.indexOf(n)!==i),[]);
+});
