@@ -60,10 +60,12 @@ export const TAKES = {
   flutter: [0.07, [[106.723, 0.486], [107.359, 0.474]]],   // a small bird flies off
   // the green woodpecker's laugh; its beak opens with every note (NOTES in world/secrets/woodpecker.js)
   // the dark spruce wood: the red stag's call (his mouth opens with it: CALL in world/secrets/stag.js), wild boar and piglets
-  roar: [0.2, [[119.105, 8.3]]],
-  grunt: [0.14, [[127.655, .33], [128.235, .37], [128.855, .33], [129.435, .3]]],
-  snuffle: [0.1, [[129.985, .72], [130.955, .44]]],
-  piglet: [0.13, [[131.645, .189], [132.083, .195], [132.528, .2]]],
+  // the third entry: always at its own pace, because a mouth moves to it (secrets/stag.js, secrets/wallow.js)
+  roar: [0.31, [[119.105, 6]], true],
+  bellow: [0.23, [[125.355, 7.9]], true],
+  rootle: [0.2, [[133.505, 4.1]], true],
+  grunt: [0.12, [[137.855, .3], [138.405, .38], [139.035, .3], [139.585, .35], [140.185, .36]]],
+  piglet: [0.07, [[140.795, .47], [141.515, .75], [142.515, .4]]],
   hum: [0.05, [[114.063, 4.5]]],   // the stag beetle's flight, as long as it lasts: nearest after 2 s, as quiet as the bee
   yaffle: [0.13, [[108.316, 2.48], [111.056, 2.44]]],
 };
@@ -75,8 +77,8 @@ export function createRecordings(ctx, read) {
       its first seconds (one stroke of several), faded out. */
   function play(name, out, t, {level = 1, low = .96, high = 1.04, lasts = Infinity} = {}) {
     const entry = TAKES[name]; if (!buffer || !entry) return 0;
-    const [volume, takes] = entry; let k = Math.floor(Math.random() * takes.length); if (takes.length > 1 && k === last[name]) k = (k + 1) % takes.length; last[name] = k;
-    const [start, whole] = takes[k], length = Math.min(whole, lasts), source = ctx.createBufferSource(), gain = ctx.createGain(), rate = low + (high - low) * Math.random();
+    const [volume, takes, steady] = entry; let k = Math.floor(Math.random() * takes.length); if (takes.length > 1 && k === last[name]) k = (k + 1) % takes.length; last[name] = k;
+    const [start, whole] = takes[k], length = Math.min(whole, lasts), source = ctx.createBufferSource(), gain = ctx.createGain(), rate = steady ? 1 : low + (high - low) * Math.random();
     source.buffer = buffer; source.playbackRate.value = rate; gain.gain.value = volume * level; if (length < whole) { gain.gain.setValueAtTime(volume * level, t + length / rate * .7); gain.gain.linearRampToValueAtTime(0, t + length / rate); } source.connect(gain); gain.connect(out);
     playing.set(gain, name); source.onended = () => { playing.delete(gain); source.disconnect(); gain.disconnect(); };
     source.start(t, start, length + .06); return t + length / rate;     // the pause between two takes is longer than this

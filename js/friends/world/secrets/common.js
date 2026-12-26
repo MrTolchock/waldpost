@@ -5,6 +5,8 @@ import {fbm} from '../noise.js';
 
 export const TAU = Math.PI * 2, ease = k => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); }, part = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
 export const trick = (name, u) => ({action: 'trick', trick: name, u});
+/** How loud a recording is at second t, 0…1: one digit for each tenth of a second. A mouth, a chest or a snout moves by it. */
+export const loud = (digits, t) => { const k = t * 10 - .5, i = Math.floor(k), v = n => +(digits[n] || 0) / 9; return t < 0 ? 0 : v(i) + (v(i + 1) - v(i)) * (k - i); };
 let paint = null;
 /** One soft material for all of them, coloured per corner; the forest's sun, sky and haze fall on it. */
 export const painted = () => paint ||= Object.assign(reach(new THREE.MeshLambertMaterial({vertexColors: true, side: THREE.DoubleSide})), {name: 'secret'});
