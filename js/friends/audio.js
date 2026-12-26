@@ -258,6 +258,11 @@ const madeUp = {
   bubble(ctx, out, noise, t, level) { const f = r(480, 1500), dur = r(.035, .09); tone(ctx, out, {t, dur, f, f1: f * r(1.4, 2.1), gain: r(.008, .026) * level, attack: .006}); },
   // the green woodpecker's laugh: ten clear notes, a little lower towards the end
   yaffle(ctx, out, noise, t, level = 1) { for (let k = 0; k < 10; k++) syllable(ctx, out, {t: t + .05 + k * .204, dur: .15, path: [[0, 1500 - k * 22], [.35, 2050 - k * 30], [1, 1450 - k * 22]], gain: .03 * level * (1 - k / 16)}); },
+  // the red stag's call: a long groan that sinks, and a shorter one after it
+  roar(ctx, out, noise, t, level = 1) { for (const [at, dur, f0] of [[.7, 3.1, 118], [4.4, 2.1, 104]]) for (const [k, gain] of [[1, .05], [2, .035], [3.02, .02]]) syllable(ctx, out, {t: t + at, dur, path: [[0, f0 * k * 1.25], [.3, f0 * k], [1, f0 * k * .8]], gain: gain * level}); },
+  grunt(ctx, out, noise, t, level = 1) { for (let k = 0; k < 4; k++) syllable(ctx, out, {t: t + .04 + k * .035, dur: .05, path: [[0, 190], [1, 120]], gain: .05 * level}); },
+  snuffle(ctx, out, noise, t, level = 1) { for (const k of [0, .24]) hiss(ctx, out, noise, {t: t + k, dur: .2, gain: .05 * level, f: 900, f1: 600, q: .8, attack: .05}); },
+  piglet(ctx, out, noise, t, level = 1) { for (let k = 0; k < 3; k++) syllable(ctx, out, {t: t + .02 + k * .04, dur: .05, path: [[0, 420], [1, 300]], gain: .03 * level}); },
   // the stag beetle in the air: a deep hum that swells and fades
   hum(ctx, out, noise, t, level = 1) { const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain(); o.type = 'sawtooth'; f.type = 'lowpass'; f.frequency.value = 700; for (let k = 0; k <= 9; k++) o.frequency.linearRampToValueAtTime(92 + (k % 2 ? 7 : 0) + r(0, 5), t + k * .5); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.014 * level, t + 1.9); g.gain.linearRampToValueAtTime(.004 * level, t + 3.4); g.gain.linearRampToValueAtTime(0, t + 4.5); o.connect(f); f.connect(g); g.connect(out); o.start(t); o.stop(t + 4.55); o.onended = done(o, f, g); },
   // at the well: the crank runs back and the bucket hits the water, one turn of the crank, lapping, water poured out

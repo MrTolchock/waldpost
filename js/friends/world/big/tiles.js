@@ -172,7 +172,7 @@ export function* buildBigTile(world, look, i, j, ring) {
   for (let k = 0, n = Math.round(area * (.3 + .35 * mix.spruce)); k < n; k++) {
     const [x, z] = spot(), s0 = T.site(x, z); if (!dry(s0, .5) || T.snow(x, z) > .05) continue; const h = s0.h, nearWater = s0.sd - s0.sw / 2 < 1.6;
     T.biome(x, z, bm); if (R() < bm.meadow * .95 + bm.rock * .6) continue;
-    if (!(treeGap(x, z) < 3.2 || nearWater || fbm(x * .2, z * .2) > .64) || world.blocked(x, z, .1) || T.onCrossing(x, z)) continue;
+    if (!(treeGap(x, z) < 3.2 || nearWater || fbm(x * .2, z * .2) > .64) || world.trodden(x, z) || world.blocked(x, z, .1) || T.onCrossing(x, z)) continue;
     const l = .62 + R() * .12 - bm.spruce * .06, c = tone.setHSL(.25 + bm.spruce * .03, .35, l), sc = .7 + R() * .6;
     foliage.add(t.fern, {x, y: h, z, ry: R() * TAU, sx: sc, sy: sc, sz: sc, cell: ATLAS.fern, up: true, c});
   }
@@ -193,7 +193,7 @@ export function* buildBigTile(world, look, i, j, ring) {
   }
   for (let k = 0, n = Math.round(area * .014); k < n; k++) { // brambles at the wood's edge
     const [x, z] = spot(); T.biome(x, z, bm); if (bm.swamp > .3 || bm.rock > .5 || bm.glade > .5 || bm.meadow > .8 || bm.snow > .05) continue;
-    const s0 = T.site(x, z); if (!dry(s0, 1.4) || s0.sd - s0.sw / 2 < 1.5 || treeGap(x, z) < 1 || world.blocked(x, z, .4) || T.onCrossing(x, z)) continue; const sc = .8 + R() * .5, v = .85 + R() * .2;
+    const s0 = T.site(x, z); if (!dry(s0, 1.4) || s0.sd - s0.sw / 2 < 1.5 || treeGap(x, z) < 1 || world.trodden(x, z) || world.blocked(x, z, .4) || T.onCrossing(x, z)) continue; const sc = .8 + R() * .5, v = .85 + R() * .2;
     foliage.add(bt.bush, {x, y: s0.h - .05, z, ry: R() * TAU, sx: sc, sy: sc, sz: sc, cell: ATLAS.bush, up: true, c: tone.setRGB(v, v, v)});
   }
   yield 'brook';
@@ -384,7 +384,7 @@ export function* buildBigTile(world, look, i, j, ring) {
       for (let k = 0; k < FAR_PLANTS; k++) {
         if (k % 30 === 29) yield 'far plants';
         const x = x0 + R() * TILE, z = z0 + R() * TILE, pick = R(), sc = .75 + R() * .6, turn = R() * TAU, s0 = T.site(x, z); T.biome(x, z, bm);
-        if (R() < bm.meadow * .55 + bm.rock * .8 + bm.swamp * .4 || bm.snow > .05 || s0.pd < s0.pw / 2 + .5 || s0.sd - s0.sw / 2 < .8 || s0.still - s0.h > -.05 || T.cave(x, z).k > .05 || world.blocked(x, z, .2)) continue;
+        if (R() < bm.meadow * .55 + bm.rock * .8 + bm.swamp * .4 || bm.snow > .05 || s0.pd < s0.pw / 2 + .5 || s0.sd - s0.sw / 2 < .8 || s0.still - s0.h > -.05 || T.cave(x, z).k > .05 || world.trodden(x, z) || world.blocked(x, z, .2)) continue;
         const y = s0.h - .06, v = .8 + R() * .25, bush = pick < .11 && bm.glade < .5 && bm.meadow < .5, fern = !bush && pick < .11 + .36 * (1 - bm.meadow);
         if (bush) far.add(bt.card, {x, y, z, ry: turn, sx: 1.8 * sc, sy: 1.3 * sc, sz: 1.8 * sc, cell: ATLAS.bush, up: true, c: tone.setRGB(v, v, v)});
         else if (fern) far.add(bt.card, {x, y, z, ry: turn, sx: 1.7 * sc, sy: .95 * sc, sz: 1.7 * sc, cell: ATLAS.fern, up: true, c: tone.setRGB(v * .85, v * .95, v * .8)});

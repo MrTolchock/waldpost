@@ -35,6 +35,14 @@ export function skin(shapes, {melt = .02, cell = .01, colour, hair = null, comb 
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setIndex(idx); if (hair) { g.setAttribute('hair', new THREE.BufferAttribute(long, 1)); g.setAttribute('comb', new THREE.BufferAttribute(lie, 3)); } return g;
 }
 
+/** Ties a skin to a skeleton: each corner follows the bones whose shapes it lies on, up to four. bones: [{shapes}]; soft: over what depth (m²) two of them share it. */
+export function weigh(g, bones, soft = 6e-5) {
+  const P = g.attributes.position, n = P.count, I = new Uint16Array(n * 4), W = new Float32Array(n * 4), v = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+  const off = s => { if (s.at) { a.set(...s.at); const k = c.copy(v).sub(a).divide(b.set(...s.r)).length(); return Math.max(0, (k - 1) * Math.min(...s.r)); } a.set(...s.from); b.set(...s.to).sub(a); const t = Math.max(0, Math.min(1, c.copy(v).sub(a).dot(b) / b.lengthSq())); return Math.max(0, c.copy(a).addScaledVector(b, t).distanceTo(v) - s.r[0] - (s.r[1] - s.r[0]) * t); };
+  for (let i = 0; i < n; i++) { v.fromBufferAttribute(P, i); const l = bones.map((q, k) => [k, 1 / (Math.min(...q.shapes.map(off)) ** 2 + soft) ** 2]).sort((p, q) => q[1] - p[1]).slice(0, 4), sum = l.reduce((s, q) => s + q[1], 0); l.forEach(([k, w], j) => { I[i * 4 + j] = k; W[i * 4 + j] = w / sum; }); }
+  g.setAttribute('skinIndex', new THREE.BufferAttribute(I, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(W, 4)); return g;
+}
+
 const LAYERS = 11;
 /** The coat of one animal. fine: hairs per metre; sheen: colour of the light along the outline. `over(mesh)` lays it over a part. */
 export function pelt({fine = 260, sheen = '#ffffff', shine = .35, deep = .6}) {

@@ -46,6 +46,8 @@ export function createBigWorld() {
     }
     cells.set(key, t); return t;
   }
+  /** The ground is trodden by the red deer: neither fern nor bramble grows there. */
+  const beaten = L.DEER_PATHS.flatMap(p => p.slice(1).map((b, i) => [p[i], b])), trodden = (x, z) => x > 22 && x < 38 && z < -84 && beaten.some(([[ax, az], [bx, bz]]) => { const dx = bx - ax, dz = bz - az, k = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz))); return Math.hypot(ax + dx * k - x, az + dz * k - z) < 1.5; });
   /** The trees standing in a tile. */
   function treesIn(i, j) {
     const x0 = i * TILE, z0 = j * TILE, out = authored.filter(t => t.x >= x0 && t.x < x0 + TILE && t.z >= z0 && t.z < z0 + TILE);
@@ -91,7 +93,7 @@ export function createBigWorld() {
     mode: '10x', big: true, terrain: T, layout: L, sunDir, fog, extent: E,
     // landmark sites take the place of regions for the streamer
     regions: L.SITES.map(s => ({...s, bounds: {x0: s.x - s.r, x1: s.x + s.r, z0: s.z - s.r, z1: s.z + s.r}})),
-    regionAt, ground: T.ground, groundY: T.groundY, walkable, blocked, treesIn, places, friends, neighbours, extras, pins,
+    regionAt, ground: T.ground, groundY: T.groundY, walkable, blocked, trodden, treesIn, places, friends, neighbours, extras, pins,
     home: {home: {...L.DEN}, id: 'home'}, nav,
     /** A route between two points as [[x, z], …], or null. */
     plan: (ax, az, bx, bz) => nav.plan(ax, az, bx, bz),
