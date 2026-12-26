@@ -3,7 +3,7 @@ const load=file=>import(pathToFileURL(path.join(__dirname,'..',file)).href);
 async function forest(){const W=(await load('js/friends/world/big/index.js')).createBigWorld(),S=await load('js/friends/world/secrets/index.js');return {W,S,c:{scene:{add(){}},world:W,groundY:W.groundY||W.ground,gear:{},cue(){},spray:{},drop(){},puff(){}}};}
 test('every little secret lies where Fuchs can get to it, away from friends and landmarks',async()=>{
  const {W,S,c}=await forest(),all=S.createSecrets(c,S.SECRETS),keep=[...Object.values({...W.friends,...W.neighbours}).map(f=>f.at),...Object.values(W.places).map(p=>[p.x,p.z])];
- assert.equal(new Set(S.SECRETS).size,31);for(const k of S.SECRETS)assert.ok(all.things.some(t=>t.kind===k),k+' has a place');
+ assert.equal(new Set(S.SECRETS).size,35);for(const k of S.SECRETS)assert.ok(all.things.some(t=>t.kind===k),k+' has a place');
  for(const a of all.things)for(const b of all.things)if(a!==b&&a.kind!==b.kind)assert.ok(Math.hypot(a.x-b.x,a.z-b.z)>1.5,a.kind+' and '+b.kind+' lie apart');
  for(const t of all.things){
   const at=t.stand||t,[,,reach,size]=all.tapped[t.kind];assert.ok(reach>.3&&size>=.4,t.kind+' is big enough for a finger');
@@ -41,4 +41,10 @@ test('there is one kind of puddle: many, all to hop into, made one by one and on
  go(20);assert.equal(made.length,0,'none in dry weather');assert.ok(P.places.every(p=>p.off));
  go(80,{rain:1,wet:1});assert.ok(made.length>10&&made.length<P.places.length,'only those near him');assert.ok(made.reduce((n,m)=>n+m.geometry.index.count/3,0)<14000);assert.ok(P.places.some(p=>!p.off));
  go(400);assert.ok(P.places.every(p=>p.off)&&made.every(m=>!m.visible),'dry again');
+});
+test('no two of Fuchs’ tricks share a name, for the later one would silently take the place of the first',()=>{
+ const fs=require('node:fs'),names=[];
+ for(const [file,from,to] of [['js/friends/characters3d.js','const TRICKS=','Object.assign(TRICKS'],['js/friends/fox-gear.js','FOX_TRICKS =','\n};'],['js/friends/world/secrets/tricks.js','SECRET_TRICKS =','\n};']]){
+  const s=fs.readFileSync(path.join(__dirname,'..',file),'utf8'),a=s.indexOf(from),own=[...s.slice(a,s.indexOf(to,a+from.length)).matchAll(/^\s*(\w+)\(p\b[^)]*\)\s*\{/gm)].map(m=>m[1]);assert.ok(a>=0&&own.length>10,file+' was read');names.push(...own);}
+ assert.deepEqual(names.filter((n,i)=>names.indexOf(n)!==i),[]);
 });

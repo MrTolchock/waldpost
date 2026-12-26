@@ -5,7 +5,7 @@
 import {THREE} from '../scene/materials.js';
 import {characters, TRICK_OF, plushDusk, plushSun} from './characters3d.js';
 import {createWorld} from './world/index.js';
-import {createLook, foxView, bendAt, bendReach, windAt, dappleAt, BENDS, canvasTex, shadowReach} from './world/textures.js';
+import {createLook, foxView, closeBy, CLOSE, bendAt, bendReach, windAt, dappleAt, BENDS, canvasTex, shadowReach} from './world/textures.js';
 import {createStreamer, NEAR} from './world/streamer.js';
 import {createFades} from './world/fade.js';
 import {TAU, rng, lerp} from './world/noise.js';
@@ -355,7 +355,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   /* Fuchs at the things to discover: when he stops close to one he faces it and reacts once (until he has walked
      away again): he sniffs a berry bush, warms his paws at the picnic fire, leans over the well and hears a
      pebble fall in, pokes his head into the hollow log, goes to shake or climb an apple tree (world/apple-tree.js). Walking on ends it at once. */
-  const REACT = {lake: ['lean', 3.4, 3.4, 'drip'], berries: ['sniff', 2.4, 2.3, 'sniff'], picnic: ['warm', 3.8, 2.8, 'crackle'], well: ['lean', 3.6, 2.2, 'wellsplash'], log: ['poke', 3.2, 1.8, 'knock'], apple: ['lookup', 2.4, 2.6, null]};
+  const REACT = {lake: ['lean', 3.4, 3.4, 'drip'], berries: ['sniff', 2.4, 2.3, 'sniff'], picnic: ['warm', 3.8, 2.8, 'crackle'], well: ['lean', 3.6, 2.2, 'wellsplash'], log: ['peep', 3.2, 1.8, 'knock'], apple: ['lookup', 2.4, 2.6, null]};
   const spots = WORLD.layout.WONDERS.flatMap(w => { const k = REACT[w.kind]; if (!k) return []; const base = {kind: w.kind, trick: k[0], dur: k[1], reach: k[2], cue: k[3], done: false, id: w.id};
     if (w.kind === 'picnic') return [{...base, x: w.fire[0], z: w.fire[1]}];
     if (w.kind === 'log') return [1.8, -1.8].map(t => ({...base, x: w.x + Math.cos(w.yaw) * t, z: w.z - Math.sin(w.yaw) * t}));
@@ -446,7 +446,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     if (!reaction) return null;
     const r = reaction, sp = r.sp; r.t += dt; if (r.t >= sp.dur) { endReaction(); return null; }
     const tree = sp.trick === 'apple' ? orchard.update(r.t, reduced) : sp.trick === 'through' ? through.update(dt, reduced) : sp.trick === 'secret' ? secrets.update(r.t, dt, reduced) : null; if (['apple', 'through', 'secret'].includes(sp.trick) && !tree) { endReaction(); return null; } if (tree?.pos) { pos.x = tree.pos.x; pos.z = tree.pos.z; } r.at = sp.seat || tree?.at || null; r.flat = !!tree?.flat;
-    r.tight = tree?.tight || 0; if (tree?.look) { const k = 1 - Math.exp(-dt * 3); sp.x += (tree.look.x - sp.x) * k; sp.z += (tree.look.z - sp.z) * k; r.up = lerp(r.up || 0, tree.look.up || 0, k); }   // the camera goes along with what he looks at
+    r.tight = tree?.tight || 0; r.close = tree?.close || 0; if (tree?.look) { const k = 1 - Math.exp(-dt * 3); sp.x += (tree.look.x - sp.x) * k; sp.z += (tree.look.z - sp.z) * k; r.up = lerp(r.up || 0, tree.look.up || 0, k); }   // the camera goes along with what he looks at
     const u = sp.dur === Infinity ? Math.min(1, r.t / 3.8) : r.t / sp.dur, yaw = tree ? tree.yaw : sp.seat ? sp.yaw : Math.atan2(sp.x - pos.x, sp.z - pos.z), d = Math.atan2(Math.sin(yaw - fox.rotation.y), Math.cos(yaw - fox.rotation.y)); fox.rotation.y += d * Math.min(1, dt * 6);
     if (sp.find) { if (!r.held && !r.stored && u > .3) { r.held = sp.find.kind; finds.take(sp.find); gear.hold(r.held); cue('twig', .8); } if (r.held && u > .86) { gear.store(r.held); gear.hold(null); r.held = null; r.stored = true; } }
     if (sp.f) { sp.x = sp.f.x; sp.z = sp.f.z; if (!r.held && !r.given && u > .2) { r.held = gear.take(); gear.hold(r.held); } if (r.held && u > .56) { r.given = true; present(sp.f, r.held); gear.hold(null); r.held = null; } }
@@ -608,7 +608,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     // stepping into the cave: water splashes somewhere further in
     if ((sound.cave || 0) > .5 && !inCave) { inCave = true; sound.cues.push({type: 'cavesplash'}); } else if ((sound.cave || 0) < .1) inCave = false;
     // the camera comes closer while he does something with his paws, and backs away softly when he walks on
-    const close = reaction && TAPPED[reaction.sp.kind] ? 1 : dressing || visits.diving ? .75 : hello ? .85 : duet ? .8 : visits.busy && (visits.inside || visits.kind === 'sett') ? .6 : 0; closeK += (close - closeK) * (1 - Math.exp(-dt * (close > closeK ? 1.9 : 1.3))); tightK += ((reaction?.tight || 0) - tightK) * (1 - Math.exp(-dt * 1.5));
+    const close = reaction && TAPPED[reaction.sp.kind] ? 1 : dressing || visits.diving ? .75 : hello ? .85 : duet ? .8 : visits.busy && (visits.inside || visits.kind === 'sett') ? .6 : 0; closeK += (close - closeK) * (1 - Math.exp(-dt * (close > closeK ? 1.9 : 1.3))); tightK += ((reaction?.tight || 0) - tightK) * (1 - Math.exp(-dt * 1.5)); closeBy.value += ((reaction?.close || CLOSE) - closeBy.value) * (1 - Math.exp(-dt * 2.5));
     // while two are talking it comes down to them, near enough to read their faces, and stays for the pause in between
     { const o = nearestFriend, on = !visits.busy && !window.FK.reduced && vel.length() < .15 && !destination && o && o.d < 5 && (hello || duet || o.f.show || o.f.gift); if (on) { talkTo = o.f; talkLeft = 1.6; } else talkLeft = vel.length() > .15 || destination || visits.busy ? 0 : talkLeft - dt;
       const want = talkLeft > 0 && !shot ? 1 : 0; talkK += (want - talkK) * (1 - Math.exp(-dt * (want ? 1.7 : 1.9))); if (talkK < .002) talkK = 0; }

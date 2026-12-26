@@ -58,6 +58,9 @@ export const TAKES = {
   shake: [0.11, [[103.195, 1.2]]],
   glide: [0.11, [[104.545, 1.7]]],
   flutter: [0.07, [[106.723, 0.486], [107.359, 0.474]]],   // a small bird flies off
+  // the green woodpecker's laugh; its beak opens with every note (NOTES in world/secrets/woodpecker.js)
+  hum: [0.05, [[114.063, 4.5]]],   // the stag beetle's flight, as long as it lasts: nearest after 2 s, as quiet as the bee
+  yaffle: [0.13, [[108.316, 2.48], [111.056, 2.44]]],
 };
 
 export function createRecordings(ctx, read) {

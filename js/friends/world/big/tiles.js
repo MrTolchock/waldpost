@@ -230,7 +230,7 @@ export function* buildBigTile(world, look, i, j, ring) {
     if (k % 3) continue; const x = p.x + (Rs() - .5) * .4, z = p.z + (Rs() - .5) * .4, s0 = T.site(x, z); if (s0.sd < 2.5 || s0.still === s0.still || T.onCrossing(x, z)) continue;
     rocks.add(t.stone, {x, y: s0.h + .01, z, ry: Rs() * TAU, sx: .2 + Rs() * .12, sy: .06, sz: .16 + Rs() * .1});
   }
-  for (const tree of trees) { if (tree.kind === 'snag') continue; const Rs = rng(tileSeed(SEED + 4, Math.round(tree.x * 7), Math.round(tree.z * 7))); // mushrooms at the foot of trees
+  for (const tree of trees) { if (tree.kind === 'snag' || tree.bare) continue; const Rs = rng(tileSeed(SEED + 4, Math.round(tree.x * 7), Math.round(tree.z * 7))); // mushrooms at the foot of trees
     for (let k = 0, n = Math.floor(Rs() * (tree.kind === 'spruce' ? 5 : 4)); k < n; k++) { const a = Rs() * TAU, d = tree.r * 1.4 + .3 + Rs() * .9, x = tree.x + Math.cos(a) * d, z = tree.z + Math.sin(a) * d, sc = .9 + Rs() * 1.2, red = Rs() < .5; if (T.wet(x, z)) continue; const y = T.ground(x, z);
       rocks.add(t.stem, {x, y, z, ry: Rs() * TAU, sx: sc, sy: sc, sz: sc}); rocks.add(t.cap, {x, y, z, ry: Rs() * TAU, sx: sc, sy: sc, sz: sc, c: red ? tone.set('#c8352a') : tone.set('#8a5a2e')}); } }
   yield 'ground detail';

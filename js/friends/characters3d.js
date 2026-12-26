@@ -371,7 +371,7 @@ const TRICKS={
   // the well to listen, poking his head into the hollow log, looking up into an apple tree.
   sniff(p,u,t){const e=bell(u,.15,.8),wag=ease((u-.7)/.1);if(p.body)p.body.rotation.x+=e*.3;if(p.head)p.head.rotation.x+=e*(.38+Math.sin(t*23)*.07)+Math.sin(t*2.5)*.05*e;if(p.tail)p.tail.rotation.y+=Math.sin(t*13)*.45*wag*(1-ease((u-.95)/.05));},
   lean(p,u,t){const e=bell(u,.15,.85),listen=bell((u-.35)/.5,.2,.8);if(p.body)p.body.rotation.x+=e*.62;if(p.head){p.head.rotation.x+=e*.32;p.head.rotation.z+=listen*.28;}p.arms.forEach(a=>{a.rotation.x=-.95*e;});(p.ears||[]).forEach((r,i)=>{r.rotation.z+=listen*(i?-.18:.18)*Math.sin(t*2);});},
-  poke(p,u,t){const e=bell(u,.18,.72),shake=bell((u-.74)/.24,.2,.8);if(p.body)p.body.rotation.x+=e*.78;if(p.head){p.head.rotation.x+=e*.25;p.head.rotation.y+=Math.sin(t*26)*.32*shake;}p.arms.forEach(a=>{a.rotation.x=-.6*e;});},
+  peep(p,u,t){const e=bell(u,.18,.72),shake=bell((u-.74)/.24,.2,.8);if(p.body)p.body.rotation.x+=e*.78;if(p.head){p.head.rotation.x+=e*.25;p.head.rotation.y+=Math.sin(t*26)*.32*shake;}p.arms.forEach(a=>{a.rotation.x=-.6*e;});},
   lookup(p,u){const e=bell(u,.2,.8);if(p.head)p.head.rotation.x-=e*.55;if(p.body)p.body.rotation.x-=e*.08;},
   // Fuchs shaking himself dry after rain or wading: a quick shiver from head to tail
   shake(p,u,t){const e=bell(u,.1,.78),w=Math.sin(t*38);if(p.body)p.body.rotation.z+=w*.3*e;if(p.head){p.head.rotation.z+=Math.sin(t*38+1.2)*.42*e;p.head.rotation.y+=Math.sin(t*19)*.2*e;}if(p.tail)p.tail.rotation.y+=Math.sin(t*38+2.4)*.7*e;(p.ears||[]).forEach((r,i)=>{r.rotation.z+=Math.sin(t*40+i*2)*.35*e;});for(const y of p.eyes)y.scale.y*=1-.75*e;},

@@ -68,7 +68,8 @@ export const HILLS = [[-10, -90, 30, 5], [-62, -82, 34, 6.5], [30, -94, 24, 4], 
 /* Clearings without trees: [x, z, radius]. Those of the small things to discover are centred a little to the south
    of them, the side the camera looks from, so tree crowns do not hang in front of them. */
 export const GLADES = [[1, -3, 15], [52, 44, 11], [-30, -61, 6.5], [86, -6, 7], [-57, 53, 7], [-32, 10, 6], [61, -50, 10], [33, -15, 15], [13, 22, 4], [-51, -54.5, 6], [-49.5, -47, 8], [-10.5, -30.5, 5.5], [52, 14, 5], [-17, 12, 4.5], [-70, 23.5, 6.5], [27, 19.5, 5.5], [-12.5, -32, 4], [2.5, 32.5, 4.5], [41, 24, 4.5], [-6.5, 43.5, 6.5], [-83, 16.5, 4],
-  [72, 50, 6], [83, 79.5, 5], [76.5, 84.5, 5], [69.5, 88, 4.5], [58, 89.6, 4.2]];   // the hill in the south-east: swing, the three stops of the fitness trail, the dormouse's hazel
+  [72, 50, 6], [83, 79.5, 5], [76.5, 84.5, 5], [69.5, 88, 4.5], [58, 89.6, 4.2], [92.2, 62.6, 4.4]];   // the hill in the south-east: swing, the three stops of the fitness trail, the dormouse's hazel, the woodpecker's ant mound
+GLADES.push([101.2, 4.4, 4.6], [109, 22.6, 5], [84.2, 35.6, 4.6]);   // the wood behind Waldkauz: dry-stone wall, fossil bank, the stag beetle's oak
 
 /* Views without trees [x, z, radius]: the ground stays wood, but no tree stands between the camera (some 14 m south of
    Fuchs and 9 m up) and what he looks at. The first one: the waterfall and its pool. */
@@ -103,6 +104,7 @@ export const TRAILS = [
   {id: 'ibex-cave', pts: [[86.6, -46.2], [72.6, -47.4, 4.4], [70.9, -49.2, 5.2], [72.8, -50.8, 6], [80.6, -52.4, 10.4], [80.2, -55, 11.3], [77.2, -55.1], [75.6, -54.6], [74.4, -53.8]], w: .7, ramp: 7},
   {id: 'swamp-birch', pts: [[-42.8, 63.6], [-46.5, 60], [-51, 56.6], [-55.5, 52.2]], w: .75},   // from the far end of the Steg to Blaumeise
   {id: 'hill', pts: [[51, 42.5], [60, 45], [72, 49.6], [82, 56], [89.5, 62.5], [90, 72], [84, 82], [72, 88], [58, 90], [46, 82], [38, 74], [30, 68]], w: .75},   // over the hill in the south-east: past the swing, along the fitness trail and home by the hazels
+  {id: 'owl-wood', pts: [[84.5, -4.5], [92, -.4], [99, 5.4], [105, 13.6], [106.4, 23.4], [101, 31], [93, 35.4], [85, 36.4], [75, 31.6], [66, 26], [56, 20.6], [48.6, 16.8], [44, 10]], w: .75},   // through the wood behind Waldkauz: past the dry-stone wall, the fossil bank and the oak of the stag beetle
 ];
 /* Trails graded into steep ground so that Fuchs can climb it: along the first `ramp` points of the trail the ground
    rises evenly (by the way walked) between the heights given at its points (the hillside's own height at the first and
@@ -181,7 +183,9 @@ export const TREES = [
   [-33.6, -62.8, 1.3, {kind: 'oak'}],
   [11.4, 22.6, .7, {kind: 'willow', branch: [1.5, 1.52, .45]}],
   [-54.6, -60.4, 1.45, {kind: 'oak'}],   // the old oak above the badger's sett
+  [98.8, 55, 1],   // the beech that the green woodpecker flies to (secrets/woodpecker.js)
   [72, 45.2, 1.45, {kind: 'oak'}],   // the old oak with the swing (secrets/swing.js)
+  [84, 33, 1.5, {kind: 'oak', bare: true}],   // the old oak of the stag beetle (secrets/stag-beetle.js)
   [78.5, -36.5, 1, {}], [78, -20, 1, {}],   // two of the beeches that used to hide the waterfall (VIEWS), moved aside
 ];
 /* Big rocks [x, z, size, height] (colliders). */
@@ -199,6 +203,11 @@ SOLIDS.push(...CAVE.crystals.map(([u, v, r]) => [CAVE.x + u, CAVE.z - v, r * .8]
   for (let u = pu - ru; u <= pu + ru; u += .8) for (let v = pv - rv; v <= pv + rv; v += .8) { if (((u - pu) / ru) ** 2 + ((v - pv) / rv) ** 2 < .92) SOLIDS.push([CAVE.x + u, CAVE.z - v, .6]); }
   const {from: [su, sv], to: [tu, tv]} = CAVE.steps; for (let k = 0; k < 3; k++) SOLIDS.push([CAVE.x + su + (tu - su) * k / 3, CAVE.z - sv - (tv - sv) * k / 3, 1.2]);
 }
+
+SOLIDS.push([92.7, 61.2, .5], [94.1, 61.35, .75]);   // on the hilltop: the mound of the yellow ants, and beside it the place of the green woodpecker
+
+SOLIDS.push([107.4, 20.9, .9], [108.4, 20.9, .9], [109.4, 20.9, .9], [110.4, 20.95, .85], [111.4, 21.2, .5], [109.2, 22.6, .42]);   // the fossil bank and its loose slab
+SOLIDS.push(...[98.75, 99.45, 100.15, 100.85, 101.55, 102.25, 102.95, 103.5].map(x => [x, 2.9, .4]), [101.0, 3.82, .3], [101.4, 3.82, .3]);   // the dry-stone wall and the lizard's stone
 
 /* What Biber felled for his dam: gnawed stumps [x, z, radius] and trunks lying beside some of them
    [x, z, radius, yaw, length] (colliders; built with the pond site). Each trunk lies against its own stump and
