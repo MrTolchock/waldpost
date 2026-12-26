@@ -439,9 +439,9 @@ The first of six corners of the forest that had no way and nothing to find. No R
 - **Declined by the owner**: a lookout tower («too big and intrusive to landscape»). Nothing that dominates the landscape is to be added.
 - **Drawing cost** beside them on a test computer: 1 to 3 %, beside the dormouse 17 %. Not measured on the iPad.
 
-## The green woodpecker and the wood behind the owl — 25 December 2026, for 12.3
+## The green woodpecker and the wood behind the owl — 26 December 2026, Entwicklung 12.2.4
 
-The second of the six corners, shown to the owner on a page first. No Rätsel screen, picture or fingerprint changes.
+The second of the six corners, approved by the owner on a page first. No Rätsel screen, picture or fingerprint changes.
 
 - **A green woodpecker** at the ant hill on the hilltop: one skin over a skeleton, tongue, hop and waving flight; it clings to the beech. Its laugh is a recording.
 - **A loop** from the owl's way through the wood: **a bank with six fossils** that Fuchs brushes free with his tail, **a dry-stone wall** to balance on with a wall lizard, **a stag beetle** on the oak, 1.6 times life size on a patch of bare wood so that it can be seen.
