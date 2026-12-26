@@ -450,7 +450,7 @@ The second of the six corners, approved by the owner on a page first. No Rätsel
 - **Nothing passes through anything**: `tools/secrets/contact.cjs`; paws on the wall up to 2 cm, his tail's fur on the slab about 4 cm.
 - **Drawing cost** beside them on a test computer: 5 to 15 %, in total like the old orchard. Not measured on the iPad.
 
-## The dark spruce wood — 26 December 2026, shown on a page first
+## The dark spruce wood — 26 December 2026
 
 The third of the six corners. No Rätsel screen, picture or fingerprint changes.
 
