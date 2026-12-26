@@ -20,9 +20,9 @@ HERE = ROOT / 'design/artwork/sources'
 # if that is not where the calibration puts it (the Igel stands beside the old way in the world, but east of it in the painting)
 TRAILS = {'hill': ([984, 700], None), 'owl-wood': ([1147, 500], [962, 556]), 'spruce-wood': ([619, 226], [945, 155]),
           'boulders': ([460, 243], [250, 411]),
-          'postman': ([250, 411], [410, 694])}
-INSTEAD = {'spruce-wood': (1, 1), 'boulders': (3, 1), 'postman': (1, 5)}           # here those pixels take the place of so many of the way's own first and last points
-ROUND = {'postman': [[260, 648], [300, 686], [352, 700]]}      # painted things in the way: the last stretch passes below the stone circle
+          'meadow-round': ([250, 411], [410, 694])}
+INSTEAD = {'spruce-wood': (1, 1), 'boulders': (3, 1), 'meadow-round': (1, 5)}           # here those pixels take the place of so many of the way's own first and last points
+ROUND = {'meadow-round': [[260, 648], [300, 686], [352, 700]]}      # painted things in the way: the last stretch passes below the stone circle
 S = 6                                                          # drawn larger, then made smaller for soft edges
 OCHRE, BANK = (253, 205, 131), (168, 112, 44)
 

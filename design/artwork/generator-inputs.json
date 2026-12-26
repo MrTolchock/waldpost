@@ -21618,6 +21618,9 @@
     "assets/interface/navigation-back.webp",
     "assets/interface/navigation-close.webp",
     "assets/interface/navigation-symbols.webp",
+    "assets/meadow/bark-relief.webp",
+    "assets/meadow/bark.webp",
+    "assets/meadow/burrow.webp",
     "assets/waldatelier/alphabet.webp",
     "assets/waldatelier/animals.webp",
     "assets/waldatelier/creatures.webp",
@@ -21699,6 +21702,16 @@
         "assets/factory/surfaces.webp"
       ],
       "method": "Tiling surfaces of the 3D dwarf works, computed by textures.py; no image generator."
+    },
+    {
+      "id": "meadow-surfaces",
+      "source": "tools/meadow",
+      "files": [
+        "assets/meadow/bark.webp",
+        "assets/meadow/bark-relief.webp",
+        "assets/meadow/burrow.webp"
+      ],
+      "method": "Bark of the letter tree and turf of the field cricket's burrow, computed by textures.py; no image generator."
     },
     {
       "id": "task-geometry-and-writing",

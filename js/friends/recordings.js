@@ -68,7 +68,6 @@ export const TAKES = {
   piglet: [0.07, [[140.795, .47], [141.515, .75], [142.515, .4]]],
   hum: [0.05, [[114.063, 4.5]]],   // the stag beetle's flight, as long as it lasts: nearest after 2 s, as quiet as the bee
   chirp: [0.07, [[143.503, 2.54]], true],   // the field cricket behind the meadow; its wings beat with it (CHIRPS in world/secrets/cricket.js)
-  postbell: [0.16, [[146.293, 2.25]]],   // the bell at the postman's house
   yaffle: [0.13, [[108.316, 2.48], [111.056, 2.44]]],
 };
 

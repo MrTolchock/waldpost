@@ -260,7 +260,7 @@ const madeUp = {
   yaffle(ctx, out, noise, t, level = 1) { for (let k = 0; k < 10; k++) syllable(ctx, out, {t: t + .05 + k * .204, dur: .15, path: [[0, 1500 - k * 22], [.35, 2050 - k * 30], [1, 1450 - k * 22]], gain: .03 * level * (1 - k / 16)}); },
   // the red stag's call: a long groan that sinks, and a shorter one after it
   // stag and boar: only as recordings, and nothing at all until those are there
-  roar() {}, bellow() {}, rootle() {}, grunt() {}, piglet() {}, chirp() {}, postbell() {},
+  roar() {}, bellow() {}, rootle() {}, grunt() {}, piglet() {}, chirp() {},
   // the stag beetle in the air: a deep hum that swells and fades
   hum(ctx, out, noise, t, level = 1) { const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain(); o.type = 'sawtooth'; f.type = 'lowpass'; f.frequency.value = 700; for (let k = 0; k <= 9; k++) o.frequency.linearRampToValueAtTime(92 + (k % 2 ? 7 : 0) + r(0, 5), t + k * .5); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.014 * level, t + 1.9); g.gain.linearRampToValueAtTime(.004 * level, t + 3.4); g.gain.linearRampToValueAtTime(0, t + 4.5); o.connect(f); f.connect(g); g.connect(out); o.start(t); o.stop(t + 4.55); o.onended = done(o, f, g); },
   // at the well: the crank runs back and the bucket hits the water, one turn of the crank, lapping, water poured out
