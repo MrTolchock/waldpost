@@ -72,7 +72,7 @@ export const GLADES = [[1, -3, 15], [52, 44, 11], [-30, -61, 6.5], [86, -6, 7], 
 GLADES.push([101.2, 4.4, 4.6], [109, 22.6, 5], [84.2, 35.6, 4.6]);   // the wood behind Waldkauz: dry-stone wall, fossil bank, the stag beetle's oak
 
 GLADES.push([-12, -76.5, 4.8], [8.4, -86.6, 5], [28.6, -84.4, 5.2]);   // the dark spruce wood: the fallen spruce, the wallow of the wild boar, where the stag steps out
-GLADES.push([-86.8, -76.4, 6.4], [-68.5, -69.2, 5], [-101.2, -49.6, 4.6]);   // the boulders in the north-west: the giant boulder, the charcoal pile, the stone towers
+GLADES.push([-86.8, -76.4, 6.4], [-101.2, -49.6, 4.6]);   // the boulders in the north-west: the giant boulder, the stone towers
 
 /* Views without trees [x, z, radius]: the ground stays wood, but no tree stands between the camera (some 14 m south of
    Fuchs and 9 m up) and what he looks at. The first one: the waterfall and its pool. */
@@ -109,7 +109,7 @@ export const TRAILS = [
   {id: 'hill', pts: [[51, 42.5], [60, 45], [72, 49.6], [82, 56], [89.5, 62.5], [90, 72], [84, 82], [72, 88], [58, 90], [46, 82], [38, 74], [30, 68]], w: .75},   // over the hill in the south-east: past the swing, along the fitness trail and home by the hazels
   {id: 'owl-wood', pts: [[84.5, -4.5], [92, -.4], [99, 5.4], [105, 13.6], [106.4, 23.4], [101, 31], [93, 35.4], [85, 36.4], [75, 31.6], [66, 26], [56, 20.6], [48.6, 16.8], [44, 10]], w: .75},   // through the wood behind Waldkauz: past the dry-stone wall, the fossil bank and the oak of the stag beetle
   {id: 'spruce-wood', pts: [[-29.5, -59], [-24, -66.5], [-14.5, -72], [-4, -77.4], [8, -82], [19, -81.4], [28, -78.2], [36, -76], [42.5, -77]], w: .7},   // through the dark spruce wood in the north, from Eichhörnchen to the mountain: past the fallen spruce, the wallow and the stag's glade
-  {id: 'boulders', pts: [[-48.4, -49.4], [-56, -52], [-62, -59.4], [-68, -66], [-77, -71.4], [-86, -72.4], [-93, -67], [-97, -57.6], [-98, -47], [-97, -35.6], [-94, -27], [-92, -20]], w: .7},   // among the boulders in the north-west, from Dachs round to the deer meadow: past the charcoal pile, the giant boulder and the stone towers
+  {id: 'boulders', pts: [[-48.4, -49.4], [-56, -52], [-62, -59.4], [-68, -66], [-77, -71.4], [-86, -72.4], [-93, -67], [-97, -57.6], [-98, -47], [-97, -35.6], [-94, -27], [-92, -20]], w: .7},   // among the boulders in the north-west, from Dachs round to the deer meadow: past the giant boulder and the stone towers
 ];
 /* Trails graded into steep ground so that Fuchs can climb it: along the first `ramp` points of the trail the ground
    rises evenly (by the way walked) between the heights given at its points (the hillside's own height at the first and
@@ -222,7 +222,6 @@ SOLIDS.push([7.3, -88, 1.35], [8.2, -88, 1.35], [9.1, -88, 1.35], [10.3, -87.6, 
 SOLIDS.push([-10.91, -74.49, 0.42], [-10.57, -75.04, 0.42], [-10.2, -75.64, 0.42], [-9.83, -76.23, 0.42], [-9.48, -76.78, 0.42], [-10.81, -76.02, 0.36], [-11.28, -76.31, 0.36], [-11.7, -76.57, 0.36], [-12.12, -76.84, 0.36], [-12.59, -77.13, 0.36], [-13.06, -77.42, 0.36], [-13.52, -77.71, 0.36], [-13.99, -78.01, 0.36], [-14.46, -78.3, 0.36], [-14.92, -78.59, 0.36], [-15.39, -78.88, 0.36], [-15.85, -79.17, 0.36], [-16.28, -79.44, 0.36]);   // the roots and the trunk of the fallen spruce (secrets/windfall.js)
 SOLIDS.push([25.7, -84.9, .2]);   // the young spruce the stag has rubbed bare (secrets/stag.js)
 SOLIDS.push([-86.6, -79.3, 1.8], [-85.3, -79.2, 1.6], [-84.9, -78.5, 1.1], [-87.5, -79.7, 1.1], [-86.4, -77.8, 1.45], [-87.65, -77.3, 0.7], [-88.15, -76.7, 0.6], [-88.6, -76.15, 0.5], [-83.45, -78.05, 0.55], [-89.8, -79.7, 0.42], [-83.8, -77.05, 0.28], [-82.9, -79.6, 0.36]);   // the giant boulder (secrets/boulder.js)
-SOLIDS.push([-68.5, -71.5, 1.85], [-71.85, -71.25, .45], [-71.45, -71.25, .45], [-71.0, -71.25, .45], [-70.25, -69.25, .5], [-71.2, -69.35, .25]);   // the charcoal pile, its wood, the heap and the basket (secrets/charcoal.js)
 SOLIDS.push([-101, -51.2, .32], [-102.62, -51.1, .24], [-99.26, -51.1, .24], [-101.75, -52.65, .24], [-102.95, -53.05, .3], [-99.65, -52.9, .26], [-103.35, -52.25, .2], [-98.7, -52.3, .6]);   // the stone towers and the heap between them (secrets/towers.js)
 /* What Biber felled for his dam: gnawed stumps [x, z, radius] and trunks lying beside some of them
    [x, z, radius, yaw, length] (colliders; built with the pond site). Each trunk lies against its own stump and
