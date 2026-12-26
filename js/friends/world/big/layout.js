@@ -71,9 +71,11 @@ export const GLADES = [[1, -3, 15], [52, 44, 11], [-30, -61, 6.5], [86, -6, 7], 
   [72, 50, 6], [83, 79.5, 5], [76.5, 84.5, 5], [69.5, 88, 4.5], [58, 89.6, 4.2], [92.2, 62.6, 4.4]];   // the hill in the south-east: swing, the three stops of the fitness trail, the dormouse's hazel, the woodpecker's ant mound
 GLADES.push([101.2, 4.4, 4.6], [109, 22.6, 5], [84.2, 35.6, 4.6]);   // the wood behind Waldkauz: dry-stone wall, fossil bank, the stag beetle's oak
 
+GLADES.push([-12, -76.5, 4.8], [8.4, -86.6, 5], [28.6, -84.4, 5.2]);   // the dark spruce wood: the fallen spruce, the wallow of the wild boar, where the stag steps out
+
 /* Views without trees [x, z, radius]: the ground stays wood, but no tree stands between the camera (some 14 m south of
    Fuchs and 9 m up) and what he looks at. The first one: the waterfall and its pool. */
-export const VIEWS = [[62.5, -29.5, 7.5]];
+export const VIEWS = [[62.5, -29.5, 7.5], [-11.5, -68, 3.5], [28.5, -75, 3.5]];
 
 /* Trails: polylines through the points, drawn as wandering earth paths. */
 export const TRAILS = [
@@ -105,6 +107,7 @@ export const TRAILS = [
   {id: 'swamp-birch', pts: [[-42.8, 63.6], [-46.5, 60], [-51, 56.6], [-55.5, 52.2]], w: .75},   // from the far end of the Steg to Blaumeise
   {id: 'hill', pts: [[51, 42.5], [60, 45], [72, 49.6], [82, 56], [89.5, 62.5], [90, 72], [84, 82], [72, 88], [58, 90], [46, 82], [38, 74], [30, 68]], w: .75},   // over the hill in the south-east: past the swing, along the fitness trail and home by the hazels
   {id: 'owl-wood', pts: [[84.5, -4.5], [92, -.4], [99, 5.4], [105, 13.6], [106.4, 23.4], [101, 31], [93, 35.4], [85, 36.4], [75, 31.6], [66, 26], [56, 20.6], [48.6, 16.8], [44, 10]], w: .75},   // through the wood behind Waldkauz: past the dry-stone wall, the fossil bank and the oak of the stag beetle
+  {id: 'spruce-wood', pts: [[-29.5, -59], [-24, -66.5], [-14.5, -72], [-4, -77.4], [8, -82], [19, -81.4], [28, -78.2], [36, -76], [42.5, -77]], w: .7},   // through the dark spruce wood in the north, from Eichhörnchen to the mountain: past the fallen spruce, the wallow and the stag's glade
 ];
 /* Trails graded into steep ground so that Fuchs can climb it: along the first `ramp` points of the trail the ground
    rises evenly (by the way walked) between the heights given at its points (the hillside's own height at the first and
@@ -176,6 +179,8 @@ export const NEIGHBOURS = {
 /* Characters without a letter box, should there be any (they show a trick and point the way when Fuchs stops beside them; none at present). */
 export const EXTRAS = {};
 /* Authored trees [x, z, size, options]: the friends' trees and a few giants. */
+/* Where the red deer go [x, z]: along these lines grow no ferns and no brambles (secrets/stag.js: his way in, his way out). */
+export const DEER_PATHS = [[[31.4, -98.2], [33.9, -96.2], [34.3, -93.2], [33.4, -90.2], [31.9, -88.65], [30.6, -88.2], [29.3, -87.75]], [[29.3, -87.75], [28, -87.3], [26.8, -87.6], [25.6, -89.6], [25.3, -92.8], [26.6, -96.4], [29.6, -98.6]]];
 export const TREES = [
   [-59.3, 54.2, .62, {kind: 'birch', branch: [1.7, 2.42, .45]}],
   [88.2, -7.4, 3.4, {kind: 'hollow', branch: [-1.8, 2.0, .6]}],   // the owl's old tree: 1.15 m thick, with a hollow
@@ -186,6 +191,7 @@ export const TREES = [
   [98.8, 55, 1],   // the beech that the green woodpecker flies to (secrets/woodpecker.js)
   [72, 45.2, 1.45, {kind: 'oak'}],   // the old oak with the swing (secrets/swing.js)
   [84, 33, 1.5, {kind: 'oak', bare: true}],   // the old oak of the stag beetle (secrets/stag-beetle.js)
+  [28.9, -94.9, 1.12, {kind: 'spruce'}], [36.9, -96.2, 1.1, {kind: 'spruce'}], [22.6, -96.8, 1.05, {kind: 'spruce'}], [33.2, -100.2, 1, {kind: 'spruce'}],   // the thicket the stag steps out of (secrets/stag.js)
   [78.5, -36.5, 1, {}], [78, -20, 1, {}],   // two of the beeches that used to hide the waterfall (VIEWS), moved aside
 ];
 /* Big rocks [x, z, size, height] (colliders). */
@@ -209,6 +215,10 @@ SOLIDS.push([92.7, 61.2, .5], [94.1, 61.35, .75]);   // on the hilltop: the moun
 SOLIDS.push([107.4, 20.9, .9], [108.4, 20.9, .9], [109.4, 20.9, .9], [110.4, 20.95, .85], [111.4, 21.2, .5], [109.2, 22.6, .42]);   // the fossil bank and its loose slab
 SOLIDS.push(...[98.75, 99.45, 100.15, 100.85, 101.55, 102.25, 102.95, 103.5].map(x => [x, 2.9, .4]), [101.0, 3.82, .3], [101.4, 3.82, .3]);   // the dry-stone wall and the lizard's stone
 
+SOLIDS.push([7.3, -88, 1.35], [8.2, -88, 1.35], [9.1, -88, 1.35], [10.3, -87.6, .7], [6.5, -89.5, 1], [9.9, -89.35, 1], ...[6.45, 6.95, 7.45, 7.95, 8.4].map(x => [x, -85.3, .22]));   // the wallow of the wild boar and the trunk in front of it
+
+SOLIDS.push([-10.81, -74.66, 0.42], [-10.52, -75.13, 0.42], [-10.2, -75.64, 0.42], [-9.88, -76.15, 0.42], [-9.59, -76.61, 0.42], [-10.81, -76.02, 0.36], [-11.28, -76.31, 0.36], [-11.7, -76.57, 0.36], [-12.12, -76.84, 0.36], [-12.59, -77.13, 0.36], [-13.06, -77.42, 0.36], [-13.52, -77.71, 0.36], [-13.99, -78.01, 0.36], [-14.46, -78.3, 0.36], [-14.92, -78.59, 0.36], [-15.39, -78.88, 0.36], [-15.85, -79.17, 0.36], [-16.28, -79.44, 0.36]);   // the roots and the trunk of the fallen spruce (secrets/windfall.js)
+SOLIDS.push([25.7, -84.9, .2]);   // the young spruce the stag has rubbed bare (secrets/stag.js)
 /* What Biber felled for his dam: gnawed stumps [x, z, radius] and trunks lying beside some of them
    [x, z, radius, yaw, length] (colliders; built with the pond site). Each trunk lies against its own stump and
    points towards the pond. The pieces stand at least 4 m apart, south-west of his place and off the trails, so

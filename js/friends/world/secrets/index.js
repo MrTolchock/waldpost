@@ -31,11 +31,14 @@ import {hillWoodpecker} from './woodpecker.js';
 import {fossilBank} from './fossil.js';
 import {stoneWall} from './stone-wall.js';
 import {stagBeetle} from './stag-beetle.js';
+import {boarWallow} from './wallow.js';
+import {fallenSpruce} from './windfall.js';
+import {stagAtDusk} from './stag.js';
 import {fitLoose} from '../loose.js';
 
 const ALL = {clock: dandelions, leaves: leafPile, boat: barkBoats, stone: flatStone, puddle: puddles, snowball, pebbles: skipping, web: spiderWeb,
   ants: antHill, hare: hareTracks, balsam: touchMeNot, salamander: fireSalamander, butterfly: peacocks, catchfly: nightCatchfly, mole: moleHill,
-  snake: grassSnake, cattail: bulrushes, circle: stoneCircle, bucket: drawWell, swing: oakSwing, fitness: fitnessTrail, dormouse: dormouseBush, woodpecker: hillWoodpecker, fossil: fossilBank, wall: stoneWall, stag: stagBeetle};
+  snake: grassSnake, cattail: bulrushes, circle: stoneCircle, bucket: drawWell, swing: oakSwing, fitness: fitnessTrail, dormouse: dormouseBush, woodpecker: hillWoodpecker, fossil: fossilBank, wall: stoneWall, stag: stagBeetle, boar: boarWallow, windfall: fallenSpruce, deer: stagAtDusk};
 /* A second place for some of them, on the long paths where one met nothing for a while: [which, x, z]. Each is a secret of its
    own, built only when Fuchs comes near it. */
 const SECOND = {ants2: ['ants', 45, -69.5], catchfly2: ['catchfly', 55.5, -85], salamander2: ['salamander', 24.5, 68.5], leaves2: ['leaves', 41, 58.5],
@@ -45,7 +48,7 @@ export const SECRETS = Object.keys(ALL);
 /** Those that are in the game: Andreas picked them on 24 December 2026, in two rounds; the last three and the
     second places came the same evening, when he asked for something in the swamp and on the quiet paths; the well (`bucket`) followed on 25 December. A new one waits here for his choice. */
 export const PICKED = ['clock', 'leaves', 'boat', 'stone', 'puddle', 'snowball', 'pebbles', 'web', 'ants', 'hare', 'balsam', 'salamander', 'butterfly', 'catchfly', 'mole',
-  'snake', 'cattail', 'circle', 'bucket', 'swing', 'fitness', 'dormouse', 'woodpecker', 'fossil', 'wall', 'stag', ...Object.keys(SECOND)];
+  'snake', 'cattail', 'circle', 'bucket', 'swing', 'fitness', 'dormouse', 'woodpecker', 'fossil', 'wall', 'stag', 'boar', 'windfall', 'deer', ...Object.keys(SECOND)];
 const FAR = 46;
 
 /** `kinds`: which of them exist. c: {scene, world, groundY, gear, cue, spray, drop, puff}. */
