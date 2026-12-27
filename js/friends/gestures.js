@@ -113,6 +113,7 @@ export function createGestures(parts, face, id) {
   const none = () => ({rotation: new THREE.Euler(), position: new THREE.Vector3()}), ghost = none(), p = parts, arms = p.arms || [], queue = [], held = new Map(), at = new THREE.Vector3(), q = new THREE.Quaternion();
   // where a paw is, seen from its shoulder: the far end of what hangs on the arm
   const paws = arms.map(a => face?.paw(a) || new THREE.Vector3(0, -.2, .03)), spots = face?.spots || {}, body = p.body;
+  p.paws = paws;
   let expression = null;
   const g = {root: p.root, body, tail: p.tail || null, ears: p.ears || [], legs: p.legs || [], wings: p.wings || [], head: p.head || ghost,
     squash(k) { body.scale.y *= 1 + k; body.scale.x *= 1 - k * .55; body.scale.z *= 1 - k * .55; },
