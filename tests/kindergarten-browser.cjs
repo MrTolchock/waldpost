@@ -2,10 +2,11 @@
    SHOTS=<folder> also saves the screens. */
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'/opt/codex/cua_node/lib/node_modules/playwright');
 const assert=require('node:assert/strict');
+const {releaseAll}=require('./parents-support.cjs');
 const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.env.SHOTS;
 (async()=>{const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});try{
  const context=await browser.newContext({viewport:{width:1080,height:810},deviceScaleFactor:shots?2:1,hasTouch:true,reducedMotion:'reduce',serviceWorkers:'block'}),page=await context.newPage(),errors=[];page.setDefaultTimeout(60000);
- page.on('pageerror',e=>errors.push(e.message));await context.route(u=>!u.toString().startsWith(base),r=>r.abort());
+ page.on('pageerror',e=>errors.push(e.message));await context.route(u=>!u.toString().startsWith(base),r=>r.abort());await releaseAll(context);
  const shot=async name=>{if(shots){await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(500);await page.screenshot({path:shots+'/'+name+'.jpg',type:'jpeg',quality:82});}};
  const url=base+'/?software=1&channel=main&players=1',ready=()=>page.waitForFunction(()=>!!window.FK?.friendsView&&FK.current()==='friends');
  const cards=async()=>{await page.goto(url);await page.waitForFunction(()=>window.FK?.current?.()==='players');};

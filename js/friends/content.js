@@ -26,7 +26,7 @@
   function mountainPatterns() {
     const tokens = ['forest-stone', 'forest-fir', 'forest-flower'], names = {'forest-stone': 'Stein', 'forest-fir': 'Tanne', 'forest-flower': 'Blume'}, kinds = ['AAB', 'ABB', 'ABC', 'ABAC', 'AABC'];
     const units = [[0, 0, 1], [0, 1, 1], [0, 1, 2], [0, 1, 0, 2], [0, 0, 1, 2]], orders = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]], out = [];
-    units.forEach((u, i) => orders.forEach((o, j) => { const unit = u.map(x => tokens[o[x]]), sequence = Array.from({length: unit.length * 2 + 1}, (_, k) => unit[k % unit.length]), gap = j % 2 ? unit.length + (i + j) % unit.length : sequence.length - 1;
+    units.forEach((u, i) => orders.forEach((o, j) => { const unit = u.map(x => tokens[o[x]]), sequence = Array.from({length: unit.length * 2 + 1}, (_, k) => unit[k % unit.length]), gap = i === 0 && j === 5 ? 4 : j % 2 ? unit.length + (i + j) % unit.length : sequence.length - 1; // AAB-6 at its former place 5 also read as «A A B A A | A A» (12.4)
       out.push({key: kinds[i] + '-' + (j + 1), label: sequence.map((t, k) => k === gap ? '?' : names[t]).join(', '), sequence, gap, answer: sequence[gap], choices: [...tokens]}); }));
     return out;
   }

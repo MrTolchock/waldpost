@@ -2,10 +2,14 @@
    function and no GitHub traffic at all. */
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'/opt/codex/cua_node/lib/node_modules/playwright');
 const assert=require('node:assert/strict');
+const {releaseAll}=require('./parents-support.cjs'),{versions}=require('../tools/dev-version.cjs');
 const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
 (async()=>{const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});try{
  const context=await browser.newContext({viewport:{width:1080,height:810},hasTouch:true,reducedMotion:'reduce',serviceWorkers:'block'}),page=await context.newPage(),errors=[],github=[];page.setDefaultTimeout(60000);
  page.on('pageerror',e=>errors.push(e.message));await context.route(/github(usercontent)?\.com/,route=>{github.push(route.request().url());return route.abort();});
+ // A release (development build 0) is tested with its real list. Between releases a change to the shared layout may leave
+ // no Rätsel at its released revision (tests/release-channel.test.cjs names them), so the list then holds the present ones.
+ if(versions().dev[2]!==0)await releaseAll(context);
  await page.goto(base+'/?software=1&channel=main');await page.waitForFunction(()=>!!window.FK?.friendsView&&FK.current()==='friends');
  const state=await page.evaluate(()=>{const C=FK.puzzleCatalogue,games=FK.friendsLibrary.catalogue();return {channel:FK.CHANNEL,repository:!!FK.reviewRepository,released:FK.RELEASED.puzzles,games:games.map(g=>({id:g.id,revision:C.puzzleRevision(g.id),ready:FK.puzzleReview.ready(g.id)}))};});
  assert.equal(state.channel,'main');assert.equal(state.repository,false,'no review synchronisation in the children\'s version');

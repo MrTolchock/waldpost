@@ -29,4 +29,10 @@ async function play(page,child,plan){
     localStorage.setItem(FK.player.key('friends',child,true)+'.log',PlayLog.encode(events,definitions,{}));
   },[child,plan]);
 }
-module.exports={answer,gate,press,play};
+/* Between two releases the children's release list names the previous revisions, so a Rätsel changed since is locked in the
+   children's version. Suites that test something else play with every Rätsel released at its present revision. */
+async function releaseAll(context){
+  const {FK}=require('../tools/puzzle-catalogue.cjs').setup(),puzzles=Object.fromEntries(FK.friendsLibrary.catalogue().map(g=>[g.id,FK.puzzleCatalogue.puzzleRevision(g.id)]));
+  await context.route('**/js/friends/released.js*',r=>r.fulfill({contentType:'application/javascript',body:'window.FK=window.FK||{};FK.RELEASED='+JSON.stringify({source:'test.json',puzzles})+';'}));
+}
+module.exports={releaseAll,answer,gate,press,play};

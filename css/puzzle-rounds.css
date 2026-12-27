@@ -485,6 +485,8 @@ body .screen-puzzle .puzzle-meadow .puzzle-counter{transform:none !important}
 /* The «?» of a pattern gap shrinks with the line (it never outgrows its cell); phones use 2 px gaps. */
 body .screen-puzzle .puzzle-pattern .puzzle-pattern-cell.gap{font-size:min(var(--pv-text),7cqi) !important;line-height:1 !important}
 @media(max-width:600px){body .screen-puzzle .puzzle-pattern{gap:2px !important}}
+/* From twelve fields on (two full units and the gaps) the fields are narrower than one «?» of that size. */
+body .screen-puzzle .puzzle-pattern:has(>:nth-child(12)) .puzzle-pattern-cell.gap{font-size:min(var(--pv-text),4.6cqi) !important}
 @media(max-width:600px){
  body .screen-puzzle .puzzle-pattern .puzzle-pattern-cell{border-radius:8px !important}
  body .screen-puzzle .puzzle-pattern .puzzle-pattern-cell>.puzzle-picture{inset:1px}
@@ -633,3 +635,70 @@ body .screen-puzzle .puzzle-dam .puzzle-pattern-cell.built{min-width:0 !importan
  body .screen-puzzle .is-rows:has(>:nth-child(4)) .puzzle-picnic-berry{min-width:0;min-height:0}
 }
 @media(max-width:340px){body .screen-puzzle .puzzle-paper:has(.is-rows>:nth-child(4)){--pv-pic:30px}}
+
+/* ---- Entwicklung 12.3.1: a phone held sideways (12.4, fault 2 of the review of 25 Dec 2026) ----
+   The screen is wide and low, so the paper has two columns: friend, question and answers on the left, the frame on the
+   right over the whole height. Phone sizes for type and pictures; every Aufgabe fits without scrolling. */
+@media(min-width:601px) and (max-height:500px){
+ body .screen-puzzle{--pv-prompt:22px;--pv-text:29px;--pv-pic:min(52px,13.4dvh);--pv-gap:4px;--pv-frame-h:0px;--pv-paper:840px;--pv-mirror-cell:58px;
+  padding:max(6px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) max(6px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px)) !important}
+ body .friends-interface .screen-puzzle .puzzle-paper:has(>.puzzle-scene),body .screen-puzzle .puzzle-paper:has(>.puzzle-scene){
+  display:grid !important;grid-template-columns:clamp(224px,33vw,272px) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);column-gap:12px;height:100% !important;padding:8px 10px !important}
+ body .screen-puzzle .puzzle-paper:has(>.puzzle-scene)>*{grid-column:1}
+ body .screen-puzzle .puzzle-paper:has(>.puzzle-scene)>.puzzle-context{padding-bottom:4px;margin:0}
+ body .screen-puzzle .puzzle-paper:has(>.puzzle-scene)>.puzzle-progress{margin:6px auto 0 !important}
+ body .screen-puzzle .puzzle-paper:has(>.puzzle-scene)>.puzzle-prompt{margin:6px 0 0 !important;line-height:1.2 !important;min-height:0 !important}
+ body .screen-puzzle .puzzle-paper:has(>.puzzle-scene)>.puzzle-scene{grid-column:2;grid-row:1/-1;align-self:stretch;min-height:0;padding:8px !important;gap:6px}
+ body .screen-puzzle .puzzle-paper:has(>.puzzle-scene)>.puzzle-answers{align-self:center;margin:6px 0 0 !important;gap:8px;min-height:0 !important} body .screen-puzzle .puzzle-paper:has(>.puzzle-scene)>.puzzle-context>span:not(.forest-portrait){line-height:1.15}
+ body .screen-puzzle .puzzle-paper:has(>.puzzle-scene)>.puzzle-scene>*{flex-shrink:0}
+ body .screen-puzzle .puzzle-answers>.puzzle-answer:not(:has(.puzzle-picture)){min-width:60px;min-height:64px;padding:8px 10px}
+ body .screen-puzzle .puzzle-syllable-chip{min-height:min(52px,calc((100dvh - 204px) / 3));padding:0 10px !important}
+ /* Reime: the three words stand below each other, each picture beside its word. */
+ body .screen-puzzle .puzzle-paper:has(.puzzle-word-answer)>.puzzle-answers{--pv-pic:min(48px,calc((100dvh - 222px) / 3));flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:5px}
+ body .screen-puzzle .puzzle-answers>.puzzle-answer:has(>.puzzle-word-answer){flex:none;max-width:none;min-height:0;height:min(60px,calc((100dvh - 196px) / 3));padding:0 16px}
+ body .screen-puzzle .puzzle-answer>.puzzle-word-answer{flex-direction:row;gap:14px}
+ /* Fische: two groups of five side by side in the narrower frame. */
+ body .screen-puzzle:is([data-game=add],[data-game=compare]){--pv-fish:min(44px,calc((100cqi - 84px) / 10))}
+ body .screen-puzzle .puzzle-addition .puzzle-objects,body .screen-puzzle .puzzle-compare .puzzle-objects{gap:2px !important}
+ body .screen-puzzle .puzzle-addition{grid-template-columns:1fr 20px 1fr !important;gap:4px !important}
+ body .screen-puzzle .puzzle-addition>section{padding:6px !important}
+ body .screen-puzzle .puzzle-compare{gap:8px}
+ body .screen-puzzle .puzzle-compare>.puzzle-berry-plate{padding:8px 4px !important;min-width:0}
+ body .screen-puzzle[data-game=subtract]{--pv-fish:min(50px,calc((100dvh - 180px) / 4))}
+ /* Reh: board and plan share the height; arrows and «Los!» stay in the left column. */
+ body .screen-puzzle[data-game=robot]{--pv-pic:min(52px,calc((100dvh - 146px) / 4));--pv-plan:min(40px,calc((100cqi - 36px) / 10))}
+ body .screen-puzzle .puzzle-plan{gap:4px;margin:0 auto}
+ body .screen-puzzle .puzzle-plan-slot,body .screen-puzzle .puzzle-scene .puzzle-plan-card{padding:3px !important}
+ body .screen-puzzle[data-game=robot] .puzzle-arrow{width:56px;height:56px;min-width:0;padding:8px}
+ body .screen-puzzle[data-game=robot] .puzzle-arrows{gap:8px}
+ body .screen-puzzle .puzzle-answers .puzzle-plan-go{min-height:52px;padding:4px 32px}
+ /* Mengen verteilen: every friend is one row, as on an upright phone. */
+ body .screen-puzzle[data-game=picnic]{--pv-pic:min(36px,calc((100dvh - 162px) / 6))}
+ body .screen-puzzle .puzzle-scene>.puzzle-picnic-friends.is-rows{grid-template-columns:minmax(0,1fr) !important;gap:4px !important;width:100%}
+ body .screen-puzzle .puzzle-picnic-friends.is-rows .puzzle-picnic-place{display:flex;align-items:center;gap:6px;padding:2px 6px !important}
+ body .screen-puzzle .puzzle-picnic-friends.is-rows .puzzle-picnic-berries{flex:1;justify-content:flex-start;gap:2px}
+ body .screen-puzzle .puzzle-picnic-friends.is-rows .puzzle-picnic-friend{flex:none}
+ body .screen-puzzle .puzzle-picnic-bank{gap:2px !important;padding:3px !important;margin:0 !important}
+ body .screen-puzzle .puzzle-scene:has(>.is-rows)>.puzzle-read-text{font-size:var(--pv-prompt) !important;line-height:1.2 !important;margin:0}
+ body .screen-puzzle :is(.puzzle-picnic-bank,.puzzle-picnic-berries) .puzzle-picnic-berry{min-width:min(44px,calc((100cqi - 88px) / 10)) !important;min-height:0 !important}
+ body .screen-puzzle .puzzle-picnic-friends.is-rows .puzzle-picnic-friend{min-height:0}
+ body .screen-puzzle .puzzle-picnic-bank{align-content:center}
+ body .screen-puzzle[data-game=neighbours]{--pv-num-w:88px;--pv-num-h:62px}
+ body .screen-puzzle .puzzle-answers>.puzzle-answer:has(>.puzzle-picture){min-height:0;padding:7px !important}
+ /* Zählen, Ergänzen, Reihen, Brücke: up to four or five rows share the height. */
+ body .screen-puzzle:is([data-game=count],[data-game=rocket]){--pv-pic:min(52px,calc((100dvh - 80px) / 5))}
+ body .screen-puzzle[data-game=bridge] .puzzle-bridge-pile{gap:4px 12px}
+ body .screen-puzzle :is(.puzzle-log,.puzzle-log-space){height:min(52px,calc((100dvh - 156px) / 4)) !important}
+ /* Prüfung: the task number takes the place of the friend's name. */
+ body .screen-puzzle .puzzle-paper:has(>.puzzle-scene)>.puzzle-context:has(>b)>span:not(.forest-portrait){display:none}
+ /* Celebration: the wreath on the left, leaves and words on the right, the back arrow in the corner. */
+ body .screen-puzzle .puzzle-paper:has(>.puzzle-completion){position:relative;display:grid !important;height:100% !important;min-height:0 !important;padding:8px 10px !important}
+ body .screen-puzzle .puzzle-paper:has(>.puzzle-completion)>:not(.puzzle-completion){position:absolute;left:10px;top:8px;z-index:1}
+ body .screen-puzzle .puzzle-completion{display:grid !important;grid-template-columns:auto auto;grid-template-rows:1fr auto auto 1fr;justify-content:center;align-items:center;column-gap:40px;height:100%;min-height:0 !important;padding:0 !important;margin:0 !important}
+ body .screen-puzzle .puzzle-completion>*{grid-column:2;margin:6px 0 !important}
+ body .screen-puzzle .puzzle-completion>.puzzle-completion-wreath{grid-column:1;grid-row:1/-1;margin:0 !important}
+ body .screen-puzzle .puzzle-completion>.puzzle-progress{align-self:end}
+ body .screen-puzzle .puzzle-completion>p{align-self:start}
+}
+/* The smallest phones: the leaves of the wreath stay on the paper. */
+@media(min-width:601px) and (max-height:380px){body .screen-puzzle .puzzle-completion>.puzzle-completion-wreath{zoom:.85}}

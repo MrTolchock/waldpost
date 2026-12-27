@@ -503,3 +503,12 @@ Movement only; how the scenes look and what happens in them stays.
 
 - **Wild boar**: while she rolls the sow stays in the mud (she used to hang up to 11 cm above it). The bold piglet gallops the whole way home instead of appearing halfway, turns with small steps, and trots back by itself when Fuchs leaves in the middle.
 - **Red deer, stag beetle, fossil, green woodpecker**: Fuchs goes from one pose into the next without a jump. He really waves to the stag now: the gesture `wave` was named in the scene but did not exist.
+
+## Phone held sideways and patterns — 27 December 2026
+
+For version 12.4. The look of the Rätsel on the iPad and on an upright phone does not change, except for the longer pattern rows.
+
+- **Phone held sideways** (601 px or wider, 500 px or lower): friend, leaves, question and answers stand on the left, the frame on the right over the full height. Before, every Aufgabe was cut off at 844 × 390 and the back arrow could lie above the screen. The celebration puts the wreath beside the words; in the Rätsel-Prüfung the task number takes the place of the friend's name.
+- **Measured** at 844 × 390, 740 × 340 and 667 × 375 for every Aufgabe in `tests/ipad-puzzle-layout-browser.cjs`: nothing is cut off, nothing overlaps. Not tried on a real iPhone.
+- **Muster fortsetzen**: the repeating part is always shown twice in full, so rows have up to 13 fields. On an upright phone these fields are small (about 21 px); the «?» shrinks with them.
+- No new pictures, colours or fonts.

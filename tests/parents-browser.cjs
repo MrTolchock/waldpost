@@ -2,10 +2,10 @@
    screen and from the end of a round, the Lernstand with invented results, the switches, and that a child gets nowhere. */
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'/opt/codex/cua_node/lib/node_modules/playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs');
-const {answer,gate,press,play}=require('./parents-support.cjs');
+const {answer,gate,press,play,releaseAll}=require('./parents-support.cjs');
 const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.env.FARBTUPF_SHOTS||'/tmp/waldpost-parents';fs.mkdirSync(shots,{recursive:true});
 (async()=>{const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']});try{
- const context=await browser.newContext({viewport:{width:1080,height:810},hasTouch:true,reducedMotion:'reduce',serviceWorkers:'block'}),page=await context.newPage(),errors=[];page.setDefaultTimeout(60000);page.on('pageerror',e=>errors.push(e.message));
+ const context=await browser.newContext({viewport:{width:1080,height:810},hasTouch:true,reducedMotion:'reduce',serviceWorkers:'block'}),page=(await releaseAll(context),await context.newPage()),errors=[];page.setDefaultTimeout(60000);page.on('pageerror',e=>errors.push(e.message));
  const at=name=>page.waitForFunction(n=>window.FK?.current?.()===n,name),ready=async()=>{await page.waitForFunction(()=>!!window.FK?.friendsView&&FK.current()==='friends');},shot=n=>page.screenshot({path:shots+'/'+n+'.png'});
  const lock=()=>page.locator('.pl-lock').click(),text=()=>page.locator('.pa-main').innerText(),wrong=async()=>{const right=await answer(page);await press(page,right===11||right<10?(right+1)%10:11);};
  await page.goto(base+'/?software=1&channel=main&players=1');await at('players');
@@ -35,12 +35,13 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
  await page.locator('[data-child=child]').click();assert.match(await text(),/Noch keine Runde gespielt/);await page.locator('[data-letters="1"]').click();await page.getByRole('button',{name:'Runde starten mit 1 Brief',exact:true}).click({noWaitAfter:true});await page.waitForFunction(()=>window.FK?.friends&&FK.player.id()==='child');await ready();assert.equal(await page.evaluate(()=>FK.friends.mail().session.limit),1);
  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('farbtupf.friends.child2.v1')).mail.phase),'finished','the other child\'s game is untouched');
  // The Lernstand of the child who is not playing.
- await play(page,'child2',[{id:'count',results:'1111111111',daysAgo:12},{id:'count',results:'1111111111',daysAgo:2,step:1},{id:'compare',results:'1110111111',seconds:8,daysAgo:1},{id:'friends-beaver',results:'0100101001',seconds:14,daysAgo:1},{id:'robot',results:'11111',seconds:60,daysAgo:0}]);
+ await play(page,'child2',[{id:'count',results:'1111111111',daysAgo:12},{id:'count',results:'1111111111',daysAgo:2,step:1},{id:'compare',results:'1110111111',seconds:8,daysAgo:1},{id:'friends-beaver',results:'0100101001',seconds:14,daysAgo:1},{id:'robot',results:'11111',seconds:30,daysAgo:0},{id:'rocket',results:'11111',seconds:60,daysAgo:0}]);
  const saves=()=>page.evaluate(()=>Object.fromEntries(Object.entries(localStorage).filter(([k])=>k.includes('child2'))));const before=await saves();
  await page.evaluate(()=>FK.go('settings',{tab:'stand'}));assert.match(await text(),/Lernstand von Kind 1[\s\S]*Noch keine Rätsel gespielt/);await page.locator('[data-child=child2]').click();
  assert.equal(await page.locator('.pa-hard').count(),1);assert.match(await page.locator('.pa-hard').innerText(),/Reihen ergänzen[\s\S]*4 von 10 auf Anhieb, etwa 14 Sekunden[\s\S]*Reihe, in der [A-ZÄÖÜ][a-zäöü]+ fehlt: zuerst [A-ZÄÖÜ]/);
- assert.deepEqual(await page.locator('.pa-fresh li').allInnerTexts().then(t=>t.includes('Bis 10 zählen')),true,'a step she reached this week');assert.match(await page.locator('.pa-long').innerText(),/Schritte im Raum planen: etwa 60 Sekunden/);
- assert.equal(await page.locator('.pa-raetsel').count(),4);const row=page.locator('.pa-raetsel[data-puzzle=compare]');await row.click();assert.equal(await row.getAttribute('aria-expanded'),'true');assert.match(await page.locator('#pa-more-compare').innerText(),/Fische? vergleichen: zuerst/);
+ assert.deepEqual(await page.locator('.pa-fresh li').allInnerTexts().then(t=>t.includes('Bis 10 zählen')),true,'a step she reached this week');assert.match(await page.locator('.pa-long').innerText(),/Mengen ergänzen: etwa 60 Sekunden/);assert.equal(await page.locator('.pa-long').count(),1,'a way of many arrows is not slow at 30 seconds');
+ assert.match(await page.locator('.pa-raetsel[data-puzzle=count]').innerText(),/Kann: /);assert.match(await page.locator('.pa-raetsel[data-puzzle=compare]').innerText(),/Übt: /,'one day is not enough to say what she can');
+ assert.equal(await page.locator('.pa-raetsel').count(),5);const row=page.locator('.pa-raetsel[data-puzzle=compare]');await row.click();assert.equal(await row.getAttribute('aria-expanded'),'true');assert.match(await page.locator('#pa-more-compare').innerText(),/Fische? vergleichen: zuerst/);
  assert.doesNotMatch(await text(),/undefined|NaN|\b[0-3]\.[1-4]\b/);
  for(const [w,h]of [[1080,810],[810,1080],[844,390],[390,844],[320,640]]){await page.setViewportSize({width:w,height:h});assert.ok(await page.evaluate(()=>{const m=document.querySelector('.pa-main');return m.scrollWidth<=m.clientWidth&&document.querySelector('.pa-bar').scrollWidth<=innerWidth&&m.clientHeight>=180;}),w+' px');await shot('stand-'+w);}
  await page.setViewportSize({width:1080,height:810});assert.deepEqual(await saves(),before,'looking changes nothing');

@@ -3,11 +3,13 @@
    - First try: the first answer of an Aufgabe that was seen from its start. Hands-on Rätsel count their first check.
    - Hard: fewer than six in ten of the last ten Aufgaben at the first try, from eight Aufgaben on. The rating system
      aims at three in four, so 75 % is normal.
-   - Takes long: her usual time there (the median) is more than 1.8 times that of her Rätsel altogether.
+   - Takes long: her usual time there (the median) is more than 1.8 times that of her Rätsel altogether, per Aufgabe and
+     also per step. A planned way of eight arrows needs more time than one tap, without being hard for her.
+   - Can: a Kann-Satz needs ten Aufgaben of the Rätsel on two different days; a few lucky taps are not enough.
    - New: a Kann-Satz she reached in the last seven days. The play log is replayed through the rating system for it. */
 (function(root){
   'use strict';
-  const LAST=10,ENOUGH=8,HARD=0.6,TIMES=20,TIMED=5,LONG=1.8,LONG_RAETSEL=3,DAYS=7,DAY=86400000,SETTLED=5;
+  const LAST=10,ENOUGH=8,HARD=0.6,TIMES=20,TIMED=5,LONG=1.8,LONG_RAETSEL=3,DAYS=7,DAY=86400000,SETTLED=10,SETTLED_DAYS=2;
   const median=list=>{if(!list.length)return null;const a=list.slice().sort((x,y)=>x-y),m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2;};
   // One entry per Aufgabe of a round, oldest first: {puzzleId, taskKey, at, first, solved, ms, answers}.
   function aufgaben(events){
@@ -32,27 +34,45 @@
     const count=name=>recent.filter(e=>e.event===name).length;
     return {days:days.map(d=>({start:d.start,minutes:Math.round(d.ms/60000)})),minutes:Math.round(days.reduce((sum,d)=>sum+d.ms,0)/60000),rounds:count('letter_session_finished'),letters:count('mail_puzzle_completed')};
   }
-  // The numbers of every played Rätsel: {id: {last:[true,false …], right, hard, ms, long, missed, count}}.
-  function measure(tasks){
+  // How many taps an Aufgabe needs at least. route(q): the steps of the shortest way (js/learn/routes.js).
+  function steps(q,route=()=>1){
+    switch(q?.kind){
+      case 'robot':return Math.max(1,route(q)+(q.plan?1:0));
+      case 'picnic':return q.total-(q.plates||[]).reduce((a,b)=>a+b,0)+1;
+      case 'mirror':case 'dam':return q.answer.length;
+      case 'hide':return q.acorns.length+1;
+      case 'bridge':return q.count;
+      case 'syllables':return q.parts.length;
+      case 'neighbours':return q.given?1:2;
+      case 'treasure':return 2;
+      default:return 1;
+    }
+  }
+  // Enough played to say what she can: not one round, and not one good day.
+  const settled=list=>list.length>=SETTLED&&new Set(list.map(t=>midnight(t.at))).size>=SETTLED_DAYS;
+  // The numbers of every played Rätsel: {id: {last:[true,false …], right, hard, ms, long, missed, count, settled}}.
+  // stepsOf(task): the taps its Aufgabe needs.
+  function measure(tasks,stepsOf=()=>1){
     const out={};
     for(const t of tasks)(out[t.puzzleId]||=[]).push(t);
     for(const [id,list]of Object.entries(out)){
-      const last=list.slice(-LAST),right=last.filter(t=>t.first).length,times=list.filter(t=>t.solved).slice(-TIMES).map(t=>t.ms);
-      out[id]={count:list.length,last:last.map(t=>t.first),right,hard:last.length>=ENOUGH&&right/last.length<HARD,ms:times.length>=TIMED?median(times):null,long:false,missed:last.filter(t=>!t.first).reverse()};
+      const last=list.slice(-LAST),right=last.filter(t=>t.first).length,timed=list.filter(t=>t.solved).slice(-TIMES),enough=timed.length>=TIMED;
+      out[id]={count:list.length,last:last.map(t=>t.first),right,hard:last.length>=ENOUGH&&right/last.length<HARD,ms:enough?median(timed.map(t=>t.ms)):null,pace:enough?median(timed.map(t=>t.ms/stepsOf(t))):null,long:false,settled:settled(list),missed:last.filter(t=>!t.first).reverse()};
     }
-    const timed=Object.values(out).filter(p=>p.ms!==null),usual=median(timed.map(p=>p.ms));
-    if(timed.length>=LONG_RAETSEL)for(const p of timed)p.long=p.ms>LONG*usual;
+    const timed=Object.values(out).filter(p=>p.ms!==null),usual=median(timed.map(p=>p.ms)),pace=median(timed.map(p=>p.pace));
+    if(timed.length>=LONG_RAETSEL)for(const p of timed)p.long=p.ms>LONG*usual&&p.pace>LONG*pace;
     return out;
   }
   /* The Kann-Sätze reached since `from`, one per Rätsel (the highest): [{id, step}].
      engine: an empty rating engine. item(id,taskKey), level(item), where(id,rating,played): that child's Aufgaben and steps. */
   function reached(tasks,from,{engine,item,items,level,rank,where}){
-    const best=new Map(),fresh=new Map(),seen=new Map();
+    const best=new Map(),fresh=new Map(),seen=new Map(),lists=new Map();
     for(const t of tasks){
       const it=item(t.puzzleId,t.taskKey);if(!it)continue;
       engine.record(t.puzzleId,it,{correct:t.first,ms:t.answeredMs},items(t.puzzleId));
       const levels=seen.get(t.puzzleId)||new Set();levels.add(level(t.puzzleId,it));seen.set(t.puzzleId,levels);
-      if(!t.first||engine.state.child[t.puzzleId].n<SETTLED)continue;   // one round first
+      const list=lists.get(t.puzzleId)||[];list.push(t);lists.set(t.puzzleId,list);
+      if(!t.first||!settled(list))continue;
       const can=where(t.puzzleId,engine.state.child[t.puzzleId].r,levels)?.can;
       if(!can||rank(can.level)<=(best.get(t.puzzleId)??-Infinity))continue;
       best.set(t.puzzleId,rank(can.level));if(t.at>=from)fresh.set(t.puzzleId,can);
@@ -90,7 +110,7 @@
     const said=answers.filter(a=>['string','number'].includes(typeof a)).map(a=>q?.kind==='compare'?{left:'links',right:'rechts',equal:'gleich viele'}[a]||a:typeof a==='number'||['rhyme','vowels','colours'].includes(q?.kind)?a:name(a));
     return said.length?'zuerst '+[...new Set(said)].slice(0,3).join(', dann '):'';
   }
-  const api={aufgaben,week,measure,reached,describe,chosen,LAST,ENOUGH};
+  const api={aufgaben,week,measure,steps,reached,describe,chosen,LAST,ENOUGH};
   if(typeof module!=='undefined'){module.exports=api;return;}
   const FK=root.FK;
   /* Everything the Lernstand shows for one child, or null when the browser blocks the storage.
@@ -104,12 +124,14 @@
     const levels={...L,level:memo(L.level),distribution:memo(L.distribution)},rank=l=>L.step(l).rank;
     const items=id=>L.has(id)?child==='child2'?L.items(id):FK.puzzleCatalogue.iterations(id):[];
     const R=FK.puzzleRating.of(child,{real:true,events:()=>log.events});R.seed();
-    const tasks=aufgaben(log.events),numbers=measure(tasks);
+    const tasks=aufgaben(log.events),question=t=>log.definitions[t.taskKey]?.question,numbers=measure(tasks,t=>steps(question(t),FK.routes.shortest));
     const raetsel=FK.friendsLibrary.catalogue().filter(g=>R.has(g.id)&&(R.summary(g.id).played||numbers[g.id])).map(g=>{
-      const s=R.summary(g.id),w=FK.lernweg.where(g.id,s.rating,R.played(g.id),levels)||{},n=numbers[g.id]||{count:0,last:[],right:0,missed:[],ms:null};
+      const s=R.summary(g.id),n=numbers[g.id]||{count:0,last:[],right:0,missed:[],ms:null};
+      // The log keeps about six weeks. Two rounds or more that are older than it also say enough.
+      const sure=n.settled||s.played-n.count>=SETTLED,step=FK.lernweg.where(g.id,s.rating,R.played(g.id),levels)||{},w=sure?step:{can:null,next:step.can||step.next};
       const done=!!w.can&&(s.exhausted||s.above&&!w.next);
       return {...g,...n,subject:L.subject(g.id),can:w.can||null,next:done?null:w.next||null,done,played:Math.max(s.played,n.count),
-        missed:n.missed.map(t=>{const q=log.definitions[t.taskKey]?.question;return {id:t.taskKey.split('@')[0],text:describe(q,name),chosen:chosen(q,t.answers,name)};}).filter(m=>m.text)};
+        missed:n.missed.map(t=>{const q=question(t);return {id:t.taskKey.split('@')[0],text:describe(q,name),chosen:chosen(q,t.answers,name)};}).filter(m=>m.text)};
     });
     const engine=FK.puzzleRating.create(null,{rank:(id,it)=>rank(levels.level(id,it)),subject:L.path,gentle:()=>child==='child2'});
     const start=week(log.events,now),fresh=reached(tasks,start.days[0].start,{engine,items,level:levels.level,rank,

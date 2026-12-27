@@ -3,7 +3,7 @@ const SCOPE=self.registration.scope;
 // The development copy lives inside the children's site (…/dev/). Each copy keeps its own cache, and the children's
 // worker leaves everything under dev/ alone: it neither answers those requests nor removes their cached files.
 const NESTED=new URL('dev/',SCOPE).href,DEV=/\/dev\/$/.test(new URL(SCOPE).pathname);
-const CACHE = 'farbtupf-v12.3-d12.3.1-waldpost'+(DEV?'-dev':'');
+const CACHE = 'farbtupf-v12.3-d12.3.2-waldpost'+(DEV?'-dev':'');
 const own=url=>url.startsWith(SCOPE)&&(DEV||!url.startsWith(NESTED));
 const INDEX=new URL('index.html',SCOPE).href;
 const ACTIVE_MARKER=new URL('.farbtupf-active-cache',SCOPE).href;
@@ -411,20 +411,20 @@ const HASHES = {
   './css/players.css':'5ef10d13f70ac056',
   './css/typography.css':'f9eb7a17595ae5b8',
   './js/friends/puzzle-rounds.js':'ea9a13ac7802fd34',
-  './js/friends/puzzle-implementation.js':'0d75e27f1d078735',
-  './js/friends/puzzle-catalogue.js':'da0be0fe968a29ef',
+  './js/friends/puzzle-implementation.js':'3af45778e6a54890',
+  './js/friends/puzzle-catalogue.js':'7ba42cb000a2fbcc',
   './js/friends/puzzle-levels.js':'3d926d6a478193a0',
   './js/friends/choices.js':'c164765f4b10acdb',
   './js/friends/kindergarten.js':'768b5fe909222c08',
   './js/friends/puzzle-rating.js':'cc7de4bc590c5b69',
-  './js/friends/child-stats.js':'dbb1e59b9537fd1e',
+  './js/friends/child-stats.js':'d5f4100fdea2da8e',
   './js/friends/lernweg.js':'36b3cc3e2b0af685',
   './js/friends/puzzle-review.js':'f47fd44cfc03830e',
   './js/screens/puzzle-review.js':'b5144ab9fd11543d',
   './js/screens/puzzle-gallery.js':'1249966ec786e596',
   './css/puzzle-review.css':'68a5400809e91605',
   './js/screens/puzzle.js':'53592621ae4c48bf',
-  './css/puzzle-rounds.css':'8211321445a8867a',
+  './css/puzzle-rounds.css':'1ff4f55a1136390b',
   './assets/waldatelier/puzzle-vocabulary.webp':'f60a27e0c270e405',
   './assets/waldatelier/puzzle-flowers.webp':'78baf1dcf9409af9',
   './js/friends/puzzles.js':'4a65e67c6be044bb',
@@ -491,7 +491,7 @@ const HASHES = {
   './assets/forest-friends/world-map.webp':'086dda580536ba81',
   './assets/forest-friends/den-v2.webp':'64d409b3ec6da974',
   './css/friends.css':'7a97c1630378ccb2',
-  './js/friends/content.js':'518ed08ce681e7e5',
+  './js/friends/content.js':'22a3f2b3c0ea5588',
   './js/friends/library.js':'9efdce57b886f9e2',
   './js/friends/state.js':'4ca52c5f6a24ca8e',
   './js/friends/play-log.js':'5223994b971861ed',
@@ -678,7 +678,7 @@ const HASHES = {
   './assets/waldatelier/discovery.webp':'41b72e4e03b70976',
   './assets/waldatelier/people.webp':'f718a68c558c538d',
   './assets/waldatelier/alphabet.webp':'0d6613bbf5c54cbc',
-  './js/core/util.js':'35d6c5ad584953cd',
+  './js/core/util.js':'d01bd1f05a6afa7e',
   './js/core/store.js':'3b34e0a8b53de9e6',
   './js/core/sound.js':'9285b43ed456a155',
   './js/learn/glyphs.js':'ab725f1136abe9b5',
