@@ -20,6 +20,23 @@ test('long means more than 1.8 times her usual time, once three Rätsel have a t
  assert.deepEqual([n.a.long,n.b.long,n.c.long],[false,false,true]);assert.equal(n.c.ms,40000);
  assert.equal(numbers(all.filter(e=>e.puzzleId!=='b')).c.long,false);assert.equal(numbers(rounds('a','1111')).a.ms,null,'four Aufgaben give no time');
 });
+test('a Rätsel with many steps is not long because of its steps, only when each step takes long too',()=>{
+ const others=[...rounds('a','11111',{seconds:3}),...rounds('b','11111',{seconds:3}),...rounds('c','11111',{seconds:4})],of=n=>t=>t.puzzleId==='reh'?n:1;
+ const reh=seconds=>S.measure(S.aufgaben([...others,...rounds('reh','11111',{seconds})]),of(8)).reh;
+ assert.equal(reh(6).long,false,'six seconds for eight arrows are quick');assert.equal(reh(6).ms,6000);assert.equal(reh(40).long,false);assert.equal(reh(80).long,true,'ten seconds per arrow are long');
+ assert.equal(S.measure(S.aufgaben([...others,...rounds('d','11111',{seconds:5})]),t=>t.puzzleId==='d'?1:6).d.long,false,'a single tap is not long because other Rätsel have many quick steps');
+});
+test('the steps of an Aufgabe are the taps its solution needs, for every Aufgabe',()=>{
+ const {FK}=environment({review:false}),all=FK.friendsLibrary.catalogue().flatMap(g=>FK.puzzleCatalogue.iterations(g.id));
+ for(const it of all){const n=S.steps(it.question,FK.routes.shortest);assert.ok(Number.isInteger(n)&&n>=1&&n<=21,it.id+': '+n);}
+ const of=id=>S.steps(all.find(it=>it.id===id).question,FK.routes.shortest);
+ assert.equal(of('robot/plan-0'),of('robot/0-0')+1,'a plan also needs «Los!»');assert.equal(of('picnic/2-3'),7);assert.equal(of('add/2-3'),1);assert.equal(of('neighbours/5-both'),2);assert.equal(S.steps(undefined),1);
+});
+test('a Kann-Satz needs ten Aufgaben on two different days',()=>{
+ assert.equal(numbers(rounds('a','11111')).a.settled,false,'one round');assert.equal(numbers(rounds('a','1'.repeat(20))).a.settled,false,'one day');
+ assert.equal(numbers([...rounds('a','1111',{at:NOW-2*DAY}),...rounds('a','11111')]).a.settled,false,'nine Aufgaben');
+ assert.equal(numbers([...rounds('a','11111',{at:NOW-2*DAY}),...rounds('a','11111')]).a.settled,true);
+});
 test('only what was seen from the start and played by a child counts; an interruption adds its time',()=>{
  const base={puzzleId:'a',runId:'r',taskKey:'a/1@r',timestamp:NOW};
  assert.deepEqual(S.aufgaben([{...base,event:'iteration_presented',resumed:true},{...base,event:'puzzle_attempt',correct:true,activeMs:1}]),[]);
@@ -37,7 +54,9 @@ test('a new Kann-Satz is the highest step reached this week, after a first round
   return S.reached(S.aufgaben(events),NOW-6*DAY,{engine,items:id=>C.iterations(id),item:(id,key)=>items.find(it=>it.id===key.split('@')[0]),level:L.level,rank:l=>L.step(l).rank,where:(id,r,played)=>FK.lernweg.where(id,r,played,L)}).map(f=>f.step.text);};
  const easy=rounds('add','1'.repeat(10),{at:NOW-20*DAY,keys:i=>of('1.1')[i%of('1.1').length].id+'@r'}),next=rounds('add','1'.repeat(20),{at:NOW-DAY,keys:i=>of('1.2')[i].id+'@r'});
  assert.deepEqual(reached(easy),[],'reached long ago');assert.deepEqual(reached([...easy,...next]),['Plus bis 10']);
- assert.deepEqual(reached(easy.map(e=>({...e,timestamp:e.timestamp+19*DAY})).slice(0,8)),[],'four answers are no step yet');
+ const week=at=>rounds('add','11111',{at,keys:i=>of('1.1')[i].id+'@r'});
+ assert.deepEqual(reached(week(NOW-DAY)),[],'one round is no step yet');assert.deepEqual(reached([...week(NOW-DAY),...week(NOW-DAY+36e5)]),[],'nor are two rounds on one day');
+ assert.deepEqual(reached([...week(NOW-2*DAY),...week(NOW-DAY)]),['Plus bis 5']);
 });
 test('every kind of Aufgabe is described in words, without ids or undefined',()=>{
  const {FK}=environment({review:false}),seen=new Set();

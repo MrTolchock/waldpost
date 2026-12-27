@@ -496,3 +496,12 @@ The last of the six corners. No Rätsel screen, picture or fingerprint changes.
 - **Sound**: recordings already in the game, put to the length of what happens.
 - **Nothing passes through anything**: `tools/secrets/contact.cjs`. Branches touch his fur by up to 6 cm where he holds them. Beside the birch the tool counts his paws inside the open hollow; measured by hand they stay within the thickness of the bark.
 - **Drawing cost** on a test computer: 482,000 to 613,000 triangles in all at the three places (389,000 to 518,000 without them). The pool is the heaviest, about like the old orchard. Not measured on the iPad.
+
+## Phone held sideways and patterns — 27 December 2026
+
+For version 12.4. The look of the Rätsel on the iPad and on an upright phone does not change, except for the longer pattern rows.
+
+- **Phone held sideways** (601 px or wider, 500 px or lower): friend, leaves, question and answers stand on the left, the frame on the right over the full height. Before, every Aufgabe was cut off at 844 × 390 and the back arrow could lie above the screen. The celebration puts the wreath beside the words; in the Rätsel-Prüfung the task number takes the place of the friend's name.
+- **Measured** at 844 × 390, 740 × 340 and 667 × 375 for every Aufgabe in `tests/ipad-puzzle-layout-browser.cjs`: nothing is cut off, nothing overlaps. Not tried on a real iPhone.
+- **Muster fortsetzen**: the repeating part is always shown twice in full, so rows have up to 13 fields. On an upright phone these fields are small (about 21 px); the «?» shrinks with them.
+- No new pictures, colours or fonts.

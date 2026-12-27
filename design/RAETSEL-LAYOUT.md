@@ -18,6 +18,8 @@ Er ergänzt den [Rätsel-Blueprint](PUZZLE-BLUEPRINT.md) (Verhalten, Aufgaben, P
 | Mindesthöhe des Rahmens | 208 px | 160 px | `--pv-frame-h` |
 | Platz für die Frage | eine Zeile | immer zwei Zeilen | |
 
+Ein Handy im Querformat (ab 601 px Breite, höchstens 500 px Höhe) hat eine eigene Anordnung, siehe Regel «Handy im Querformat».
+
 Die Zeile mit dem Waldfreund oben (Zurück, Porträt, «… spielt mit dir») gehört nicht zu den zwei Schriftgrössen und behält ihre Gestaltung.
 
 ## Regeln
@@ -44,13 +46,15 @@ Die Zeile mit dem Waldfreund oben (Zurück, Porträt, «… spielt mit dir») ge
 
 **Erfolg.** Eine gelöste Aufgabe sieht in allen Rätseln gleich aus: Grün werden immer die einzelnen gelösten Teile, genau wie eine richtige Antwortkachel (Hintergrund `#e8efd6`, Linie `#7f9a48`, weicher Ring): die gewählte Antwort, jede gelegte Silbe oder Zahlenkarte, jeder Platz mit seinen Beeren, jedes gefüllte Spiegelfeld, der gewählte Teller, das Zielfeld mit dem Reh. Ein grünes Band hinter einer Gruppe gibt es nicht. Dazu fliegt Konfetti aus Blättern, Blumen und Eicheln, und das aktuelle Fortschrittsblatt wächst kurz. Das Papier bekommt keinen grünen Schein, und das Porträt des Freundes bleibt in seiner Zeile. Ein sichtbarer Text wie «Das passt!» erscheint nicht. Hat die Aufgabe eine Lücke im Rahmen (Muster, Reihe, Merkreihe), steht nach der richtigen Antwort das gewählte Bild grün in der Lücke, damit das Kind die vollständige Folge sieht. Der Bildschirmleser bekommt die Statusmeldung weiterhin. ([Vorschlag vom 24. November](../legacy/before-10.0.0/design-proposals/2026-11-24-erfolg-einheitlich/README.md))
 
-**Folgen und Muster.** Eine Folge, die das Kind fortsetzen oder ergänzen soll, steht immer in einer einzigen Zeile, damit kein Umbruch eine Wiederholungseinheit zerschneidet. Ist die Zeile zu schmal, werden alle Felder gemeinsam kleiner und das «?» der Lücke mit ihnen (Tablet 9 Felder zu 68 px, Handy 390 px zu 32 px, 320 px zu 24 px).
+**Folgen und Muster.** Eine Folge, die das Kind fortsetzen oder ergänzen soll, steht immer in einer einzigen Zeile, damit kein Umbruch eine Wiederholungseinheit zerschneidet. Ist die Zeile zu schmal, werden alle Felder gemeinsam kleiner und das «?» der Lücke mit ihnen (Tablet 9 Felder zu 68 px, Handy 390 px zu 32 px, 320 px zu 24 px). Beim Weiterbauen steht die Gruppe immer zweimal ganz da, bevor das Kind weiterlegt; jedes Muster hat nur eine sinnvolle Fortsetzung (12.4, geprüft in `tests/hands-on-raetsel.test.cjs`).
 
 **Zählfelder.** Gezählte Dinge stehen aufrecht auf dem schlichten Rahmen, ohne eigenen Hintergrund, Verlauf oder Drehung.
 
 **Barrierefreiheit.** Jedes Bild, das für die Lösung wichtig ist, hat einen Namen für den Bildschirmleser: Musterfelder und Lücken, die Gegenstände beim Merken, die Freunde beim Verteilen (Fuchs, Maus, Blaumeise, Reh) mit ihrer Beerenzahl und die Fischanzahl der Gruppen beim Vergleichen.
 
 **Schmale Bildschirme.** Der Rahmen ist ein Grössen-Container. Jedes Kästchenraster nimmt die kleinere von Designgrösse und tatsächlich verfügbarer Spaltenbreite. So bleiben auf Handys von 320 bis 390 px alle Kästchen, Plätze und Bilder im Rahmen. Kein Kästchen darf je über den Rahmen oder den Bildschirm hinausragen, auch wenn nichts scrollt.
+
+**Handy im Querformat** (12.4). Der Bildschirm ist breit und niedrig, darum hat das Papier zwei Spalten: links Zurück, Freund, Fortschritt, Frage und Antworten, rechts der Rahmen über die ganze Höhe. Es gelten die Schriftgrössen des Handys; Bilder sind höchstens 52 px gross und werden mit der Höhe kleiner. Jede Aufgabe passt ohne Scrollen, geprüft bei 844 × 390, 740 × 340 und 667 × 375.
 
 **Spiegel.** Beim Spiegelbild steht zwischen den Rastern ein angedeuteter, flacher Spiegel: eine schmale Fläche `#d3e1e3` mit Linie `#9fb4b8`, ohne Verlauf, Glanz oder Schatten.
 
@@ -64,6 +68,7 @@ Jede Ausnahme braucht einen fachlichen Grund und steht hier.
 | Muster spiegeln | Kästchen 46 px auf dem Handy | Zwei Raster und der Spiegel müssen nebeneinander passen. Das Rätsel hat keine Bild-Antworten. |
 | Mengen addieren | Gruppen auf dem Handy untereinander | Nebeneinander stünden die Fische in einer einzigen Spalte. |
 | Mengen abziehen | Eine Fischgruppe im Rahmen des Addierens, Fische in Fünferreihen wie dort; wegschwimmende Fische mit einem sepiafarbenen Schrägstrich durchgestrichen und leicht blasser; darunter «10 − 4 = ?» | Wie im Schulheft: Man sieht, wie viele es waren und welche weggehen. Die bleibenden Fische sind voll sichtbar und leicht zu zählen (Variante B, freigegeben am 5. Dezember 2026). |
+| Reime erkennen | Im Querformat steht das Bild neben dem Wort, die drei Antworten untereinander | Drei Kacheln mit Bild über dem Wort sind für die linke Spalte zu hoch. |
 | Einen Vokal ergänzen | Lücke im Wort statt leerem Feld | Die Lücke gehört zum Wortbild. |
 | Muster fortsetzen | Musterfelder und «?» schrumpfen gemeinsam (Tablet 9 Felder zu 68 px, Handy 390 px zu 32 px) | Die Folge steht in einer Zeile, damit kein Umbruch eine Wiederholungseinheit zerschneidet (siehe «Folgen und Muster»). |
 | Mengen addieren, Mengen vergleichen | Fische in Fünferreihen; Tablet 56 px, auf Handys höchstens ein Fünftel der Rahmenbreite (bis 340 px: 34 px beim Addieren, 38 px beim Vergleichen); beim Vergleichen stehen die Gruppen auf Handys untereinander | Fünf Fische pro Reihe wie bei Eicheln, Marienkäfern und Fliegenplätzen: 7 ist auf einen Blick 5 + 2. Zwei Gruppen zu fünf Fischen passen so nebeneinander, und auf schmalen Handys bleiben die Antworten auf dem Bildschirm. |

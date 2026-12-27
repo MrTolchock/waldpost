@@ -64,6 +64,17 @@ test('the new Rätsel and building Stufen have 30 or more distinct, solvable Auf
  // Muster fortsetzen builds its harder patterns (owner, 21 Dec 2026).
  for(const {question:q}of C.iterations('friends-ibex').filter(it=>it.question.kind==='dam'))assert.deepEqual([...q.answer],[...q.row.slice(q.shown)]);
 });
+test('every pattern has one sensible continuation (12.4)',()=>{
+ const {FK}=setup();
+ for(const it of FK.puzzleCatalogue.iterations('friends-ibex')){
+  const q=it.question,dam=q.kind==='dam',row=dam?q.row.slice(0,q.shown):q.sequence.map((x,i)=>i===q.gap?null:x),at=dam?q.shown:q.gap,answer=dam?q.answer[0]:q.answer;
+  if(dam){const unit=[2,3,4,5].find(n=>q.row.every((x,i)=>x===q.row[i%n]));assert.ok(q.shown>=2*unit,it.id+' shows its unit twice in full');}
+  // Any repeating group that fits all visible pictures leads to the same picture.
+  for(let n=2;n<=5;n++){const group=Array(n).fill(null);if(row.every((x,i)=>!x||(group[i%n]??=x)===x)&&group[at%n])assert.equal(group[at%n],answer,it.id+' read in groups of '+n);}
+  // Nor does the row turn back like a mirror image into another picture.
+  if(dam)for(let m=row.length/2;m<=row.length-2;m+=.5){const back=i=>row[2*m-i],from=Math.floor(m)+1;if(row.length-from>=2&&row.slice(from).every((x,k)=>x===back(from+k))&&back(row.length))assert.equal(back(row.length),answer,it.id+' read as a mirror');}
+ }
+});
 function play(FK,id,answers,ms=4000){
  const R=FK.puzzleRounds,s=R.start(id),chances=[];
  for(const correct of answers){chances.push(FK.puzzleRating.expect(id,{id:s.iterationIds[s.round],question:s.questions[s.round]}));FK.emit('puzzle-answer',{correct,ms});if(!correct)FK.emit('puzzle-answer',{correct:true,ms});s.round++;R.save(s);}

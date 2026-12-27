@@ -10,7 +10,7 @@ const {installRemote}=require('./review-repository-support.cjs');
  await page.goto((process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000')+'/?screen=puzzle-review');await passGate(page);await page.waitForFunction(()=>FK.current()==='puzzle-review');await page.evaluate(()=>document.fonts.ready);
  await page.evaluate(()=>{FK.friendsLibrary.canPlay=()=>true;FK.puzzleReview.ready=()=>true;});
  let total=0;
- for(const [width,height]of [[1024,650],[1024,700],[1080,695],[1080,790],[1080,810],[1280,820],[768,980],[810,1060],[390,844]]){
+ for(const [width,height]of [[1024,650],[1024,700],[1080,695],[1080,790],[1080,810],[1280,820],[768,980],[810,1060],[390,844],[844,390],[740,340],[667,375]]){
   await page.setViewportSize({width,height});
   const result=await page.evaluate(()=>{
    let count=0;const failures=[],distorted=[];
@@ -27,6 +27,12 @@ const {installRemote}=require('./review-repository-support.cjs');
        const r=control.getBoundingClientRect();
        if(r.width&&r.height&&(r.left<bounds.left-1||r.right>bounds.right+1||r.top<bounds.top-1||r.bottom>bounds.bottom+1))failures.push({id:it.id,work,clippedControl:control.getAttribute('aria-label')});
       }
+     }
+     // A phone held sideways: question, frame and answers stand side by side, and nothing leaves the frame or the screen.
+     if(innerHeight<=500){
+      const frame=paper.querySelector('.puzzle-scene').getBoundingClientRect(),prompt=paper.querySelector('.puzzle-prompt').getBoundingClientRect(),answers=paper.querySelector('.puzzle-answers').getBoundingClientRect(),out=(r,b)=>r.left<b.left-1||r.right>b.right+1||r.top<b.top-1||r.bottom>b.bottom+1,view={left:0,top:0,right:innerWidth,bottom:innerHeight};
+      if(answers.height&&answers.top<prompt.bottom)failures.push({id:it.id,work,answersOverQuestion:true});
+      for(const el of paper.querySelectorAll('button,.btn-back,.puzzle-prompt,.puzzle-scene *')){const r=el.getBoundingClientRect();if(r.width&&r.height&&(out(r,view)||el.closest('.puzzle-scene')&&!el.closest('svg')&&out(r,frame)))failures.push({id:it.id,work,sideways:el.className});}
      }
      // Atlas cells and painted portraits are square; a non-square CSS box stretches their original pixels.
      for(const art of root.querySelectorAll('.wa-illustration,.forest-portrait')){
@@ -49,7 +55,7 @@ const {installRemote}=require('./review-repository-support.cjs');
   assert.deepEqual(result.failures,[],width+' × '+height+' task overflow/navigation');
   assert.deepEqual(result.distorted,[],width+' × '+height+' original artwork proportions');total+=result.count;
   // A short task must use the page's height as well as fitting inside it.
-  if(width>600){
+  if(width>600&&height>500){
    const balance=await page.evaluate(()=>{
     const it=FK.puzzleCatalogue.iterations('vowels').find(it=>it.question.word==='Nest');
     FK.puzzleRounds.start=()=>({id:'vowels',seed:1,round:0,solved:false,work:{},questions:Array(5).fill(it.question),iterationIds:Array(5).fill(it.id),gallery:true});FK.go('puzzle',{game:'vowels'});
