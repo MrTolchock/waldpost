@@ -60,9 +60,11 @@ export function hareTracks(c) {
   const lay = () => { next = 0; for (let i = 0; i < PRINTS; i++) prints.setMatrixAt(i, m.makeScale(0, 0, 0)); for (let d = .1; d < way.len - .35; d += HOP) jump(way.at(d, w), 1); off = null; away = 0; place.off = false; h.g.visible = true; way.at(way.len, w); here.x = w.x; here.z = w.z; here.yaw = 2.6; doing = {name: 'nibble', t: 0, for: 2.5}; h.pose('sit', 1); };
   /** What it does by itself: nibbles, hops on, sits up, washes. */
   const choose = () => { const k = R(); way.at(way.len, w); if (k < .5 && doing.name !== 'hop') { const a = R() * TAU, l = .1 + R() * .5, x = w.x + Math.sin(a) * l, z = w.z + Math.cos(a) * l * .7, d = Math.hypot(x - here.x, z - here.z); if (d > .2) return {name: 'hop', t: 0, for: .16 + Math.ceil(d / .45) * .42, n: Math.ceil(d / .45), x0: here.x, z0: here.z, x, z}; } return k < .72 ? {name: 'nibble', t: 0, for: 1.6 + R() * 2} : k < .87 ? {name: 'wash', t: 0, for: 2 + R()} : {name: 'sit', t: 0, for: 1.2 + R() * 1.6}; };
-  const turn = (to, k) => { here.yaw += Math.atan2(Math.sin(to - here.yaw), Math.cos(to - here.yaw)) * Math.min(1, k); };
-  /** One bound, u from 0 to 1: it pushes off long and stretched, and gathers itself in the air, the hind paws past the forepaws. */
-  const leap = (u, high) => { const k = .5 + .5 * Math.cos(u * TAU - 1.1); for (const key in POSES.sit) h.now[key] = POSES.gather[key] + (POSES.stretch[key] - POSES.gather[key]) * k; h.now.look *= .8; h.now.hips += -.26 * Math.cos(u * Math.PI); return Math.sin(u * Math.PI) * high; };
+  const turn = (to, k) => { here.yaw += Math.max(-1.2, Math.min(1.2, Math.atan2(Math.sin(to - here.yaw), Math.cos(to - here.yaw)))) * Math.min(1, k); };
+  /** One bound, u from 0 to 1: it pushes off long and stretched, and gathers itself in the air, the hind paws past the forepaws. The first one
+     grows out of how it sat. */
+  let leapt = 0, sat = {}, into = 0;
+  const leap = (u, high, dt) => { if (!leapt) { sat = {...h.now}; into = 0; } leapt = 2; into += dt; const own = ease(into / .13), k = .5 + .5 * Math.cos(u * TAU - 1.1); for (const key in POSES.sit) h.now[key] = POSES.gather[key] + (POSES.stretch[key] - POSES.gather[key]) * k; h.now.look *= .8; const c = Math.cos(Math.min(u, .8) * Math.PI); h.now.hips += -.26 * (c + (1 - c) * ease((u - .8) / .2)); if (own < 1) for (const key in POSES.sit) h.now[key] = sat[key] + (h.now[key] - sat[key]) * own; return Math.sin(u * Math.PI) * high; };
   const stand = (x, z, y) => { h.g.position.set(x, g(x, z) - .012 + y, z); h.g.quaternion.setFromUnitVectors(Y, lie(x, z).lerp(Y, .45).normalize()).multiply(q2.setFromAxisAngle(Y, here.yaw)); shade.visible = true; shade.position.set(x, g(x, z) + .03, z); shade.quaternion.setFromUnitVectors(Y, lie(x, z)); shade.scale.setScalar(.3 - .22 * Math.min(.5, y)); };
   return {
     kind: 'hare', reach: .5, size: .75, at: FROM, places: [place],
@@ -87,18 +89,19 @@ export function hareTracks(c) {
     },
     stop() { run = null; },
     idle(dt, time, pos, {reduced}) {
+      if (leapt) leapt--;
       if (off) { // away it goes in great bounds, kicking up the snow; half way it stops, sits up and looks back
         off.t += dt; if (off.d >= BACK && off.wait < 1.35) { off.wait += dt; turn(Math.atan2(pos.x - off.p.x, pos.z - off.p.z) - .75, dt * 9); h.now.look += (.6 - h.now.look) * Math.min(1, dt * 7); h.pose('alert', Math.min(1, dt * 11)); stand(off.p.x, off.p.z, 0); h.coat.far(Math.hypot(pos.x - off.p.x, pos.z - off.p.z)); h.set(time, {sniff: 1, still: reduced}); return; }
         const second = off.wait > 0, d0 = second ? BACK : 0; off.d += dt * 5 * ease(.25 + (off.d - d0) * .9); if (off.d > flee.len || (!second && off.d > BACK)) { if (!second) off.d = BACK; else { off = null; h.g.visible = shade.visible = false; away = .001; return; } }
         flee.at(off.d, w); const back = 1 - ease(off.d / 1.6), x = off.p.x = w.x + off.x * back, z = off.p.z = w.z + off.z * back, step = BACK / Math.round(BACK / BOUND), j = Math.floor((off.d - d0) / step), u = (off.d - d0) / step % 1; turn(Math.atan2(w.dx, w.dz), dt * 14);
         if (off.j !== j + d0) { off.j = j + d0; jump({x, z, dx: w.dx, dz: w.dz}, 1.35); if (!reduced) c.puff(x, g(x, z) - .1, z, 2); if (off.d < 5) c.cue('pat', .55); }
-        const end = 1 - ease((off.d - flee.len + 1.2) / 1.2); stand(x, z, leap(u, .42)); h.g.scale.setScalar(BIG * Math.max(.01, end)); shade.scale.multiplyScalar(end); h.coat.far(Math.hypot(pos.x - x, pos.z - z)); h.set(time, {still: true}); return; }
+        const end = 1 - ease((off.d - flee.len + 1.2) / 1.2); stand(x, z, leap(u, .42, dt)); h.g.scale.setScalar(BIG * Math.max(.01, end)); shade.scale.multiplyScalar(end); h.coat.far(Math.hypot(pos.x - x, pos.z - z)); h.set(time, {still: true}); return; }
       if (away) { away += dt; if (!run && (away > 45 || Math.hypot(pos.x - FROM[0], pos.z - FROM[1]) > 22)) lay(); return; }
       const near = run?.near, fast = Math.min(1, dt * 7); let y = 0, wash = 0; h.g.scale.setScalar(BIG); doing.t += dt;
       if (near && doing.name !== 'watch' && (doing.name !== 'hop' || doing.t >= doing.for)) doing = {name: 'watch', t: 0, for: 1e9};
       if (!run && doing.name === 'watch') doing = {name: 'sit', t: 0, for: 1};
       if (doing.t >= doing.for || reduced && doing.name !== 'watch') doing = reduced ? {name: 'sit', t: 0, for: 1e9} : choose();
-      if (doing.name === 'hop') { const k = part(doing.t, 0, doing.for - .16), i = Math.min(doing.n - 1, Math.floor(k * doing.n)), u = Math.min(1, k * doing.n - i), at2 = (i + ease(u)) / doing.n; here.x = doing.x0 + (doing.x - doing.x0) * at2; here.z = doing.z0 + (doing.z - doing.z0) * at2; const dx = doing.x - doing.x0, dz = doing.z - doing.z0, l = Math.hypot(dx, dz); turn(Math.atan2(dx, dz), dt * 12); if (k < 1) { y = leap(u, .1); h.now.ears = -.4; } else h.pose('sit', fast); if (doing.last !== i && k < 1) { doing.last = i; jump({x: here.x, z: here.z, dx: dx / l, dz: dz / l}, .7); } }
+      if (doing.name === 'hop') { const k = part(doing.t, 0, doing.for - .16), i = Math.min(doing.n - 1, Math.floor(k * doing.n)), u = Math.min(1, k * doing.n - i), at2 = (i + ease(u)) / doing.n; here.x = doing.x0 + (doing.x - doing.x0) * at2; here.z = doing.z0 + (doing.z - doing.z0) * at2; const dx = doing.x - doing.x0, dz = doing.z - doing.z0, l = Math.hypot(dx, dz); turn(Math.atan2(dx, dz), dt * 12); if (k < 1) { y = leap(u, .1, dt); h.now.ears = -.4; } else h.pose('sit', fast); if (doing.last !== i && k < 1) { doing.last = i; jump({x: here.x, z: here.z, dx: dx / l, dz: dz / l}, .7); } }
       else if (doing.name === 'watch') { const up = run?.up, to = Math.atan2(fox.x - here.x, fox.z - here.z); turn(to + .5, dt * 6); h.pose(up ? 'alert' : 'sit', fast); h.now.ears += (.1 - h.now.ears) * fast; h.now.look += (-.4 - h.now.look) * fast; h.now.tilt = up ? .12 * Math.sin(doing.t * 1.7) : 0; }
       else { h.pose(doing.name, fast * .8); h.now.tilt *= 1 - fast; wash = doing.name === 'wash' ? ease(doing.t * 2) * ease((doing.for - doing.t) * 3) : 0; h.now.look += ((doing.name === 'sit' ? .55 * Math.sin(time * 1.1) : doing.name === 'nibble' ? .16 * Math.sin(time * 2.3) : 0) - h.now.look) * fast; if (doing.name === 'nibble') h.now.neck += Math.sin(time * 15) * .012; }
       stand(here.x, here.z, y); h.coat.far(Math.hypot(pos.x - here.x, pos.z - here.z)); h.set(time, {sniff: 1, wash, still: reduced});

@@ -88,7 +88,7 @@ export function giantBoulder(c) {
       const s = run.s, x = C[0] + TOP[0] + D[0] * s, z = C[1] + TOP[1] + D[1] * s, on = s < LONG ? Math.max(y0 + along(s), g(x, z)) : g(x, z), spot = {x, y: on + SOFT * (run.end ? 1 - ease((t - run.end) / .6) : 1), z}, q = run.end ? t - run.end : 0; if (run.end) run.spot = spot; if (q > .7 + JOY) return null;
       const look = aim(mix(C[0] - .7, x, .8), mix(C[1] + 1.2, z, .8) + .2, .3), foot = {x, z};
       if (q > .7) return {state: {action: 'gesture', gesture: 'cheer', u: part(q, .7, .7 + JOY)}, yaw: .1, at: null, pos: foot, look, tight: .3};
-      return {state: trick('mossride', {k: 1 - ease(q / .7), tilt: this.tilt(s) * (run.end ? 1 - ease((t - run.end) / .5) : 1), glee: clamp(run.v / 2.2) * (run.end ? 0 : 1), push: 9}), yaw: WAY, at: spot, flat: true, pos: run.end ? foot : undefined, look, tight: .2};
+      return {state: trick('mossride', {k: 1 - ease(q / .7), tilt: this.tilt(s) * (run.end ? 1 - ease((t - run.end) / .5) : 1), glee: run.glee = (run.glee || 0) + (clamp(run.v / 2.2) * (run.end ? 0 : 1) - (run.glee || 0)) * Math.min(1, dt * 9), push: t - sit}), yaw: WAY, at: spot, flat: true, pos: run.end ? foot : undefined, look, tight: .2};
     },
     /** How steep it is under him; he is long, so it is what lies behind him that counts. */
     tilt(s) { return Math.atan2(along(s - .55) - along(s + .1), .65); },

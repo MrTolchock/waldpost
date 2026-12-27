@@ -60,7 +60,7 @@ function cricketBody() {
 export function fieldCricket(c, spot = HOLE) {
   const g = c.groundY, R = rng(2207), r = (a, b) => a + (b - a) * R(), V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), [hx, hz] = spot, y0 = g(hx, hz), F = [Math.sin(YAW), Math.cos(YAW)], S = [F[1], -F[0]], at = (out, side = 0) => [hx + F[0] * out + S[0] * side, hz + F[1] * out + S[1] * side];
   const sx = at(.62)[0], sz = at(.62)[1] - 1.72, place = {x: hx, z: hz, up: .3, stand: {x: sx, z: sz}, touch: [[hx, y0 + .1, hz, .55], [...at(.3).slice(0, 1), y0 + .1, at(.3)[1], .5]]};
-  let bug = null, blade = null, run = null, clock = 0, where = .27, turn = 0, go = 0, walk = 0, quiet = 0, song = -1, until = 3; const paw = V(), tip = V(), UP = V(0, 1, 0), q = new THREE.Quaternion(), d = V();
+  let bug = null, blade = null, run = null, clock = 0, where = .27, turn = 0, go = 0, walk = 0, quiet = 0, song = -1, until = 3, facing = 0; const paw = V(), tip = V(), UP = V(0, 1, 0), q = new THREE.Quaternion(), d = V();
   const singing = () => { const s = clock - song; if (song < 0 || s > 2.6) return [0, 0]; const up = ease(s / .05 + .4) * (1 - ease((s - 2.45) / .15)), k = CHIRPS.findIndex(a => s >= a && s < a + CHIRP); return [up, k < 0 ? 0 : Math.sin((s - CHIRPS[k]) / CHIRP * TAU * 3.5)]; };
   const sing = level => { song = clock; c.cue('chirp', level); };
   return {
@@ -102,8 +102,8 @@ export function fieldCricket(c, spot = HOLE) {
       else if (near < 3.4 || rain > .3) { to = 0; quiet = Math.max(quiet, 3); } else { quiet -= dt; to = quiet > 0 ? 0 : .5; if (where > .48 && near < 22 && !reduced && (until -= dt) < 0) { until = 5 + R() * 7; sing(clamp(1.05 - near / 20, .05, .8)); } }
       // it walks there head first; back into the hole it turns round at once, as fast as it can
       const rush = to < where - .02 && where > .12, speed = rush ? 1.5 : .3, was = where; if (Math.abs(to - where) > .004) where += Math.sign(to - where) * Math.min(Math.abs(to - where), speed * dt); const moved = Math.abs(where - was); go += moved / SIZE * (to < was ? 1 : 1); walk += ((moved > 1e-5 ? 1 : 0) - walk) * Math.min(1, dt * 14);
-      const want = rush ? Math.PI : face ? -.55 - YAW : where < .1 && turn > 1.6 ? 0 : clamp(turn, 0, .0); turn += Math.atan2(Math.sin(want - turn), Math.cos(want - turn)) * Math.min(1, dt * (rush ? 16 : 5));
-      const [x, z] = at(where), [up, rub] = singing(); bug.position.set(x, g(x, z) + .014, z); bug.rotation.y = YAW + turn; bug.visible = where > .02 || !!run; bug.pose({go, walk, sing: up, rub, feel: clock, look: face ? .25 * Math.sin(clock * 1.1) : .1 * Math.sin(clock * .8)});
+      const want = rush ? Math.PI : face ? -.55 - YAW : where < .1 && turn > 1.6 ? 0 : clamp(turn, 0, .0); turn += clamp(Math.atan2(Math.sin(want - turn), Math.cos(want - turn)), -.8, .8) * Math.min(1, dt * (rush ? 16 : 5));
+      facing += (face - facing) * Math.min(1, dt * 6); const [x, z] = at(where), [up, rub] = singing(); bug.position.set(x, g(x, z) + .014, z); bug.rotation.y = YAW + turn; bug.visible = where > .02 || !!run; bug.pose({go, walk, sing: up, rub, feel: clock, look: .1 * Math.sin(clock * .8) * (1 - facing) + .25 * Math.sin(clock * 1.1) * facing});
       if (t >= 0) { const p = c.gear.paw(paw); blade.visible = !!p && run.hold > .02; if (blade.visible) { const [a, b] = at(.42 - .2 * run.poke, .015 * Math.sin(t * 13)); tip.set(a, y0 + .075, b); d.set(p.x - F[0] * .4, p.y + .35, p.z - F[1] * .4); tip.lerp(d, 1 - ease((t - T.blade) / .35)); d.subVectors(tip, p); const l = d.length(); blade.quaternion.copy(q.setFromUnitVectors(UP, d.normalize())); blade.position.copy(p).addScaledVector(d, l - .66); } } else if (blade) blade.visible = false;
     },
     renew() { where = .5; quiet = 0; turn = 0; until = 1.5; song = -1; },

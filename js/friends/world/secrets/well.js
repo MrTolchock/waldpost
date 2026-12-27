@@ -71,7 +71,7 @@ export function drawWell(c) {
       if (t < T.back) { // what is left goes to the flowers
         const turn = ease(part(t, T.sigh, T.tip)) * (1 - ease(part(t, T.poured + .1, T.back))), tip = ease(part(t, T.tip, T.tip + .6)) * (1 - ease(part(t, T.poured - .1, T.back - .1))), left = 1 - part(t, T.tip + .4, T.poured), yaw = CHILD + turnTo(CHILD, toBed) * turn;
         put(m, inArms(yaw, AHEAD + .1 * tip, HELD - .06 * tip), yaw, 1.75 * tip, 1.2 - .4 * tip, .35 * left * (1 - .6 * tip), .3);
-        if (tip > .72 && left > 0) { once('pour', () => c.cue('pour')); wet = 1; const q = inArms(yaw, AHEAD + .29, HELD - .16); for (run.pours = (run.pours || 0) + dt * 70; run.pours > 1; run.pours--) c.spray.burst(q.x, q.y + y0, q.z, 1, {up: .15, out: .55, wide: .07, floor: g(q.x, q.z), drop: .06}); }
+        if (tip > .72 && left > 0) { once('pour', () => c.cue('pour')); wet = Math.min(1, wet + dt * 4); const q = inArms(yaw, AHEAD + .29, HELD - .16); for (run.pours = (run.pours || 0) + dt * 70; run.pours > 1; run.pours--) c.spray.burst(q.x, q.y + y0, q.z, 1, {up: .15, out: .55, wide: .07, floor: g(q.x, q.z), drop: .06}); }
         return {state: trick('water', tip), yaw, ...base, look: {x: front.x + (bed.x - front.x) * .35 * turn, z: front.z + (bed.z - front.z) * .35 * turn, up: .1}};
       }
       // and back over the rim: he lets go, and it swings out over the shaft
