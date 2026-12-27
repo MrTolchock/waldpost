@@ -512,3 +512,7 @@ For version 12.4. The look of the Rätsel on the iPad and on an upright phone do
 - **Measured** at 844 × 390, 740 × 340 and 667 × 375 for every Aufgabe in `tests/ipad-puzzle-layout-browser.cjs`: nothing is cut off, nothing overlaps. Not tried on a real iPhone.
 - **Muster fortsetzen**: the repeating part is always shown twice in full, so rows have up to 13 fields. On an upright phone these fields are small (about 21 px); the «?» shrinks with them.
 - No new pictures, colours or fonts.
+
+## Movement in the little secrets, 27 December 2026
+
+Poses of the plush friends flow into each other over .24 s, both paws hold the stone at the towers, and boat, pebble, worm, spider, hare, cricket, reeds, stag beetle and the flowers at the well no longer leap from one picture to the next. Models, colours, light and the course of the scenes are unchanged. Before and after of eight scenes shown to the owner, all eight marked good.
