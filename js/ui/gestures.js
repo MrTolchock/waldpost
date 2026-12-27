@@ -10,21 +10,6 @@ const FK=window.FK;
   let pending=[],acted=null,compatibility=null,lastDown=null,inputMethod='unknown';
   const LATE=1500,SAME=700;
   const buttonAt=target=>target?.closest?.('button');
-  // A card that is smaller than a finger (a placed card in a long pattern on an upright phone) also takes a touch just
-  // beside it, inside its own frame: the nearest one whose 44 px square holds the point. Nothing looks different.
-  // [owner's review comment, 27 Dec 2026]
-  const FINGER=44;
-  function touched(x,y,target){
-    const hit=buttonAt(target),frame=hit?null:target?.closest?.('.puzzle-scene');
-    if(!frame)return hit;
-    let near=null,best=Infinity;
-    for(const button of frame.querySelectorAll('button:not(:disabled)')){
-      const r=button.getBoundingClientRect(),dx=Math.abs(x-r.left-r.width/2),dy=Math.abs(y-r.top-r.height/2);
-      if(!r.width||Math.min(r.width,r.height)>=FINGER||dx>FINGER/2||dy>FINGER/2||Math.hypot(dx,dy)>=best)continue;
-      near=button;best=Math.hypot(dx,dy);
-    }
-    return near;
-  }
   function suppressCompatibility(event,button=null){
     compatibility={id:event.pointerId,type:event.pointerType,x:event.clientX,y:event.clientY,button,at:performance.now()};
     if(event.pointerType==='touch')pending.push(compatibility);
@@ -33,7 +18,7 @@ const FK=window.FK;
     const now=performance.now();compatibility=acted=null;pending=pending.filter(p=>now-p.at<LATE);consumed.delete(event.pointerId);lastDown=event;inputMethod=event.pointerType||'unknown';
     if(event.pointerType!=='touch')return;
     if(!event.isPrimary){presses.forEach(p=>p.moved=true);return;}
-    presses.set(event.pointerId,{button:touched(event.clientX,event.clientY,event.target),x:event.clientX,y:event.clientY,moved:false});
+    presses.set(event.pointerId,{button:buttonAt(event.target),x:event.clientX,y:event.clientY,moved:false});
   },true);
   document.addEventListener('pointermove',event=>{
     const press=presses.get(event.pointerId);
@@ -47,7 +32,7 @@ const FK=window.FK;
     const button=press.button;
     // Hit-test the stable button, rather than a picture/text node that an atlas
     // or a counter may replace between down and up. Scrolling is never a tap.
-    if(press.moved||!button.isConnected||button.disabled||touched(event.clientX,event.clientY,document.elementFromPoint(event.clientX,event.clientY))!==button){
+    if(press.moved||!button.isConnected||button.disabled||buttonAt(document.elementFromPoint(event.clientX,event.clientY))!==button){
       FK.playLog?.issue(press.moved?'drag_or_scroll':!button.isConnected?'control_replaced':button.disabled?'disabled':'released_outside',button,event.pointerType);
       suppressCompatibility(event);return;
     }

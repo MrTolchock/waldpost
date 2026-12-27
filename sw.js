@@ -349,6 +349,7 @@ const ASSETS = [
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
   './js/ui/gestures.js',
+  './js/ui/small-targets.js',
   './js/scene/materials.js',
   './assets/forest-friends/character-portraits.webp',
 
@@ -698,6 +699,7 @@ const HASHES = {
   './icons/icon-maskable-512.png':'31d9fc47f5be2240',
   './icons/apple-touch-icon.png':'ff16c4143eed30f2',
   './js/ui/gestures.js':'175c2afdce6abc91',
+  './js/ui/small-targets.js':'0000000000000000',
   './js/scene/materials.js':'2089e1466e993c9e',
   './assets/forest-friends/character-portraits.webp':'de4f63ab4d88b2d8',
 };
