@@ -20,7 +20,7 @@ const seated = (p, u, t, busy) => {
   sit(p, 1); for (const i of [0, 1]) { arm(p, i, -1.22, .02, 1); arm(p, i, -2.0, -.34, chin); } p.legs.forEach((l, i) => { l.rotation.x += Math.sin(t * 5.2 + i * Math.PI) * .3 * swing; });
   if (p.body) { p.body.rotation.x += .1 + .13 * chin; p.body.rotation.z += Math.sin(t * 13) * .07 * place + Math.sin(t * 1.4) * .035 * look; }
   if (p.head) { p.head.rotation.x += -.1 + .06 * chin; p.head.rotation.y += Math.sin((u - .48) / .26 * Math.PI * 2) * .55 * look; p.head.rotation.z += .13 * chin + Math.sin(t * 1.4 - .6) * .07 * look; }
-  p.eyes.forEach(e => { e.scale.y *= 1 - .35 * chin; }); if (p.tail) p.tail.rotation.y += Math.sin(t * (look > .5 ? 6 : 2.4)) * (.16 + .2 * look);
+  p.eyes.forEach(e => { e.scale.y *= 1 - .35 * chin; }); if (p.tail) p.tail.rotation.y += Math.sin(t * 2.4) * .16 * (1 - look) + Math.sin(t * 6) * .36 * look;
 };
 
 export const FOX_TRICKS = {

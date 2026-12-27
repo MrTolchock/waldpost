@@ -81,12 +81,12 @@ export function stagBeetle(c) {
       const sap = new THREE.Mesh(shape(parts), Object.assign(reach(new THREE.MeshPhongMaterial({vertexColors: true, specular: '#fff0cf', shininess: 70})), {name: 'sap'})); sap.name = 'oak sap'; group.add(sap);
       beetle = beetleBody(); group.add(beetle.g);
     },
-    start() { run = {t: 0, back: !there}; if (!there) c.cue('hum', .9); },
+    start() { run = {t: 0, back: !there, up: 0}; if (!there) c.cue('hum', .9); },
     update(t, dt, reduced) {
       run.t = t; const p = last?.at || spot(LOW), end = run.back ? CAME.end : T.end; if (t > end || reduced && t > 3) { return null; }
       const flies = run.back ? t < CAME.land : t > T.open && t < T.fly, d = Math.atan2(p.x - stand.x, p.z - stand.z), base = Math.atan2(OAK[0] + out.x * .6 - stand.x, OAK[1] + out.z * .6 - stand.z) - .1; let want = flies ? d : run.back || t < T.open ? base : .35; let e = want - (run.yaw ??= base); while (e > Math.PI) e -= TAU; while (e < -Math.PI) e += TAU; run.yaw += e * Math.min(1, dt * 5);
       const near = !flies && (run.back || t < T.open), to = near ? [p.x - .55, p.z + 1.2, .8, 2.15] : [mix(stand.x, p.x, .3), stand.z + .9, .75, 1.15], l = run.l ||= [...to]; for (let i = 0; i < 4; i++) l[i] += (to[i] - l[i]) * (1 - Math.exp(-dt * 2.4));
-      const done = !run.back && t > T.fly + .1; return {state: reduced ? {} : done ? {action: 'gesture', gesture: 'wave', u: part(t, T.fly + .1, T.end)} : trick('watch', {k: ease(t / .5) * (run.back ? 1 : 1 - ease((t - T.fly + .3) / .4)), up: clamp((p.y - fy - .9) * .5, -.1, .55)}), yaw: run.yaw, look: {x: 2 * l[0] - stand.x, z: 2 * l[1] - stand.z, up: l[2]}, tight: l[3], close: 1.6};
+      const done = !run.back && t > T.fly + .1; return {state: reduced ? {} : done ? {action: 'gesture', gesture: 'wave', u: part(t, T.fly + .1, T.end)} : trick('watch', {k: ease(t / .5) * (run.back ? 1 : 1 - ease((t - T.fly + .3) / .4)), up: run.up += (clamp((p.y - fy - .9) * .5, -.1, .55) - run.up) * Math.min(1, dt * 9)}), yaw: run.yaw, look: {x: 2 * l[0] - stand.x, z: 2 * l[1] - stand.z, up: l[2]}, tight: l[3], close: 1.6};
     },
     stop() { if (run && !run.back && run.t > T.open) { there = false; away = 0; } else if (run?.back) { there = true; h = LOW; } run = null; },
     idle(dt, time, pos, {reduced}) {

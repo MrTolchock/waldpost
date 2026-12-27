@@ -16,7 +16,7 @@ export function stoneTowers(c) {
   const towers = AWAY.map(([x, z], k) => { const l = Math.hypot(x, z), X = H[0] + x, Z = H[1] + z, s = l - .78; return {k, x: X, z: Z, y: g(X, Z), stand: {x: H[0] + x / l * s, z: H[1] + z / l * s}, n: 0, stones: []}; });
   const place = {x: H[0], z: H[1] + .1, up: .5, stand: {...towers[0].stand}, touch: [[H[0], g(...H) + .2, H[1], .7], ...towers.map(t => [t.x, t.y + .4, t.z, .75])]};
   const load = () => { try { const a = JSON.parse(localStorage.getItem(SAVED)); if (Array.isArray(a) && a.length === 3 && a.every(n => Number.isInteger(n) && n >= 0 && n <= FULL)) return a; } catch { /* a new forest */ } return [...FIRST]; }, save = () => { try { localStorage.setItem(SAVED, JSON.stringify(towers.map(t => t.n))); } catch { /* then only until the game is closed */ } };
-  load().forEach((n, k) => { towers[k].n = n; }); let run = null, built = false, fallen = null; const paw = V(), at = V(), q = new THREE.Quaternion(), e = new THREE.Euler();
+  load().forEach((n, k) => { towers[k].n = n; }); let run = null, built = false, fallen = null; const at = V(), goal = V(), q = new THREE.Quaternion(), e = new THREE.Euler();
   /** Which tower is next: the first that is not full. When all are full, the last one gets one stone too many. */
   const next = () => towers.find(t => t.n < FULL) || towers[2]; const aim = () => { Object.assign(place.stand, next().stand); };
   /** Height of the top of a tower with n stones. */
@@ -24,6 +24,13 @@ export function stoneTowers(c) {
   const slab = (w, h, seed) => { const s = new THREE.SphereGeometry(1, 26, 16), p = s.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), f = Math.sign(y) * Math.min(1, Math.abs(y) ** .42 * 1.04), a = Math.atan2(z, x), l = Math.hypot(x, z) ** .55 * (1 + (fbm(Math.cos(a) * 1.7 + seed, Math.sin(a) * 1.7 + seed) - .5) * .5); p.setXYZ(i, Math.cos(a) * l * w, f * h / 2, Math.sin(a) * l * w * .86); } s.computeVertexNormals(); return s; };
   const TINTS = ['#9a988f', '#87857f', '#a89c86', '#8d9088', '#b1aca0'], col = new THREE.Color(), rock = (tint, seed) => (x, y, z, up) => { col.set(tint).multiplyScalar(.74 + .5 * fbm(x * 16 + seed, z * 16 + y * 40)); if (Math.sin(y * 150 + fbm(x * 6, z * 6 + seed) * 8) > .86) col.multiplyScalar(1.22); return up > .5 && fbm(x * 8 + seed * 3, z * 8) > .62 ? col.lerp(new THREE.Color('#b9bf84'), .45) : col; };
   const settle = (t, i) => { const s = t.stones[i], [, h] = STONES[i]; s.o.position.set(t.x + s.dx, t.y + top(i) + h / 2, t.z + s.dz); s.o.rotation.set(0, s.turn, 0); s.o.visible = i < t.n; };
+  /** The stone in his paws: he draws it out of the heap, carries it between them and lets it down on the tower. `mid`: the middle between his paws; gives where the two take hold of it. */
+  const sides = [V(), V()], grip = mid => {
+    if (!run || run.fell || run.time === undefined) return null; const {t: tw, i, time: t} = run, s = tw.stones[i], [w, h] = STONES[i], f = c.scene.getObjectByName('fox'); if (!s || !f) return null;
+    const yaw = f.rotation.y, sx = Math.sin(yaw), sz = Math.cos(yaw);
+    if (!run.laid) { const out = ease((t - T.grab + .3) / .4), k = ease((t - T.lay + .55) / .55), y = tw.y + top(i) + h / 2; at.copy(mid); at.x += sx * .05; at.z += sz * .05; if (k > 0) at.y = Math.max(at.y, y); at.lerp(goal.set(H[0] - .1, g(H[0] - .1, H[1] + .05) + .05, H[1] + .05), 1 - out).lerp(goal.set(tw.x + s.dx, y, tw.z + s.dz), k); s.o.visible = out > 0; s.o.position.copy(at); s.o.rotation.set(0, mix(yaw, s.turn, k), Math.sin(t * 9) * .03 * out * (1 - k)); }
+    const loose = ease((t - T.lay) / .35), wide = w * .92 + .045 + .08 * loose; sides.forEach((v, n) => { const side = n ? 1 : -1; v.set(at.x + sz * wide * side, at.y + .01 + .03 * loose, at.z - sx * wide * side); }); return sides;
+  };
   const show = () => towers.forEach(t => t.stones.forEach((s, i) => settle(t, i)));
   return {
     kind: 'towers', reach: .5, size: .8, at: H, clear: [H[0], H[1] + .1, 2.6], places: [place],
@@ -44,9 +51,9 @@ export function stoneTowers(c) {
       const cue = (when, name, level) => { if (t >= when && t - dt < when) c.cue(name, level); };
       if (reduced) { if (!run.laid) { run.laid = true; if (run.over) { run.t.n = 0; } this.fresh(); c.cue('knock', .4); } return {state: trick('squat', t / end), yaw: to, look, tight: .8}; }
       cue(T.grab, 'pawstone', .8); cue(T.lay, 'stone', .5); const high = (top(run.i) + STONES[run.i][1]) / 1.72;
-      if (t < T.lay + .1) return {state: trick('stack', {low: ease(t / T.grab) * (1 - ease((t - T.grab - .05) / .45)), hold: ease(t / T.grab), carry: ease((t - T.grab) / .45) * (1 - ease((t - T.turn - .15) / .7)), place: ease((t - T.turn - .15) / .7), high, hush: 0, glad: 0, laugh: 0}), yaw: t < T.up ? heap : heap + (Math.atan2(Math.sin(to - heap - .001), Math.cos(to - heap - .001))) * ease((t - T.up) / (T.turn - T.up)), pos: st, look, tight: .8};
+      if (t < T.lay + .1) return {state: trick('stack', {low: ease(t / T.grab) * (1 - ease((t - T.grab - .05) / .45)), hold: ease(t / T.grab), carry: ease((t - T.grab) / .45) * (1 - ease((t - T.turn - .15) / .7)), place: ease((t - T.turn - .15) / .7), high, hush: 0, glad: 0, laugh: 0, grip}), yaw: t < T.up ? heap : heap + (Math.atan2(Math.sin(to - heap - .001), Math.cos(to - heap - .001))) * ease((t - T.up) / (T.turn - T.up)), pos: st, look, tight: .8};
       const calm = run.over ? T.fall : T.still, hush = ease((t - T.lay) / .4) * (1 - ease((t - calm) / .25)), glad = run.over ? 0 : ease((t - T.still - .1) / .3) * (1 - ease((t - T.end + .35) / .35)), laugh = run.over ? ease((t - T.fallen) / .4) * (1 - ease((t - T.fallEnd + .4) / .4)) : 0;
-      return {state: trick('stack', {low: 0, hold: 1 - ease((t - T.lay) / .35), carry: 0, place: 1 - ease((t - T.lay - .1) / .4), high, hush, glad, laugh, over: run.over ? 1 : 0, start: run.over ? ease((t - T.fall) / .15) * (1 - ease((t - T.fall - .7) / .4)) : 0}), yaw: glad || laugh ? mix(to, .1, .6 * Math.max(glad, laugh)) : to, pos: st, look, tight: .8};
+      return {state: trick('stack', {low: 0, hold: 1 - ease((t - T.lay) / .35), carry: 0, place: 1 - ease((t - T.lay - .1) / .4), high, hush, glad, laugh, grip, over: run.over ? 1 : 0, start: run.over ? ease((t - T.fall) / .15) * (1 - ease((t - T.fall - .7) / .4)) : 0}), yaw: glad || laugh ? mix(to, .1, .6 * Math.max(glad, laugh)) : to, pos: st, look, tight: .8};
     },
     /** Without movement: the stone simply lies there; a full tower begins again. */
     fresh() { const t = run.t; t.n++; save(); show(); },
@@ -56,9 +63,7 @@ export function stoneTowers(c) {
     idle(dt, time, pos, {reduced}) {
       if (fallen) { this.tumble(dt, fallen); if (!run && Math.hypot(pos.x - H[0], pos.z - H[1]) > 14) { fallen = null; show(); } }
       if (!run) { aim(); return; } if (reduced) return; const {t: tw, i, time: t} = run, s = tw.stones[i]; if (t === undefined) return;
-      if (!run.laid) { // between his paws, and in the last moment down on the tower
-        const p = c.gear.paw(paw); if (!p || t < T.grab * .8) return; const f = c.scene.getObjectByName('fox'), yaw = f.rotation.y, sx = Math.sin(yaw), sz = Math.cos(yaw), reachOut = (p.x - f.position.x) * sx + (p.z - f.position.z) * sz + .03 + STONES[i][0] * .35, k = ease((t - T.lay + .4) / .4); at.set(f.position.x + sx * reachOut, p.y + .02 + STONES[i][1] / 2, f.position.z + sz * reachOut);
-        const goal = V(tw.x + s.dx, tw.y + top(i) + STONES[i][1] / 2, tw.z + s.dz); if (k > 0) at.y = Math.max(at.y, goal.y); at.lerp(goal, k); s.o.visible = true; s.o.position.copy(at); s.o.rotation.set(0, mix(yaw, s.turn, k) , Math.sin(t * 9) * .03 * (1 - k)); if (t >= T.lay) { run.laid = true; this.keep(); } return; }
+      if (!run.laid) { if (t >= T.lay) { run.laid = true; this.keep(); } return; }
       const q = t - T.lay; if (!run.over || t < T.fall) { // the whole tower rocks a little, the upper stones more than the lower ones
         const amp = run.over ? .012 + .055 * ease(q / (T.fall - T.lay)) : .05 * Math.exp(-q * 1.7) * (.5 + i / 9), n = i + 1; for (let k = 0; k < n; k++) { const st = tw.stones[k], u = (k + 1) / n, a = Math.sin(q * 8.5 - k * .35) * amp * u; settle(tw, k); st.o.visible = true; st.o.position.x += a * top(k) * .9; st.o.rotation.z = -a * (k ? 1 : 0) * .7; if (k) st.o.position.y += Math.abs(a) * STONES[k][0] * .35; } const beat = Math.floor(q * 8.5 / Math.PI); if (beat > run.clicks && amp > .008) { run.clicks = beat; c.cue('step-rock', Math.min(1, amp * 16)); } return; }
       if (!run.fell) { run.fell = true; const side = Math.atan2(tw.x - tw.stand.x, tw.z - tw.stand.z); tw.stones.forEach((st, k) => { const a = side + r(-.9, .9), h = top(k); st.v.set(Math.sin(a) * h * r(.9, 1.7), r(0, .5), Math.cos(a) * h * r(.9, 1.7)); st.w.set(r(-5, 5), 0, r(-5, 5)); st.rest = k === 0; }); fallen = tw; tw.n = 1; save(); c.cue('stone', 1); }

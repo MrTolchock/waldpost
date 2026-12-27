@@ -405,7 +405,26 @@ function plushModel(id,height){
   if(id!=='fox'){const ball=box.getBoundingSphere(new THREE.Sphere());ball.radius*=2.2;model.traverse(o=>{if(!o.isSkinnedMesh)return;o.boundingSphere=ball.clone().applyMatrix4(o.matrixWorld.clone().invert());o.frustumCulled=true;});}
   const rest=new Map();model.traverse(o=>{if(o.isBone)rest.set(o,{p:o.position.clone(),q:o.quaternion.clone()});});
   const animate=animator(parts),gestures=createGestures(parts,face,id),lively=createLiveliness(parts,id,gestures),manner=MANNERS[id]?.(parts);let clock=0;
+  /* One trick flows into the next, and into standing: where the pose would change from one picture to the next, what is
+     left of the old one fades out within a quarter of a second. A paw that has hold of something (reachTo in secrets/tricks.js)
+     stays on it. `state.cut`: he is somewhere else now, nothing is left of the old pose. */
+  const FLOW=.24,flow=[parts.root,parts.body,parts.head,parts.tail,...parts.arms,...parts.legs,...parts.ears].filter(Boolean).map(o=>({o,p:o.position.clone(),q:o.quaternion.clone(),s:o.scale.clone(),dp:new THREE.Vector3(),dq:new THREE.Quaternion(),ds:new THREE.Vector3(),own:[new THREE.Vector3(),new THREE.Quaternion(),new THREE.Vector3()]})),part=new THREE.Quaternion();let trick=null,flowT=FLOW,mixed=false;
+  /* Where he turns on the spot, his feet step round one after the other, a step for every half radian. */
+  let faced=null,stepping=0,round=0;
+  function steps(dt,moving){
+    const at=root.parent?.rotation.y??0,turned=faced===null?0:Math.atan2(Math.sin(at-faced),Math.cos(at-faced));faced=at;const fast=Math.abs(turned)/Math.max(dt,.001);
+    stepping+=((moving||fast>25?0:ease((fast-.4)/1.4))-stepping)*Math.min(1,dt*14);if(stepping<.01||parts.legs.length!==2)return;round+=Math.min(Math.abs(turned),.3)/.5*Math.PI;
+    parts.legs.forEach((l,i)=>{const up=Math.max(0,Math.sin(round+i*Math.PI))*stepping*(1-ease(Math.abs(l.rotation.x)/.5));l.position.y+=.05*up;l.rotation.x-=.22*up;});
+  }
+  function flowing(dt,now,cut){
+    if(now!==trick){trick=now;flowT=0;for(const f of flow){f.dp.copy(f.p).sub(f.o.position);f.ds.copy(f.s).sub(f.o.scale);f.dq.copy(f.q).multiply(part.copy(f.o.quaternion).invert());if(f.dq.w<0)f.dq.set(-f.dq.x,-f.dq.y,-f.dq.z,-f.dq.w);}}
+    if(cut)flowT=FLOW;
+    if(flowT<FLOW){const k=1-ease(flowT/FLOW);flowT+=dt;mixed=true;for(const f of flow){f.own[0].copy(f.o.position);f.own[1].copy(f.o.quaternion);f.own[2].copy(f.o.scale);f.o.position.addScaledVector(f.dp,k);f.o.scale.addScaledVector(f.ds,k);const q=f.dq,e=f.o.rotation,x=e.x;f.o.quaternion.premultiply(part.set(q.x*k,q.y*k,q.z*k,1-k+q.w*k).normalize());if(Math.abs(e.x-x)>2)e.set(e.x-Math.sign(e.x-x)*Math.PI,Math.PI*Math.sign(e.y)-e.y,e.z-Math.sign(e.z||1)*Math.PI);}for(const a of parts.arms)a.userData.holding?.();}   // (the same turn, written with the angles it had: others add to them)
+    for(const f of flow){f.p.copy(f.o.position);f.q.copy(f.o.quaternion);f.s.copy(f.o.scale);}
+  }
   function update(dt,state={}){
+    for(const a of parts.arms)a.userData.holding=null;
+    if(mixed){mixed=false;for(const f of flow){f.o.position.copy(f.own[0]);f.o.quaternion.copy(f.own[1]);f.o.scale.copy(f.own[2]);}}
     lively.reset();gestures.reset();
     for(const [b,r]of rest){if(b===parts.body||b===parts.head||b===parts.tail||parts.arms.includes(b)||parts.legs.includes(b)){b.position.copy(r.p);}}
     if(parts.body){parts.body.rotation.set(0,0,0);parts.body.scale.set(1,1,1);}parts.root.rotation.set(0,0,0);
@@ -416,7 +435,7 @@ function plushModel(id,height){
     if(!state.reduced){const lasting=LASTING[state.action];if(state.action==='gesture'||lasting){clock+=dt;gestures.play(lasting||state.gesture,state.u||0,clock);}}
     if(state.action==='point')pointPose(parts,state.reduced?1:Math.min(1,state.u??1));
     if(!state.reduced&&root.parent)lively.apply(dt,state,root.parent);
-    gestures.settle();face?.update(dt,gestures.face?{...state,...gestures.face}:state);
+    gestures.settle();if(!state.reduced&&parts.root.rotation.x<.3)steps(dt,state.moving);if(!state.reduced)flowing(dt,state.action==='trick'?state.trick:state.action||null,state.cut);face?.update(dt,gestures.face?{...state,...gestures.face}:state);
   }
   return {root,parts,update,lod,meshes,face,hat:y=>coat?.hat(y),cloak:k=>coat?.cloak(k),paw:parts.arms[1]||parts.body};
 }
