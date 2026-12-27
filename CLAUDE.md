@@ -27,6 +27,16 @@ Open the document for the kind of work at hand: [documentation overview](docs/RE
 
 ## Checking and publishing
 
-- Run the relevant checks in [Development](docs/DEVELOPMENT.md); the quick ones are `node tools/check-design.cjs` and `node --test tests/*.test.cjs`. After runtime or picture changes regenerate the catalogue with `node tools/puzzle-catalogue.cjs`; after visual changes update the consistency audit.
-- Work on a branch. Changes go to `dev`, the development version with Rätsel review. Every push to `dev` bumps the build number: `node tools/dev-version.cjs patch`.
+- `node tools/check.cjs` runs the static checks and model tests, `node tools/check.cjs browser` the browser suites that belong to the changed files ([Development](docs/DEVELOPMENT.md)). `--regen` first writes everything that is generated. After visual changes add to the consistency audit.
+- Work on a branch. Changes go to `dev`, the development version with Rätsel review. `node tools/to-dev.cjs` prepares a branch for it: merges `dev`, gives the build number, regenerates, checks and pushes; `node tools/to-dev.cjs live` waits until it is online.
 - `main` is the children's version. Release `dev` to `main` only when the owner authorizes it and every Rätsel is approved, following the steps in [channels](docs/CHANNELS.md).
+
+## Keep the work short
+
+Every step sends the whole conversation again, so few steps with little output cost least. Never save on the looking and measuring that finds faults before the owner does.
+
+- Use the commands above instead of single checks, and read a log only where something failed. Put independent commands into one call.
+- The code has long lines: find the place with `grep -n … | cut -c1-200`, then read only those lines. Never print generated files (`puzzle-implementation.js`, `sw.js`, catalogue pages), and append to `design/STYLE-AUDIT.md` without reading it.
+- Look at pictures as one sheet of at most 1500 px, not one by one, and afterwards only at what changed. Take the full size only for a detail that cannot be judged otherwise.
+- Build a page to try with `tools/proposal/build.cjs` and look at it with `tools/proposal/try.cjs`; write only its description.
+- One thread does one piece of work. When it is on `dev`, or waits for the owner for longer than an hour, note the state in the project memory, so that a new thread can go on without the long history.
