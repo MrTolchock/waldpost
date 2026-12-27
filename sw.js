@@ -3,7 +3,7 @@ const SCOPE=self.registration.scope;
 // The development copy lives inside the children's site (…/dev/). Each copy keeps its own cache, and the children's
 // worker leaves everything under dev/ alone: it neither answers those requests nor removes their cached files.
 const NESTED=new URL('dev/',SCOPE).href,DEV=/\/dev\/$/.test(new URL(SCOPE).pathname);
-const CACHE = 'farbtupf-v12.3-d12.3.4-waldpost'+(DEV?'-dev':'');
+const CACHE = 'farbtupf-v12.3-d12.3.5-waldpost'+(DEV?'-dev':'');
 const own=url=>url.startsWith(SCOPE)&&(DEV||!url.startsWith(NESTED));
 const INDEX=new URL('index.html',SCOPE).href;
 const ACTIVE_MARKER=new URL('.farbtupf-active-cache',SCOPE).href;
@@ -659,8 +659,8 @@ const HASHES = {
   './js/friends/soundscape.js':'2aa53104b1792b88',
   './js/friends/surround.js':'302252aa74fa768b',
   './js/friends/game.js':'131bf8ed29ffa9db',
-  './':'fc3d931e6ff71490',
-  './index.html':'fc3d931e6ff71490',
+  './':'b254935762f7bbdb',
+  './index.html':'b254935762f7bbdb',
   './css/base.css':'a723c4997d939001',
   './css/screens.css':'06c5700bcd7af543',
   './css/trace.css':'c7fb22d1cb057ecf',
@@ -679,7 +679,7 @@ const HASHES = {
   './assets/waldatelier/discovery.webp':'41b72e4e03b70976',
   './assets/waldatelier/people.webp':'f718a68c558c538d',
   './assets/waldatelier/alphabet.webp':'0d6613bbf5c54cbc',
-  './js/core/util.js':'2f2ac104b7303ef1',
+  './js/core/util.js':'f78bb8f2f8de3cfe',
   './js/core/store.js':'3b34e0a8b53de9e6',
   './js/core/sound.js':'9285b43ed456a155',
   './js/learn/glyphs.js':'ab725f1136abe9b5',
@@ -699,7 +699,7 @@ const HASHES = {
   './icons/icon-maskable-512.png':'31d9fc47f5be2240',
   './icons/apple-touch-icon.png':'ff16c4143eed30f2',
   './js/ui/gestures.js':'175c2afdce6abc91',
-  './js/ui/small-targets.js':'0000000000000000',
+  './js/ui/small-targets.js':'ab10af45a7de42f0',
   './js/scene/materials.js':'2089e1466e993c9e',
   './assets/forest-friends/character-portraits.webp':'de4f63ab4d88b2d8',
 };
