@@ -3,7 +3,7 @@ const SCOPE=self.registration.scope;
 // The development copy lives inside the children's site (…/dev/). Each copy keeps its own cache, and the children's
 // worker leaves everything under dev/ alone: it neither answers those requests nor removes their cached files.
 const NESTED=new URL('dev/',SCOPE).href,DEV=/\/dev\/$/.test(new URL(SCOPE).pathname);
-const CACHE = 'farbtupf-v12.3-d12.3.5-waldpost'+(DEV?'-dev':'');
+const CACHE = 'farbtupf-v12.3-d12.3.6-waldpost'+(DEV?'-dev':'');
 const own=url=>url.startsWith(SCOPE)&&(DEV||!url.startsWith(NESTED));
 const INDEX=new URL('index.html',SCOPE).href;
 const ACTIVE_MARKER=new URL('.farbtupf-active-cache',SCOPE).href;
@@ -349,6 +349,7 @@ const ASSETS = [
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
   './js/ui/gestures.js',
+  './js/ui/small-targets.js',
   './js/scene/materials.js',
   './assets/forest-friends/character-portraits.webp',
 
@@ -411,7 +412,7 @@ const HASHES = {
   './css/players.css':'5ef10d13f70ac056',
   './css/typography.css':'f9eb7a17595ae5b8',
   './js/friends/puzzle-rounds.js':'ea9a13ac7802fd34',
-  './js/friends/puzzle-implementation.js':'3af45778e6a54890',
+  './js/friends/puzzle-implementation.js':'382272524c7c2fe0',
   './js/friends/puzzle-catalogue.js':'7ba42cb000a2fbcc',
   './js/friends/puzzle-levels.js':'3d926d6a478193a0',
   './js/friends/choices.js':'c164765f4b10acdb',
@@ -423,8 +424,8 @@ const HASHES = {
   './js/screens/puzzle-review.js':'b5144ab9fd11543d',
   './js/screens/puzzle-gallery.js':'1249966ec786e596',
   './css/puzzle-review.css':'68a5400809e91605',
-  './js/screens/puzzle.js':'53592621ae4c48bf',
-  './css/puzzle-rounds.css':'1ff4f55a1136390b',
+  './js/screens/puzzle.js':'60776f8768c3ad9e',
+  './css/puzzle-rounds.css':'982dfafbebb8f4b4',
   './assets/waldatelier/puzzle-vocabulary.webp':'f60a27e0c270e405',
   './assets/waldatelier/puzzle-flowers.webp':'78baf1dcf9409af9',
   './js/friends/puzzles.js':'4a65e67c6be044bb',
@@ -658,8 +659,8 @@ const HASHES = {
   './js/friends/soundscape.js':'2aa53104b1792b88',
   './js/friends/surround.js':'302252aa74fa768b',
   './js/friends/game.js':'131bf8ed29ffa9db',
-  './':'fc3d931e6ff71490',
-  './index.html':'fc3d931e6ff71490',
+  './':'b254935762f7bbdb',
+  './index.html':'b254935762f7bbdb',
   './css/base.css':'a723c4997d939001',
   './css/screens.css':'06c5700bcd7af543',
   './css/trace.css':'c7fb22d1cb057ecf',
@@ -678,7 +679,7 @@ const HASHES = {
   './assets/waldatelier/discovery.webp':'41b72e4e03b70976',
   './assets/waldatelier/people.webp':'f718a68c558c538d',
   './assets/waldatelier/alphabet.webp':'0d6613bbf5c54cbc',
-  './js/core/util.js':'f78bb8f2f8de3cfe',
+  './js/core/util.js':'d5152ac02e0f1024',
   './js/core/store.js':'3b34e0a8b53de9e6',
   './js/core/sound.js':'9285b43ed456a155',
   './js/learn/glyphs.js':'ab725f1136abe9b5',
@@ -698,6 +699,7 @@ const HASHES = {
   './icons/icon-maskable-512.png':'31d9fc47f5be2240',
   './icons/apple-touch-icon.png':'ff16c4143eed30f2',
   './js/ui/gestures.js':'175c2afdce6abc91',
+  './js/ui/small-targets.js':'ab10af45a7de42f0',
   './js/scene/materials.js':'2089e1466e993c9e',
   './assets/forest-friends/character-portraits.webp':'de4f63ab4d88b2d8',
 };

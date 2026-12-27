@@ -28,9 +28,16 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
    out.mouseRepeated=run(()=>{fire(b,'pointerdown',1,'mouse');fire(b,'pointerup',1,'mouse');fire(b,'click',1,'mouse');fire(b,'click',1,'mouse');});
    out.keyboard=run(()=>{a.click();a.click();});
    const p=down(box);up(box,p);fire(box,'click',p);out.checkbox=box.checked;
+   // Small cards in a Rätsel frame also take a touch just beside them (review comment of 27 Dec 2026).
+   const frame=document.createElement('div');frame.className='puzzle-scene';frame.style.cssText='position:absolute;left:0;top:400px;width:390px;height:200px';host.append(frame);
+   const small=x=>{const n=make(x,90);n.style.width=n.style.height='22px';n.onclick=()=>{out.hit=x;count++;};frame.append(n);return n;};
+   const left=small(100),right=small(124),touch=(dx,dy,endDx=dx,endDy=dy)=>{count=0;out.hit=0;const r=right.getBoundingClientRect(),o=(x,y)=>({clientX:r.left+11+x,clientY:r.top+11+y}),n=document.elementFromPoint(r.left+11+dx,r.top+11+dy),i=++id;
+    n.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,isPrimary:true,pointerId:i,pointerType:'touch',...o(dx,dy)}));n.dispatchEvent(new PointerEvent('pointerup',{bubbles:true,isPrimary:true,pointerId:i,pointerType:'touch',...o(endDx,endDy)}));
+    n.dispatchEvent(new PointerEvent('click',{bubbles:true,cancelable:true,detail:1,pointerId:i,pointerType:'touch',...o(endDx,endDy)}));return count?out.hit:0;};
+   out.near=[touch(0,19),touch(0,-19),touch(-20,0),touch(0,9,0,14),touch(0,40),touch(60,0)];delete out.hit;
    host.remove();return out;
   });
-  assert.deepEqual(result,{single:1,lateClick:2,lateOther:2,bothLate:2,anonymous:2,shifted:1,fast:8,mouse:2,repeated:1,mouseRepeated:1,keyboard:2,checkbox:true});
+  assert.deepEqual(result,{single:1,lateClick:2,lateOther:2,bothLate:2,anonymous:2,shifted:1,fast:8,mouse:2,repeated:1,mouseRepeated:1,keyboard:2,checkbox:true,near:[124,124,100,124,0,0]});
   console.log('PASS one tap is one action, also when the native click arrives late, twice, elsewhere or without a pointer type; mouse, keyboard and form controls unchanged.');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e.message);process.exit(1);});
