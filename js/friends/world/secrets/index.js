@@ -38,11 +38,14 @@ import {giantBoulder} from './boulder.js';
 import {stoneTowers} from './towers.js';
 import {fieldCricket} from './cricket.js';
 import {letterTree} from './letter-tree.js';
+import {newtPool} from './newts.js';
+import {oldBirch} from './birch.js';
+import {branchHut} from './hut.js';
 import {fitLoose} from '../loose.js';
 
 const ALL = {clock: dandelions, leaves: leafPile, boat: barkBoats, stone: flatStone, puddle: puddles, snowball, pebbles: skipping, web: spiderWeb,
   ants: antHill, hare: hareTracks, balsam: touchMeNot, salamander: fireSalamander, butterfly: peacocks, catchfly: nightCatchfly, mole: moleHill,
-  snake: grassSnake, cattail: bulrushes, circle: stoneCircle, bucket: drawWell, swing: oakSwing, fitness: fitnessTrail, dormouse: dormouseBush, woodpecker: hillWoodpecker, fossil: fossilBank, wall: stoneWall, stag: stagBeetle, boar: boarWallow, windfall: fallenSpruce, deer: stagAtDusk, boulder: giantBoulder, towers: stoneTowers, cricket: fieldCricket, letters: letterTree};
+  snake: grassSnake, cattail: bulrushes, circle: stoneCircle, bucket: drawWell, swing: oakSwing, fitness: fitnessTrail, dormouse: dormouseBush, woodpecker: hillWoodpecker, fossil: fossilBank, wall: stoneWall, stag: stagBeetle, boar: boarWallow, windfall: fallenSpruce, deer: stagAtDusk, boulder: giantBoulder, towers: stoneTowers, cricket: fieldCricket, letters: letterTree, newts: newtPool, birch: oldBirch, hut: branchHut};
 /* A second place for some of them, on the long paths where one met nothing for a while: [which, x, z]. Each is a secret of its
    own, built only when Fuchs comes near it. */
 const SECOND = {ants2: ['ants', 45, -69.5], catchfly2: ['catchfly', 55.5, -85], salamander2: ['salamander', 24.5, 68.5], leaves2: ['leaves', 41, 58.5],
@@ -52,7 +55,7 @@ export const SECRETS = Object.keys(ALL);
 /** Those that are in the game: Andreas picked them on 24 December 2026, in two rounds; the last three and the
     second places came the same evening, when he asked for something in the swamp and on the quiet paths; the well (`bucket`) followed on 25 December. A new one waits here for his choice. */
 export const PICKED = ['clock', 'leaves', 'boat', 'stone', 'puddle', 'snowball', 'pebbles', 'web', 'ants', 'hare', 'balsam', 'salamander', 'butterfly', 'catchfly', 'mole',
-  'snake', 'cattail', 'circle', 'bucket', 'swing', 'fitness', 'dormouse', 'woodpecker', 'fossil', 'wall', 'stag', 'boar', 'windfall', 'deer', 'boulder', 'towers', 'cricket', 'letters', ...Object.keys(SECOND)];
+  'snake', 'cattail', 'circle', 'bucket', 'swing', 'fitness', 'dormouse', 'woodpecker', 'fossil', 'wall', 'stag', 'boar', 'windfall', 'deer', 'boulder', 'towers', 'cricket', 'letters', 'newts', 'birch', 'hut', ...Object.keys(SECOND)];
 const FAR = 46;
 
 /** `kinds`: which of them exist. c: {scene, world, groundY, gear, cue, spray, drop, puff}. */
@@ -70,6 +73,8 @@ export function createSecrets(c, kinds = PICKED) {
     idle(dt, time, pos, env) { for (const s of list) { const on = s === busy || s.built && s.away?.() || near(s, pos, s.group.visible ? FAR + 4 : FAR); if (on) ready(s); s.group.visible = on; if (on) { s.idle(dt, time, pos, env); for (const o of s.loose) if (o.visible) fitLoose(o); } } },
     /** Where no grass may stand: [x, z, radius] round the nearest secret that lies on the ground, or null. */
     clearing(pos) { let best = null, bd = 22; for (const s of list) if (s.clear) { const d = Math.hypot(s.clear[0] - pos.x, s.clear[1] - pos.z); if (d < bd) { bd = d; best = s.clear; } } return best; },
+    /** A roof that keeps the rain off, where one stands near him: {x, z, y, r}, or null. */
+    get roof() { return of.hut?.group.visible ? of.hut.roof : null; },
     renew(kind) { const s = of[kind]; if (s?.built) s.renew(); },
   };
 }

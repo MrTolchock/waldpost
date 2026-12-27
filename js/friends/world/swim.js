@@ -6,7 +6,7 @@
 const STEP = .5, PACE = 2.1, FLOAT = .86, NEAR = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];   // FLOAT: how deep his feet hang below the surface
 
 export function createSwim({world, spray, cue = () => {}, drop = () => {}}) {
-  const T = world.terrain, falls = [T.falls.lip[0] + T.falls.dir[0] * 5.4, T.falls.lip[1] + T.falls.dir[1] * 5.4], pools = T.pools.map(p => ({p, grid: null})), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const T = world.terrain, falls = [T.falls.lip[0] + T.falls.dir[0] * 5.4, T.falls.lip[1] + T.falls.dir[1] * 5.4], pools = T.pools.filter(p => !p.small).map(p => ({p, grid: null})), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const depth = (p, x, z) => { const s = T.site(x, z); return s.still === p.level ? s.still - s.h : -1; };
   const free = (p, x, z) => depth(p, x, z) > .07 && !world.blocked(x, z, .3) && !T.onCrossing(x, z) && Math.hypot(x - falls[0], z - falls[1]) > 1.3;
   const poolAt = (x, z) => pools.find(({p}) => Math.hypot(x - p.x, z - p.z) < p.rx * 1.4 && free(p, x, z)) || null;
@@ -33,7 +33,7 @@ export function createSwim({world, spray, cue = () => {}, drop = () => {}}) {
 
   let pool = null, route = [], after = null, vx = 0, vz = 0, t = 0, flat = 0, wet = false, lastRing = 0, lastStroke = 0, strokes = 0; const at = {x: 0, z: 0, y: 0, yaw: 0};
   const api = {
-    get on() { return !!pool; }, at, poolAt, pools: T.pools,
+    get on() { return !!pool; }, at, poolAt, pools: pools.map(q => q.p),
     /** Where a ray from the camera meets the water of a pool: {x, z}, or null. */
     under(ray) { for (const {p} of pools) { const k = (p.level - ray.origin.y) / ray.direction.y; if (k > 0) { const x = ray.origin.x + ray.direction.x * k, z = ray.origin.z + ray.direction.z * k; if (poolAt(x, z)?.p === p) return {x, z}; } } return null; },
     /** Where on the bank he goes in, coming from (x, z), to swim to `to`. */

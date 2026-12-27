@@ -39,6 +39,20 @@ function body(x, y, z, n, q) {
   return o.lerp(PALE, under * .92);
 }
 
+/* The great spotted woodpecker: black and white, buff below, a red neck and red under its tail. */
+const COAL = C('#17181c'), GLOSS = C('#2b2f3a'), CREAM = C('#f3ead6'), WHITE = C('#fbf8f0'), CRIMSON = C('#d8231f');
+function spotted(x, y, z, n) {
+  const o = C(0), ax = Math.abs(x), q = fbm(x * 190 + 5, z * 190 + y * 160), under = ease((-n.y + .1) / .4);
+  if (z > .1) {
+    o.copy(CREAM); // cheek, throat and brow
+    const cap = y - (.0455 - .1 * Math.max(0, .124 - z)); if (cap > 0) o.lerp(q > .6 ? GLOSS : COAL, ease(cap / .002)); if (z > .158) o.lerp(C('#e9dcc0'), .5);
+    const beard = Math.abs(y - (.0235 - (z - .13) * .22)) / .0042; if (ax > .008 && beard < 1.2 && z < .156) o.lerp(COAL, ease((1.2 - beard) / .3));   // the black stripe from the beak down the neck
+    if (z < .122 && y > .034) o.lerp(CRIMSON, ease((.122 - z) / .003)); else if (z < .112) o.lerp(COAL, ease((.112 - z) / .004) * (1 - under)); return o;
+  }
+  if (z > .068) { o.copy(COAL).lerp(CREAM, under); const side = Math.hypot((z - .085) / .012, (y - .018) / .012); if (ax > .016 && side < 1) o.lerp(WHITE, ease((1 - side) / .3)); if (y > .036) o.lerp(CRIMSON, ease((z - .092) / .004)); const band = Math.hypot((z - .074) / .01, (y + .002) / .02); if (ax > .02 && band < 1) o.lerp(COAL, ease((1 - band) / .3)); return o; }
+  o.copy(COAL).lerp(GLOSS, q * .7).lerp(CREAM, under); if (z < -.022 && under > 0) o.lerp(CRIMSON, ease((-z - .022) / .012) * under); return o;
+}
+
 /** One large feather, from its quill at the origin along -z, its upper side +y. bars: how many pale spots on its outer edge. */
 function vane(long, wide, {bow = .06, point = .35, rows = 7, lean = 0, colour}) {
   const pos = [], idx = [], col = [], c = C(0);
@@ -53,7 +67,9 @@ const FEATHERS = [];   // [part of the arm, how far along it, angle shut, angle 
 for (let i = 0; i < 10; i++) FEATHERS.push([2, i / 9, 93 - i * .5, 82 - 7.2 * i, [.086, .09, .095, .101, .107, .112, .114, .11, .097, .066][i], .0118 - i * .0003]);
 for (let j = 0; j < 9; j++) FEATHERS.push([1, 1 - j / 8.4, 92 + j * 1.1, 82 + j * 2.4, [.084, .083, .082, .081, .08, .078, .074, .066, .056][j], .0125]);
 
-export function greenWoodpecker() {
+/** `pied`: the great spotted woodpecker instead of the green one. */
+export function greenWoodpecker(pied = false) {
+  const plumes = pied ? spotted : plumage;
   const R = rng(4021), bones = [], bone = (at, ...shapes) => { bones.push({at: at && V(...at), shapes}); return bones.length - 1; };
   const HIP = bone([0, 0, 0], {at: [0, 0, -.002], r: [.034, .035, .056]}, {at: [0, .004, -.05], r: [.0225, .0215, .042]});
   const CHEST = bone([0, .004, .045], {at: [0, .002, .046], r: [.0375, .0385, .052]});
@@ -70,7 +86,7 @@ export function greenWoodpecker() {
   const put = (g0, w) => { const g = g0.index ? g0.toNonIndexed() : g0, P = g.attributes.position, N = g.attributes.normal, K = g.attributes.color; for (let i = 0; i < P.count; i++) { pos.push(P.getX(i), P.getY(i), P.getZ(i)); nor.push(N.getX(i), N.getY(i), N.getZ(i)); col.push(K.getX(i), K.getY(i), K.getZ(i)); const l = typeof w === 'number' ? [[w, 1]] : w(i, g); for (let j = 0; j < 4; j++) { I.push(l[j]?.[0] || 0); W.push(l[j]?.[1] || 0); } } };
 
   // the skin
-  const s0 = skin(soft.flatMap(i => bones[i].shapes), {melt: .012, cell: .0033, colour: plumage}), SP = s0.attributes.position, SN = s0.attributes.normal, own = []; for (let i = 0; i < SP.count; i++) own.push(follow(v.fromBufferAttribute(SP, i).clone()));
+  const s0 = skin(soft.flatMap(i => bones[i].shapes), {melt: .012, cell: .0033, colour: plumes}), SP = s0.attributes.position, SN = s0.attributes.normal, own = []; for (let i = 0; i < SP.count; i++) own.push(follow(v.fromBufferAttribute(SP, i).clone()));
   const order = s0.index.array; put(s0, i => own[order[i]]);
   // small feathers over it, laid from the tail forwards like tiles
   const taken = new Map(), cell = .012, key = p => [p.x, p.y, p.z].map(q => Math.floor(q / cell)), free = (p, d) => { const [i, j, k] = key(p); for (let x = i - 1; x <= i + 1; x++) for (let y = j - 1; y <= j + 1; y++) for (let z = k - 1; z <= k + 1; z++) for (const q of taken.get(x + ',' + y + ',' + z) || []) if (q.distanceTo(p) < d) return false; return true; };
@@ -78,7 +94,7 @@ export function greenWoodpecker() {
   for (const i of ids) {
     const p = V().fromBufferAttribute(SP, i), n = V().fromBufferAttribute(SN, i), leg = p.y < -.041 && Math.abs(p.x) > .008, head = p.z > .118; if (p.z > .15 || leg && p.y < -.048 || head && Math.hypot(Math.abs(p.x) - EYE[0], p.y - EYE[1], p.z - EYE[2]) < .0085) continue;
     const size = head ? .0042 : p.z > .09 ? .0062 : .0088; if (!free(p, size * .72)) continue; const kk = key(p).join(','); if (!taken.has(kk)) taken.set(kk, []); taken.get(kk).push(p);
-    const lie = leg ? V(0, -1, -.35) : V(p.x * 2.2, 0, -1); lie.addScaledVector(n, -lie.dot(n)).normalize(); lie.addScaledVector(n, head ? .06 : .1).normalize(); const side = V().crossVectors(lie, n).normalize(), long = size * (1.75 + R() * .3), wide = size * .62, own0 = own[i], base = plumage(p.x, p.y, p.z, n), tone = .92 + R() * .16;
+    const lie = leg ? V(0, -1, -.35) : V(p.x * 2.2, 0, -1); lie.addScaledVector(n, -lie.dot(n)).normalize(); lie.addScaledVector(n, head ? .06 : .1).normalize(); const side = V().crossVectors(lie, n).normalize(), long = size * (1.75 + R() * .3), wide = size * .62, own0 = own[i], base = plumes(p.x, p.y, p.z, n), tone = .92 + R() * .16;
     const g = new THREE.BufferGeometry(), P = [], N = [], K = [], rows = [[0, .55, .8], [.5, 1, .95], [.85, .72, 1.08]], pt = (t, x, k) => { const q = V().copy(p).addScaledVector(n, .0009 - Math.abs(x) * .0009 + t * .0004).addScaledVector(lie, t * long).addScaledVector(side, x * wide), m = V().copy(n).addScaledVector(side, x * .4).addScaledVector(lie, t * .3).normalize(); P.push(q.x, q.y, q.z); N.push(m.x, m.y, m.z); K.push(base.r * k * tone, base.g * k * tone, base.b * k * tone); };
     const quad = (r, q, x0, x1) => { pt(r[0], r[1] * x0, r[2]); pt(r[0], r[1] * x1, r[2]); pt(q[0], q[1] * x0, q[2]); pt(r[0], r[1] * x1, r[2]); pt(q[0], q[1] * x1, q[2]); pt(q[0], q[1] * x0, q[2]); };
     for (let r = 0; r < 2; r++) { quad(rows[r], rows[r + 1], -1, 0); quad(rows[r], rows[r + 1], 0, 1); } const e = rows[2]; pt(e[0], -e[1], e[2]); pt(e[0], 0, e[2]); pt(1, 0, 1.12); pt(e[0], 0, e[2]); pt(e[0], e[1], e[2]); pt(1, 0, 1.12);
@@ -86,7 +102,7 @@ export function greenWoodpecker() {
   }
   // the head's firm parts: beak, eyes; tongue
   const ball = (r, x, y, z, n = 14) => new THREE.SphereGeometry(r, n, Math.round(n * .7)).translate(x, y, z), horn = (x, y, z) => C('#8b8778').lerp(C('#3b3933'), ease((z - .165) / .03)), pieces = [[twig([[0, .0392, .152], [0, .0388, .172], [0, .0366, .199]], .0062, .0011, 9), horn]];
-  for (const s of [-1, 1]) pieces.push([ball(.0052, s * (EYE[0] - .0013), EYE[1], EYE[2], 18), '#f4eedb'], [ball(.0029, s * (EYE[0] + .0016), EYE[1], EYE[2] + .0004), '#0b0907'], [ball(.0008, s * (EYE[0] + .0041), EYE[1] + .0013, EYE[2] + .0013, 8), '#ffffff'], [ball(.0008, s * .0036, .0415, .1605, 6), '#2a2721']);
+  for (const s of [-1, 1]) pieces.push([ball(.0052, s * (EYE[0] - .0013), EYE[1], EYE[2], 18), pied ? '#7c2a1c' : '#f4eedb'], [ball(.0029, s * (EYE[0] + .0016), EYE[1], EYE[2] + .0004), '#0b0907'], [ball(.0008, s * (EYE[0] + .0041), EYE[1] + .0013, EYE[2] + .0013, 8), '#ffffff'], [ball(.0008, s * .0036, .0415, .1605, 6), '#2a2721']);
   const face = shape(pieces); put(face, HEAD); put(shape([[twig([[0, 0, -.004], [0, -.0002, .018], [0, .0009, .0425]], .0052, .001, 8), (x, y, z) => horn(0, 0, z + .157).lerp(C('#c9bf8c'), ease((.022 - z) / .02) * .6)]]), JAW);
   put(shape([[twig([[0, 0, 0], [0, 0, .5], [0, 0, .93]], .0011, .0008, 6), '#d9a59b'], [new THREE.SphereGeometry(.0012, 8, 6).scale(1, 1, 30).translate(0, 0, .96), '#efcfc4']]), TONGUE);
   // legs: scaled shanks, two toes forward and two back
@@ -95,15 +111,15 @@ export function greenWoodpecker() {
   // wings: the flight feathers with the row of coverts over their quills, and the small coverts along the arm
   for (const w of wings) {
     FEATHERS.forEach(([part, along,,, long, wide], i) => { const prim = part === 2, tert = i > 16, spots = Math.round(long / .0125), outer = w.s;
-      put(vane(long, wide, {rows: prim ? 14 : 8, point: prim ? .42 : .3, bow: .05, lean: prim ? outer : 0, colour: (t, s) => { const spot = Math.round(t * 14) % 2 === 0 && t > .12 && t < .95; if (prim) return s === outer ? (spot ? BAR : DARK) : s ? (spot && t < .75 ? C('#8f8e6c') : DARK) : C('#2f2e20'); return C(0).copy(GREEN).lerp(MOSS, s ? (tert || s === outer ? .1 : .5) : .7); }}), w.quills[i]);
-      const cover = vane(long * (prim ? .42 : .5), wide * 1.04, {rows: 5, bow: .05, colour: (t, s) => C(0).copy(GREEN).lerp(MOSS, s ? .25 - t * .3 : .55)}); cover.translate(0, .0011, .004); put(cover, w.quills[i]); });
-    w.small = []; for (const [part, n] of [[0, 5], [1, 7], [2, 4]]) for (let r = 0; r < 3; r++) for (let k = 0; k < n; k++) { const l = .021 - r * .002; const f = vane(l, .0082, {rows: 4, bow: .08, colour: (t, s) => C(0).copy(GREEN).lerp(MOSS, (s ? 0 : .35) + .3 * (1 - t)).multiplyScalar(1 + .06 * r)}); // in the part's own frame: x along the arm, -z back
+      put(vane(long, wide, {rows: prim ? 14 : 8, point: prim ? .42 : .3, bow: .05, lean: prim ? outer : 0, colour: (t, s) => { if (pied) { const bar = Math.round(t * (prim ? 11 : 8)) % 2 === 0 && t > .14 && t < .93; return s && bar ? WHITE.clone() : s ? COAL.clone() : GLOSS.clone(); } const spot = Math.round(t * 14) % 2 === 0 && t > .12 && t < .95; if (prim) return s === outer ? (spot ? BAR : DARK) : s ? (spot && t < .75 ? C('#8f8e6c') : DARK) : C('#2f2e20'); return C(0).copy(GREEN).lerp(MOSS, s ? (tert || s === outer ? .1 : .5) : .7); }}), w.quills[i]);
+      const cover = vane(long * (prim ? .42 : .5), wide * 1.04, {rows: 5, bow: .05, colour: (t, s) => pied ? C(0).copy(i > 12 ? WHITE : COAL).lerp(GLOSS, i > 12 ? 0 : .5 * t) : C(0).copy(GREEN).lerp(MOSS, s ? .25 - t * .3 : .55)}); cover.translate(0, .0011, .004); put(cover, w.quills[i]); });
+    w.small = []; for (const [part, n] of [[0, 5], [1, 7], [2, 4]]) for (let r = 0; r < 3; r++) for (let k = 0; k < n; k++) { const l = .021 - r * .002; const f = vane(l, .0082, {rows: 4, bow: .08, colour: (t, s) => pied ? C(0).copy(part === 0 || part === 1 && k < 2 ? WHITE : COAL).lerp(GLOSS, part ? .3 * (1 - t) : 0) : C(0).copy(GREEN).lerp(MOSS, (s ? 0 : .35) + .3 * (1 - t)).multiplyScalar(1 + .06 * r)}); // in the part's own frame: x along the arm, -z back
       f.rotateY((R() - .5) * .16).translate(w.s * ARM[part][0] * ((k + .5 + (r % 2) * .4) / n), .0024 + r * .0011, .009 - r * -.0005 + (r - 1) * .0075); put(f, w.arm[part]); }
   }
-  tail.forEach((k, i) => { const e = Math.abs(i - 4.5) - .5, long = BIRD.tail * [1, .97, .9, .8, .62][e]; put(vane(long, .0092 - e * .0006, {rows: 12, point: .55, bow: -.03, colour: (t, s) => { const bar = Math.round(t * 12) % 2; return C(0).copy(e < 1 ? DARK : MOSS).lerp(bar ? BAR : MOSS, s && bar ? .32 : .25).lerp(BLACK, .25 + .3 * t); }}), k); });
+  tail.forEach((k, i) => { const e = Math.abs(i - 4.5) - .5, long = BIRD.tail * [1, .97, .9, .8, .62][e]; put(vane(long, .0092 - e * .0006, {rows: 12, point: .55, bow: -.03, colour: (t, s) => { const bar = Math.round(t * 12) % 2; if (pied) return C(0).copy(e < 2 || bar ? COAL : WHITE); return C(0).copy(e < 1 ? DARK : MOSS).lerp(bar ? BAR : MOSS, s && bar ? .32 : .25).lerp(BLACK, .25 + .3 * t); }}), k); });
 
   const g0 = new THREE.BufferGeometry(); g0.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g0.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g0.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g0.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(I, 4)); g0.setAttribute('skinWeight', new THREE.Float32BufferAttribute(W, 4));
-  const g = new THREE.Group(), frame = bones.map(() => { const o = new THREE.Bone(); o.matrixAutoUpdate = false; g.add(o); return o; }), mesh = new THREE.SkinnedMesh(g0, painted()); mesh.name = 'woodpecker'; mesh.frustumCulled = false; mesh.receiveShadow = true;
+  const g = new THREE.Group(), frame = bones.map(() => { const o = new THREE.Bone(); o.matrixAutoUpdate = false; g.add(o); return o; }), mesh = new THREE.SkinnedMesh(g0, painted()); mesh.name = pied ? 'great spotted woodpecker' : 'woodpecker'; mesh.frustumCulled = false; mesh.receiveShadow = true;
   mesh.bind(new THREE.Skeleton(frame, bones.map(b => b.at ? new THREE.Matrix4().makeTranslation(-b.at.x, -b.at.y, -b.at.z) : new THREE.Matrix4())), new THREE.Matrix4()); g.add(mesh);
 
   const X = V(), Y = V(), Z = V(), scaled = V(SIZE, SIZE, SIZE), hip = new THREE.Matrix4(), chest = new THREE.Matrix4(), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), hq = new THREE.Quaternion();

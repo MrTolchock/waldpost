@@ -2,7 +2,7 @@
    feels the steps and slips inside. Fuchs lies down, tickles in the hole with a blade of grass, as children do, and it
    comes out to see, looks at him, lifts its wings and sings for him. The wings beat with every chirp of the recording. */
 import {THREE} from '../../../scene/materials.js';
-import {TAU, ease, lumpy, mesh, painted, part, shape, trick, twig} from './common.js';
+import {TAU, ease, lumpy, mesh, painted, part, shape, trick, twig, whenPainted} from './common.js';
 import {canvasTex, reach} from '../textures.js';
 import {fbm, rng} from '../noise.js';
 
@@ -72,7 +72,7 @@ export function fieldCricket(c, spot = HOLE) {
         // the floor of the hole is the same earth, going in under the hummock
         for (let i = 0; i <= 14; i++) for (let j = 0; j <= 6; j++) { const o = i / 14 * .4, s = (j / 6 - .5) * .24, [x, z] = at(o, s), a = pos.length / 3; pos.push(x, g(x, z) + .0115, z); uv.push(s / size + .5, .5 - Math.max(o, .2) / size); if (i < 14 && j < 6) idx.push(a, a + 7, a + 1, a + 1, a + 7, a + 8); }
         const o = new THREE.BufferGeometry(); o.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); o.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); o.setIndex(idx); o.computeVertexNormals(); if (o.attributes.normal.getY(Math.floor((n + 1) * (n + 1) * .1)) < 0) { for (let i = 0; i < idx.length; i += 3) [idx[i], idx[i + 1]] = [idx[i + 1], idx[i]]; o.setIndex(idx); o.computeVertexNormals(); }
-        const map = new THREE.TextureLoader().load(picture()); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8; turfy = Object.assign(reach(new THREE.MeshLambertMaterial({map, transparent: true, color: new THREE.Color(1.3, 1.26, 1.15), polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1})), {name: 'turf'}); const turf = new THREE.Mesh(o, turfy); turf.name = 'cricket hummock'; turf.receiveShadow = true; group.add(turf); }
+        const map = new THREE.TextureLoader().load(picture()); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8; turfy = Object.assign(whenPainted(reach(new THREE.MeshLambertMaterial({map, transparent: true, color: new THREE.Color(1.3, 1.26, 1.15), polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1})), '#5f7a34'), {name: 'turf'}); const turf = new THREE.Mesh(o, turfy); turf.name = 'cricket hummock'; turf.receiveShadow = true; group.add(turf); }
       const parts = [], face = (x, y) => { let z = .6; while (z > 0 && HUMP(x, z) < y) z -= .004; return z; }, earth = (x, y, z) => new THREE.Color('#7a5536').lerp(new THREE.Color('#b98f62'), clamp(fbm(x * 34, z * 34 + y * 30) * 1.5 - .3));
       // the hole goes into the dark; its edge is smooth from going in and out
       { const n = 40, m = 9, pos = [], idx = [], deep = []; for (let i = 0; i <= m; i++) for (let k = 0; k <= n; k++) { const a = k / n * TAU, w = HOLLOW * 1.03 * (i === m ? .02 : 1 - .16 * (i / m) ** 3), x = Math.cos(a) * w, y = Math.max(-.014, MID + Math.sin(a) * w), z0 = face(Math.cos(a) * HOLLOW, Math.max(.022, MID + Math.sin(a) * HOLLOW)) + .004, [X, Z] = at(mix(z0, -.16, i / m), x); pos.push(X, g(X, Z) + y + .012, Z); deep.push(i / m); if (i < m && k < n) { const p = i * (n + 1) + k, q = p + n + 1; idx.push(p, p + 1, q, p + 1, q + 1, q); } } const o = new THREE.BufferGeometry(); o.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); o.setIndex(idx); o.computeVertexNormals(); parts.push([o, (x, y, z) => earth(x, y, z).lerp(new THREE.Color('#0d0805'), clamp(1.35 - ((x - hx) * F[0] + (z - hz) * F[1]) / .27) ** .6)]); }

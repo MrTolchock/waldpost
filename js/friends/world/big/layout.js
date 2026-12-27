@@ -48,6 +48,7 @@ export const CAVE = {x: 88, z: -54, open: 4.8, sink: 1.1,
 export const POOLS = [
   {id: 'plunge', x: 61.6, z: -50.2, rx: 5.6, rz: 4.6, rot: .6, level: 1.5, depth: 1.2},
   {id: 'pond', x: 35.5, z: -17.5, rx: 10.5, rz: 7.4, rot: -Math.PI / 4, level: .9, depth: 1.3},
+  {id: 'newts', x: -62, z: 86.2, rx: 2.5, rz: 1.75, rot: .15, level: -1.6, depth: .62, small: true},   // the newts' pool in the south-west: too small to swim in
 ];
 export const SWAMP = {x: -18, z: 80, rx: 31, rz: 25, level: -1.2};
 
@@ -75,11 +76,13 @@ GLADES.push([-12, -76.5, 4.8], [8.4, -86.6, 5], [28.6, -84.4, 5.2]);   // the da
 GLADES.push([-86.8, -76.4, 6.4], [-101.2, -49.6, 4.6]);   // the boulders in the north-west: the giant boulder, the stone towers
 
 GLADES.push([-102.5, -9, 4.4], [-86.3, 32, 4.6]);   // behind the meadow: the letter tree, the field cricket
+GLADES.push([-79.5, 58.4, 4.4], [-99.2, 73, 5.2], [-62, 86.4, 5.4]);   // the wood in the south-west: the old birch, the hut of branches, the newts' pool
 
 /* Views without trees [x, z, radius]: the ground stays wood, but no tree stands between the camera (some 14 m south of
    Fuchs and 9 m up) and what he looks at. The first one: the waterfall and its pool. */
 export const VIEWS = [[62.5, -29.5, 7.5], [-11.5, -68, 3.5], [28.5, -75, 3.5], [-87, -66.5, 4], [-68.5, -61.5, 3.5], [-101, -41.5, 3.5], [-62, -53.5, 3], [-69.5, -57.5, 3], [-81.5, -64, 3.5], [-73.5, -63, 2.5],
-  [-101.5, .5, 3.4], [-105, 20, 3.6], [-101.4, 23.5, 4], [-97.5, 30.5, 3.4], [-92, 38.5, 3.2], [-79, 41.5, 3.2], [-72.5, 41, 3.4], [-86, 41, 5], [-82, 38.5, 2.6]];
+  [-101.5, .5, 3.4], [-105, 20, 3.6], [-101.4, 23.5, 4], [-97.5, 30.5, 3.4], [-92, 38.5, 3.2], [-79, 41.5, 3.2], [-72.5, 41, 3.4], [-86, 41, 5], [-82, 38.5, 2.6],
+  [-66, 65.5, 3], [-74, 65.8, 3], [-95.5, 83, 3], [-86, 92.5, 3.5], [-77, 92.8, 3.5], [-69.5, 90, 3], [-93, 76.8, 2.5], [-88.7, 88.1, 3], [-69.4, 63.4, 2.5], [-79.2, 64.4, 2.5], [-73.2, 94.3, 2.5], [-52.4, 84.4, 3.6]];
 
 /* Trails: polylines through the points, drawn as wandering earth paths. */
 export const TRAILS = [
@@ -114,6 +117,7 @@ export const TRAILS = [
   {id: 'spruce-wood', pts: [[-29.5, -59], [-24, -66.5], [-14.5, -72], [-4, -77.4], [8, -82], [19, -81.4], [28, -78.2], [36, -76], [42.5, -77]], w: .7},   // through the dark spruce wood in the north, from Eichhörnchen to the mountain: past the fallen spruce, the wallow and the stag's glade
   {id: 'boulders', pts: [[-48.4, -49.4], [-56, -52], [-62, -59.4], [-68, -66], [-77, -71.4], [-86, -72.4], [-93, -67], [-97, -57.6], [-98, -47], [-97, -35.6], [-94, -27], [-92, -20]], w: .7},   // among the boulders in the north-west, from Dachs round to the deer meadow: past the giant boulder and the stone towers
   {id: 'meadow-round', pts: [[-92, -20], [-97, -14.5], [-100, -6], [-101.8, 3], [-102.4, 12], [-101, 20], [-96.5, 27.4], [-90, 32.6], [-82, 35], [-73, 35.2], [-63.2, 33]], w: .7},   // behind the deer meadow, round to the way to Blaumeise: past the letter tree and the field cricket
+  {id: 'south-west', pts: [[-55.5, 52.2], [-58.5, 57.4], [-65, 59.6], [-73, 59.6], [-81, 60.4], [-88, 65], [-92.4, 70.6], [-94.6, 76.8], [-91.4, 82.4], [-85, 86.6], [-75, 86.8], [-68, 83.8], [-62, 82.4], [-55.6, 81], [-51, 76], [-49.6, 68.4], [-46.5, 60]], w: .7},   // through the wood in the south-west, from Blaumeise round to the Steg: past the old birch, the hut of branches and the newts' pool
 ];
 /* Trails graded into steep ground so that Fuchs can climb it: along the first `ramp` points of the trail the ground
    rises evenly (by the way walked) between the heights given at its points (the hillside's own height at the first and
@@ -188,6 +192,7 @@ export const EXTRAS = {};
 /* Where the red deer go [x, z]: along these lines grow no ferns and no brambles (secrets/stag.js: his way in, his way out). */
 export const DEER_PATHS = [[[31.4, -98.2], [33.9, -96.2], [34.3, -93.2], [33.4, -90.2], [31.9, -88.65], [30.6, -88.2], [29.3, -87.75]], [[29.3, -87.75], [28, -87.3], [26.8, -87.6], [25.6, -89.6], [25.3, -92.8], [26.6, -96.4], [29.6, -98.6]]];
 export const TREES = [
+  [-99.6, 70.4, .9],   // the beech the hut of branches leans on
   [-59.3, 54.2, .62, {kind: 'birch', branch: [1.7, 2.42, .45]}],
   [88.2, -7.4, 3.4, {kind: 'hollow', branch: [-1.8, 2.0, .6]}],   // the owl's old tree: 1.15 m thick, with a hollow
   [-83, -15, 1.35, {kind: 'oak'}],
@@ -228,6 +233,8 @@ SOLIDS.push([25.7, -84.9, .2]);   // the young spruce the stag has rubbed bare (
 SOLIDS.push([-86.6, -79.3, 1.8], [-85.3, -79.2, 1.6], [-84.9, -78.5, 1.1], [-87.5, -79.7, 1.1], [-86.4, -77.8, 1.45], [-87.65, -77.3, 0.7], [-88.15, -76.7, 0.6], [-88.6, -76.15, 0.5], [-83.45, -78.05, 0.55], [-89.8, -79.7, 0.42], [-83.8, -77.05, 0.28], [-82.9, -79.6, 0.36]);   // the giant boulder (secrets/boulder.js)
 SOLIDS.push([-101, -51.2, .32], [-102.62, -51.1, .24], [-99.26, -51.1, .24], [-101.75, -52.65, .24], [-102.95, -53.05, .3], [-99.65, -52.9, .26], [-103.35, -52.25, .2], [-98.7, -52.3, .6]);   // the stone towers and the heap between them (secrets/towers.js)
 SOLIDS.push([-103.7, -10.8, .66], [-86.6, 30.2, .42]);   // the letter tree, the hole of the field cricket
+SOLIDS.push([-79.5, 56.5, .42]);   // the old birch (secrets/birch.js)
+SOLIDS.push(...Array.from({length: 13}, (_, i) => { const a = .2 + .92 + i / 12 * (Math.PI * 2 - 1.84); return [-99.6 + Math.sin(a) * 1.65, 70.4 + Math.cos(a) * 1.65, .42]; }));   // round the hut of branches, open to the south (secrets/hut.js)
 /* What Biber felled for his dam: gnawed stumps [x, z, radius] and trunks lying beside some of them
    [x, z, radius, yaw, length] (colliders; built with the pond site). Each trunk lies against its own stump and
    points towards the pond. The pieces stand at least 4 m apart, south-west of his place and off the trails, so
