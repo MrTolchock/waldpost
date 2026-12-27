@@ -20,9 +20,10 @@ HERE = ROOT / 'design/artwork/sources'
 # if that is not where the calibration puts it (the Igel stands beside the old way in the world, but east of it in the painting)
 TRAILS = {'hill': ([984, 700], None), 'owl-wood': ([1147, 500], [962, 556]), 'spruce-wood': ([619, 226], [945, 155]),
           'boulders': ([460, 243], [250, 411]),
-          'meadow-round': ([250, 411], [410, 694])}
-INSTEAD = {'spruce-wood': (1, 1), 'boulders': (3, 1), 'meadow-round': (1, 5)}           # here those pixels take the place of so many of the way's own first and last points
-ROUND = {'meadow-round': [[260, 648], [300, 686], [352, 700]]}      # painted things in the way: the last stretch passes below the stone circle
+          'meadow-round': ([250, 411], [410, 694]), 'south-west': (None, None)}
+INSTEAD = {'spruce-wood': (1, 1), 'boulders': (3, 1), 'meadow-round': (1, 5), 'south-west': (0, 5)}           # here those pixels take the place of so many of the way's own first and last points
+ROUND = {'meadow-round': [[260, 648], [300, 686], [352, 700]],     # painted things in the way: the last stretch passes below the stone circle
+         'south-west': [[438, 884], [445, 848], [444, 816], [437, 792]]}      # the painted swamp reaches further west than the real one
 S = 6                                                          # drawn larger, then made smaller for soft edges
 OCHRE, BANK = (253, 205, 131), (168, 112, 44)
 
@@ -57,6 +58,9 @@ clone((1284, 700), 42, (1193, 653), 1, soft=5)
 # the tree in the north-west likewise: wood where it stood, the tree a little further up
 clone((180, 200), 42, (287, 194), 1, soft=5)
 clone((287, 194), 37, (258, 166), 1)
+# and the tree in the south-west, a little further out
+clone((392, 850), 42, (296, 874), 1, soft=5)
+clone((296, 874), 37, (258, 896), .95)
 
 
 for (name, (start, end)), way in zip(TRAILS.items(), ways):
@@ -136,6 +140,9 @@ src.paste(Image.fromarray((img * (1 - soft) + fill * grain * soft).round().clip(
 new = smooth([(1213, 134), (1212, 143), (1207, 153), (1199, 163), (1188, 170), (1178, 179), (1168, 189), (1158, 199), (1151, 208)])
 draw(box, [(new[:-9], 6, 17, SHORE), (new, 3.4, 13.8, WATER)])
 draw((1190, 105, 1240, 150), [([(1207, 129), (1220, 128)], 17, 19, EDGE), ([(1207, 129), (1220, 128)], 14, 16, STONE), ([(1206, 126), (1214, 124)], 5, 4, (203, 197, 190)), ([(1212, 134), (1214, 134)], 6, 6, (74, 62, 54))])
+
+# the newts' small pool in the south-west
+draw((420, 900, 470, 945), [([(434, 925), (443, 923)], 13, 21, SHORE), ([(443, 923), (454, 924)], 21, 13, SHORE), ([(434, 925), (443, 923)], 9.4, 17.4, WATER), ([(443, 923), (454, 924)], 17.4, 9.4, WATER)])
 
 clone((1193, 653), 37, (1204, 632), .86)
 

@@ -24,13 +24,18 @@ export function twig(points, r0, r1, sides = 5) {
   for (let i = 0; i <= n; i++) { curve.getPointAt(i / n, o); const r = r0 + (r1 - r0) * i / n; for (let j = 0; j <= sides; j++) { const k = i * (sides + 1) + j; q.fromBufferAttribute(p, k).sub(o).multiplyScalar(r).add(o); p.setXYZ(k, q.x, q.y, q.z); } }
   return g;
 }
+/** Until its pictures have loaded a material would be black; for that moment it shines in one tone of its own. */
+export function whenPainted(material, tone) {
+  let tries = 0; material.emissive.set(tone);
+  const look = () => { if (material.map.image || ++tries > 200) material.emissive.set('#000000'); else setTimeout(look, 40); }; look(); return material;
+}
 /** Pushes the corners of a round shape out and in by up to `k` of its size. */
 export function lumpy(g, k, f = 2, seed = 0) { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), q = 1 + (fbm(x * f + seed, z * f + y * f * .7 + seed) - .5) * 2 * k; p.setXYZ(i, x * q, y * q, z * q); } g.computeVertexNormals(); return g; }
 /** A beech leaf lying flat, its stalk at the origin and its tip towards +z: folded a little along the middle, waved at the rim, curled at the tip. White with darker veins, to be tinted. */
-export function leaf(length = .2, width = .62, curl = .3) {
-  const rows = 5, pos = [], col = [], idx = [];
-  for (let i = 0; i <= rows; i++) { const v = i / rows, w = Math.sin(Math.PI * Math.min(1, v * .94 + .06) ** .8) * width * length * .5 + .002, z = v * length, y = curl * length * v * v; for (const s of [-1, -.5, 0, .5, 1]) { pos.push(s * w, y + Math.abs(s) * w * .35 + Math.sin(v * 17 + s * 2) * .012 * Math.abs(s) * length * 5, z); const k = s ? .84 + .16 * Math.abs(s) + (i % 2 ? .05 : -.05) : .62; col.push(k, k, k); } }
-  for (let i = 0; i < rows; i++) for (let j = 0; j < 4; j++) { const a = i * 5 + j, b = a + 5; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+export function leaf(length = .2, width = .62, curl = .3, fine = true) {   // fine: false for the many of a thick foliage, a third of the triangles
+  const rows = fine ? 5 : 3, across = fine ? [-1, -.5, 0, .5, 1] : [-1, 0, 1], n = across.length, pos = [], col = [], idx = [];
+  for (let i = 0; i <= rows; i++) { const v = i / rows, w = Math.sin(Math.PI * Math.min(1, v * .94 + .06) ** .8) * width * length * .5 + .002, z = v * length, y = curl * length * v * v; for (const s of across) { pos.push(s * w, y + Math.abs(s) * w * .35 + Math.sin(v * 17 + s * 2) * .012 * Math.abs(s) * length * 5, z); const k = s ? .84 + .16 * Math.abs(s) + (i % 2 ? .05 : -.05) : .62; col.push(k, k, k); } }
+  for (let i = 0; i < rows; i++) for (let j = 0; j < n - 1; j++) { const a = i * n + j, b = a + n; idx.push(a, b, a + 1, a + 1, b, b + 1); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
 }
 /** The soft shade right under something that moves. */

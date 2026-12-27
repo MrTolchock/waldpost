@@ -294,12 +294,20 @@ const composed = {
   // drops shaken out of the spider's web, one after another
   tick(ctx, out, t, level) { let end = 0; for (let k = 0; k < 7; k++) end = recorded(ctx, 'drip', out, t + .2 + k * r(.09, .15), {level: level * r(.1, .22), low: 1.3, high: 2}); return end; },
   knock(ctx, out, t, level) { return recorded(ctx, 'knock', out, t, {level}) && recorded(ctx, 'knock', out, t + .24, {level: level * .8}); },
+  // Fuchs' paw on the hollow birch
+  trunk(ctx, out, t, level) { return recorded(ctx, 'hollow', out, t, {level: level * .9, low: .8, high: .92}); },
+  // the hut: a branch falls against the trunk with all its leaves; a paw in the grass while he carries it
+  lean(ctx, out, t, level) { return recorded(ctx, 'hollow', out, t, {level: level * .8, low: .62, high: .7}) && recorded(ctx, 'bush', out, t, {level: level * .7}); },
+  // the bird on the old birch strikes with the first drum roll, always at its own pace (BEATS in world/secrets/birch.js)
+  drumroll(ctx, out, t, level) { return recorded(ctx, 'woodpecker', out, t, {level, take: 0, low: 1, high: 1}); },
+  pawstep(ctx, out, t, level) { return recorded(ctx, 'step-grass', out, t, {level}); },
+  leaves(ctx, out, t, level) { return recorded(ctx, 'rustle', out, t, {level, low: .75, high: .85}); },
   hollow(ctx, out, t, level) { let end = 0; for (let k = Math.floor(r(1, 4)); k > 0; k--) { end = recorded(ctx, 'hollow', out, t, {level: level * r(.6, 1)}); t += r(.28, .5); } return end; },
   // timed to the den-letter animation in css/friends.css: it slides through, the flap claps shut, the letter lands
   letterbox(ctx, out, t, level) { return recorded(ctx, 'paper', out, t + .85, {level: level * .45}) && recorded(ctx, 'flap', out, t + 1.72, {level}) && recorded(ctx, 'land', out, t + 2.2, {level: level * .5}); },
 };
 // What stands in for a sound that has no made-up one of its own.
-const instead = {flutter: 'rustle', inhale: 'sniff', bush: 'rustle', stroke: 'plop', shake: 'rustle', glide: 'snow', heave: 'dig', pat: 'snow', bite: 'crunch', sip: 'lap', roll: 'snow', bark: 'twig', hollowstep: 'twig', bonk: 'knock', thud: 'twig'};
+const instead = {flutter: 'rustle', inhale: 'sniff', bush: 'rustle', stroke: 'plop', shake: 'rustle', glide: 'snow', heave: 'dig', pat: 'snow', bite: 'crunch', sip: 'lap', roll: 'snow', bark: 'twig', hollowstep: 'twig', bonk: 'knock', trunk: 'knock', lean: 'knock', pawstep: 'twig', leaves: 'rustle', drumroll: 'knock', thud: 'twig'};
 export const details = Object.fromEntries(Object.entries({...madeUp, ...Object.fromEntries(Object.entries(instead).map(([name, other]) => [name, madeUp[other]]))}).map(([name, play]) => [name, (ctx, out, noise, t, level = 1) => {
   if (!(composed[name] ? composed[name](ctx, out, t, level) : recorded(ctx, name, out, t, {level}))) play(ctx, out, noise, t, level);
 }]));

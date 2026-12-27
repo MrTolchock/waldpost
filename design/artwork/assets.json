@@ -648,8 +648,8 @@
     {
       "id": "meadow-surfaces",
       "source": "tools/meadow",
-      "files": ["assets/meadow/bark.webp", "assets/meadow/bark-relief.webp", "assets/meadow/burrow.webp"],
-      "method": "Bark of the letter tree and turf of the field cricket's burrow, computed by textures.py; no image generator."
+      "files": ["assets/meadow/bark.webp", "assets/meadow/bark-relief.webp", "assets/meadow/burrow.webp", "assets/meadow/birch.webp", "assets/meadow/birch-relief.webp"],
+      "method": "Bark of the letter tree and of the old birch, and turf of the field cricket's burrow, computed by textures.py; no image generator."
     },
     {
       "id": "task-geometry-and-writing",
