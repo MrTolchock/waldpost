@@ -497,6 +497,13 @@ The last of the six corners. No Rätsel screen, picture or fingerprint changes.
 - **Nothing passes through anything**: `tools/secrets/contact.cjs`. Branches touch his fur by up to 6 cm where he holds them. Beside the birch the tool counts his paws inside the open hollow; measured by hand they stay within the thickness of the bark.
 - **Drawing cost** on a test computer: 482,000 to 613,000 triangles in all at the three places (389,000 to 518,000 without them). The pool is the heaviest, about like the old orchard. Not measured on the iPad.
 
+## Review before 12.3 — 27 December 2026
+
+Movement only; how the scenes look and what happens in them stays.
+
+- **Wild boar**: while she rolls the sow stays in the mud (she used to hang up to 11 cm above it). The bold piglet gallops the whole way home instead of appearing halfway, turns with small steps, and trots back by itself when Fuchs leaves in the middle.
+- **Red deer, stag beetle, fossil, green woodpecker**: Fuchs goes from one pose into the next without a jump. He really waves to the stag now: the gesture `wave` was named in the scene but did not exist.
+
 ## Phone held sideways and patterns — 27 December 2026
 
 For version 12.4. The look of the Rätsel on the iPad and on an upright phone does not change, except for the longer pattern rows.
