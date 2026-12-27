@@ -38212,11 +38212,11 @@
     "puzzle:friends-ibex@4806a58aa544cbd6": {
       "key": "puzzle:friends-ibex",
       "revision": "4806a58aa544cbd6",
-      "status": "improve",
+      "status": "approved",
       "note": "on the phone on upright position sometimes does not work to click buttons and to put wrongly placed answer back to answers",
-      "at": "2026-12-27T21:19:25.312Z",
+      "at": "2026-12-27T21:23:05.765Z",
       "seen": true,
-      "operation": "7e402354-413c-412b-ac19-878ecac23703"
+      "operation": "08770a38-c711-4cd1-8fe4-5f77e0d93998"
     },
     "friends-ibex/bauen-8@62de25bd0d269d17": {
       "key": "friends-ibex/bauen-8",
@@ -38415,6 +38415,15 @@
       "at": "2026-12-27T21:22:55.420Z",
       "seen": true,
       "operation": "51b0354e-d510-4e71-8fdd-e9ff5288ebe4"
+    },
+    "friends-ibex/bauen-31@7748451093cc5026": {
+      "key": "friends-ibex/bauen-31",
+      "revision": "7748451093cc5026",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-27T21:23:02.565Z",
+      "seen": true,
+      "operation": "a3d34dc0-21fa-4a96-8780-40de3c64a5b4"
     }
   },
   "history": [
@@ -38777,6 +38786,15 @@
       "at": "2026-12-23T09:38:14.201Z",
       "seen": true,
       "operation": "6779dad6-bf7d-4d2b-b3bd-1bf18afea95c"
+    },
+    {
+      "key": "puzzle:friends-ibex",
+      "revision": "4806a58aa544cbd6",
+      "status": "improve",
+      "note": "on the phone on upright position sometimes does not work to click buttons and to put wrongly placed answer back to answers",
+      "at": "2026-12-27T21:19:25.312Z",
+      "seen": true,
+      "operation": "7e402354-413c-412b-ac19-878ecac23703"
     }
   ],
   "deletedNotes": [
