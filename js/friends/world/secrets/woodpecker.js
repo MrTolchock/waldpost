@@ -126,7 +126,9 @@ export function hillWoodpecker(c) {
       if (!act && t > .3) return null;
       // the camera looks half-way between him and `look`: so that lies as far beyond the bird as he stands before it
       const b = was?.at || V(FEED[0], m0 + .2, FEED[1]), far = on === 'ground' ? 0 : 1, to = far ? [b.x - .1, b.z + 2.6, .5 + (b.y - m0) * .75, 1.55] : [Math.min(b.x, FEED[0] + .5) - .5, b.z + 1.95, .45, 2.2], k = 1 - Math.exp(-dt * (far ? 7 : 2.6)), l = run.l ||= [...to]; for (let i = 0; i < 4; i++) l[i] = mix(l[i], to[i], k);
-      return {state: reduced ? {} : far ? trick('gaze', .5) : trick('hush', .06 + .8 * Math.min(1, t / 18)), yaw: Math.atan2(b.x - stand.x, b.z - stand.z), look: {x: 2 * l[0] - stand.x, z: 2 * l[1] - stand.z, up: l[2]}, tight: l[3]};
+      if (!far) run.away = 0; else run.away = (run.away || 0) + dt; const quiet = .06 + .8 * Math.min(1, t / 18);
+      // when it has flown up his paw comes down from his mouth, and goes over his eyes to look after it
+      return {state: reduced ? {} : far && run.quiet ? run.away < .3 ? trick('hush', mix(run.quiet, 1, run.away / .3)) : trick('gaze', Math.min(.5, (run.away - .3) * .35)) : far ? trick('gaze', Math.min(.5, run.away * .35)) : trick('hush', run.quiet = quiet), yaw: Math.atan2(b.x - stand.x, b.z - stand.z), look: {x: 2 * l[0] - stand.x, z: 2 * l[1] - stand.z, up: l[2]}, tight: l[3]};
     },
     stop() { run = null; if (act && on === 'ground') begin([['turn', .5], ['fly', 2.35], ['climb', 3]]); },
     idle(dt, time, pos, {reduced}) {

@@ -49,7 +49,7 @@ export function stagAtDusk(c) {
       const due = run.due, moves = due + run.long + MOVES, end = due + run.long + END; if (t > end) return null; run.t = t; run.turned = t > moves;
       if (!run.called && t >= due) { run.called = true; if (call < 0) speak(1); } if (t >= .25 && t - dt < .25 && mode === 'in') c.cue('twig', .7); if (t >= 2.2 && t - dt < 2.2 && mode === 'in') c.cue('rustle', .4); if (t >= moves && t - dt < moves) c.cue('rustle', .35);
       const p = now || {x: ex, z: ez}, k = ease(t / 1.5), tx = clamp(mix(p.x, ex, .55), 27, 32.5), tz = clamp(mix(p.z, ez, .55), -91, ez), yaw = Math.atan2(p.x - stand.x, p.z - stand.z), quiet = 3.4;
-      const what = reduced ? {} : t < quiet && due > 2 ? trick('hush', t / quiet) : t < moves ? trick('watch', {k: due > 2 ? ease((t - quiet) / .6) : ease(t / .6), up: .3 * ease((t - due) / 1.2)}) : {action: 'gesture', gesture: 'wave', u: part(t, moves, end)};
+      const what = reduced ? {} : t < quiet && due > 2 ? trick('hush', t / quiet) : t < moves ? trick('watch', {k: (due > 2 ? ease((t - quiet) / .6) : ease(t / .6)) * (1 - ease((t - moves + .5) / .5)), up: .3 * ease((t - due) / 1.2)}) : {action: 'gesture', gesture: 'wave', u: part(t, moves, end)};
       return {state: what, yaw, look: {x: 2 * mix(stand.x, tx, mix(.75, .5, ease((t - due + 4) / 3))) - stand.x, z: 2 * mix(stand.z, tz, .28) - stand.z, up: .5 * k}, tight: mix(.8, 1.05, ease((t - due + 2) / 2.5))};
     },
     stop() { run = null; },

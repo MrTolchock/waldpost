@@ -5,7 +5,7 @@ import {THREE} from '../../../scene/materials.js';
 import {TAU, ease, lumpy, mesh, painted, part, trick, twig} from './common.js';
 import {fbm, rng} from '../noise.js';
 
-const BANK = [109, 21], SLAB = [109.15, 22.72], HALF = .47, DEEP = .4, TILT = .5, HIGH = .25, NX = 118, NY = 100, T = {fall: 1.1, brush: .55, strokes: 6, stroke: .52, blow: 3.75, out: .92, gone: 1.7, end: 8.6};
+const BANK = [109, 21], SLAB = [109.15, 22.72], HALF = .47, DEEP = .4, TILT = .5, HIGH = .25, NX = 118, NY = 100, T = {fall: 1.1, brush: .55, strokes: 6, stroke: .52, blow: 3.75, out: .92, gone: 1.7, end: 9.5};
 const mix = (a, b, k) => a + (b - a) * k, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), bump = (d, r) => d < r ? (1 - (d / r) ** 2) ** 2 : 0;
 
 /* Every fossil is a height over the slab (m) at (x, y); `y` points up the slab. It returns 0 where there is only stone. */
@@ -97,12 +97,12 @@ export function fossilBank(c) {
         const s = t - T.brush, k = s / T.stroke, i = Math.floor(k), f = k - i;
         const w = -Math.cos(clamp(k, 0, T.strokes) * Math.PI), power = Math.sin(f * Math.PI);
         if (s > 0 && i < T.strokes) { const far = (i + f) / T.strokes; for (const [u, r] of [[-.3, .16], [-.08 + .1 * far, .19], [.1 + .14 * far, .15]]) wipe(u, .3 * w, r, dt * 2.6 * power); if (i > run.step) { run.step = i; c.cue('dig', .3); } if (!reduced && R() < .8 * power) toss(on(mix(-.25, .3, R()), .3 * w, .06), V((R() - .3) * .5, .5 + R() * .4, (i % 2 ? 1 : -1) * (.3 + R() * .5)), .8); }
-        return {state: trick('sweep', {k: ease(t / .4) * (1 - ease((t - T.brush - T.strokes * T.stroke + .1) / .35)), w}), yaw: yaw + Math.PI * ease(part(t, .0, .45)) * (1 - ease(part(t, T.blow - .5, T.blow))), look, tight: near};
+        return {state: trick('sweep', {k: ease(t / .4) * (1 - ease((t - T.brush - T.strokes * T.stroke + .22) / .3)), w}), yaw: yaw + Math.PI * ease(part(t, .0, .45)) * (1 - ease(part(t, T.blow - .5, T.blow))), look, tight: near};
       }
       const s = t - T.blow, out = clamp((s - T.out) / (T.gone - T.out)); if (s > T.out && !run.blown) { run.blown = true; c.cue('blow', 1); }
       if (out > 0 && !run.clean) { const front = mix(-HALF * 1.2, HALF * 1.35, ease(out)); for (let i = 0; i < N; i++) if (U[i] < front) clear[i] = Math.min(1, clear[i] + dt * 8); dirty = true; if (!reduced) { for (let k = 0; k < 2; k++) toss(on(front, (R() - .5) * DEEP * 1.6, .03), V(1 + R(), .5 + R() * .7, (R() - .5) * .5), .8); if (t - run.last > .16) { run.last = t; const p = on(front, (R() - .5) * .4, .06); c.puff(p.x, p.y, p.z, 2); } } if (out >= 1) { run.clean = true; clear.fill(1); } }
       if (s < 3.1) return {state: trick('blow', Math.min(.5, s / 3.4)), yaw, look, tight: near};
-      const m = s - 3.1; return {state: m < .9 ? trick('blow', .5 - .2 * 0) : {action: 'gesture', gesture: 'cheer', u: clamp((m - .9) / 1.75)}, yaw, look, tight: near};
+      const m = s - 3.1; return {state: m < .9 ? trick('blow', .5) : {action: 'gesture', gesture: 'cheer', u: clamp((m - .9) / 1.75)}, yaw, look, tight: near};
     },
     stop() { if (run && !run.fresh) { clear.fill(0); which = (which + 1) % FOSSILS.length; lay(which); } run = null; },
     idle(dt) {
