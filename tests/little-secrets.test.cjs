@@ -48,3 +48,8 @@ test('no two of Fuchs’ tricks share a name, for the later one would silently t
   const s=fs.readFileSync(path.join(__dirname,'..',file),'utf8'),a=s.indexOf(from),own=[...s.slice(a,s.indexOf(to,a+from.length)).matchAll(/^\s*(\w+)\(p\b[^)]*\)\s*\{/gm)].map(m=>m[1]);assert.ok(a>=0&&own.length>10,file+' was read');names.push(...own);}
  assert.deepEqual(names.filter((n,i)=>names.indexOf(n)!==i),[]);
 });
+
+test('every gesture that a little secret asks for exists', () => {
+  const fs = require('node:fs'), path = require('node:path'), root = path.join(__dirname, '../js/friends'), gestures = fs.readFileSync(path.join(root, 'gestures.js'), 'utf8'), dir = path.join(root, 'world/secrets');
+  for (const file of fs.readdirSync(dir)) for (const [, name] of fs.readFileSync(path.join(dir, file), 'utf8').matchAll(/gesture: '(\w+)'/g)) assert.match(gestures, new RegExp('\\n  ' + name + ': \\['), `${file}: ${name}`);
+});
