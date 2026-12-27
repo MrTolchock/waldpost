@@ -10,20 +10,20 @@ const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0), 
 /** The beech (layout.js TREES), which way the hut is open, how far out the branches stand, how high they lean on the trunk, how thick it is there. */
 const TREE = [-99.6, 70.4], OPEN = .2, FOOT = 1.95, HIGH = 2.1, TRUNK = .53, LONG = 2.65, SEAT = 1.02;
 /** Where a branch stands before his chest while he carries it (to his side, ahead of him), and at which places along it he holds it. */
-const HOLD = [.27, .45], GRIP = [.46, .66], PACE = 2.6, TIP = .3;   // TIP: how far it leans away from him, clear of his face
+const HOLD = [.27, .45], GRIP = [.46, .66], PACE = 3.3, TIP = .3;   // TIP: how far it leans away from him, clear of his face
 const LEAN = Math.atan2(FOOT - TRUNK - .035, HIGH);
 /** How a pole falls that leans a little and is pushed: its angle every 1/60 s, until it rests against the trunk. */
 const FALL = (() => { const out = []; let a = TIP, v = .3; for (let i = 0; i < 150; i++) { v += 3 * 9.8 / (2 * LONG) * Math.sin(a) / 60; a += v / 60; if (a > LEAN) { a = LEAN; v = Math.abs(v) > .25 ? -.2 * v : 0; } out.push(a); } return out; })();
 const LANDS = FALL.findIndex(a => a >= LEAN - 1e-6) / 60, fallen = t => FALL[Math.min(FALL.length - 1, Math.max(0, Math.floor(t * 60)))];
 /** What he does with one branch (s): bends down to it, lifts it, turns with it, [walks], sets it down, pushes. */
-const DO = {grab: .5, lift: .6, set: .3, push: .4};
+const DO = {grab: .36, lift: .42, set: .22, push: .32};
 
 export function branchHut(c) {
   const g = (x, z) => c.world.terrain.surface(x, z), [tx, tz] = TREE, y0 = g(tx, tz), at = (a, d) => [tx + Math.sin(a) * d, tz + Math.cos(a) * d], turnBy = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a)), [sx, sz] = at(OPEN, 2.7), [ix, iz] = at(OPEN, SEAT);
   /** His place and the way he looks when the foot of a branch is to stand at (x, z). */
   const behind = (x, z, yaw) => [x - Math.cos(yaw) * HOLD[0] - Math.sin(yaw) * HOLD[1], z + Math.sin(yaw) * HOLD[0] - Math.cos(yaw) * HOLD[1]];
-  /** The six branches that are his work: where each stands in the end, and where it lies now. */
-  const POLES = [[-1, 1.66, 0], [-1, 1.13, 1], [-1, .6, 2], [1, 1.66, 0], [1, 1.13, 1], [1, .6, 2]].map(([s, a, k], id) => { const way = OPEN + s * a, foot = at(way, FOOT), [px, pz] = at(OPEN + s * 1.2, 3.55), out = OPEN + s * (1.35 + (s > 0 ? .35 : 0)), lie = [px + Math.cos(out) * (k - 1) * .2, pz - Math.sin(out) * (k - 1) * .2]; return {id, s, way, foot, lie, out, state: 'lies', from: behind(...lie, out), to: behind(...foot, way + Math.PI)}; });
+  /** The four branches that are his work (more stand already, so that building does not take long): where each stands in the end, and where it lies now. */
+  const POLES = [[-1, 1.13, 0], [-1, .6, 1], [1, 1.13, 0], [1, .6, 1]].map(([s, a, k], id) => { const way = OPEN + s * a, foot = at(way, FOOT), [px, pz] = at(OPEN + s * 1.2, 3.55), out = OPEN + s * (1.35 + (s > 0 ? .35 : 0)), lie = [px + Math.cos(out) * (k - 1) * .2, pz - Math.sin(out) * (k - 1) * .2]; return {id, s, way, foot, lie, out, state: 'lies', from: behind(...lie, out), to: behind(...foot, way + Math.PI)}; });
   const place = {x: tx, z: tz, up: 1, stand: {x: sx, z: sz}, touch: [[ix, y0 + .8, iz, 1.1], [tx, y0 + 1.2, tz, 1.2], ...[-1, 1].map(s => { const [x, z] = at(OPEN + s * 1.3, 4.2); return [x, y0 + .2, z, .8]; })]};
   let run = null, drops = null; const paws = [V(), V()], pos = {x: 0, z: 0}, D = V(), F = V(), S = V(), Q = new THREE.Quaternion(), M = new THREE.Matrix4(), A = V(); let wet = [];
   /** A branch with its foot at F, along the direction D; `out`: the side its leaves are on. */
@@ -44,8 +44,8 @@ export function branchHut(c) {
   function plan(x, z) {
     const list = []; let here = [x, z]; const go = to => { const l = Math.hypot(to[0] - here[0], to[1] - here[1]); if (l > .06) list.push({what: 'walk', from: here, to, lasts: l / PACE}); here = to; }, todo = POLES.filter(p => p.state !== 'stands');
     if (todo.length) { const side = Math.sign(turnBy(OPEN, Math.atan2(x - tx, z - tz))) || 1; todo.sort((a, b) => (a.s === side ? 0 : 1) - (b.s === side ? 0 : 1) || a.id - b.id); let last = null;
-      for (const p of todo) { if (last && last.s !== p.s) go(at(OPEN, 3.5)); go(p.from); list.push({what: 'grab', p, lasts: DO.grab}, {what: 'lift', p, lasts: DO.lift}); const l = Math.hypot(p.to[0] - here[0], p.to[1] - here[1]); list.push({what: 'carry', p, from: here, to: p.to, lasts: l / 1.9 + .25}, {what: 'set', p, lasts: DO.set}, {what: 'push', p, lasts: DO.push}); here = p.to; last = p; }
-      list.push({what: 'admire', lasts: 1.5}); go(at(OPEN, 3.2)); }
+      for (const p of todo) { if (last && last.s !== p.s) go(at(OPEN, 3.5)); go(p.from); list.push({what: 'grab', p, lasts: DO.grab}, {what: 'lift', p, lasts: DO.lift}); const l = Math.hypot(p.to[0] - here[0], p.to[1] - here[1]); list.push({what: 'carry', p, from: here, to: p.to, lasts: l / 2.8 + .2}, {what: 'set', p, lasts: DO.set}, {what: 'push', p, lasts: DO.push}); here = p.to; last = p; }
+      list.push({what: 'admire', lasts: 1.1}); go(at(OPEN, 3.2)); }
     go(at(OPEN, 2.5)); go([ix, iz]); list.push({what: 'turn', lasts: .55}, {what: 'sit', lasts: 14}, {what: 'up', lasts: .6}); let t = 0; for (const s of list) { s.at = t; t += s.lasts; } return list;
   }
   return {
@@ -55,6 +55,7 @@ export function branchHut(c) {
       // what stands already: long branches side by side round the back, thinner ones between them, old leaves and ferns over them
       const lean = (way, long, opt) => { const d = V(Math.sin(way + Math.PI) * Math.sin(LEAN), Math.cos(LEAN), Math.cos(way + Math.PI) * Math.sin(LEAN)), out = V(Math.sin(way), .2, Math.cos(way)), s = V().crossVectors(d, out).normalize(), n = V().crossVectors(s, d), [x, z] = at(way, FOOT); branch(parts, R, {long, into: new THREE.Matrix4().makeBasis(s, d, n).setPosition(x, g(x, z) - .02, z), ...opt}); };
       for (let k = 0; k < 8; k++) lean(OPEN + 2.03 + k / 7 * (TAU - 4.06), LONG + r(-.15, .2), {leaves: 1.15, fresh: k % 3 !== 1, thick: r(.04, .054)});
+      for (const s of [-1, 1]) lean(OPEN + s * 1.66, LONG, {leaves: 2, bushy: 1.5, from: .42});
       for (let k = 0; k < 7; k++) lean(OPEN + 2.2 + k / 6 * (TAU - 4.4), LONG * r(.72, .95), {leaves: 1.3, fresh: k % 2 === 0, thick: .026});
       // the bed inside: dry leaves, thick where he sits
       for (let k = 0; k < 330; k++) { const a = r(0, TAU), d = Math.sqrt(R()), [cx, cz] = at(OPEN, SEAT + .1), x = cx + Math.cos(a) * d * .82, z = cz + Math.sin(a) * d * .72; if (Math.hypot(x - tx, z - tz) < TRUNK + .03) continue; parts.push([leaf(r(.11, .18), .64, r(.1, .35), false).rotateX(r(-.4, .25)).rotateY(r(0, TAU)).translate(x, g(x, z) + r(.005, .07) * (1.15 - d), z), C(AUTUMN[Math.floor(R() * AUTUMN.length)]).multiplyScalar(r(.7, 1.12))]); }
@@ -62,7 +63,7 @@ export function branchHut(c) {
       // stones at its foot
       for (let k = 0; k < 9; k++) { const w = OPEN + 1.95 + k / 8 * (TAU - 3.9), [x, z] = at(w + r(-.06, .06), FOOT + r(.1, .2)), s = r(.07, .13); parts.push([lumpy(new THREE.SphereGeometry(s, 16, 11), .16, 5, k).scale(1.2, .72, 1).rotateY(k).translate(x, g(x, z) + s * .35, z), (X, y, Z, up) => C('#8d877b').multiplyScalar(.8 + .4 * fbm(X * 22, Z * 22 + y * 16)).lerp(C('#7f9c3d'), clamp((up - .3) * 2) * clamp((fbm(X * 6 + 4, Z * 6) - .36) * 5))]); }
       group.add(mesh(parts, 'hut', true));
-      for (const p of POLES) { const own = []; branch(own, rng(90 + p.id * 7), {leaves: 2, bushy: 1.5, from: p.id % 3 === 2 ? .52 : .42}); p.o = mesh(own, 'branch'); p.o.name = 'branch ' + p.id; group.add(p.o); rest(p); }
+      for (const p of POLES) { const own = []; branch(own, rng(90 + p.id * 7), {leaves: 2, bushy: 1.5, from: p.id % 2 ? .52 : .42}); p.o = mesh(own, 'branch'); p.o.name = 'branch ' + p.id; group.add(p.o); rest(p); }
       // in the rain: drops that run off the ends of the leaves at the door
       drops = new THREE.InstancedMesh(new THREE.SphereGeometry(.011, 7, 6).scale(1, 1.5, 1), painted(), 10); drops.name = 'drops'; drops.frustumCulled = false; drops.visible = false; group.add(drops); wet = Array.from({length: 10}, (_, i) => ({a: OPEN + (i % 2 ? 1 : -1) * r(.62, .95), d: r(1.2, 1.8), t: r(0, 1), s: r(.8, 1.4)}));
     },

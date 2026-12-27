@@ -3,7 +3,7 @@ const SCOPE=self.registration.scope;
 // The development copy lives inside the children's site (…/dev/). Each copy keeps its own cache, and the children's
 // worker leaves everything under dev/ alone: it neither answers those requests nor removes their cached files.
 const NESTED=new URL('dev/',SCOPE).href,DEV=/\/dev\/$/.test(new URL(SCOPE).pathname);
-const CACHE = 'farbtupf-v12.2-d12.2.7-waldpost'+(DEV?'-dev':'');
+const CACHE = 'farbtupf-v12.2-d12.2.8-waldpost'+(DEV?'-dev':'');
 const own=url=>url.startsWith(SCOPE)&&(DEV||!url.startsWith(NESTED));
 const INDEX=new URL('index.html',SCOPE).href;
 const ACTIVE_MARKER=new URL('.farbtupf-active-cache',SCOPE).href;
@@ -535,7 +535,7 @@ const HASHES = {
   './js/friends/world/secrets/letter-tree.js':'76447b651d87ca4f',
   './js/friends/world/secrets/newts.js':'688e5a837f5fa619',
   './js/friends/world/secrets/birch.js':'a9d9945427c7ddd8',
-  './js/friends/world/secrets/hut.js':'5668447ac49248b1',
+  './js/friends/world/secrets/hut.js':'8ce95912dfb6b66b',
   './js/friends/world/secrets/red-deer-body.js':'cd68eff88c22974d',
   './js/friends/world/secrets/stag.js':'fb09053042e8a414',
   './js/friends/world/secrets/ants.js':'0641ece1d28b84f5',
@@ -678,7 +678,7 @@ const HASHES = {
   './assets/waldatelier/discovery.webp':'41b72e4e03b70976',
   './assets/waldatelier/people.webp':'f718a68c558c538d',
   './assets/waldatelier/alphabet.webp':'0d6613bbf5c54cbc',
-  './js/core/util.js':'ba1a01d153f64cf6',
+  './js/core/util.js':'8b2cf10ab6f93e9f',
   './js/core/store.js':'3b34e0a8b53de9e6',
   './js/core/sound.js':'9285b43ed456a155',
   './js/learn/glyphs.js':'ab725f1136abe9b5',

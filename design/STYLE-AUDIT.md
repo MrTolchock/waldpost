@@ -489,7 +489,7 @@ The fifth of the six corners. No Rätsel screen, picture or fingerprint changes.
 The last of the six corners. No Rätsel screen, picture or fingerprint changes.
 
 - **A way** from the Blaumeise's birches round to the near end of the boardwalk, with a free view from the south; the painted map shows the way and the small pool only. The painted swamp reaches further west than the real one, so the painted way turns back before it.
-- **A hut of branches** round a beech: half a ring stands, Fuchs leans the other six branches against the trunk one by one, then sits inside. Under it no rain falls (`roof` in `secrets/index.js`, read by `rain.js`). What he has built stays when he leaves.
+- **A hut of branches** round a beech: more than half of the ring stands, Fuchs leans the other four branches against the trunk one by one, then sits inside. Under it no rain falls (`roof` in `secrets/index.js`, read by `rain.js`). What he has built stays when he leaves.
 - **A pool with alpine newts**, clear and calm, not coloured like the swamp; one newt swims up for air and shows its orange belly. **An old hollow birch**: he drums with both paws, a great spotted woodpecker answers.
 - **Real movement**: each branch falls as a pole of its length falls, with a small rebound; the woodpecker strikes with the beats of the recording.
 - **Surfaces**: birch bark is two more computed pictures (`tools/meadow/textures.py`, 92 KB together), no image generator.
