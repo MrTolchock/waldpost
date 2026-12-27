@@ -10,7 +10,7 @@ const {installRemote}=require('./review-repository-support.cjs');
  await page.goto((process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000')+'/?screen=puzzle-review');await passGate(page);await page.waitForFunction(()=>FK.current()==='puzzle-review');await page.evaluate(()=>document.fonts.ready);
  await page.evaluate(()=>{FK.friendsLibrary.canPlay=()=>true;FK.puzzleReview.ready=()=>true;});
  let total=0;
- for(const [width,height]of [[1024,650],[1024,700],[1080,695],[1080,790],[1080,810],[1280,820],[768,980],[810,1060],[390,844],[844,390],[740,340],[667,375]]){
+ for(const [width,height]of [[1024,650],[1024,700],[1080,695],[1080,790],[1080,810],[1280,820],[768,980],[810,1060],[390,844],[390,664],[844,390],[740,340],[667,375]]){
   await page.setViewportSize({width,height});
   const result=await page.evaluate(()=>{
    let count=0;const failures=[],distorted=[];
@@ -21,6 +21,11 @@ const {installRemote}=require('./review-repository-support.cjs');
      const root=document.querySelector('.screen-puzzle'),paper=root.querySelector('.puzzle-paper'),back=root.querySelector('.puzzle-context>.btn-back'),portrait=root.querySelector('.puzzle-context>.forest-portrait');
      const over=paper.scrollHeight-paper.clientHeight;
      if((innerWidth>600&&over>1)||root.scrollWidth>root.clientWidth+1||!back||back.nextElementSibling!==portrait||root.querySelector('.topbar')||root.querySelector('.puzzle-round'))failures.push({id:it.id,work,over});
+     // An upright phone: a tall task scrolls, so nothing lies above the screen or beyond reach (review comment of 27 Dec 2026).
+     if(innerWidth<=600){
+      root.scrollTop=0;const top=paper.getBoundingClientRect().top,bottom=paper.getBoundingClientRect().bottom;
+      if(top<-1||bottom>innerHeight+1&&!(getComputedStyle(root).overflowY==='auto'&&bottom<=root.scrollHeight+1))failures.push({id:it.id,work,outOfReach:[top,bottom]});
+     }
      if(innerWidth>600){
       const bounds=paper.getBoundingClientRect();
       for(const control of paper.querySelectorAll('button,[data-neighbour-slot]')){

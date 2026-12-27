@@ -702,3 +702,9 @@ body .screen-puzzle .puzzle-dam .puzzle-pattern-cell.built{min-width:0 !importan
 }
 /* The smallest phones: the leaves of the wreath stay on the paper. */
 @media(min-width:601px) and (max-height:380px){body .screen-puzzle .puzzle-completion>.puzzle-completion-wreath{zoom:.85}}
+
+/* ---- 12.4: nothing leaves an upright phone (owner's review comment, 27 Dec 2026) ----
+   A tall Aufgabe on a short screen (iPhone 13 in Safari: 390 × 664) was centred past both edges, so the arrow and ×
+   above and the answers below could not be tapped. It now starts at the top and the screen scrolls. Where the paper
+   fits, its auto margins still centre it: nothing looks different there. */
+@media(max-width:600px){body .screen-puzzle{justify-content:flex-start;overflow-y:auto}}
