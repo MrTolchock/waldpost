@@ -4,6 +4,8 @@ Serve the repository root with `python3 -m http.server 8000 --bind 127.0.0.1`. T
 
 ## Required checks
 
+`node tools/check.cjs` runs the static checks and the model tests side by side and answers in a few lines (two to three minutes); `node tools/check.cjs browser` runs the browser suites that belong to the files changed since `origin/dev`, `browser all` every suite, `browser water map` those with these words in their name. It starts its own server, finds Playwright, repeats a failed suite once by itself and keeps the complete output in a folder it names. `--regen` first writes everything that is generated. The single commands behind it:
+
 ```sh
 npm ci --prefix tools
 node tools/illustrations/style.cjs --check
@@ -50,6 +52,10 @@ node tests/world-streaming-browser.cjs   # walking the forest: tiles dissolve in
 ```
 
 CI (`.github/workflows/puzzle-contract.yml`) runs the static checks and model tests, plus a browser job with the gallery, iPad layout, habitat background and letter-session suites. Run the other suites locally before publishing. `tests/updates-browser.cjs` needs its legacy release in the clone; in a shallow clone, set `FARBTUPF_LEGACY_REF` and `FARBTUPF_LEGACY_VERSION` to a reachable earlier release (for example the previous commit on main).
+
+`node tools/to-dev.cjs` prepares a committed branch for `dev`: it merges `dev`, settles conflicts that only concern generated files, version numbers and hashes, gives the next build number, regenerates, checks, commits and pushes. It stops at any other conflict and never pushes to `dev` or `main`. `node tools/to-dev.cjs live` waits until the published version shows the build.
+
+`node tools/proposal/build.cjs <proposal.json> <folder>` packs the forest into a page with Heute and Vorschlag, places and sound (the description is explained in the file), `node tools/proposal/try.cjs <folder>` photographs every place on the iPhone 13 and the iPad.
 
 After a change to anything that moves in the forest, run `tools/secrets/motion.cjs` (floating, falling, jumps, size, sliding feet), `tools/secrets/contact.cjs` (what passes through what) and `tools/secrets/film.cjs` (a film strip to look at) on that scene; [how to read them](../.claude/skills/waldpost-scenes/SKILL.md). `tests/scene-motion.test.cjs` checks the measuring itself on a small scene with faults put in on purpose. They are aids for looking, not a gate: some findings are meant to be so.
 
