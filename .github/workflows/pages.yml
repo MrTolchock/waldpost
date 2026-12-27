@@ -47,7 +47,7 @@ jobs:
         if: steps.duplicate.outputs.skip != 'true'
         run: |
           set -euo pipefail
-          copy() { mkdir -p "$2"; tar -C "$1" --exclude=.git --exclude=.github --exclude=tests --exclude=tools --exclude=docs --exclude=design --exclude=legacy -cf - . | tar -C "$2" -xf -; }
+          copy() { mkdir -p "$2"; tar -C "$1" --exclude=.git --exclude=.github --exclude=.claude --exclude=tests --exclude=tools --exclude=docs --exclude=design --exclude=legacy -cf - . | tar -C "$2" -xf -; }
           copy main site
           rm -rf site/dev
           if [ "${{ steps.dev.outputs.present }}" = "true" ]; then
