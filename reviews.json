@@ -38316,6 +38316,24 @@
       "at": "2026-12-27T21:21:00.614Z",
       "seen": true,
       "operation": "dbf52bf2-2d2b-42e7-93ec-2cd079bf6ef4"
+    },
+    "friends-ibex/bauen-20@c2ef2e292a7db663": {
+      "key": "friends-ibex/bauen-20",
+      "revision": "c2ef2e292a7db663",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-27T21:21:08.892Z",
+      "seen": true,
+      "operation": "24d74100-dd0e-4f19-8917-a7a8da984656"
+    },
+    "friends-ibex/bauen-21@17729a9861de7c5e": {
+      "key": "friends-ibex/bauen-21",
+      "revision": "17729a9861de7c5e",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-27T21:21:13.759Z",
+      "seen": true,
+      "operation": "10034c43-4df0-4523-b90c-d4aa63ae71af"
     }
   },
   "history": [
