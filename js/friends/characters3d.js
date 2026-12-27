@@ -328,7 +328,7 @@ const MANNERS={
       lookT-=dt;if(lookT<0){lookTo=action==='look'?(Math.random()-.5)*.3:(Math.random()-.5)*1.3;lookT=.5+Math.random()*1.8;}
       look+=(lookTo-look)*Math.min(1,dt*16);if(p.head){p.head.rotation.y=look;p.head.rotation.z*=.4;}
       if(p.tail)p.tail.rotation.x+=tailUp;
-      nibT-=dt;if(nibT<0&&!nib){nib=2.6;nibT=6+Math.random()*8;}if(nib>0){nib=Math.max(0,nib-dt);for(const a of p.arms){a.rotation.x=-2.05;a.rotation.z*=.3;}if(p.head)p.head.rotation.x=.18+Math.sin(nib*24)*.05;}
+      nibT-=dt;if(nibT<0&&!nib){nib=2.6;nibT=6+Math.random()*8;}if(nib>0){nib=Math.max(0,nib-dt);const k=ease(Math.min(1,nib/.28,(2.6-nib)/.28));for(const a of p.arms){a.rotation.x+=(-2.05-a.rotation.x)*k;a.rotation.z*=1-.7*k;}if(p.head)p.head.rotation.x+=(.18+Math.sin(nib*24)*.05-p.head.rotation.x)*k;}
     };},
   deer(p){let graze=0,grazeT=3+Math.random()*5,down=0,flick=0,flickT=1,fe=0,ph=0;
     return (dt,{moving,speed,action})=>{
@@ -383,12 +383,35 @@ Object.assign(TRICKS,FOX_TRICKS,SECRET_TRICKS);
 function pointPose(p,e){const a=p.legs.length?p.arms[1]:null;if(a){a.rotation.x=-1.62*e;a.rotation.z=-.1*e;a.scale.y*=1+.35*e;}if(p.body){p.body.rotation.x+=.1*e;p.body.rotation.y+=-.18*e;}if(p.head){p.head.rotation.x-=.1*e;p.head.rotation.y+=.18*e;}}
 export const TRICK_OF={squirrel:'dig',badger:'dig',beaver:'slap',owl:'headturn',mouse:'spin',bird:'flutter',kingfisher:'flutter',hedgehog:'curl',deer:'leap',frog:'leap',fish:'jump',ibex:'butt'};
 const LASTING={wave:'waving',happy:'joy',eat:'bite'};
+/* The squirrel's acorn is baked onto its belly. Here it gets a joint of its own, so that the paws take it along instead of leaving it
+   in the air: both hold it while they are together (it nibbles, it runs); when they part, the one that has moved less keeps it
+   until they are together again. */
+function looseNut(meshes,bones){
+  const nut=new THREE.Bone(),middle=new THREE.Vector3(),v=new THREE.Vector3();let n=0;nut.name='nut';bones.body.add(nut);
+  // the parts of the body that hang together, without the largest: nut, cap and stalk
+  const find=(g,body)=>{const P=g.attributes.position,I=g.index.array,J=g.attributes.skinIndex,up=Array.from({length:P.count},(_,i)=>i),top=i=>{while(up[i]!==i)i=up[i]=up[up[i]];return i;},same=new Map(),parts=new Map();
+    for(let i=0;i<P.count;i++){const k=P.getX(i)+' '+P.getY(i)+' '+P.getZ(i);if(same.has(k))up[top(i)]=top(same.get(k));else same.set(k,i);}for(let t=0;t<I.length;t+=3){up[top(I[t])]=top(I[t+1]);up[top(I[t+1])]=top(I[t+2]);}
+    for(let i=0;i<P.count;i++)if(J.getX(i)===body){const k=top(i);if(!parts.has(k))parts.set(k,[]);parts.get(k).push(i);}return [...parts.values()].sort((a,b)=>b.length-a.length).slice(1).flat();};
+  for(const m of meshes){if(m.material.name!=='fur')continue;const g=m.geometry,s=m.skeleton,body=s.bones.indexOf(bones.body);if(!g.userData.nut){g.userData.nut=find(g,body);for(const i of g.userData.nut)g.attributes.skinIndex.setX(i,s.bones.length);g.attributes.skinIndex.needsUpdate=true;}
+    for(const i of g.userData.nut){middle.add(v.fromBufferAttribute(g.attributes.position,i).applyMatrix4(m.bindMatrix).applyMatrix4(s.boneInverses[body]));n++;}
+    m.bind(new THREE.Skeleton([...s.bones,nut],[...s.boneInverses,s.boneInverses[body].clone()]),m.bindMatrix);}
+  middle.divideScalar(n||1);
+  return {bone:nut,/** `paws`: where they are, in the space of each arm. */held({arms,paws}){
+    const hands=arms.map((a,i)=>{a.updateMatrix();const at=paws[i].clone().applyMatrix4(a.matrix);return {a,paw:paws[i],at,was:at.clone(),back:a.quaternion.clone().invert(),grip:middle.clone().sub(at).applyQuaternion(a.quaternion.clone().invert()),q:new THREE.Quaternion(),c:new THREE.Vector3(),away:0};}),[l,r]=hands,rest=l.at.distanceTo(r.at),tilt=new THREE.Quaternion();let w=.5,to=.5,calm=1;
+    return dt=>{
+      for(const h of hands){h.a.updateMatrix();h.at.copy(h.paw).applyMatrix4(h.a.matrix);h.away=h.at.distanceTo(h.was);}
+      const gap=l.at.distanceTo(r.at);calm=gap<rest*1.35?calm+dt:0;if(to===.5?calm>0:calm>.3)to=.5;else if(to===.5)to=l.away<=r.away?0:1;w+=(to-w)*Math.min(1,dt*16);if(to!==.5){const far=.5*(1-ease((gap/rest-1.35)/.6));w=Math.min(to+far,Math.max(to-far,w));}   // (never between two paws that are apart)
+      
+      const alone=1-.22*Math.abs(w-.5)*2;for(const h of hands){h.q.copy(h.a.quaternion).multiply(h.back);h.c.copy(h.grip).multiplyScalar(alone).applyQuaternion(h.a.quaternion).add(h.at);}
+      nut.quaternion.identity().slerp(tilt.slerpQuaternions(l.q,r.q,w),.35);nut.position.lerpVectors(l.c,r.c,w).sub(v.copy(middle).applyQuaternion(nut.quaternion));
+    };}};
+}
 function plushModel(id,height){
   const model=cloneSkinned(baked[id]),bones={},meshes=[];
   // Characters stay out of the static shadow map (it is not redrawn as they move); each has a soft contact shadow.
   model.traverse(o=>{if(o.isBone)bones[o.name]=o;if(o.isSkinnedMesh){meshes.push(o);o.castShadow=false;o.frustumCulled=false;}});
   const list=prefix=>Object.keys(bones).filter(n=>n.startsWith(prefix+'_')).sort((a,b)=>+a.split('_')[1]-+b.split('_')[1]).map(n=>bones[n]);
-  const face=createFace(id,{bones,meshes,eyes:list('eye')}),own=new Map(),clothes=id==='fox'&&face?{cloak:{value:0},unit:{value:face.frame(bones.body).s}}:null;for(const m of meshes){if(!own.has(m.material))own.set(m.material,m.material.name==='fur'?plushFur(m.material,face,face&&(id==='frog'||id==='fish')?{fuzz:.3,rim:.5,rough:.38,skin:id==='fish'?'scales':'frog',unit:face.frame(bones.body)}:{over:clothes}):plushGloss(m.material,face));m.material=own.get(m.material);}
+  const nut=id==='squirrel'?looseNut(meshes,bones):null,face=createFace(id,{bones,meshes,eyes:list('eye')}),own=new Map(),clothes=id==='fox'&&face?{cloak:{value:0},unit:{value:face.frame(bones.body).s}}:null;for(const m of meshes){if(!own.has(m.material))own.set(m.material,m.material.name==='fur'?plushFur(m.material,face,face&&(id==='frog'||id==='fish')?{fuzz:.3,rim:.5,rough:.38,skin:id==='fish'?'scales':'frog',unit:face.frame(bones.body)}:{over:clothes}):plushGloss(m.material,face));m.material=own.get(m.material);}
   const root=new THREE.Group();root.add(model);
   const parts={root,body:bones.body,bodyY:bones.body?bones.body.position.y:0,head:bones.head,eyes:list('eye'),ears:list('ear'),arms:list('arm'),legs:list('leg'),tail:bones.tail,tailTip:null,wings:list('wing')};
   for(const e of parts.ears)e.userData.z=e.rotation.z;
@@ -404,7 +427,7 @@ function plushModel(id,height){
   // hair ever leaves it. Fuchs is always in the picture.
   if(id!=='fox'){const ball=box.getBoundingSphere(new THREE.Sphere());ball.radius*=2.2;model.traverse(o=>{if(!o.isSkinnedMesh)return;o.boundingSphere=ball.clone().applyMatrix4(o.matrixWorld.clone().invert());o.frustumCulled=true;});}
   const rest=new Map();model.traverse(o=>{if(o.isBone)rest.set(o,{p:o.position.clone(),q:o.quaternion.clone()});});
-  const animate=animator(parts),gestures=createGestures(parts,face,id),lively=createLiveliness(parts,id,gestures),manner=MANNERS[id]?.(parts);let clock=0;
+  const animate=animator(parts),gestures=createGestures(parts,face,id),lively=createLiveliness(parts,id,gestures),manner=MANNERS[id]?.(parts),hold=nut?.held(parts);let clock=0;if(nut)parts.nut=nut.bone;
   /* One trick flows into the next, and into standing: where the pose would change from one picture to the next, what is
      left of the old one fades out within a quarter of a second. A paw that has hold of something (reachTo in secrets/tricks.js)
      stays on it. `state.cut`: he is somewhere else now, nothing is left of the old pose. */
@@ -435,7 +458,7 @@ function plushModel(id,height){
     if(!state.reduced){const lasting=LASTING[state.action];if(state.action==='gesture'||lasting){clock+=dt;gestures.play(lasting||state.gesture,state.u||0,clock);}}
     if(state.action==='point')pointPose(parts,state.reduced?1:Math.min(1,state.u??1));
     if(!state.reduced&&root.parent)lively.apply(dt,state,root.parent);
-    gestures.settle();if(!state.reduced&&parts.root.rotation.x<.3)steps(dt,state.moving);if(!state.reduced)flowing(dt,state.action==='trick'?state.trick:state.action||null,state.cut);face?.update(dt,gestures.face?{...state,...gestures.face}:state);
+    gestures.settle();if(!state.reduced&&parts.root.rotation.x<.3)steps(dt,state.moving);if(!state.reduced)flowing(dt,state.action==='trick'?state.trick:state.action||null,state.cut);hold?.(dt);face?.update(dt,gestures.face?{...state,...gestures.face}:state);
   }
   return {root,parts,update,lod,meshes,face,hat:y=>coat?.hat(y),cloak:k=>coat?.cloak(k),paw:parts.arms[1]||parts.body};
 }

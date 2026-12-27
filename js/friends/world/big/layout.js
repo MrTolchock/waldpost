@@ -172,7 +172,7 @@ export const MAP = {x0: -168, x1: 168, z0: -112, z1: 112};
 export const FRIENDS = {
   squirrel: {at: [-31.2, -61.2], y: 0, yaw: .6, h: 1.15},
   bird: {at: [-57.6, 54.45], y: 2.38, yaw: .9, h: .6},
-  owl: {at: [86.4, -7.15], y: 2.12, yaw: -.5, h: 1.25},
+  owl: {at: [86.5, -7.33], y: 2.12, yaw: -.5, h: 1.25},
   mouse: {at: [-33.4, 11.2], y: .62, yaw: .7, h: 1.1},
   beaver: {at: [24.6, -17.2], y: 0, yaw: -.5, h: 1.2},
 };
@@ -194,7 +194,7 @@ export const DEER_PATHS = [[[31.4, -98.2], [33.9, -96.2], [34.3, -93.2], [33.4, 
 export const TREES = [
   [-99.6, 70.4, .9],   // the beech the hut of branches leans on
   [-59.3, 54.2, .62, {kind: 'birch', branch: [1.7, 2.42, .45]}],
-  [88.2, -7.4, 3.4, {kind: 'hollow', branch: [-1.8, 2.0, .6]}],   // the owl's old tree: 1.15 m thick, with a hollow
+  [88.2, -7.4, 3.4, {kind: 'hollow', branch: [-2.15, 1.8, .6]}],   // the owl's old tree: 1.15 m thick, with a hollow
   [-83, -15, 1.35, {kind: 'oak'}],
   [-33.6, -62.8, 1.3, {kind: 'oak'}],
   [11.4, 22.6, .7, {kind: 'willow', branch: [1.5, 1.52, .45]}],

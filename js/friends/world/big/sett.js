@@ -98,17 +98,18 @@ export function settSteps(site, look, world, group, R) {
       limb(pts, r0, .03, BARK, bark, {sides: 11, seg: 22, rough: .09, seed: da * 7, moss: .62, ao: (x, y, z) => .45 + .55 * sstep(-.02, .14, y - gy(x, z))}); }
     // thinner ones lie bare on the dug face, where the rain has washed the earth away
     for (const [s0, s1, f0, f1, q] of [[-.5, -1.35, .2, 2.15, .11], [.25, .95, .1, 2.3, .13], [-.2, -.55, .7, 2.1, .07], [.9, 1.9, -.2, 1.9, .1], [-1.2, -2.6, -.4, 1.2, .09], [.5, .35, .9, 1.95, .055]]) {
-      const pts = Array.from({length: 9}, (_, k) => { const u = k / 8, [x, z] = at(lerp(f0, f1, u), lerp(s0, s1, u * u * .4 + u * .6) + Math.sin(u * 8 + s0 * 5) * .09); return new THREE.Vector3(x, gy(x, z) + q * (.35 - .75 * u ** 3), z); });
+      const pts = Array.from({length: 9}, (_, k) => { const u = k / 8, [x, z] = at(lerp(f0, f1, u), lerp(s0, s1, u * u * .4 + u * .6) + Math.sin(u * 8 + s0 * 5) * .09); return new THREE.Vector3(x, gy(x, z) + q * (.35 - .75 * u ** 3 - 1.7 * Math.max(0, 1 - u * 5) ** 2), z); });
       limb(pts, q, q * .25, BARK, bark, {sides: 8, seg: 18, rough: .12, seed: s0 * 9, moss: .25, ao: (x, y, z) => .45 + .55 * sstep(-.03, .07, y - gy(x, z))});
       const p = pts[4], [ex, ez] = at(lerp(f0, f1, .85), lerp(s0, s1, .55) + (s0 > 0 ? -.35 : .4)); limb([p, new THREE.Vector3((p.x + ex) / 2, gy((p.x + ex) / 2, (p.z + ez) / 2) + q * .15, (p.z + ez) / 2), new THREE.Vector3(ex, gy(ex, ez) - .03, ez)], q * .45, .008, BARK, bark, {sides: 6, seg: 8}); }
     // and a few stones stick out of it
     for (let k = 0; k < 11; k++) { const [x, z] = at(.9 + R() * 1.5, (R() - .5) * 3.4); T.sett(x, z, probe); if (probe.dug < .25 || Math.hypot(x - main.ox, z - main.oz) < .75) continue; const q = .035 + R() * .06; W.skin(lumpy(new THREE.SphereGeometry(q, 11, 8).scale(1.25, .8, 1), .2, 12, k).rotateY(R() * 3).translate(x, gy(x, z) + q * .15, z), WOOD, C.set(['#857d70', '#766f64', '#918878'][k % 3]).clone(), {ao: .85}); }
     // the root over the main way in: out of the bank on one side, over the lip, back into it on the other
     const {ox, oz, oy, ofx, ofz, rx, rz, w, h, lip} = main, over = [];
-    for (let k = 0; k <= 8; k++) { const q = k / 8, across = lerp(-1, 1, q) * (w * .5 + lip + .45), back = .2 + .55 * (1 - Math.sin(q * Math.PI)), x = ox + rx * across - ofx * back, z = oz + rz * across - ofz * back;
-      over.push(new THREE.Vector3(x, Math.max(gy(x, z) - .02, oy + (h + lip * 1.05) * Math.pow(Math.sin(q * Math.PI), .7) + .03), z)); }
+    // over the entrance, and at both ends slowly down into the earth, before the hole beside it
+    for (let k = 0; k <= 12; k++) { const q = k / 12, across = lerp(-w * .5 - lip - .42, w * .5 + lip + .5, q), sunk = .3 * Math.max(0, 1 - Math.min(q, 1 - q) * 4) ** 1.3, back = .2 + .55 * (1 - Math.sin(q * Math.PI)), x = ox + rx * across - ofx * back, z = oz + rz * across - ofz * back;
+      over.push(new THREE.Vector3(x, Math.max(gy(x, z) - .02, oy + (h + lip * 1.05) * Math.pow(Math.sin(q * Math.PI), .7) + .03) - sunk, z)); }
     limb(over, .135, .085, BARK, bark, {sides: 11, seg: 20, rough: .1, seed: 3, moss: .5});
-    { const m = over[3], e = over[5]; for (const [p, sx, l] of [[m, -1, .34], [e, 1, .42]]) limb([p, new THREE.Vector3(p.x + rx * sx * l * .5 + ofx * .1, p.y - .08, p.z + rz * sx * l * .5 + ofz * .1), new THREE.Vector3(p.x + rx * sx * l + ofx * .13, p.y - .3, p.z + rz * sx * l + ofz * .13)], .05, .012, BARK, bark, {sides: 7, seg: 8, ends: [null, 'soft']}); }
+    { const m = over[4], e = over[8]; for (const [p, sx, l] of [[m, -1, .34], [e, 1, .42]]) limb([p, new THREE.Vector3(p.x + rx * sx * l * .5 + ofx * .1, p.y - .08, p.z + rz * sx * l * .5 + ofz * .1), new THREE.Vector3(p.x + rx * sx * l + ofx * .13, p.y - .3, p.z + rz * sx * l + ofz * .13)], .05, .012, BARK, bark, {sides: 7, seg: 8, ends: [null, 'soft']}); }
     // fine rootlets hanging down into the mouth
     for (const [across, len] of [[-.24, .15], [-.16, .24], [-.05, .13], [.05, .28], [.13, .12], [.2, .2], [.29, .12]]) { const x = ox + rx * across - ofx * .05, z = oz + rz * across - ofz * .05, y = oy + h + .02;
       limb([new THREE.Vector3(x, y, z), new THREE.Vector3(x + rx * .02 + ofx * .03, y - len * .5, z + rz * .02 + ofz * .03), new THREE.Vector3(x - rx * .02 + ofx * .02, y - len, z - rz * .02 + ofz * .02)], .011, .003, STICK, bark, {sides: 4}); }
