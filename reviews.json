@@ -38190,6 +38190,15 @@
       "at": "2026-12-27T21:17:10.468Z",
       "seen": true,
       "operation": "25091ad0-5f43-48fe-a3a5-2f9840173f7b"
+    },
+    "friends-ibex/bauen-6@3e4cb5cdeb17ac25": {
+      "key": "friends-ibex/bauen-6",
+      "revision": "3e4cb5cdeb17ac25",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-27T21:17:18.402Z",
+      "seen": true,
+      "operation": "3fd5c9c3-90b9-4220-b2dd-6144e0acf69f"
     }
   },
   "history": [
