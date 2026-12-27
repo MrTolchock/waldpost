@@ -1,4 +1,5 @@
-"""The painted surfaces of the two places behind the meadow (js/friends/world/secrets/letter-tree.js and cricket.js):
+"""The painted surfaces of the two places behind the meadow (js/friends/world/secrets/letter-tree.js and cricket.js)
+and the old birch in the south-west (birch.js):
 bark with moss and lichen round the hollow tree, and the trodden earth, turf and moss of the field cricket's burrow.
 Computed, no image generator. Usage: python3 tools/meadow/textures.py   (needs numpy and Pillow)"""
 from pathlib import Path
@@ -96,5 +97,27 @@ def burrow(n=1024, size=2.):
     Image.fromarray(np.dstack([out, alpha])).save(OUT / 'burrow.webp', quality=70, method=6)
 
 
+def birch(h=1024, w=1024):
+    """The old birch, once round from left to right, 2.4 m high, the ground at the lower edge: white bark that peels in thin rolls, dark cross-lines, and thick black furrows near the ground."""
+    v = 1 - np.linspace(0, 1, h, endpoint=False)[:, None] * np.ones((1, w)); y, x = np.mgrid[0:h, 0:w].astype(np.float32); wob = (fbm(h, w, 8, 6, 201, 4) - .5)
+    fine = fbm(h, w, 200, 5, 203, 3); cloud = fbm(h, w, 5, 4, 205, 5); high = .62 + .2 * (fine - .5) + .16 * (cloud - .5)
+    c = blend(np.broadcast_to(rgb('#e9e4d8'), (h, w, 3)), rgb('#fbf8f0'), step(.4, .65, cloud)); c = blend(c, rgb('#dccbb4'), step(.55, .8, fbm(h, w, 14, 5, 207, 4)) * .65); c = blend(c, rgb('#b9b3a6'), step(.56, .74, fine) * .35)
+    from PIL import ImageDraw; R = np.random.default_rng(12); lines, peel, under = (Image.new('L', (w, h), 0) for _ in range(3)); D, P, U = ImageDraw.Draw(lines), ImageDraw.Draw(peel), ImageDraw.Draw(under)
+    for k in range(520):   # the pores: short dark lines that lie across
+        a, b = R.random() * w, R.random() * h; l = R.gamma(2.2, 13); t = R.uniform(1, 3.6)
+        for o in (-w, 0, w): D.ellipse((a + o - l, b - t, a + o + l, b + t), fill=int(R.uniform(120, 255)))
+    for k in range(34):    # where the bark has peeled: a curled edge, below it the fresh salmon bark
+        a, b = R.random() * w, R.random() * h * .9; l, t = R.uniform(40, 170), R.uniform(8, 34); n = 14; top = [(a + (i / n * 2 - 1) * l, b + R.normal(0, 2.5)) for i in range(n + 1)]; low = [(q[0], q[1] + t * (1 - (i / n * 2 - 1) ** 2) ** .6 + R.normal(0, 2)) for i, q in enumerate(top)]
+        for o in (-w, 0, w): U.polygon([(q[0] + o, q[1]) for q in top + low[::-1]], fill=255); P.line([(q[0] + o, q[1]) for q in top], fill=255, width=5)
+    f = lambda im, r: np.asarray(im.filter(ImageFilter.GaussianBlur(r)), float) / 255; u, p, l = f(under, 1.5), f(peel, 1.3), f(lines, .9)
+    c = blend(c, rgb('#e2b48c') * (.88 + .3 * fine)[..., None], u * .85); c = blend(c, rgb('#3a2f28'), np.clip(np.roll(p, 5, 0) - p, 0, 1) * .75); c = blend(c, rgb('#fffdf6'), p * .9); c = blend(c, rgb('#2f2925'), l * .86); high = high - .28 * l - .16 * u + .3 * p
+    # the foot: cork that has burst into black plates, thinning out upwards in single dark lozenges
+    e, tone, _ = cells(h, w, 15, 15, 211, (wob * 2.6 + (fbm(h, w, 40, 40, 213, 3) - .5) * .5, wob * 1.4), .62); grow = 1.02 - v * 3.1 + (fbm(h, w, 5, 9, 215, 4) - .5) * 1.5; k = step(.36, .56, grow); spot = step(.62, .72, fbm(h, w, 9, 10, 217, 3) + .1 * (1 - v)) * step(.0, .25, e); k = np.maximum(k, spot * step(1., .3, v) * .9)
+    plate = step(.03, .3, e); cork = blend(np.broadcast_to(rgb('#1f1a17'), (h, w, 3)), rgb('#6d6259'), plate * (.45 + .55 * tone)); cork = blend(cork, rgb('#a99f92'), step(.7, .95, plate * fbm(h, w, 50, 40, 219, 3) * 1.6) * .6); c = blend(c, cork, k); high = high * (1 - k) + (.25 + .62 * plate + .2 * (fbm(h, w, 60, 40, 221, 3) - .5)) * k
+    gy, gx = np.gradient(np.asarray(Image.fromarray((np.clip(high, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.4)), float) / 255); c = c * np.clip(1 + gy * 2.6 + gx * 1.8, .6, 1.3)[..., None]
+    c = blend(c, c * rgb('#a9bd77') * 1.05, step(.45, .75, fbm(h, w, 4, 3, 223, 4) + .3 * (1 - v) - .1) * .5); up = step(.5, .68, 1.0 - v * 5.2 + (fbm(h, w, 9, 14, 225, 4) - .5) * 1.7); mc, mh = moss(h, w, 230); c = blend(c, mc, up); high = high * (1 - up) + (.45 + .5 * mh) * up
+    save(c, 'birch.webp', 80); Image.fromarray((np.clip(high, 0, 1) * 255).astype(np.uint8)).resize((512, 512), Image.LANCZOS).convert('RGB').save(OUT / 'birch-relief.webp', quality=72, method=6)
+
+
 if __name__ == '__main__':
-    OUT.mkdir(parents=True, exist_ok=True); bark(); burrow()
+    OUT.mkdir(parents=True, exist_ok=True); bark(); burrow(); birch()

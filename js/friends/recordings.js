@@ -75,10 +75,10 @@ export function createRecordings(ctx, read) {
   let buffer = null; const last = {}, playing = new Map();
   const ready = read(ctx, 'forest-sounds').then(b => { buffer = b; }).catch(() => { /* the made-up sounds stand in */ });
   /** Plays one take of `name` at time t and returns when it ends, or 0 when there is no recording to play. `lasts`: only
-      its first seconds (one stroke of several), faded out. */
-  function play(name, out, t, {level = 1, low = .96, high = 1.04, lasts = Infinity} = {}) {
+      its first seconds (one stroke of several), faded out. `take`: that one and no other. */
+  function play(name, out, t, {level = 1, low = .96, high = 1.04, lasts = Infinity, take = -1} = {}) {
     const entry = TAKES[name]; if (!buffer || !entry) return 0;
-    const [volume, takes, steady] = entry; let k = Math.floor(Math.random() * takes.length); if (takes.length > 1 && k === last[name]) k = (k + 1) % takes.length; last[name] = k;
+    const [volume, takes, steady] = entry; let k = Math.floor(Math.random() * takes.length); if (takes.length > 1 && k === last[name]) k = (k + 1) % takes.length; if (take >= 0) k = take; last[name] = k;
     const [start, whole] = takes[k], length = Math.min(whole, lasts), source = ctx.createBufferSource(), gain = ctx.createGain(), rate = steady ? 1 : low + (high - low) * Math.random();
     source.buffer = buffer; source.playbackRate.value = rate; gain.gain.value = volume * level; if (length < whole) { gain.gain.setValueAtTime(volume * level, t + length / rate * .7); gain.gain.linearRampToValueAtTime(0, t + length / rate); } source.connect(gain); gain.connect(out);
     playing.set(gain, name); source.onended = () => { playing.delete(gain); source.disconnect(); gain.disconnect(); };

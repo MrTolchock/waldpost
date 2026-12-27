@@ -483,3 +483,16 @@ The fifth of the six corners. No Rätsel screen, picture or fingerprint changes.
 - **Sound**: a recording of a real field cricket, whose wings lift and rub with each chirp of it.
 - **Nothing passes through anything**: `tools/secrets/contact.cjs`; at most 1.4 cm. It counts his paw inside the open knot-hole as inside the tree; there it keeps 2.5 cm from the edge all round.
 - **Drawing cost** on a test computer: 385,000 and 402,000 triangles in all beside the two (348,000 and 358,000 without them), below the old orchard. Not measured on the iPad.
+
+## South-west wood — 27 December 2026
+
+The last of the six corners. No Rätsel screen, picture or fingerprint changes.
+
+- **A way** from the Blaumeise's birches round to the near end of the boardwalk, with a free view from the south; the painted map shows the way and the small pool only. The painted swamp reaches further west than the real one, so the painted way turns back before it.
+- **A hut of branches** round a beech: half a ring stands, Fuchs leans the other six branches against the trunk one by one, then sits inside. Under it no rain falls (`roof` in `secrets/index.js`, read by `rain.js`). What he has built stays when he leaves.
+- **A pool with alpine newts**, clear and calm, not coloured like the swamp; one newt swims up for air and shows its orange belly. **An old hollow birch**: he drums with both paws, a great spotted woodpecker answers.
+- **Real movement**: each branch falls as a pole of its length falls, with a small rebound; the woodpecker strikes with the beats of the recording.
+- **Surfaces**: birch bark is two more computed pictures (`tools/meadow/textures.py`, 92 KB together), no image generator.
+- **Sound**: recordings already in the game, put to the length of what happens.
+- **Nothing passes through anything**: `tools/secrets/contact.cjs`. Branches touch his fur by up to 6 cm where he holds them. Beside the birch the tool counts his paws inside the open hollow; measured by hand they stay within the thickness of the bark.
+- **Drawing cost** on a test computer: 482,000 to 613,000 triangles in all at the three places (389,000 to 518,000 without them). The pool is the heaviest, about like the old orchard. Not measured on the iPad.

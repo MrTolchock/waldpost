@@ -8,7 +8,7 @@
   "role": "cartography",
   "projection": "orthographic-top-down-2d",
   "source": "design/artwork/sources/world-map.png",
-  "sourceSha256": "bdd31c6088e81211a9442db495628912d69bfa42bc482351bb382addb96e4861",
+  "sourceSha256": "500c018a1d62230097011c0d8a1784e35c779f3dcd2707f3419a4974d1bfb344",
   "note": "Local retouch drawn by a script, without an image generator: the new loops over the hill in the south-east and through the wood behind the owl (one oak moved aside for it), the way through the dark spruce wood in the north, the brook on the snowy hill from its stone, and snow round the summit. Every other pixel is that of the painting before it; 'request' and 'references' are those of the last generated painting (world-map-crossings).",
   "retouchOf": {
     "path": "design/artwork/sources/preparation/world-map-before-retouch.png",

@@ -646,7 +646,7 @@
         },
         {
           "path": "design/artwork/sources/world-map.png",
-          "sha256": "bdd31c6088e81211a9442db495628912d69bfa42bc482351bb382addb96e4861",
+          "sha256": "500c018a1d62230097011c0d8a1784e35c779f3dcd2707f3419a4974d1bfb344",
           "purpose": "approved flat top-down map: preserve its geography, projection and sparse detail",
           "usage": "composition-only"
         }
@@ -20530,7 +20530,7 @@
       "files": [
         {
           "path": "assets/forest-friends/world-map.webp",
-          "sha256": "979f0f56bd3b7f4af3d1554694229881d3c0909588cbbc67d5652199c93a4c4f",
+          "sha256": "086dda580536ba81480f16efe91641c3289c47efbdec14a5dfb72a53bbf4e1a1",
           "width": 1536,
           "height": 1024,
           "hasAlpha": false
@@ -20552,7 +20552,7 @@
           "provenance": {
             "date": "2026-12-25",
             "tool": "tools/map/retouch.py; the owner's wish for new ways through the empty corners and the brook as it runs since 12.2, drawn onto the painting of 2026-12-24",
-            "sourceSha256": "bdd31c6088e81211a9442db495628912d69bfa42bc482351bb382addb96e4861",
+            "sourceSha256": "500c018a1d62230097011c0d8a1784e35c779f3dcd2707f3419a4974d1bfb344",
             "generationRecord": "generation-records/world-map-retouch.json",
             "styleContract": "../illustrations/style.json",
             "forwardPrompt": "prompts/world-map.txt"
@@ -20562,7 +20562,7 @@
       },
       "source": {
         "path": "design/artwork/sources/world-map.png",
-        "sha256": "bdd31c6088e81211a9442db495628912d69bfa42bc482351bb382addb96e4861"
+        "sha256": "500c018a1d62230097011c0d8a1784e35c779f3dcd2707f3419a4974d1bfb344"
       }
     },
     {
@@ -21620,6 +21620,8 @@
     "assets/interface/navigation-symbols.webp",
     "assets/meadow/bark-relief.webp",
     "assets/meadow/bark.webp",
+    "assets/meadow/birch-relief.webp",
+    "assets/meadow/birch.webp",
     "assets/meadow/burrow.webp",
     "assets/waldatelier/alphabet.webp",
     "assets/waldatelier/animals.webp",
@@ -21709,9 +21711,11 @@
       "files": [
         "assets/meadow/bark.webp",
         "assets/meadow/bark-relief.webp",
-        "assets/meadow/burrow.webp"
+        "assets/meadow/burrow.webp",
+        "assets/meadow/birch.webp",
+        "assets/meadow/birch-relief.webp"
       ],
-      "method": "Bark of the letter tree and turf of the field cricket's burrow, computed by textures.py; no image generator."
+      "method": "Bark of the letter tree and of the old birch, and turf of the field cricket's burrow, computed by textures.py; no image generator."
     },
     {
       "id": "task-geometry-and-writing",
