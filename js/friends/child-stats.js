@@ -12,11 +12,12 @@
   const LAST=10,ENOUGH=8,HARD=0.6,TIMES=20,TIMED=5,LONG=1.8,LONG_RAETSEL=3,DAYS=7,DAY=86400000,SETTLED=10,SETTLED_DAYS=2;
   const median=list=>{if(!list.length)return null;const a=list.slice().sort((x,y)=>x-y),m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2;};
   // One entry per Aufgabe of a round, oldest first: {puzzleId, taskKey, at, first, solved, ms, answers}.
-  function aufgaben(events){
+  // now(id): the Rätsel that an earlier one is part of today.
+  function aufgaben(events,now=id=>id){
     const groups=new Map();
     for(const e of events){
       if(e.development||!e.runId||!e.taskKey||!e.puzzleId)continue;
-      const key=e.runId+'|'+e.taskKey;let g=groups.get(key);if(!g)groups.set(key,g={puzzleId:e.puzzleId,taskKey:e.taskKey,at:e.timestamp,fromStart:false,first:null,solved:false,ms:0,answers:[],answeredMs:null});
+      const key=e.runId+'|'+e.taskKey;let g=groups.get(key);if(!g)groups.set(key,g={puzzleId:now(e.puzzleId),taskKey:e.taskKey,at:e.timestamp,fromStart:false,first:null,solved:false,ms:0,answers:[],answeredMs:null});
       if(e.event==='iteration_presented'&&!e.resumed)g.fromStart=true;
       if(e.event==='iteration_interrupted')g.ms+=Number(e.activeMs)||0;
       if(e.event!=='puzzle_attempt'||g.solved)continue;
@@ -126,7 +127,7 @@
     const levels={...L,level:memo(L.level),distribution:memo(L.distribution)},rank=l=>L.step(l).rank;
     const items=id=>L.has(id)?child==='child2'?L.items(id):FK.puzzleCatalogue.iterations(id):[];
     const R=FK.puzzleRating.of(child,{real:true,events:()=>log.events});R.seed();
-    const tasks=aufgaben(log.events),question=t=>log.definitions[t.taskKey]?.question,numbers=measure(tasks,t=>steps(question(t),FK.routes.shortest));
+    const tasks=aufgaben(log.events,FK.friendsLibrary.now),question=t=>log.definitions[t.taskKey]?.question,numbers=measure(tasks,t=>steps(question(t),FK.routes.shortest));
     const raetsel=FK.friendsLibrary.catalogue().filter(g=>R.has(g.id)&&(R.summary(g.id).played||numbers[g.id])).map(g=>{
       const s=R.summary(g.id),n=numbers[g.id]||{count:0,last:[],right:0,missed:[],ms:null};
       // The log keeps about six weeks. Two rounds or more that are older than it also say enough.

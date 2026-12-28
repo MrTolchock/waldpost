@@ -14,8 +14,7 @@
     'friends-ibex':'Das Kind erkennt wiederkehrende Gruppen aus Stein, Tanne und Blume und ergänzt ein fehlendes Bild innerhalb oder am Ende des Musters oder baut das Muster weiter.',
     'friends-badger':'Das Kind liest einen kurzen Satz oder eine Naturfrage und wählt das passende Bild: Tiere und ihre Handlungen, Merkmale, Lebensräume und Nahrung, Wachstum und Wetter sowie Farbwörter.',
     count:'Das Kind unterscheidet Marienkäfer von anderen kleinen Tieren und zählt gezielt nur die gesuchte Menge.',
-    add:'Das Kind fasst zwei sichtbare Gruppen zu einer Gesamtmenge zusammen und bestimmt ihre Summe bis 20.',
-    subtract:'Das Kind nimmt von einer sichtbaren Menge bis 19 einen Teil weg und bestimmt, wie viele bleiben.',
+    add:'Das Kind öffnet die Baumstämme vor dem Teich: Fische schwimmen dazu oder hinaus. Es bestimmt, wie viele es danach sind. In jeder Hälfte des Teichs haben zehn Fische Platz, so sieht es die Zehn und was darüber ist.',
     pattern:'Das Kind erkennt die wiederkehrende Einheit eines Musters und setzt die Folge nach derselben Regel fort.',
     nature:'Das Kind liest einen kurzen Hinweis und findet das passende Tierbild.',
     rocket:'Das Kind vergleicht besetzte mit freien Plätzen und bestimmt, wie viele bis zur Gesamtmenge von 5 bis 20 fehlen.',
@@ -147,7 +146,7 @@
     }
     if(!list.children.length)list.append(h('li',{text:'Keine Aufgaben in dieser Auswahl.'}));
     body.append(list,FK.reviewConnection.statusLine());
-    const history=V.exportData().history.filter(d=>d.key==='puzzle:'+selected||d.key.startsWith(selected+'/'));
+    const history=V.exportData().history.filter(d=>FK.friendsLibrary.now(d.key.replace(/^puzzle:/,'').split('/')[0])===selected);
     if(history.length)body.append(h('details',{},h('summary',{text:'Bisherige Entscheidungen ('+history.length+')'}),history.slice().reverse().map(d=>h('p',{text:d.key+' · '+names[d.status]+' · '+d.at}))));
   }
   function returnToGallery(id){FK.go('puzzle-review',{reviewPuzzle:id});}

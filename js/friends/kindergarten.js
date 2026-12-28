@@ -25,8 +25,7 @@
     rocket:['Bis 7 Plätze, höchstens 4 leer: 0.2; bis 10 Plätze, höchstens 5 leer: 0.3, sonst 0.4; 11–20 Plätze, höchstens 4 leer: 1.1, sonst 1.2',q=>q.total<=7&&q.answer<=4?'0.2':q.total<=10?(q.answer<=5?'0.3':'0.4'):q.answer<=4?'1.1':'1.2'],
     neighbours:['Bis 10 nur «danach»: 0.3, beide Nachbarn: 0.4; bis 20: 1.1 und 1.2; bis 100: 1.4 und 2.1',q=>{const after=q.given==='left';return q.n<10?(after?'0.3':'0.4'):q.n<20?(after?'1.1':'1.2'):after?'1.4':'2.1';}],
     robot:['Schritt für Schritt bis 7 Schritte: 0.3, länger: 0.4; Plan bis 5 Schritte: 1.1; 6–7: 1.2; länger oder mit Eichel: 1.3',(q,written)=>written==='1.1'?(FK.routes.shortest(q)<=7?'0.3':'0.4'):{'1.2':'1.1','1.3':'1.2','1.4':'1.3'}[written]],
-    add:['Summe bis 5: 0.4; bis 10: 1.1; dann wie geschrieben',(q,stufe)=>q.answer<=5?'0.4':q.answer<=10?'1.1':stufe],
-    subtract:['Von bis zu 5 Fischen: 1.1; bis 10: 1.2; dann wie geschrieben',(q,stufe)=>q.a<=5?'1.1':q.a<=10?'1.2':stufe],
+    add:['Plus bis 5: 0.4; bis 10: 1.1; minus von bis zu 5 Fischen: 1.1; bis 10: 1.2; dann wie geschrieben',(q,stufe)=>q.kind==='subtract'?(q.a<=5?'1.1':q.a<=10?'1.2':stufe):q.answer<=5?'0.4':q.answer<=10?'1.1':stufe],
     mirror:written('mirror'),bridge:written('bridge'),'friends-bird':written('friends-bird'),syllable:written('syllable'),
     treasure:['Vier Dinge merken: Merkstufe 1',(q,written)=>written],
     hide:['Drei Eicheln in 9 Löchern: Merkstufe 1; vier: 2; fünf in 12: 3',(q,written)=>written]
@@ -40,8 +39,7 @@
     count:{'0.3':'Bis 8 zählen','0.4':'Bis 10 zählen','1.1':'Bis 12 zählen','1.2':'Bis 15 zählen'},
     rocket:{'0.2':'Bis 4 leere Plätze zählen','0.3':'Bis 5 leere Plätze zählen','0.4':'Ergänzen bis 10','1.1':'Kleine Lücken bis 20 ergänzen','1.2':'Ergänzen bis 20'},
     neighbours:{'0.3':'Die Zahl danach (bis 10)','0.4':'Beide Zahlennachbarn bis 10','1.1':'Die Zahl danach (bis 20)','1.2':'Beide Zahlennachbarn bis 20','1.4':'Die Zahl danach (bis 100)','2.1':'Beide Zahlennachbarn bis 100'},
-    add:{'0.4':'Plus bis 5','1.1':'Plus bis 10'},
-    subtract:{'1.1':'Minus bis 5','1.2':'Minus bis 10'},
+    add:{'0.4':'Plus bis 5','1.1':'Plus bis 10, minus bis 5','1.2':'Minus bis 10','1.3':'Plus bis 20 ohne Zehnerübergang'},
     robot:{'0.3':'Das Reh Schritt für Schritt führen','0.4':'Das Reh einen langen Weg führen','1.1':'Einen Weg bis 5 Schritte planen','1.2':'Einen Weg bis 7 Schritte planen','1.3':'Lange Wege mit Umweg planen'}
   };
   const step=id=>SCALE.find(s=>s.id===id)||L.step(id),has=id=>Object.hasOwn(RULES,id);
@@ -57,7 +55,6 @@
   const NEEDS={
     add:[['count','0.4'],['rocket','0.3']],
     mirror:[['friends-ibex','0.4'],['robot','0.4']],
-    subtract:[['count','0.4'],['rocket','0.4']],
     bridge:[['count','1.1'],['rocket','0.4'],['neighbours','0.4']]
   };
   const says=(id,stufe)=>STEPS[id]?.[stufe]||FK.lernweg.step(id,stufe);

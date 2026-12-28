@@ -35,7 +35,7 @@
       "host": "hedgehog"
     },
     "add": {
-      "title": "Mengen addieren",
+      "title": "Addieren und abziehen",
       "host": "fish"
     },
     "rocket": {
@@ -61,10 +61,6 @@
     "neighbours": {
       "title": "Zahlennachbarn bestimmen",
       "host": "kingfisher"
-    },
-    "subtract": {
-      "title": "Mengen abziehen",
-      "host": "fish"
     },
     "compare": {
       "title": "Mengen vergleichen",
@@ -4258,9 +4254,7 @@
       "usedBy": [
         "friends-bird",
         "friends-badger",
-        "add",
         "syllable",
-        "subtract",
         "compare",
         "vowels"
       ]
@@ -4318,7 +4312,6 @@
       "tokens": [],
       "usedBy": [
         "friends-badger",
-        "add",
         "syllable",
         "treasure",
         "vowels",
@@ -4378,14 +4371,12 @@
       "usedBy": [
         "friends-badger",
         "count",
-        "add",
         "rocket",
         "picnic",
         "syllable",
         "robot",
         "treasure",
         "neighbours",
-        "subtract",
         "compare",
         "vowels",
         "read-puzzle"
@@ -4479,14 +4470,12 @@
         "friends-badger",
         "friends-ibex",
         "count",
-        "add",
         "rocket",
         "picnic",
         "syllable",
         "robot",
         "treasure",
         "neighbours",
-        "subtract",
         "compare",
         "mirror",
         "vowels",
@@ -4567,14 +4556,12 @@
         "friends-badger",
         "friends-ibex",
         "count",
-        "add",
         "rocket",
         "picnic",
         "syllable",
         "robot",
         "treasure",
         "neighbours",
-        "subtract",
         "compare",
         "mirror",
         "vowels",

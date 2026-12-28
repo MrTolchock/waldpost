@@ -11,7 +11,7 @@ test('every released Rätsel exists at exactly its released revision',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue,R=released(),ids=new Set(FK.friendsLibrary.catalogue().map(g=>g.id));
  assert.ok(Object.keys(R.puzzles).length>0,'a release ships at least one Rätsel');assert.match(R.source,/^puzzle-review-data@[0-9a-f]{12}$|\.json$/);
  const reopened=[];
- for(const [id,revision] of Object.entries(R.puzzles)){assert.ok(ids.has(id),id+' is in the catalogue');if(revision!==C.puzzleRevision(id))reopened.push(id);}
+ for(const [id,revision] of Object.entries(R.puzzles)){if(!ids.has(id)&&!releaseBuild&&ids.has(FK.friendsLibrary.now(id))){reopened.push(id);continue;}assert.ok(ids.has(id),id+' is in the catalogue');if(revision!==C.puzzleRevision(id))reopened.push(id);}
  if(releaseBuild)assert.deepEqual(reopened,[],'changed since their release: review them in the dev version and run tools/release-manifest.cjs');
  else if(reopened.length)console.log('# released Rätsel to review again before the next release: '+reopened.join(', '));
 });

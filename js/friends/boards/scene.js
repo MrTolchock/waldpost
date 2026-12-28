@@ -1,8 +1,9 @@
-/* The new Rätsel (Waage and Walduhr) in the game's own 3D forest. Everything here is code: no picture is loaded.
+/* Waage and Walduhr in the game's own 3D forest. Everything here is code: no picture is loaded.
    One scene, seen twice: first the whole place with the Waldkauz, who lets the thing down, then a step closer, with room
    for the text and the answers below. Five tree slices on a cord show how far she is: one turns over to a leaf for every
    Aufgabe. The camera stands still and only zooms, so the forest behind is two still pictures, both blurred by distance;
-   the thing, Fuchs and the Waldkauz are drawn live on top. stage.js plays it, js/screens/board.js holds text and answers. */
+   the thing, Fuchs and the Waldkauz are drawn live on top. stage.js plays it, js/screens/board.js holds text and answers.
+   The pool of the Fisch (pool.js) borrows the plate, the parts, the bark and the tree slices. */
 import {THREE} from '../../scene/materials.js';
 import {craft, craftMaterial, BARK} from '../world/big/craft.js';
 const FG = 7, TAU = Math.PI * 2, clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, lerp = (a, b, k) => a + (b - a) * k;
@@ -13,7 +14,7 @@ const LIGHT = [[0, 1.5], [4.5, 1.5], [5.5, 1.72], [6.6, 2], [6.601, 0], [12, .3]
 export const lightAt = min => { const h = ((min / 60) % 24 + 24) % 24; let i = 0; while (i < LIGHT.length - 2 && LIGHT[i + 1][0] <= h) i++; const [a, x] = LIGHT[i], [b, y] = LIGHT[i + 1]; return lerp(x, y, clamp((h - a) / (b - a))); };
 
 /* ---------- the forest behind, as one still and soft picture ---------- */
-function createPlate({renderer, scene}) {
+export function createPlate({renderer, scene}) {
   let a = null, b = null, out = null; const kept = [null, null]; const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), flat = new THREE.Scene(), eye = new THREE.Camera(); quad.frustumCulled = false; flat.add(quad);
   const vs = 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}', pass = (uniforms, fs, o = {}) => new THREE.ShaderMaterial({uniforms, vertexShader: vs, fragmentShader: fs, depthTest: false, depthWrite: false, toneMapped: false, ...o});
   // depth of field in one gathering pass: every point collects its neighbours on a spiral, as far as its own blur reaches
@@ -52,7 +53,7 @@ function createPlate({renderer, scene}) {
 }
 
 /* ---------- what the things are made of ---------- */
-function createParts({W, font}) {
+export function createParts({W, font}) {
   const rnd = s => () => { s = (s * 16807 + 7) % 2147483647; return s / 2147483647; };
   const paint = (w, h, f, o = {}) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); if (!o.data) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (o.wrap) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
   /** Planed wood: long quiet fibres along the thing. */
@@ -115,9 +116,28 @@ const PLACE = {x: 84.9, z: -3.1, a: 0}, FOV = 30, UP = .10, LOOK = [{strength: 2
 const DAY = .5, TOP = 2.30, OWL = 2.38;
 
 /** Branches in the forest's own bark, seen where they hang now and not where they were made. */
-function createBark(look) {
+export function createBark(look) {
   const base = craftMaterial(look), material = base.clone(); material.onBeforeCompile = sh => { base.onBeforeCompile(sh); sh.vertexShader = sh.vertexShader.replace('vAx=ax;vCw=position;vCn=normal;', 'vAx=mat3(modelMatrix)*ax;vCw=(modelMatrix*vec4(position,1.)).xyz;vCn=mat3(modelMatrix)*normal;'); }; material.customProgramCacheKey = () => 'board-bark';
   return {craft, BARK, material, mesh(c, name) { const m = new THREE.Mesh(c.geometry(), material); m.name = name; m.castShadow = m.receiveShadow = true; return m; }, stick: (c, pts, r0, r1, o = {}) => c.limb(pts, r0, r1, BARK, new THREE.Color(o.colour), {sides: 10, seg: Math.max(4, pts.length * 3), ends: ['cut', 'cut'], rough: .1, seed: 3, ...o})};
+}
+
+/* ---------- how far she is: five little tree slices on a cord, that turn over to a green leaf ---------- */
+export function createCount(P) {
+  const veinGreen = P.std({color: '#d3dc8c', roughness: .8, emissive: '#a9b85a', emissiveIntensity: .3});
+  const leafShape = (() => { const s = new THREE.Shape(), n = 60, w = t => .088 * Math.sin(Math.PI * Math.min(1, t * .94 + .05)) ** .7 * (.80 + .24 * Math.cos(t * TAU * 3.5 + 2.6)); s.moveTo(0, 0); for (let i = 1; i <= n; i++) s.lineTo(w(i / n) * (i === n ? 0 : 1), i / n * .27); for (let i = n - 1; i >= 0; i--) s.lineTo(-w(i / n) * (i ? 1 : 0), i / n * .27); const g = new THREE.ShapeGeometry(s, 4); g.userData.outline = s.getPoints(); const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, .22 * Math.abs(p.getX(i)) - .5 * p.getY(i) ** 2); g.computeVertexNormals(); return g; })();
+  const sliceFace = P.std({color: '#fff3d6', roughness: .8, emissive: '#f0d59a', emissiveIntensity: .34}), sliceBark = P.std({color: '#7a5337', roughness: .95}), sliceRing = P.std({color: '#e3c994', roughness: .85}), deepGreen = P.std({color: '#3f8a22', roughness: .65, side: THREE.DoubleSide, emissive: '#2b6a12', emissiveIntensity: .25}), faint = P.std({color: '#e6d2a2', roughness: .85, side: THREE.DoubleSide, emissive: '#e0c88e', emissiveIntensity: .25});
+  const garland = new THREE.Group(), cordY = x => .66 - .20 * (1 - (x / 1.2) ** 2); garland.add(P.rope(Array.from({length: 13}, (_, i) => { const x = -1.2 + .2 * i; return [x, cordY(x), -.06]; }), .011));
+  const flat = new THREE.ShapeGeometry(new THREE.Shape(leafShape.userData.outline), 4);
+  const slices = Array.from({length: 5}, (_, i) => { const g = new THREE.Group(), turn = new THREE.Group(), R = .108, rim = new THREE.TorusGeometry(R, .0165, 10, 56), q = rim.attributes.position; for (let k = 0; k < q.count; k++) { const a = Math.atan2(q.getY(k), q.getX(k)), m = 1 + .022 * Math.sin(a * 5 + i * 1.7) + .013 * Math.sin(a * 13 + i); q.setXYZ(k, q.getX(k) * m, q.getY(k) * m, q.getZ(k) * 1.5); } rim.computeVertexNormals(); const bark = new THREE.Mesh(rim, sliceBark), wood = new THREE.Mesh(new THREE.CylinderGeometry(R, R, .034, 48).rotateX(Math.PI / 2), sliceFace); bark.castShadow = wood.castShadow = true; turn.add(bark, wood);
+    for (const [side, m, vein] of [[1, faint, null], [-1, deepGreen, veinGreen]]) { const f = new THREE.Group(), leaf = new THREE.Mesh(flat, m), l = new THREE.Group(); l.add(leaf); if (vein) l.add(P.limb([[0, -.03, .002], [0, .12, .003], [0, .235, .002]], u => .0055 - .0035 * u, vein, {seg: 6, sides: 6})); else l.add(P.limb([[0, -.03, 0], [0, 0, .001], [0, .02, .001]], .0045, faint, {seg: 4, sides: 6})); l.scale.setScalar(.60); l.position.set(.008, -.072, 0); l.rotation.z = -.14; f.add(l); f.position.z = side * .0185; if (side < 0) f.rotation.y = Math.PI; turn.add(f); }
+    turn.position.y = -.178; turn.scale.setScalar(.92); g.add(P.rope([[0, .008, 0], [0, -.075, 0]], .0075), turn); garland.add(g); return {g, turn, open: 0, to: 0, v: 0}; });
+  /** Where the five hang on their cord. */
+  function place(x, k = 1) { slices.forEach((t, i) => { t.g.position.set(x(i), cordY(x(i)), -.05); t.g.scale.setScalar(k); }); }
+  let count = 0;
+  /** `n` of the five show their leaf; with `now` they do not have to turn first. */
+  function grown(n, now) { count = n; slices.forEach((t, i) => { t.to = i < n ? 1 : 0; if (now) { t.open = t.to; t.v = 0; } }); }
+  function step(dt, time, calm) { slices.forEach((t, i) => { if (calm) { t.open = t.to; t.v = 0; } t.v += ((t.to - t.open) * 30 - t.v * 5) * dt; t.open += t.v * dt; t.turn.rotation.y = Math.PI * t.open + (calm ? 0 : (i === count ? .20 : .06) * Math.sin(time * 1.5 + i * 1.4)); t.g.rotation.z = calm ? 0 : .025 * Math.sin(time * 1.2 + i * 1.7); }); }
+  return {garland, place, grown, step};
 }
 
 export function createBoards({forest, renderer, font = 'Andika', free}) {
@@ -139,20 +159,7 @@ export function createBoards({forest, renderer, font = 'Andika', free}) {
   const branch = (() => { const g = new THREE.Group(), c = W.craft(); W.stick(c, [[-1.5, .02, 0], [-.6, -.015, .015], [.5, .02, -.01], [1.5, -.01, .01]], .055, .046, {seed: 6, colour: '#7b5b41', moss: (x, y) => clamp(y * 9) * .5}); g.add(W.mesh(c, 'branch')); for (const s of [-1, 1]) { g.add(P.rope([[s * 1.2, 0, 0], [s * 1.195, 3, 0], [s * 1.18, 9, 0]], .017)); for (let k = 0; k < 3; k++) { const t = new THREE.Mesh(new THREE.TorusGeometry(.06, .016, 8, 20).rotateY(Math.PI / 2), P.cord); t.position.set(s * 1.2 + (k - 1) * .028, .004, 0); g.add(t); } } return g; })();
   const under = new THREE.Mesh(new THREE.CircleGeometry(1, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({fog: false, transparent: true, depthWrite: false, map: P.paint(128, 128, g => { const q = g.createRadialGradient(64, 64, 6, 64, 64, 64); q.addColorStop(0, 'rgba(36,40,14,.75)'); q.addColorStop(.55, 'rgba(36,40,14,.34)'); q.addColorStop(1, 'rgba(36,40,14,0)'); g.fillStyle = q; g.fillRect(0, 0, 128, 128); })})), shades = [0, 1, 2].map(() => { const m = under.clone(); m.renderOrder = 1; m.visible = false; scene.add(m); return m; });
 
-  /* ---------- how far she is: five little tree slices on a cord between the ropes, that turn over to a green leaf ---------- */
-  const veinGreen = P.std({color: '#d3dc8c', roughness: .8, emissive: '#a9b85a', emissiveIntensity: .3});
-  const leafShape = (() => { const s = new THREE.Shape(), n = 60, w = t => .088 * Math.sin(Math.PI * Math.min(1, t * .94 + .05)) ** .7 * (.80 + .24 * Math.cos(t * TAU * 3.5 + 2.6)); s.moveTo(0, 0); for (let i = 1; i <= n; i++) s.lineTo(w(i / n) * (i === n ? 0 : 1), i / n * .27); for (let i = n - 1; i >= 0; i--) s.lineTo(-w(i / n) * (i ? 1 : 0), i / n * .27); const g = new THREE.ShapeGeometry(s, 4); g.userData.outline = s.getPoints(); const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, .22 * Math.abs(p.getX(i)) - .5 * p.getY(i) ** 2); g.computeVertexNormals(); return g; })();
-  const sliceFace = P.std({color: '#fff3d6', roughness: .8, emissive: '#f0d59a', emissiveIntensity: .34}), sliceBark = P.std({color: '#7a5337', roughness: .95}), sliceRing = P.std({color: '#e3c994', roughness: .85}), deepGreen = P.std({color: '#3f8a22', roughness: .65, side: THREE.DoubleSide, emissive: '#2b6a12', emissiveIntensity: .25}), faint = P.std({color: '#e6d2a2', roughness: .85, side: THREE.DoubleSide, emissive: '#e0c88e', emissiveIntensity: .25});
-  const garland = new THREE.Group(), cordY = x => .66 - .20 * (1 - (x / 1.2) ** 2); garland.add(P.rope(Array.from({length: 13}, (_, i) => { const x = -1.2 + .2 * i; return [x, cordY(x), -.06]; }), .011)); branch.add(garland);
-  const flat = new THREE.ShapeGeometry(new THREE.Shape(leafShape.userData.outline), 4);
-  const slices = Array.from({length: 5}, (_, i) => { const g = new THREE.Group(), turn = new THREE.Group(), R = .108, rim = new THREE.TorusGeometry(R, .0165, 10, 56), q = rim.attributes.position; for (let k = 0; k < q.count; k++) { const a = Math.atan2(q.getY(k), q.getX(k)), m = 1 + .022 * Math.sin(a * 5 + i * 1.7) + .013 * Math.sin(a * 13 + i); q.setXYZ(k, q.getX(k) * m, q.getY(k) * m, q.getZ(k) * 1.5); } rim.computeVertexNormals(); const bark = new THREE.Mesh(rim, sliceBark), wood = new THREE.Mesh(new THREE.CylinderGeometry(R, R, .034, 48).rotateX(Math.PI / 2), sliceFace); bark.castShadow = wood.castShadow = true; turn.add(bark, wood);
-    for (const [side, m, vein] of [[1, faint, null], [-1, deepGreen, veinGreen]]) { const f = new THREE.Group(), leaf = new THREE.Mesh(flat, m), l = new THREE.Group(); l.add(leaf); if (vein) l.add(P.limb([[0, -.03, .002], [0, .12, .003], [0, .235, .002]], u => .0055 - .0035 * u, vein, {seg: 6, sides: 6})); else l.add(P.limb([[0, -.03, 0], [0, 0, .001], [0, .02, .001]], .0045, faint, {seg: 4, sides: 6})); l.scale.setScalar(.60); l.position.set(.008, -.072, 0); l.rotation.z = -.14; f.add(l); f.position.z = side * .0185; if (side < 0) f.rotation.y = Math.PI; turn.add(f); }
-    turn.position.y = -.178; turn.scale.setScalar(.92); g.add(P.rope([[0, .008, 0], [0, -.075, 0]], .0075), turn); garland.add(g); return {g, turn, open: 0, to: 0, v: 0}; });
-  function placeCount() { slices.forEach((t, i) => { const x = game === 'balance' ? -1.03 + .245 * i : .06 + .245 * i; t.g.position.set(x, cordY(x), -.05); }); }
-  let count = 0;
-  /** `n` of the five show their leaf; with `now` they do not have to turn first. */
-  function grown(n, now) { count = n; slices.forEach((t, i) => { t.to = i < n ? 1 : 0; if (now) { t.open = t.to; t.v = 0; } }); }
-  function stepSlices(dt, calm) { slices.forEach((t, i) => { if (calm) { t.open = t.to; t.v = 0; } t.v += ((t.to - t.open) * 30 - t.v * 5) * dt; t.open += t.v * dt; t.turn.rotation.y = Math.PI * t.open + (calm ? 0 : (i === count ? .20 : .06) * Math.sin(time * 1.5 + i * 1.4)); t.g.rotation.z = calm ? 0 : .025 * Math.sin(time * 1.2 + i * 1.7); }); }
+  const count = createCount(P); branch.add(count.garland);
 
   /* ---------- the things of each version ---------- */
   const kept = new Map(), keep = (k, f) => { if (!kept.has(k)) kept.set(k, f()); return kept.get(k); };
@@ -198,17 +205,17 @@ export function createBoards({forest, renderer, font = 'Andika', free}) {
     const lies = [[people.fox, .62], [{...out(0, -.1), floor: at.y}, 1.1], [null, 0]]; shades.forEach((m, i) => { const [p, r] = lies[i]; m.visible = !!p; if (p) { m.position.set(p.x, p.floor + .05, p.z); m.scale.setScalar(r); } });
   }
   const PIV = 6;
-  function build() { forget(hung); hung.clear(); hung.rotation.z = 0; thing = game === 'balance' ? balance() : clock(); const move = new THREE.Group(); move.position.y = -PIV; hung.add(move); branch.position.y = TOP; placeCount(); move.add(thing.g, branch); hung.position.y = PIV + lift; mark(hung); }
+  function build() { forget(hung); hung.clear(); hung.rotation.z = 0; thing = game === 'balance' ? balance() : clock(); const move = new THREE.Group(); move.position.y = -PIV; hung.add(move); branch.position.y = TOP; count.place(i => (game === 'balance' ? -1.03 : .06) + .245 * i); move.add(thing.g, branch); hung.position.y = PIV + lift; mark(hung); }
   const api = {
     CARD: P.CARD, people, get thing() { return thing; }, get view() { return view; }, get zoom() { return zoom; }, get game() { return game; },
     size(w, h) { W_ = w; H_ = h; },
     /** Hangs up game `g` with Aufgabe `t`; whether it is the first one there. */
     start(g, t) { const first = !on || g !== game; game = g; task = t; Object.assign(at, PLACE); at.y = ground(at.x, at.z); root.position.set(at.x, at.y, at.z); root.rotation.y = at.a; build(); cast(); frame(); forest.stage = stage; on = true; if (g === 'balance') { if (first) { forest.timeOfDay(DAY, true); lit = -1; stale = [true, true]; } } else light(true); return first; },
-    fit() { if (!on) return; cast(); frame(); stale = [true, true]; }, aim, grown,
+    fit() { if (!on) return; cast(); frame(); stale = [true, true]; }, aim, grown: count.grown,
     /** How far above its place the branch still is, with everything that hangs on it and the Waldkauz. */
     lift(v) { lift = v; if (!on) return; hung.position.y = PIV + v; people.owl.y = at.y + OWL + v; },
     leave() { on = false; plate.free(); root.visible = false; shades.forEach(m => { m.visible = false; }); forest.stage = null; }, redraw() { stale = [true, true]; },
-    step(dt, t, calm) { time = t; thing?.step(dt, calm); stepSlices(dt, calm); if (game === 'clock' && on) light(false); }, get still() { return thing?.still; },
+    step(dt, t, calm) { time = t; thing?.step(dt, calm); count.step(dt, time, calm); if (game === 'clock' && on) light(false); }, get still() { return thing?.still; },
     /** One picture. The forest behind is drawn again only when `stale`. */
     draw(scale = 1, out = null) {
       if (!on) return; root.visible = true; for (const g of [foxGroup, owlGroup]) mark(g); const night = game === 'clock' ? clamp((lightAt(clockMin) - .9) / .5) * (1 - clamp((lightAt(clockMin) - 1.55) / .35)) : 0; front.intensity = 1.15 - .75 * night;

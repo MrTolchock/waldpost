@@ -24,11 +24,12 @@ function catalogue(){
 
 /* One observation = one Aufgabe in one run (partial visits of the same run are combined). */
 function observations(log,{from}={}){
+ const now=id=>id==='subtract'?'add':id;   // part of «Addieren und abziehen» since version 14
  const groups=new Map();
  for(const e of log.events||[]){
   if(e.development||!e.runId||!e.taskKey||!e.puzzleId)continue;
   if(from&&day(e.timestamp)<from)continue;
-  const key=e.runId+'|'+e.taskKey,g=groups.get(key)||{puzzleId:e.puzzleId,taskKey:e.taskKey,iterationId:e.iterationId,fromStart:false,attempts:0,wrong:0,blocked:0,solved:false,activeMs:0,interrupted:false,days:new Set()};
+  const key=e.runId+'|'+e.taskKey,g=groups.get(key)||{puzzleId:now(e.puzzleId),taskKey:e.taskKey,iterationId:e.iterationId,fromStart:false,attempts:0,wrong:0,blocked:0,solved:false,activeMs:0,interrupted:false,days:new Set()};
   groups.set(key,g);g.days.add(day(e.timestamp));
   if(e.event==='iteration_presented'&&!e.resumed)g.fromStart=true;
   if(e.event==='puzzle_action'&&e.action==='blocked_step')g.blocked++;

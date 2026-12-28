@@ -19,7 +19,6 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',out=process.en
  const counts=()=>active().locator('.puzzle-picnic-place').evaluateAll(nodes=>nodes.map(n=>n.querySelectorAll('.puzzle-picnic-berries .puzzle-picnic-berry').length));
  for(const width of [1080,390]){
   await page.setViewportSize({width,height:width===390?844:810});const mode=width===390?'touch':'mouse';
-  await preview('add','add/1-2');assert.equal(await active().locator('.puzzle-addition .forest-portrait').count(),0);assert.equal(await active().locator('.puzzle-addition [data-subject="fish-swim"]').count(),3);await page.screenshot({path:out+'/add-'+width+'.png'});
   await preview('rocket','rocket/5-3');assert.equal(await active().locator('.puzzle-goal').count(),0);assert.equal(await active().locator('.puzzle-firefly-slot [data-subject="rhyme-fly"]').count(),3);assert.equal(await active().locator('.puzzle-firefly-slot.is-empty').count(),2);await page.screenshot({path:out+'/rocket-'+width+'.png'});
   await preview('syllable','syllable/word-38');assert.equal(await active().locator('.puzzle-drum,.puzzle-claps,.puzzle-clap-controls').count(),0);assert.equal(await active().locator('.puzzle-prompt').textContent(),'Wie viele Silben hat das Wort?');assert.equal(await active().locator('.puzzle-answer').count(),3);
   assert.deepEqual(await active().locator('.puzzle-read-text,.puzzle-answer').evaluateAll(nodes=>[...new Set(nodes.map(n=>getComputedStyle(n).fontSize))]),[width===390?'29px':'34px']);await page.screenshot({path:out+'/syllable-'+width+'.png'});

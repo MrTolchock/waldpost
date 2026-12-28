@@ -13,7 +13,10 @@
     const possible=id=>!young||K.has(id);
     function chosen(){
       if(choices)return choices;let saved=null;try{saved=JSON.parse(localStorage.getItem(key(child)));}catch{}
-      return choices={version:1,on:map(saved?.on),later:map(saved?.later)};
+      const on={...map(saved?.on)};
+      // Switched on before it became part of another Rätsel: then that one is on.
+      for(const [was,id]of Object.entries(FK.friendsLibrary.JOINED)){if(on[was]===true)on[id]=true;delete on[was];}
+      return choices={version:1,on,later:map(saved?.later)};
     }
     function keep(next){try{localStorage.setItem(key(child),JSON.stringify(next));}catch{return false;}choices=next;FK.emit?.('choices-change');return true;}
     const picked=id=>possible(id)&&(typeof chosen().on[id]==='boolean'?chosen().on[id]:!young||K.PICKS.includes(id));
