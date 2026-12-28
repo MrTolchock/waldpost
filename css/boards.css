@@ -1,0 +1,38 @@
+/* The Rätsel in the forest itself (Waage, Walduhr; js/screens/board.js): question and answers lie free on the 3D forest. */
+body .friends-interface .screen-board{padding:0!important;overflow:hidden;background:#cfc87f;touch-action:none}
+.bd-page{position:absolute;inset:0;overflow:hidden;--k:1;font:700 26px/1.3 var(--read);color:#4b3b2d;user-select:none;-webkit-user-select:none;isolation:isolate}
+.bd-page>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bd-touch{position:absolute;inset:0;touch-action:none;outline:none}
+.screen-board[data-kind=clock] .bd-touch{cursor:grab}
+.bd-touch.is-held{cursor:grabbing}
+.bd-touch:focus-visible{box-shadow:inset 0 0 0 4px #456b81}
+.bd-cover{position:absolute;inset:0;background:#cfc87f;opacity:0;pointer-events:none;transition:opacity .4s}
+.bd-cover.is-on{opacity:1;transition:none}
+.bd-low{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom)/2);display:flex;flex-direction:column;align-items:center;gap:14px;transition:opacity .45s;pointer-events:none}
+.bd-low.is-hidden{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.bd-ask{margin:0;padding:9px 26px 10px;border-radius:26px;background:#fffaf0f2;box-shadow:0 5px 18px #463c1429;text-align:center;font:700 26px/1.3 var(--read)!important;max-width:calc(100% - 28px);box-sizing:border-box;text-wrap:balance;outline:none}
+.bd-ask span{display:inline-block}
+.bd-answers{display:flex;justify-content:center;gap:16px;min-height:82px;pointer-events:auto}
+.bd-answers[hidden]{display:flex;visibility:hidden}
+.bd-tile{box-sizing:border-box;width:112px;height:82px;display:grid;place-items:center;padding:0;background:#fffcf5;border:1px solid #bda482;border-radius:18px;box-shadow:0 4px 10px #463c1433;color:inherit;font:700 34px/1.3 var(--read)!important;cursor:pointer;touch-action:none;transition:background .25s,border-color .25s,opacity .25s}
+.bd-tile:focus-visible{outline:4px solid #456b81;outline-offset:3px}
+.bd-tile.is-away{opacity:0;pointer-events:none}
+.bd-tile.is-drawn{z-index:2;transition:none}
+.bd-tile.is-wrong{border-color:#b98a4e;box-shadow:inset 0 0 0 3px #fffcf5,inset 0 0 0 5px #d9a35d}
+.bd-tile.is-right{background:#e4edcd;border-color:#8fa760}
+.bd-tile .ic,.bd-tile svg{width:36px;height:36px}
+.bd-fly{position:absolute;z-index:5;margin:0;pointer-events:none;transition:none}
+.bd-back{position:absolute;left:calc(18px + env(safe-area-inset-left));top:calc(18px + env(safe-area-inset-top));margin:0;padding:0;background:none;border:0}
+.bd-context{position:absolute;right:calc(18px + env(safe-area-inset-right));top:calc(18px + env(safe-area-inset-top));display:flex;align-items:center;gap:12px;margin:0;padding:0;background:none;border:0;width:auto;min-height:0}
+.bd-number-of{padding:4px 12px;border-radius:14px;background:#fffaf0f2;font:400 16px/1.5 var(--read)}
+.bd-context .review-reject{display:grid;place-items:center;width:48px;height:48px;min-width:48px;min-height:48px;padding:0;border-radius:50%;background:#fffaf0;border:1px solid #cbbba2;color:#4b3b2d}
+.bd-context .review-reject svg{width:26px;height:26px}
+.bd-ending{position:absolute;z-index:3;left:50%;top:50%;translate:-50% -50%;width:min(620px,calc(100% - 36px));padding:24px;border-radius:24px;background:#fff8e8;box-sizing:border-box}
+@media(max-width:619px){
+ .bd-low{bottom:calc(16px + env(safe-area-inset-bottom)/2);gap:11px}.bd-ask{font-size:22px!important;padding:7px 18px 8px;border-radius:22px}.bd-ask span{display:block}
+ .bd-answers{min-height:70px;gap:12px}.bd-tile{width:84px;height:70px;font-size:29px!important}
+ .bd-back{left:calc(10px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top))}.bd-context{right:calc(10px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top))}
+}
+/* a phone held sideways: little height, so text and cards stand closer */
+@media(max-height:480px) and (min-width:620px){.bd-low{bottom:10px;gap:8px;zoom:.72}}
+@media(prefers-reduced-motion:reduce){.bd-page *{transition:none!important}}

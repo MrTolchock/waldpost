@@ -24,6 +24,9 @@
     // 21 Dec 2026 (owner's picks from the ideas board): four Rätsel where the child does something and the forest answers.
     hide:['Optionale Gedächtnisübung','Verstecke wiederfinden','Drei bis fünf Eicheln in 9 oder 12 Löchern; das Kind deckt sie selbst zu; kein Zeitlimit'],
     bridge:['MA.1.A.3.a; MA.1.A.4.a','Zahlen zerlegen','Lücke 6–15 Felder; zwei oder drei Stämme von 1 bis 9 Feldern; oft mehrere richtige Lösungen'],
+    // Version 14 (owner, 28 Dec 2026): played in the forest itself (js/screens/board.js).
+    balance:['MA.1.A.3 (Übung)','Plus-Aufgaben ausgleichen','Zahlen bis 20 auf zwei Seiten einer Waage; eine Zahl fehlt; höchstens zwei Karten je Seite'],
+    clock:['MA.3.A.2 (Unterstützung)','Uhrzeiten einstellen','Zeigeruhr; volle, halbe und Viertelstunden, einzelne auf fünf Minuten genau'],
   };
   const pools={},clone=v=>JSON.parse(JSON.stringify(v));
   function add(id,key,label,q){(pools[id]||=[]).push({id:id+'/'+key,label,question:clone(q)});}
@@ -336,6 +339,30 @@
   // Each Aufgabe's slot depends only on its own stable ID and a fixed per-pool salt, so adding or editing another Aufgabe never moves it
   // (and never reopens its review). The salts were chosen once so that every pool spreads its answers evenly (syllable words with one
   // or five syllables can only stand left or right).
+  // Waage: the left side is given, on the right one card is missing. Both sides are the same calculation, so the scale stands level.
+  const scales=[
+    // [left, right] up to 10, then up to 20: plus, what is missing, one card on each side already there
+    [[3,4],[]],[[2,3],[]],[[4,5],[]],[[6,3],[]],[[2,8],[]],[[5,3],[]],
+    [[8],[5]],[[9],[6]],[[7],[3]],[[10],[6]],[[6],[2]],[[10],[3]],
+    [[12,3],[]],[[11,6],[]],[[14,4],[]],[[6,5],[]],[[8,4],[]],[[7,6],[]],[[9,5],[]],
+    [[12],[8]],[[15],[9]],[[13],[10]],[[17],[12]],[[18],[15]],[[14],[6]],[[16],[9]],
+    [[3,4],[5]],[[6,2],[4]],[[5,5],[3]],[[1,6],[4]],[[4,5],[7]],
+    [[8,4],[6]],[[7,7],[10]],[[9,6],[8]],[[12,3],[9]],[[6,5],[9]]
+  ];
+  // Three following numbers; the right one stands left, in the middle and right equally often.
+  scales.forEach(([left,right],i)=>{const sum=a=>a.reduce((x,y)=>x+y,0),answer=sum(left)-sum(right),start=answer-Math.min(answer-1,(i*2+Math.floor(i/3))%3);
+    add('balance',left.join('+')+(right.length?'='+right[0]:''),left.join(' + ')+' = '+(right.length?right[0]+' + ':'')+'?',{kind:'balance',prompt:'Mach beide Seiten gleich schwer.',left,right,answer,choices:[start,start+1,start+2]});});
+  // Walduhr: [minutes of the day, sentence, minutes at which the hands stand first]. The light in the forest follows the hands.
+  const times=[
+    [540,'Um 9 Uhr gibt es Znüni.',420],[480,'Um 8 Uhr beginnt die Schule.'],[720,'Um 12 Uhr gibt es Zmittag.'],[420,'Um 7 Uhr steht der Fuchs auf.'],[600,'Um 10 Uhr sucht das Eichhörnchen Nüsse.'],
+    [900,'Um 3 Uhr baut der Biber am Damm.'],[960,'Um 4 Uhr ist die Schule aus.'],[1080,'Um 6 Uhr am Abend kocht der Fuchs Suppe.'],[1200,'Um 8 Uhr am Abend geht das Eichhörnchen schlafen.'],[1260,'Um 9 Uhr am Abend wacht der Waldkauz auf.',1080],
+    [630,'Um halb 11 badet der Frosch.',540],[990,'Um halb 5 gibt es Zvieri.',900],[450,'Um halb 8 gibt es Zmorge.'],[570,'Um halb 10 scheint die Sonne auf den Teich.'],[690,'Um halb 12 klettert der Steinbock auf den Berg.'],
+    [750,'Um halb 1 ruht sich das Reh aus.'],[870,'Um halb 3 sammelt die Maus Beeren.'],[930,'Um halb 4 spielen die Freunde Verstecken.'],[1110,'Um halb 7 am Abend gibt es Znacht.'],[1230,'Um halb 9 am Abend fliegen die Fledermäuse.'],
+    [465,'Um Viertel vor 8 kommt die Post.',390],[555,'Um Viertel nach 9 fliegt der Eisvogel los.'],[615,'Um Viertel nach 10 singt die Blaumeise.'],[705,'Um Viertel vor 12 deckt der Fuchs den Tisch.'],
+    [915,'Um Viertel nach 3 badet der Vogel.'],[1005,'Um Viertel vor 5 holt der Dachs Holz.'],[1155,'Um Viertel nach 7 am Abend erzählt der Waldkauz eine Geschichte.'],[1245,'Um Viertel vor 9 am Abend geht der Mond auf.'],
+    [490,'Um 10 nach 8 läutet die Glocke.'],[595,'Um 5 vor 10 packt der Fuchs den Rucksack.'],[860,'Um 20 nach 2 kommt der Bus.'],[950,'Um 10 vor 4 findet die Maus einen Apfel.'],[1060,'Um 20 vor 6 am Abend kommt der Dachs aus dem Bau.']
+  ];
+  times.forEach(([answer,text,start],i)=>add('clock','time-'+answer,text,{kind:'clock',prompt:'Stelle die Uhr.',text,answer,start:start??Math.floor(answer/30)*30-[60,90,120][i%3]}));
   const slotSalts={count:'39:',add:'24:',subtract:'949:',rocket:'39:',syllable:'2207:','neighbours-both':'25:','neighbours-left':'13:','neighbours-hundred-both':'10:','neighbours-hundred-left':'47:'};
   function balanceSlots(pool,items,slots,apply){for(const it of items){const allowed=slots(it);apply(it,allowed[spread(slotSalts[pool]+it.id)%allowed.length]);}}
   const numberWindows={count:[0,20],add:[0,20],subtract:[0,10],rocket:[0,10],syllable:[1,5]};

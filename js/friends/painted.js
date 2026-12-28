@@ -9,6 +9,7 @@ import {characters, plushDusk, plushSun} from './characters3d.js';
 import {createPerf} from './perf.js';
 import {createPicture,edgesAtStart} from './picture.js';
 import {createThanksStage} from './thanks/stage.js';
+import {createBoardStage} from './boards/stage.js';
 
 const ART='assets/forest-friends/',IW=1448,IH=1086,FOV=30,F=.5/Math.tan(THREE.MathUtils.degToRad(FOV/2));
 const lens=new THREE.PerspectiveCamera(FOV,IW/IH,.1,600);lens.position.set(0,12,0);lens.rotation.set(THREE.MathUtils.degToRad(-17),0,0);lens.updateMatrixWorld(true);lens.updateProjectionMatrix();
@@ -77,13 +78,15 @@ export function createPaintedWorld(canvas,{position,onPosition,onNear,onAction,o
   const props=[...bubbles,...zs];props.forEach(p=>p.userData.on=false);
   let area='den',paused=false,last=performance.now(),time=0,raf,anim=null,keys=new Set(),stick={x:0,z:0},width=0,height=0;
   const weather=createWeather();   // runs in the den too (heard through the walls), pauses with the game
-  const forest=createForest({renderer,software,onPosition(...at){if(!thanks?.on)onPosition(...at);},onAction,onMove,onNear,perf,weather});window.FK.friendsForest=forest;window.__r=renderer;
+  const forest=createForest({renderer,software,onPosition(...at){if(!thanks?.on&&!boards.on)onPosition(...at);},onAction,onMove,onNear,perf,weather});window.FK.friendsForest=forest;window.__r=renderer;
   // a friend's thank-you after its Rätsel plays in this forest; the browser tests, which draw without shadows, ask for it
   const thanks=software&&!new URLSearchParams(location.search).has('thanks')?null:createThanksStage({canvas,forest,weather,paint:()=>picture.render(forest.scene,forest.camera),size:()=>[width,height],onEnd(){onPosition(forest.position.x,forest.position.z,forest.region);}});window.FK.friendsThanks=thanks;
+  // the Rätsel that are played in the forest itself (Waage, Walduhr); their screen (js/screens/board.js) borrows this canvas
+  const boards=createBoardStage({canvas,forest,weather,renderer,picture,perf,outside:()=>area==='forest'});window.FK.friendsBoards=boards;
   const crop={x:0,y:0};
   const pinList={den:[]};for(const [name,list]of Object.entries(pins))for(const [id,p]of Object.entries(list))pinList[name].push({id,point:pinPoint(p.u,p.v)});
   function layout(){
-    const w=canvas.clientWidth||1,h=canvas.clientHeight||1;if(w!==width||h!==height){width=w;height=h;renderer.setSize(w,h,false);forest.resize(w,h);thanks?.resize();}
+    const w=canvas.clientWidth||1,h=canvas.clientHeight||1;if(w!==width||h!==height){width=w;height=h;renderer.setSize(w,h,false);forest.resize(w,h);thanks?.resize();boards.resize(w,h);}
     if(area==='forest')return;
     const need=scenes[area].need;let s=Math.max(w/IW,h/IH);s=Math.min(s,w/((need[2]-need[0])*IW),h/((need[3]-need[1])*IH));
     const fw=IW*s,fh=IH*s,fu=(need[0]+need[2])/2,fv=(need[1]+need[3])/2;
@@ -101,11 +104,11 @@ export function createPaintedWorld(canvas,{position,onPosition,onNear,onAction,o
   const touches=new Map();let pinchFrom=0,zoomFrom=1,pinched=false,leant=0;
   const spread=()=>{const [a,b]=[...touches.values()];return Math.hypot(a.x-b.x,a.y-b.y);};
   const inPicture=event=>{const r=canvas.getBoundingClientRect();return [(event.clientX-r.left)/r.width*2-1,1-(event.clientY-r.top)/r.height*2];};
-  function down(event){if(thanks?.on){if(event.isPrimary&&event.button<=0&&!paused)thanks.down(...inPicture(event));return;}touches.set(event.pointerId,{x:event.clientX,y:event.clientY});if(touches.size===1){pinched=false;leant=0;}if(touches.size===2){pinchFrom=spread();zoomFrom=forest.zoom;pinched=true;}}
-  function move(event){if(thanks?.on){if(event.isPrimary)thanks.move(...inPicture(event));return;}const was=touches.get(event.pointerId);if(!was)return;if(touches.size===1&&area==='forest'&&forest.leans){const dx=event.clientX-was.x,dy=event.clientY-was.y;leant+=Math.hypot(dx,dy);if(leant>10)forest.lean(dx/canvas.clientWidth,dy/canvas.clientHeight);}touches.set(event.pointerId,{x:event.clientX,y:event.clientY});if(touches.size===2&&pinchFrom>0&&area==='forest')forest.zoom=zoomFrom*pinchFrom/Math.max(1,spread());}
+  function down(event){if(boards.on)return;if(thanks?.on){if(event.isPrimary&&event.button<=0&&!paused)thanks.down(...inPicture(event));return;}touches.set(event.pointerId,{x:event.clientX,y:event.clientY});if(touches.size===1){pinched=false;leant=0;}if(touches.size===2){pinchFrom=spread();zoomFrom=forest.zoom;pinched=true;}}
+  function move(event){if(boards.on)return;if(thanks?.on){if(event.isPrimary)thanks.move(...inPicture(event));return;}const was=touches.get(event.pointerId);if(!was)return;if(touches.size===1&&area==='forest'&&forest.leans){const dx=event.clientX-was.x,dy=event.clientY-was.y;leant+=Math.hypot(dx,dy);if(leant>10)forest.lean(dx/canvas.clientWidth,dy/canvas.clientHeight);}touches.set(event.pointerId,{x:event.clientX,y:event.clientY});if(touches.size===2&&pinchFrom>0&&area==='forest')forest.zoom=zoomFrom*pinchFrom/Math.max(1,spread());}
   function up(event){touches.delete(event.pointerId);if(touches.size<2)pinchFrom=0;}
-  function wheel(event){if(area!=='forest'||paused||thanks?.on)return;event.preventDefault();forest.zoom=forest.zoom*Math.exp(event.deltaY*(event.ctrlKey?.01:.0012));}
-  function pick(event){if(thanks?.on){touches.clear();if(event.isPrimary)thanks.up(...inPicture(event));return;}const wasPinch=pinched;up(event);if(wasPinch){if(!touches.size)pinched=false;return;}if(paused||anim||event.button>0||area!=='forest'||leant>10&&forest.leans)return;const rect=canvas.getBoundingClientRect();forest.pick((event.clientX-rect.left)/rect.width*2-1,-(event.clientY-rect.top)/rect.height*2+1);}
+  function wheel(event){if(boards.on||area!=='forest'||paused||thanks?.on)return;event.preventDefault();forest.zoom=forest.zoom*Math.exp(event.deltaY*(event.ctrlKey?.01:.0012));}
+  function pick(event){if(boards.on){touches.clear();return;}if(thanks?.on){touches.clear();if(event.isPrimary)thanks.up(...inPicture(event));return;}const wasPinch=pinched;up(event);if(wasPinch){if(!touches.size)pinched=false;return;}if(paused||anim||event.button>0||area!=='forest'||leant>10&&forest.leans)return;const rect=canvas.getBoundingClientRect();forest.pick((event.clientX-rect.left)/rect.width*2-1,-(event.clientY-rect.top)/rect.height*2+1);}
   canvas.addEventListener('pointerdown',down);canvas.addEventListener('pointermove',move);canvas.addEventListener('pointercancel',up);canvas.addEventListener('wheel',wheel,{passive:false});
   canvas.addEventListener('pointerup',pick);
   const visibility=()=>{last=performance.now();keys.clear();stick={x:0,z:0};};document.addEventListener('visibilitychange',visibility);
@@ -114,7 +117,7 @@ export function createPaintedWorld(canvas,{position,onPosition,onNear,onAction,o
   // restore, and the static shadow map is baked again.
   let lost=false;
   const contextLost=e=>{e.preventDefault();lost=true;perf.stats.lost=true;};
-  const contextRestored=()=>{lost=false;perf.stats.lost=false;renderer.shadowMap.needsUpdate=true;forest.restored?.();last=performance.now();};
+  const contextRestored=()=>{lost=false;perf.stats.lost=false;renderer.shadowMap.needsUpdate=true;forest.restored?.();boards.restored();last=performance.now();};
   canvas.addEventListener('webglcontextlost',contextLost);canvas.addEventListener('webglcontextrestored',contextRestored);
   const keydown=()=>{},keyup=()=>{},blur=()=>{keys.clear();stick={x:0,z:0};};
   const observer=new ResizeObserver(()=>layout());observer.observe(canvas);
@@ -169,8 +172,9 @@ export function createPaintedWorld(canvas,{position,onPosition,onNear,onAction,o
   function denCue(at,type){if(anim.elapsed>=at&&!anim.cued.has(at)){anim.cued.add(at);denSound.cues.push({type,pan:-.1});if(denSound.cues.length>4)denSound.cues.shift();}}
   function frame(now){raf=requestAnimationFrame(frame);const elapsed=Math.max(0,(now-last)/1000),dt=Math.min(.25,elapsed);last=now;
     perf.frame(elapsed*1000,now,!document.hidden&&!lost&&(!paused||!!anim));
-    perf.forest(elapsed*1000,area==='forest'&&!anim&&!paused&&!lost&&!document.hidden);
+    perf.forest(elapsed*1000,(boards.on||area==='forest'&&!anim&&!paused)&&!lost&&!document.hidden);
     if(document.hidden||lost)return;
+    if(boards.on){time+=dt;boards.frame(Math.min(.05,dt),time,elapsed*1000,now);return;}
     // Blueprint 7B: the den shows at once; the forest is built in slices while the child is inside.
     // Also while a Rätsel or a menu covers it: then the wood behind a thank-you grows (thanks/looks.js).
     if(area!=='forest'&&forest.pending)forest.build(8);else if(paused&&!anim&&forest.pending)forest.build(4);if(paused&&!anim)return;time+=dt;weather.step(dt);
@@ -190,7 +194,7 @@ export function createPaintedWorld(canvas,{position,onPosition,onNear,onAction,o
   }
   setArea('den');raf=requestAnimationFrame(frame);
   return {/** Fuchs in the den is finished (or his model could not be loaded). */ ready:foxRig.ready,setArea(next){setArea(next);},get soundscape(){const w=weather.state;if(area!=='forest')return {ground:'den',dusk:denSound.dusk,trees:.5,moving:!paused&&!anim&&denSound.moving,speed:denSound.speed,sleeping:anim?.item==='sleep',cues:denSound.cues,rain:w.rain,fresh:w.fresh};if(paused)return null;return forest.soundscape;},route(id){if(area==='forest')forest.route(id);},visit(id,toward){if(area==='forest')forest.visit(id,toward);},frame(id){return area==='forest'?forest.frame(id):0;},timeOfDay(v,snap){denSound.dusk=THREE.MathUtils.smoothstep(v,.62,1);forest.timeOfDay(v,snap);},mailTarget(id){forest.mailTarget(id);},summonMailman(){forest.summonMailman();},get mailman(){return forest.mailman;},pause(value){paused=value;if(value){blur();if(area==='forest')onPosition(forest.position.x,forest.position.z,forest.region);}else thanks?.rest();},
-    /** A friend's thank-you (thanks/stage.js), or null where it is left out. */ thanks,
+    /** A friend's thank-you (thanks/stage.js), or null where it is left out. */ thanks,/** The Rätsel played in the forest (boards/stage.js). */ boards,
     steer(x,z){stick={x,z};if(!x&&!z&&area==='forest')onPosition(forest.position.x,forest.position.z,forest.region);},
     sequence(item,{hold=false}={}){anim={item,elapsed:0,hold,cued:new Set()};denSound.moving=false;idle.target=null;fox.rotation.set(0,.35,0);foxPos.copy(item==='sleep'?ground(bedSpot.u,bedSpot.v):spots[0]);fox.position.copy(foxPos);if(item==='sleep'){fox.scale.setScalar(sleepH/denH);fox.rotation.set(...SLEEP.turn);foxRig.update(0,{action:'sleep',reduced:window.FK.reduced});fitSleepingFox();}},
     skip(){anim=null;finishProps();foxPos.copy(spots[0]);fox.position.copy(foxPos);},

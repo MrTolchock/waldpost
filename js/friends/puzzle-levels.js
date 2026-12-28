@@ -31,6 +31,8 @@
     // Since 21 Dec 2026 the whole route is planned before the Reh walks, so the length of the plan sets the level.
     robot:['formen','Schritt für Schritt führen: 1.1; Plan bis 5 Schritte: 1.2; 6–7 Schritte: 1.3; 8 und mehr Schritte oder zuerst eine Eichel holen: 1.4',q=>{if(!q.plan)return '1.1';const n=FK.routes.shortest(q);return q.collect!==undefined||n>=8?'1.4':n<=5?'1.2':'1.3';}],
     bridge:['zahlen','Zwei Stämme, Lücke bis 10: 1.2; zwei Stämme, Lücke 11–15 (über den Zehner): 1.3; drei Stämme: 1.4',q=>q.count===3?'1.4':q.gap<=10?'1.2':'1.3'],
+    balance:['zahlen','Plus und Ergänzen bis 10: 1.2 und 1.3; bis 20 ohne Zehnerübergang: 1.3; mit Zehnerübergang: 1.4; zwei Karten auf beiden Seiten bis 10: 1.4; bis 20: 2.1',q=>{const sum=q.left.reduce((a,b)=>a+b,0),plus=!q.right.length;if(q.left.length+q.right.length===3)return sum<=10?'1.4':'2.1';if(sum<=10)return plus?'1.2':'1.3';return (plus?q.left[0]%10+q.left[1]<10:q.right[0]>=10)?'1.3':'1.4';}],
+    clock:['zahlen','Volle Stunden: 1.2; halbe Stunden: 1.4; Viertelstunden: 2.1; auf fünf Minuten genau: 2.3',q=>({0:'1.2',30:'1.4',15:'2.1',45:'2.1'})[q.answer%60]||'2.3'],
     hide:['merken','Drei Eicheln in 9 Löchern: Merkstufe 1; vier in 9: Merkstufe 2; fünf in 12: Merkstufe 3',q=>'M'+(q.acorns.length-2)],
     'friends-bird':['laute','Reime hören: 1.1',()=>'1.1'],
     syllable:['laute','Ein oder zwei Silben: 1.1; drei: 1.2; vier oder fünf: 1.3',q=>q.answer<=2?'1.1':q.answer===3?'1.2':'1.3'],

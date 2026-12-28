@@ -136,6 +136,20 @@ const games=[
     "picture": "fallen-log",
     "screen": "puzzle"
   },
+  {
+    "id": "balance",
+    "host": "owl",
+    "title": "Rechnungen ausgleichen",
+    "picture": "forest-branch",
+    "screen": "board"
+  },
+  {
+    "id": "clock",
+    "host": "owl",
+    "title": "Uhrzeiten einstellen",
+    "picture": "forest-owl",
+    "screen": "board"
+  },
 ];
 const hosts=Object.fromEntries(games.map(g=>[g.id,g.host]));
 function catalogue(){return games.map(g=>({...g}));}

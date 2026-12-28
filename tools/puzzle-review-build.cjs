@@ -126,7 +126,10 @@ function build(reader=currentReader(),{includeResources=false}={}){
  const selection=hash(closure(catalogue,['select','prepare','matchesSession'].map(n=>catalogue.bindings.get(n)),{special:{pools:null,meta:null}}));
  const shared=[hash(read('js/ui/gestures.js')),hash(read('js/ui/waldatelier-icons.js')),hash(read('js/ui/waldbuch.js')),hash(read('assets/forest-friends/puzzle-clearing.webp')),hash(read('fonts/andika-400.woff2')),hash(read('fonts/andika-700.woff2'))];
  const traceBody=moduleOf(read('js/screens/trace.js').toString()).body,dom=coreHelper('h'),textHelper=coreHelper('text');
+ // A Rätsel in the forest itself has its own page and scene, and no picture cells: its fingerprint is their code (without comments).
+ let boards;const boardCode=()=>boards||=hash({controls,selection,css:reader.css().includes('css/boards.css')&&postcss.parse(read('css/boards.css').toString()).nodes.filter(n=>n.type!=='comment').map(n=>n.toString()),code:['js/screens/board.js','js/friends/boards/stage.js','js/friends/boards/scene.js'].map(file=>normal(acorn.parse(read(file).toString(),{ecmaVersion:'latest',sourceType:'module'})))});
  function scope(game,pool){
+  if(game.screen==='board')return {definition:hash({puzzle:contract(C.puzzle(game.id)),items:pool.map(task)}),structure:boardCode(),reviewStructure:boardCode(),pictures:[],portraitCells:[]};
   const items=pool.map(it=>it.question),kinds=[...new Set(items.map(q=>q.kind))],refs=new Set(['forest-leaf','forest-flower']),portraits=new Set([game.host]);
   for(const q of items){
    for(const value of strings(q)){if(value.startsWith('scene:'))value.slice(6).split('+').forEach(x=>refs.add(x));else refs.add(value);}
@@ -217,7 +220,9 @@ if(require.main===module){
   }
   const reader={...source,read:name=>used.some(rule=>rule.path===name)?restored.get(name):source.read(name)};
   const built=build(reader),C=env.FK.puzzleCatalogue;
-  return {commit:ref,...(used.length?{restoredInputs:used.map(rule=>rule.path)}:{}),puzzles:Object.fromEntries(Object.entries(built.puzzles).map(([id,value])=>[id,{...value,revision:C.puzzleRevision(id)}])),iterations:Object.fromEntries(Object.entries(built.iterations).map(([key,value])=>{const id=key.split('/')[0],item=C.iterations(id).find(it=>it.id===key);return [key,{...value,revision:C.iterationRevision(id,item)}];}))};
+  // An Aufgabe keeps its ID when it moves to another Rätsel, so ask the Rätsel that shows it.
+  const owner=new Map(env.FK.friendsLibrary.catalogue().flatMap(g=>C.iterations(g.id).map(it=>[it.id,[g.id,it]])));
+  return {commit:ref,...(used.length?{restoredInputs:used.map(rule=>rule.path)}:{}),puzzles:Object.fromEntries(Object.entries(built.puzzles).map(([id,value])=>[id,{...value,revision:C.puzzleRevision(id)}])),iterations:Object.fromEntries(Object.entries(built.iterations).map(([key,value])=>{const [id,item]=owner.get(key);return [key,{...value,revision:C.iterationRevision(id,item)}];}))};
  });
  fs.writeFileSync(file,JSON.stringify({version:3,generatorSha256:generatorFingerprint(),restorations,releases},null,2)+'\n');console.log('Recorded verified review baselines for '+refs.length+' releases.');
 }
