@@ -19,7 +19,9 @@ window.FK.puzzleImplementations = {
   "vowels": "742aa0aa4d684607d90af15664b85524cd49073953b5927f7737ba8f09c108cc",
   "read-puzzle": "e8aea376be2ea9635113eed44d79294083bfddaff42a7b9970d21392a051eb57",
   "hide": "8542a1221b118bc08369c2a2c6d01e2945fc433cfb47c2e96e202455e9852e28",
-  "bridge": "ef1adec6ffd24813aad12b9528c8454dd8e2ace50e44d2d6b3382d15a5967d4a"
+  "bridge": "ef1adec6ffd24813aad12b9528c8454dd8e2ace50e44d2d6b3382d15a5967d4a",
+  "balance": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29"
 };
 window.FK.puzzleIterationImplementations = {
   "friends-bird/rhyme-0": "d7f8f1aab699a181c319a39069c98a7487101d5aaa990bf92581ee8ea18a4b94",
@@ -1121,7 +1123,68 @@ window.FK.puzzleIterationImplementations = {
   "bridge/luecke-28": "ef1adec6ffd24813aad12b9528c8454dd8e2ace50e44d2d6b3382d15a5967d4a",
   "bridge/luecke-29": "ef1adec6ffd24813aad12b9528c8454dd8e2ace50e44d2d6b3382d15a5967d4a",
   "bridge/luecke-30": "ef1adec6ffd24813aad12b9528c8454dd8e2ace50e44d2d6b3382d15a5967d4a",
-  "bridge/luecke-31": "ef1adec6ffd24813aad12b9528c8454dd8e2ace50e44d2d6b3382d15a5967d4a"
+  "bridge/luecke-31": "ef1adec6ffd24813aad12b9528c8454dd8e2ace50e44d2d6b3382d15a5967d4a",
+  "balance/8=5": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/9=6": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/7=3": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/10=6": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/6=2": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/10=3": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/12=8": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/15=9": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/13=10": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/17=12": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/18=15": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/14=6": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/16=9": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/13=9": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/11=7": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/3+4=5": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/6+2=4": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/5+5=3": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/1+6=4": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/4+5=7": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/2+7=6": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/8+4=6": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/7+7=10": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/9+6=8": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/12+3=9": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/6+5=9": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/9+4=7": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/8+8=9": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-540": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-480": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-720": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-420": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-600": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-900": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-960": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-1080": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-1200": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-1260": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-630": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-990": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-450": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-570": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-690": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-750": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-870": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-930": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-1110": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-1230": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-465": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-555": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-615": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-705": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-915": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-1005": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-1155": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-1245": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-490": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-595": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-860": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-950": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "clock/time-1060": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29"
 };
 window.FK.puzzleReviewCompatibility = {
   "puzzles": {
@@ -1374,6 +1437,14 @@ window.FK.puzzleReviewCompatibility = {
         "49187baf307fb92f",
         "cc9f2d656f957d7d"
       ]
+    },
+    "balance": {
+      "current": "ae7245c3efccb845",
+      "former": []
+    },
+    "clock": {
+      "current": "ec5f290285b4ccac",
+      "former": []
     }
   },
   "iterations": {
@@ -16854,6 +16925,250 @@ window.FK.puzzleReviewCompatibility = {
         "5b5a3cba315930a6",
         "04b5fe94de38a1ec"
       ]
+    },
+    "balance/8=5": {
+      "current": "fbb0b51d6a944019",
+      "former": []
+    },
+    "balance/9=6": {
+      "current": "a95a0ee35a008f5b",
+      "former": []
+    },
+    "balance/7=3": {
+      "current": "044fd3328ded183e",
+      "former": []
+    },
+    "balance/10=6": {
+      "current": "eb05a846d9b3977e",
+      "former": []
+    },
+    "balance/6=2": {
+      "current": "b54c18afa6d7971b",
+      "former": []
+    },
+    "balance/10=3": {
+      "current": "6ee18a3f5952bfdb",
+      "former": []
+    },
+    "balance/12=8": {
+      "current": "5ab371b7f2663ab9",
+      "former": []
+    },
+    "balance/15=9": {
+      "current": "b3bcc7326da26e7a",
+      "former": []
+    },
+    "balance/13=10": {
+      "current": "2453dd0bd6f1e739",
+      "former": []
+    },
+    "balance/17=12": {
+      "current": "b1bf088773a7fdb9",
+      "former": []
+    },
+    "balance/18=15": {
+      "current": "ca78a0c197f8bf7b",
+      "former": []
+    },
+    "balance/14=6": {
+      "current": "6cfefcee8daeacf6",
+      "former": []
+    },
+    "balance/16=9": {
+      "current": "06592ab4807e4956",
+      "former": []
+    },
+    "balance/13=9": {
+      "current": "6ce72e953343da7b",
+      "former": []
+    },
+    "balance/11=7": {
+      "current": "1f8f522fa813b979",
+      "former": []
+    },
+    "balance/3+4=5": {
+      "current": "0324539989e3cf9d",
+      "former": []
+    },
+    "balance/6+2=4": {
+      "current": "66288ea113071b19",
+      "former": []
+    },
+    "balance/5+5=3": {
+      "current": "e4604ce66d71e8fe",
+      "former": []
+    },
+    "balance/1+6=4": {
+      "current": "8732bf4e0321db3e",
+      "former": []
+    },
+    "balance/4+5=7": {
+      "current": "96ab9985bbe4655d",
+      "former": []
+    },
+    "balance/2+7=6": {
+      "current": "289f3bb5f36b8bd9",
+      "former": []
+    },
+    "balance/8+4=6": {
+      "current": "8a6245edf8b78c1d",
+      "former": []
+    },
+    "balance/7+7=10": {
+      "current": "f474ae8406f7bdfc",
+      "former": []
+    },
+    "balance/9+6=8": {
+      "current": "60fe2a3ca944697c",
+      "former": []
+    },
+    "balance/12+3=9": {
+      "current": "e5af93bef1f617be",
+      "former": []
+    },
+    "balance/6+5=9": {
+      "current": "466aa46906f06add",
+      "former": []
+    },
+    "balance/9+4=7": {
+      "current": "9095c0987e3a71f0",
+      "former": []
+    },
+    "balance/8+8=9": {
+      "current": "748f296e0918b27e",
+      "former": []
+    },
+    "clock/time-540": {
+      "current": "cb2517b4764bb39e",
+      "former": []
+    },
+    "clock/time-480": {
+      "current": "255f4e938532baa3",
+      "former": []
+    },
+    "clock/time-720": {
+      "current": "58ec6eb333b2f9b3",
+      "former": []
+    },
+    "clock/time-420": {
+      "current": "7163cbfc13b529c6",
+      "former": []
+    },
+    "clock/time-600": {
+      "current": "5ac7e6ee450a4bb8",
+      "former": []
+    },
+    "clock/time-900": {
+      "current": "f5cfe68c616fb1da",
+      "former": []
+    },
+    "clock/time-960": {
+      "current": "2bd2467401584b18",
+      "former": []
+    },
+    "clock/time-1080": {
+      "current": "6cff425291fbf5d6",
+      "former": []
+    },
+    "clock/time-1200": {
+      "current": "aed7ee6e73be5654",
+      "former": []
+    },
+    "clock/time-1260": {
+      "current": "b7565bbd897d98f3",
+      "former": []
+    },
+    "clock/time-630": {
+      "current": "d9734d537564988f",
+      "former": []
+    },
+    "clock/time-990": {
+      "current": "a5e98b4ff691d841",
+      "former": []
+    },
+    "clock/time-450": {
+      "current": "2cf164fa214ca73c",
+      "former": []
+    },
+    "clock/time-570": {
+      "current": "aaa0b02a177406d4",
+      "former": []
+    },
+    "clock/time-690": {
+      "current": "746f12a4c9dc00f4",
+      "former": []
+    },
+    "clock/time-750": {
+      "current": "f6785fcee4b2e7b2",
+      "former": []
+    },
+    "clock/time-870": {
+      "current": "3c171f2e7f204b42",
+      "former": []
+    },
+    "clock/time-930": {
+      "current": "8081422004e1589e",
+      "former": []
+    },
+    "clock/time-1110": {
+      "current": "dc4ba43b3e8ebf8f",
+      "former": []
+    },
+    "clock/time-1230": {
+      "current": "0f95e277e4383b51",
+      "former": []
+    },
+    "clock/time-465": {
+      "current": "547a59c102317683",
+      "former": []
+    },
+    "clock/time-555": {
+      "current": "7b6df75ba6c695d5",
+      "former": []
+    },
+    "clock/time-615": {
+      "current": "4f676c150165ee19",
+      "former": []
+    },
+    "clock/time-705": {
+      "current": "16ee2e81ccd8327f",
+      "former": []
+    },
+    "clock/time-915": {
+      "current": "a8cc4d77e0061933",
+      "former": []
+    },
+    "clock/time-1005": {
+      "current": "f20dec675e53124d",
+      "former": []
+    },
+    "clock/time-1155": {
+      "current": "6672677dd553e9c5",
+      "former": []
+    },
+    "clock/time-1245": {
+      "current": "acb7fa4e06a6c9e8",
+      "former": []
+    },
+    "clock/time-490": {
+      "current": "7140bed7e892ae01",
+      "former": []
+    },
+    "clock/time-595": {
+      "current": "89926e62a3711d7e",
+      "former": []
+    },
+    "clock/time-860": {
+      "current": "99b241fdbf334b13",
+      "former": []
+    },
+    "clock/time-950": {
+      "current": "9c2f7c8cafe7d39c",
+      "former": []
+    },
+    "clock/time-1060": {
+      "current": "92f1a4e5292ecb39",
+      "former": []
     }
   }
 };

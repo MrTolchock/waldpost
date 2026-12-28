@@ -89,6 +89,14 @@
     "bridge": {
       "title": "Zahlen zerlegen",
       "host": "ibex"
+    },
+    "balance": {
+      "title": "Rechnungen ausgleichen",
+      "host": "owl"
+    },
+    "clock": {
+      "title": "Uhrzeiten einstellen",
+      "host": "owl"
     }
   },
   "sheets": [

@@ -56,6 +56,8 @@ export function createPicture(renderer, start = 'after') {
       ready(fine); renderer.setRenderTarget(target); renderer.render(scene, camera); if (!fine) forgetDepth(renderer); renderer.setRenderTarget(null);
       const info = renderer.info, r = {...info.render}; renderer.render(sheet.scene, sheet.camera); info.render.calls = r.calls; info.render.triangles = r.triangles;   // the counters keep telling of the forest
     },
+    /** Several layers in one picture, smoothed while drawing: `draw` gets where to draw to (null: straight to the screen). */
+    paint(draw) { if (mode !== 'after') { draw(null); return; } ready(true); draw(target); renderer.setRenderTarget(null); renderer.render(sheet.scene, sheet.camera); },
     dispose() { target?.dispose(); target = null; },
   };
 }

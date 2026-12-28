@@ -1,0 +1,142 @@
+/* The screen of the Rätsel that are played in the forest itself (Waage, Walduhr): no paper and no frame, the 3D forest
+   fills it, and only the question, the answer cards and the way back lie on it. Everything seen in 3D belongs to
+   js/friends/boards/; rounds, records, reviews and the letters work exactly as on the painted page (js/screens/puzzle.js).
+   A page of its own, so that a change here never reopens a review of the painted Rätsel. */
+(function () {
+  'use strict';
+  const FK=window.FK,h=FK.h,R=FK.puzzleRounds,AFTER=1900;
+  let root,backButton,page,touch,cover,context,ask,answers,low,status,session,game,host,origin,question,locked=false,alive=false,entered=false,timer=0,run=0,laid=null;
+  const S=()=>FK.friendsBoards,calm=()=>!!FK.reduced;
+  const say=text=>{status.textContent=text;};
+  const persist=()=>{if(!session.review&&!session.gallery)R.save(session);};
+  const spoken=m=>{const t=((Math.round(m)%720)+720)%720;return (Math.floor(t/60)||12)+' Uhr'+(t%60?' '+t%60:'');};
+  function later(fn,delay){clearTimeout(timer);timer=setTimeout(()=>{if(!alive)return;if(document.hidden||document.querySelector('.modal')){later(fn,250);return;}fn();},delay);}
+  function button(label,fn,cls,content=label){return h('button',{type:'button',class:'bd-tile '+cls,'aria-label':label,onclick:event=>{FK.sound.tick();FK.playLog?.button(label,event.currentTarget);fn();}},content);}
+  function wrong(value,text){say(text);if(!session.review)FK.playLog?.answer(value,false,text);}
+  function solved(node,value){
+    if(locked)return;
+    if(session.review&&!FK.puzzleReview.sessionDecision(session,'approved')){FK.puzzleReview.saveFailure(()=>solved(node,value));return;}
+    locked=true;session.solved=true;persist();root.querySelector('.review-reject')?.setAttribute('disabled','');
+    node?.classList.add('is-right');for(const b of answers.children)b.disabled=true;
+    FK.sound.right();say('Das passt!');S().solved(slices(session.round+1));
+    if(!session.review)FK.playLog?.answer(value,true);later(advance,AFTER);
+  }
+  // A review can hold more than five Aufgaben: the five slices then stand for the whole queue, as the leaves do.
+  const slices=n=>{const total=session.questions.length;return total?Math.floor(5*n/total):5;};
+  const scale=node=>node.getBoundingClientRect().width/(node.offsetWidth||1)||1;
+  /** Where something on the page lies in the canvas's own pixels. */
+  const spot=(x,y)=>{const r=page.getBoundingClientRect(),k=page.offsetWidth/(r.width||1);return [(x-r.left)*k,(y-r.top)*k];};
+
+  /** A tap always counts: it ends the way in, or waits the moment until the scene stands still. The last tap wins. */
+  let waiting=0;
+  function when(fn){clearInterval(waiting);if(locked)return;if(!S().busy||S().skip()){fn();return;}const mine=run;waiting=setInterval(()=>{if(!alive||mine!==run||locked)clearInterval(waiting);else if(!S().busy){clearInterval(waiting);fn();}},50);}
+
+  // ── Waage: a card is tapped or drawn onto the scale; the scale itself shows whether it fits. ──
+  function renderBalance(q){
+    ask.textContent=q.prompt;
+    for(const value of q.choices.slice().sort((a,b)=>a-b)){let node;node=button(String(value),()=>when(()=>lay(value,node)),'bd-number');node.dataset.answer=value;drag(node,(x,y)=>when(()=>lay(value,node,x,y)));answers.append(node);}
+    laid=[...answers.children].find(n=>Number(n.dataset.answer)===session.work.laid)||null;laid?.classList.add('is-away');
+  }
+  async function lay(value,node,x=0,y=0){
+    const mine=run;S().hold(true);laid?.classList.remove('is-away');laid=node;S().board.thing.mine.v!==null&&S().board.thing.put(null);
+    const from=node.getBoundingClientRect(),[left,top]=spot(from.left+x,from.top+y),[right]=spot(from.right+x,0),to=S().slot(),width=right-left,height=width*node.offsetHeight/node.offsetWidth,k=width/node.offsetWidth;
+    const fly=node.cloneNode(true);fly.classList.add('bd-fly');fly.setAttribute('aria-hidden','true');fly.tabIndex=-1;Object.assign(fly.style,{left:left+'px',top:top+'px',width:node.offsetWidth+'px',height:node.offsetHeight+'px',transformOrigin:'0 0',transform:'scale('+k+')'});page.append(fly);node.classList.add('is-away');
+    const end=to.w/width*k;
+    await fly.animate([{transform:'scale('+k+')'},{transform:'translate('+(to.x-left-to.w/2)+'px,'+(to.y-top-height*to.w/width/2)+'px) scale('+end+')'}],{duration:calm()?1:380,easing:'cubic-bezier(.4,.1,.3,1)',fill:'forwards'}).finished.catch(()=>{});
+    if(mine!==run||!alive){fly.remove();return;}
+    S().put(value);session.work.laid=value;persist();FK.playLog?.place?.('card',{value});requestAnimationFrame(()=>requestAnimationFrame(()=>fly.remove()));
+    const diff=S().diff;if(diff)wrong(value,diff>0?'Die rechte Seite ist zu schwer.':'Die rechte Seite ist zu leicht.');
+    later(()=>{if(mine!==run)return;S().hold(false);if(!diff)solved(node,value);},calm()?150:diff?450:1300);
+  }
+  function drag(node,drop){
+    let press=null;const end=event=>{if(!press||event.pointerId!==press.id)return;const {moved,x,y}=press,over=moved&&event.type==='pointerup'&&y<-node.offsetHeight*.6;press=null;node.style.translate='';node.classList.remove('is-drawn');if(moved){event.fkPlayHandled=true;FK.play?.consumeGesture(event);event.preventDefault();}if(over){FK.sound.tick();FK.playLog?.button('Karte auf die Waage ziehen',node);drop(x,y);}};
+    node.addEventListener('pointerdown',event=>{if(locked||!event.isPrimary||event.button!==0)return;press={id:event.pointerId,from:[event.clientX,event.clientY],moved:false};node.setPointerCapture(event.pointerId);});
+    node.addEventListener('pointermove',event=>{if(!press||event.pointerId!==press.id)return;const x=event.clientX-press.from[0],y=event.clientY-press.from[1];if(!press.moved&&Math.hypot(x,y)<8)return;press.moved=true;press.x=x;press.y=y;const k=scale(node);node.style.translate=x/k+'px '+y/k+'px';node.classList.add('is-drawn');FK.play?.consumeGesture(event);event.preventDefault();});
+    node.addEventListener('pointerup',end);node.addEventListener('pointercancel',end);
+  }
+
+  // ── Walduhr: she turns the hands on the clock itself; only the check mark answers. ──
+  function renderClock(q){
+    ask.replaceChildren(h('span',{text:q.text}),' ',h('span',{text:q.prompt}));let node;
+    node=button('Fertig',()=>when(()=>{
+      const time=Math.round(S().time);
+      // Both hands stand right: the light goes to the hour of the day that was asked for.
+      if(((time-q.answer)%720+720)%720===0){S().set(q.answer);solved(node,time);return;}
+      node.classList.remove('is-wrong');void node.offsetWidth;node.classList.add('is-wrong');S().shrug();FK.sound.undo();wrong(time,'Versuche es noch einmal.');
+    }),'bd-check',FK.icons.element('check'));answers.append(node);
+  }
+  function turned(time,rest){for(const b of answers.children)b.classList.remove('is-wrong');touch.setAttribute('aria-valuetext',spoken(time));touch.setAttribute('aria-valuenow',((Math.round(time)%720)+720)%720);if(rest){session.work.time=time;persist();FK.playLog?.place?.('hands',{time});}}
+
+  const renderers={balance:renderBalance,clock:renderClock};
+  function draw(opening=false){
+    clearTimeout(timer);run++;locked=false;laid=null;page.querySelectorAll('.bd-fly').forEach(n=>n.remove());
+    if(!session.review&&!session.gallery&&!FK.friendsLibrary.canPlay(game)){FK.go('friends');return;}
+    if(!session.review&&!FK.puzzleReview.ready(game)){blocked();return;}
+    if(session.round===session.questions.length){finish();return;}
+    question=R.current(session);root.dataset.game=game;root.dataset.kind=question.kind;ask.classList.remove('is-cheer');answers.replaceChildren();answers.hidden=false;say('');
+    if(!session.review)FK.playLog?.show(question);
+    const total=session.questions.length,all=session.review&&FK.puzzleCatalogue.iterations(game);
+    context.replaceChildren(session.review?h('b',{class:'bd-number-of',text:(all.findIndex(it=>it.id===session.iterationIds[session.round])+1)+' / '+all.length}):h('span',{class:'sr-only',text:session.round+' von '+total+' Aufgaben geschafft'}));
+    renderers[question.kind](question);
+    if(question.kind==='clock'){for(const [k,v]of Object.entries({role:'slider',tabindex:'0','aria-label':'Uhr','aria-valuemin':'0','aria-valuemax':'719'}))touch.setAttribute(k,v);}
+    else{for(const k of ['role','tabindex','aria-label','aria-valuemin','aria-valuemax','aria-valuenow','aria-valuetext'])touch.removeAttribute(k);}
+    if(session.review)FK.puzzleReview.attachPreview(root,session,advance);
+    const kept=session.work,start=Number.isFinite(kept.time)?kept.time:question.start,card=question.choices?.includes(kept.laid)?kept.laid:null;
+    S().show(question.kind,question.kind==='clock'?{...question,start}:{...question,laid:card},slices(session.round),opening);if(question.kind==='clock')turned(start,false);
+    // Restore a pending correct transition without accepting the same answer twice.
+    if(session.solved){locked=true;for(const b of answers.children)b.disabled=true;later(advance,900);}
+    ask.tabIndex=-1;ask.focus({preventScroll:true});
+  }
+  function advance(){session.round++;session.solved=false;session.work={};persist();draw();}
+  /** The ending: the whole place once more, the last slice turned, Fuchs dances. */
+  function celebrate(done){
+    const mine=run,cheer=()=>{if(mine!==run||!alive)return;ask.textContent='Juhuii, geschafft!';ask.classList.add('is-cheer');say('Juhuii, geschafft!');answers.hidden=true;low.classList.remove('is-hidden');FK.sound.rainbow();};
+    const go=()=>{if(mine!==run||!alive)return;if(document.hidden||document.querySelector('.modal')){later(go,250);return;}done();};
+    context.replaceChildren();if(!S().board||S().busy){page.append(h('div',{class:'bd-ending'}));FK.puzzleUI.completion(page.querySelector('.bd-ending'),host,go);return;}   // nothing hangs there: the round was already solved when she came back
+    S().finale(cheer,go);
+  }
+  function finish(){
+    if(session.review){delete root.dataset.reviewIteration;celebrate(()=>FK.puzzleReview.finishPreview(session));return;}
+    if(session.gallery){celebrate(()=>FK.go('puzzle-gallery'));return;}   // a gallery round leaves no trace
+    if(FK.friends?.mail().host===host&&FK.friends.mail().phase==='to-friend'&&!FK.friends.completeMail(host)){say(FK.friends.error||'Bitte nochmals versuchen.');return;}
+    FK.playLog?.finish();R.complete(game);FK.progress.finish('puzzle',game+':1',0);FK.friendsLibrary.complete(host,game);
+    celebrate(()=>{FK.playLog?.celebration();FK.friendsPuzzleCompleted(host);});
+  }
+  function blocked(){FK.playLog?.stop('review_required');S().close();low.classList.add('is-hidden');page.append(h('section',{class:'puzzle-review-blocked bd-ending'},FK.friendsLibrary.portrait(host),h('h2',{text:"Dieses Rätsel wartet auf Freigabe."}),h('p',{text:'Eine erwachsene Person prüft zuerst alle Aufgaben.'})));cover.classList.add('is-on');}
+  const away=()=>FK.go(origin,session?.review?{reviewPuzzle:game}:{},{isBack:true});
+  // The Waldkauz pulls the thing up, then she stands in the forest again. A second tap does not wait for him.
+  function leave(){if(entered==='leaving'||!S()?.on||locked&&!answers.hidden&&session.round===session.questions.length){away();return;}entered='leaving';run++;clearTimeout(timer);locked=true;const mine=run;S().leave(()=>{if(alive&&mine===run)away();});}
+
+  FK.screen('board',{
+    build(el){
+      root=el;backButton=FK.ui.topbar({stars:false,onBack:leave}).querySelector('.btn-back');
+      touch=h('div',{class:'bd-touch'});cover=h('div',{class:'bd-cover is-on','aria-hidden':'true'});context=h('div',{class:'puzzle-context bd-context'});ask=h('h2',{class:'bd-ask'});answers=h('div',{class:'bd-answers'});low=h('div',{class:'bd-low is-hidden'},ask,answers);status=h('p',{class:'sr-only',role:'status','aria-live':'polite'});
+      page=h('div',{class:'bd-page'},touch,low,cover,h('div',{class:'puzzle-context bd-back'},backButton),context,status);root.append(page);FK.play.bindTouch(root);
+      page.addEventListener('pointerdown',event=>{if(!event.target.closest('button')&&S()?.skip()){event.stopPropagation();event.preventDefault();}},true);
+      touch.addEventListener('pointerdown',event=>{if(locked||!event.isPrimary||!S()?.on)return;const at=spot(event.clientX,event.clientY);
+        if(question?.kind==='balance'){if(S().take(...at)){laid?.classList.remove('is-away');laid=null;delete session.work.laid;persist();}return;}
+        if(S().grip(...at)){touch.setPointerCapture(event.pointerId);touch.classList.add('is-held');event.preventDefault();}});
+      touch.addEventListener('pointermove',event=>{if(event.isPrimary&&touch.classList.contains('is-held'))S().pull(...spot(event.clientX,event.clientY));});
+      for(const type of ['pointerup','pointercancel'])touch.addEventListener(type,event=>{if(event.isPrimary&&touch.classList.contains('is-held')){touch.classList.remove('is-held');S().release();}});
+      touch.addEventListener('keydown',event=>{const step={ArrowRight:5,ArrowUp:30,ArrowLeft:-5,ArrowDown:-30}[event.key];if(!step||question?.kind!=='clock'||locked||S().busy)return;event.preventDefault();S().set(S().time+step);turned(S().time,true);});
+      FK.on('puzzle-review-change',()=>{if(alive&&session&&!session.review&&!FK.puzzleReview.ready(game)){run++;clearTimeout(timer);locked=true;blocked();}});
+    },
+    enter(params){
+      alive=true;entered=true;game=params.game;const entry=FK.friendsLibrary.catalogue().find(g=>g.id===game);
+      if(!entry||entry.screen!=='board'||!S()){FK.go(['puzzle-review','puzzle-gallery'].includes(params.returnTo)?params.returnTo:'friends');return;}
+      origin=['puzzle-review','puzzle-gallery'].includes(params.returnTo)?params.returnTo:'friends';host=entry.host;root.dataset.host=host;root.setAttribute('aria-label',entry.title);
+      session=null;root.querySelector('.review-reject')?.remove();delete root.dataset.reviewIteration;page.querySelectorAll('.bd-ending').forEach(n=>n.remove());cover.classList.add('is-on');low.classList.add('is-hidden');
+      if(params.reviewIteration||params.reviewQueue||params.reviewRound)session=FK.puzzleReview.previewSession(game,params.reviewIteration);
+      else if(params.gallery){session=FK.puzzleReview.gallerySession(game);if(!session){FK.go('puzzle-gallery');return;}}
+      if(!session){if(!FK.friendsLibrary.canPlay(game)){FK.go('friends');return;}if(!FK.puzzleReview.ready(game)){blocked();return;}session=R.start(game);}
+      root.classList.toggle('is-review',!!session.review);backButton.setAttribute('aria-label',session.review?"Zur Rätsel-Prüfung":session.gallery?"Zur Rätsel-Galerie":'Zurück zum Wald');
+      if(session.round<session.questions.length)S().open(page,{
+        text:yes=>low.classList.toggle('is-hidden',!yes),cover:yes=>cover.classList.toggle('is-on',yes),time:turned,failed:()=>{FK.ui.toast('Der Wald konnte nicht geladen werden.');away();},
+        /** The room above the text, in the canvas's own pixels. */
+        free(){const W=page.offsetWidth,H=page.offsetHeight,m=W<620?6:12,[,top]=spot(0,low.getBoundingClientRect().top);return {x:m,y:m,w:W-2*m,h:Math.max(H*.3,top-m*1.5)};}
+      });
+      FK.playLog?.begin(session);draw(true);
+    },
+    leave(){FK.playLog?.stop();alive=false;run++;clearTimeout(timer);locked=true;entered=false;S()?.close();}
+  });
+})();

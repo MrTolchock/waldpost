@@ -6,7 +6,8 @@ const {sameReviewPresentation}=require('../tools/puzzle-layout-compatibility.cjs
 // and are left out; they start unreviewed.
 // Rätsel added on 21 Dec 2026 (Entwicklung 10.2.2) are left out the same way.
 const R31=require('./review-changes-2026-12-21.cjs');
-const ADDED_LATER=new Set(['subtract',...R31.added]);
+// Waage and Walduhr (28 Dec 2026, version 14) too.
+const ADDED_LATER=new Set(['subtract','balance','clock',...R31.added]);
 function setup(...args){const env=setupCatalogue(...args),L=env.FK.friendsLibrary;L.historic=()=>L.catalogue().filter(g=>!ADDED_LATER.has(g.id));return env;}
 const {environment}=require('../tools/puzzle-environment.cjs'),{snapshotReader}=require('../tools/puzzle-review-build.cjs');
 // Aufgaben changed or added on 23 November (9.4.33) reopen on purpose; all others keep every earlier decision.

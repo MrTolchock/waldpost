@@ -76,6 +76,7 @@ Jede Ausnahme braucht einen fachlichen Grund und steht hier.
 | Mengen verteilen | Beeren 34 px auf Handys bis 340 px | Auf 320 px breiten Handys bleiben alle Freunde und die Antworten auf dem Bildschirm. |
 | Schritte im Raum planen | Bilder 66 px auf dem Tablet; Planleiste mit zehn Feldern unter dem Brett | Brett, Planleiste, vier Pfeile und «Los!» in einer Zeile müssen ohne Scrollen auf iPad und Handy passen (Entwicklung 10.2.2). |
 | Zahlen zerlegen (Brücke bauen) | Stämme in Feldeinheiten der Lücke (`--gap`), im Stapel gleich lang wie in der Lücke, mit Zahl; über der Lücke ein Mass mit der ganzen Zahl | Die Länge muss vergleichbar sein; die Zahlen machen die Zerlegung lesbar (10.2.2, ganze Zahl 10.2.21). |
+| Rechnungen ausgleichen, Uhrzeiten einstellen | Kein Papier und kein Rahmen: der Wald füllt den Bildschirm, Frage und Karten (112 × 82 px, Handy 84 × 70 px) liegen frei unten; Fortschritt sind fünf Baumscheiben an der Schnur statt der Blätter; Rückweg oben links | Wunsch des Besitzers (Dezember 2026): 3D nur dort, wo sich etwas bewegt und beim Denken hilft. Eigene Seite `js/screens/board.js`, damit Änderungen daran nie gemalte Rätsel neu zur Prüfung stellen |
 
 ## Ein neues Rätsel gestalten
 

@@ -9,7 +9,7 @@ const assignments={
  // 10.2.2 (21 Dec 2026): Eichhörnchen hides nuts, Dachs reads then does, Steinbock builds bridges (and Muster fortsetzen gains building Stufen).
  squirrel:['treasure','hide'],
  bird:['friends-bird','syllable'],
- owl:['read-puzzle'],
+ owl:['read-puzzle','balance','clock'],
  beaver:['friends-beaver','mirror'],
  mouse:['vowels'],
  hedgehog:['count'],
@@ -24,7 +24,7 @@ const assignments={
 
 test('all twelve letter friends have their reviewed riddle assignments',()=>{
  const games=setup().FK.friendsLibrary.catalogue();
- assert.equal(games.length,19);
+ assert.equal(games.length,21);
  assert.deepEqual(Object.keys(assignments).sort(),Object.keys(content.hosts).sort());
  for(const [host,ids]of Object.entries(assignments)){
   const actual=Array.from(games.filter(game=>game.host===host),game=>game.id);
