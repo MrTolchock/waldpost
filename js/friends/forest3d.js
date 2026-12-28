@@ -435,7 +435,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   }
   /** Go there, stop beside it (on his side, a little behind it, so that the child sees his face) and do what one does there. */
   function goTo(t) {
-    if (through.inside) { afterLog = () => goTo(t); return; }
+    if (confined()) { afterLog = () => goTo(t); return; }
     if (paddle.on) { const from = t.stand || t; ring.visible = false; if (t.kind === 'falls') { const p = visits.all.falls.pool; paddle.to(p.x, p.z, () => { paddle.stop(); onMove({event: 'wonder_reaction', kind: 'falls', area: 'forest'}); visits.enter('falls', pos, fox.rotation.y); }); } else if (t.kind === 'lodge') paddle.to(visits.all.lodge.dive.x, visits.all.lodge.dive.z, () => { paddle.stop(); onMove({event: 'wonder_reaction', kind: 'lodge', area: 'forest'}); visits.enter('lodge', pos, fox.rotation.y, true); }); else paddle.ashore(from.x, from.z, () => goTo(t)); return; } if (t.kind === 'falls') { const p = visits.all.falls.pool; swimTo(p, () => goTo(t)); return; } if (t.kind === 'log') t = {...t, stand: through.end(pos.x, pos.z)};
     const [, , stop] = TAPPED[t.kind], d = Math.hypot(pos.x - t.x, pos.z - t.z) || 1, near = pos.x < t.x && t.kind !== 'apple' ? -1 : 1, back = t.kind === 'picnic' ? .8 : t.kind === 'apple' ? -.35 : .38, free = (x, z) => walkable(x, z) && !crowding(x, z, FOX_BODY + .05, 'fox');
     if (t.stand || d > stop + .5 || (t.kind === 'apple' ? pos.z < t.z : pos.z > t.z + stop * .4)) {
@@ -449,6 +449,8 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     if (visits.all[sp.kind]) { onMove({event: 'wonder_reaction', kind: sp.kind, area: 'forest'}); visits.enter(sp.kind, pos, fox.rotation.y); return; }
     reaction = {sp, t: 0, cued: false}; sp.done = true; if (sp.trick === 'apple') orchard.start(sp, pos.x, pos.z); if (sp.trick === 'through') through.start(pos.x, pos.z); if (sp.trick === 'secret') secrets.start(sp.kind, sp, pos.x, pos.z); onMove({event: 'wonder_reaction', kind: sp.kind, area: 'forest'});
   }
+  /** He is in something narrow, and nothing else may move him until he is out: a tap waits (afterLog). */
+  const confined = () => through.inside || secrets.held;
   /** A deed that ends early still ends well: what he holds goes into the backpack. */
   function endReaction() { if (reaction?.held) { if (reaction.sp.find || reaction.sp.f) gear.store(reaction.held); gear.hold(null); } orchard.stop(); through.stop(); secrets.stop(); reaction = null; }
   const tapped = t => { const [trick, dur] = TAPPED[t.kind]; return {...t, trick, dur, reach: 4, cue: t.kind === 'berries' ? 'sniff' : t.kind === 'picnic' ? 'crackle' : null}; };
@@ -565,8 +567,11 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   const stuckAt = new THREE.Vector2();
   const focus = new THREE.Vector3(), raycaster = new THREE.Raycaster(), floor = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
   function clear(a, b, skipStart = false) { const d = Math.hypot(b.x - a.x, b.z - a.z), n = Math.max(2, Math.ceil(d / .3)); for (let i = skipStart ? 1 : 0; i <= n; i++) { const t = i / n; if (skipStart && t * d < .35) continue; if (!walkable(a.x + (b.x - a.x) * t, a.z + (b.z - a.z) * t)) return false; } return true; }
+  /** Where Fuchs gets back to ground he can walk on, when a scene that was broken off has left him inside a trunk or a stone: the nearest free spot with room around it. On free ground: where he stands. */
+  function wayOut() { if (walkable(pos.x, pos.z)) return pos; const roomy = nearestWalkable(pos, (x, z) => WORLD.walkable(x, z, .5)); return roomy.distanceTo(pos) > .01 ? roomy : nearestWalkable(pos); }
   // Routes come from the world's grid search; a short straight walk needs none.
   function plan(target) {
+    const pos = wayOut();
     if (pos.distanceTo(target) < 10 && clear(pos, target, true)) return [target];
     const way = (a, b) => WORLD.plan(a.x, a.z, b.x, b.z), route = way(pos, target), points = r => r.map(([x, z]) => new THREE.Vector3(x, 0, z)); if (route) return points(route);
     /* Between the old stones there is room for Fuchs, but not for the metre squares of the path search: from in there no
@@ -595,9 +600,10 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     }
     return null;
   }
-  function walkTo(target, id = null) { if (through.inside) { afterLog = () => walkTo(target, id); return; } if (paddle.on) { ring.position.set(target.x, groundY(target.x, target.z) + .05, target.z); ring.visible = true; paddle.ashore(target.x, target.z, () => walkTo(target, id)); return; } errand = null; const tapped = target.clone(); target = besideFigures(nearestWalkable(target)); const route = plan(target); if (!route) { routeFailure('blocked', tapped, id); return; } path = route; destination = path.shift(); arrival = id; stuck = 0; replans = 0; stuckAt.set(pos.x, pos.z); ring.position.set(target.x, groundY(target.x, target.z) + .05, target.z); ring.visible = true; onMove({event: 'movement_destination', destination: id, x: target.x, z: target.z, area: 'forest'}); }
+  function walkTo(target, id = null) { if (confined()) { afterLog = () => walkTo(target, id); return; } if (paddle.on) { ring.position.set(target.x, groundY(target.x, target.z) + .05, target.z); ring.visible = true; paddle.ashore(target.x, target.z, () => walkTo(target, id)); return; } errand = null; const tapped = target.clone(); target = besideFigures(nearestWalkable(target)); const route = plan(target); if (!route) { routeFailure('blocked', tapped, id); return; } path = route; destination = path.shift(); arrival = id; stuck = 0; replans = 0; stuckAt.set(pos.x, pos.z); ring.position.set(target.x, groundY(target.x, target.z) + .05, target.z); ring.visible = true; onMove({event: 'movement_destination', destination: id, x: target.x, z: target.z, area: 'forest'}); }
   /** Into the pond or the pool under the waterfall, and to (x, z) there. */
   function swimTo(to, then = null) {
+    if (confined()) { afterLog = () => swimTo(to, then); return; }
     onMove({event: 'movement_destination', x: r1(to.x), z: r1(to.z), area: 'forest'});
     if (paddle.on) paddle.to(to.x, to.z); else { const from = paddle.entry(pos.x, pos.z, to); if (!from) return; endReaction(); walkTo(new THREE.Vector3(from.x, 0, from.z)); if (!destination) return; errand = {kind: 'swim', swim: {...to, from, then}}; }
     ring.position.set(to.x, (WORLD.terrain.stillLevel(to.x, to.z) || 0) + .05, to.z); ring.visible = true;
@@ -807,7 +813,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     let dx = Number(keys.has('ArrowRight') || keys.has('d')) - Number(keys.has('ArrowLeft') || keys.has('a')) + stick.x, dz = Number(keys.has('ArrowDown') || keys.has('s')) - Number(keys.has('ArrowUp') || keys.has('w')) + stick.z;
     { const f = friends.deer; if (f) visits.seen.set(f.x, f.rig.group.position.y + f.h * .8, f.z); }
     const visit = visits.update(dt, time, {dx, dz, reduced, dusk: dusk()}); if (visit) { dx = dz = 0; destination = null; path = []; ring.visible = false; vel.set(0, 0); }   // Fuchs is in one of the secret places: here he stands still in front of it
-    if (through.inside) { dx = dz = 0; vel.set(0, 0); } else if (afterLog) { const go = afterLog; afterLog = null; go(); }   // in the hollow log he can only go on
+    if (confined()) { dx = dz = 0; vel.set(0, 0); } else if (afterLog) { const go = afterLog; afterLog = null; go(); }   // in the hollow log and under the fallen spruce he can only go on
     /* In the water he swims (world/swim.js); on the bank he goes on with what he was sent to do. */
     const afloat = visit ? null : paddle.update(dt, dx, dz, reduced); if (afloat) { if (Math.hypot(dx, dz) > 0 || !afloat.moving) ring.visible = false; dx = dz = 0; destination = null; path = []; soaked = 1; pos.set(afloat.x, 0, afloat.z); vel.set(afloat.vx, afloat.vz); fox.rotation.y = afloat.yaw; afloat.then?.(); }
     if (played) { dx = dz = 0; destination = null; path = []; ring.visible = false; vel.set(0, 0); pos.x = played.fox.x; pos.z = played.fox.z; }   // a Rätsel that is played in the forest places everybody itself
@@ -824,6 +830,8 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
       while (path.length && d < Math.max(.55, vel.length() * dt)) { destination = path.shift(); ddx = destination.x - pos.x; ddz = destination.z - pos.z; d = Math.hypot(ddx, ddz); }
       if (!path.length && (d < .1 || (d < .9 && crowding(destination.x, destination.z, FOX_BODY, 'fox')))) { destination = null; ring.visible = false; vel.set(0, 0); onPosition(pos.x, pos.z, WORLD.regionAt(pos.x, pos.z)?.id); const reached = arrival; arrival = null; if (reached) onAction(reached); }
       else { const sp = speedMax * (path.length ? 1 : Math.min(1, .25 + d / 1.2)); want.set(ddx / d * sp, ddz / d * sp); } }
+    // where he cannot stand, every way begins with the shortest one out; there nothing stops him, or he would stay for ever
+    const freeing = !afloat && !visit && !played && want.lengthSq() > 0 && !walkable(pos.x, pos.z); if (freeing) { const out = wayOut(); want.set(out.x - pos.x, out.z - pos.z).setLength(speedMax); }
     if (!afloat) vel.lerp(want, 1 - Math.exp(-dt * (sliding ? 3 : want.lengthSq() ? 9 : 12))); const speed = vel.length(), moving = speed > .15;   // on snow he glides on a little
     if (sliding && moving && !afloat && !(time - glided < 1.1)) { glided = time; cue('glide', Math.min(1, speed / 6)); }
     sound.peek = visits.inside && visits.room.loud || 0; sound.moving = moving && !afloat && !sliding; sound.speed = speed; if (time - sound.at > .1 || time < sound.at) { sound.at = time; listen(); }
@@ -833,7 +841,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
         const step = Math.hypot(nx - pos.x, nz - pos.z), ax = b.x - pos.x, az = b.z - pos.z, al = Math.hypot(ax, az) || 1, side = Math.sign(ax * vel.y - az * vel.x) || 1;
         nx = pos.x - az / al * side * step; nz = pos.z + ax / al * side * step; } }
       [nx, nz] = apart(nx, nz, FOX_BODY, 'fox', pos); const ox = pos.x, oz = pos.z, inside = crowding(ox, oz, FOX_BODY, 'fox');
-      if (walkable(nx, nz)) { pos.x = nx; pos.z = nz; } else if (manual && paddle.poolAt(pos.x + want.x * .2, pos.z + want.y * .2)) paddle.start(pos.x, pos.z, fox.rotation.y, null, want); else if (walkable(nx, pos.z)) { pos.x = nx; vel.y *= .5; } else if (walkable(pos.x, nz)) { pos.z = nz; vel.x *= .5; } else vel.multiplyScalar(.5);
+      if (freeing || walkable(nx, nz)) { pos.x = nx; pos.z = nz; } else if (manual && paddle.poolAt(pos.x + want.x * .2, pos.z + want.y * .2)) paddle.start(pos.x, pos.z, fox.rotation.y, null, want); else if (walkable(nx, pos.z)) { pos.x = nx; vel.y *= .5; } else if (walkable(pos.x, nz)) { pos.z = nz; vel.x *= .5; } else vel.multiplyScalar(.5);
       if (!inside && crowding(pos.x, pos.z, FOX_BODY, 'fox')) { pos.x = ox; pos.z = oz; vel.multiplyScalar(.5); }   // a wall slide must not end inside a figure either
       // Wedged on the way to a waypoint (a corner cut at speed): after half a second almost on the spot, plan
       // again from where Fuchs stands; after three tries in the same place, stop instead of pushing forever.

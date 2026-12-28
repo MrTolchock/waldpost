@@ -66,6 +66,8 @@ export function createSecrets(c, kinds = PICKED) {
     of, things: list.flatMap(s => s.places.map(p => Object.assign(p, {kind: s.kind, secret: true}))), tapped: Object.fromEntries(list.map(s => [s.kind, ['secret', Infinity, s.reach, s.size]])),
     start(kind, place, x, z) { this.stop(); busy = of[kind]; ready(busy); busy.group.visible = true; busy.start(busy.places.find(p => p.x === place.x && p.z === place.z) || busy.places[0], x, z); },
     update(t, dt, reduced) { return busy ? busy.update(t, dt, reduced) : null; },
+    /** He is where he cannot stand (under the fallen spruce) and has to come out first. */
+    get held() { return !!busy?.held; },
     /** Another tap on what he is busy with: true when that changes something there (the swing goes higher), so that he does not begin anew. */
     again(kind) { return busy?.kind === kind && !!busy.again?.(); },
     stop() { const s = busy; busy = null; s?.stop(); },

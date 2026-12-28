@@ -4,6 +4,7 @@
    characters. Every rig shares one update(dt,state) with procedural idle, walk and interaction
    poses, and normalises its height to `height`. */
 import {THREE} from '../scene/materials.js';
+import {createJoints} from './joints.js';
 import {createLiveliness} from './liveliness.js';
 import {FOX_TRICKS} from './fox-gear.js';
 import {SECRET_TRICKS} from './world/secrets/tricks.js';
@@ -76,7 +77,7 @@ function animator(parts){
   parts.gait=()=>{const since=(performance.now()-seen)/1000;return rate&&since<.4?[(Math.PI-((phase+Math.PI/2)%Math.PI))/rate-since,Math.PI/rate]:null;};let rate=0,seen=-1e9;
   return function update(dt,{moving=false,speed=0,action='',reduced=false}={}){
     time+=dt;seen=performance.now();rate=moving?Math.max(4,speed*3.2):0;const t=reduced?0:time;phase+=dt*(moving?Math.max(4,speed*3.2):0);
-    const walk=moving&&!reduced?1:0,s=Math.sin(phase),c=Math.cos(phase);
+    const walk=moving&&!reduced?1:0;parts.stride=walk?phase:null;const s=Math.sin(phase),c=Math.cos(phase);
     blink-=dt;if(blink<0){blinkT=.16;blink=Math.random()<.22?.24:2.2+Math.random()*3.2;}blinkT=Math.max(0,blinkT-dt);
     const closed=action==='sleep'||blinkT>0,happyEyes=action==='happy'&&!reduced;for(const e of parts.eyes||[])e.scale.y=blinkT>0&&action!=='sleep'?1-.92*Math.sin(Math.min(1,blinkT/.16)*Math.PI):closed?.1:happyEyes?.55+Math.abs(Math.sin(t*6))*.1:1;
     const sit=action==='sleep'&&parts.legs?.length?1:0,body=parts.body;if(body){const breathe=reduced?0:Math.sin(t*(sit?1.2:2.1))*(sit?.03:.02);body.position.y=parts.bodyY-sit*.2+(walk?Math.abs(c)*.05:0)+(action==='happy'||action==='wave'?Math.abs(Math.sin(t*6))*.045:0);
@@ -318,7 +319,7 @@ const MANNERS={
       if(action==='greet'&&was!=='greet')greet=.95;was=action;greet=Math.max(0,greet-dt);
       flickT-=dt;if(flickT<0){flick=.35;flickT=1.2+Math.random()*3;}flick=Math.max(0,flick-dt);
       const tailUp=flick>0?Math.sin(flick/.35*Math.PI)*.45:0;
-      if(moving||greet>0){hp+=dt*(moving?8.6:9.4);const k=Math.abs(Math.sin(hp));air=moving?k*.085:k*.07*Math.min(1,greet/.3);
+      if(moving||greet>0){p.stride=null;hp+=dt*(moving?8.6:9.4);const k=Math.abs(Math.sin(hp));air=moving?k*.085:k*.07*Math.min(1,greet/.3);
         p.root.position.y=air;if(p.body){p.body.rotation.x=moving?.22-Math.cos(hp*2)*.08:0;p.body.position.y=p.bodyY;}
         for(const l of p.legs)l.rotation.x=moving?-.5+Math.cos(hp*2)*.55:-.3*k;   // both hind legs push off together
         for(const a of p.arms)a.rotation.x=moving?-.7-Math.cos(hp*2)*.4:-.5;
@@ -333,7 +334,7 @@ const MANNERS={
   deer(p){let graze=0,grazeT=3+Math.random()*5,down=0,flick=0,flickT=1,fe=0,ph=0;
     return (dt,{moving,speed,action})=>{
       const alert=action==='look'||action==='greet';
-      if(moving){ph+=dt*Math.max(3.2,speed*3.4);const s=Math.sin(ph);
+      if(moving){ph+=dt*Math.max(3.2,speed*3.4);p.stride=ph;const s=Math.sin(ph);
         if(p.body){p.body.position.y=p.bodyY+Math.abs(s)*.008;p.body.rotation.z=s*.018;p.body.rotation.x=.04;}
         for(const [i,l]of p.legs.entries())l.rotation.x=(i?-s:s)*.42;for(const [i,a]of p.arms.entries())a.rotation.x=(i?s:-s)*.25;
         if(p.head){p.head.rotation.x=-.04+Math.cos(ph*2)*.035;p.head.rotation.z=0;}graze=0;}
@@ -415,6 +416,7 @@ function plushModel(id,height){
   const root=new THREE.Group();root.add(model);
   const parts={root,body:bones.body,bodyY:bones.body?bones.body.position.y:0,head:bones.head,eyes:list('eye'),ears:list('ear'),arms:list('arm'),legs:list('leg'),tail:bones.tail,tailTip:null,wings:list('wing')};
   for(const e of parts.ears)e.userData.z=e.rotation.z;
+  const joints=parts.joints=createJoints(id,meshes,parts);   // elbows and knees (before the coat, which takes over the corners)
   // Levels of detail: per material, the mesh with more triangles is the near one (gltfpack renames nodes).
   for(const name of ['fur','gloss'])meshes.filter(m=>m.material.name===name).sort((a,b)=>b.geometry.index.count-a.geometry.index.count).forEach((m,i)=>m.userData.lod=i);
   const near=meshes.find(m=>m.material.name==='fur'&&m.userData.lod===0),coat=near&&createCoat(id,near,face,{dusk:plushDusk,sun:plushSun,cloak:clothes?.cloak});if(clothes&&coat)near.geometry.setAttribute('comb',coat.mesh.geometry.attributes.comb);
@@ -446,7 +448,7 @@ function plushModel(id,height){
     for(const f of flow){f.p.copy(f.o.position);f.q.copy(f.o.quaternion);f.s.copy(f.o.scale);}
   }
   function update(dt,state={}){
-    for(const a of parts.arms)a.userData.holding=null;
+    for(const a of parts.arms){a.userData.holding=null;a.userData.placed=0;}
     if(mixed){mixed=false;for(const f of flow){f.o.position.copy(f.own[0]);f.o.quaternion.copy(f.own[1]);f.o.scale.copy(f.own[2]);}}
     lively.reset();gestures.reset();
     for(const [b,r]of rest){if(b===parts.body||b===parts.head||b===parts.tail||parts.arms.includes(b)||parts.legs.includes(b)){b.position.copy(r.p);}}
@@ -458,7 +460,7 @@ function plushModel(id,height){
     if(!state.reduced){const lasting=LASTING[state.action];if(state.action==='gesture'||lasting){clock+=dt;gestures.play(lasting||state.gesture,state.u||0,clock);}}
     if(state.action==='point')pointPose(parts,state.reduced?1:Math.min(1,state.u??1));
     if(!state.reduced&&root.parent)lively.apply(dt,state,root.parent);
-    gestures.settle();if(!state.reduced&&parts.root.rotation.x<.3&&!(state.staged&&state.action==='trick'))steps(dt,state.moving);if(!state.reduced)flowing(dt,(state.action==='trick'?state.trick:state.action==='gesture'?state.gesture:state.action||'')+(state.part??'')+lively.now,state.cut);hold?.(dt);face?.update(dt,gestures.face?{...state,...gestures.face}:state);
+    gestures.settle();if(!state.reduced&&parts.root.rotation.x<.3&&!(state.staged&&state.action==='trick'))steps(dt,state.moving);if(!state.reduced)flowing(dt,(state.action==='trick'?state.trick:state.action==='gesture'?state.gesture:state.action||'')+(state.part??'')+lively.now,state.cut);hold?.(dt);joints?.update(dt,state);face?.update(dt,gestures.face?{...state,...gestures.face}:state);
   }
   return {root,parts,update,lod,meshes,face,hat:y=>coat?.hat(y),cloak:k=>coat?.cloak(k),paw:parts.arms[1]||parts.body};
 }

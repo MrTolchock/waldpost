@@ -11,7 +11,7 @@ FK.RELEASED = {
   "count": "4b3190a25b448c7c",
   "add": "45cebdc35761a125",
   "rocket": "cb0dd687b4b52d91",
-  "picnic": "227c792e14ad9ec4",
+  "picnic": "1b8e3729c33a369d",
   "syllable": "6baacfb7bd82a405",
   "robot": "b1e680962b3d69ec",
   "treasure": "9eb36689d9ccd255",

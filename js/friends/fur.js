@@ -74,17 +74,17 @@ function locksGeometry(id, shared, unit) {
   const A = shared.attributes, ix = shared.index.array, pos = A.position, col = A.color, small = id === 'bird' || id === 'kingfisher', wide = small ? .0009 : .0025, a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), n = new THREE.Vector3(), d = new THREE.Vector3(), side = new THREE.Vector3(), sum = new Float32Array(ix.length / 3);
   let seed = 7, total = 0; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < sum.length; i++) { a.fromBufferAttribute(pos, ix[i * 3]); b.fromBufferAttribute(pos, ix[i * 3 + 1]).sub(a); c.fromBufferAttribute(pos, ix[i * 3 + 2]).sub(a); total += b.cross(c).length() * Math.min(col.getW(ix[i * 3]), col.getW(ix[i * 3 + 1]), col.getW(ix[i * 3 + 2])) ** .5; sum[i] = total; }
-  const P = [], N = [], K = [], J = [], R = [], I = [], reach = new THREE.Vector3(), mixed = (attr, i, u, v, w, get) => attr[get](ix[i]) * w + attr[get](ix[i + 1]) * u + attr[get](ix[i + 2]) * v; let t = 0;
+  const P = [], N = [], K = [], J = [], W = [], R = [], I = [], reach = new THREE.Vector3(), mixed = (attr, i, u, v, w, get) => attr[get](ix[i]) * w + attr[get](ix[i + 1]) * u + attr[get](ix[i + 2]) * v; let t = 0;
   for (let k = 0; k < LOCKS; k++) {
     const want = (k + rnd()) / LOCKS * total; while (t < sum.length - 1 && sum[t] < want) t++;
     let u = rnd(), v = rnd(); if (u + v > 1) { u = 1 - u; v = 1 - v; } const w = 1 - u - v, i = t * 3, at = (attr, get) => mixed(attr, i, u, v, w, get), hair = at(col, 'getW'); if (hair < .06) continue;
     n.set(at(A.normal, 'getX'), at(A.normal, 'getY'), at(A.normal, 'getZ')).normalize(); d.set(at(A.comb, 'getX'), at(A.comb, 'getY'), at(A.comb, 'getZ')); side.crossVectors(n, d); if (side.lengthSq() < 1e-6) side.set(1, 0, 0); side.normalize().applyAxisAngle(n, (rnd() - .5) * 1.6);
-    const len = hair * LONG * (.72 + .36 * rnd()), half = wide * (.6 + .4 * Math.min(1, hair * 3)), tone = .9 + .28 * rnd(), first = P.length / 3, px = at(pos, 'getX'), py = at(pos, 'getY'), pz = at(pos, 'getZ'), cr = at(col, 'getX'), cg = at(col, 'getY'), cb = at(col, 'getZ'), jo = A.skinIndex.getX(ix[i]);
+    const len = hair * LONG * (.72 + .36 * rnd()), half = wide * (.6 + .4 * Math.min(1, hair * 3)), tone = .9 + .28 * rnd(), first = P.length / 3, px = at(pos, 'getX'), py = at(pos, 'getY'), pz = at(pos, 'getZ'), cr = at(col, 'getX'), cg = at(col, 'getY'), cb = at(col, 'getZ'), jo = [0, 1, 2, 3].map(e => A.skinIndex.getComponent(ix[i], e)), we = [0, 1, 2, 3].map(e => A.skinWeight.getComponent(ix[i], e));
     for (const [h, s] of [[0, -1], [0, 1], [.55, -.7], [.55, .7], [1, 0]]) { reach.copy(n).multiplyScalar(len * h * (1 - .42 * h)).addScaledVector(d, len * (.35 * h + 1.05 * h * h)).addScaledVector(side, s * half).divideScalar(unit);
-      P.push(px, py, pz); N.push(n.x, n.y, n.z); const shade = tone * (.7 + .42 * h); K.push(cr * shade, cg * shade, cb * shade); J.push(jo, 0, 0, 0); R.push(reach.x, reach.y, reach.z); }
+      P.push(px, py, pz); N.push(n.x, n.y, n.z); const shade = tone * (.7 + .42 * h); K.push(cr * shade, cg * shade, cb * shade); J.push(...jo); W.push(...we); R.push(reach.x, reach.y, reach.z); }
     I.push(first, first + 1, first + 2, first + 1, first + 3, first + 2, first + 2, first + 3, first + 4);
   }
-  const g = new THREE.BufferGeometry(), weight = new Float32Array(J.length); for (let i = 0; i < weight.length; i += 4) weight[i] = 1;
+  const g = new THREE.BufferGeometry(), weight = new Float32Array(W);
   for (const [name, list, size] of [['position', P, 3], ['normal', N, 3], ['color', K, 3], ['reach', R, 3]]) g.setAttribute(name, new THREE.Float32BufferAttribute(list, size));
   g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(J, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(weight, 4)); g.setIndex(I); g.boundingSphere = shared.boundingSphere; loose.set(id, g); return g;
 }
