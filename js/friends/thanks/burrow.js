@@ -97,10 +97,10 @@ export function createBurrow(c) {
   }
   const spillAt = (S, n) => crumbs.throw(V(S[0], ground(...S) + .05, S[1]), n, {v: [0, 1.1, 0], wide: 1.4, spread: .2, size: .016});
   const load = (w, o) => { const rig = w.rig || (w.id === 'fox' ? forest.foxRig : forest.friendRig(w.id)), h = rig.parts.head; o.removeFromParent(); forest.scene.add(o); o.scale.setScalar(1); o.visible = true; o.on = {h, w}; o.t = 0; o.free = null; };
-  /** The clods ride on their heads until they are shaken off. */
+  /** The clods ride on their heads until they are shaken off; then they fall as fast as anywhere, however calm the scene is. */
   function ride(o, dt) {
     if (!o.on && !o.free) return; if (o.on) { const {w} = o.on, p = top(w); o.position.copy(p); o.on.h.getWorldQuaternion(o.quaternion); o.visible = w.a > -.45; return; }
-    const f = o.free; f.v.y -= 9.2 * dt; o.position.addScaledVector(f.v, dt); o.rotateOnAxis(f.a, f.w * dt); const y = ground(o.position.x, o.position.z); if (o.position.y < y) { o.position.y = y; crumbs.throw(o.position, 10, {v: [f.v.x * .5, .7, f.v.z * .5], wide: 1.3, spread: .12, size: .022}); sound('step-earth', .7); o.visible = false; o.free = null; }
+    dt /= D.tempo; const f = o.free; f.v.y -= 9.2 * dt; o.position.addScaledVector(f.v, dt); o.rotateOnAxis(f.a, f.w * dt); const y = ground(o.position.x, o.position.z); if (o.position.y < y) { o.position.y = y; crumbs.throw(o.position, 10, {v: [f.v.x * .5, .7, f.v.z * .5], wide: 1.3, spread: .12, size: .022}); sound('step-earth', .7); o.visible = false; o.free = null; }
   }
   const crowns = {}; function top(w) { if (!w.rig) return c.crown(w.id, .02).add(V(0, -.02, 0)); const h = w.rig.parts.head; h.updateWorldMatrix(true, false); if (!crowns[w.id]) { w.rig.group.updateWorldMatrix(true, true); const p = h.getWorldPosition(V()); crowns[w.id] = h.worldToLocal(p.setY(p.y + .27 * w.chest / .235 * .5)); } return h.localToWorld(crowns[w.id].clone()); }
   function fling(o, v) { if (!o.on) return; o.on = null; o.free = {v: V(...v), a: V(.6, .2, .7).normalize(), w: 9}; }
@@ -158,7 +158,7 @@ export function createBurrow(c) {
     step(dt) {
       if (me.phase === 'off') return;
       { const k = Math.max(0, ...[who.fox, who.badger, ...cubs].map(w => w.at === H[0] ? clamp((w.a + .25) / .3) : 0)); chin.visible = k > .01; chin.material.uniforms.uK.value = .55 * k; }
-      crumbs.step(dt); for (const w of cubs) { const {o} = w; w.rig.group.position.set(o.x, o.y, o.z); w.rig.group.rotation.set(0, o.yaw, 0); w.rig.group.visible = o.y > G - 3; if (w.rig.group.visible) w.rig.update(dt, o.state); } for (const o of [clods.fox, clods.badger, ...clods.cubs]) ride(o, dt);
+      crumbs.step(dt / D.tempo); for (const w of cubs) { const {o} = w; w.rig.group.position.set(o.x, o.y, o.z); w.rig.group.rotation.set(0, o.yaw, 0); w.rig.group.visible = o.y > G - 3; if (w.rig.group.visible) w.rig.update(dt, o.state); } for (const o of [clods.fox, clods.badger, ...clods.cubs]) ride(o, dt);
     },
     resize() { if (cam.k >= 1) c.cut(me.phase === 'give' ? shots.give() : shots.all()); },
   });

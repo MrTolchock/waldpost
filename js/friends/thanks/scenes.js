@@ -72,7 +72,9 @@ export function createThanks({forest, weather, ui, sound = () => {}}) {
   let fresh = 0; const was = new Map();
   /** Whoever is suddenly somewhere else takes nothing of his old pose with him (`cut` in characters3d.js); everybody else flows from one pose into the next. */
   function settle(dt) { for (const o of stage ? [fox, ...Object.values(stage.friends || {})] : []) { const w = was.get(o), cut = fresh > 0 || !w || Math.hypot(o.x - w[0], o.y - w[1], o.z - w[2]) > Math.max(.45, dt * 16); if (!!o.state?.cut !== cut) o.state = {...o.state, cut}; was.set(o, [o.x, o.y, o.z]); } fresh--; }
-  const place = (x, z, yaw = fox.yaw) => { fresh = 2; fox.x = x; fox.z = z; fox.y = fox.floor = ground(x, z) + .01; fox.yaw = yaw; };
+  const stand = (x, z, yaw = fox.yaw) => { fox.x = x; fox.z = z; fox.y = fox.floor = ground(x, z) + .01; fox.yaw = yaw; };
+  /** He is somewhere else at once (walking there is `walk`, and one pose flows into the next). */
+  const place = (...to) => { fresh = 2; stand(...to); };
   /** The scene takes over from the game where Fuchs stands, or gives him back. */
   function enter({at, ...opts} = {}) { const p = forest.position; if (!stage) { place(...(at || [p.x, p.z, forest.foxRig.group.rotation.y])); fox.state = {rest: 'happy'}; forest.mailmanAway(fox.x, fox.z); } stage = {fox, view, get close() { return cam.k > .6 ? .6 : undefined; }, cast: 1, get lift() { return cam.k > .5 ? .06 : undefined; }, ...opts}; forest.stage = stage; return stage; }
   function free() { forest.clearing = stage?.clear || null; forest.stage = null; stage = null; cam.k = 0; }
@@ -80,7 +82,7 @@ export function createThanks({forest, weather, ui, sound = () => {}}) {
   function* face(yaw, secs = .4) { const a = fox.yaw, d = turned(a, yaw); yield* D.over(secs * Math.min(1, Math.abs(d) + .3), u => { fox.yaw = a + d * u; }); }
   /** He puts one foot before the other, on the ground that is there. `back`: backwards, without turning round. */
   function* walk(x, z, {speed = 2, back = false, rest = 'happy', carry = null} = {}) {
-    let step = 0; for (;;) { const dx = x - fox.x, dz = z - fox.z, d = Math.hypot(dx, dz), s = speed * D.dt; if (d < Math.max(.02, s)) break; if (!back) fox.yaw += turned(fox.yaw, Math.atan2(dx, dz)) * Math.min(1, D.dt * 9); place(fox.x + dx / d * s, fox.z + dz / d * s); fox.state = {moving: true, speed: speed * D.tempo * (back ? .8 : 1), rest, ...carry}; step += s; if (step > .7) { step = 0; sound('step-grass', .4); } yield null; } place(x, z); fox.state = {rest, ...carry};
+    let step = 0; for (;;) { const dx = x - fox.x, dz = z - fox.z, d = Math.hypot(dx, dz), s = speed * D.dt; if (d < Math.max(.02, s)) break; if (!back) fox.yaw += turned(fox.yaw, Math.atan2(dx, dz)) * Math.min(1, D.dt * 9); stand(fox.x + dx / d * s, fox.z + dz / d * s); fox.state = {moving: true, part: 'walk', speed: speed * D.tempo * (back ? .8 : 1), rest, ...carry}; step += s; if (step > .7) { step = 0; sound('step-grass', .4); } yield null; } stand(x, z); fox.state = {rest, ...carry};
   }
   const pose = (trick, secs, rest = 'happy', more = {}) => D.over(secs, u => { fox.state = {action: 'trick', trick, u, rest, ...more}; }, u => u);
   const show = (gesture, secs, rest = 'happy') => D.over(secs, u => { fox.state = {action: 'gesture', gesture, u, rest}; }, u => u);
