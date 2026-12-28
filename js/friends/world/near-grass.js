@@ -7,14 +7,14 @@
 import {THREE} from '../../scene/materials.js';
 import {patch, bendAt} from './textures.js';
 import {hash} from './noise.js';
-import {Buffer, templates} from './tiles.js';
+import {bank, Buffer, templates} from './tiles.js';
 import {ATLAS} from './big/atlas.js';
 
 const N = 52, STEP = .5, REACH = N * STEP / 2;
 
 export function createNearGrass({scene, world, look, software}) {
   if (software) return {update() {}, get count() { return 0; }};   // too slow without a graphics card
-  const T = world.terrain, bm = {}, slot = new Float64Array(N * N * 2).fill(NaN), m = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), c = new THREE.Color();
+  const T = world.terrain, bm = {}, slot = new Float64Array(N * N * 2).fill(NaN), m = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(), n = new THREE.Vector3(), lie = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), c = new THREE.Color();
   let grass = null, flowers = null, cells = null, count = 0, atI = NaN, atJ = NaN;
   function material(key, pick) {
     const mat = patch(new THREE.MeshLambertMaterial({map: look.T.plants, alphaTest: .5, side: THREE.DoubleSide, vertexColors: true}), {foliage: true, dapple: look.T.noise}, key), before = mat.onBeforeCompile;
@@ -33,8 +33,8 @@ export function createNearGrass({scene, world, look, software}) {
     const h1 = hash(i * 1.13 + 3, j * 1.71), h2 = hash(i * 2.3, j * 3.1 + 7), h3 = hash(i * 5.7 + 1, j * 1.9), x = (i + .5 + (h1 - .5) * .9) * STEP, z = (j + .5 + (h2 - .5) * .9) * STEP, s0 = T.site(x, z);
     let ok = s0.sd - s0.sw / 2 > .3 && !(s0.still - s0.h > -.03) && s0.pd > s0.pw / 2 + .04 && !(T.snow(x, z) > .05) && !(T.under(x, z) > .02) && T.cave(x, z).k < .05 && T.sett(x, z).dug < .3 && !world.blocked(x, z, -.1) && !T.onCrossing(x, z);
     if (ok) { T.biome(x, z, bm); ok = h3 >= bm.spruce * .62 + bm.rock * .55 + bm.swamp * .5; }
-    const turn = h1 * 40, y = s0.h - .02; q.setFromAxisAngle(up, turn); p.set(x, y, z);
-    const v = .84 + h2 * .3, tall = ok ? .62 + h3 * .5 + bm.meadow * .35 : 0; grass.setMatrixAt(k, m.compose(p, q, s.set(ok ? .6 + h1 * .45 : 0, tall, ok ? .6 + h1 * .45 : 0))); grass.setColorAt(k, c.setRGB(v * 1.04, v, v * .82));
+    const turn = h1 * 40, y = s0.h - .02; q.setFromAxisAngle(up, turn); if (ok) { n.set(T.ground(x - .4, z) - T.ground(x + .4, z), .8, T.ground(x, z - .4) - T.ground(x, z + .4)).normalize(); q.premultiply(lie.setFromUnitVectors(up, n)); } p.set(x, y, z);   // it leans with the slope: a level card would stand out of it with its lower edge
+    const v = .84 + h2 * .3, wide = bank(s0), tall = ok ? (.62 + h3 * .5 + bm.meadow * .35) * (.55 + .45 * wide) : 0; grass.setMatrixAt(k, m.compose(p, q, s.set(ok ? (.6 + h1 * .45) * wide : 0, tall, ok ? (.6 + h1 * .45) * wide : 0))); grass.setColorAt(k, c.setRGB(v * 1.04, v, v * .82));
     const bloom = ok && hash(i * 7.7, j * 4.3) < .1 + bm.meadow * .12 ? .75 + h3 * .4 : 0; cells.setX(k, Math.floor(h1 * 3.99 % 4) === 2 ? 0 : Math.floor(h1 * 3.99) / 8); flowers.setMatrixAt(k, m.compose(p, q, s.setScalar(bloom)));
   }
   return {

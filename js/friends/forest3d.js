@@ -5,6 +5,7 @@
 import {THREE} from '../scene/materials.js';
 import {characters, TRICK_OF, plushDusk, plushSun} from './characters3d.js';
 import {createWorld} from './world/index.js';
+import {createWoodEdge} from './world/wood-edge.js';
 import {createLook, foxView, closeBy, CLOSE, lensAt, bendAt, bendReach, windAt, dappleAt, BENDS, canvasTex, shadowReach} from './world/textures.js';
 import {createStreamer, NEAR} from './world/streamer.js';
 import {createFades} from './world/fade.js';
@@ -80,6 +81,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader: 'uniform sampler2D uMap;uniform vec3 uHaze;uniform float uClear,uNight;varying vec2 vUv;void main(){vec4 t=texture2D(uMap,vUv);t.rgb*=mix(vec3(1.),vec3(.10,.15,.30),uNight);float far=1.-smoothstep(.0,.55,1.-vUv.y);vec3 c=mix(t.rgb,uHaze,min(1.,(.26+.24*far)*(1.-.55*uClear)));gl_FragColor=vec4(mix(uHaze,c,t.a),max(t.a,step(vUv.y,.62))*.95);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'}));
   horizon.position.y = 4; horizon.renderOrder = -9; horizon.name = 'horizon'; scene.add(horizon);
+  const woodEdge = createWoodEdge({scene, fog: WORLD.fog.color}); let lowEye = 0;   // and the wood in the distance, for the low cameras of the scenes
   // From the top of the hill one looks down on more woods than the world has: a disc of tree tops far below, which
   // meets the foot of the painted band. Only seen up there.
   const valley = new THREE.Mesh(new THREE.CircleGeometry(84, 48).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({fog: false, depthWrite: false, transparent: true,
@@ -131,17 +133,17 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     // One coarse mesh of the whole land (tree tops included), drawn behind everything: beyond the tiles it is the land
     // on the horizon (woods, meadows, the Rock and its snowy peak, lit by the sun and fading into the same haze as the
     // tiles), and it fills any gap the tiles leave. Nothing is drawn there closer than the near ring.
-    const T = WORLD.terrain, E = WORLD.extent, G = 8, M = 40, nx = (E.x1 - E.x0 + 2 * M) / G, nz = (E.z1 - E.z0 + 2 * M) / G, pos = [], col = [], idx = [], bm = {};
+    const T = WORLD.terrain, E = WORLD.extent, G = 8, M = 40, nx = (E.x1 - E.x0 + 2 * M) / G, nz = (E.z1 - E.z0 + 2 * M) / G, pos = [], tops = [], col = [], idx = [], bm = {};
     const LAND = {beech: new THREE.Color('#5f8540'), spruce: new THREE.Color('#47693f'), meadow: new THREE.Color('#9db95c'), swamp: new THREE.Color('#7d8c5b'), rock: new THREE.Color('#a2a596'), snow: new THREE.Color('#f1f4f7')}, c = new THREE.Color();
     for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) {
-      const x = E.x0 - M + i * G, z = E.z0 - M + j * G, b = T.biome(x, z, bm), wood = (1 - b.meadow) * (1 - b.swamp) * (1 - b.rock) * (1 - b.glade), h = T.ground(x, z) + wood * (b.spruce > .5 ? 9 : 7);
+      const x = E.x0 - M + i * G, z = E.z0 - M + j * G, b = T.biome(x, z, bm), wood = (1 - b.meadow) * (1 - b.swamp) * (1 - b.rock) * (1 - b.glade), top = wood * (b.spruce > .5 ? 9 : 7), h = T.ground(x, z) + top;
       c.copy(LAND.beech).lerp(LAND.spruce, Math.min(1, b.spruce * 1.2)).lerp(LAND.meadow, Math.min(1, b.meadow + b.glade)).lerp(LAND.swamp, b.swamp).lerp(LAND.rock, Math.min(1, b.rock * 1.1)).lerp(LAND.snow, b.snow);
-      c.multiplyScalar(.94 + ((i * 7 + j * 13) % 5) * .03); pos.push(x, h, z); col.push(c.r, c.g, c.b);
+      c.multiplyScalar(.94 + ((i * 7 + j * 13) % 5) * .03); pos.push(x, h, z); tops.push(top); col.push(c.r, c.g, c.b);
     }
     for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i, b = a + 1, c = a + nx + 1, d = c + 1; idx.push(a, c, b, b, c, d); }   // north first: the camera looks north
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
-    backdrop = new THREE.Mesh(g, new THREE.ShaderMaterial({depthWrite: false, uniforms: {uHaze: {value: WORLD.fog.color}, uFox: {value: new THREE.Vector3()}, uSun: {value: sunDir}, uLight: {value: 1}, uFog: {value: new THREE.Vector2(WORLD.fog.near, WORLD.fog.far)}, uFrom: {value: NEAR}},
-      vertexShader: 'attribute vec3 color;varying vec3 vC,vW,vN;varying float vDepth;void main(){vC=color;vW=position;vN=normal;vec4 mv=modelViewMatrix*vec4(position,1.);vDepth=-mv.z;gl_Position=projectionMatrix*mv;}',
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('top', new THREE.Float32BufferAttribute(tops, 1)); g.setIndex(idx); g.computeVertexNormals();
+    backdrop = new THREE.Mesh(g, new THREE.ShaderMaterial({depthWrite: false, uniforms: {uHaze: {value: WORLD.fog.color}, uFox: {value: new THREE.Vector3()}, uSun: {value: sunDir}, uLight: {value: 1}, uFog: {value: new THREE.Vector2(WORLD.fog.near, WORLD.fog.far)}, uFrom: {value: NEAR}, uLow: {value: 0}},
+      vertexShader: 'attribute vec3 color;attribute float top;uniform float uLow;varying vec3 vC,vW,vN;varying float vDepth;void main(){vC=color;vW=position;vW.y-=top*uLow;vN=normal;vec4 mv=modelViewMatrix*vec4(vW,1.);vDepth=-mv.z;gl_Position=projectionMatrix*mv;}',
       fragmentShader: 'uniform vec3 uHaze,uFox,uSun;uniform vec2 uFog;uniform float uLight,uFrom;varying vec3 vC,vW,vN;varying float vDepth;void main(){if(distance(vW.xz,uFox.xz)<uFrom)discard;vec3 c=vC*uLight*(.58+.55*max(dot(normalize(vN),uSun),0.));gl_FragColor=vec4(c,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\ngl_FragColor.rgb=mix(gl_FragColor.rgb,linearToOutputTexel(vec4(uHaze,1.)).rgb,smoothstep(uFog.x,uFog.y,vDepth));}'}));
     backdrop.name = 'backdrop hills'; backdrop.renderOrder = BEHIND + 1; behind(backdrop); backdrop.frustumCulled = false; scene.add(backdrop);
   }
@@ -229,6 +231,8 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     alpine.value.set(dusk() * (1 - rain), (1 - rain) * (1 - .6 * dusk()), clockNow);
     { const all = panorama.update(alps, camera.position, clockNow, dusk(), rain, look.T.alps); sky.visible = !all; skyDone = all; if (all) horizon.visible = valley.visible = false; }
     backdrop.material.uniforms.uFog.value.set(scene.fog.near, scene.fog.far);
+    // Seen from below, the tree tops of that coarse land would hang in the sky as green strips: they sink into the ground, and the painted wood stands there instead.
+    lowEye = played?.view ? (1 - THREE.MathUtils.smoothstep(camera.position.y - groundY(camera.position.x, camera.position.z), 3.6, 6)) * (1 - clearK) * (1 - ck) * (1 - .7 * b.swamp) * (1 - b.rock) : 0; backdrop.material.uniforms.uLow.value = lowEye > 0 ? 1 : 0;
     if (look.M.water) { look.M.water.uniforms.fogNear.value = scene.fog.near; look.M.water.uniforms.fogFar.value = scene.fog.far; }
   }
 
@@ -902,7 +906,7 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     if (reaction && closeK > .01) aim.lerp(corner.set((pos.x + reaction.sp.x) / 2, base * lift + (reaction.up || 0) - (reaction.sp.trick === 'secret' && !narrow ? .6 + .5 * tightK : 0), (pos.z + reaction.sp.z) / 2), closeK);   // (a wide picture is low: what he bends over would lie on its lower edge)
     if (talkK > .01 && talkTo && !reaction) aim.lerp(corner.set((pos.x + talkTo.x) / 2, lerp(base * lift, (base + Math.min(talkTo.rig.group.position.y, base + 1.6)) / 2, talkK), (pos.z + talkTo.z) / 2), talkK);
     if (visit && !visits.inside) aim.set(visit.x, lerp(base, Math.max(visit.y, visit.floor ?? visit.y), .5), visit.z);   // in the leap, up the ladder
-    if (visits.inside) roomFocus(); else if (reduced) { focus.copy(aim); focusV.set(0, 0, 0); } else follow(aim, dt, .52); placeCamera(1); if (played?.view) { ownEye.copy(camera.position); camera.getWorldDirection(ownAim).add(ownEye); played.view(camera); }
+    if (visits.inside) roomFocus(); else if (reduced) { focus.copy(aim); focusV.set(0, 0, 0); } else follow(aim, dt, .52); placeCamera(1); if (played?.view) { ownEye.copy(camera.position); camera.getWorldDirection(ownAim).add(ownEye); played.view(camera); } woodEdge.update(camera, lowEye, valley.material.uniforms.uDay.value, scene.fog, night());
     // stream tiles around Fuchs and ahead of him (≤ 4 ms per frame; 8 ms while ground near him is missing or plain,
     // which shows more than a slower frame); move the static shadow with him
     // (when frames are already long, a tenth of the frame: the wait for new ground matters more than the slice)
@@ -926,6 +930,8 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
       for (const [id, h] of lent) if (!s?.friends?.[id]) { const f = friends[id]; f.x = h.x; f.z = h.z; f.rig.group.position.copy(h.p); f.rig.group.rotation.y = h.yaw; lent.delete(id); }
       for (const id in s?.friends || {}) if (!lent.has(id)) { const f = friends[id]; lent.set(id, {x: f.x, z: f.z, p: f.rig.group.position.clone(), yaw: f.rig.group.rotation.y}); }
     }, get stage() { return played; },
+    /** Where the cameras of a scene will stand and look: [{x, z, yaw (0: north), tan}], or null when it is over. The wood is built there too; call it early. */
+    looks(list) { if (list) woodEdge.prepare(); streamer.setLooks((list || []).map(l => ({x: l.x, z: l.z, tan: l.tan ?? Math.tan(Math.min(1.3, Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect) + .12)), dir: [Math.sin(l.yaw), -Math.cos(l.yaw)]}))); },
     /** What a friend has set up stays for a while: no grass and no small animals there ([x, z, radius, how flat]), or null. */
     set clearing(c) { kept = c; },
     /** Where the forest's own camera would stand and look, whatever a stage makes of it. */

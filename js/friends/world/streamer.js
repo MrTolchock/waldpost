@@ -13,7 +13,7 @@ import {templates, TILE} from './tiles.js';
 
 // NEAR: characters are drawn and region landmarks built within it (and the near ring is round before the view is known)
 export const NEAR = 40, FAR = 64, SLACK = 2;
-const CORE = 22, REACH = 50, NEAR_BACK = 20, VIEW_AHEAD = 14;
+const CORE = 22, REACH = 50, NEAR_BACK = 20, VIEW_AHEAD = 14, NEAR_LOOK = 38, FAR_LOOK = 84;
 const centreDistance = (x, z, i, j) => Math.hypot((i + .5) * TILE - x, (j + .5) * TILE - z);
 
 export function createStreamer(world, look, scene, options = {}) {
@@ -24,11 +24,13 @@ export function createStreamer(world, look, scene, options = {}) {
   const all = world.tiles(), live = new Map(), leaving = new Map(), cache = [], jobs = [], regionGroups = new Map(), landmarks = {};
   const root = new THREE.Group(); root.name = 'world'; scene.add(root);
   let lookSteps = [...look.steps, () => templates()], focus = {x: 0, z: 0, ahead: {x: 0, z: 0}}, planned = null, instant = !fades;
-  const NORTH = [0, -1]; let far = FAR, view = null;   // view: the camera's wedges: the far one's apex `back` m south of Fuchs, its half-width `tan` per metre; the near one's `near`
+  const NORTH = [0, -1]; let far = FAR, view = null, looks = [];   // view: the camera's wedges: the far one's apex `back` m south of Fuchs, its half-width `tan` per metre; the near one's `near`
   const key = (i, j, ring) => i + ',' + j + ',' + ring;
   function dispose(group) { group.traverse(o => { if (o.isMesh || o.isPoints) { if (!o.userData.shared) o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); } }); group.removeFromParent(); }
   /** Does a corner of the tile lie in the wedge from (ax, az) the way the camera looks? */
-  function within(i, j, ax, az, t, m) { const [fx, fz] = view.dir; for (const cx of [i * TILE, (i + 1) * TILE]) for (const cz of [j * TILE, (j + 1) * TILE]) { const u = cx - ax, w = cz - az, far = u * fx + w * fz; if (far > 0 && Math.abs(w * fx - u * fz) < far * t + m) return true; } return false; }
+  function within(i, j, ax, az, t, m, [fx, fz] = view.dir) { for (const cx of [i * TILE, (i + 1) * TILE]) for (const cz of [j * TILE, (j + 1) * TILE]) { const u = cx - ax, w = cz - az, far = u * fx + w * fz; if (far > 0 && Math.abs(w * fx - u * fz) < far * t + m) return true; } return false; }
+  /** Does the tile lie in what a scene's camera sees, out to `reach` m from it? */
+  const looked = (i, j, reach, m) => looks.some(l => centreDistance(l.x, l.z, i, j) < reach && within(i, j, l.x, l.z, l.tan, m, l.dir));
   /** Can the camera see any of the tile? (`widen` > 1 keeps a tile that is already there a little longer.) */
   function seen(i, j, widen = 1) {
     if (!view) return true;
@@ -41,7 +43,7 @@ export function createStreamer(world, look, scene, options = {}) {
   function nearWanted(i, j, m = 0) {
     const d = centreDistance(focus.x, focus.z, i, j);
     if (!view) return d < NEAR + m;
-    if (d < CORE + m) return true;
+    if (d < CORE + m || looked(i, j, NEAR_LOOK + m, m)) return true;
     const [fx, fz] = view.dir;
     if (((i + .5) * TILE - focus.x) * fx + ((j + .5) * TILE - focus.z) * fz > REACH + m) return false;
     return within(i, j, focus.x - fx * NEAR_BACK, focus.z - fz * NEAR_BACK, view.near, m);
@@ -66,12 +68,12 @@ export function createStreamer(world, look, scene, options = {}) {
     const out = new Map(), {x, z, ahead} = focus, building = new Map(jobs.map(b => [b.i + ',' + b.j, b.ring]));
     for (const [i, j] of all) {
       // what the camera sees first: round Fuchs, where he is heading and the middle of the picture ahead of him
-      const d = centreDistance(x, z, i, j), priority = Math.min(d, centreDistance(ahead.x, ahead.z, i, j), view ? centreDistance(x, z - VIEW_AHEAD, i, j) : Infinity);
+      const d = centreDistance(x, z, i, j), priority = Math.min(d, centreDistance(ahead.x, ahead.z, i, j), view ? centreDistance(x, z - VIEW_AHEAD, i, j) : Infinity, ...looks.map(l => centreDistance(l.x, l.z, i, j)));
       // Hysteresis also holds for a tile still being built, so a job is not dropped and restarted at a ring edge.
       const current = building.get(i + ',' + j) || live.get(i + ',' + j)?.ring;
       const farLimit = current ? far + SLACK : far;
       if (nearWanted(i, j, current === 'near' ? SLACK : 0)) out.set(i + ',' + j, {i, j, ring: 'near', d: priority});
-      else if (d < farLimit && seen(i, j, current ? 1.12 : 1)) out.set(i + ',' + j, {i, j, ring: 'far', d: priority});
+      else if (d < farLimit && seen(i, j, current ? 1.12 : 1) || looked(i, j, FAR_LOOK, current ? 4 : 0)) out.set(i + ',' + j, {i, j, ring: 'far', d: priority});
     }
     return out;
   }
@@ -153,6 +155,9 @@ export function createStreamer(world, look, scene, options = {}) {
       const same = view && next && Math.abs(view.back - next.back) < .5 && Math.abs(view.tan - next.tan) < .02 && Math.abs(view.near - (next.near ?? next.tan)) < .02 && Math.abs(far - next.far) < 1 && view.dir.join() === (next.dir || NORTH).join();
       if (same) return; view = next ? {back: next.back, tan: next.tan, near: next.near ?? next.tan, dir: next.dir || NORTH} : null; far = next?.far || FAR; planned = null;
     },
+    /** Where the cameras of a scene stand and look, besides the forest's own ([{x, z, dir: [x, z], tan}], or none): the wood is
+        built there too. All of them at once and beforehand, because tiles take a while and a scene cuts from one to the next. */
+    setLooks(list) { if (list === looks || !list.length && !looks.length) return; looks = list; planned = null; if (live.size) this.focus(focus.x, focus.z, focus.ahead.x, focus.ahead.z); },
     get far() { return far; },
     work, pending,
     /** Finish everything now (used when Fuchs steps outside before the slices are done): no dissolves. */

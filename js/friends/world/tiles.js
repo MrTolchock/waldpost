@@ -76,6 +76,9 @@ export const quads = (w, h, angles, lift = 0) => { const parts = angles.map(a =>
 const cell = (col, row, w = 1, h = 1) => [col / 4, 1 - (row + h) / 4, w / 4, h / 4];
 const ATLAS = {daisy: cell(0, 0), buttercup: cell(1, 0), bell: cell(2, 0), campion: cell(3, 0), clover: cell(0, 1), litter: cell(1, 1), fern: cell(2, 1), reeds: cell(3, 1), grass: cell(0, 2, 2, 1), crownA: cell(0, 3, 2, 1), crownB: cell(2, 3, 2, 1)};
 
+/** How wide a tuft of grass stands beside water and paths, as a share: small tufts at the edge, so that a meadow frays out there instead of ending in a wall. */
+export const bank = s => .34 + .66 * Math.min(sstep(.3, 1.9, s.sd - s.sw / 2), .4 + .6 * sstep(-.1, .55, s.pd - s.pw / 2));
+
 /* ---------- templates, made once ---------- */
 let T = null;
 export function templates() {

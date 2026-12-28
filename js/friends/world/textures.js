@@ -155,7 +155,7 @@ export function cornerLight(sh) {
   const f = sh.fragmentShader, from = f.indexOf('#include <lights_lambert_fragment>'), to = f.indexOf('#include <aomap_fragment>');
   if (from > 0 && to > from) sh.fragmentShader = (f.slice(0, from) + 'reflectedLight.directDiffuse = diffuseColor.rgb * cornerLit;\n' + f.slice(to)).replace('#include <common>', '#include <common>\nvarying vec3 cornerLit;');
 }
-export function patch(material, {foliage = false, near = false, rock = null, dapple = null}, key) {
+export function patch(material, {foliage = false, near = false, rock = null, dapple = null, floor = null}, key) {
   material.onBeforeCompile = sh => {
     sh.uniforms.ffShadowReach = shadowReach;
     if (rock) { sh.uniforms.ffRock = {value: rock}; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float rk;\nvarying float ffRk;\nvarying vec3 ffRw, ffRn;').replace('#include <begin_vertex>', ROCK_VERT);
@@ -163,6 +163,10 @@ export function patch(material, {foliage = false, near = false, rock = null, dap
     if (dapple) { sh.uniforms.ffShade = {value: dapple}; sh.uniforms.ffSun = dappleAt;
       if (rock) sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D ffShade;\nuniform vec4 ffSun;\n' + DAPPLE).replace('#include <opaque_fragment>', 'outgoingLight *= ffDapple(ffShade, ffSun, ffRw.xz);\n#include <opaque_fragment>');
       else sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform sampler2D ffShade;\nuniform vec4 ffSun;\n' + DAPPLE); }
+    // The bare floor between the plants, from close by: at a few metres its broad colours look like smooth plastic. (The picture is
+    // read before any `if`; farther off, on rock and on snow it leaves everything as it was.)
+    if (floor) { sh.uniforms.ffFloor = {value: floor}; sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D ffFloor;').replace('#include <color_fragment>', `#include <color_fragment>
+ { float ffF = texture2D(ffFloor, ffRw.xz * .47).r; float ffN = (1. - smoothstep(3.5, 11., vViewPosition.z)) * (1. - ffRk) * (1. - smoothstep(.55, .8, min(diffuseColor.r, diffuseColor.b))); diffuseColor.rgb *= mix(1., clamp(1. + (ffF - .48) * 2.3, .5, 1.6), ffN); }`); }
     if (near) { sh.uniforms.ffFox = foxView; sh.uniforms.ffClose = closeBy; sh.fragmentShader = sh.fragmentShader.replace('#include <common>', NEAR_COMMON).replace('#include <clipping_planes_fragment>', NEAR_CLIP); }
     if (foliage) { sh.fragmentShader = leafFragment(sh.fragmentShader).replace('#include <common>', '#include <common>\nvarying vec3 leafSun, leafSky;'); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 leafSun, leafSky;\n#include <lights_pars_begin>').replace('#include <fog_vertex>', LEAF_LIGHT.replace('FF_SHADE', dapple ? 'ffDapple(ffShade, ffSun, ffDw)' : 'vec3(1.)')); sh.uniforms.ffBend = bendAt; sh.uniforms.ffBendReach = bendReach; sh.uniforms.ffWind = windAt; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvec2 ffDw = vec2(0.);\nuniform vec4 ffBend[8];\nuniform float ffBendReach;\nuniform vec2 ffWind;').replace('#include <begin_vertex>', near ? BEND.replace('ffK *= ffK;', 'ffK = 0.;') : BEND);   // (the crowns' cards hang still)
       if (near) sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', GONE);
@@ -228,10 +232,10 @@ export function createLook({software = false, big = false} = {}) {
       cell(7, () => { const r = rng(23); g.translate(0, 124); for (let i = 0; i < 16; i++) { const x = -70 + r() * 140, hh = 150 + r() * 90, lean = (r() - .5) * 60; const gr = g.createLinearGradient(0, 0, 0, -hh); gr.addColorStop(0, '#3f6a30'); gr.addColorStop(1, '#a8c06a'); g.fillStyle = gr; g.beginPath(); g.moveTo(x - 4, 0); g.quadraticCurveTo(x + lean * .3, -hh * .6, x + lean, -hh); g.quadraticCurveTo(x + lean * .3 + 2, -hh * .55, x + 4, 0); g.fill(); }
         for (const [x, y] of [[-24, -190], [22, -205]]) { g.strokeStyle = '#4f6b34'; g.lineWidth = 3; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, y + 30); g.stroke(); g.fillStyle = '#6a3e22'; g.beginPath(); g.roundRect(x - 6, y, 12, 34, 6); g.fill(); } });
       // grass: 130 drawn blades in a 512 × 256 strip (cells 8 and 9)
-      { g.save(); g.beginPath(); g.rect(4, 516, 504, 248); g.clip(); g.translate(0, 512); const r = rng(17), w = 512, h = 252;
+      { g.save(); g.beginPath(); g.rect(4, 516, 504, 248); g.clip(); g.translate(0, 512); const r = rng(17), own = rng(18), w = 512, h = 252;
         for (let i = 0; i < 150; i++) { const x = 14 + r() * (w - 28), hh = h * (.3 + r() * .66), lean = (r() - .5) * 100, bw = 3.6 + r() * 5.2, v = r();
           const gr = g.createLinearGradient(0, h, 0, h - hh); gr.addColorStop(0, v < .5 ? '#6c9a39' : '#78a540'); gr.addColorStop(.55, v < .5 ? '#8fb84b' : '#9ec456'); gr.addColorStop(1, v < .35 ? '#e0e69a' : '#c2d872');
-          g.fillStyle = gr; g.beginPath(); g.moveTo(x - bw, h); g.quadraticCurveTo(x + lean * .3, h - hh * .6, x + lean, h - hh); g.quadraticCurveTo(x + lean * .3 + bw * .4, h - hh * .55, x + bw, h); g.fill(); }
+          const foot = h - own() ** 1.5 * 54; g.fillStyle = gr; g.beginPath(); g.moveTo(x - bw * .5, foot); g.lineTo(x - bw, foot - 9); g.quadraticCurveTo(x + lean * .3, h - hh * .6, x + lean, h - hh); g.quadraticCurveTo(x + lean * .3 + bw * .4, h - hh * .55, x + bw, foot - 9); g.lineTo(x + bw * .5, foot); g.fill(); }   // (each blade begins at its own height: a row of them has no straight lower edge)
         g.restore(); }
       // crown cards for distant trees (cells 12–13 and 14–15, 512 × 256 each, drawn as round leafy crowns on a short trunk)
       for (const [k, x0] of [[0, 0], [1, 512]]) { g.save(); g.beginPath(); g.rect(x0 + 4, 772, 504, 248); g.clip(); g.translate(x0 + 256, 768); const r = rng(41 + k);
@@ -243,6 +247,18 @@ export function createLook({software = false, big = false} = {}) {
     }); },
     () => { if (big) T.decals = canvasTex(1024, 512, g => drawDecals(g)); },   // ground detail: roots, moss, needles, pebbles, twigs, worn path, leaves
     () => { T.bark = canvasTex(256, 512, (g, w, h) => { g.fillStyle = '#a2683f'; g.fillRect(0, 0, w, h); const r = rng(13); for (let i = 0; i < 260; i++) { const x = r() * w, y = r() * h, l = 30 + r() * 90; g.strokeStyle = r() < .55 ? 'rgba(60,32,16,.45)' : 'rgba(190,130,80,.35)'; g.lineWidth = 2 + r() * 5; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + 6, y + l * .3, x - 6, y + l * .6, x + 2, y + l); g.stroke(); } }, {repeat: [3, 2]}); },
+    // birch bark: white and silver, peeling in thin rolls, dark slits across, black where it bursts open (one turn round the trunk, 2.4 m high)
+    ...(big ? [() => { T.birch = canvasTex(256, 512, (g, w, h) => { g.fillStyle = '#ece6d8'; g.fillRect(0, 0, w, h); const r = rng(29);
+      const over = (x, y, a, fn) => { for (const dx of [0, -w]) for (const dy of [0, -h]) { g.save(); g.translate(x + dx, y + dy); fn(); g.restore(); } };
+      for (let i = 0; i < 90; i++) { const x = r() * w, y = r() * h, a = 40 + r() * 90, b = 8 + r() * 30, c = ['rgba(255,253,246,.35)', 'rgba(214,203,186,.35)', 'rgba(226,196,168,.28)'][i % 3]; over(x, y, a, () => { g.fillStyle = c; g.beginPath(); g.ellipse(0, 0, a, b, 0, 0, TAU); g.fill(); }); }
+      for (let i = 0; i < 46; i++) { const x = r() * w, y = r() * h, l = 40 + r() * 120, d = (r() - .5) * 6; over(x, y, l, () => { g.strokeStyle = 'rgba(150,132,112,.45)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(l / 2, d, l, d * .4); g.stroke(); g.strokeStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.moveTo(0, -1.6); g.quadraticCurveTo(l / 2, d - 1.6, l, d * .4 - 1.6); g.stroke(); }); }
+      for (let i = 0; i < 150; i++) { const x = r() * w, y = r() * h, l = 5 + r() * r() * 34, t = 1.2 + r() * 1.8; over(x, y, l, () => { g.fillStyle = `rgba(62,50,42,${(.45 + r() * .4).toFixed(2)})`; g.beginPath(); g.ellipse(0, 0, l, t, 0, 0, TAU); g.fill(); }); }
+      for (let i = 0; i < 7; i++) { const x = r() * w, y = r() * h, a = 16 + r() * 22, b = 12 + r() * 16, q = [...Array(9)].map(() => .55 + r() * .6); over(x, y, a, () => { g.fillStyle = '#2e2722'; g.beginPath(); q.forEach((k, n) => { const s = n / 9 * TAU; g[n ? 'lineTo' : 'moveTo'](Math.cos(s) * a * k * 1.3, Math.sin(s) * b * k); }); g.closePath(); g.fill(); g.strokeStyle = 'rgba(120,98,80,.6)'; g.lineWidth = 2; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(-a * 1.9, s * b * .2 + b * .9); g.quadraticCurveTo(0, -b * 1.5, a * 1.9, s * b * .2 + b * .9); g.stroke(); } }); } }, {repeat: [1, 1]}); }] : []),
+    // what a hand's breadth of the wood's floor looks like, in grey: moss, short blades, crumbs (grey .5 leaves the colour as it is)
+    ...(big ? [() => { T.floor = canvasTex(512, 512, (g, w, h) => { g.fillStyle = 'rgb(122,122,122)'; g.fillRect(0, 0, w, h); const r = rng(43), over = (x, y, fn) => { for (const dx of [0, -w]) for (const dy of [0, -h]) { g.save(); g.translate(x + dx, y + dy); fn(); g.restore(); } };
+      for (let i = 0; i < 240; i++) { const x = r() * w, y = r() * h, a = 14 + r() * 34, v = r() < .5 ? 84 : 158; over(x, y, () => { const q = g.createRadialGradient(0, 0, 0, 0, 0, a); q.addColorStop(0, `rgba(${v},${v},${v},.28)`); q.addColorStop(1, `rgba(${v},${v},${v},0)`); g.fillStyle = q; g.fillRect(-a, -a, a * 2, a * 2); }); }
+      for (let i = 0; i < 2600; i++) { const x = r() * w, y = r() * h, l = 7 + r() * 15, a = r() * TAU, v = Math.round(70 + r() * 125), bend = (r() - .5) * 8; over(x, y, () => { g.rotate(a); g.strokeStyle = `rgba(${v},${v},${v},.75)`; g.lineWidth = 1.2 + r() * 1.6; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(l / 2, bend, l, 0); g.stroke(); }); }
+      for (let i = 0; i < 420; i++) { const x = r() * w, y = r() * h, s = 1 + r() * 2.6, v = Math.round(60 + r() * 140); over(x, y, () => { g.fillStyle = `rgb(${v},${v},${v})`; g.beginPath(); g.arc(0, 0, s, 0, TAU); g.fill(); }); } }, {repeat: [1, 1], srgb: false}); T.floor.anisotropy = 8; }] : []),
     () => { T.wood = canvasTex(256, 64, (g, w, h) => { g.fillStyle = '#b07a46'; g.fillRect(0, 0, w, h); const r = rng(21); for (let i = 0; i < 40; i++) { g.strokeStyle = r() < .5 ? 'rgba(90,52,26,.35)' : 'rgba(230,180,120,.3)'; g.lineWidth = 1 + r() * 2; const y = r() * h; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(w * .3, y + 4, w * .6, y - 4, w, y + 2); g.stroke(); } }, {repeat: [1, 1]}); },
     () => { T.log = canvasTex(512, 128, (g, w, h) => { g.fillStyle = '#9a6740'; g.fillRect(0, 0, w, h); const r = rng(31); for (let i = 0; i < 220; i++) { const y = r() * h, x = r() * w, l = 40 + r() * 160; g.strokeStyle = r() < .55 ? 'rgba(70,40,20,.45)' : 'rgba(200,150,100,.35)'; g.lineWidth = 1.5 + r() * 3; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + l * .3, y + 3, x + l * .6, y - 3, x + l, y + 1); g.stroke(); } }, {repeat: [3, 2]}); },
     () => { T.glow = canvasTex(64, 64, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 1, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,255,230,1)'); gr.addColorStop(.25, 'rgba(255,228,150,.85)'); gr.addColorStop(1, 'rgba(255,200,90,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
@@ -251,13 +267,14 @@ export function createLook({software = false, big = false} = {}) {
     () => {
       const shadows = !software;
       // (the ground is painted after what stands on it, tiles.js: where both are equally far, what stands there stays)
-      M.ground = patch(new THREE.MeshLambertMaterial({vertexColors: true, map: T.grain, depthFunc: THREE.LessDepth}), {rock: T.rock, dapple: T.noise}, 'wb-ground');
+      M.ground = patch(new THREE.MeshLambertMaterial({vertexColors: true, map: T.grain, depthFunc: THREE.LessDepth}), {rock: T.rock, dapple: T.noise, floor: T.floor}, 'wb-ground');
       M.plants = patch(new THREE.MeshLambertMaterial({map: T.plants, alphaTest: .5, side: THREE.DoubleSide, vertexColors: true}), {foliage: true, dapple: T.noise}, 'wb-plants');
       M.rock = patch(new THREE.MeshLambertMaterial({vertexColors: true, map: T.grain}), {rock: T.rock}, 'wb-rock');
       if (T.decals) M.decals = reach(new THREE.MeshLambertMaterial({map: T.decals, vertexColors: true, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2}));
       M.soft = patch(new THREE.MeshLambertMaterial({vertexColors: true, map: T.grain}), {near: true}, 'wb-soft');   // coloured things tall enough to hide Fuchs: they turn translucent like the trees
       M.bark = patch(new THREE.MeshLambertMaterial({map: T.bark, vertexColors: true}), {near: true}, 'wb-bark');
       M.leaves = patch(new THREE.MeshLambertMaterial({map: T.leaf, alphaTest: .5, side: THREE.DoubleSide}), {foliage: true, near: true}, 'wb-leaves');
+      if (T.birch) M.birch = reach(new THREE.MeshLambertMaterial({map: T.birch, vertexColors: true}));
       M.wood = reach(new THREE.MeshLambertMaterial({map: T.wood, vertexColors: true}));
       M.log = reach(new THREE.MeshLambertMaterial({map: T.log, vertexColors: true}));
       M.leafDepth = new THREE.MeshDepthMaterial({depthPacking: THREE.RGBADepthPacking, map: T.leaf, alphaTest: .5});
