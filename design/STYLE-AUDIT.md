@@ -540,3 +540,9 @@ Poses of the plush friends flow into each other over .24 s, both paws hold the s
 ## 2026-12-28: The forest behind the thank-yous (13)
 
 Andreas: "the background often looks shit because the forest is badly modelled from that perspective"; the comparison "Forest behind the thank-yous" approved the same day ("the forest background proposal is great"). Seen from a scene's low camera: the wood is now built where that camera looks, a painted wood closes the distance instead of flat grey hills, no green strips in the sky. Everywhere: birches have bark, grass follows the slope and frays at its foot, tufts, clover and pebbles grow on the brook's banks, and within 11 m of the camera the floor has a fine picture. Looked at in the game: all eleven scenes; on the proposal also in rain, at night and on an upright phone. Not checked: real iPad and iPhone.
+
+## 28 December 2026: the Blaumeise's thank-you (development)
+
+- The twelfth thank-you, approved by the owner on the plan page (eighth draft): three young ones are fed, two fly for the first time, the third hops back and is hugged. New pictures: none; new in the forest only during the scene: the broken birch, the young birds, three caterpillars. The calls of the young ones are a field recording.
+
+- **The Blaumeise's thank-you, movement (28 December 2026):** measured picture by picture at 30 and 60 pictures per second with several orders of feeding. Repaired: after its flight a young bird whirled once round itself while standing (58 rad/s), because its angle had grown by a whole turn; caterpillars jumped into the paw and into the beak within one picture and now travel there in about .2 s; the bird on the paw hung 3.5 cm above it; the first wingbeats and the smallest one's hop began with a jump; the mother braked with a jerk; a bird in flight turned faster than 16 rad/s, now at most 7; the one that flies to the paw no longer turns its back.
