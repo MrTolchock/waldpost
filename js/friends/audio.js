@@ -4,7 +4,7 @@
    schedules each source. Recording credits and licences are in assets/audio/credits.html. */
 import {createDirector, heardFrom} from './soundscape.js';
 import {createSurround, open} from './surround.js';
-import {TAKES, createRecordings} from './recordings.js';
+import {TAKES, ALONE, createRecordings} from './recordings.js';
 import {createWorksSounds} from './works-sounds.js';
 
 const r = (a, b) => a + (b - a) * Math.random(), pick = list => list[Math.floor(Math.random() * list.length)];
@@ -319,7 +319,7 @@ export const details = Object.fromEntries(Object.entries({...madeUp, ...Object.f
    this after the screen locks, a call, Siri, another app's sound or speech), it is woken again when the page comes
    back, and a context that is closed or stopped running is replaced on the next tap. */
 export function createAudio(settings, environment = () => null) {
-  let surround, singing = [], here = {}, rainTone, ctx, ambience, room, near, analyser, timer, area = 'den', birdCalls = 0, steps = 0, cues = 0, noise, beds = null, director, birds, foliage, wood, works = null;
+  let surround, singing = [], here = {}, rainTone, ctx, ambience, room, near, direct, analyser, timer, area = 'den', birdCalls = 0, steps = 0, cues = 0, noise, beds = null, director, birds, foliage, wood, works = null;
   let lastClock = -1, clockMoved = 0, stalled = 0, recoveries = 0, sources = [], waking = 0;
   function gain(node, value) { node.gain.cancelScheduledValues(ctx.currentTime); if (document.hidden) node.gain.setValueAtTime(0, ctx.currentTime); else node.gain.setTargetAtTime(value, ctx.currentTime, .3); }
   function update() { if (!ctx || ctx.state === 'closed') return; const s = settings(), audible = !document.hidden;
@@ -387,10 +387,11 @@ export function createAudio(settings, environment = () => null) {
     else details[e.type]?.(ctx, place(e.pan || 0, e.far ?? .2, e.lasts || 1.5, e.near && inside() ? near : room), noise, t, e.level);
   }
   /* A single sound right now (the letter flap, the door, what Fuchs does): clear in the den, placed outside in the forest.
-     `take`: just one take of the recording of that name, nothing put together. type 'call': a bird of `kind` sings one phrase. */
-  function cue(c) { const once = c.take && TAKES[c.type]; if (!ctx || ctx.state !== 'running' || document.hidden || !settings().ambience || !(once || c.type === 'call' || details[c.type])) return false;
+     `take`: just one take of the recording of that name, nothing put together. type 'call': a bird of `kind` sings one phrase.
+     `own`: a sound she makes herself (the drum): it belongs to the game's sounds and plays without the Waldgeräusche too. */
+  function cue(c) { const once = c.take && (TAKES[c.type] || ALONE[c.type]); if (!ctx || ctx.state !== 'running' || document.hidden || !(settings().ambience || c.own) || !(once || c.type === 'call' || details[c.type])) return false;
     if (c.type === 'call') { play({at: 0, pan: 0, far: .2, level: 1, ...c}); return true; }
-    const out = place(c.pan || 0, c.far ?? 0, c.lasts || 3.5, inside() ? near : room); if (once) recorded(ctx, c.type, out, ctx.currentTime + .02, {level: c.level ?? 1, low: c.low, high: c.high}); else details[c.type](ctx, out, noise, ctx.currentTime + .02, c.level ?? 1); if (!inside()) surround?.stepBack(); cues++; return true; }
+    const out = c.own ? direct : place(c.pan || 0, c.far ?? 0, c.lasts || 3.5, inside() ? near : room); if (once) recorded(ctx, c.type, out, ctx.currentTime + .02, {level: c.level ?? 1, low: c.low, high: c.high}); else details[c.type](ctx, out, noise, ctx.currentTime + .02, c.level ?? 1); if (!inside()) surround?.stepBack(); cues++; return true; }
   // A context that says "running" but whose clock stands still makes no sound (WebKit after an interruption): replace it on the next tap.
   function watchClock(now) { if (ctx.currentTime !== lastClock) { lastClock = ctx.currentTime; clockMoved = now; } stalled = (now - clockMoved) / 1000; }
   function tick() {
@@ -420,7 +421,7 @@ export function createAudio(settings, environment = () => null) {
       ctx = new Audio(); const master = ctx.createGain(), limiter = ctx.createDynamicsCompressor(); master.gain.value = .55; limiter.threshold.value = -14; limiter.ratio.value = 6; limiter.attack.value = .004; limiter.release.value = .25;
       analyser = ctx.createAnalyser(); analyser.fftSize = 1024; chain(master, limiter, analyser, ctx.destination);
       ambience = ctx.createGain(); ambience.gain.value = 0; ambience.connect(master);
-      room = filter('lowpass', 2000, .3); wood = level(1); chain(room, wood, ambience); near = level(1); near.connect(ambience);
+      room = filter('lowpass', 2000, .3); wood = level(1); chain(room, wood, ambience); near = level(1); near.connect(ambience); direct = level(1); direct.connect(master);
       noise = makeNoise(ctx, 'white', 5); beds = buildBeds(makeNoise(ctx, 'brown', 7), noise); director = createDirector(); surround = createSurround(ctx, {bus: room, read: fetchBed}); birds = createBirdPlayer(ctx); works = createWorksSounds(ctx, ambience, readRecording);   // a new clock starts at zero, so the director starts afresh too
       ctx.onstatechange = () => { if (ctx?.state === 'running') { stalled = 0; clockMoved = performance.now(); update(); } };
       lastClock = -1; clockMoved = performance.now(); stalled = 0; timer = setInterval(tick, 100); update(); ctx.resume().catch(() => {});

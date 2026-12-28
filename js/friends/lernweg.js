@@ -20,7 +20,7 @@
     mirror:{'1.2':'Drei Blätter spiegeln','1.3':'Vier oder fünf Blätter spiegeln'},
     robot:{'1.1':'Das Reh Schritt für Schritt führen','1.2':'Einen Weg bis 5 Schritte planen','1.3':'Einen Weg bis 7 Schritte planen','1.4':'Lange Wege mit Umweg planen'},
     'friends-bird':{'1.1':'Reime hören'},
-    syllable:{'1.1':'Silben bei kurzen Wörtern klatschen','1.2':'Drei Silben klatschen','1.3':'Vier oder fünf Silben klatschen'},
+    syllable:{'1.1':'Silben bei kurzen Wörtern trommeln','1.2':'Drei Silben trommeln','1.3':'Vier oder fünf Silben trommeln'},
     vowels:{'1.2':'Vokale in kurzen Wörtern','1.3':'Vokale in Wörtern bis 6 Buchstaben','1.4':'Vokale in langen Wörtern'},
     'read-puzzle':{'1.2':'Wörter aus zwei Silben lesen','1.3':'Wörter aus drei Silben lesen'},
     'friends-badger':{'1.2':'Farbsätze lesen','1.3':'Kurze Sätze und Fragen lesen','1.4':'Längere Fragen lesen'},

@@ -139,7 +139,7 @@ test('the 23 November habitat paintings and layout corrections keep exactly the 
  // the changed questions of the unified layout (9.4.41) reopen 62 more, and the harmonised reading prompts (9.4.43) 65 more.
  // 9.4.44 retires 110 reading Aufgaben, changes 74 and reopens Zahlennachbarn; 9.4.45 retires the single words and 12 comparisons and changes the 25 rhymes (25 Nov).
  // 9.4.47 retires Mengen zählen and reopens «Lesen und verstehen» and Zahlennachbarn.
- assert.equal(kept,78);assert.equal(reopened,467); /* 10.2.2: Reh planen reopens */
+ assert.equal(kept,55);assert.equal(reopened,490); /* 10.2.2: Reh planen reopens */
 });
 test('the «Juhuii, geschafft!» celebration text keeps every 9.4.36 decision',()=>{
  const release36=baselines.releases.find(r=>r.commit==='d369e95fb46421103b77ca71a96c3ccce378b757'),{FK}=setup(),C=FK.puzzleCatalogue;
@@ -185,7 +185,7 @@ test('the unified Rätsel layout keeps every 9.4.40 decision except the four cha
  // 9.4.43 harmonises the prompts of Tiermerkmale (44) and Farbwörter (30): those 74 reopen too.
  // 9.4.44/9.4.45 (25 Nov): retired reading words and comparisons, changed rhymes, distractors and syllables, Zahlennachbarn reopened.
  // 9.4.47 retires Mengen zählen and reopens «Lesen und verstehen» and Zahlennachbarn.
- assert.equal(kept,244);assert.equal(reopened,326); /* 10.2.17: the 30 Reh steps are back */
+ assert.equal(kept,197);assert.equal(reopened,373); /* 10.2.17: the 30 Reh steps are back */
 });
 test('one success look, the neighbour card shape and narrow-phone grids keep every 9.4.41 decision',()=>{
  const migration=proof.migrations.find(m=>m.baselineCommit===release41.commit),{FK}=setup(),C=FK.puzzleCatalogue;
@@ -214,7 +214,7 @@ test('the six reading Rätsel are one Rätsel of Dachs and keep every review who
  // 124 Aufgaben move with their reviews; Tiermerkmale (44) and Farbwörter (30) reopen for their new prompts.
  // 9.4.44/9.4.45 retire most single words and change 74 + 25 more; 18 moved Aufgaben remain unchanged.
  // 9.4.47: the rule of «Lesen und verstehen» changes, so none of its Aufgaben keeps a merged review; Mengen zählen is retired.
- assert.equal(moved,0);assert.equal(kept,378);assert.equal(reopened,192); /* 10.2.17: the 30 Reh steps are back */
+ assert.equal(moved,0);assert.equal(kept,331);assert.equal(reopened,239); /* 10.2.17: the 30 Reh steps are back */
 });
 
 test('the 25 November content changes reopen exactly the changed Aufgaben; the presentation fixes keep all others',()=>{
@@ -234,7 +234,7 @@ test('the 25 November content changes reopen exactly the changed Aufgaben; the p
  }
  // 47 Aufgaben of «Lesen und verstehen» get plausible wrong pictures, 27 of Silben zu Wörtern verbinden a new syllable,
  // and the 36 of Zahlennachbarn are tapped instead of dragged.
- assert.equal(R26.changedItems.size,74);assert.equal(R26.retired.size,110);assert.equal(kept,378);assert.equal(reopened,192); /* 10.2.17: the 30 Reh steps are back */ // 9.4.45 adds the 25 rhymes; 9.4.47 retires Mengen zählen and reopens Dachs (78) and Zahlennachbarn
+ assert.equal(R26.changedItems.size,74);assert.equal(R26.retired.size,110);assert.equal(kept,331);assert.equal(reopened,239); /* 10.2.17: the 30 Reh steps are back */ // 9.4.45 adds the 25 rhymes; 9.4.47 retires Mengen zählen and reopens Dachs (78) and Zahlennachbarn
 });
 
 test('rows of five for the fish keep every unchanged 9.4.44 Aufgabe; changed rhymes and comparisons reopen',()=>{
@@ -252,7 +252,7 @@ test('rows of five for the fish keep every unchanged 9.4.44 Aufgabe; changed rhy
  }
  assert.ok(Object.keys(migration.iterations).every(key=>key.startsWith('add/')||key.startsWith('compare/')),'the bridge covers only the fish layout');
  // 25 rhymes get a third card; 12 comparisons are new; 16 comparisons keep their reviews.
- assert.equal(R27.retired.size,47);assert.equal(R27.changedItems.size,25);assert.equal(added,12);assert.equal(kept,405);assert.equal(reopened,165); /* 10.2.17: the 30 Reh steps are back */ // 9.4.47: Mengen zählen retired, Dachs and Zahlennachbarn reopen
+ assert.equal(R27.retired.size,47);assert.equal(R27.changedItems.size,25);assert.equal(added,12);assert.equal(kept,358);assert.equal(reopened,212); /* 10.2.17: the 30 Reh steps are back */ // 9.4.47: Mengen zählen retired, Dachs and Zahlennachbarn reopen
 });
 
 test('the three rhyme cards of 25 November reopen only their Aufgaben; every other 9.4.45 review stays',()=>{
@@ -261,7 +261,7 @@ test('the three rhyme cards of 25 November reopen only their Aufgaben; every oth
   assert.equal(C.acceptsRevision(game.id,null,release45.puzzles[game.id].revision),!R28.puzzles.has(game.id)&&!(R29.puzzleChanged(game.id)||R31.puzzleChanged(game.id)),game.id);
   for(const it of R31.iterations(C,game.id)){const accepted=C.acceptsRevision(game.id,it.id,release45.iterations[it.id].revision);assert.equal(accepted,!R28.changed(it.id)&&!(R29.changed(it.id)||R31.changed(it.id)),it.id);accepted?kept++:reopened++;}
  }
- assert.equal(kept,439);assert.equal(reopened,143); /* 10.2.17: the 30 Reh steps are back */ // 9.4.47: + 78 Dachs and 36 Zahlennachbarn
+ assert.equal(kept,392);assert.equal(reopened,190); /* 10.2.17: the 30 Reh steps are back */ // 9.4.47: + 78 Dachs and 36 Zahlennachbarn
 });
 
 test('9.4.47: no repeated reading pictures keeps every unchanged 9.4.46 review; Mengen zählen retired, Dachs and Zahlennachbarn reopen',()=>{
@@ -275,7 +275,7 @@ test('9.4.47: no repeated reading pictures keeps every unchanged 9.4.46 review; 
   assert.equal(C.acceptsRevision(game.id,null,release46.puzzles[game.id].revision),!(R29.puzzleChanged(game.id)||R31.puzzleChanged(game.id)),game.id);
   for(const it of R31.iterations(C,game.id)){const accepted=C.acceptsRevision(game.id,it.id,release46.iterations[it.id].revision);assert.equal(accepted,!(R29.changed(it.id)||R31.changed(it.id)),it.id);accepted?kept++:reopened++;}
  }
- assert.equal(kept,442);assert.equal(reopened,140); /* 10.2.17: the 30 Reh steps are back */
+ assert.equal(kept,395);assert.equal(reopened,187); /* 10.2.17: the 30 Reh steps are back */
  // A round of «Lesen und verstehen» never shows a picture twice.
  for(let seed=1;seed<=3000;seed++){const items=C.select('friends-badger',seed*7919+13),pics=items.flatMap(it=>it.question.choices.map(c=>Array.isArray(c)?'flower-'+c[0]:c));
   assert.equal(items.length,5);assert.equal(new Set(items.map(it=>it.id)).size,5);assert.equal(new Set(pics).size,pics.length,'seed '+seed);}
@@ -287,11 +287,14 @@ test('9.4.48: cleared retry rings in Zahlennachbarn reopen only its Aufgaben; ev
   assert.equal(C.acceptsRevision(game.id,null,release47.puzzles[game.id].revision),!(R30.puzzleChanged(game.id)||R31.puzzleChanged(game.id)),game.id);
   for(const it of R31.iterations(C,game.id)){const accepted=C.acceptsRevision(game.id,it.id,release47.iterations[it.id].revision);assert.equal(accepted,!(R30.changed(it.id)||R31.changed(it.id)),it.id);accepted?kept++:reopened++;}
  }
- assert.equal(kept,520);assert.equal(reopened,62); /* 10.2.17: the 30 Reh steps are back */
+ assert.equal(kept,473);assert.equal(reopened,109); /* 10.2.17: the 30 Reh steps are back */
 });
 
-test('version 14: every Aufgabe of plus and minus reopens for the pool of the Fisch, every other review of 13.1.1 stays',()=>{
+test('version 14: plus and minus reopen for the pool of the Fisch, the syllables for the drum; every other review of 13.1.1 stays',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit==='e579a214'||r.commit.startsWith('e579a214'));assert.ok(before,'the release before is recorded');let kept=0,reopened=0;
- for(const game of FK.friendsLibrary.catalogue())for(const it of C.iterations(game.id)){const old=before.iterations[it.id],stays=game.id!=='add';assert.ok(old,it.id);assert.equal(C.acceptsRevision(game.id,it.id,old.revision),stays,it.id);stays?kept++:reopened++;}
- assert.equal(reopened,252);assert.equal(kept,909);
+ for(const game of FK.friendsLibrary.catalogue())for(const it of C.iterations(game.id)){const old=before.iterations[it.id],stays=!['add','syllable'].includes(game.id);assert.ok(old,it.id);assert.equal(C.acceptsRevision(game.id,it.id,old.revision),stays,it.id);stays?kept++:reopened++;}
+ assert.equal(reopened,299);assert.equal(kept,862);
+ // The step of the drum alone: the pool, Waage and Walduhr share its page and keep the reviews of 13.1.2.
+ const pool=baselines.releases.find(r=>r.commit.startsWith('4fde58e1'));
+ for(const game of FK.friendsLibrary.catalogue())for(const it of C.iterations(game.id))assert.equal(C.acceptsRevision(game.id,it.id,pool.iterations[it.id].revision),game.id!=='syllable',it.id);
 });

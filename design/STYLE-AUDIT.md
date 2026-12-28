@@ -560,3 +560,7 @@ Andreas: "the background often looks shit because the forest is badly modelled f
 
 - Mengen addieren and Mengen abziehen became one Rätsel, Addieren und abziehen, played at the edge of the lake as the owner approved it on the page, for all 252 Aufgaben under their old IDs. All 252 were swum and measured: no trout touches another (41 minus Aufgaben did at first: the outermost trout of the ten swam over its neighbour), the fastest swims 2.6 m/s, the longest wait is 6.6 s. Whole rounds with taps at 1180 × 820, 844 × 390 and 390 × 720.
 - Repaired for all three forest Rätsel: the text for screen readers «0 von 5 Aufgaben geschafft» was drawn at the top right. Waage and Walduhr compared picture by picture with Entwicklung 13.1.1 at six moments each: apart from that text only the few milliseconds between two runs differ, so their reviews stay. Not checked: speed on the real iPad and iPhone, sound by ear.
+
+## Die Silbentrommel (28. Dezember 2026)
+
+*Wörter in Silben zerlegen* spielt im Wald bei der Birke der Blaumeise statt auf der gemalten Seite. Geprüft im Spiel bei 1180×820, 390×720 und 844×390: Wort, Häkchen, Trommel, Baumstamm, Schaukel und die fünf Baumscheiben sind überall ganz zu sehen, nichts verdeckt etwas anderes. Alle 47 Wörter einzeln auf der Schaukel angesehen: 41 Dinge aus Code, fünf Freunde (Igel, Eichhörnchen, Biber, Maus, Fisch; Biber, Maus, Fisch und Eichhörnchen etwas kleiner als sonst, damit sie neben die Blaumeise passen) und die Blaumeise selbst für «Vogel». Schrift, Karten und Farben wie bei Waage und Walduhr.

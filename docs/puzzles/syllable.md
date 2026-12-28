@@ -86,19 +86,14 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Hase",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Hase",
       "picture": "hare-sit",
       "parts": [
         "Ha",
         "se"
       ],
-      "answer": 2,
-      "choices": [
-        2,
-        3,
-        4
-      ]
+      "answer": 2
     }
   },
   {
@@ -106,19 +101,14 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Biber",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Biber",
       "picture": "beaver",
       "parts": [
         "Bi",
         "ber"
       ],
-      "answer": 2,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "answer": 2
     }
   },
   {
@@ -126,19 +116,14 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Igel",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Igel",
       "picture": "hedgehog",
       "parts": [
         "I",
         "gel"
       ],
-      "answer": 2,
-      "choices": [
-        2,
-        3,
-        4
-      ]
+      "answer": 2
     }
   },
   {
@@ -146,19 +131,14 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Feder",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Feder",
       "picture": "forest-feather",
       "parts": [
         "Fe",
         "der"
       ],
-      "answer": 2,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "answer": 2
     }
   },
   {
@@ -166,19 +146,14 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Rose",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Rose",
       "picture": "forest-rose",
       "parts": [
         "Ro",
         "se"
       ],
-      "answer": 2,
-      "choices": [
-        2,
-        3,
-        4
-      ]
+      "answer": 2
     }
   },
   {
@@ -186,19 +161,14 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lupe",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Lupe",
       "picture": "magnifier",
       "parts": [
         "Lu",
         "pe"
       ],
-      "answer": 2,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "answer": 2
     }
   },
   {
@@ -206,19 +176,14 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Blume",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Blume",
       "picture": "forest-flower",
       "parts": [
         "Blu",
         "me"
       ],
-      "answer": 2,
-      "choices": [
-        2,
-        3,
-        4
-      ]
+      "answer": 2
     }
   },
   {
@@ -226,19 +191,14 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Tanne",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Tanne",
       "picture": "forest-fir",
       "parts": [
         "Tan",
         "ne"
       ],
-      "answer": 2,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "answer": 2
     }
   },
   {
@@ -246,19 +206,14 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Apfel",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Apfel",
       "picture": "forest-apple",
       "parts": [
         "Ap",
         "fel"
       ],
-      "answer": 2,
-      "choices": [
-        2,
-        3,
-        4
-      ]
+      "answer": 2
     }
   },
   {
@@ -266,19 +221,14 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Raupe",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Raupe",
       "picture": "caterpillar",
       "parts": [
         "Rau",
         "pe"
       ],
-      "answer": 2,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "answer": 2
     }
   },
   {
@@ -286,19 +236,14 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Beere",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Beere",
       "picture": "forest-berry",
       "parts": [
         "Bee",
         "re"
       ],
-      "answer": 2,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "answer": 2
     }
   },
   {
@@ -306,19 +251,14 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Biene",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Biene",
       "picture": "bee",
       "parts": [
         "Bie",
         "ne"
       ],
-      "answer": 2,
-      "choices": [
-        2,
-        3,
-        4
-      ]
+      "answer": 2
     }
   },
   {
@@ -326,18 +266,13 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Maus",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Maus",
       "picture": "mouse-sit",
       "parts": [
         "Maus"
       ],
-      "answer": 1,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "answer": 1
     }
   },
   {
@@ -345,18 +280,13 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Baum",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Baum",
       "picture": "tree",
       "parts": [
         "Baum"
       ],
-      "answer": 1,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "answer": 1
     }
   },
   {
@@ -364,18 +294,13 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Pilz",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Pilz",
       "picture": "forest-mushroom",
       "parts": [
         "Pilz"
       ],
-      "answer": 1,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "answer": 1
     }
   },
   {
@@ -383,18 +308,13 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Nuss",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Nuss",
       "picture": "walnut",
       "parts": [
         "Nuss"
       ],
-      "answer": 1,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "answer": 1
     }
   },
   {
@@ -402,18 +322,13 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Fisch",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Fisch",
       "picture": "fish-swim",
       "parts": [
         "Fisch"
       ],
-      "answer": 1,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "answer": 1
     }
   },
   {
@@ -421,18 +336,13 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Nest",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Nest",
       "picture": "nest",
       "parts": [
         "Nest"
       ],
-      "answer": 1,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "answer": 1
     }
   },
   {
@@ -440,18 +350,13 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Blatt",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Blatt",
       "picture": "forest-leaf",
       "parts": [
         "Blatt"
       ],
-      "answer": 1,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "answer": 1
     }
   },
   {
@@ -459,19 +364,14 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Sonne",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Sonne",
       "picture": "sun",
       "parts": [
         "Son",
         "ne"
       ],
-      "answer": 2,
-      "choices": [
-        2,
-        3,
-        4
-      ]
+      "answer": 2
     }
   },
   {
@@ -479,7 +379,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Schmetterling",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Schmetterling",
       "picture": "butterfly",
       "parts": [
@@ -487,12 +387,7 @@ These definitions are the same finite data used by the game and review previews.
         "ter",
         "ling"
       ],
-      "answer": 3,
-      "choices": [
-        2,
-        3,
-        4
-      ]
+      "answer": 3
     }
   },
   {
@@ -500,7 +395,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Ameise",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Ameise",
       "picture": "ant",
       "parts": [
@@ -508,12 +403,7 @@ These definitions are the same finite data used by the game and review previews.
         "mei",
         "se"
       ],
-      "answer": 3,
-      "choices": [
-        3,
-        4,
-        5
-      ]
+      "answer": 3
     }
   },
   {
@@ -521,7 +411,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Banane",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Banane",
       "picture": "banana",
       "parts": [
@@ -529,12 +419,7 @@ These definitions are the same finite data used by the game and review previews.
         "na",
         "ne"
       ],
-      "answer": 3,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "answer": 3
     }
   },
   {
@@ -542,7 +427,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Tomate",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Tomate",
       "picture": "tomato",
       "parts": [
@@ -550,12 +435,7 @@ These definitions are the same finite data used by the game and review previews.
         "ma",
         "te"
       ],
-      "answer": 3,
-      "choices": [
-        2,
-        3,
-        4
-      ]
+      "answer": 3
     }
   },
   {
@@ -563,7 +443,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Kamera",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Kamera",
       "picture": "camera",
       "parts": [
@@ -571,12 +451,7 @@ These definitions are the same finite data used by the game and review previews.
         "me",
         "ra"
       ],
-      "answer": 3,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "answer": 3
     }
   },
   {
@@ -584,19 +459,14 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Nadel",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Nadel",
       "picture": "needle",
       "parts": [
         "Na",
         "del"
       ],
-      "answer": 2,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "answer": 2
     }
   },
   {
@@ -604,19 +474,14 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Gabel",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Gabel",
       "picture": "fork",
       "parts": [
         "Ga",
         "bel"
       ],
-      "answer": 2,
-      "choices": [
-        2,
-        3,
-        4
-      ]
+      "answer": 2
     }
   },
   {
@@ -624,19 +489,14 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Glocke",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Glocke",
       "picture": "bell",
       "parts": [
         "Glo",
         "cke"
       ],
-      "answer": 2,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "answer": 2
     }
   },
   {
@@ -644,7 +504,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Karotte",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Karotte",
       "picture": "carrot",
       "parts": [
@@ -652,12 +512,7 @@ These definitions are the same finite data used by the game and review previews.
         "rot",
         "te"
       ],
-      "answer": 3,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "answer": 3
     }
   },
   {
@@ -665,19 +520,14 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Wolke",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Wolke",
       "picture": "cloud",
       "parts": [
         "Wol",
         "ke"
       ],
-      "answer": 2,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "answer": 2
     }
   },
   {
@@ -685,19 +535,14 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Schaufel",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Schaufel",
       "picture": "spade",
       "parts": [
         "Schau",
         "fel"
       ],
-      "answer": 2,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "answer": 2
     }
   },
   {
@@ -705,19 +550,14 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Kuchen",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Kuchen",
       "picture": "cake",
       "parts": [
         "Ku",
         "chen"
       ],
-      "answer": 2,
-      "choices": [
-        2,
-        3,
-        4
-      ]
+      "answer": 2
     }
   },
   {
@@ -725,19 +565,14 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Regen",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Regen",
       "picture": "rain",
       "parts": [
         "Re",
         "gen"
       ],
-      "answer": 2,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "answer": 2
     }
   },
   {
@@ -745,19 +580,14 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Vogel",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Vogel",
       "picture": "bird-sit",
       "parts": [
         "Vo",
         "gel"
       ],
-      "answer": 2,
-      "choices": [
-        2,
-        3,
-        4
-      ]
+      "answer": 2
     }
   },
   {
@@ -765,19 +595,14 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Schnecke",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Schnecke",
       "picture": "snail",
       "parts": [
         "Schne",
         "cke"
       ],
-      "answer": 2,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "answer": 2
     }
   },
   {
@@ -785,7 +610,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Schokolade",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Schokolade",
       "picture": "chocolate",
       "parts": [
@@ -794,12 +619,7 @@ These definitions are the same finite data used by the game and review previews.
         "la",
         "de"
       ],
-      "answer": 4,
-      "choices": [
-        3,
-        4,
-        5
-      ]
+      "answer": 4
     }
   },
   {
@@ -807,7 +627,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lokomotive",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Lokomotive",
       "picture": "steam-train",
       "parts": [
@@ -817,12 +637,7 @@ These definitions are the same finite data used by the game and review previews.
         "ti",
         "ve"
       ],
-      "answer": 5,
-      "choices": [
-        3,
-        4,
-        5
-      ]
+      "answer": 5
     }
   },
   {
@@ -830,7 +645,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Wassermelone",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Wassermelone",
       "picture": "watermelon",
       "parts": [
@@ -840,12 +655,7 @@ These definitions are the same finite data used by the game and review previews.
         "lo",
         "ne"
       ],
-      "answer": 5,
-      "choices": [
-        3,
-        4,
-        5
-      ]
+      "answer": 5
     }
   },
   {
@@ -853,7 +663,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Feuerwehrauto",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Feuerwehrauto",
       "picture": "fire-engine",
       "parts": [
@@ -863,12 +673,7 @@ These definitions are the same finite data used by the game and review previews.
         "au",
         "to"
       ],
-      "answer": 5,
-      "choices": [
-        3,
-        4,
-        5
-      ]
+      "answer": 5
     }
   },
   {
@@ -876,7 +681,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Sonnenblume",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Sonnenblume",
       "picture": "sunflower",
       "parts": [
@@ -885,12 +690,7 @@ These definitions are the same finite data used by the game and review previews.
         "blu",
         "me"
       ],
-      "answer": 4,
-      "choices": [
-        3,
-        4,
-        5
-      ]
+      "answer": 4
     }
   },
   {
@@ -898,7 +698,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Marienkäfer",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Marienkäfer",
       "picture": "ladybird",
       "parts": [
@@ -908,12 +708,7 @@ These definitions are the same finite data used by the game and review previews.
         "kä",
         "fer"
       ],
-      "answer": 5,
-      "choices": [
-        3,
-        4,
-        5
-      ]
+      "answer": 5
     }
   },
   {
@@ -921,7 +716,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Eichhörnchen",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Eichhörnchen",
       "picture": "squirrel-sit",
       "parts": [
@@ -929,12 +724,7 @@ These definitions are the same finite data used by the game and review previews.
         "hörn",
         "chen"
       ],
-      "answer": 3,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "answer": 3
     }
   },
   {
@@ -942,7 +732,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Murmeltier",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Murmeltier",
       "picture": "alpine-marmot",
       "parts": [
@@ -950,12 +740,7 @@ These definitions are the same finite data used by the game and review previews.
         "mel",
         "tier"
       ],
-      "answer": 3,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "answer": 3
     }
   },
   {
@@ -963,7 +748,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Schildkröte",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Schildkröte",
       "picture": "tortoise",
       "parts": [
@@ -971,12 +756,7 @@ These definitions are the same finite data used by the game and review previews.
         "krö",
         "te"
       ],
-      "answer": 3,
-      "choices": [
-        2,
-        3,
-        4
-      ]
+      "answer": 3
     }
   },
   {
@@ -984,7 +764,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Erdbeere",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Erdbeere",
       "picture": "strawberry",
       "parts": [
@@ -992,12 +772,7 @@ These definitions are the same finite data used by the game and review previews.
         "bee",
         "re"
       ],
-      "answer": 3,
-      "choices": [
-        1,
-        2,
-        3
-      ]
+      "answer": 3
     }
   },
   {
@@ -1005,7 +780,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Regenbogen",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Regenbogen",
       "picture": "rainbow-arch",
       "parts": [
@@ -1014,12 +789,7 @@ These definitions are the same finite data used by the game and review previews.
         "bo",
         "gen"
       ],
-      "answer": 4,
-      "choices": [
-        2,
-        3,
-        4
-      ]
+      "answer": 4
     }
   },
   {
@@ -1027,7 +797,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Gänseblümchen",
     "question": {
       "kind": "syllable",
-      "prompt": "Wie viele Silben hat das Wort?",
+      "prompt": "Sprich das Wort und trommle seine Silben.",
       "word": "Gänseblümchen",
       "picture": "daisy",
       "parts": [
@@ -1036,12 +806,7 @@ These definitions are the same finite data used by the game and review previews.
         "blüm",
         "chen"
       ],
-      "answer": 4,
-      "choices": [
-        3,
-        4,
-        5
-      ]
+      "answer": 4
     }
   }
 ]

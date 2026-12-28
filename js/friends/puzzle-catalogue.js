@@ -218,7 +218,7 @@
     ['Son-nen-blu-me','sunflower'],['Ma-ri-en-kä-fer','ladybird'],['Eich-hörn-chen','squirrel-sit'],['Mur-mel-tier','alpine-marmot'],['Schild-krö-te','tortoise'],['Erd-bee-re','strawberry'],['Re-gen-bo-gen','rainbow-arch'],['Gän-se-blüm-chen','daisy']]);
   syllableWords.forEach(([w,picture],i)=>{
     const word=w.replaceAll('-',''),parts=w.split('-');
-    add('syllable','word-'+i,word,{kind:'syllable',prompt:'Wie viele Silben hat das Wort?',word,picture,parts,answer:parts.length,choices:[0,1,2].map(i=>Math.max(1,Math.min(3,parts.length-1))+i)});
+    add('syllable','word-'+i,word,{kind:'syllable',prompt:'Sprich das Wort und trommle seine Silben.',word,picture,parts,answer:parts.length});
   });
   // Every eligible vowel position is a different spelling task. Distractors share the answer's case, so a capital never gives it away.
   // The wrong vowels rotate, so no vowel is offered only when it is the answer (23 Nov review).
@@ -336,8 +336,7 @@
   // Across every pool the answer stands left, in the middle and right about equally often; its position never gives it away.
   const spread=key=>{let a=2166136261;for(let i=0;i<key.length;i++)a=Math.imul(a^key.charCodeAt(i),16777619);return a>>>0;};
   // Each Aufgabe's slot depends only on its own stable ID and a fixed per-pool salt, so adding or editing another Aufgabe never moves it
-  // (and never reopens its review). The salts were chosen once so that every pool spreads its answers evenly (syllable words with one
-  // or five syllables can only stand left or right).
+  // (and never reopens its review). The salts were chosen once so that every pool spreads its answers evenly.
   // Waage: the left side is given, on the right one card is missing. Both sides are the same calculation, so the scale stands level.
   const scales=[
     // [left, right]: what is missing, up to 10 and up to 20, then a sum on both sides. Plain sums belong to the fish (owner, 28 Dec 2026).
@@ -360,9 +359,9 @@
     [490,'Um 10 nach 8 läutet die Glocke.'],[595,'Um 5 vor 10 packt der Fuchs den Rucksack.'],[860,'Um 20 nach 2 kommt der Bus.'],[950,'Um 10 vor 4 findet die Maus einen Apfel.'],[1060,'Um 20 vor 6 am Abend kommt der Dachs aus dem Bau.']
   ];
   times.forEach(([answer,text,start],i)=>add('clock','time-'+answer,text,{kind:'clock',prompt:'Stelle die Uhr.',text,answer,start:start??Math.floor(answer/30)*30-[60,90,120][i%3]}));
-  const slotSalts={count:'39:',add:'24:',subtract:'949:',rocket:'39:',syllable:'2207:','neighbours-both':'25:','neighbours-left':'13:','neighbours-hundred-both':'10:','neighbours-hundred-left':'47:'};
+  const slotSalts={count:'39:',add:'24:',subtract:'949:',rocket:'39:','neighbours-both':'25:','neighbours-left':'13:','neighbours-hundred-both':'10:','neighbours-hundred-left':'47:'};
   function balanceSlots(pool,items,slots,apply){for(const it of items){const allowed=slots(it);apply(it,allowed[spread(slotSalts[pool]+it.id)%allowed.length]);}}
-  const numberWindows={count:[0,20],add:[0,20],subtract:[0,10],rocket:[0,10],syllable:[1,5]};
+  const numberWindows={count:[0,20],add:[0,20],subtract:[0,10],rocket:[0,10]};
   // Subtraction from more than 10 fish (21 Dec 2026) may show cards up to 20; the window of every older Aufgabe stays as it was.
   const windowMax=(id,max,q)=>id==='subtract'&&q.a>10?20:max;
   for(const [id,[min,max]]of Object.entries(numberWindows))balanceSlots(id,pools[id],it=>[0,1,2].filter(slot=>it.question.answer-slot>=min&&it.question.answer-slot+2<=windowMax(id,max,it.question)),(it,slot)=>{const start=it.question.answer-slot;it.question.choices=[start,start+1,start+2];});

@@ -5,7 +5,7 @@ Seit 9.4.43 sind die sechs Lese-Rätsel (Kurze Sätze, Lebensräume, Tiermerkmal
 | Freund | Rätsel | Thematischer Bezug |
 | --- | --- | --- |
 | Eichhörnchen | [Gegenstände merken](puzzles/treasure.md), [Verstecke wiederfinden](puzzles/hide.md) | Sich gesammelte Waldschätze und versteckte Eicheln merken |
-| Blaumeise | [Reime erkennen](puzzles/friends-bird.md), [Wörter in Silben zerlegen](puzzles/syllable.md) | Gesang, Sprachklang und Rhythmus |
+| Blaumeise | [Reime erkennen](puzzles/friends-bird.md), [Wörter in Silben zerlegen](puzzles/syllable.md) | Gesang, Sprachklang und Rhythmus; im Wald selbst die Silben eines Wortes trommeln, das die Blaumeise auf ihrer Schaukel bringt (Version 14) |
 | Waldkauz | [Silben zu Wörtern verbinden](puzzles/read-puzzle.md), [Rechnungen ausgleichen](puzzles/balance.md), [Uhrzeiten einstellen](puzzles/clock.md) | Wörter aus Silben zusammensetzen; im Wald selbst die fehlende Zahl auf eine Waage legen und die Zeiger der Walduhr stellen (Version 14) |
 | Biber | [Reihen ergänzen](puzzles/friends-beaver.md), [Muster spiegeln](puzzles/mirror.md) | Reihen aus Waldgegenständen ergänzen und Formen beim Bauen vergleichen |
 | Maus | [Einen Vokal ergänzen](puzzles/vowels.md) | Genau auf Buchstaben achten |

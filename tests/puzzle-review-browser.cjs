@@ -13,7 +13,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
  // The full world, invitations and child-save isolation are covered by letter-sessions-browser.cjs.
  await context.route('**/js/friends/game.js',r=>r.fulfill({contentType:'application/javascript',body:'// Isolated adult puzzle review.'}));
  await page.goto(base+'/?screen=puzzle-review&software=1');await page.waitForFunction(()=>!!window.FK?.puzzleReview&&!!document.querySelector('.gate-task'));await page.evaluate(()=>{FK.settings.set('sound',false);});
- // Waage and Walduhr are played in the 3D forest, which is not built here: tests/boards-browser.cjs.
+ // The Rätsel in the 3D forest, which is not built here: tests/boards-browser.cjs, tests/drum-browser.cjs.
  const entries=(await page.evaluate(()=>FK.friendsLibrary.catalogue())).filter(g=>g.screen!=='board');
  // The gallery itself is now behind the adult gate; child access is covered by letter-sessions-browser.cjs.
  await passGate(page);
@@ -71,7 +71,6 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
   }
   if(q.kind==='picnic'){for(let i=0;i<q.friends;i++)for(let n=(q.plates?.[i]||0);n<(q.goal?.[i]??q.each);n++)await activate(page.locator('.puzzle-picnic-friend').nth(i));await activate(active().getByRole('button',{name:'Prüfen',exact:true}));}
   else if(q.kind==='double'){while(await page.locator('.puzzle-partner:not(.filled)').count())await activate(page.locator('.puzzle-partner:not(.filled)').first());await answer(q.answer);}
-  else if(q.kind==='syllable')await answer(q.answer);
   // 10.2.2 hands-on Rätsel: plan, uncover, place, build.
   else if(q.kind==='hide'){await activate(active().getByRole('button',{name:'Ich habe sie mir gemerkt',exact:true}));for(const i of q.acorns)await activate(active().getByRole('button',{name:'Versteck '+(i+1)+' aufdecken',exact:true}));}
   else if(q.kind==='bridge'){
@@ -95,7 +94,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
   await verifyCompletion(inspected);
  };
 
- await page.locator('.screen:not([hidden]) .btn-back').click();await page.locator('[data-puzzle="add"]').click();
+ await page.locator('.screen:not([hidden]) .btn-back').click();await page.locator('[data-puzzle="rocket"]').click();
  assert.equal(await page.getByRole('button',{name:"Rätsel freigeben",exact:true}).count(),0);
  await page.screenshot({path:shots+'/puzzle-overview-tablet.png'});
  await page.getByRole('button',{name:/^Offene Aufgaben prüfen/}).click();
@@ -140,7 +139,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
    }),false,it.id+' success has no check mark');checked++;
   }console.log('PASS every iteration:',g.id,pool.length);
  }
- if(!process.env.FARBTUPF_GAMES)assert.equal(checked,1100);assert.deepEqual(await snapshot(),before,'review leaves child saves unchanged');
+ if(!process.env.FARBTUPF_GAMES)assert.equal(checked,801);assert.deepEqual(await snapshot(),before,'review leaves child saves unchanged');
  // All puzzle types accept real taps, including SVG/image descendants and redrawing controls.
  for(const width of [1080,390]){
   await page.setViewportSize({width,height:width===390?844:810});nativeInput=width===390?'mouse':true;
@@ -175,20 +174,20 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
  await page.evaluate(()=>{window.reviewWrite=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k===FK.puzzleReview.key)throw Error('quota');return reviewWrite.call(this,k,v);};});
  await answer(addPool.find(i=>i.id===reopen).question.answer);await page.getByRole('dialog',{name:'Prüfung nicht gespeichert',exact:true}).waitFor();assert.equal(await page.evaluate(id=>FK.puzzleReview.status('rocket',id).status,reopen),'improve');await page.evaluate(()=>Storage.prototype.setItem=reviewWrite);await page.getByRole('button',{name:'Erneut versuchen',exact:true}).click();await active().locator('.puzzle-completion').waitFor({state:'visible'});await page.waitForFunction(()=>FK.current()==='puzzle-review');
  await page.evaluate(()=>FK.reviewRepository.refresh());assert.equal(await page.evaluate(()=>FK.puzzleReview.ready('rocket')),true);
- // Syllables uses the same open-item queue beyond five, including rejection and its next pass.
- const childBeforeSyllables=await snapshot();nativeInput=false;
- const syllables=await page.evaluate(()=>{
-  const pool=FK.puzzleCatalogue.iterations('syllable');
-  for(const it of pool)if(FK.puzzleReview.status('syllable',it.id).status!=='approved'){FK.puzzleReview.seen('syllable',it.id);FK.puzzleReview.decide('syllable',it.id,'approved');}
-  const open=pool.slice(0,7);for(const it of open)FK.puzzleReview.decide('syllable',it.id,'pending');FK.puzzleReview.decide('syllable',null,'pending');FK.puzzleReview.start('syllable');return open;
+ // Vowels uses the same open-item queue beyond five, including rejection and its next pass.
+ const childBeforeVowels=await snapshot();nativeInput=false;
+ const vowels=await page.evaluate(()=>{
+  const pool=FK.puzzleCatalogue.iterations('vowels');
+  for(const it of pool)if(FK.puzzleReview.status('vowels',it.id).status!=='approved'){FK.puzzleReview.seen('vowels',it.id);FK.puzzleReview.decide('vowels',it.id,'approved');}
+  const open=pool.slice(0,7);for(const it of open)FK.puzzleReview.decide('vowels',it.id,'pending');FK.puzzleReview.decide('vowels',null,'pending');FK.puzzleReview.start('vowels');return open;
  });
- for(let n=0;n<syllables.length;n++){
+ for(let n=0;n<vowels.length;n++){
   assert.equal(await active().locator('.puzzle-round').textContent(),await reviewCounter());const id=await currentId();
-  if(n===2){await reject('Silben prüfen');assert.equal(await page.evaluate(id=>FK.puzzleReview.status('syllable',id).status,id),'improve');}
-  else {await solve(syllables[n].question);if(n<syllables.length-1)await page.waitForFunction(id=>document.querySelector('.screen:not([hidden])').dataset.reviewIteration!==id,id);}
+  if(n===2){await reject('Vokale prüfen');assert.equal(await page.evaluate(id=>FK.puzzleReview.status('vowels',id).status,id),'improve');}
+  else {await solve(vowels[n].question);if(n<vowels.length-1)await page.waitForFunction(id=>document.querySelector('.screen:not([hidden])').dataset.reviewIteration!==id,id);}
  }
- await active().locator('.puzzle-completion').waitFor();await page.waitForFunction(()=>FK.current()==='puzzle-review');assert.equal(await page.evaluate(()=>FK.puzzleReview.status('syllable').status),'pending');
- await page.evaluate(()=>FK.puzzleReview.start('syllable'));assert.equal(await active().locator('.puzzle-round').textContent(),await reviewCounter());await solve(syllables[2].question);await active().locator('.puzzle-completion').waitFor();await page.waitForFunction(()=>FK.current()==='puzzle-review');assert.equal(await page.evaluate(()=>FK.puzzleReview.status('syllable').status),'approved');assert.deepEqual(await snapshot(),childBeforeSyllables,'syllables review leaves child saves unchanged');
+ await active().locator('.puzzle-completion').waitFor();await page.waitForFunction(()=>FK.current()==='puzzle-review');assert.equal(await page.evaluate(()=>FK.puzzleReview.status('vowels').status),'pending');
+ await page.evaluate(()=>FK.puzzleReview.start('vowels'));assert.equal(await active().locator('.puzzle-round').textContent(),await reviewCounter());await solve(vowels[2].question);await active().locator('.puzzle-completion').waitFor();await page.waitForFunction(()=>FK.current()==='puzzle-review');assert.equal(await page.evaluate(()=>FK.puzzleReview.status('vowels').status),'approved');assert.deepEqual(await snapshot(),childBeforeVowels,'vowels review leaves child saves unchanged');
  // Flagging survives refresh and offline use; a fresh review resumes only unconfirmed items.
  await page.evaluate(id=>FK.puzzleReview.decide('rocket',id,'improve','Check image'),reopen);await page.reload();await page.waitForFunction(()=>!!window.FK?.puzzleReview);assert.equal(await page.evaluate(()=>FK.puzzleReview.ready('rocket')),false);
  await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.FK?.puzzleReview);assert.equal(await page.evaluate(id=>FK.puzzleReview.status('rocket',id).status,reopen),'improve');assert.equal(await page.evaluate(()=>window.reviewSpeechRequests?.length||0),0);
