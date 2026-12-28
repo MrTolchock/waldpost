@@ -18,7 +18,7 @@ try{
  await page.screenshot({path:out+'/letter-tablet.png'});
  await page.evaluate(()=>FK.puzzleReview.open());await passGate(page);await page.waitForFunction(()=>FK.current()==='puzzle-review');
  await page.evaluate(()=>document.fonts.ready);
- const games=await page.evaluate(()=>FK.friendsLibrary.catalogue()),report=[];
+ const games=await page.evaluate(()=>FK.friendsLibrary.catalogue().filter(g=>g.screen!=='board')),report=[];
  // Layout-only fixture: render the same exact task as child play, without a real invitation or editorial release.
  // Access gates and confirmed GitHub release are exercised by the journey/storage suites.
  await page.evaluate(()=>{FK.friendsLibrary.canPlay=()=>true;FK.puzzleReview.ready=()=>true;});

@@ -72,7 +72,7 @@ First estimates (all current content lies in 1.1–1.4):
 | Muster spiegeln | 1.2–1.3 | three / four–five leaves |
 | Schritte im Raum planen | 1.2–1.4 | plan up to 5 / 6–7 / 8+ steps or fetch an acorn first (plan-then-Los!, Entwicklung 10.2.2) |
 | Zahlen zerlegen (Brücke bauen) | 1.2–1.4 | two logs, gap to 10 / gap 11–15 / three logs (new, 10.2.2) |
-| Rechnungen ausgleichen (Waage) | 1.2–2.1 | plus to 10 (1.2), what is missing to 10 and to 20 without crossing ten (1.3), crossing ten or two cards on one side and one on the other to 10 (1.4), the same to 20 (2.1) (new, version 14) |
+| Rechnungen ausgleichen (Waage) | 1.3–2.1 | a missing number to 10, or to 20 without crossing ten (1.3) / crossing ten, or a sum on both sides to 10 (1.4) / a sum on both sides to 20 (2.1); plain sums belong to the fish (new, version 14) |
 | Uhrzeiten einstellen (Walduhr) | 1.2–2.3 | full hours / half hours / quarter hours / to five minutes (1.2 / 1.4 / 2.1 / 2.3) (new, version 14) |
 | Silben zu Wörtern verbinden | 1.2–1.3 | two / three syllables |
 | Einen Vokal ergänzen | 1.2–1.4 | up to 4 / 5–6 / more letters |

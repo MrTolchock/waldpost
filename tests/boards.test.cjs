@@ -2,13 +2,13 @@
 const test=require('node:test'),assert=require('node:assert/strict'),{setup}=require('../tools/puzzle-catalogue.cjs');
 const {FK}=setup(),C=FK.puzzleCatalogue,sum=a=>a.reduce((x,y)=>x+y,0),questions=id=>C.iterations(id).map(it=>it.question);
 test('Waage: exactly one card makes both sides equally heavy',()=>{
- const slots=[0,0,0];assert.equal(questions('balance').length,36);
+ const slots=[0,0,0];assert.equal(questions('balance').length,28);
  for(const q of questions('balance')){
   const right=q.choices.filter(v=>sum(q.right)+v===sum(q.left));assert.deepEqual([...right],[q.answer]);
-  assert.ok(sum(q.left)<=20&&q.left.length+q.right.length<=3&&q.left.length<=2&&q.right.length<=1);
+  assert.ok(sum(q.left)<=20&&q.left.length+q.right.length<=3&&q.left.length<=2&&q.right.length===1,'no plain sums');
   assert.deepEqual([...q.choices],[0,1,2].map(i=>q.choices[0]+i));assert.ok(q.choices[0]>=1);slots[q.choices.indexOf(q.answer)]++;
  }
- assert.ok(Math.max(...slots)<=16,'the place of the right card gives nothing away: '+slots);
+ assert.ok(Math.max(...slots)<=12,'the place of the right card gives nothing away: '+slots);
 });
 test('Walduhr: every sentence names the time of its Aufgabe, in steps the hands can reach',()=>{
  const named=t=>{ // the time as the sentence says it, in minutes on a dial of twelve hours

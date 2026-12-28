@@ -102,7 +102,7 @@
       case 'hide':return q.acorns.length+' Verstecke merken';
       case 'mirror':return q.left.length+' Blätter spiegeln';
       case 'robot':return q.collect!==undefined?'Weg mit Eichel planen':q.plan?'Weg planen':'Weg Schritt für Schritt';
-      case 'balance':return q.left.join(' + ')+' = '+(q.right.length?q.right.join(' + ')+' + ':'')+'?';
+      case 'balance':return q.left.join(' + ')+' = '+q.right.join(' + ')+' + ?';
       case 'clock':return '«'+q.text+'»';
       case 'bridge':return 'Lücke '+q.gap+' mit '+q.count+' Stämmen füllen';
       default:return q?.prompt||'';

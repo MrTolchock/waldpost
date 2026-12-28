@@ -1124,25 +1124,12 @@ window.FK.puzzleIterationImplementations = {
   "bridge/luecke-29": "ef1adec6ffd24813aad12b9528c8454dd8e2ace50e44d2d6b3382d15a5967d4a",
   "bridge/luecke-30": "ef1adec6ffd24813aad12b9528c8454dd8e2ace50e44d2d6b3382d15a5967d4a",
   "bridge/luecke-31": "ef1adec6ffd24813aad12b9528c8454dd8e2ace50e44d2d6b3382d15a5967d4a",
-  "balance/3+4": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
-  "balance/2+3": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
-  "balance/4+5": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
-  "balance/6+3": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
-  "balance/2+8": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
-  "balance/5+3": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
   "balance/8=5": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
   "balance/9=6": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
   "balance/7=3": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
   "balance/10=6": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
   "balance/6=2": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
   "balance/10=3": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
-  "balance/12+3": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
-  "balance/11+6": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
-  "balance/14+4": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
-  "balance/6+5": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
-  "balance/8+4": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
-  "balance/7+6": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
-  "balance/9+5": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
   "balance/12=8": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
   "balance/15=9": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
   "balance/13=10": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
@@ -1150,16 +1137,21 @@ window.FK.puzzleIterationImplementations = {
   "balance/18=15": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
   "balance/14=6": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
   "balance/16=9": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/13=9": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/11=7": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
   "balance/3+4=5": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
   "balance/6+2=4": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
   "balance/5+5=3": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
   "balance/1+6=4": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
   "balance/4+5=7": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/2+7=6": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
   "balance/8+4=6": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
   "balance/7+7=10": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
   "balance/9+6=8": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
   "balance/12+3=9": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
   "balance/6+5=9": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/9+4=7": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
+  "balance/8+8=9": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
   "clock/time-540": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
   "clock/time-480": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
   "clock/time-720": "1568a4cd12e6f72d4ebf3c5fdb63c0a7197339e9cf3b18066e0584de2dcb6c29",
@@ -1447,7 +1439,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "balance": {
-      "current": "1b33901606547498",
+      "current": "ae7245c3efccb845",
       "former": []
     },
     "clock": {
@@ -16934,80 +16926,28 @@ window.FK.puzzleReviewCompatibility = {
         "04b5fe94de38a1ec"
       ]
     },
-    "balance/3+4": {
-      "current": "f8dec1b921e7f283",
-      "former": []
-    },
-    "balance/2+3": {
-      "current": "0d38879f3e1f9e45",
-      "former": []
-    },
-    "balance/4+5": {
-      "current": "86b882df939d009b",
-      "former": []
-    },
-    "balance/6+3": {
-      "current": "08d4969b8cddcb1b",
-      "former": []
-    },
-    "balance/2+8": {
-      "current": "cf4518a1100a10a1",
-      "former": []
-    },
-    "balance/5+3": {
-      "current": "622199912b452dc3",
-      "former": []
-    },
     "balance/8=5": {
-      "current": "d1e72cafdfef875b",
+      "current": "fbb0b51d6a944019",
       "former": []
     },
     "balance/9=6": {
-      "current": "a5137c46c8916e3e",
+      "current": "a95a0ee35a008f5b",
       "former": []
     },
     "balance/7=3": {
-      "current": "1218c54f893ea45b",
+      "current": "044fd3328ded183e",
       "former": []
     },
     "balance/10=6": {
-      "current": "274c2c2d2c3cc5bb",
+      "current": "eb05a846d9b3977e",
       "former": []
     },
     "balance/6=2": {
-      "current": "d366765d014eb2d9",
+      "current": "b54c18afa6d7971b",
       "former": []
     },
     "balance/10=3": {
-      "current": "606a7fd481ceafd6",
-      "former": []
-    },
-    "balance/12+3": {
-      "current": "3ed5f3fea803b560",
-      "former": []
-    },
-    "balance/11+6": {
-      "current": "084b9b7b03e8b563",
-      "former": []
-    },
-    "balance/14+4": {
-      "current": "7039debd961d1dc3",
-      "former": []
-    },
-    "balance/6+5": {
-      "current": "875142fa082b9d3a",
-      "former": []
-    },
-    "balance/8+4": {
-      "current": "d73dbde4bc81b600",
-      "former": []
-    },
-    "balance/7+6": {
-      "current": "865e9acbf482a123",
-      "former": []
-    },
-    "balance/9+5": {
-      "current": "2a38d6a924e75621",
+      "current": "6ee18a3f5952bfdb",
       "former": []
     },
     "balance/12=8": {
@@ -17019,7 +16959,7 @@ window.FK.puzzleReviewCompatibility = {
       "former": []
     },
     "balance/13=10": {
-      "current": "106a10a0f8fb5bde",
+      "current": "2453dd0bd6f1e739",
       "former": []
     },
     "balance/17=12": {
@@ -17031,39 +16971,51 @@ window.FK.puzzleReviewCompatibility = {
       "former": []
     },
     "balance/14=6": {
-      "current": "a2b3a7efcf90ccb9",
+      "current": "6cfefcee8daeacf6",
       "former": []
     },
     "balance/16=9": {
       "current": "06592ab4807e4956",
       "former": []
     },
+    "balance/13=9": {
+      "current": "6ce72e953343da7b",
+      "former": []
+    },
+    "balance/11=7": {
+      "current": "1f8f522fa813b979",
+      "former": []
+    },
     "balance/3+4=5": {
-      "current": "89d9a38ca3bdcc78",
+      "current": "0324539989e3cf9d",
       "former": []
     },
     "balance/6+2=4": {
-      "current": "f5deb84c9e3adcfc",
+      "current": "66288ea113071b19",
       "former": []
     },
     "balance/5+5=3": {
-      "current": "1a3519e490c8933c",
+      "current": "e4604ce66d71e8fe",
       "former": []
     },
     "balance/1+6=4": {
-      "current": "990460015c2b5999",
+      "current": "8732bf4e0321db3e",
       "former": []
     },
     "balance/4+5=7": {
       "current": "96ab9985bbe4655d",
       "former": []
     },
+    "balance/2+7=6": {
+      "current": "289f3bb5f36b8bd9",
+      "former": []
+    },
     "balance/8+4=6": {
-      "current": "00dcfee09636b2f0",
+      "current": "8a6245edf8b78c1d",
       "former": []
     },
     "balance/7+7=10": {
-      "current": "22549a125ec6ec7e",
+      "current": "f474ae8406f7bdfc",
       "former": []
     },
     "balance/9+6=8": {
@@ -17071,11 +17023,19 @@ window.FK.puzzleReviewCompatibility = {
       "former": []
     },
     "balance/12+3=9": {
-      "current": "964a2cf7eead817d",
+      "current": "e5af93bef1f617be",
       "former": []
     },
     "balance/6+5=9": {
-      "current": "4f13d2b4b13da2b8",
+      "current": "466aa46906f06add",
+      "former": []
+    },
+    "balance/9+4=7": {
+      "current": "9095c0987e3a71f0",
+      "former": []
+    },
+    "balance/8+8=9": {
+      "current": "748f296e0918b27e",
       "former": []
     },
     "clock/time-540": {

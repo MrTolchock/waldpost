@@ -14,7 +14,7 @@ const {installRemote}=require('./review-repository-support.cjs');
   await page.setViewportSize({width,height});
   const result=await page.evaluate(()=>{
    let count=0;const failures=[],distorted=[];
-   for(const g of FK.friendsLibrary.catalogue())for(const it of FK.puzzleCatalogue.iterations(g.id)){
+   for(const g of FK.friendsLibrary.catalogue().filter(g=>g.screen!=='board'))for(const it of FK.puzzleCatalogue.iterations(g.id)){
     const states=it.question.kind==='treasure'?[{}, {hidden:true}]:it.question.kind==='picnic'?[{}, {plates:Array(it.question.friends).fill(it.question.each)}]:it.question.kind==='order'?[{}, {order:[0,null,1]}, {order:[0,1,2]}]:it.question.kind==='mirror'?[{}, {mirror:it.question.answer}]:it.question.kind==='robot'?[{}, {plan:Array(10).fill('r')}]:it.question.kind==='hide'?[{}, {covered:true}, {covered:true,found:it.question.acorns.slice(0,-1),opened:Array.from({length:it.question.holes},(_,i)=>i).filter(i=>!it.question.acorns.includes(i))}]:it.question.kind==='act'?[{}, {placed:Object.fromEntries(it.question.containers.map((c,k)=>[c,k?[]:Object.entries(it.question.supply).flatMap(([item,n])=>Array(n).fill(item))]))}]:it.question.kind==='bridge'?[{}, {placed:it.question.logs.map((_,i)=>i).slice(0,it.question.count)}]:it.question.kind==='dam'?[{}, {built:it.question.answer}]:[{}];
     for(const work of states){
      FK.puzzleRounds.start=()=>({id:g.id,seed:1,round:0,solved:false,work,questions:Array(5).fill(it.question),iterationIds:Array(5).fill(it.id),gallery:true});FK.go('puzzle',{game:g.id});
@@ -51,7 +51,7 @@ const {installRemote}=require('./review-repository-support.cjs');
      count++;
     }
    }
-   const g=FK.friendsLibrary.catalogue()[0];
+   const g=FK.friendsLibrary.catalogue().filter(g=>g.screen!=='board')[0];
    FK.puzzleRounds.start=()=>({id:g.id,round:5,questions:Array(5),gallery:true});FK.go('puzzle',{game:g.id});
    const paper=document.querySelector('.screen-puzzle .puzzle-paper');
    if(innerWidth>600&&paper.scrollHeight>paper.clientHeight+1)failures.push({id:'celebration',over:paper.scrollHeight-paper.clientHeight});

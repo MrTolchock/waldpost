@@ -25,7 +25,7 @@
     hide:['Optionale Gedächtnisübung','Verstecke wiederfinden','Drei bis fünf Eicheln in 9 oder 12 Löchern; das Kind deckt sie selbst zu; kein Zeitlimit'],
     bridge:['MA.1.A.3.a; MA.1.A.4.a','Zahlen zerlegen','Lücke 6–15 Felder; zwei oder drei Stämme von 1 bis 9 Feldern; oft mehrere richtige Lösungen'],
     // Version 14 (owner, 28 Dec 2026): played in the forest itself (js/screens/board.js).
-    balance:['MA.1.A.3 (Übung)','Plus-Aufgaben ausgleichen','Zahlen bis 20 auf zwei Seiten einer Waage; eine Zahl fehlt; höchstens zwei Karten je Seite'],
+    balance:['MA.1.A.3 (Übung)','Fehlende Zahlen finden, bis beide Seiten gleich viel sind','Zahlen bis 20 auf zwei Seiten einer Waage; eine Zahl fehlt; höchstens zwei Karten je Seite'],
     clock:['MA.3.A.2 (Unterstützung)','Uhrzeiten einstellen','Zeigeruhr; volle, halbe und Viertelstunden, einzelne auf fünf Minuten genau'],
   };
   const pools={},clone=v=>JSON.parse(JSON.stringify(v));
@@ -341,17 +341,15 @@
   // or five syllables can only stand left or right).
   // Waage: the left side is given, on the right one card is missing. Both sides are the same calculation, so the scale stands level.
   const scales=[
-    // [left, right] up to 10, then up to 20: plus, what is missing, one card on each side already there
-    [[3,4],[]],[[2,3],[]],[[4,5],[]],[[6,3],[]],[[2,8],[]],[[5,3],[]],
+    // [left, right]: what is missing, up to 10 and up to 20, then a sum on both sides. Plain sums belong to the fish (owner, 28 Dec 2026).
     [[8],[5]],[[9],[6]],[[7],[3]],[[10],[6]],[[6],[2]],[[10],[3]],
-    [[12,3],[]],[[11,6],[]],[[14,4],[]],[[6,5],[]],[[8,4],[]],[[7,6],[]],[[9,5],[]],
-    [[12],[8]],[[15],[9]],[[13],[10]],[[17],[12]],[[18],[15]],[[14],[6]],[[16],[9]],
-    [[3,4],[5]],[[6,2],[4]],[[5,5],[3]],[[1,6],[4]],[[4,5],[7]],
-    [[8,4],[6]],[[7,7],[10]],[[9,6],[8]],[[12,3],[9]],[[6,5],[9]]
+    [[12],[8]],[[15],[9]],[[13],[10]],[[17],[12]],[[18],[15]],[[14],[6]],[[16],[9]],[[13],[9]],[[11],[7]],
+    [[3,4],[5]],[[6,2],[4]],[[5,5],[3]],[[1,6],[4]],[[4,5],[7]],[[2,7],[6]],
+    [[8,4],[6]],[[7,7],[10]],[[9,6],[8]],[[12,3],[9]],[[6,5],[9]],[[9,4],[7]],[[8,8],[9]]
   ];
   // Three following numbers; the right one stands left, in the middle and right equally often.
   scales.forEach(([left,right],i)=>{const sum=a=>a.reduce((x,y)=>x+y,0),answer=sum(left)-sum(right),start=answer-Math.min(answer-1,(i*2+Math.floor(i/3))%3);
-    add('balance',left.join('+')+(right.length?'='+right[0]:''),left.join(' + ')+' = '+(right.length?right[0]+' + ':'')+'?',{kind:'balance',prompt:'Mach beide Seiten gleich schwer.',left,right,answer,choices:[start,start+1,start+2]});});
+    add('balance',left.join('+')+'='+right[0],left.join(' + ')+' = '+right[0]+' + ?',{kind:'balance',prompt:'Mach beide Seiten gleich schwer.',left,right,answer,choices:[start,start+1,start+2]});});
   // Walduhr: [minutes of the day, sentence, minutes at which the hands stand first]. The light in the forest follows the hands.
   const times=[
     [540,'Um 9 Uhr gibt es Znüni.',420],[480,'Um 8 Uhr beginnt die Schule.'],[720,'Um 12 Uhr gibt es Zmittag.'],[420,'Um 7 Uhr steht der Fuchs auf.'],[600,'Um 10 Uhr sucht das Eichhörnchen Nüsse.'],

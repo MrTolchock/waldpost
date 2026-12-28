@@ -1,6 +1,6 @@
 # Rätselkatalog und Kompetenzübersicht
 
-Die aktive Sammlung enthält **21 Rätsel und 1169 einzeln prüfbare Aufgaben**. Each play is five randomly selected, distinct iterations. Children start puzzles only at the friend on their current letter; the full gallery is in adult Settings. [Parent letter limits](LETTER-SESSIONS.md) end the journey at the den after sleeping.
+Die aktive Sammlung enthält **21 Rätsel und 1161 einzeln prüfbare Aufgaben**. Each play is five randomly selected, distinct iterations. Children start puzzles only at the friend on their current letter; the full gallery is in adult Settings. [Parent letter limits](LETTER-SESSIONS.md) end the journey at the den after sleeping.
 
 Generated from the runtime catalogue with `node tools/puzzle-catalogue.cjs`. Every linked puzzle page lists all iteration IDs, content and expected solutions. No generated item is automatically approved.
 
@@ -31,7 +31,7 @@ Each Aufgabe also has a **Waldpost-Stufe** from 1.1 (1st grade, August–October
 | [Silben zu Wörtern verbinden](puzzles/read-puzzle.md) | Waldkauz | D.2.A.1.b — Silben zu Wörtern verbinden | 28 Bildwörter; zwei bis drei Silben; ein Ablenker | Stufe 1.2–1.3 | 28 |
 | [Verstecke wiederfinden](puzzles/hide.md) | Eichhörnchen | Optionale Gedächtnisübung — Verstecke wiederfinden | Drei bis fünf Eicheln in 9 oder 12 Löchern; das Kind deckt sie selbst zu; kein Zeitlimit | Merkstufe 1–3 | 30 |
 | [Zahlen zerlegen](puzzles/bridge.md) | Steinbock | MA.1.A.3.a; MA.1.A.4.a — Zahlen zerlegen | Lücke 6–15 Felder; zwei oder drei Stämme von 1 bis 9 Feldern; oft mehrere richtige Lösungen | Stufe 1.2–1.4 | 32 |
-| [Rechnungen ausgleichen](puzzles/balance.md) | Waldkauz | MA.1.A.3 (Übung) — Plus-Aufgaben ausgleichen | Zahlen bis 20 auf zwei Seiten einer Waage; eine Zahl fehlt; höchstens zwei Karten je Seite | Stufe 1.2–2.1 | 36 |
+| [Rechnungen ausgleichen](puzzles/balance.md) | Waldkauz | MA.1.A.3 (Übung) — Fehlende Zahlen finden, bis beide Seiten gleich viel sind | Zahlen bis 20 auf zwei Seiten einer Waage; eine Zahl fehlt; höchstens zwei Karten je Seite | Stufe 1.3–2.1 | 28 |
 | [Uhrzeiten einstellen](puzzles/clock.md) | Waldkauz | MA.3.A.2 (Unterstützung) — Uhrzeiten einstellen | Zeigeruhr; volle, halbe und Viertelstunden, einzelne auf fünf Minuten genau | Stufe 1.2–2.3 | 33 |
 
 Existing historical Heart Tree activities remain archived/compatible and are not additional active Waldpost puzzles. Original FriendsState task snapshots remain untouched; newly started active puzzles use the shared finite catalogue. Older seeded sessions are retained in the puzzle save’s `legacy` field when the new catalogue starts a fresh round.

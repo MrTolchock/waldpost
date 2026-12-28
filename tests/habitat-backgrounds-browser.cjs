@@ -17,7 +17,7 @@ const out=process.env.FARBTUPF_SHOTS||'/tmp/waldpost-habitat-backgrounds';
   await page.goto((process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000')+'/?screen=puzzle-review');
   await passGate(page);
   await page.waitForFunction(()=>FK.current()==='puzzle-review');await page.evaluate(()=>document.fonts.ready);
-  const games=await page.evaluate(()=>FK.friendsLibrary.catalogue());
+  const games=await page.evaluate(()=>FK.friendsLibrary.catalogue().filter(g=>g.screen!=='board'));
   await seedFromPage(page,remote,games.map(g=>g.id));
   const inspect=async(game,mode)=>{
    const state=await page.evaluate(async()=>{
