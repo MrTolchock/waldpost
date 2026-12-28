@@ -629,6 +629,18 @@ body .screen-puzzle .puzzle-dam .puzzle-pattern-cell.built{min-width:0 !importan
  body .screen-puzzle .puzzle-scene:has(>.is-rows)>.puzzle-read-text{font-size:19px !important}
  body .screen-puzzle .puzzle-scene:has(>.is-rows) .puzzle-picnic-berry{min-width:0;min-height:0}
 }
+/* A taken berry leaves its place empty, so the friends never move under the finger (12.4 review). An upright phone has no
+   room for that: there the supply lies below the friends and gets smaller without moving them. */
+body .screen-puzzle .puzzle-picnic-berry.is-taken{display:block;visibility:hidden}
+@media(max-width:600px) and (orientation:portrait){
+ body .screen-puzzle .puzzle-scene:has(>.is-rows)>:is(.puzzle-picnic-friends,.puzzle-group-result){order:1}
+ body .screen-puzzle .puzzle-scene:has(>.is-rows)>.puzzle-picnic-bank{order:2;margin:8px 0 0 !important}
+ body .screen-puzzle .puzzle-picnic-berry.is-taken{display:none}
+ /* The paper starts at the top: a centred paper would slide down as the supply gets smaller. */
+ body .screen-puzzle[data-game=picnic] .puzzle-paper{margin-top:0 !important}
+}
+/* Side by side, each friend's card has room for a row of berries from the start, so the first berry moves nothing. */
+@media(min-width:601px){body .screen-puzzle .puzzle-picnic-berries{min-height:var(--pv-pic) !important}}
 /* Four friends: five berries fit beside each friend in one row. */
 @media(max-width:600px){
  body .screen-puzzle .puzzle-paper:has(.is-rows>:nth-child(4)){--pv-pic:40px}
