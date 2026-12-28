@@ -19,6 +19,12 @@ function wings() {
   const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4; return map;
 }
 
+/** Builds peacock butterflies: every call one more, {o: the butterfly, w: its right and its left wing}. */
+export function peacock() {
+  const stuff = Object.assign(reach(new THREE.MeshLambertMaterial({map: wings(), side: THREE.DoubleSide, alphaTest: .4})), {name: 'peacock wings'}), wing = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2).translate(.5, 0, 0).scale(.105, 1, .13), nrm = wing.attributes.normal; for (let i = 0; i < nrm.count; i++) nrm.setXYZ(i, 0, 1, 0); const other = wing.clone().scale(-1, 1, 1);
+  return () => { const o = new THREE.Group(), w = [new THREE.Mesh(wing, stuff), new THREE.Mesh(other, stuff)]; w.forEach(q => { q.name = 'peacock wing'; o.add(q); }); o.add(mesh([[new THREE.SphereGeometry(1, 8, 6).scale(.0068, .0068, .02), '#2c1d18'], [new THREE.SphereGeometry(1, 8, 6).scale(.005, .005, .026).translate(0, -.002, .036), '#3a261d'], [new THREE.SphereGeometry(.0062, 8, 6).translate(0, .001, -.024), '#241814'], ...[-1, 1].map(s => [twig([[s * .002, .003, -.028], [s * .014, .016, -.05], [s * .021, .022, -.068]], .0011, .0016, 3), '#1c1411'])], 'peacock body')); return {o, w}; };
+}
+
 export function peacocks(c, AT = [-24, 4]) {
   const g = c.groundY, y0 = g(...AT), stand = {x: AT[0] - 1.0, z: AT[1] - .1}, place = {x: AT[0], z: AT[1], up: .7, stand, touch: [[AT[0], y0 + .75, AT[1], .7]]}, R = rng(31), seats = [], list = [], v = new THREE.Vector3(), nose = new THREE.Vector3(); let run = null;
   const seat = b => { const free = seats.filter(s => !list.some(o => o !== b && o.seat === s)); return free[Math.floor(R() * free.length)]; };
@@ -35,8 +41,8 @@ export function peacocks(c, AT = [-24, 4]) {
         seats.push({x: AT[0] + top[0] + .02, y: y0 + top[1] + .092, z: AT[1] + top[2] + .02, yaw: R() * 2 - 1, i}); if (i < 3) seats.push({x: AT[0] + top[0] - .1, y: y0 + top[1] + .06, z: AT[1] + top[2] + .06, yaw: R() * 3, i});
       }
       const plant = mesh(pieces, 'hemp agrimony', true); plant.position.set(AT[0], y0, AT[1]); group.add(plant);
-      const stuff = Object.assign(reach(new THREE.MeshLambertMaterial({map: wings(), side: THREE.DoubleSide, alphaTest: .4})), {name: 'peacock wings'}), wing = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2).translate(.5, 0, 0).scale(.105, 1, .13), nrm = wing.attributes.normal; for (let i = 0; i < nrm.count; i++) nrm.setXYZ(i, 0, 1, 0); const other = wing.clone().scale(-1, 1, 1);
-      for (let k = 0; k < MANY; k++) { const o = new THREE.Group(), w = [new THREE.Mesh(wing, stuff), new THREE.Mesh(other, stuff)]; w.forEach(q => { q.name = 'peacock wing'; o.add(q); }); o.add(mesh([[new THREE.SphereGeometry(1, 8, 6).scale(.0068, .0068, .02), '#2c1d18'], [new THREE.SphereGeometry(1, 8, 6).scale(.005, .005, .026).translate(0, -.002, .036), '#3a261d'], [new THREE.SphereGeometry(.0062, 8, 6).translate(0, .001, -.024), '#241814'], ...[-1, 1].map(s => [twig([[s * .002, .003, -.028], [s * .014, .016, -.05], [s * .021, .022, -.068]], .0011, .0016, 3), '#1c1411'])], 'peacock body')); o.scale.setScalar(1.75 + R() * .25); group.add(o); const b = {o, w, k, p: new THREE.Vector3(), from: new THREE.Vector3(), to: null, t: 0, dur: 1, seed: R() * 9, wait: 2 + R() * 7, yaw: 0, seat: null}; list.push(b); b.seat = seats[[0, 3, 5, 6, 2][k]] || seat(b); b.p.set(b.seat.x, b.seat.y, b.seat.z); b.yaw = b.seat.yaw; }
+      const make = peacock();
+      for (let k = 0; k < MANY; k++) { const {o, w} = make(); o.scale.setScalar(1.75 + R() * .25); group.add(o); const b = {o, w, k, p: new THREE.Vector3(), from: new THREE.Vector3(), to: null, t: 0, dur: 1, seed: R() * 9, wait: 2 + R() * 7, yaw: 0, seat: null}; list.push(b); b.seat = seats[[0, 3, 5, 6, 2][k]] || seat(b); b.p.set(b.seat.x, b.seat.y, b.seat.z); b.yaw = b.seat.yaw; }
     },
     start() { run = {step: 0}; for (const b of list) b.wait = 12; },
     update(t, dt, reduced) {

@@ -62,6 +62,8 @@ export function reach(material) {
 export const foxView = {value: new THREE.Vector3(0, 0, -16)};
 /** Trees nearer to the camera than this (m) begin to dissolve. Smaller while Fuchs looks at something on a trunk from close by (stag-beetle.js). */
 export const CLOSE = 6.5, closeBy = {value: CLOSE};
+/** Grass and flowers nearer to the camera than this (m) dissolve; only while a scene leads the camera low along the ground (0: none do). */
+export const lensAt = {value: 0};
 /** Where grass and flowers bend aside: eight [x, z, radius, strength]: Fuchs and the friends nearest him (0–3), and the
     last places Fuchs walked through (4–7), where the grass is still getting up again. A strength of 1.7:
     they lie flat under what lies there (world/secrets). A strength of 2: no plants at all there (in the cave behind the waterfall, which stands in the slope). */
@@ -92,9 +94,13 @@ const BEND = `#include <begin_vertex>
   float ffPh = ffWind.x * 1.6 + ffW.x * .32 + ffW.z * .24, ffAmp = ffWind.y * (.05 + .04 * sin(ffWind.x * .37 + ffW.x * .06 + ffW.z * .05));
   transformed.x += (sin(ffPh) * .8 + sin(ffPh * 2.7 + ffW.z) * .2) * ffAmp * ffK; transformed.z += cos(ffPh * .8 + ffW.x * .5) * ffAmp * .45 * ffK;
   if (distance(ffW.xz, ffBend[0].xy) < ffBendReach) for (int i = 0; i < 8; i++) { vec4 b = ffBend[i]; vec2 d = ffW.xz - b.xy; float l = length(d), p = b.w * (1. - smoothstep(b.z * .3, b.z, l)) * ffK;
-    if (b.w > 1.9) { if (l < b.z) transformed.y -= 900.; } else if (b.w > 1.5) transformed.y -= 1.2 * sqrt(ffK) * (1. - smoothstep(b.z * .7, b.z * 1.1, l)); else if (l > .001) { transformed.xz += d / l * p * .32; transformed.y -= p * .16; } } }
+    if (b.w > 1.9) { if (l < b.z) transformed.y -= 900.; } else if (b.w > 1.5) transformed.y -= (.3 + 1.2 * sqrt(ffK)) * (1. - smoothstep(b.z * .7, b.z * 1.1, l)); else if (l > .001) { transformed.xz += d / l * p * .32; transformed.y -= p * .16; } } }
 #endif`;
-const NEAR_COMMON = '#include <common>\nuniform vec3 ffFox;\nuniform float ffClose;\nfloat ffNoise(vec2 p){return fract(52.9829189*fract(dot(floor(p),vec2(.06711056,.00583715))));}';
+const NOISE = '\nfloat ffNoise(vec2 p){return fract(52.9829189*fract(dot(floor(p),vec2(.06711056,.00583715))));}';
+const NEAR_COMMON = '#include <common>\nuniform vec3 ffFox;\nuniform float ffClose;' + NOISE;
+const LENS_COMMON = '#include <common>\nuniform float ffLens;' + NOISE;
+const LENS_CLIP = `#include <clipping_planes_fragment>
+ if (ffLens > 0.) { float lensFade = (ffLens - vViewPosition.z) / (ffLens * .22); if (lensFade > 0. && ffNoise(gl_FragCoord.xy) < lensFade) discard; }`;
 const NEAR_CLIP = `#include <clipping_planes_fragment>
  vec3 ffP=-vViewPosition;vec2 ffD=ffP.xy*(ffFox.z/min(ffP.z,-.2))-ffFox.xy;ffD.y*=ffD.y>0.?.45:1.;
  float ffLine=(1.-smoothstep(.95,2.5,length(ffD)))*smoothstep(ffFox.z+.6,ffFox.z+2.4,ffP.z)*.92;
@@ -159,7 +165,8 @@ export function patch(material, {foliage = false, near = false, rock = null, dap
       else sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform sampler2D ffShade;\nuniform vec4 ffSun;\n' + DAPPLE); }
     if (near) { sh.uniforms.ffFox = foxView; sh.uniforms.ffClose = closeBy; sh.fragmentShader = sh.fragmentShader.replace('#include <common>', NEAR_COMMON).replace('#include <clipping_planes_fragment>', NEAR_CLIP); }
     if (foliage) { sh.fragmentShader = leafFragment(sh.fragmentShader).replace('#include <common>', '#include <common>\nvarying vec3 leafSun, leafSky;'); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 leafSun, leafSky;\n#include <lights_pars_begin>').replace('#include <fog_vertex>', LEAF_LIGHT.replace('FF_SHADE', dapple ? 'ffDapple(ffShade, ffSun, ffDw)' : 'vec3(1.)')); sh.uniforms.ffBend = bendAt; sh.uniforms.ffBendReach = bendReach; sh.uniforms.ffWind = windAt; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvec2 ffDw = vec2(0.);\nuniform vec4 ffBend[8];\nuniform float ffBendReach;\nuniform vec2 ffWind;').replace('#include <begin_vertex>', near ? BEND.replace('ffK *= ffK;', 'ffK = 0.;') : BEND);   // (the crowns' cards hang still)
-      if (near) sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', GONE); }
+      if (near) sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', GONE);
+      else { sh.uniforms.ffLens = lensAt; sh.fragmentShader = sh.fragmentShader.replace('#include <common>', LENS_COMMON).replace('#include <clipping_planes_fragment>', LENS_CLIP); } }
   };
   material.customProgramCacheKey = () => key;
   return material;

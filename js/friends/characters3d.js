@@ -358,7 +358,7 @@ const MANNERS={
 /* Little tricks a friend shows when Fuchs visits without a letter for them (forest3d.js `visit`), played over
    `u` = 0…1, and the pose that points the way (`point`: the friend's group is turned toward the place). */
 const ease=u=>u<=0?0:u>=1?1:u*u*(3-2*u),bell=(u,a=.12,b=.88)=>ease(u/a)*(1-ease((u-b)/(1-b)));
-const TRICKS={
+export const TRICKS={
   dig(p,u,t){const e=bell(u,.15,.75),up=ease((u-.75)/.2)*(1-ease((u-.95)/.05));if(p.body)p.body.rotation.x+=e*.85;if(p.head)p.head.rotation.x+=e*.35;
     p.arms.forEach((a,i)=>{a.rotation.x=-1.1*e+Math.sin(t*19+i*Math.PI)*.55*e+(-2.2*up);});if(p.tail)p.tail.rotation.x+=up*.4;},
   slap(p,u){const lift=ease(u/.45)*(1-ease((u-.5)/.06)),bang=u>.5?Math.exp(-(u-.5)*14):0;if(p.tail)p.tail.rotation.x+=-1.1*lift+.25*bang;if(p.body)p.body.rotation.x+=.18*lift-.06*bang;p.root.position.y=bang*.05;},
@@ -430,8 +430,8 @@ function plushModel(id,height){
   const animate=animator(parts),gestures=createGestures(parts,face,id),lively=createLiveliness(parts,id,gestures),manner=MANNERS[id]?.(parts),hold=nut?.held(parts);let clock=0;if(nut)parts.nut=nut.bone;
   /* One trick flows into the next, and into standing: where the pose would change from one picture to the next, what is
      left of the old one fades out within a quarter of a second. A paw that has hold of something (reachTo in secrets/tricks.js)
-     stays on it. `state.cut`: he is somewhere else now, nothing is left of the old pose. */
-  const FLOW=.24,flow=[parts.root,parts.body,parts.head,parts.tail,...parts.arms,...parts.legs,...parts.ears].filter(Boolean).map(o=>({o,p:o.position.clone(),q:o.quaternion.clone(),s:o.scale.clone(),dp:new THREE.Vector3(),dq:new THREE.Quaternion(),ds:new THREE.Vector3(),own:[new THREE.Vector3(),new THREE.Quaternion(),new THREE.Vector3()]})),part=new THREE.Quaternion();let trick=null,flowT=FLOW,mixed=false;
+     stays on it. `state.cut`: he is somewhere else now, nothing is left of the old pose. `state.part`: a new part of the same trick begins. */
+  const FLOW=.24,flow=[parts.root,parts.body,parts.head,parts.tail,...parts.arms,...parts.legs,...parts.ears,...(parts.wings||[])].filter(Boolean).map(o=>({o,p:o.position.clone(),q:o.quaternion.clone(),s:o.scale.clone(),dp:new THREE.Vector3(),dq:new THREE.Quaternion(),ds:new THREE.Vector3(),own:[new THREE.Vector3(),new THREE.Quaternion(),new THREE.Vector3()]})),part=new THREE.Quaternion();let trick=null,flowT=FLOW,mixed=false;
   /* Where he turns on the spot, his feet step round one after the other, a step for every half radian. */
   let faced=null,stepping=0,round=0;
   function steps(dt,moving){
@@ -450,7 +450,7 @@ function plushModel(id,height){
     if(mixed){mixed=false;for(const f of flow){f.o.position.copy(f.own[0]);f.o.quaternion.copy(f.own[1]);f.o.scale.copy(f.own[2]);}}
     lively.reset();gestures.reset();
     for(const [b,r]of rest){if(b===parts.body||b===parts.head||b===parts.tail||parts.arms.includes(b)||parts.legs.includes(b)){b.position.copy(r.p);}}
-    if(parts.body){parts.body.rotation.set(0,0,0);parts.body.scale.set(1,1,1);}parts.root.rotation.set(0,0,0);
+    if(parts.body){parts.body.rotation.set(0,0,0);parts.body.scale.set(1,1,1);}parts.root.rotation.set(0,0,0);parts.root.position.x=parts.root.position.z=0;
     if(parts.tail)parts.tail.rotation.setFromQuaternion(rest.get(parts.tail).q);
     const showing=state.action in LASTING&&!state.reduced||state.action==='trick'||state.action==='point'||state.action==='gesture',own=manner&&!state.reduced&&!showing,shared=(own&&(state.action==='greet'||state.action==='look'))||showing||state.action==='hello'?{...state,action:''}:state;
     animate(dt,shared);if(state.action==='sleep'&&id==='fox')plushSleep(parts);if(own)manner(dt,state);
@@ -458,7 +458,7 @@ function plushModel(id,height){
     if(!state.reduced){const lasting=LASTING[state.action];if(state.action==='gesture'||lasting){clock+=dt;gestures.play(lasting||state.gesture,state.u||0,clock);}}
     if(state.action==='point')pointPose(parts,state.reduced?1:Math.min(1,state.u??1));
     if(!state.reduced&&root.parent)lively.apply(dt,state,root.parent);
-    gestures.settle();if(!state.reduced&&parts.root.rotation.x<.3)steps(dt,state.moving);if(!state.reduced)flowing(dt,state.action==='trick'?state.trick:state.action||null,state.cut);hold?.(dt);face?.update(dt,gestures.face?{...state,...gestures.face}:state);
+    gestures.settle();if(!state.reduced&&parts.root.rotation.x<.3&&!(state.staged&&state.action==='trick'))steps(dt,state.moving);if(!state.reduced)flowing(dt,(state.action==='trick'?state.trick:state.action==='gesture'?state.gesture:state.action||'')+(state.part??'')+lively.now,state.cut);hold?.(dt);face?.update(dt,gestures.face?{...state,...gestures.face}:state);
   }
   return {root,parts,update,lod,meshes,face,hat:y=>coat?.hat(y),cloak:k=>coat?.cloak(k),paw:parts.arms[1]||parts.body};
 }

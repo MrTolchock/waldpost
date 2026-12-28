@@ -120,8 +120,8 @@ export function createLife({scene, canvasTex, groundY, walkable, terrain, random
       quad.forEach((q, i) => { v3.set(q[0] * f[2], q[1] * 22, 0).applyMatrix4(turn); beamPos.set([v3.x + f[0], v3.y + y, v3.z + f[1]], b * 18 + i * 3); }); }
     beams.geometry.attributes.position.needsUpdate = true; }
 
-  function update(dt, time, pos, {reduced = false, rain = 0, snow = 0, trees = 1, meadow = 0, height = 800, fov = 42} = {}) {
-    const gy = groundY(pos.x, pos.z);
+  function update(dt, time, pos, {reduced = false, rain = 0, snow = 0, trees = 1, meadow = 0, height = 800, fov = 42, clear = null, eye = null} = {}) {
+    const gy = groundY(pos.x, pos.z), room = (x, y, z) => eye ? THREE.MathUtils.clamp(Math.hypot(x - eye.x, y - eye.y, z - eye.z) - 2.2, 0, 1) : 1;   // none right before the camera of a scene
     if (last) { const dx = pos.x - last.x, dz = pos.z - last.z; if (dx * dx + dz * dz > 1e-5) heading = Math.atan2(dx, dz); } last = {x: pos.x, z: pos.z};
     // leaves
     const u = leaves.material.uniforms; if (!reduced) u.uTime.value = time; u.uCentre.value.set(pos.x, gy, pos.z); u.uSnow.value = snow > .5 ? 1 : 0; u.uAmount.value += (Math.min(1, Math.max(trees * 1.1, snow)) - u.uAmount.value) * Math.min(1, dt * .5);   // on the peak the leaves are snowflakes
@@ -133,7 +133,7 @@ export function createLife({scene, canvasTex, groundY, walkable, terrain, random
       const t = time * .55 + b.phase, d = Math.hypot(b.x - pos.x, b.z - pos.z); if (d < 2.2) b.flee = 1.2; b.flee = Math.max(0, b.flee - dt);
       if (!reduced) { const tx = b.hx + Math.sin(t) * 2.4 + (b.flee ? (b.x - pos.x) / (d || 1) * 3 : 0), tz = b.hz + Math.cos(t * 1.3) * 1.8 + (b.flee ? (b.z - pos.z) / (d || 1) * 3 : 0), k = Math.min(1, dt * (b.flee ? 2.5 : .8)); b.x += (tx - b.x) * k; b.z += (tz - b.z) * k; }
       b.y = groundY(b.x, b.z) + 1 + Math.sin(t * 2.3) * .35 + (b.flee ? .8 : 0) - meadow * .2;
-      b.s.visible = true; b.s.position.set(b.x, b.y, b.z); const flap = reduced ? 1 : .25 + Math.abs(Math.cos(time * 14 + b.phase)) * .75; b.s.scale.set(.4 * flap, .3, 1);
+      const k = room(b.x, b.y, b.z); b.s.visible = k > 0; b.s.position.set(b.x, b.y, b.z); const flap = reduced ? 1 : .25 + Math.abs(Math.cos(time * 14 + b.phase)) * .75; b.s.scale.set(.4 * flap * k, .3 * k, 1);
     }
     // dragonflies over the closest water: hover with a gentle drift, then glide along a soft curve to a new spot
     // (eased start and stop, no jumping back and forth); they turn round only before a glide, quickly but smoothly
@@ -149,8 +149,8 @@ export function createLife({scene, canvasTex, groundY, walkable, terrain, random
           d.x = d.fx + (d.tx - d.fx) * e + ox * side * .3; d.y = d.fy + (d.ty - d.fy) * e; d.z = d.fz + (d.tz - d.fz) * e + oz * side * .3; }
         d.flip += (d.face - d.flip) * Math.min(1, dt * 9); }
       const hover = reduced ? 0 : 1 - Math.sin(Math.min(1, d.t) * Math.PI);
-      d.s.visible = true; d.s.position.set(d.x + hover * Math.sin(time * 1.3 + d.wait * 9) * .05, d.y + hover * Math.sin(time * 2.1 + d.tx) * .04, d.z + hover * Math.cos(time * 1.1 + d.tz) * .04);
-      const h = d.s.userData.h, img = d.s.material.map.image; d.s.material.rotation = 0; d.s.scale.set(h * img.width / img.height * (Math.abs(d.flip) < .15 ? .15 * Math.sign(d.flip || 1) : d.flip), h, 1);
+      const k = room(d.x, d.y, d.z); d.s.visible = k > 0; d.s.position.set(d.x + hover * Math.sin(time * 1.3 + d.wait * 9) * .05, d.y + hover * Math.sin(time * 2.1 + d.tx) * .04, d.z + hover * Math.cos(time * 1.1 + d.tz) * .04);
+      const h = d.s.userData.h * k, img = d.s.material.map.image; d.s.material.rotation = 0; d.s.scale.set(h * img.width / img.height * (Math.abs(d.flip) < .15 ? .15 * Math.sign(d.flip || 1) : d.flip), h, 1);
     }
     if (flames) { flames.visible = Math.hypot(fires[0][0] - pos.x, fires[0][1] - pos.z) < 40; if (!reduced) flames.material.uniforms.uTime.value = time; flames.material.uniforms.uScale.value = height / (2 * Math.tan(THREE.MathUtils.degToRad(fov / 2))); }
     if (smoke) { smoke.visible = Math.hypot(fires[0][0] - pos.x, fires[0][1] - pos.z) < 40; if (!reduced) smoke.material.uniforms.uTime.value = time; smoke.material.uniforms.uScale.value = height / (2 * Math.tan(THREE.MathUtils.degToRad(fov / 2))); }
@@ -173,7 +173,8 @@ export function createLife({scene, canvasTex, groundY, walkable, terrain, random
     // small creatures: placed a few metres from Fuchs, moving in their own way; they hide in the rain and at dusk
     for (const c of critters) {
       if (shelter || reduced && !c.on) { c.s.visible = c.on = false; continue; }
-      if (!c.on || Math.hypot(c.x - pos.x, c.z - pos.z) > 16) { const p = spotNear(pos, (random() - .5) * 2.2, 2.5, 6.5, (x, z) => walkable(x, z) && !terrain.onCrossing(x, z) && (c.kind === 'frog' ? nearWet(x, z) : terrain.biome(x, z, bm).meadow < .8 && bm.snow < .1));
+      if (clear && c.on && Math.hypot(c.x - clear[0], c.z - clear[1]) < clear[2] + .4) { c.s.visible = c.on = false; continue; }   // somebody has set something up there
+      if (!c.on || Math.hypot(c.x - pos.x, c.z - pos.z) > 16) { const p = spotNear(pos, (random() - .5) * 2.2, 2.5, 6.5, (x, z) => walkable(x, z) && !terrain.onCrossing(x, z) && !(clear && Math.hypot(x - clear[0], z - clear[1]) < clear[2] + 1) && (c.kind === 'frog' ? nearWet(x, z) : terrain.biome(x, z, bm).meadow < .8 && bm.snow < .1));
         if (!p) { c.s.visible = c.on = false; continue; } c.x = p[0]; c.z = p[1]; c.on = true; c.t = r(.5, 3); c.hop = -1; fit(c.s); }
       const d = Math.hypot(c.x - pos.x, c.z - pos.z), away = Math.atan2(c.x - pos.x, c.z - pos.z), base = groundY(c.x, c.z);
       if (!reduced) { c.t -= dt;

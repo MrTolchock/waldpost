@@ -17,10 +17,11 @@ const STATIC=[['prompts','tools/illustrations/style.cjs','--check'],['map','tool
 const WRITTEN=['prompts','library','handoff','catalogue','versions'];   // just written by --regen: nothing left to compare
 const REGEN=['tools/illustrations/style.cjs','tools/illustrations/library.cjs','tools/illustrations/handoff.cjs','tools/puzzle-catalogue.cjs','tools/dev-version.cjs hashes'];
 // which suites look at which files; a file that fits no line belongs to every suite
-const FOREST=['forest-deeds','friend-faces','swamp-navigation','water','world-streaming','drawn-map','audio'];
+const FOREST=['forest-deeds','friend-faces','swamp-navigation','water','world-streaming','drawn-map','audio','thanks'];
 const AREAS=[
  [/^(docs|design|legacy|tools|tests|\.claude|\.github)\/|\.md$|^sw\.js$|^js\/core\/util\.js$|puzzle-implementation\.js$|\.gitignore$/,[]],
  [/^js\/friends\/(world\/|forest3d|characters3d|gestures|faces|fur|fox-gear|surround|weather|visits)|^js\/scene\/|^assets\/(characters|meadow|factory)\//,FOREST],
+ [/^js\/friends\/thanks\//,['thanks']],
  [/^js\/friends\/(audio|soundscape|recordings)|^js\/core\/sound|^assets\/audio\//,['audio','puzzle-sound','forest-deeds','friend-faces']],
  [/world-map/,['drawn-map','navigation']],
  [/^js\/friends\/(settings|child-stats|players)|^js\/ui\/parent-gate|^js\/core\/(adult|player)/,['parents','adult-menus','letter-sessions','kindergarten','release-channel']],

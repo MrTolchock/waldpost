@@ -60,7 +60,7 @@ const TRICK = {   // [until u, mood] …
 };
 export function moodOf(state = {}) {
   if (state.mood && MOODS[state.mood]) return state.mood;
-  if (state.action === 'trick') { const u = state.u || 0; return TRICK[state.trick]?.find(([to]) => u <= to)?.[1] || 'friendly'; }
+  if (state.action === 'trick') { const u = state.u || 0; return TRICK[state.trick]?.find(([to]) => u <= to)?.[1] || (typeof u === 'object' && MOODS[state.rest] ? state.rest : 'friendly'); }   // a pose that is told how far it is (u: {…}) comes with its own face
   return ACTION[state.action] || (state.rest && MOODS[state.rest] ? state.rest : 'calm');
 }
 
@@ -120,12 +120,12 @@ varying vec4 vFc;uniform vec4 fcLidL;uniform vec4 fcLidR;uniform vec4 fcLook;uni
 ${glsl}
 float fcGlow,fcLid,fcSoft;
 vec3 fcEyeball(vec2 uv){
- float s=vFc.x<0.?-1.:1.;vec4 L=s<0.?fcLidL:fcLidR;vec2 e=uv*2.-1.;float d=length(e),aa=fcSoft;
+ float s=vFc.x<0.?-1.:1.;vec4 L=s<0.?fcLidL:fcLidR;vec2 e=uv*2.-1.,lk=fcLook.xy-vec2(s*fcLook.w,0.);float d=length(e),aa=fcSoft;
  vec3 c=mix(fc_ball,fc_white,smoothstep(.47,.8,d));c=mix(c,fc_edge,smoothstep(.75,1.,d));
- vec2 i=e-vec2(0.,-.075)-fcLook.xy;float ir=length(i);
+ vec2 i=e-vec2(0.,-.075)-lk;float ir=length(i);
  vec3 iris=mix(fc_low,fc_iris,smoothstep(.05,.42,length(i+vec2(0.,.3))));iris=mix(iris,fc_rim,smoothstep(.5,.66,ir)*.85+smoothstep(-.2,.6,i.y)*.35);
  c=mix(c,iris,smoothstep(.66+aa,.66-aa,ir));c=mix(c,fc_pupil,smoothstep(aa*1.5,-aa*1.5,ir-.39*fcLook.z));
- vec2 h=e-vec2(.235,.19)-fcLook.xy*.25;float a=smoothstep(aa,-aa,length(h/vec2(1.,.88))-.15),b=smoothstep(aa,-aa,length(e-vec2(-.2,-.33)-fcLook.xy*.25)-.065)*.9;fcGlow=max(a,b);c=mix(c,vec3(1.),fcGlow);
+ vec2 h=e-vec2(.235,.19)-lk*.25;float a=smoothstep(aa,-aa,length(h/vec2(1.,.88))-.15),b=smoothstep(aa,-aa,length(e-vec2(-.2,-.33)-lk*.25)-.065)*.9;fcGlow=max(a,b);c=mix(c,vec3(1.),fcGlow);
  // lids: both close toward one curve, "^" for a happy eye, a soft bow for a sleeping one
  float x=e.x*s,up=clamp(L.x,0.,1.),lo=clamp(L.y,0.,1.),meet=-.1+L.w*(.3-.62*e.x*e.x)-.0*x;
  float restU=-.27+sqrt(max(0.,1.09-e.x*e.x)),restL=-sqrt(max(0.,.9-e.x*e.x));
@@ -174,8 +174,8 @@ export function createFace(id, {bones, meshes, eyes}) {
   /** The paw at the end of an arm, seen from its shoulder. */
   function paw(arm) { const f = local(arm), n = mesh.skeleton.bones.indexOf(arm), v = new THREE.Vector3(); let best = 0; const list = []; for (let i = 0; i < attr.position.count; i++) { if (attr.skinIndex.getX(i) !== n) continue; const x = attr.position.getX(i) * f.s + f.x, y = attr.position.getY(i) * f.s + f.y, z = attr.position.getZ(i) * f.s + f.z, d = Math.hypot(x, y, z); best = Math.max(best, d); list.push([x, y, z, d]); } const far = list.filter(q => q[3] > best * .82); for (const q of far) v.add(s1.set(q[0], q[1], q[2])); return far.length ? v.divideScalar(far.length) : null; }
 
-  const now = {...CALM}, gaze = {x: 0, y: 0, tx: 0, ty: 0, t: 1}, wink = [0, 0]; let clock = Math.random() * 9, noise = 0;
-  /** After every pose: `state.mood` or the action set the expression; `say` 0…1 = chattering, `chew`; `gaze` {x, y} −1…1 looks there. */
+  const now = {...CALM}, gaze = {x: 0, y: 0, tx: 0, ty: 0, t: 1, in: 0}, wink = [0, 0]; let clock = Math.random() * 9, noise = 0;
+  /** After every pose: `state.mood` or the action set the expression; `say` 0…1 = chattering, `chew`; `gaze` {x, y} −1…1 looks there, `cross` 0…1 at his own nose. */
   function update(dt, state = {}) {
     clock += dt; const to = MOODS[moodOf(state)], quick = 1 - Math.exp(-dt * (state.snap || 11)), reduced = state.reduced;
     for (const k in now) now[k] += (to[k] - now[k]) * quick;
@@ -188,7 +188,7 @@ export function createFace(id, {bones, meshes, eyes}) {
     gaze.t -= dt; const g = state.gaze, l = state.lookAt;
     if (reduced) { gaze.tx = gaze.ty = 0; } else if (g) { gaze.tx = g.x || 0; gaze.ty = g.y || 0; } else if (gaze.t < 0) { gaze.t = .5 + Math.random() * (l ? 2.6 : 1.9); const near = l ? .16 : .75; gaze.tx = (Math.random() - .5) * near * 2 * (Math.random() < .4 ? 0 : 1); gaze.ty = (Math.random() - .5) * near; }
     const lead = l && !g && !reduced ? clamp(l.yaw * .5, -.6, .6) : 0; const q = 1 - Math.exp(-dt * 26); gaze.x += (clamp(gaze.tx + lead, -1, 1) - gaze.x) * q; gaze.y += (gaze.ty - gaze.y) * q;
-    U.fcLook.value.set(gaze.x * .2, gaze.y * .16, now.pupil, 0);
+    gaze.in += ((reduced ? 0 : g?.cross || 0) - gaze.in) * Math.min(1, dt * 9); U.fcLook.value.set(gaze.x * .2, gaze.y * .16, now.pupil, gaze.in * .27);
     // mouth: chatter opens and shuts it unevenly, chewing goes round
     noise = talk ? Math.max(0, Math.sin(clock * 17) * .5 + Math.sin(clock * 27.3 + 1) * .5) * talk : 0; const munch = Math.sin(clock * 11);
     const open = Math.max(now.open * (1 - talk * .45), 0) + noise * .75 + chew * (.05 + .05 * munch);

@@ -23,6 +23,10 @@ const seated = (p, u, t, busy) => {
   p.eyes.forEach(e => { e.scale.y *= 1 - .35 * chin; }); if (p.tail) p.tail.rotation.y += Math.sin(t * 2.4) * .16 * (1 - look) + Math.sin(t * 6) * .36 * look;
 };
 
+const swings = new WeakMap();
+/** How far a swing has come whose speed changes. `sin(t * speed)` would jump with every change, because t is large. */
+export function swing(p, name, t, speed) { let all = swings.get(p); if (!all) swings.set(p, all = {}); const s = all[name] ||= {t, a: 0}; s.a += speed * Math.max(0, Math.min(.1, t - s.t)); s.t = t; return s.a; }
+
 export const FOX_TRICKS = {
   // out of the backpack: the hat goes on with both paws, then the mittens, then a little hop because it is warm
   dress(p, u) { const back = bell(u / .3, .5, .7), up = bell((u - .2) / .4, .3, .75), rub = bell((u - .62) / .34, .2, .8);
@@ -44,7 +48,7 @@ export const FOX_TRICKS = {
   // into the badger's hole on all fours
   crawl(p, u, t) { const k = ease(u * 4); bend(p, .95 * k); for (const i of [0, 1]) arm(p, i, -1.0 + Math.sin(t * 12 + i * Math.PI) * .5, .1, k); p.legs.forEach((l, i) => { l.rotation.x += Math.sin(t * 12 + i * Math.PI) * .4 * k; }); if (p.head) p.head.rotation.x -= .55 * k; },
   // swimming, like a dog: flat on the water with his nose up, all four paddling, the tail trailing behind; u: how flat he lies (treading water he stands in it)
-  swim(p, u, t) { const w = 5 + 4 * u; bend(p, .98 * u); for (const i of [0, 1]) arm(p, i, -1.25 + Math.sin(t * w + i * Math.PI) * (.3 + .4 * u), .5 - .35 * u, 1); p.legs.forEach((l, i) => { l.rotation.x += 1.5 * u + Math.sin(t * w + i * Math.PI + 1.6) * .5; }); if (p.body) p.body.rotation.z += Math.sin(t * w) * .06; if (p.head) { p.head.rotation.x -= .98 * u; p.head.rotation.z -= Math.sin(t * w) * .04; } if (p.tail) { p.tail.rotation.x -= .75 * u; p.tail.rotation.y += Math.sin(t * w * .5) * .4; } p.ears.forEach(e => { e.rotation.x -= .15 * u; }); },
+  swim(p, u, t) { const a = swing(p, 'swim', t, 5 + 4 * u); bend(p, .98 * u); for (const i of [0, 1]) arm(p, i, -1.25 + Math.sin(a + i * Math.PI) * (.3 + .4 * u), .5 - .35 * u, 1); p.legs.forEach((l, i) => { l.rotation.x += 1.5 * u + Math.sin(a + i * Math.PI + 1.6) * .5; }); if (p.body) p.body.rotation.z += Math.sin(a) * .06; if (p.head) { p.head.rotation.x -= .98 * u; p.head.rotation.z -= Math.sin(a) * .04; } if (p.tail) { p.tail.rotation.x -= .75 * u; p.tail.rotation.y += Math.sin(a * .5) * .4; } p.ears.forEach(e => { e.rotation.x -= .15 * u; }); },
   // through the hollow log: low on all fours; at the opening he looks out, ears up, and waves with one paw; outside he shakes the bark out of his fur
   logwalk(p, u, t) { bend(p, 1.05 * u); for (const i of [0, 1]) arm(p, i, -1.05 + Math.sin(t * 9 + i * Math.PI) * .5, .06, u); p.legs.forEach((l, i) => { l.rotation.x += Math.sin(t * 9 + i * Math.PI) * .38 * u; }); if (p.body) p.body.rotation.z += Math.sin(t * 9) * .05 * u; if (p.head) p.head.rotation.x -= .5 * u; p.ears.forEach((e, i) => { e.rotation.x -= .55 * u; e.rotation.z += (i ? -.2 : .2) * u; }); if (p.tail) p.tail.rotation.y += Math.sin(t * 9) * .25 * u; },
   logpeek(p, u, t) { const up = bell(u, .2, .84), wave = bell((u - .26) / .5, .2, .8), low = 1 - up; bend(p, .5 + .55 * low); arm(p, 0, -1.05, .06, 1); arm(p, 1, -1.05, .06, 1); arm(p, 1, -2.2, .35 + Math.sin(t * 14) * .3, wave); if (p.head) { p.head.rotation.x -= .5 + .05 * up; p.head.rotation.z += Math.sin(t * 3) * .1 * up; } p.ears.forEach((e, i) => { e.rotation.x -= .55 * low; e.rotation.z += (i ? -.2 : .2) * low; }); if (p.tail) p.tail.rotation.y += Math.sin(t * 13) * .3 * up; },
@@ -190,7 +194,7 @@ export function createFoxGear(rig) {
   rig.ready.then(attach);
   return {
     /** Hold something in the right paw (`left`: the other one); null lets go. */
-    hold(kind, left = false) { attach(); if (!on) return; held.clear(); held2.clear(); if (kind) (left ? held2 : held).add(thing(kind)); },
+    hold(kind, left = false) { attach(); if (!on) return; held.clear(); held2.clear(); if (kind) (left ? held2 : held).add(kind.isObject3D ? kind : thing(kind)); },
     /** Put a mushroom into the backpack: it looks out from under the flap. */
     store(kind) { attach(); store.push(kind); bounce = 0; if (!on || shown.length > 2) return; const n = shown.length, m = build(mushroomPieces(kind, .165), 'packed mushroom'); m.position.set([-.055, .058, .002][n], [.02, .015, .04][n], [-.012, -.02, .012][n]); m.rotation.set(-.3, n, [.32, -.34, .02][n]); contents.add(m); shown.push(m); },
     /** The mushroom he put in last comes out again (its kind), or null. */
@@ -198,7 +202,7 @@ export function createFoxGear(rig) {
     /** One mushroom by itself, the size of the one in his paw (the caller scales it like him and lets go of it). */
     piece(kind) { return kind.startsWith('apple') ? build(applePieces(+kind[5]), 'present') : kind === 'cup' ? build(cupPieces(), 'cup') : build(mushroomPieces(kind, .15), 'present'); },
     /** Where the thing in his right paw is, in the world. */
-    paw(out) { return on ? held.getWorldPosition(out) : null; },
+    paw(out, left = false) { return on ? (left ? held2 : held).getWorldPosition(out) : null; }, get pack() { return pack; },
     /** The top of his nose, in the world: a butterfly sits down there. */
     nose(out) { const h = rig.parts.head; if (!h) return null; h.updateWorldMatrix(true, false); return h.localToWorld(out.set(0, .205, .44)); },
     /** Holds the right paw out in front of him (0…1), as for the lantern in the cave. */

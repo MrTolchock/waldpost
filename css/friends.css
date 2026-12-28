@@ -36,6 +36,24 @@
 .ff-fps[data-level=bad]{background:#c22a1c;color:#fff}
 .ff-fps[hidden]{display:none}
 .ff-speed{position:absolute;inset:0;z-index:5;touch-action:none}
+/* A friend's thank-you (js/friends/thanks/stage.js) has the whole picture: only the round arrow that leaves it lies over it.
+   The light: a small warm glow on what she may touch; the ring: her touch has arrived. */
+.ff-thanking>:is(.ff-nav,.ff-hotspots,.ff-near,.ff-caption){visibility:hidden}
+.ff-thanks{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}.ff-thanks [hidden],.ff-thanks[hidden]{display:none}
+.ff-thanks-fade{position:absolute;inset:0;background:#eef2f3;opacity:0}
+.ff-thanks-dream{position:absolute;inset:0;width:100%;height:100%}
+.ff-thanks-haze{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse 72% 72% at 50% 50%,transparent 62%,rgba(236,241,253,.5) 88%,rgba(244,247,255,.85) 104%)}
+.ff-thanks-glow{position:absolute;left:0;top:0;width:0;height:0}
+.ff-thanks-glow b{position:absolute;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;background:radial-gradient(circle,rgba(255,253,240,1) 0 8%,rgba(255,222,120,.85) 18%,rgba(255,186,62,.46) 36%,rgba(255,170,50,.15) 56%,transparent 70%)}
+.ff-thanks-ring{position:absolute;left:0;top:0;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:2px solid #fff3cf;opacity:0}
+.friends-interface .ff-thanks .ff-thanks-leave{position:absolute;right:16px;top:max(14px,env(safe-area-inset-top));display:grid;place-items:center;width:62px;height:62px;min-width:62px;min-height:62px;padding:0;border-radius:50%;pointer-events:auto}
+.ff-thanks-leave svg{width:32px;height:32px}
+@media(max-width:600px){.friends-interface .ff-thanks .ff-thanks-leave{right:10px;width:54px;height:54px;min-width:54px;min-height:54px}}
+@media(prefers-reduced-motion:no-preference){.ff-thanks-glow{animation:ff-thanks-in .7s ease-out,ff-thanks-wait 1.6s 3.5s ease-in-out forwards}.ff-thanks-glow[data-kind=tap] b{animation:ff-thanks-breathe 2s ease-in-out infinite}.ff-thanks-glow[data-kind=drag] b{animation:ff-thanks-drag 2.6s ease-in-out infinite}}
+@keyframes ff-thanks-in{from{opacity:0}}
+@keyframes ff-thanks-wait{to{scale:1.3}}
+@keyframes ff-thanks-breathe{0%,100%{opacity:.5;scale:.72}50%{opacity:1;scale:1}}
+@keyframes ff-thanks-drag{0%{opacity:0;translate:0 0;scale:.7}20%{opacity:1;translate:0 0;scale:1}75%{opacity:.85;translate:var(--dx) var(--dy);scale:.8}100%{opacity:0;translate:var(--dx) var(--dy);scale:.6}}
 .ff-speed-on>.ff-nav,.ff-speed-on>.ff-caption{visibility:hidden}
 .ff-speed-bar,.ff-speed-result{background:#fff8e8f5;border:2px solid #e2c99a;border-radius:18px;color:var(--ink);font:400 16px/1.35 var(--type-body)}
 .ff-speed-bar{position:absolute;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:8px 8px 8px 16px;width:max-content;max-width:calc(100% - 24px)}

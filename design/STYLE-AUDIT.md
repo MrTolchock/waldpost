@@ -529,3 +529,10 @@ Poses of the plush friends flow into each other over .24 s, both paws hold the s
 - Upright phone: the supply lies below the friends and the paper starts at the top.
 - Side by side (wider screens): every card has room for one row of berries from the start.
 - Measured on all 55 Aufgaben: the first berry moves no friend.
+
+## 28 December 2026: the friends' thank-yous (version 13, development)
+
+- After the fifth Aufgabe eleven friends say thank you at their own place; the owner marked each of them good on the plan page (sixth and seventh draft). The Blaumeise follows when hers is approved.
+- Over the forest lie only a small warm light on what may be touched, a thin ring where the finger was, a pale fade between two places and a round paper button with the familiar arrow. No text, no hand, no counter.
+- Same cast, same forest; new are only small things and animals: skis, Marroni and fire, reed and Kaulquappen, Siebenschläfer, three kinds of small birds, a dream of flying. Filmed from beginning to end in the game on a phone, single moments at iPad size.
+- For the Eichhörnchen's scene the tall plants between camera and friends lie flat; on a phone they covered the lower third. The raspberry at the ant hill is no longer free: it is the Eisvogel's present. Dachs' bank has three ways in, all wide enough for Fuchs.

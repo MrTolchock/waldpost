@@ -1,8 +1,8 @@
 /* Dachs' sett (built with the `sett` site, in small steps). The bank of earth is part of the ground (`sett` in
    terrain.js), so moss, grass and flowers grow on it as everywhere in the wood, and its face and the ground in front of
    it are bare, dug earth. Here comes what makes it a home:
-   - two ways in, a wide one in the face and a smaller one at the side: each a short D-shaped tunnel that slopes down
-     into the dark, under a thick lip of dug earth. The tunnel is drawn before everything else and its mouth is then
+   - three ways in, one at the foot of its face and two higher up in the slope, all wide enough for Fuchs (`settHoles`):
+     each a short tunnel that slopes down into the dark, with a thick lip of dug earth. The tunnel is drawn before everything else and its mouth is then
      closed for the depth test only, so the ground of the bank does not cover it: one really looks into the hole;
    - a root of the old oak arching over the main way in, with fine rootlets hanging into it, and the oak's roots that
      climb out of the bank behind and grip it on both sides;
@@ -18,6 +18,19 @@ import {ATLAS} from './atlas.js';
 import {craft, craftPictures, lumpy, BARK, STICK, WOOD, EARTH, MOSS, HAY} from './craft.js';
 
 const SOIL = '#b98a5c', SOIL_DARK = '#55392a', STRAW = ['#e6cd94', '#d2b578', '#c3a56c', '#f0dcac'];
+
+/** The three ways in. `o`: the middle of the lower edge of the mouth, `n`: out of the earth, `r`: across, `u`: up along the mouth
+    (so the two in the slope look up as well as out); w, h: how wide and high the mouth is. */
+export function settHoles(T, L) {
+  const [cx, cz, yaw] = L.SETT, FX = Math.sin(yaw), FZ = Math.cos(yaw), X = (f, s) => cx + FX * f + FZ * s, Z = (f, s) => cz + FZ * f - FX * s, gy = (f, s) => T.ground(X(f, s), Z(f, s)), E = .4;
+  return [[2.6, 0, 1.0, .88, 1.9, .2], [1.78, -1.42, .98, .84, 1.5, .15], [1.36, .98, .92, .88, 1.5, .14]].map(([f, s, w, h, depth, lip]) => {
+    const steep = !!s, df = steep ? (gy(f - .35 + E, s) - gy(f - .35 - E, s)) / 2 / E : -1, ds = steep ? (gy(f - .35, s + E) - gy(f - .35, s - E)) / 2 / E * .8 : 0, flat = Math.hypot(df, ds), a = steep ? Math.atan(flat) : Math.PI / 2, nf = -df / flat, ns = -ds / flat;
+    const n = new THREE.Vector3((FX * nf + FZ * ns) * Math.sin(a), Math.cos(a), (FZ * nf - FX * ns) * Math.sin(a)), r = new THREE.Vector3(n.z, 0, -n.x).normalize(), u = new THREE.Vector3().crossVectors(n, r), o = new THREE.Vector3(X(f, s), gy(f, s) - .03, Z(f, s)), p = new THREE.Vector3();
+    // so far out that the round of the bank nowhere looks through the mouth
+    if (steep) { let out = 0; for (let i = -3; i <= 3; i++) for (let j = 0; j <= 6; j++) { p.copy(o).addScaledVector(r, i / 6 * w).addScaledVector(u, j / 6 * h); out = Math.max(out, (T.ground(p.x, p.z) - p.y) * n.y); } o.addScaledVector(n, out + .03); }
+    return {f, s, w, h, depth, lip, steep, o, n, r, u};
+  });
+}
 
 export function settSteps(site, look, world, group, R) {
   const T = world.terrain, L = world.layout, M = look.M, steps = [() => craftPictures(look.T)], tpl = templates();
@@ -45,42 +58,44 @@ export function settSteps(site, look, world, group, R) {
   const outline = (w, h, n = 22) => { const pts = [], side = h * .32; pts.push([-w * .5, 0], [-w * .17, -.01], [w * .17, -.01], [w * .5, 0], [w * .5, side]);
     for (let k = 1; k < n; k++) { const a = k / n * Math.PI; pts.push([Math.cos(a) * w * .5, side + Math.sin(a) * (h - side)]); }
     pts.push([-w * .5, side]); return pts; };
-  const interiors = [], masks = [];
-  function entrance(f, s, w, h, depth, lip) {
-    const turn = facing(...(s ? [f, s] : [1, 0])), [ox, oz] = at(f, s), oy = gy(ox, oz) - .03, ofx = Math.sin(turn), ofz = Math.cos(turn), rx = ofz, rz = -ofx, ring = outline(w, h), N = ring.length;
-    const P = (px, py, u, drop = 0, bend = 0) => [ox + rx * (px + bend) - ofx * u, oy + py - drop, oz + rz * (px + bend) - ofz * u];
+  const interiors = [], masks = [], oval = (w, h, n = 30) => Array.from({length: n}, (_, k) => { const a = k / n * TAU; return [Math.cos(a) * w * .5, h * .5 + Math.sin(a) * h * .5]; });
+  function entrance(hole) {
+    const {f, s, w, h, depth, lip, steep, o, n, r, u: up} = hole, {x: ox, y: oy, z: oz} = o, turn = Math.atan2(n.x, n.z), ofx = Math.sin(turn), ofz = Math.cos(turn), rx = r.x, rz = r.z, ring = steep ? oval(w, h) : outline(w, h), N = ring.length;
+    const P = (px, py, u, drop = 0, bend = 0) => [ox + r.x * (px + bend) + up.x * py - n.x * u, oy + up.y * py - n.y * u - drop, oz + r.z * (px + bend) + up.z * py - n.z * u];
     // the tunnel: rings going in and down, narrowing and bending a little, from dark earth to black
-    { const DEPTH = 6, pos = [], col = [], idx = [], mouth = new THREE.Color('#3a2616'), dark = new THREE.Color('#0b0705');
-      for (let k = 0; k <= DEPTH; k++) { const q = k / DEPTH, u = q * depth, sc = 1 - .28 * q, drop = .22 * q * q * depth, bend = .12 * q * q * (s ? -1 : 1);
-        C.copy(mouth).lerp(dark, Math.pow(q, .55)); for (const [px, py] of ring) { pos.push(...P(px * sc, py * sc, u - .02, drop, bend)); col.push(C.r, C.g, C.b); } }
+    { const DEPTH = 6, pos = [], col = [], idx = [], mouth = new THREE.Color('#3a2616'), dark = new THREE.Color('#0b0705'), mid = steep ? h * .5 : 0;
+      for (let k = 0; k <= DEPTH; k++) { const q = k / DEPTH, u = q * depth, sc = 1 - .2 * q, drop = .16 * q * q * depth, bend = .12 * q * q * (s ? -1 : 1);
+        C.copy(mouth).lerp(dark, Math.pow(q, .55)); for (const [px, py] of ring) { pos.push(...P(px * sc, mid + (py - mid) * sc, u - .02, drop, bend)); col.push(C.r, C.g, C.b); } }
       for (let k = 0; k < DEPTH; k++) for (let i = 0; i < N; i++) { const a = k * N + i, b = k * N + (i + 1) % N, c = a + N, d = b + N; idx.push(a, c, b, b, c, d); }
-      const end = pos.length / 3; pos.push(...P(0, h * .38 * .72, depth, .22 * depth, .12 * (s ? -1 : 1))); col.push(dark.r, dark.g, dark.b);
+      const end = pos.length / 3; pos.push(...P(0, h * .4, depth, .16 * depth, .12 * (s ? -1 : 1))); col.push(dark.r, dark.g, dark.b);
       for (let i = 0; i < N; i++) idx.push(DEPTH * N + i, end, DEPTH * N + (i + 1) % N);
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeBoundingSphere();
       interiors.push(g); }
     // the mouth, closed for the depth test only: the bank's ground behind it is not drawn there
-    { const pos = [...P(0, h * .45, .03)], idx = []; for (const [px, py] of ring) pos.push(...P(px * .985, py * .985 + .005, .03)); for (let i = 0; i < N; i++) idx.push(0, 1 + i, 1 + (i + 1) % N);
+    { const pos = [...P(0, h * .45, .03)], idx = []; for (const [px, py] of ring) pos.push(...P(px * .985, steep ? h * .5 + (py - h * .5) * .985 : py * .985 + .005, .03)); for (let i = 0; i < N; i++) idx.push(0, 1 + i, 1 + (i + 1) % N);
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeBoundingSphere(); masks.push(g); }
-    // the lip: a thick, lumpy arch of dug earth round the top and sides, running back into the bank
-    { const A = 44, pos = [], idx = [], RINGS = 9, sill = h * .32, shape = u => { const q = u * 2 - 1, a = (1 - (q + 1) / 2) * (Math.PI + 1.1) - .55; return a < 0 ? [w * .5, sill + a / .55 * (sill + .3)] : a > Math.PI ? [-w * .5, sill - (a - Math.PI) / .55 * (sill + .3)] : [Math.cos(a) * w * .5, sill + Math.sin(a) * (h - sill)]; };
-      for (let k = 0; k <= RINGS; k++) { const q = k / RINGS, u = lerp(.14, -lip * .6, sstep(0, .35, q)) + (.75 + lip * .6) * sstep(.35, 1, q);   // out of the tunnel, over the lip and back into the bank
-        for (let i = 0; i <= A; i++) { const [px, py] = shape(i / A), d = Math.hypot(px, Math.max(py, h * .2) - h * .4) || 1, top = clamp(py / h, 0, 1), lump = fbm(i * .32 + k * .5 + f * 3, s + k * .6) - .5, fine = fbm(i * 1.1, k * 1.3 + f) - .5;
-          const thick = lip * (.72 + .53 * top) * sstep(0, .5, q) * (1 + lump * 1.1 + fine * .4) - (k ? 0 : .01), sink = sstep(.45, 1, q) * .24 * h; pos.push(...P(px + px / d * thick, py + (Math.max(py, h * .2) - h * .4) / d * thick - sink, u + lump * .06)); } }
+    /* the lip: a thick, lumpy arch of dug earth round the top and sides, running back into the bank; in the slope it goes
+       all the way round, thickest below, where he throws the earth out */
+    { const A = steep ? 60 : 44, pos = [], idx = [], RINGS = 9, sill = h * .32, shape = steep ? u => { const a = -Math.PI / 2 - u * TAU; return [Math.cos(a) * w * .5, h * .5 + Math.sin(a) * h * .5]; } : u => { const q = u * 2 - 1, a = (1 - (q + 1) / 2) * (Math.PI + 1.1) - .55; return a < 0 ? [w * .5, sill + a / .55 * (sill + .3)] : a > Math.PI ? [-w * .5, sill - (a - Math.PI) / .55 * (sill + .3)] : [Math.cos(a) * w * .5, sill + Math.sin(a) * (h - sill)]; };
+      for (let k = 0; k <= RINGS; k++) { const q = k / RINGS, u = lerp(.14, steep ? -.14 : -lip * .6, sstep(0, .35, q)) + (steep ? 1.05 : .75 + lip * .6) * sstep(.38, 1, q);   // out of the tunnel, over the lip and back into the bank
+        for (let i = 0; i <= A; i++) { const j = steep ? i % A : i, [px, py] = shape(j / A), cy = steep ? h * .5 : h * .4, qy = steep ? py : Math.max(py, h * .2), d = Math.hypot(px, qy - cy) || 1, top = clamp(py / h, 0, 1), turnK = j / A * TAU, lump = (steep ? fbm(Math.cos(turnK) * 2.2 + k * .5 + f * 3, Math.sin(turnK) * 2.2 + s) : fbm(i * .32 + k * .5 + f * 3, s + k * .6)) - .5, fine = (steep ? fbm(Math.cos(turnK) * 7 + s, Math.sin(turnK) * 7 + k * 1.3) : fbm(i * 1.1, k * 1.3 + f)) - .5;
+          const thick = lip * (steep ? .85 + 1.7 * sstep(.5, 0, top) : .72 + .53 * top) * sstep(0, .5, q) * (1 + lump * (steep ? 1.2 : 1.1) + fine * (steep ? .16 : .4)) - (k ? 0 : .01), sink = steep ? sstep(.5, 1, q) * .12 * (1 - top) : sstep(.45, 1, q) * .24 * h; pos.push(...P(px + px / d * thick, py + (qy - cy) / d * thick - sink, u + lump * .06)); } }
       for (let k = 0; k < RINGS; k++) for (let i = 0; i < A; i++) { const a = k * (A + 1) + i, b = a + 1, c = a + A + 1, d = c + 1; idx.push(a, b, c, b, d, c); }
-      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); { const n = g.attributes.normal, m = Math.floor(RINGS * .6) * (A + 1) + A / 2; if (n.getY(m) < 0) { for (let i = 0; i < idx.length; i += 3) [idx[i], idx[i + 1]] = [idx[i + 1], idx[i]]; g.setIndex(idx); g.computeVertexNormals(); } }
-      const inward = (x, z) => (x - ox) * ofx + (z - oz) * ofz; W.skin(g, EARTH, (x, y, z) => C.set(SOIL).lerp(C2.set(SOIL_DARK), sstep(.02, -.14, inward(x, z)) * sstep(h * .98, h * .9, y - oy) * .8).multiplyScalar(.8 + .4 * fbm(x * 3, z * 3 + y * 2)), {ao: (x, y, z) => .5 + .5 * sstep(.0, .12, y - gy(x, z)), moss: (x, y, z, ny) => sstep(h * .85, h * 1.15, y - oy) * sstep(.05, -.25, inward(x, z)) * .8}); }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); { const nn = g.attributes.normal, m = Math.floor(RINGS * .6) * (A + 1) + A / 2; if (nn.getY(m) < 0) { for (let i = 0; i < idx.length; i += 3) [idx[i], idx[i + 1]] = [idx[i + 1], idx[i]]; g.setIndex(idx); g.computeVertexNormals(); } }
+      const inward = (x, y, z) => (x - ox) * n.x + (y - oy) * n.y + (z - oz) * n.z, along = (x, y, z) => (x - ox) * up.x + (y - oy) * up.y + (z - oz) * up.z; W.skin(g, EARTH, (x, y, z) => C.set(SOIL).lerp(C2.set(SOIL_DARK), sstep(.02, -.14, inward(x, y, z)) * (steep ? sstep(.5, .46, Math.hypot(((x - ox) * r.x + (z - oz) * r.z) / w, along(x, y, z) / h - .5)) : sstep(h * .98, h * .9, y - oy)) * .8).multiplyScalar(.8 + .4 * fbm(x * 3, z * 3 + y * 2)), {ao: (x, y, z) => .5 + .5 * sstep(.0, .12, y - gy(x, z)), moss: (x, y, z) => steep ? sstep(h * .42, h * 1.0, along(x, y, z) + (fbm(x * 4, z * 4 + y) - .5) * .5) * sstep(.45, .52, Math.hypot(((x - ox) * r.x + (z - oz) * r.z) / w, along(x, y, z) / h - .5)) * .95 : sstep(h * .85, h * 1.15, along(x, y, z)) * sstep(.05, -.25, inward(x, y, z)) * .8}); }
     for (let k = 0; k < 5; k++) { const a = .15 + R() * (Math.PI - .3), q = lip * (.55 + R() * .5), px = Math.cos(a) * (w * .5 + q), py = h * .32 + Math.sin(a) * (h * .68 + q) - .03, v = .03 + R() * .035; W.skin(lumpy(new THREE.SphereGeometry(v, 9, 7).scale(1.2, .85, 1), .2, 20, k).rotateY(R() * 3).translate(...P(px, py, -lip * .42)), WOOD, C.set(['#8d877d', '#7c766c', '#9a9184'][k % 3]), {}); }   // little stones in the lip
+    if (steep) return hole;
     // the threshold: worn soil, a few clods and stones at its sides
     for (const side of [-1, 1]) { const [x, z] = [ox + rx * side * (w * .5 + lip * .9) + ofx * .12, oz + rz * side * (w * .5 + lip * .9) + ofz * .12], sc = .1 + R() * .07, v = .78 + R() * .2;
       stones.add(tpl.pebble, {x, y: gy(x, z) - sc * .25, z, ry: R() * TAU, sx: sc * 1.3, sy: sc, sz: sc, c: C.setRGB(v, v * .97, v * .9)}); }
-    for (let k = 0; k < 4; k++) { const a = (R() - .5) * 2.4, d = w * (.55 + R() * .6), x = ox + ofx * d * Math.cos(a) * .7 + rx * d * Math.sin(a), z = oz + ofz * d * Math.cos(a) * .7 + rz * d * Math.sin(a), r = .05 + R() * .06;
-      clod(x, z, r, .85 + R() * .3); }
+    for (let k = 0; k < 4; k++) { const a = (k % 2 ? 1 : -1) * (.75 + R() * .5), d = w * (.55 + R() * .5), x = ox + ofx * d * Math.cos(a) * .7 + rx * d * Math.sin(a), z = oz + ofz * d * Math.cos(a) * .7 + rz * d * Math.sin(a), q = .05 + R() * .05;
+      clod(x, z, q, .85 + R() * .3); }
     return {ox, oz, oy, ofx, ofz, rx, rz, w, h, lip};
   }
+  const holes = settHoles(T, L), free = (x, z, q = 0) => holes.every(o => { const a = (x - o.o.x) * o.r.x + (z - o.o.z) * o.r.z, b = (x - o.o.x) * o.n.x + (z - o.o.z) * o.n.z; return Math.abs(a) > o.w * .5 + o.lip + q || b < -.75 - q || b > .3 + q; });   // not in one of the mouths
   let main = null;
   steps.push(() => {
-    main = entrance(2.6, 0, .8, .66, 1.6, .22);
-    entrance(1.55, -1.95, .52, .44, 1.1, .16);
+    main = entrance(holes[0]); entrance(holes[1]); entrance(holes[2]);
     // inside first, then the closed mouths: everything else is drawn after them
     const inside = new THREE.MeshBasicMaterial({vertexColors: true, side: THREE.DoubleSide}), seal = new THREE.MeshBasicMaterial({colorWrite: false, side: THREE.DoubleSide});
     interiors.forEach((g, k) => { const m = new THREE.Mesh(g, inside); m.name = 'sett tunnel ' + k; m.renderOrder = -2; group.add(m); });
@@ -97,13 +112,13 @@ export function settSteps(site, look, world, group, R) {
         pts.push(new THREE.Vector3(x, gy(x, z) + r * .35 + .32 * (1 - Math.min(1, q * 4)) ** 2 - .06 * q, z)); }
       limb(pts, r0, .03, BARK, bark, {sides: 11, seg: 22, rough: .09, seed: da * 7, moss: .62, ao: (x, y, z) => .45 + .55 * sstep(-.02, .14, y - gy(x, z))}); }
     // thinner ones lie bare on the dug face, where the rain has washed the earth away
-    for (const [s0, s1, f0, f1, q] of [[-.5, -1.35, .2, 2.15, .11], [.25, .95, .1, 2.3, .13], [-.2, -.55, .7, 2.1, .07], [.9, 1.9, -.2, 1.9, .1], [-1.2, -2.6, -.4, 1.2, .09], [.5, .35, .9, 1.95, .055]]) {
+    for (const [s0, s1, f0, f1, q] of [[-.42, -.5, .1, 1.75, .1], [.22, .46, .1, 1.8, .11], [-.1, -.24, .7, 1.8, .06], [1.45, 2.25, -.5, 1.65, .1], [-1.4, -2.7, -.5, 1.15, .09], [.42, .2, .9, 1.85, .05]]) {
       const pts = Array.from({length: 9}, (_, k) => { const u = k / 8, [x, z] = at(lerp(f0, f1, u), lerp(s0, s1, u * u * .4 + u * .6) + Math.sin(u * 8 + s0 * 5) * .09); return new THREE.Vector3(x, gy(x, z) + q * (.35 - .75 * u ** 3 - 1.7 * Math.max(0, 1 - u * 5) ** 2), z); });
-      limb(pts, q, q * .25, BARK, bark, {sides: 8, seg: 18, rough: .12, seed: s0 * 9, moss: .25, ao: (x, y, z) => .45 + .55 * sstep(-.03, .07, y - gy(x, z))});
+      limb(pts, q, q * .25, BARK, bark, {sides: 8, seg: 18, rough: .12, seed: s0 * 9, moss: .25, ends: [null, 'soft'], ao: (x, y, z) => .45 + .55 * sstep(-.03, .07, y - gy(x, z))});
       const p = pts[4], [ex, ez] = at(lerp(f0, f1, .85), lerp(s0, s1, .55) + (s0 > 0 ? -.35 : .4)); limb([p, new THREE.Vector3((p.x + ex) / 2, gy((p.x + ex) / 2, (p.z + ez) / 2) + q * .15, (p.z + ez) / 2), new THREE.Vector3(ex, gy(ex, ez) - .03, ez)], q * .45, .008, BARK, bark, {sides: 6, seg: 8}); }
     // and a few stones stick out of it
-    for (let k = 0; k < 11; k++) { const [x, z] = at(.9 + R() * 1.5, (R() - .5) * 3.4); T.sett(x, z, probe); if (probe.dug < .25 || Math.hypot(x - main.ox, z - main.oz) < .75) continue; const q = .035 + R() * .06; W.skin(lumpy(new THREE.SphereGeometry(q, 11, 8).scale(1.25, .8, 1), .2, 12, k).rotateY(R() * 3).translate(x, gy(x, z) + q * .15, z), WOOD, C.set(['#857d70', '#766f64', '#918878'][k % 3]).clone(), {ao: .85}); }
-    // the root over the main way in: out of the bank on one side, over the lip, back into it on the other
+    for (let k = 0; k < 11; k++) { const [x, z] = at(.9 + R() * 1.5, (R() - .5) * 3.4); T.sett(x, z, probe); if (probe.dug < .25 || !free(x, z, .08)) continue; const q = .035 + R() * .06; W.skin(lumpy(new THREE.SphereGeometry(q, 11, 8).scale(1.25, .8, 1), .2, 12, k).rotateY(R() * 3).translate(x, gy(x, z) + q * .15, z), WOOD, C.set(['#857d70', '#766f64', '#918878'][k % 3]).clone(), {ao: .85}); }
+    // the root over the main way in: out of the bank on one side, over the lip, back into it on the other (short of the hole next to it)
     const {ox, oz, oy, ofx, ofz, rx, rz, w, h, lip} = main, over = [];
     // over the entrance, and at both ends slowly down into the earth, before the hole beside it
     for (let k = 0; k <= 12; k++) { const q = k / 12, across = lerp(-w * .5 - lip - .42, w * .5 + lip + .5, q), sunk = .3 * Math.max(0, 1 - Math.min(q, 1 - q) * 4) ** 1.3, back = .2 + .55 * (1 - Math.sin(q * Math.PI)), x = ox + rx * across - ofx * back, z = oz + rz * across - ofz * back;
@@ -147,15 +162,18 @@ export function settSteps(site, look, world, group, R) {
   steps.push(() => {
     const fern = (x, z, sc) => flora.add(tpl.fern, {x, y: gy(x, z) - .02, z, ry: R() * TAU, sx: sc, sy: sc, sz: sc, cell: ATLAS.fern, up: true, c: C.setHSL(.25, .38, .6 + R() * .08)});
     // ferns either side of the main way in, and at the bank's shoulders
-    for (const [f, s, sc] of [[2.15, -1.05, 1.0], [2.0, 1.1, .9], [1.0, -2.4, .8], [.3, 2.75, .95], [-1.6, -2.9, .85], [-2.2, 2.5, .9]]) { const [x, z] = at(f, s); fern(x, z, sc * (.9 + R() * .2)); }
+    for (const [f, s, sc] of [[2.45, -1.5, .72], [2.3, 1.62, .66], [1.0, -2.4, .8], [.3, 2.75, .95], [-1.6, -2.9, .85], [-2.2, 2.5, .9]]) { const [x, z] = at(f, s); fern(x, z, sc * (.9 + R() * .2)); }
     // on the bank: bluebells in clumps, wood anemones, tufts of grass, moss cushions (never on the dug earth)
+    // how something flat has to be turned to lie along the slope there
+    const lies = (x, z) => new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(gy(x - .15, z) - gy(x + .15, z), .3, gy(x, z - .15) - gy(x, z + .15)).normalize());
     const onBank = (x, z) => { T.sett(x, z, probe); return probe.rn < .95 && probe.dug < .2; };
     for (let k = 0; k < 220; k++) { const a = R() * TAU, d = Math.sqrt(R()) * 4.2, x = cx + Math.cos(a) * d, z = cz + Math.sin(a) * d; if (!onBank(x, z) || Math.hypot(x - tx, z - tz) < tr + .35) continue;
       const y = gy(x, z), q = R(), drift = fbm(x * .8 + 3, z * .8);
       if (q < .42) { if (drift > .55) flora.add(tpl.bell, {x, y, z, ry: R() * TAU, sx: .8 + R() * .3, sy: .85 + R() * .3, sz: .8, cell: ATLAS.bell, up: true});   // bluebells in drifts, wood anemones, a few primroses and campions
         else { const [cell, sc] = drift > .42 ? [ATLAS.daisy, .62] : drift > .33 ? [ATLAS.buttercup, .55] : [ATLAS.campion, .6]; flora.add(tpl.flower, {x, y: y + .02, z, ry: R() * TAU, sx: sc + R() * .25, sy: sc + R() * .3, sz: sc, cell, up: true}); } }
+      else if (q < .78 && Math.hypot(gy(x + .2, z) - gy(x - .2, z), gy(x, z + .2) - gy(x, z - .2)) > .2) continue;   // a tuft would hang in the air on the steep part
       else if (q < .78) flora.add(tpl.grass, {x, y: y - .02, z, ry: R() * TAU, sx: .7 + R() * .5, sy: .6 + R() * .6, sz: .7 + R() * .5, cell: ATLAS.grass, up: true, c: C.setRGB(.78, .86, .62).multiplyScalar(.9 + R() * .2)});
-      else if (q < .88) W.skin(lumpy(new THREE.SphereGeometry(1, 14, 7, 0, TAU, 0, Math.PI / 2), .14, 2, k).scale(.18 + R() * .2, .07 + R() * .05, .15 + R() * .18).rotateY(R() * 3).translate(x, y - .02, z), MOSS, C.set(R() < .5 ? '#5f7434' : '#74863f'), {ao: (a, b) => .6 + .4 * sstep(y - .02, y + .05, b)});
+      else if (q < .88) W.skin(lumpy(new THREE.SphereGeometry(1, 14, 7, 0, TAU, 0, Math.PI / 2), .14, 2, k).scale(.18 + R() * .2, .07 + R() * .05, .15 + R() * .18).rotateY(R() * 3).applyQuaternion(lies(x, z)).translate(x, y - .02, z), MOSS, C.set(R() < .5 ? '#5f7434' : '#74863f'), {ao: (a, b) => .6 + .4 * sstep(y - .02, y + .05, b)});
       else { const sc = .5 + R() * .5; flora.add(tpl.flat, {x, y: y + .025, z, ry: R() * TAU, sx: sc, sy: 1, sz: sc, cell: ATLAS.clover, up: true}); } }
     // oak leaves fallen on the dug earth, more at its edges
     for (let k = 0; k < 22; k++) { const [x, z] = at(2.3 + R() * 2.6, (R() - .5) * 4.6); T.sett(x, z, probe); if (probe.dug < .3 || Math.hypot(x - main.ox, z - main.oz) < .6) continue; const sc = .3 + R() * .35;

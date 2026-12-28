@@ -7,7 +7,7 @@
    moss 0…1] and `ax`, the way the fibres run. */
 import {THREE} from '../../../scene/materials.js';
 import {TAU, hash, rng, lerp, clamp, sstep, fbm} from '../noise.js';
-import {foxView, shadowReach} from '../textures.js';
+import {closeBy, foxView, shadowReach} from '../textures.js';
 
 export const BARK = 0, STICK = 1, WOOD = 2, EARTH = 3, MOSS = 4, HAY = 5;
 const LAYERS = 6;
@@ -65,15 +65,15 @@ const CRAFT = `uniform highp sampler2DArray uCraft;varying vec4 vMt;varying vec3
     cN=normalize(gn-t*g.x-b*g.y);return c;}`;
 const CRAFT_VERT = 'attribute vec4 mt;attribute vec3 ax;varying vec4 vMt;varying vec3 vAx,vCw,vCn;varying vec2 vCu;varying vec3 vCc;';
 const CRAFT_SET = 'vMt=mt;vAx=ax;vCw=position;vCn=normal;vCu=uv;vCc=color;';
-const NEAR = [`uniform vec3 ffFox;float ffNoise(vec2 p){return fract(52.9829189*fract(dot(floor(p),vec2(.06711056,.00583715))));}`,
-  `vec3 ffP=-vViewPosition;vec2 ffD=ffP.xy*(ffFox.z/min(ffP.z,-.2))-ffFox.xy;ffD.y*=ffD.y>0.?.45:1.;float ffLine=(1.-smoothstep(.95,2.5,length(ffD)))*smoothstep(ffFox.z+.6,ffFox.z+2.4,ffP.z)*.92;float nearFade=max(ffLine,clamp((6.5-vViewPosition.z)/2.4,0.,1.));if(nearFade>0.&&ffNoise(gl_FragCoord.xy)<nearFade)discard;`];
+const NEAR = [`uniform vec3 ffFox;uniform float ffClose;float ffNoise(vec2 p){return fract(52.9829189*fract(dot(floor(p),vec2(.06711056,.00583715))));}`,
+  `vec3 ffP=-vViewPosition;vec2 ffD=ffP.xy*(ffFox.z/min(ffP.z,-.2))-ffFox.xy;ffD.y*=ffD.y>0.?.45:1.;float ffLine=(1.-smoothstep(.95,2.5,length(ffD)))*smoothstep(ffFox.z+.6,ffFox.z+2.4,ffP.z)*.92;float nearFade=max(ffLine,clamp((ffClose-vViewPosition.z)/2.4,0.,1.));if(nearFade>0.&&ffNoise(gl_FragCoord.xy)<nearFade)discard;`];
 
 /** Outdoors: the forest's sun, sky, shadows and haze fall on it. */
 export function craftMaterial(look, near = false) {
   const key = near ? 'craftNear' : 'craft'; if (look.M[key]) return look.M[key];
   const m = new THREE.MeshLambertMaterial({vertexColors: false}); m.name = key;
   m.onBeforeCompile = sh => {
-    sh.uniforms.uCraft = {value: look.T.craft}; sh.uniforms.ffShadowReach = shadowReach; if (near) sh.uniforms.ffFox = foxView;
+    sh.uniforms.uCraft = {value: look.T.craft}; sh.uniforms.ffShadowReach = shadowReach; if (near) { sh.uniforms.ffFox = foxView; sh.uniforms.ffClose = closeBy; }
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 color;' + CRAFT_VERT).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + CRAFT_SET);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n#define PIX .9\n' + CRAFT + (near ? NEAR[0] : '')).replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n' + (near ? NEAR[1] : ''))
       .replace('#include <color_fragment>', 'float cAo=vMt.z;diffuseColor.rgb=craft(length(vViewPosition))*mix(.2,1.,cAo)*(1.12+.62*cH);')
