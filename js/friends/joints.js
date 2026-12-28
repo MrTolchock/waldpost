@@ -81,7 +81,7 @@ export function createJoints(id, meshes, parts) {
     const r = l.bone.rotation, size = l.bone.scale.y, lift = l.ahead - r.x, high = smooth(lift, 1.9, 2.8), wide = smooth(Math.abs(r.z), .9, 1.7), ahead = clamp(-r.x / .95, -1, 1), free = l.free = (l.free ?? 1) + ((l.at.still || laden(l) ? 0 : 1) - (l.free ?? 1)) * (still ? 1 : Math.min(1, dt * 16));
     const bend = asleep ? .03 : walking ? .06 + .05 * ahead : .05 + .035 * smooth(lift, .5, 1.4);
     l.long = Math.max(1 + bend * (1 - smooth(size, 1.1, 1.45) * .75), .985 / size);   // drawn together it bends, instead of growing thick
-    l.pole.set(l.side * (.35 + 1.2 * high), .25 * wide, -1 + .9 * high).applyAxisAngle(X, l.ahead > .5 ? .6 : 0);   // (an arm that is held out has its elbow below)
+    if (l.ahead > .6) l.pole.set(l.side * 1.6, -.5, .1); else l.pole.set(l.side * (.35 + 1.2 * high), .25 * wide, -1 + .9 * high);   // held out before the belly, the elbows stand off to the sides
     // walking he lifts the forearm; waving it swings further than the upper arm, a little later
     const rise = walking ? (.45 + .4 * ahead) * Math.max(0, 1 - l.ahead / 1.2) : 0; l.rise = still ? rise * free : (l.rise || 0) + (rise * free - (l.rise || 0)) * Math.min(1, dt * 12);
     l.slow = l.was === null || still ? r.z : l.slow + (r.z - l.slow) * Math.min(1, dt * 7); l.was = r.z; const wave = clamp((r.z - l.slow) * 1.2, -.45, .45) * high * free;

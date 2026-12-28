@@ -61,8 +61,14 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
     at(-50,-44);out.leavesTheHoleFree=true;for(let i=0;i<400;i++){step(.5);const b=F.friend('badger');if(b.x-hole.x<1.15)out.leavesTheHoleFree=false;}}
    const n=F.finds.find(q=>!q.gone);at(n.x+1.6,n.z+1.6);tap(n.x,n.z,.15);out.packed=step(8,()=>F.fox.mushrooms===1);
    F.enter({x:2,z:-2});out.emptied=F.fox.mushrooms===0;out.regrown=!F.finds.some(q=>q.gone);
+   // broken off in the middle, no scene leaves him where he cannot walk (Andreas, 28 Dec 2026: stuck under the fallen spruce)
+   {const free=()=>W.walkable(F.position.x,F.position.z),begin=(kind,x,z)=>{at(x,z);F.tapSecret(kind);return step(12,()=>F.fox.doing==='secret');},goes=(x,z)=>{const p=F.position;F.walkTo(x,z);step(6);return free()&&Math.hypot(F.position.x-p.x,F.position.z-p.z)>1.5;};
+    out.underTheSpruce=begin('windfall',-13,-72.5)&&step(6,()=>!free());keys.add('ArrowLeft');out.crawlsOn=step(1,()=>F.fox.doing!=='secret')!==true;out.leavesTheSpruceByStick=step(6,()=>free()&&F.fox.doing!=='secret');step(.6);out.leavesTheSpruceByStick&&=free();keys.clear();
+    out.leavesTheSpruceByTap=begin('windfall',-13,-72.5)&&step(6,()=>!free())&&(F.walkTo(-12,-70),step(12,()=>free()&&Math.hypot(F.position.x+12,F.position.z+70)<.3));
+    out.leavesTheHare=begin('hare',79.5,-76.9)&&step(12,()=>!free())&&goes(76,-74);
+    F.stage={fox:{x:-12.12,y:W.groundY(-12.12,-76.84),z:-76.84,yaw:0,state:{}},friends:{},view(){}};step(.1);F.stage=null;out.leavesAnyTrunk=!free()&&goes(-12,-70);}
    return out;});
   console.log(JSON.stringify(s));for(const [k,v]of Object.entries(s))assert.equal(v,true,k);assert.deepEqual(errors,[]);
-  console.log('PASS mushrooms, berries, fire, the picnic table, honey at the stump, the apple tree, the hollow log, toadstool, hat and mittens, the badger\'s den, the dive into the lodge, swimming, the dwarfs, the cave behind the waterfall, the raincoat, the hollow tree, the Hochsitz with its field glasses, taps on the mountain and a mushroom for a friend');
+  console.log('PASS mushrooms, berries, fire, the picnic table, honey at the stump, the apple tree, the hollow log, toadstool, hat and mittens, the badger\'s den, the dive into the lodge, swimming, the dwarfs, the cave behind the waterfall, the raincoat, the hollow tree, the Hochsitz with its field glasses, taps on the mountain a mushroom for a friend, and out of every scene that is broken off');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exit(1);});
