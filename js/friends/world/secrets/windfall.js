@@ -49,10 +49,10 @@ export function fallenSpruce(c) {
       for (let i = 0; i < 70; i++) { const [x, z] = i < 48 ? spot(-1.02 + r(-1, .7), r(-1.6, 1.6)) : spot(GAP + r(-1.1, .9), r(-.8, .8)), s = r(.014, i < 48 ? .06 : .03); parts.push([lumpy(new THREE.IcosahedronGeometry(s, 1), .3, 20, i).scale(1.2, .75, 1).translate(x, g(x, z) + s * .3 + (i < 48 ? .03 : 0), z), i % 3 ? '#6a4a30' : '#4c3323']); }
       group.add(mesh(parts, 'fallen spruce', true));
     },
-    start(p, x, z) { const from = Math.hypot(ends[0].x - x, ends[0].z - z) < Math.hypot(ends[1].x - x, ends[1].z - z) ? ends[0] : ends[1], [tx, tz] = spot(GAP, -from.side * TO); run = {from, to: {x: tx, z: tz}, x, z, pull: 0}; },
+    start(p, x, z) { const from = Math.hypot(ends[0].x - x, ends[0].z - z) < Math.hypot(ends[1].x - x, ends[1].z - z) ? ends[0] : ends[1], [tx, tz] = spot(GAP, -from.side * TO); run = {from, to: {x: tx, z: tz}, x, z, pull: 0, t: 0}; },
     update(t, dt, reduced) {
       const {from, to} = run, crawl = PULLS * PULL, up = DOWN + crawl, north = from.side > 0, clear = up + UP, out = clear + ON * !north, yaw = Math.atan2(to.x - from.x, to.z - from.z), cue = (when, name, level) => { if (t >= when && t - dt < when) c.cue(name, level); };
-      if (t > out + SHAKE + .35) return null;
+      run.t = t; if (t > out + SHAKE + .35) return null;
       // he lies down flat, pulls himself forward paw by paw, a little way with each pull, and only gets up when he is well clear of the trunk
       const step = ease(t / .4), n = Math.max(0, Math.min(PULLS, (t - DOWN) / PULL)), whole = Math.floor(n), s = Math.min(1, (whole + ease((n - whole) / .75)) / PULLS); at.x = mix(mix(run.x, from.x, step), to.x, s); at.z = mix(mix(run.z, from.z, step), to.z, s);
       if (n > 0 && n < PULLS && whole !== run.pull) { run.pull = whole; c.cue(whole % 2 ? 'pat' : 'rustle', whole % 2 ? .6 : .3); } cue(.35, 'rustle', .5); cue(DOWN + crawl * .5, 'sniff', .7); cue(out + .45, 'shake', .9);
@@ -66,6 +66,8 @@ export function fallenSpruce(c) {
     stop() { run = null; },
     idle(dt, time, pos) { if (!run) place.stand = Math.hypot(ends[0].x - pos.x, ends[0].z - pos.z) < Math.hypot(ends[1].x - pos.x, ends[1].z - pos.z) ? ends[0] : ends[1]; },
     renew() {},
+    /** From the first pull until he stands again on the other side: the trunk is above him. */
+    get held() { return !!run && run.t > DOWN && run.t < DOWN + PULLS * PULL + UP; },
     get now() { return {at, stand: place.stand}; },
   };
 }
