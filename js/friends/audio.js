@@ -4,7 +4,7 @@
    schedules each source. Recording credits and licences are in assets/audio/credits.html. */
 import {createDirector, heardFrom} from './soundscape.js';
 import {createSurround, open} from './surround.js';
-import {createRecordings} from './recordings.js';
+import {TAKES, createRecordings} from './recordings.js';
 import {createWorksSounds} from './works-sounds.js';
 
 const r = (a, b) => a + (b - a) * Math.random(), pick = list => list[Math.floor(Math.random() * list.length)];
@@ -386,9 +386,11 @@ export function createAudio(settings, environment = () => null) {
       steps++; }
     else details[e.type]?.(ctx, place(e.pan || 0, e.far ?? .2, e.lasts || 1.5, e.near && inside() ? near : room), noise, t, e.level);
   }
-  // A single sound right now (the letter flap, the door, what Fuchs does): clear in the den, placed outside in the forest.
-  function cue(c) { if (!ctx || ctx.state !== 'running' || document.hidden || !settings().ambience || !details[c.type]) return false;
-    details[c.type](ctx, place(c.pan || 0, c.far ?? 0, c.lasts || 3.5, inside() ? near : room), noise, ctx.currentTime + .02, c.level ?? 1); if (!inside()) surround?.stepBack(); cues++; return true; }
+  /* A single sound right now (the letter flap, the door, what Fuchs does): clear in the den, placed outside in the forest.
+     `take`: just one take of the recording of that name, nothing put together. type 'call': a bird of `kind` sings one phrase. */
+  function cue(c) { const once = c.take && TAKES[c.type]; if (!ctx || ctx.state !== 'running' || document.hidden || !settings().ambience || !(once || c.type === 'call' || details[c.type])) return false;
+    if (c.type === 'call') { play({at: 0, pan: 0, far: .2, level: 1, ...c}); return true; }
+    const out = place(c.pan || 0, c.far ?? 0, c.lasts || 3.5, inside() ? near : room); if (once) recorded(ctx, c.type, out, ctx.currentTime + .02, {level: c.level ?? 1, low: c.low, high: c.high}); else details[c.type](ctx, out, noise, ctx.currentTime + .02, c.level ?? 1); if (!inside()) surround?.stepBack(); cues++; return true; }
   // A context that says "running" but whose clock stands still makes no sound (WebKit after an interruption): replace it on the next tap.
   function watchClock(now) { if (ctx.currentTime !== lastClock) { lastClock = ctx.currentTime; clockMoved = now; } stalled = (now - clockMoved) / 1000; }
   function tick() {

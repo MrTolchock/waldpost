@@ -9,6 +9,7 @@ let tests=null;   // «Orte & Wetter», in the development version only
 const actionPictures={outside:'door'};
 const noLetterYet='Heute ist noch kein Brief da. Du kannst draussen den Wald erkunden.',letterArrived='Oh, ein Brief! Er kommt durch die Briefklappe. Tippe auf den Umschlag.';
 let letterHeld=false;
+let thanking=null;   // the friend whose thank-you comes now or plays (js/friends/thanks/)
 const actionNames={outside:'Nach draussen'};
 const doorSVG=`<svg viewBox="0 0 1448 1086" preserveAspectRatio="none"><defs><linearGradient id="letter-flap" x2="0" y2="1"><stop stop-color="#cc9743"/><stop offset=".5" stop-color="#e5bd70"/><stop offset="1" stop-color="#ae7633"/></linearGradient></defs><rect class="ff-mail-opening" x="1180" y="280" width="106" height="34" rx="3" fill="#49331f"/><rect class="ff-mail-lid" x="1180" y="280" width="106" height="34" rx="3" fill="url(#letter-flap)" stroke="#d7af64" stroke-width="2"/></svg>`;
 function syncMail(){
@@ -18,6 +19,7 @@ function syncMail(){
   if(letterStatus){const {completed,limit}=m.session;letterStatus.textContent=completed+'/'+limit;letterStatus.dataset.compact=String(letterStatus.textContent.length>4);letterStatus.setAttribute('aria-label',completed+' von '+limit+' Briefen geschafft');}
   const arriving=denEnvelope.hidden;doorScene.hidden=area!=='den';denEnvelope.hidden=area!=='den'||m.phase!=='den-letter'||!!panel||state.waiting();
   if(arriving&&!denEnvelope.hidden)audio?.cue({type:'letterbox',pan:.55});   // the letter comes through the flap (timed to its animation)
+  if(thanking){positionDoor();return;}   // the scene has its own hour, and no arrow leads away from it
   world.mailTarget(area==='forest'?(m.phase==='to-friend'?m.host:m.phase==='to-mailman'?'mailman':m.phase==='return-home'||m.phase==='den-letter'&&!state.waiting()?'home':null):null);
   // The day follows the journey: morning for the first letter, golden afternoon in the middle, dusk on the way home.
   // Time passes while a puzzle is solved, so the new hour is there at once when the forest shows again (no crawling shadows).
@@ -81,7 +83,8 @@ function close({restoreFocus=true}={}){
 function open(kind){tests?.close();clearTimeout(feedbackTimer);backdropTap=null;panel=kind;world.pause(true);nav.hidden=true;hotspots.replaceChildren();nearButton.hidden=true;overlay.hidden=false;overlay.setAttribute('aria-label',kind==='map'?'Bildkarte des Waldes':'Waldaktivität');overlay.replaceChildren();}
 function go(next,restore=false){
   if(next!=='den'&&['sleeping','finished'].includes(state.mail().phase))return;
-  close({restoreFocus:false});if(!restore&&next==='forest'&&area==='den')state.position(exitPoints.den.x,exitPoints.den.z);
+  if(next!=='forest'||world.thanks?.on)thanking=null;
+  close({restoreFocus:false});root.classList.toggle('ff-thanking',!!thanking);if(!restore&&next==='forest'&&area==='den')state.position(exitPoints.den.x,exitPoints.den.z);
   const from=area;area=next;root.dataset.area=next;if(fader){fader.classList.remove('on');void fader.offsetWidth;fader.classList.add('on');}
   world.setArea(next);audio.setArea(next);if(!restore&&from!==next)audio.cue({type:'door',pan:.5});state.record('area_transition',{area:next});renderNav();renderHotspots();caption.hidden=true;syncMail();
   if(next==='den'&&state.mail().phase==='return-home'){if(state.beginSleep())sequence('sleep',true);else saveStatus();return;}
@@ -102,7 +105,7 @@ function renderNav(){nav.replaceChildren();tests?.close();if(state.development||
   }
   nav.append(lockButton());
 }
-function renderHotspots(){if(panel)return;hotspots.replaceChildren();if(['sleeping','finished'].includes(state.mail().phase))return;
+function renderHotspots(){if(panel||thanking){if(thanking)hotspots.replaceChildren();return;}hotspots.replaceChildren();if(['sleeping','finished'].includes(state.mail().phase))return;
   // The den is left by opening the letter. The door appears only when Fuchs comes home in the middle of a journey
   // (letters still open), or while no letter can come yet, so the forest stays reachable.
   const ids=area==='forest'?Object.keys(places):state.mail().phase!=='den-letter'||state.waiting()?['outside']:[];
@@ -159,6 +162,7 @@ function meet(id){
     if(state.retarget()){syncMail();const to=state.mail().host;world.visit?.(id,to);FK.ui.toast((C.hosts[id]?.name||'Dein Freund')+' schickt dich weiter zu '+(C.hosts[to]?.name||'einem anderen Freund')+'.');return;}
     FK.ui.toast("Dieses Rätsel wartet noch auf die Freigabe von Erwachsenen.");return;}
   // a short close shot of the two friends, then the puzzle opens
+  world.thanks?.prepare(id);
   if(framing)return;const wait=world.frame?.(id)||0;framing=true;
   setTimeout(()=>{framing=false;if(!state.canPuzzle(id)||panel==='puzzle')return;state.record('friend_visited',{host:id,puzzleId:game.id});if(panel)close();world.pause(true);
     // A child is playing now: the parents' area asks its calculation again (js/core/adult.js).
@@ -205,7 +209,7 @@ FK.screen('friends',{
     for(const change of ['puzzle-review-change','choices-change'])FK.on(change,()=>{const held=letterHeld;state.retarget();letterHeld=state.waiting();syncMail();if(!panel){renderNav();renderHotspots();}if(held&&!letterHeld&&area==='den'&&!panel)say(letterArrived);});
     audio=createAudio(()=>{const forest=FK.settings.get('ambience');return {...state.audioSettings(),...(forest===undefined?{}:{ambience:forest})};},()=>world?.soundscape);FK.friendsAudio=audio;
     world=createWorld(canvas,{position:()=>state.get().world,onPosition:(x,z,region)=>state.position(x,z,region),onMove:e=>state.record(e.event,e),onNear:()=>{},onAction:act,onAnimationEnd:()=>endSequence(false),onProject:items=>{positionDoor();const bar=items.some(p=>p.visible)?menuArea():null;for(const p of items){const b=hotspots.querySelector(`[data-place="${p.id}"]`);if(!b)continue;b.hidden=!p.visible;if(p.visible){b.style.left=p.x+'px';b.style.top=clearOfMenu(p.x,p.y,bar)+'px';}}}});
-    if(FK.CHANNEL!=='main'&&FK.playLog.development()){tests=createTestPanel({root,go:()=>{if(area!=='forest')go('forest');},relight:syncMail});root.append(tests.list);canvas.addEventListener('pointerdown',tests.close);}
+    if(FK.CHANNEL!=='main'&&FK.playLog.development()){tests=createTestPanel({root,go:()=>{if(area!=='forest')go('forest');},relight:syncMail,thank:id=>{if(area==='forest'&&!panel)thank(id);}});root.append(tests.list);canvas.addEventListener('pointerdown',tests.close);}
     FK.friendsView=()=>({...world.diagnostics,soundscape:world.soundscape});renderNav();renderHotspots();saveStatus();
     const interrupted=state.get().animation;if(interrupted)state.finishAnimation(true);
     if(['return-home','sleeping','finished'].includes(state.mail().phase)){go('den',true);}
@@ -218,17 +222,30 @@ FK.screen('friends',{
     window.addEventListener('pagehide',()=>{tick();if(panel==='puzzle'&&activeMs){state.duration(host,activeMs);activeMs=0;}state.record('session_end');state.flushLog();});
     root.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel){e.preventDefault();e.stopPropagation();if(panel==='session-end')return;if(panel==='animation')endSequence(true);else close();}if(e.key==='Tab'&&panel){const list=[...overlay.querySelectorAll('button:not(:disabled),a,input')].filter(el=>!el.hidden);const first=list[0],last=list.at(-1);if(e.shiftKey&&document.activeElement===first){last?.focus();e.preventDefault();}else if(!e.shiftKey&&document.activeElement===last){first?.focus();e.preventDefault();}}});
   },
-  enter(){if(state?.mail().phase==='finished'){if(!finalSleep){world.setArea('den');world.sequence('sleep',{hold:true});finalSleep=true;}showSessionEnd();return;}world?.pause(!!panel);if(state?.mail().phase==='to-mailman')world?.summonMailman();renderHotspots();syncMail();},leave(){world?.pause(true);}
+  enter(){if(state?.mail().phase==='finished'){if(!finalSleep){world.setArea('den');world.sequence('sleep',{hold:true});finalSleep=true;}showSessionEnd();return;}world?.pause(!!panel);if(state?.mail().phase==='to-mailman'&&!thanking)world?.summonMailman();renderHotspots();syncMail();},leave(){world?.pause(true);}
 });
+// Right after its Rätsel a friend says thank you, at its own place (js/friends/thanks/). Nothing of it is counted or kept:
+// the letter is done before it begins, and whatever happens the way goes on as without it.
+async function thank(id,onward=()=>{}){
+  if(!world.thanks?.has(id)){onward();return;}
+  thanking=id;root.classList.add('ff-thanking');renderHotspots();world.mailTarget(null);
+  const done=()=>{if(thanking!==id)return;thanking=null;root.classList.remove('ff-thanking');tests?.sky();renderHotspots();syncMail();onward();};
+  if(!await world.thanks.start(id,{cue:c=>audio.cue(c),done})&&!world.thanks.on)done();
+}
 // Shared book callbacks return to the paused world before opening a round/saved sheet.
 FK.friendsPuzzleCompleted=id=>{
   const matching=state.mail().host===id;
-  if(matching&&state.mail().phase==='to-friend'&&!state.completeMail(id)){saveStatus();return;}
+  const helped=matching&&state.mail().phase==='to-friend';
+  if(helped&&!state.completeMail(id)){saveStatus();return;}
+  if(helped&&world.thanks?.has(id))thanking=id;
   if(FK.current()!=='friends')FK.go('friends');
   go(state.mail().phase==='den-letter'?'den':'forest');
+  if(thanking)thank(id,()=>onward(matching));else onward(matching);
+};
+function onward(matching){
   if(matching&&state.mail().phase==='return-home'){syncMail();say('Alle Briefe geschafft. Folge dem Pfeil nach Hause zum Schlafen.');}
   if(matching&&state.mail().phase==='to-mailman'){world.summonMailman();syncMail();state.record('courier_waiting',{distance:Math.round(Math.hypot(world.position.x-world.mailman.x,world.position.z-world.mailman.z)*10)/10});say('Danke fürs Helfen! Der Briefträger wartet mit einem neuen Brief auf dich. Folge dem Pfeil.');}
-};
+}
 FK.friendsStartRound=id=>{if(area==='forest')act(id);};
 FK.friendsStartSession=limit=>{
   if(!state.startLetterSession(limit)){saveStatus();return false;}

@@ -24,11 +24,11 @@ export function waterMaterial(look, fog) {
   return look.M.water = new THREE.ShaderMaterial({
     name: 'water', transparent: true, premultipliedAlpha: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true,
     uniforms: {uTime: {value: 3.7}, uNoise: {value: look.T.noise}, uWaves: {value: look.T.waves}, uShallow: {value: C('#6fb39c')}, uMid: {value: C('#1c6f72')}, uDeep: {value: C('#08303c')}, uFoam: {value: C('#f4faf4')}, uPeat: {value: C('#57512b')}, uBog: {value: C('#26281a')}, uWeed: {value: C('#5d7430')}, uSky: {value: C('#dcefe6')}, uLeaf: {value: C('#2d5a35')}, uSun: {value: C('#fff1c8')}, uDay: {value: C('#ffffff')}, uSunDir: {value: fog.sunDir},
-      uMirror: mirrorAt.map, uMirrorM: mirrorAt.matrix, uMirrorOn: mirrorAt.on, uNow: waterNow, uRings: ringsAt, uStones: stonesAt, fogColor: {value: fog.color}, fogNear: {value: fog.near}, fogFar: {value: fog.far}},
+      uMirror: mirrorAt.map, uMirrorM: mirrorAt.matrix, uMirrorOn: mirrorAt.on, uNow: waterNow, uRings: ringsAt, uStones: stonesAt, uOpen: {value: new THREE.Vector3(0, 0, 0)}, fogColor: {value: fog.color}, fogNear: {value: fog.near}, fogFar: {value: fog.far}},
     vertexShader: 'attribute vec3 wa;varying vec2 vUv;varying vec3 vW,vA;varying float vFog;void main(){vUv=uv;vA=wa;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vec4 mv=viewMatrix*w;vFog=-mv.z;gl_Position=projectionMatrix*mv;}',
     // wa = (1 for a stream, up to 2 where it is still a thread of water / 0 for still water, depth 0…1 of still water / how steeply a stream falls, fade: a stream's
     // loose ends and where a pool gives way to its brook); in a stream uv = (0…1 across it, metres downstream)
-    fragmentShader: `uniform float uTime;uniform sampler2D uNoise,uWaves,uMirror;uniform mat4 uMirrorM;uniform vec2 uMirrorOn;uniform vec4 uNow;uniform vec3 uShallow,uMid,uDeep,uPeat,uBog,uWeed,uFoam,uSky,uLeaf,uSun,uDay,uSunDir,fogColor;uniform vec4 uRings[6],uStones[8];uniform float fogNear,fogFar;varying vec2 vUv;varying vec3 vW,vA;varying float vFog;
+    fragmentShader: `uniform float uTime;uniform sampler2D uNoise,uWaves,uMirror;uniform mat4 uMirrorM;uniform vec2 uMirrorOn;uniform vec4 uNow;uniform vec3 uShallow,uMid,uDeep,uPeat,uBog,uWeed,uFoam,uSky,uLeaf,uSun,uDay,uSunDir,fogColor;uniform vec4 uRings[6],uStones[8];uniform vec3 uOpen;uniform float fogNear,fogFar;varying vec2 vUv;varying vec3 vW,vA;varying float vFog;
     float drops(vec2 p,float t){vec2 c=floor(p),f=fract(p)-.5;float h=fract(sin(dot(c,vec2(12.99,78.23)))*43758.5),k=fract(t*.9+h),r=length(f-(vec2(fract(h*17.),fract(h*31.))-.5)*.4)-k*.42;return sin(r*42.)*exp(-r*r*260.)*(1.-k)*(1.-k);}
     void main(){
       float flow=min(vA.x,1.),young=max(vA.x-1.,0.),t=uTime;vec2 p=vW.xz;
@@ -53,10 +53,10 @@ export function waterMaterial(look, fog) {
       vec3 body=mix(uShallow,uMid,smoothstep(.0,.36,depth));body=mix(body,uDeep,smoothstep(.22,.95,depth)*.92*(1.-.6*pool));
       body+=uMid*max(0.,high)*.55*(1.-bog);body=mix(body,mix(uPeat,uBog,smoothstep(.02,.4,depth)),max(bog,.75*pool));
       float thick=mix(1.-exp(-max(depth,0.)*mix(4.6,11.,bog)*(1.-.92*pool)),.78-.42*smoothstep(.45,1.,across)-.12*young,flow);
-      // duckweed: a dull green film of small leaves, thick at the bank, in loose islands farther out
+      // duckweed: a dull green film of small leaves, thick at the bank, in loose islands farther out (uOpen: x, z and how far round it something has pushed it aside)
       float weed=0.,lod=max(0.,log2(vFog*.1));
       if(bog>.01&&flow<.5){float w=textureLod(uNoise,p*.06+a*.015+vec2(t*.0012,0.),0.).r,n=textureLod(uNoise,p*1.3,lod*.7).r,e=textureLod(uNoise,p*.42+.3,0.).r;
-        weed=bog*smoothstep(.53,.68,w+.19*(1.-smoothstep(.03,.34,depth))+(e-.5)*.3+(n-.5)*.42)*smoothstep(.0,.06,depth)*.85;body=mix(body,uWeed*(.4+.9*n),weed);thick=max(thick,weed);}
+        weed=bog*smoothstep(.53,.68,w+.19*(1.-smoothstep(.03,.34,depth))+(e-.5)*.3+(n-.5)*.42)*smoothstep(.0,.06,depth)*.85;if(uOpen.z>0.)weed*=smoothstep(uOpen.z-.1,uOpen.z+.12,length(p-uOpen.xy)+(n-.5)*.5+(e-.5)*.3);body=mix(body,uWeed*(.4+.9*n),weed);thick=max(thick,weed);}
       body*=uDay;
       // the net of light on the bed, where the water is clear enough to see it
       // (textures inside a branch are looked up with their sharpness given: phones cannot work it out there)

@@ -522,3 +522,10 @@ Poses of the plush friends flow into each other over .24 s, both paws hold the s
 - **Branches, sticks and roots** made with `limb` in `world/big/craft.js` had their triangles the wrong way round, so one looked at the hollow inside of the far half. They are solid now: Biber's dam and lodge, Dachs' bank, the old trees, the rope ladder. Moved with them: Waldkauz and his branch, the root over Dachs' main entrance and the thin roots beside it, whose ends now lie in the earth. The rooms inside look the same; what stands on branches and stumps there still does. Checked before and after from close by.
 - **Eichhörnchen's acorn** is no longer painted onto the belly but held: by both paws while they are together, by one when they part. Looked at in all greetings, idle gestures, duets, running, digging and sleep.
 - No new pictures, colours or models. The owner approved both repairs from pictures of Waldkauz, the dam and the acorn; Dachs' bank was shown to him afterwards.
+
+## 28 December 2026: the friends' thank-yous (version 13, development)
+
+- After the fifth Aufgabe eleven friends say thank you at their own place; the owner marked each of them good on the plan page (sixth and seventh draft). The Blaumeise follows when hers is approved.
+- Over the forest lie only a small warm light on what may be touched, a thin ring where the finger was, a pale fade between two places and a round paper button with the familiar arrow. No text, no hand, no counter.
+- Same cast, same forest; new are only small things and animals: skis, Marroni and fire, reed and Kaulquappen, Siebenschläfer, three kinds of small birds, a dream of flying. Filmed from beginning to end in the game on a phone, single moments at iPad size.
+- For the Eichhörnchen's scene the tall plants between camera and friends lie flat; on a phone they covered the lower third. The raspberry at the ant hill is no longer free: it is the Eisvogel's present. Dachs' bank has three ways in, all wide enough for Fuchs.

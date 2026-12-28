@@ -124,7 +124,7 @@ export function createTerrain() {
       out.h = SET.H * shape * (1 + wob * (1 - rn)); out.top = sstep(.7, .3, rn); }
     // dug earth: the face round the entrances and a fan of thrown-out soil in front, a smaller one at the side hole
     const n = fbm(x * .9 + 4, z * .9 - 2) - .5, fan = Math.abs(s) - (.8 + Math.max(0, f - 1.8) * .55) + n * .9, face = front * sstep(.45, .7, rn) * sstep(1.25, .95, rn) * sstep(1.9, 1.1, Math.abs(s));
-    const side = Math.hypot(f - 1.55, s + 1.95) - .7 + n * .5;
+    const side = Math.min(Math.hypot((f - 1.95) * .8, s + 1.46), Math.hypot((f - 1.5) * .8, s - .98)) - .74 + n * .5;   // the two ways in up in the slope
     out.dug = Math.max(face * .9, sstep(.4, -.3, fan) * sstep(1.4, 2.1, f) * sstep(4.3 + n * 1.2, 3.3 + n, f), sstep(.35, -.25, side) * .85);
     return out;
   }

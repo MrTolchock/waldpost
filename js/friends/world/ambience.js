@@ -23,7 +23,7 @@ export function createAmbience({scene, camera, canvasTex, terrain, groundY, rand
         void main(){const float S=22.;vec3 p;p.xz=uCentre.xz+mod(aSeed.xz*S-uCentre.xz+S*.5,S)-S*.5;float t=uTime*(.25+aSeed.w*.3)+aSeed.y*40.;
           p.x+=sin(t)*1.2+sin(t*2.3)*.3;p.z+=cos(t*.8)*1.1;p.y=uCentre.y+.5+aSeed.y*1.8+sin(t*1.7)*.35;
           float blink=pow(max(0.,sin(uTime*(1.1+aSeed.x)+aSeed.z*30.)),4.);vGlow=blink*uAmount*step(aSeed.w,.35+.65*uAmount);
-          vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=.38*uScale/-mv.z;gl_Position=projectionMatrix*mv;}`,
+          vec4 mv=modelViewMatrix*vec4(p,1.);vGlow*=smoothstep(1.6,3.8,-mv.z);gl_PointSize=.38*uScale/max(1.,-mv.z);gl_Position=projectionMatrix*mv;}`,   // none dazzles right before the camera
       fragmentShader: 'uniform sampler2D uMap;varying float vGlow;void main(){vec4 c=texture2D(uMap,gl_PointCoord);if(vGlow<.01)discard;gl_FragColor=vec4(c.rgb*c.a*vGlow,1.);}'}));
   flies.name = 'dusk fireflies'; flies.frustumCulled = false; flies.renderOrder = 6; flies.visible = false; scene.add(flies);
 

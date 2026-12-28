@@ -24,7 +24,7 @@ export function createLiveliness(parts, id, gestures) {
   const rest = new Map(); for (const o of [...p.arms, ...p.ears, ...p.eyes, p.head, p.tail]) if (o) rest.set(o, {s: o.scale.clone(), r: o.rotation.clone()});
   const earBack = p.ears.map(() => spring(170, 11)), earSide = p.ears.map(() => spring(150, 9)), tailSide = spring(70, 6.5), tailUp = spring(90, 7), give = spring(260, 15), lean = spring(90, 12), yaw = spring(42, 11), pitch = spring(42, 11);
   const nature = NATURE[id] || NATURE.fox, own = nature.idle;
-  let was = null, vy = 0, h0 = 0, clock = Math.random() * 9, still = 0, next = 3 + Math.random() * 5, idle = null, greet = null, lastIdle = '';
+  let was = null, vy = 0, h0 = 0, clock = Math.random() * 9, still = 0, next = 3 + Math.random() * 5, idle = null, greet = null, lastIdle = '', held = 0;
   /** Before the shared poses: what this layer bends goes back to rest. */
   function reset() { for (const [o, r] of rest) { o.scale.copy(r.s); if (p.ears.includes(o)) o.rotation.copy(r.r); else if (p.eyes.includes(o)) o.rotation.y = r.r.y; } }
   /** After them. `group` is the character's own group in the world; its movement drives the springs. */
@@ -42,8 +42,8 @@ export function createLiveliness(parts, id, gestures) {
     if (!idle && still > next) { const list = Math.random() < .68 ? own.filter(k => k !== lastIdle) : ['round', 'sway'], kind = list[Math.floor(Math.random() * list.length)] || own[0]; if (kind in GESTURES) lastIdle = kind; idle = {kind, t: 0}; }
     if (idle) { const mine = GESTURES[idle.kind], [dur, pose] = mine || IDLES[idle.kind]; idle.t += dt; if (idle.t >= dur) { idle = null; still = .01; next = 2 + Math.random() * 5; } else if (mine) gestures.play(idle.kind, idle.t / dur, clock); else if (id !== 'squirrel' && id !== 'deer' && id !== 'ibex' || idle.kind !== 'round') pose(p, idle.t / dur, clock); }
     // gaze
-    const at = state.lookAt, w = at ? (act === 'sleep' ? 0 : busy || (idle && idle.kind in GESTURES) ? .25 : state.attend || greeting ? .45 : moving ? .7 : 1) : 0, ty = at ? clamp(at.yaw, -1.15, 1.15) * w : 0, tp = at ? clamp(at.pitch || 0, -.45, .5) * w : 0; yaw.step(dt, ty); pitch.step(dt, tp);
-    if (p.head) { p.head.rotation.y = p.head.rotation.y * (1 - .8 * w) + yaw.x * .8; p.head.rotation.x += pitch.x; p.head.rotation.z += yaw.x * -.08; } if (p.body && act !== 'sleep') p.body.rotation.y += yaw.x * .2;
+    const at = state.lookAt, w = at ? (act === 'sleep' ? 0 : busy || (idle && idle.kind in GESTURES) ? .25 : state.attend || greeting ? .45 : moving ? .7 : 1) : 0, ty = at ? clamp(at.yaw, -1.15, 1.15) * w : 0, tp = at ? clamp(at.pitch || 0, -.45, .5) * w : 0; yaw.step(dt, ty); pitch.step(dt, tp); held += (w - held) * Math.min(1, dt * 9);
+    if (p.head) { p.head.rotation.y = p.head.rotation.y * (1 - .8 * held) + yaw.x * .8; p.head.rotation.x += pitch.x; p.head.rotation.z += yaw.x * -.08; } if (p.body && act !== 'sleep') p.body.rotation.y += yaw.x * .2;
     p.eyes.forEach(e => { e.rotation.y += yaw.x * .1; });
     if (act === 'sleep') return;
     // squash and stretch from the height of a hop
@@ -56,5 +56,5 @@ export function createLiveliness(parts, id, gestures) {
     // a raised arm reaches further
     for (const a of p.arms) { const up = Math.max(Math.abs(a.rotation.x), Math.abs(a.rotation.z)); a.scale.y *= 1 + .5 * THREE.MathUtils.smoothstep(up, 1.3, 2.3); }
   }
-  return {reset, apply};
+  return {reset, apply, get now() { return greet && greet.t < HELLO ? 'hello' : idle?.kind || ''; }};
 }

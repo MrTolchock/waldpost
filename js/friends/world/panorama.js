@@ -7,7 +7,7 @@
 import {THREE} from '../../scene/materials.js';
 import {vnoise as noise, sstep, lerp, clamp} from './noise.js';
 
-const W = 2048, H = 512, ARC = 2.1, LOW = -.06, HIGH = .3;   // the picture's width in radians, its lowest and highest line
+const W = 2048, H = 512, ARC = 2.1, LOW = -.06, HIGH = .3; export const PICTURE = {arc: ARC, low: LOW, high: HIGH};   // the picture's width in radians, its lowest and highest line
 
 // ridges: folded noise, each finer fold rougher where the mountain is already high
 function relief(x, z, far) {
@@ -81,7 +81,7 @@ export function createPanorama({scene, sky, sun, behind, last}) {
     }
     const t = new THREE.DataTexture(data, W, H); t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; u.uMap.value = t;
   }
-  return {steps, get ready() { return !!u.uMap.value; },
+  return {steps, get ready() { return !!u.uMap.value; }, get map() { return u.uMap.value; },
     /** k: how much of it shows (0…1). True once it stands for the whole sky, so that the other layers can rest. */
     update(k, eye, time, dusk, rain, picture) {
       u.uAlps.value = picture || null; const on = k > .01 && !!u.uMap.value && !!picture, full = on && k > .995; veil.visible = on && !full; whole.visible = full; if (!on) return false;

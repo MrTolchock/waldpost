@@ -9,7 +9,7 @@
    `grow`: what is meant to change its size, or creeps out of a hole. KNOWN below keeps them for the scenes there are. More options: stage.cjs.
    It sees what is a mesh, or one of at most 40 instances; not what only a shader moves, nor crumbs among many, nor whether it looks alive: for that, film.cjs. */
 const {read, open} = require('./stage.cjs'), measure = require('./measure.cjs'), scene = read(process.argv.slice(2)), {opt} = scene;
-const KNOWN = {butterfly: {fly: 'peacock wing'}, catchfly: {fly: 'moth'}, stag: {fly: 'stag beetle', grow: 'stag beetle'}, woodpecker: {fly: 'woodpecker', grow: 'ant hole'}, ants: {fly: 'needles they carry', grow: 'needles they carry'}, stone: {grow: 'worm,louse,beetle'}, snowball: {grow: 'snowball,lump of snow'}, mole: {grow: 'molehill,ridge of the mole'}, clock: {light: 'seeds'}};
+const KNOWN = {butterfly: {fly: 'peacock wing'}, catchfly: {fly: 'moth'}, stag: {fly: 'stag beetle', grow: 'stag beetle'}, woodpecker: {fly: 'woodpecker', grow: 'ant hole'}, stone: {grow: 'worm,louse,beetle'}, snowball: {grow: 'snowball,lump of snow'}, mole: {grow: 'molehill,ridge of the mole'}, clock: {light: 'seeds'}};
 for (const [k, v] of Object.entries(KNOWN[scene.kind?.replace(/2$/, '')] || {})) opt[k] = [opt[k], v].filter(Boolean).join();
 if (!scene.kind) { console.error('node tools/secrets/motion.cjs <kind> [place] [seconds] …'); process.exit(2); }
 

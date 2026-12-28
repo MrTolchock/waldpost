@@ -33,7 +33,7 @@ export const GESTURES = {
   dignity: [2.7, (g, u, t) => { const k = during(u, .04, 1, .12), n = arc(u, .15, .42) + arc(u, .48, .7); g.squash(.09 * k); g.body.rotation.x -= .13 * k; for (const i of [0, 1]) g.arm(i, .4, .75, k); g.head.rotation.x += .5 * n - .16 * k; const st = arc(u, .74, .84); if (g.legs[1]) g.legs[1].rotation.x -= .8 * st; g.arm(1, -.3, 2.1, during(u, .76, 1, .06)); return n > .3 ? 'bliss' : 'proud'; }],
   // wings instead of paws: up into the air, a loop of the head, wings wide
   flutterhello: [2.7, (g, u, t) => { const k = during(u, .04, .62, .1), w = during(u, .62, 1, .08); g.root.position.y += (.16 + sin(t * 9) * .03) * k; g.flap(30, k); g.flap(12, w * .8); g.body.rotation.z += sin(t * 7) * .2 * (k * .5 + w); g.body.rotation.x -= .2 * k; return {mood: u < .6 ? 'delighted' : 'sing', say: w}; }],
-  finwave: [2.7, (g, u, t) => { const j = arc(u, .08, .42), w = during(u, .42, 1, .08); g.root.position.y += j * .5; g.root.rotation.x = (clamp((u - .08) / .34, 0, 1) - .5) * 2 * (j > 0 ? 1 : 0); for (const i of [0, 1]) g.arm(i, 0, .5 + sin(t * 16) * .6, Math.max(j, w)); g.body.rotation.z += sin(t * 6) * .22 * w; g.wag(16, .5); return {mood: u < .42 ? 'delighted' : 'friendly', say: w * .8}; }],
+  finwave: [2.7, (g, u, t) => { const j = arc(u, .08, .42), w = during(u, .42, 1, .08); g.root.position.y += j * .5; g.root.rotation.x = -.85 * sin(clamp((u - .08) / .34, 0, 1) * PI * 2); for (const i of [0, 1]) g.arm(i, 0, .5 + sin(t * 16) * .6, Math.max(j, w)); g.body.rotation.z += sin(t * 6) * .22 * w; g.wag(16, .5); return {mood: u < .42 ? 'delighted' : 'friendly', say: w * .8}; }],
 
   /* ---- as long as it lasts (the den and the branch): a wave, joy, a bite to eat ---- */
   // the same for a moment: the paw goes up, waves and comes down again
@@ -115,7 +115,7 @@ export function createGestures(parts, face, id) {
   const paws = arms.map(a => face?.paw(a) || new THREE.Vector3(0, -.2, .03)), spots = face?.spots || {}, body = p.body;
   p.paws = paws;
   let expression = null;
-  const g = {root: p.root, body, tail: p.tail || null, ears: p.ears || [], legs: p.legs || [], wings: p.wings || [], head: p.head || ghost,
+  const g = {root: p.root, body, tail: p.tail || null, ears: p.ears || [], legs: p.legs || [], wings: p.wings || [], head: p.head || ghost, paws,
     squash(k) { body.scale.y *= 1 + k; body.scale.x *= 1 - k * .55; body.scale.z *= 1 - k * .55; },
     bow(a) { body.rotation.x += a; body.position.y += .2 * (1 - Math.cos(a)); body.position.z -= .2 * sin(a); g.legs.forEach(l => { l.rotation.x -= a; }); },
     arm(i, x, z, k) { const a = arms[i]; if (!a || k <= 0) return; k = Math.min(1, k); a.rotation.x += (x - a.rotation.x) * k; a.rotation.z += ((i ? 1 : -1) * z - a.rotation.z) * k; if (a.rotation.y) a.rotation.y *= 1 - k; },
