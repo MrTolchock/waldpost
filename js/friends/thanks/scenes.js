@@ -19,6 +19,7 @@ import {createNut} from './nut.js';
 import {createGrains} from './grains.js';
 import {createFlight} from './flight.js';
 import {createBurrow} from './burrow.js';
+import {createChicks} from './chicks.js';
 
 const seat = (p, k) => { if (p.body) p.body.position.y -= .11 * k; p.legs.forEach((l, i) => { l.rotation.x += (-1.4 - l.rotation.x) * k; l.rotation.z += (i ? 1 : -1) * .16 * k; }); };
 /* What Fuchs does with a thing that a friend hands him; the raspberry and the skis have their own. */
@@ -44,7 +45,7 @@ function createMist(scene) {
 
 /* How calmly each scene runs. Whatever leaps, falls or is thrown runs at its natural speed meanwhile (`quick`, or `brisk` of the scene), because
    slower it would float. */
-const CALM = {burrow: .72, flight: .85, reed: .70, clouds: .66, grains: .70, nut: .62, marroni: .70, company: .70, sticks: .86, raspberry: .78, skis: .62};
+const CALM = {chicks: .66, burrow: .72, flight: .85, reed: .70, clouds: .66, grains: .70, nut: .62, marroni: .70, company: .70, sticks: .86, raspberry: .78, skis: .62};
 
 export function createThanks({forest, weather, ui, sound = () => {}}) {
   const camera = forest.camera, world = forest.world, D = createDirector(), V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), ground = (x, z) => world.groundY(x, z), Y = V(0, 1, 0), own = new THREE.PerspectiveCamera(), ray = new THREE.Raycaster(), q = V();
@@ -158,7 +159,7 @@ export function createThanks({forest, weather, ui, sound = () => {}}) {
   function* finish(to = null) { yield .3; close(to); for (;;) yield null; }
 
   const c = {THREE, V, drop, spray, mist, toPaw, inBoth, pawsOf, crown, finish, forest, weather, world, ground, D, cam, fox, ui, sound, fit, cut, glide, closer, away, enter, free, place, face, walk, pose, show, ground3, beside, turned, gift, dip, quick, turn, enough, seen, apart, touch, get stage() { return stage; }, get t() { return t; }, get idle() { return idle; }, rest() { idle = 0; }, snap() { closeBy.value = .6; }};
-  const make = {raspberry: createRaspberry, skis: createSkis, sticks: createSticks, marroni: createMarroni, reed: createReed, company: createCompany, clouds: createClouds, nut: createNut, grains: createGrains, flight: createFlight, burrow: createBurrow};
+  const make = {raspberry: createRaspberry, skis: createSkis, chicks: createChicks, sticks: createSticks, marroni: createMarroni, reed: createReed, company: createCompany, clouds: createClouds, nut: createNut, grains: createGrains, flight: createFlight, burrow: createBurrow};
   const api = {
     D, cam, fox, get scene() { return act && scenes[act]; }, get kind() { return act; }, get phase() { return act ? scenes[act].phase : null; },
     start(kind, from) { this.leave(); act = kind; scenes[kind] ||= make[kind](c); t = idle = brisk = 0; D.tempo = tempo = CALM[kind] || 1; scenes[kind].start(from); },

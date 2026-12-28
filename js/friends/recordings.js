@@ -69,6 +69,7 @@ export const TAKES = {
   hum: [0.05, [[114.063, 4.5]]],   // the stag beetle's flight, as long as it lasts: nearest after 2 s, as quiet as the bee
   chirp: [0.07, [[143.503, 2.54]], true],   // the field cricket behind the meadow; its wings beat with it (CHIRPS in world/secrets/cricket.js)
   yaffle: [0.13, [[108.316, 2.48], [111.056, 2.44]]],
+  beg: [0.075, [[146.431, 0.47], [147.101, 0.35], [147.651, 0.36], [148.211, 0.62], [149.031, 0.56], [149.791, 0.38], [150.371, 0.36]]],   // hungry young tits, one call of two or three notes at a time (thanks/chicks.js)
 };
 
 export function createRecordings(ctx, read) {

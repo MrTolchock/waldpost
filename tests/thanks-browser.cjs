@@ -29,6 +29,6 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
  }
  // going home in the middle of it ends it without a word
  const home=await page.evaluate(async()=>{await FK.friendsThanks.start('mouse',{cue(){},done(){window.ended='never';}});await begun();FK.friendsStartSession(1);go(33);return {on:FK.friendsThanks.on,area:FK.friendsView().area,ended:window.ended,stage:!!FK.friendsForest.stage};});
- assert.deepEqual(home,{on:false,area:'den',ended:'ibex',stage:false});
+ assert.deepEqual(home,{on:false,area:'den',ended:'bird',stage:false});
  assert.deepEqual(errors,[]);await browser.close();console.log('Thank-yous: played, left early, ended by themselves, and the letters went on.');
 })().catch(error=>{console.error(error);process.exit(1);});
