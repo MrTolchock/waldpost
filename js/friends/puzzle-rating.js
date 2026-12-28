@@ -18,6 +18,17 @@
   const round2=x=>Math.round(x*100)/100;
   // Moves get smaller as evidence grows; the child keeps a floor so she can always climb further.
   const kChild=n=>Math.max(0.25,0.6/(1+n/10)),kItem=n=>Math.max(0.05,0.4/(1+n/5));
+  /* A Rätsel that became part of another one: her two ratings become one, each with the weight of its answers. The
+     Aufgaben keep their IDs and so their own ratings. */
+  function join(state,joined){
+    if(!state||!state.child)return state;
+    for(const [was,id]of Object.entries(joined||{})){
+      const a=state.child[id],b=state.child[was];if(!b)continue;
+      state.child[id]=a?{r:round2((a.r*a.n+b.r*b.n)/Math.max(1,a.n+b.n)),n:a.n+b.n}:b;delete state.child[was];
+      if(state.misses){state.misses[id]=Math.min(state.misses[id]||0,state.misses[was]||0);delete state.misses[was];}
+    }
+    return state;
+  }
   function blank(){return {version:1,child:{},subject:{},items:{},misses:{},seeded:false};}
   /* rank(puzzleId,item) → number (rank of the Aufgabe's written Stufe); subject(puzzleId) → Lernpfad id. */
   function create(state,{rank,subject,gentle=()=>false}){
@@ -68,20 +79,20 @@
     }
     return {state,expect,record,target,ready,choose,exhausted,replay,childRating,itemRating,start};
   }
-  const api={create,blank,P,GUESS_MS,TARGETS,SURE,EXHAUSTED,GENTLE};
+  const api={create,blank,join,P,GUESS_MS,TARGETS,SURE,EXHAUSTED,GENTLE};
   if(typeof module!=='undefined'){module.exports=api;return;}
   const FK=root.FK,C=()=>FK.puzzleCatalogue;
   // The ratings of whoever plays, bound to one storage key. K: the kindergarten child's own Stufen and Aufgaben
   // (js/friends/kindergarten.js) on the same scale, or null. events: her play log, for the first ratings.
   function ratings({key,K,events,keep=true}){
-    let saved=null;try{saved=JSON.parse(localStorage.getItem(key));}catch{}
+    let saved=null;try{saved=join(JSON.parse(localStorage.getItem(key)),FK.friendsLibrary?.JOINED);}catch{}
     const L=()=>K()||FK.puzzleLevels;
     const rank=(id,item)=>{const l=L().level(id,item);return L().step(l).rank;};
     const engine=create(saved,{rank,subject:id=>L()?.path(id)||id,gentle:()=>!!K()});
     const store=()=>{if(keep)try{localStorage.setItem(key,JSON.stringify(engine.state));}catch{}};
     const items=id=>K()?.items(id)||C()?.iterations(id)||[];
     const find=(id,itemId)=>L()?.has(id)?items(id).find(it=>it.id===itemId):null;
-    function seed(){if(engine.state.seeded)return;try{const list=events();if(!list)return;engine.replay(list,find);store();}catch{}}
+    function seed(){if(engine.state.seeded)return;try{const now=FK.friendsLibrary?.now||(id=>id),list=events()?.map(e=>e&&{...e,puzzleId:now(e.puzzleId)});if(!list)return;engine.replay(list,find);store();}catch{}}
     // A Stufe label for a rating: the hardest Stufe at which she solves three in four.
     // Not limited to the Rätsel's own Stufen, so a Rätsel that has become too easy shows it.
     function stufe(id,r){const memory=L().distribution(id)[0][0].startsWith('M'),steps=memory?L().MEMORY:L().SCALE,at=r-Math.log(3);let best=steps[0];for(const s of steps)if(s.rank<=at+0.25)best=s;return best;}

@@ -41,9 +41,9 @@ const games=[
   {
     "id": "add",
     "host": "fish",
-    "title": "Mengen addieren",
+    "title": "Addieren und abziehen",
     "picture": "fish-swim",
-    "screen": "puzzle"
+    "screen": "board"
   },
   {
     "id": "rocket",
@@ -85,13 +85,6 @@ const games=[
     "host": "kingfisher",
     "title": "Zahlennachbarn bestimmen",
     "picture": "neighbours",
-    "screen": "puzzle"
-  },
-  {
-    "id": "subtract",
-    "host": "fish",
-    "title": "Mengen abziehen",
-    "picture": "fish-swim",
     "screen": "puzzle"
   },
   {
@@ -152,6 +145,8 @@ const games=[
   },
 ];
 const hosts=Object.fromEntries(games.map(g=>[g.id,g.host]));
+// Rätsel that became part of another one: their saved results, play log and switches count there (version 14).
+const JOINED={subtract:'add'},now=id=>Object.hasOwn(JOINED,id)?JOINED[id]:id;
 function catalogue(){return games.map(g=>({...g}));}
 // The Rätsel for whoever plays now, as the parents switched them on (js/friends/choices.js).
 const kindergarten=()=>FK.player?.young?.()?FK.kindergarten:null;
@@ -194,5 +189,5 @@ function portrait(id){const pic=FK.friendsArt.portrait(id);pic.classList.add('fo
   // The skill (Zahlen, Formen, Lesen und Laute, Merken) that a letter to this friend trains: that of the Rätsel waiting there.
   function skill(host){const g=pick(host)||forPlayer().find(g=>g.host===host);return g&&FK.puzzleLevels?.subject(g.id)||null;}
   function complete(host,game){if(!game||FK.settings.get(own('active.'+host))===game)FK.settings.set(own('active.'+host),null);}
-FK.friendsLibrary={active:false,hosts,portrait,catalogue,launch,visit,canPlay,pick,skill,complete,forPlayer};
+FK.friendsLibrary={active:false,JOINED,now,hosts,portrait,catalogue,launch,visit,canPlay,pick,skill,complete,forPlayer};
 })();

@@ -127,9 +127,9 @@ function build(reader=currentReader(),{includeResources=false}={}){
  const shared=[hash(read('js/ui/gestures.js')),hash(read('js/ui/waldatelier-icons.js')),hash(read('js/ui/waldbuch.js')),hash(read('assets/forest-friends/puzzle-clearing.webp')),hash(read('fonts/andika-400.woff2')),hash(read('fonts/andika-700.woff2'))];
  const traceBody=moduleOf(read('js/screens/trace.js').toString()).body,dom=coreHelper('h'),textHelper=coreHelper('text');
  // A Rätsel in the forest itself has its own page and scene, and no picture cells: its fingerprint is their code (without comments).
- let boards;const boardCode=()=>boards||=hash({controls,selection,css:reader.css().includes('css/boards.css')&&postcss.parse(read('css/boards.css').toString()).nodes.filter(n=>n.type!=='comment').map(n=>n.toString()),code:['js/screens/board.js','js/friends/boards/stage.js','js/friends/boards/scene.js'].map(file=>normal(acorn.parse(read(file).toString(),{ecmaVersion:'latest',sourceType:'module'})))});
+ const boards={},LAKE={add:['pool','trout','boom'].map(n=>'js/friends/boards/'+n+'.js')};const boardCode=id=>boards[id]||=hash({controls,selection,css:reader.css().includes('css/boards.css')&&postcss.parse(read('css/boards.css').toString()).nodes.filter(n=>n.type!=='comment').map(n=>n.toString()),code:['js/screens/board.js','js/friends/boards/stage.js','js/friends/boards/scene.js',...LAKE[id]||[]].map(file=>normal(acorn.parse(read(file).toString(),{ecmaVersion:'latest',sourceType:'module'})))});
  function scope(game,pool){
-  if(game.screen==='board')return {definition:hash({puzzle:contract(C.puzzle(game.id)),items:pool.map(task)}),structure:boardCode(),reviewStructure:boardCode(),pictures:[],portraitCells:[]};
+  if(game.screen==='board')return {definition:hash({puzzle:contract(C.puzzle(game.id)),items:pool.map(task)}),structure:boardCode(game.id),reviewStructure:boardCode(game.id),pictures:[],portraitCells:[]};
   const items=pool.map(it=>it.question),kinds=[...new Set(items.map(q=>q.kind))],refs=new Set(['forest-leaf','forest-flower']),portraits=new Set([game.host]);
   for(const q of items){
    for(const value of strings(q)){if(value.startsWith('scene:'))value.slice(6).split('+').forEach(x=>refs.add(x));else refs.add(value);}

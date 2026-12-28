@@ -1,11 +1,11 @@
-/* The screen of the Rätsel that are played in the forest itself (Waage, Walduhr): no paper and no frame, the 3D forest
+/* The screen of the Rätsel that are played in the forest itself (Waage, Walduhr, the pool of the Fisch): no paper and no frame, the 3D forest
    fills it, and only the question, the answer cards and the way back lie on it. Everything seen in 3D belongs to
    js/friends/boards/; rounds, records, reviews and the letters work exactly as on the painted page (js/screens/puzzle.js).
    A page of its own, so that a change here never reopens a review of the painted Rätsel. */
 (function () {
   'use strict';
-  const FK=window.FK,h=FK.h,R=FK.puzzleRounds,AFTER=1900;
-  let root,backButton,page,touch,cover,context,ask,answers,low,status,session,game,host,origin,question,locked=false,alive=false,entered=false,timer=0,run=0,laid=null;
+  const FK=window.FK,h=FK.h,R=FK.puzzleRounds,AFTER=1900,PLACE={add:'lake'};
+  let root,backButton,page,touch,gate,cover,context,ask,answers,low,status,session,game,host,origin,question,locked=false,alive=false,entered=false,timer=0,run=0,laid=null;
   const S=()=>FK.friendsBoards,calm=()=>!!FK.reduced;
   const say=text=>{status.textContent=text;};
   const persist=()=>{if(!session.review&&!session.gallery)R.save(session);};
@@ -13,13 +13,14 @@
   function later(fn,delay){clearTimeout(timer);timer=setTimeout(()=>{if(!alive)return;if(document.hidden||document.querySelector('.modal')){later(fn,250);return;}fn();},delay);}
   function button(label,fn,cls,content=label){return h('button',{type:'button',class:'bd-tile '+cls,'aria-label':label,onclick:event=>{FK.sound.tick();FK.playLog?.button(label,event.currentTarget);fn();}},content);}
   function wrong(value,text){say(text);if(!session.review)FK.playLog?.answer(value,false,text);}
-  function solved(node,value){
+  /** `shown`: the scene first shows why the answer is right, then calls back. */
+  function solved(node,value,shown=done=>done(),after=AFTER){
     if(locked)return;
     if(session.review&&!FK.puzzleReview.sessionDecision(session,'approved')){FK.puzzleReview.saveFailure(()=>solved(node,value));return;}
     locked=true;session.solved=true;persist();root.querySelector('.review-reject')?.setAttribute('disabled','');
     node?.classList.add('is-right');for(const b of answers.children)b.disabled=true;
-    FK.sound.right();say('Das passt!');S().solved(slices(session.round+1));
-    if(!session.review)FK.playLog?.answer(value,true);later(advance,AFTER);
+    if(!session.review)FK.playLog?.answer(value,true);const mine=run;
+    shown(()=>{if(mine!==run||!alive)return;FK.sound.right();say('Das passt!');S().solved(slices(session.round+1));later(advance,after);});
   }
   // A review can hold more than five Aufgaben: the five slices then stand for the whole queue, as the leaves do.
   const slices=n=>{const total=session.questions.length;return total?Math.floor(5*n/total):5;};
@@ -67,13 +68,26 @@
   }
   function turned(time,rest){for(const b of answers.children)b.classList.remove('is-wrong');touch.setAttribute('aria-valuetext',spoken(time));touch.setAttribute('aria-valuenow',((Math.round(time)%720)+720)%720);if(rest){session.work.time=time;persist();FK.playLog?.place?.('hands',{time});}}
 
-  const renderers={balance:renderBalance,clock:renderClock};
+  // ── Pool of the Fisch: she opens the logs and the trout swim in or out. She may answer before or after. ──
+  const sum=(q,n)=>q.a+(q.kind==='add'?' + ':' − ')+q.b+' = '+n;
+  const words=(line,text)=>ask.replaceChildren(h('span',{class:'bd-sum',text:line}),' ',h('span',{text}));
+  function renderPool(q){
+    words(sum(q,'?'),q.prompt);
+    for(const value of q.choices.slice().sort((a,b)=>a-b)){let node;node=button(String(value),()=>when(()=>{
+      if(value!==q.answer){node.classList.add('is-wrong');node.disabled=true;FK.sound.undo();S().shrug();wrong(value,'Schau nochmals.');S().swim();return;}
+      solved(node,value,done=>S().swim(()=>{ask.classList.add('is-good');words(sum(q,value),q.kind!=='add'?'Es bleiben '+value+(value===1?' Fisch.':' Fische.'):value>10?'10 und '+(value-10):'Es sind '+value+' Fische.');done();}),2100);
+    }),'bd-number');node.dataset.answer=value;answers.append(node);}
+  }
+  /** The closed logs as something to tap, where the scene says they are. */
+  function logs(at){gate.hidden=!at;if(at)Object.assign(gate.style,{left:at.x+'px',top:at.y+'px',width:at.w+'px',height:at.h+'px'});}
+
+  const renderers={balance:renderBalance,clock:renderClock,add:renderPool,subtract:renderPool};
   function draw(opening=false){
     clearTimeout(timer);run++;locked=false;laid=null;page.querySelectorAll('.bd-fly').forEach(n=>n.remove());
     if(!session.review&&!session.gallery&&!FK.friendsLibrary.canPlay(game)){FK.go('friends');return;}
     if(!session.review&&!FK.puzzleReview.ready(game)){blocked();return;}
     if(session.round===session.questions.length){finish();return;}
-    question=R.current(session);root.dataset.game=game;root.dataset.kind=question.kind;ask.classList.remove('is-cheer');answers.replaceChildren();answers.hidden=false;say('');
+    question=R.current(session);root.dataset.game=game;root.dataset.kind=question.kind;ask.classList.remove('is-cheer','is-good');answers.replaceChildren();answers.hidden=false;say('');
     if(!session.review)FK.playLog?.show(question);
     const total=session.questions.length,all=session.review&&FK.puzzleCatalogue.iterations(game);
     context.replaceChildren(session.review?h('b',{class:'bd-number-of',text:(all.findIndex(it=>it.id===session.iterationIds[session.round])+1)+' / '+all.length}):h('span',{class:'sr-only',text:session.round+' von '+total+' Aufgaben geschafft'}));
@@ -104,14 +118,14 @@
   }
   function blocked(){FK.playLog?.stop('review_required');S().close();low.classList.add('is-hidden');page.append(h('section',{class:'puzzle-review-blocked bd-ending'},FK.friendsLibrary.portrait(host),h('h2',{text:"Dieses Rätsel wartet auf Freigabe."}),h('p',{text:'Eine erwachsene Person prüft zuerst alle Aufgaben.'})));cover.classList.add('is-on');}
   const away=()=>FK.go(origin,session?.review?{reviewPuzzle:game}:{},{isBack:true});
-  // The Waldkauz pulls the thing up, then she stands in the forest again. A second tap does not wait for him.
+  // The Waldkauz pulls the thing up (the Fisch swims off), then she stands in the forest again. A second tap does not wait for him.
   function leave(){if(entered==='leaving'||!S()?.on||locked&&!answers.hidden&&session.round===session.questions.length){away();return;}entered='leaving';run++;clearTimeout(timer);locked=true;const mine=run;S().leave(()=>{if(alive&&mine===run)away();});}
 
   FK.screen('board',{
     build(el){
       root=el;backButton=FK.ui.topbar({stars:false,onBack:leave}).querySelector('.btn-back');
-      touch=h('div',{class:'bd-touch'});cover=h('div',{class:'bd-cover is-on','aria-hidden':'true'});context=h('div',{class:'puzzle-context bd-context'});ask=h('h2',{class:'bd-ask'});answers=h('div',{class:'bd-answers'});low=h('div',{class:'bd-low is-hidden'},ask,answers);status=h('p',{class:'sr-only',role:'status','aria-live':'polite'});
-      page=h('div',{class:'bd-page'},touch,low,cover,h('div',{class:'puzzle-context bd-back'},backButton),context,status);root.append(page);FK.play.bindTouch(root);
+      touch=h('div',{class:'bd-touch'});gate=h('button',{type:'button',class:'bd-gate',hidden:true,'aria-label':'Baumstämme öffnen',onclick:event=>{if(locked)return;FK.sound.tick();FK.playLog?.button('Baumstämme öffnen',event.currentTarget);S().swim();}});cover=h('div',{class:'bd-cover is-on','aria-hidden':'true'});context=h('div',{class:'puzzle-context bd-context'});ask=h('h2',{class:'bd-ask'});answers=h('div',{class:'bd-answers'});low=h('div',{class:'bd-low is-hidden'},ask,answers);status=h('p',{class:'sr-only',role:'status','aria-live':'polite'});
+      page=h('div',{class:'bd-page'},touch,gate,low,cover,h('div',{class:'puzzle-context bd-back'},backButton),context,status);root.append(page);FK.play.bindTouch(root);
       page.addEventListener('pointerdown',event=>{if(!event.target.closest('button')&&S()?.skip()){event.stopPropagation();event.preventDefault();}},true);
       touch.addEventListener('pointerdown',event=>{if(locked||!event.isPrimary||!S()?.on)return;const at=spot(event.clientX,event.clientY);
         if(question?.kind==='balance'){if(S().take(...at)){laid?.classList.remove('is-away');laid=null;delete session.work.laid;persist();}return;}
@@ -125,12 +139,12 @@
       alive=true;entered=true;game=params.game;const entry=FK.friendsLibrary.catalogue().find(g=>g.id===game);
       if(!entry||entry.screen!=='board'||!S()){FK.go(['puzzle-review','puzzle-gallery'].includes(params.returnTo)?params.returnTo:'friends');return;}
       origin=['puzzle-review','puzzle-gallery'].includes(params.returnTo)?params.returnTo:'friends';host=entry.host;root.dataset.host=host;root.setAttribute('aria-label',entry.title);
-      session=null;root.querySelector('.review-reject')?.remove();delete root.dataset.reviewIteration;page.querySelectorAll('.bd-ending').forEach(n=>n.remove());cover.classList.add('is-on');low.classList.add('is-hidden');
+      session=null;root.querySelector('.review-reject')?.remove();delete root.dataset.reviewIteration;page.querySelectorAll('.bd-ending').forEach(n=>n.remove());cover.classList.add('is-on');low.classList.add('is-hidden');gate.hidden=true;
       if(params.reviewIteration||params.reviewQueue||params.reviewRound)session=FK.puzzleReview.previewSession(game,params.reviewIteration);
       else if(params.gallery){session=FK.puzzleReview.gallerySession(game);if(!session){FK.go('puzzle-gallery');return;}}
       if(!session){if(!FK.friendsLibrary.canPlay(game)){FK.go('friends');return;}if(!FK.puzzleReview.ready(game)){blocked();return;}session=R.start(game);}
       root.classList.toggle('is-review',!!session.review);backButton.setAttribute('aria-label',session.review?"Zur Rätsel-Prüfung":session.gallery?"Zur Rätsel-Galerie":'Zurück zum Wald');
-      if(session.round<session.questions.length)S().open(page,{
+      if(session.round<session.questions.length)S().open(page,{place:PLACE[game]||'tree',gate:logs,
         text:yes=>low.classList.toggle('is-hidden',!yes),cover:yes=>cover.classList.toggle('is-on',yes),time:turned,failed:()=>{FK.ui.toast('Der Wald konnte nicht geladen werden.');away();},
         /** The room above the text, in the canvas's own pixels. */
         free(){const W=page.offsetWidth,H=page.offsetHeight,m=W<620?6:12,[,top]=spot(0,low.getBoundingClientRect().top);return {x:m,y:m,w:W-2*m,h:Math.max(H*.3,top-m*1.5)};}

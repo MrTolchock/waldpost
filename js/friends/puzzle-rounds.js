@@ -10,8 +10,7 @@
     'friends-bird':'Lies das Wort und die Wörter bei den Bildern. Wähle das Wort, das sich reimt.',
     'friends-beaver':'In jeder Reihe liegen die gleichen Dinge wie in der ersten Reihe. Welches Bild fehlt?',
     count:'Zähle nur die roten Marienkäfer zwischen den anderen Waldbewohnern. Wähle dann die Zahl.',
-    add:'Zähle die Fische in beiden Gruppen zusammen und wähle das Ergebnis.',
-    subtract:'Ein paar Fische schwimmen weg. Zähle, wie viele bleiben. Wähle dann die Zahl.',
+    add:'Lies die Rechnung. Tippe auf die Baumstämme, dann schwimmen die Fische in den Teich oder hinaus. Wähle die Zahl, die stimmt. Du kannst auch zuerst rechnen und danach zuschauen.',
     rocket:'Jede Fliege hat einen Platz. Zähle die freien Plätze.',
     picnic:'Ziehe die Beeren zu den Freunden, bis alle gleich viele haben. Du kannst Beeren zurück oder zu einem anderen Freund ziehen. Steht ein Satz da, dann lies zuerst, wer wie viele bekommt. Verteile alle Beeren und tippe auf das Häkchen.',
     syllable:'Sprich das Bildwort langsam. Zähle seine Silben und wähle die passende Zahl.',
@@ -50,10 +49,6 @@
     if(id==='add'){
       const [a,b]=mix([[2,3],[4,2],[3,4],[5,3],[6,4]],r)[round];
       return {...q,kind:'add',item:'fish-swim',prompt:'Wie viele Fische sind es zusammen?',a,b,answer:a+b,choices:numbers(a+b,12,random)};
-    }
-    if(id==='subtract'){
-      const [a,b]=mix([[5,2],[7,3],[4,1],[9,4],[10,6]],r)[round];
-      return {...q,kind:'subtract',item:'fish-swim',prompt:'Wie viele Fische bleiben?',a,b,answer:a-b,choices:numbers(a-b,10,random)};
     }
     if(id==='pattern'){
       const tokens=mix(['forest-leaf','forest-nut','forest-feather'],random),unit=[[0,0,1],[0,1,1],[0,1,2],[0,1,0,2],[0,0,1,2]][round].map(i=>tokens[i]);
@@ -144,7 +139,9 @@
   }
   // Separate from historical save keys and the transactional FriendsState records.
   const key='farbtupf.puzzles.'+(FK.player?.young?.()?FK.player.namespace()+'.':FK.DEV_SITE===true||new URLSearchParams(location.search).get('dev')==='1'?'development.':FK.player?.guest()?'guest.':'')+'v1';
-  let sessions={},previous={},legacy={},growth={},missed={},seen={};try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&saved.version===1){sessions=saved.sessions||{};previous=saved.previous||{};legacy=saved.legacy||{};growth=saved.growth||{};missed=saved.missed||{};seen=saved.seen||{};}}catch{}
+  let sessions={},previous={},legacy={},growth={},missed={},seen={};try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&saved.version===1){sessions=saved.sessions||{};previous=saved.previous||{};legacy=saved.legacy||{};growth=saved.growth||{};missed=saved.missed||{};seen=saved.seen||{};join();}}catch{}
+  // What was guessed or played lately in a Rätsel that is now part of another one counts there; its unfinished round is kept, but never continued.
+  function join(){for(const [was,id]of Object.entries(FK.friendsLibrary?.JOINED||{})){for(const book of [previous,missed,seen])if(Array.isArray(book[was])){book[id]=[...(book[id]||[]),...book[was]];delete book[was];}if(sessions[was]){legacy[was]=sessions[was];delete sessions[was];}}}
   const store=()=>localStorage.setItem(key,JSON.stringify({version:1,sessions,previous,legacy,growth,missed,seen}));
   const valid=(s,id)=>s&&s.id===id&&Number.isInteger(s.seed)&&s.seed>=0&&s.seed<=0xffffffff&&Number.isInteger(s.round)&&s.round>=0&&s.round<=5&&typeof s.solved==='boolean'&&s.work&&typeof s.work==='object'&&!Array.isArray(s.work);
   function save(session){if(session.review||session.gallery||!valid(session,session.id)||!instructions[session.id])return false;grow(session);sessions[session.id]=JSON.parse(JSON.stringify(session));try{store();}catch{FK.friends?.record('storage_error',{scope:'puzzle_round',puzzleId:session.id});return false;}return true;}

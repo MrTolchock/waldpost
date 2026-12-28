@@ -8,8 +8,7 @@
   const STEPS={
     compare:{'1.1':'Mengen bis 10 vergleichen','1.2':'Mengen bis 20 vergleichen'},
     count:{'1.1':'Bis 10 zählen','1.2':'Bis 15 zählen'},
-    add:{'1.1':'Plus bis 5','1.2':'Plus bis 10','1.3':'Plus bis 20 ohne Zehnerübergang','1.4':'Plus bis 20 mit Zehnerübergang'},
-    subtract:{'1.2':'Minus bis 5','1.3':'Minus bis 10','1.4':'Minus bis 20 ohne Zehnerübergang','2.1':'Minus bis 20 mit Zehnerübergang'},
+    add:{'1.1':'Plus bis 5','1.2':'Plus bis 10, minus bis 5','1.3':'Plus bis 20 ohne Zehnerübergang, minus bis 10','1.4':'Plus bis 20 mit Zehnerübergang, minus ohne','2.1':'Minus bis 20 mit Zehnerübergang'},
     neighbours:{'1.1':'Zahlennachbarn bis 10','1.2':'Zahlennachbarn bis 20','2.1':'Zahlennachbarn bis 100'},
     rocket:{'1.2':'Ergänzen bis 7','1.3':'Ergänzen bis 10','1.4':'Ergänzen bis 20'},
     picnic:{'1.2':'Bis 10 gerecht verteilen','1.3':'Bis 20 gerecht verteilen','1.4':'«Mehr als» lesen und verteilen','2.1':'«Doppelt so viele» lesen und verteilen','2.2':'Für drei Freunde lesen und verteilen'},

@@ -70,10 +70,7 @@
 .puzzle-meadow .puzzle-counter:nth-child(3n){transform:rotate(12deg)}.puzzle-meadow .puzzle-counter:nth-child(4n){transform:rotate(-10deg)}
 .puzzle-objects{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;justify-content:center;align-content:center;width:100%;max-width:300px;margin:auto;min-height:44px}
 .puzzle-objects>.puzzle-picture{width:100%;height:auto;aspect-ratio:1}
-.puzzle-addition{display:grid;grid-template-columns:1fr 32px 1fr;align-items:center;gap:16px}
-.puzzle-addition>section{border:1px solid #dbc8a5;background:#fff8e9;border-radius:20px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
-.puzzle-addition .forest-portrait{width:50px;height:50px}
-.puzzle-addition .puzzle-objects{min-height:110px}.puzzle-equation{margin:14px auto 0}
+.puzzle-equation{margin:14px auto 0}
 .puzzle-pattern{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:auto;max-width:740px}
 .puzzle-pattern-cell{display:grid;place-items:center;width:clamp(54px,8vw,74px);height:clamp(54px,8vw,74px);border:1px solid #cbb48d;border-radius:14px;background:#fffbef}
 .puzzle-pattern-cell .puzzle-picture{width:100%;height:100%}.gap{display:grid;place-items:center;font-size:36px;font-weight:700;border:2px dashed #b39360!important;background:#fff9e8}
@@ -138,8 +135,6 @@
 .puzzle-trace-objects{display:grid;grid-template-columns:repeat(5,32px);gap:3px}.puzzle-trace-objects>.puzzle-picture{width:32px;height:32px}
 .puzzle-trace-quantity[data-count="0"] .puzzle-trace-objects{display:block}.puzzle-trace-quantity[data-count="0"] .puzzle-picture{width:64px;height:48px}
 /* Reviewed tasks: centered quantities and direct manipulation with matching keyboard controls. */
-.puzzle-addition .puzzle-objects{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:4px;max-width:250px}
-.puzzle-addition .puzzle-objects>.puzzle-picture{width:clamp(30px,6vw,48px);height:auto;aspect-ratio:1}
 .puzzle-picnic-bank{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;min-height:58px;margin-bottom:16px;padding:8px;border:1px solid #d6c5a4;border-radius:16px;background:#fff9eb}
 .puzzle-picnic-friends{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .puzzle-picnic-place{min-width:0;padding:8px;border:1px solid #c9b68f;border-radius:16px;background:#fffaf0}
@@ -273,8 +268,6 @@
  .puzzle-paper:has(>.puzzle-scene>.puzzle-read-text:only-child)>.puzzle-answers>.puzzle-answer{max-width:248px}
  .puzzle-paper:has(>.puzzle-scene>.puzzle-read-text:only-child)>.puzzle-answers>.puzzle-answer>.puzzle-picture{width:clamp(120px,24dvh,184px);height:clamp(120px,24dvh,184px)}
  /* Counted fish fill their groups instead of floating small in an empty panel. */
- .puzzle-addition .puzzle-objects{max-width:320px}
- .puzzle-addition .puzzle-objects>.puzzle-picture{width:clamp(40px,5.5vw,56px)}
  .puzzle-compare .puzzle-berry-plate .puzzle-objects{max-width:360px}
 }
 .puzzle-woods { position:relative;display:block;width:100%;aspect-ratio:1 }
@@ -332,7 +325,6 @@ body .screen-puzzle .puzzle-route-cell.hedge{background:#dfe6c4 !important}
 body .screen-puzzle :is(.puzzle-scene,.puzzle-answers) .puzzle-picture,
 body .screen-puzzle .puzzle-paper>.puzzle-scene>.puzzle-picture,
 body .screen-puzzle .puzzle-paper:has(>.puzzle-scene>.puzzle-read-text:only-child)>.puzzle-answers>.puzzle-answer>.puzzle-picture,
-body .screen-puzzle .puzzle-addition .puzzle-objects>.puzzle-picture{width:var(--pv-pic) !important;height:var(--pv-pic) !important;max-width:none !important;max-height:none !important;flex:none}
 /* Bilder, die eine Zelle füllen, bekommen die Zelle in Bildgrösse */
 body .screen-puzzle{--pv-cell:calc(var(--pv-pic) + 10px)}
 body .screen-puzzle :is(.puzzle-pattern-cell,.puzzle-treasures>span,.puzzle-firefly-slot,.puzzle-route-cell,.puzzle-mirror-cell){box-sizing:border-box;width:var(--pv-cell) !important;height:var(--pv-cell) !important;min-width:0 !important;min-height:0 !important;padding:4px !important;aspect-ratio:1}
@@ -360,16 +352,11 @@ body .screen-puzzle .puzzle-syllable-slot{min-height:calc(var(--pv-text) * 1.3 +
 body .screen-puzzle .puzzle-answers>.puzzle-answer:has(>.puzzle-picture){flex:none !important;min-width:0 !important;max-width:none !important;padding:12px !important}
 body .screen-puzzle .puzzle-answers>.puzzle-answer.puzzle-word-answer:has(>.puzzle-picture){padding:10px 18px !important}
 /* Addieren: Gruppen nebeneinander, Bilder in Reihen zu dritt */
-body .screen-puzzle .puzzle-addition{grid-template-columns:1fr 32px 1fr !important;gap:12px !important;width:100%}
-body .screen-puzzle .puzzle-addition .puzzle-objects{min-height:0 !important}
-body .screen-puzzle .puzzle-addition>section{padding:10px !important;gap:4px !important}
 /* Handy: weniger Rand, Gruppen beim Addieren untereinander, Spiegelbild mit kleineren Kästchen */
 @media(max-width:600px){
  body .screen-puzzle{padding:20px 12px !important}
  body .screen-puzzle .puzzle-paper>.puzzle-scene{padding:8px !important}
  body .screen-puzzle :is(.puzzle-firefly-slots,.puzzle-nuts,.puzzle-meadow,.puzzle-route,.puzzle-treasures){gap:4px !important}
- body .screen-puzzle .puzzle-addition{grid-template-columns:1fr !important;gap:4px !important}
- body .screen-puzzle .puzzle-addition>.puzzle-sign{justify-self:center}
  body .screen-puzzle .puzzle-mirror{--pv-cell:46px;gap:6px !important}
  body .screen-puzzle .puzzle-mirror .puzzle-picture{width:100% !important;height:100% !important}
  body .screen-puzzle .puzzle-mirror-grid{gap:3px !important}
@@ -501,18 +488,8 @@ body .screen-puzzle .puzzle-pattern:has(>:nth-child(12)) .puzzle-pattern-cell.ga
    fish are 56 px so two groups of five fit side by side; on phones the compared groups stand one above the other. */
 body .screen-puzzle:is([data-game=add],[data-game=compare]){--pv-fish:min(var(--pv-pic),calc((100cqi - 48px) / 5))}
 @media(min-width:601px){body .screen-puzzle:is([data-game=add],[data-game=compare]){--pv-fish:56px}}
-@media(max-width:340px){body .screen-puzzle[data-game=add]{--pv-pic:34px}body .screen-puzzle .puzzle-addition>section{padding:6px !important}}
 body .screen-puzzle :is(.puzzle-addition,.puzzle-compare) .puzzle-objects{display:grid !important;grid-template-columns:repeat(var(--pv-cols,5),var(--pv-fish)) !important;justify-content:center !important;gap:4px !important;width:auto !important;max-width:none !important;margin:0 auto !important}
 body .screen-puzzle :is(.puzzle-addition,.puzzle-compare) .puzzle-objects>.puzzle-picture{width:var(--pv-fish) !important;height:var(--pv-fish) !important;max-width:none !important;max-height:none !important}
-/* Mengen abziehen (Fisch): one group of fish in the addition frame; those that swim away are crossed out like in a school
-   exercise book (owner sign-off of variant B, 5 Dec 2026). Own rules, so the fish sizes of add and compare stay untouched. */
-body .screen-puzzle[data-game=subtract]{--pv-fish:min(var(--pv-pic),calc((100cqi - 48px) / 5))}
-@media(min-width:601px){body .screen-puzzle[data-game=subtract]{--pv-fish:56px}}
-@media(max-width:340px){body .screen-puzzle[data-game=subtract]{--pv-pic:38px}}
-body .screen-puzzle .puzzle-addition.puzzle-subtraction{grid-template-columns:1fr !important;width:auto !important;justify-content:center}
-body .screen-puzzle .puzzle-subtraction>section{min-width:0}
-body .screen-puzzle .puzzle-subtraction .puzzle-picture.is-leaving{position:relative;opacity:.7}
-body .screen-puzzle .puzzle-subtraction .puzzle-picture.is-leaving::after{content:'';position:absolute;left:4%;right:4%;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:#7a5c3a;transform:rotate(-38deg)}
 @media(max-width:600px){body .screen-puzzle .puzzle-compare{grid-template-columns:1fr !important}}
 
 /* ---- Entwicklung 10.2.2: Rätsel where the child acts and the forest answers (owner's picks, 21 Dec 2026) ---- */
@@ -672,11 +649,8 @@ body .screen-puzzle .puzzle-picnic-berry.is-taken{display:block;visibility:hidde
  /* Fische: two groups of five side by side in the narrower frame. */
  body .screen-puzzle:is([data-game=add],[data-game=compare]){--pv-fish:min(44px,calc((100cqi - 84px) / 10))}
  body .screen-puzzle .puzzle-addition .puzzle-objects,body .screen-puzzle .puzzle-compare .puzzle-objects{gap:2px !important}
- body .screen-puzzle .puzzle-addition{grid-template-columns:1fr 20px 1fr !important;gap:4px !important}
- body .screen-puzzle .puzzle-addition>section{padding:6px !important}
  body .screen-puzzle .puzzle-compare{gap:8px}
  body .screen-puzzle .puzzle-compare>.puzzle-berry-plate{padding:8px 4px !important;min-width:0}
- body .screen-puzzle[data-game=subtract]{--pv-fish:min(50px,calc((100dvh - 180px) / 4))}
  /* Reh: board and plan share the height; arrows and «Los!» stay in the left column. */
  body .screen-puzzle[data-game=robot]{--pv-pic:min(52px,calc((100dvh - 146px) / 4));--pv-plan:min(40px,calc((100cqi - 36px) / 10))}
  body .screen-puzzle .puzzle-plan{gap:4px;margin:0 auto}
