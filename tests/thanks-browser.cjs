@@ -15,12 +15,21 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
   window.over=async leave=>{let s=0,n=0;while(FK.friendsThanks.on&&s<120){go(66);s+=.066;if(++n%30===0)await wait(0);const arrow=document.querySelector('.ff-thanks-leave');if(leave&&s>leave&&!arrow.hidden)arrow.click();}return s;};
   window.seen=()=>({phase:FK.friends.mail().phase,on:!!FK.friendsThanks.on,stage:!!FK.friendsForest.stage,target:FK.friendsView().mailTarget,menu:getComputedStyle(document.querySelector('.ff-nav')).visibility,shown:!document.querySelector('.ff-thanks').hidden,spots:document.querySelectorAll('.ff-hotspot').length});
  });
- const play=leave=>page.evaluate(async leave=>{FK.friends.openLetter();const id=FK.friends.mail().host;FK.go('settings');FK.friendsPuzzleCompleted(id);await begun();const during=seen(),before=JSON.stringify(FK.friends.get().world),seconds=await over(leave),after=seen();return {id,during,seconds,after,before};},leave);
+ // As she plays: she stands before the friend of her letter, taps him, solves the last Aufgabe of the round, and the celebration
+ // leads back (`back`: her arrow does, before the celebration is over). FK.friendsPuzzleCompleted alone would not show whether a
+ // thank-you comes: the Rätsel itself has noted the letter as done by then (12.4.5 thanked nobody).
+ const play=(leave,back)=>page.evaluate(async([leave,back])=>{
+  const wait=ms=>new Promise(r=>setTimeout(r,ms)),until=async(what,f)=>{for(let i=0;i<200;i++){if(f())return;await wait(50);}throw Error('waited in vain: '+what);};
+  FK.friends.openLetter();if(FK.friendsView().area!=='forest')FK.friendsPuzzleCompleted('nobody');const id=FK.friends.mail().host,{places}=await import('./js/friends/world.js'),R=FK.puzzleRounds,start=R.start;
+  R.start=game=>{const s=start(game);if(s.round<s.questions.length-1){s.round=s.questions.length-1;s.solved=true;R.save(s);}return s;};
+  FK.friendsForest.teleport(places[id].x,places[id].z);FK.friendsStartRound(id);await until(id+' opens a Rätsel',()=>FK.current()!=='friends');await until('celebration',()=>document.querySelector('.screen:not([hidden]) .puzzle-completion'));R.start=start;
+  if(back)document.querySelector('.screen:not([hidden]) .btn-back').click();
+  await begun();const during=seen(),before=JSON.stringify(FK.friends.get().world),seconds=await over(leave),after=seen();return {id,during,seconds,after,before};},[leave,back]);
  // the first letter: she leaves with the arrow; the letter was done before, and the postman comes with the next one
  const first=await play(2);assert.deepEqual({...first.during,target:null},{phase:'to-mailman',on:true,stage:true,target:null,menu:'hidden',shown:true,spots:0});assert.equal(first.during.target,null,'no arrow leads away from the scene');
  assert.ok(first.seconds<5,'the arrow leaves at once');assert.equal(first.after.phase,'to-mailman');assert.equal(first.after.target,'mailman');assert.equal(first.after.menu,'visible');assert.ok(!first.after.stage&&!first.after.shown&&first.after.spots>0);
- // the last letter: nobody touches anything, and it ends by itself; then the way home
- const last=await play(0);assert.equal(last.after.phase,'return-home');assert.equal(last.after.target,'home');assert.ok(last.seconds>15&&last.seconds<100,last.id+' ended after '+last.seconds);assert.ok(!last.after.stage);
+ // the last letter: she taps the way back during the celebration and is thanked all the same; nobody touches anything, and it ends by itself; then the way home
+ const last=await play(0,true);assert.equal(last.after.phase,'return-home');assert.equal(last.after.target,'home');assert.ok(last.seconds>15&&last.seconds<100,last.id+' ended after '+last.seconds);assert.ok(!last.after.stage);
  // every friend's scene begins and can be left, and Fuchs stands where a way leads on
  for(const [id] of await page.evaluate(async()=>Object.entries((await import('./js/friends/thanks/friends.js')).THANKS))){
   const r=await page.evaluate(async id=>{const forest=FK.friendsForest,count=forest.scene.children.length;await FK.friendsThanks.start(id,{cue(){},done(){window.ended=id;}});await begun();for(let i=0;i<45;i++)go(33);const on=FK.friendsForest.stage!=null&&FK.friendsThanks.on;await over(.1);const from={...forest.position};forest.route('home');for(let i=0;i<60;i++)go(33);

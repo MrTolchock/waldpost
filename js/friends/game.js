@@ -10,6 +10,7 @@ const actionPictures={outside:'door'};
 const noLetterYet='Heute ist noch kein Brief da. Du kannst draussen den Wald erkunden.',letterArrived='Oh, ein Brief! Er kommt durch die Briefklappe. Tippe auf den Umschlag.';
 let letterHeld=false;
 let thanking=null;   // the friend whose thank-you comes now or plays (js/friends/thanks/)
+let visited=null;    // the friend whose Rätsel was opened from the forest and has not been thanked for yet
 const actionNames={outside:'Nach draussen'};
 const doorSVG=`<svg viewBox="0 0 1448 1086" preserveAspectRatio="none"><defs><linearGradient id="letter-flap" x2="0" y2="1"><stop stop-color="#cc9743"/><stop offset=".5" stop-color="#e5bd70"/><stop offset="1" stop-color="#ae7633"/></linearGradient></defs><rect class="ff-mail-opening" x="1180" y="280" width="106" height="34" rx="3" fill="#49331f"/><rect class="ff-mail-lid" x="1180" y="280" width="106" height="34" rx="3" fill="url(#letter-flap)" stroke="#d7af64" stroke-width="2"/></svg>`;
 function syncMail(){
@@ -164,7 +165,7 @@ function meet(id){
   // a short close shot of the two friends, then the puzzle opens
   world.thanks?.prepare(id);
   if(framing)return;const wait=world.frame?.(id)||0;framing=true;
-  setTimeout(()=>{framing=false;if(!state.canPuzzle(id)||panel==='puzzle')return;state.record('friend_visited',{host:id,puzzleId:game.id});if(panel)close();world.pause(true);world.thanks?.prepare(id);
+  setTimeout(()=>{framing=false;if(!state.canPuzzle(id)||panel==='puzzle')return;state.record('friend_visited',{host:id,puzzleId:game.id});if(panel)close();world.pause(true);world.thanks?.prepare(id);visited=id;
     // A child is playing now: the parents' area asks its calculation again (js/core/adult.js).
     if(FK.playLog.recording())FK.adult?.lock();
     FK.friendsLibrary.visit(game);},wait*1000);
@@ -222,7 +223,10 @@ FK.screen('friends',{
     window.addEventListener('pagehide',()=>{tick();if(panel==='puzzle'&&activeMs){state.duration(host,activeMs);activeMs=0;}state.record('session_end');state.flushLog();});
     root.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel){e.preventDefault();e.stopPropagation();if(panel==='session-end')return;if(panel==='animation')endSequence(true);else close();}if(e.key==='Tab'&&panel){const list=[...overlay.querySelectorAll('button:not(:disabled),a,input')].filter(el=>!el.hidden);const first=list[0],last=list.at(-1);if(e.shiftKey&&document.activeElement===first){last?.focus();e.preventDefault();}else if(!e.shiftKey&&document.activeElement===last){first?.focus();e.preventDefault();}}});
   },
-  enter(){if(state?.mail().phase==='finished'){if(!finalSleep){world.setArea('den');world.sequence('sleep',{hold:true});finalSleep=true;}showSessionEnd();return;}world?.pause(!!panel);if(state?.mail().phase==='to-mailman'&&!thanking)world?.summonMailman();renderHotspots();syncMail();},leave(){world?.pause(true);}
+  enter(){if(state?.mail().phase==='finished'){if(!finalSleep){world.setArea('den');world.sequence('sleep',{hold:true});finalSleep=true;}showSessionEnd();return;}world?.pause(!!panel);
+    // The back arrow during the celebration: the letter is done, so the friend says thank you all the same.
+    const id=visited;visited=null;if(id&&solved(id)){FK.friendsPuzzleCompleted(id);return;}
+    if(state?.mail().phase==='to-mailman'&&!thanking)world?.summonMailman();renderHotspots();syncMail();},leave(){world?.pause(true);}
 });
 // Right after its Rätsel a friend says thank you, at its own place (js/friends/thanks/). Nothing of it is counted or kept:
 // the letter is done before it begins, and whatever happens the way goes on as without it.
@@ -232,12 +236,13 @@ async function thank(id,onward=()=>{}){
   const done=()=>{if(thanking!==id)return;thanking=null;root.classList.remove('ff-thanking');tests?.sky();renderHotspots();syncMail();onward();};
   if(!await world.thanks.start(id,{cue:c=>audio.cue(c),done})&&!world.thanks.on)done();
 }
+/** The letter to this friend is done: the screen of the Rätsel notes that itself, before its celebration. */
+const solved=id=>state.mail().host===id&&['to-mailman','return-home'].includes(state.mail().phase);
 // Shared book callbacks return to the paused world before opening a round/saved sheet.
 FK.friendsPuzzleCompleted=id=>{
   const matching=state.mail().host===id;
-  const helped=matching&&state.mail().phase==='to-friend';
-  if(helped&&!state.completeMail(id)){saveStatus();return;}
-  if(helped&&world.thanks?.has(id))thanking=id;
+  if(matching&&state.mail().phase==='to-friend'&&!state.completeMail(id)){saveStatus();return;}
+  visited=null;if(solved(id)&&world.thanks?.has(id))thanking=id;
   if(FK.current()!=='friends')FK.go('friends');
   go(state.mail().phase==='den-letter'?'den':'forest');
   if(thanking)thank(id,()=>onward(matching));else onward(matching);
