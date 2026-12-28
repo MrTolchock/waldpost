@@ -3,6 +3,7 @@
    joints of the plush fox, so all of it moves with him. Also the poses that go with it (FOX_TRICKS, played by
    characters3d.js over u = 0…1). Sizes are in the fox's own units (he is about one unit tall). */
 import {THREE} from '../scene/materials.js';
+import {bendWith} from './joints.js';
 
 const C = h => new THREE.Color(h);
 export const ease = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u), bell = (u, a = .15, b = .85) => ease(u / a) * (1 - ease((u - b) / (1 - b)));
@@ -164,6 +165,7 @@ export function createFoxGear(rig) {
   let carry = 0, on = false, hat, mitts, pack, flap, held, contents, store = [], shown = [], souwester = null, wear = 0, wearing = false, bounce = 1, hatOn = 0, held2 = null, coat = [], coatOn = 0, wet = false;
   function attach() {
     const p = rig.parts; if (on || !rig.plush || !p.body?.isBone) return; on = true;
+    const hang = (o, i) => { const l = p.joints?.arms[i]; if (l) { o.position.sub(l.end); l.tip.add(o); } else p.arms[i].add(o); };   // in the paw, wherever the elbow takes it
     pack = new THREE.Group(); pack.name = 'backpack'; pack.position.set(-.015, .335, -.165); p.body.add(pack);
     pack.add(build([[rounded(.25, .245, .14), LEATHER], [rounded(.17, .11, .06, 0, -.045, -.075), DARK], [rounded(.05, .035, .02, 0, -.02, -.108), BRASS], [rounded(.05, .1, .07, -.13, -.05, -.005), DARK], [rounded(.05, .1, .07, .13, -.05, -.005), DARK],
       ...[-1, 1].flatMap(s => [[new THREE.TorusGeometry(.105, .0135, 6, 18, Math.PI * 1.1).scale(1, 1.05, 1).rotateY(-Math.PI / 2).rotateZ(s * .1).translate(s * .1, .055, .13), STRAP]]), [new THREE.CylinderGeometry(.042, .042, .25, 12).rotateZ(Math.PI / 2).translate(0, .152, -.012), '#7f9a4c'], ...[-.07, .07].map(x => [new THREE.TorusGeometry(.044, .008, 5, 12).rotateY(Math.PI / 2).translate(x, .152, -.012), STRAP])], 'backpack body'));
@@ -173,7 +175,7 @@ export function createFoxGear(rig) {
     hat.add(build([[new THREE.SphereGeometry(R, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, .92, .98), (x, y, z) => { const band = Math.floor(y / R * 6.2); return band === 2 || band === 4 ? CREAM : RED; }], [new THREE.TorusGeometry(R * .985, .031, 10, 40).rotateX(Math.PI / 2).scale(1, 1.25, .98), (x, y, z) => Math.sin(Math.atan2(z, x) * 26) > 0 ? '#d9583c' : '#b03a27'], [new THREE.IcosahedronGeometry(.062, 3).translate(0, R * .92 + .04, 0), CREAM]], 'hat'));
     { const pp = hat.children[0].geometry.attributes.position, c = R * .92 + .04; for (let i = 0; i < pp.count; i++) { const y = pp.getY(i), d = Math.hypot(pp.getX(i), y - c, pp.getZ(i)); if (Math.abs(d - .062) < .004) { const k = 1 + .2 * Math.sin(pp.getX(i) * 190) * Math.sin(y * 170) * Math.cos(pp.getZ(i) * 180); pp.setXYZ(i, pp.getX(i) * k, c + (y - c) * k, pp.getZ(i) * k); } } }
     hat.visible = false; p.head.add(hat);
-    mitts = p.arms.map((a, i) => { const s = i ? 1 : -1, g = new THREE.Group(); g.position.set(s * .032, -.192, .05); g.add(build([[ball(.057, 1, 1.12, 1.05), RED], [ball(.024, 1, 1.5, 1, s * -.05, .014, .02), RED], [new THREE.TorusGeometry(.046, .018, 8, 18).rotateX(Math.PI / 2 - .25).translate(0, .055, -.012), CREAM]], 'mitten')); g.visible = false; a.add(g); return g; });
+    mitts = p.arms.map((a, i) => { const s = i ? 1 : -1, g = new THREE.Group(); g.position.set(s * .032, -.192, .05); g.add(build([[ball(.057, 1, 1.12, 1.05), RED], [ball(.024, 1, 1.5, 1, s * -.05, .014, .02), RED], [new THREE.TorusGeometry(.046, .018, 8, 18).rotateX(Math.PI / 2 - .25).translate(0, .055, -.012), CREAM]], 'mitten')); g.visible = false; hang(g, i); return g; });
     // the coat hangs on body, arms and forearms; the rain hat on the head
     {
       const trunk = new THREE.Group(); trunk.name = 'raincoat'; trunk.position.y = .47; const hem = y => y < .172 || Math.abs(y - .186) < .004;
@@ -181,14 +183,14 @@ export function createFoxGear(rig) {
       trunk.add(oiled([...[.245, .315, .385, .445].map((y, i) => [new THREE.SphereGeometry(.0135, 12, 8).scale(1, 1, .5).translate(0, y - .47, [.189, .183, .171, .146][i]), BRASS]), ...[-1, 1].flatMap(s => [[rounded(.066, .062, .014, s * .1, -.222, .152).rotateY(0), YELLOW], [rounded(.07, .024, .02, s * .1, -.196, .152), DEEP]]),
         [new THREE.TorusGeometry(.094, .021, 10, 36).rotateX(Math.PI / 2).scale(1.04, .95, 1).translate(0, .026, .004), YELLOW], [new THREE.TorusGeometry(.1, .006, 6, 36).rotateX(Math.PI / 2).scale(1.05, 1, 1).translate(0, .012, .005), DEEP]], 'coat trimmings'));
       p.body.add(trunk); coat.push(trunk);
-      p.arms.forEach((a, i) => { const s = i ? 1 : -1, sleeve = shell(rings([[-.166, .063, .063, .043], [-.152, .063, .063, .038], [-.146, .058, .059, .036], [-.1, .06, .061, .022], [-.05, .061, .062, .012], [0, .066, .068, .002], [.036, .054, .058, 0], [.058, .03, .034, 0], [.066, .003, .003, 0]], (q, v) => v < .16 ? DEEP : YELLOW, 28), 'sleeve'), q = sleeve.geometry.attributes.position; for (let k = 0; k < q.count; k++) q.setX(k, q.getX(k) + s * Math.max(0, -q.getY(k)) * .17); a.add(sleeve); coat.push(sleeve); });
+      p.arms.forEach((a, i) => { const s = i ? 1 : -1, sleeve = shell(rings([[-.166, .063, .063, .043], [-.152, .063, .063, .038], [-.146, .058, .059, .036], [-.1, .06, .061, .022], [-.05, .061, .062, .012], [0, .066, .068, .002], [.036, .054, .058, 0], [.058, .03, .034, 0], [.066, .003, .003, 0]], (q, v) => v < .16 ? DEEP : YELLOW, 28), 'sleeve'), q = sleeve.geometry.attributes.position; for (let k = 0; k < q.count; k++) q.setX(k, q.getX(k) + s * Math.max(0, -q.getY(k)) * .17); const worn = p.joints ? bendWith(sleeve, p.joints.arms[i]) : sleeve; a.add(worn); coat.push(worn); });
       souwester = new THREE.Group(); souwester.name = 'rain hat';
       { const g = new THREE.SphereGeometry(.205, 40, 16, 0, Math.PI * 2, 0, Math.PI * .5).scale(1, .8, .98), brim = new THREE.RingGeometry(.198, .3, 64, 7).rotateX(-Math.PI / 2), q = brim.attributes.position; for (let i = 0; i < q.count; i++) { const x = q.getX(i), z = q.getZ(i), r = Math.hypot(x, z), out = (r - .198) / .102, back = Math.max(0, -z / r), sideways = Math.abs(x) / r, wave = Math.sin(Math.atan2(x, z) * 5) * .006 * out, w = .197 + out * (.082 + .075 * back ** 1.4 - .012 * sideways); q.setXYZ(i, x / r * w, .004 - out * (.018 + .085 * back) - out * out * .02 * (1 - back) + wave, z / r * w * .98); } { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const h = Math.max(0, p.getY(i) / .164), a = Math.atan2(p.getX(i), p.getZ(i)), dent = 1 - .035 * h * (1 - h) * 4 * Math.cos(a * 8); p.setXYZ(i, p.getX(i) * dent, p.getY(i), p.getZ(i) * dent - .012 * h); } g.computeVertexNormals(); } brim.computeVertexNormals();
         const seams = [0, 1, 2, 3].map(k => [new THREE.TorusGeometry(.2045, .0032, 5, 40, Math.PI).scale(.985, .802, .985).rotateY(k * Math.PI / 4 + Math.PI / 8).translate(0, 0, -.004), DEEP]); souwester.add(oiled([[g, YELLOW], [brim, (x, y, z) => Math.hypot(x, z) > .268 ? DEEP : YELLOW], ...seams, [new THREE.TorusGeometry(.203, .009, 8, 44).rotateX(Math.PI / 2).scale(1, 1, .98).translate(0, .004, 0), DEEP], [new THREE.SphereGeometry(.014, 10, 8).scale(1, .6, 1).translate(0, .166, -.012), DEEP]], 'souwester')); }
       souwester.visible = false; p.head.add(souwester); for (const o of coat) o.visible = false;
     }
-    held = new THREE.Group(); held.position.set(.034, -.235, .075); p.arms[1].add(held);
-    held2 = new THREE.Group(); held2.position.set(-.034, -.235, .075); p.arms[0].add(held2);
+    held = new THREE.Group(); held.position.set(.034, -.235, .075); hang(held, 1);
+    held2 = new THREE.Group(); held2.position.set(-.034, -.235, .075); hang(held2, 0);
   }
   const laid = (m, f) => { f(m.geometry); return m; }, things = {}, thing = kind => things[kind] || (things[kind] = kind.startsWith('apple') ? laid(build(applePieces(+kind[5]), 'apple'), g => g.rotateX(1.3).translate(0, -.012, .02)) : kind === 'honey' ? build([[ball(.03, 1.15, .7, 1, 0, -.012, -.012), '#f0a21c'], [ball(.011, .8, 1.7, .8, .008, -.034, -.004), '#f0a21c']], 'honey') : kind === 'cup' ? laid(build(cupPieces(), 'cup'), g => g.translate(0, -.035, 0).rotateX(1.75).translate(0, 0, .018)) : kind === 'red' || kind === 'blue' ? build([0, 1, 2].map(k => [new THREE.SphereGeometry(.021, 10, 8).translate(Math.cos(k * 2.1) * .019, Math.sin(k * 2.1) * .019, 0), kind === 'red' ? '#d32a2a' : '#4653b8']), 'berry') : build(mushroomPieces(kind, .15).map(([g, c]) => [g.rotateX(1.6), c]), 'mushroom'));
   rig.ready.then(attach);
@@ -222,7 +224,7 @@ export function createFoxGear(rig) {
   };
   function rainwear(dir, u) {
     attach(); if (!souwester) return; const k = dir > 0 ? span(u, .34, .6) : 1 - span(u, .48, .72), h = dir > 0 ? span(u, .6, .8) : 1 - span(u, .3, .5), pull = dir > 0 ? pop((u - .36) / .26) : k; coatOn = k; rig.cloak?.(k);
-    coat.forEach((o, i) => { o.visible = k > .03; if (i) o.scale.setScalar(Math.max(.01, k)); else { const flare = 1 + .28 * Math.sin(Math.min(1, k) * Math.PI); o.scale.set((.55 + .45 * k) * flare, Math.max(.05, pull), (.55 + .45 * k) * flare); } }); pack.position.z = -.165 - .035 * k;
+    coat.forEach((o, i) => { o.visible = k > .03; if (o.userData.worn) o.bindMatrix.makeScale(...Array(3).fill(Math.max(.01, k))); else if (i) o.scale.setScalar(Math.max(.01, k)); else { const flare = 1 + .28 * Math.sin(Math.min(1, k) * Math.PI); o.scale.set((.55 + .45 * k) * flare, Math.max(.05, pull), (.55 + .45 * k) * flare); } }); pack.position.z = -.165 - .035 * k;
     souwester.visible = h > .02; const over = Math.sin(h * Math.PI); souwester.position.set(0, .015 + .25 * h + over * .3, -.2 * (1 - h) + .004); souwester.rotation.x = -.06 - 1.4 * (1 - h); souwester.scale.setScalar(.45 + .65 * Math.min(1, h * 1.5)); if (!hat.visible) rig.hat?.(h > .5 ? .255 : null);
   }
   function pose(dir) {
