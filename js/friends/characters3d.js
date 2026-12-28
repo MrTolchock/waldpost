@@ -319,7 +319,7 @@ const MANNERS={
       if(action==='greet'&&was!=='greet')greet=.95;was=action;greet=Math.max(0,greet-dt);
       flickT-=dt;if(flickT<0){flick=.35;flickT=1.2+Math.random()*3;}flick=Math.max(0,flick-dt);
       const tailUp=flick>0?Math.sin(flick/.35*Math.PI)*.45:0;
-      if(moving||greet>0){hp+=dt*(moving?8.6:9.4);const k=Math.abs(Math.sin(hp));air=moving?k*.085:k*.07*Math.min(1,greet/.3);
+      if(moving||greet>0){p.stride=null;hp+=dt*(moving?8.6:9.4);const k=Math.abs(Math.sin(hp));air=moving?k*.085:k*.07*Math.min(1,greet/.3);
         p.root.position.y=air;if(p.body){p.body.rotation.x=moving?.22-Math.cos(hp*2)*.08:0;p.body.position.y=p.bodyY;}
         for(const l of p.legs)l.rotation.x=moving?-.5+Math.cos(hp*2)*.55:-.3*k;   // both hind legs push off together
         for(const a of p.arms)a.rotation.x=moving?-.7-Math.cos(hp*2)*.4:-.5;
@@ -334,7 +334,7 @@ const MANNERS={
   deer(p){let graze=0,grazeT=3+Math.random()*5,down=0,flick=0,flickT=1,fe=0,ph=0;
     return (dt,{moving,speed,action})=>{
       const alert=action==='look'||action==='greet';
-      if(moving){ph+=dt*Math.max(3.2,speed*3.4);const s=Math.sin(ph);
+      if(moving){ph+=dt*Math.max(3.2,speed*3.4);p.stride=ph;const s=Math.sin(ph);
         if(p.body){p.body.position.y=p.bodyY+Math.abs(s)*.008;p.body.rotation.z=s*.018;p.body.rotation.x=.04;}
         for(const [i,l]of p.legs.entries())l.rotation.x=(i?-s:s)*.42;for(const [i,a]of p.arms.entries())a.rotation.x=(i?s:-s)*.25;
         if(p.head){p.head.rotation.x=-.04+Math.cos(ph*2)*.035;p.head.rotation.z=0;}graze=0;}
