@@ -78,7 +78,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
   await active(page).getByRole('button',{name:'Verbessern',exact:true}).click();assert.equal(await note.count(),1,'older feedback remains visible when the current revision is pending');
   assert.equal(await page.evaluate(()=>FK.puzzleReview.status('syllable','syllable/word-6').status),'pending');assert.equal(await page.evaluate(()=>FK.puzzleReview.ready('syllable')),false);assert.equal(server.writes.length,writes,'restoring notes never writes decisions');
   await note.scrollIntoViewIfNeeded();await page.screenshot({path:shots+'/older-feedback-'+width+'.png'});
-  await note.getByRole('button',{name:'Aktuelle Aufgabe ansehen',exact:true}).click();assert.equal(await active(page).locator('.puzzle-prompt').textContent(),'Wie viele Silben hat das Wort?');
+  await note.getByRole('button',{name:'Aktuelle Aufgabe ansehen',exact:true}).click();assert.match(await active(page).locator('.bd-ask').textContent(),/Sprich das Wort und trommle seine Silben\./);
   assert.equal(await active(page).getAttribute('data-review-iteration'),'syllable/word-6');await fresh.context.close();
  }
  await a.page.screenshot({path:shots+'/synced-review-tablet.png'});assert.deepEqual(errors,[]);console.log('PASS GitHub review UI: automatic writes, independent browsers/fresh install, confirmed release, offline outbox, conflict choice, token isolation and no required notes/checklist.');
