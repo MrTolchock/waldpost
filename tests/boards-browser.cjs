@@ -1,4 +1,4 @@
-/* Waage and Walduhr in the real forest: a round of five with a wrong try, hands turned by finger, the ending, the way
+/* Waage, Walduhr and the pool of the Fisch in the real forest: a round of five with a wrong try, hands turned by finger, trout let in and out, the ending, the way
    back, unfinished work that is still there, and the Rätsel-Prüfung. The canvas always returns to the forest. */
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'/opt/codex/cua_node/lib/node_modules/playwright');
 const assert=require('node:assert/strict'),{installRemote}=require('./review-repository-support.cjs');
@@ -29,6 +29,14 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
      await S.getByRole('button',{name:'Zurück zum Wald'}).tap();await page.waitForFunction(()=>FK.current()==='friends'&&!FK.friendsBoards.on);assert.equal(await page.evaluate(()=>document.querySelector('.bd-page canvas')),null,'the forest has its canvas back');
      await open();await rest(0);assert.equal((await task()).work.laid,wrong,'the laid card is still there');}
     await page.locator(`.bd-tile[data-answer="${q.answer}"]`).tap();
+   }else if(game==='add'){
+    const pool=()=>page.evaluate(()=>{const B=FK.friendsBoards.board;return {swum:B.swum,opened:B.opened,trout:B.school.filter(f=>f.on&&f.z<1).length};}),card=v=>page.locator(`.bd-tile[data-answer="${v}"]`);
+    assert.deepEqual(await pool(),{swum:false,opened:false,trout:q.a},'the pool starts with the first number');await page.locator('.bd-gate:not([hidden])').waitFor();
+    // she may guess first (a wrong card shows her the trout), look first, or know it
+    if(n===0){const wrong=q.choices.find(v=>v!==q.answer);await card(wrong).tap();assert.match(await S.locator('[role=status]').textContent(),/Schau nochmals/);assert.equal(await card(wrong).isDisabled(),true);}
+    if(n===1)await page.locator('.bd-gate').tap();
+    if(n<2){await page.waitForFunction(()=>FK.friendsBoards.board.swum);assert.equal(await page.locator('.bd-gate').isHidden(),true);await page.waitForFunction(v=>FK.friendsBoards.board.school.filter(f=>f.on&&f.z<1).length===v,q.answer);}
+    await card(q.answer).tap();await page.waitForFunction(q=>document.querySelector('.bd-ask.is-good .bd-sum')?.textContent===q.a+(q.kind==='add'?' + ':' − ')+q.b+' = '+q.answer,q);
    }else{
     if(n===0){await page.locator('.bd-check').tap();assert.match(await S.locator('[role=status]').textContent(),/noch einmal/);
      // the minute hand is drawn half a turn by finger
@@ -41,9 +49,9 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
    }
    await page.waitForFunction(()=>document.querySelector('.screen-board [role=status]').textContent.match(/passt|geschafft/));
   }
-  await page.waitForFunction(()=>window.finished.length===1);assert.deepEqual(await page.evaluate(()=>finished[0][0]),'owl');await page.waitForFunction(()=>FK.current()==='friends'&&!FK.friendsBoards.on);
+  await page.waitForFunction(()=>window.finished.length===1);assert.deepEqual(await page.evaluate(()=>finished[0][0]),game==='add'?'fish':'owl');await page.waitForFunction(()=>FK.current()==='friends'&&!FK.friendsBoards.on);
   assert.equal(await page.evaluate(g=>FK.puzzleRounds.pending(g),game),false);assert.equal(await page.evaluate(()=>document.querySelectorAll('canvas').length>0&&!document.querySelector('.bd-page canvas')),true);
   assert.deepEqual(errors,[]);console.log('PASS',game,size.width+'×'+size.height);await context.close();
  };
- try{await Promise.all([run('balance',{width:390,height:664}),run('clock',{width:590,height:420})]);}finally{await browser.close();}
+ try{await Promise.all([run('balance',{width:390,height:664}),run('clock',{width:590,height:420}),run('add',{width:844,height:390})]);}finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exit(1);});

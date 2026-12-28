@@ -53,7 +53,7 @@ test('a new Kann-Satz is the highest step reached this week, after a first round
  const reached=events=>{const engine=FK.puzzleRating.create(null,{rank:(id,it)=>L.step(L.level(id,it)).rank,subject:L.path});
   return S.reached(S.aufgaben(events),NOW-6*DAY,{engine,items:id=>C.iterations(id),item:(id,key)=>items.find(it=>it.id===key.split('@')[0]),level:L.level,rank:l=>L.step(l).rank,where:(id,r,played)=>FK.lernweg.where(id,r,played,L)}).map(f=>f.step.text);};
  const easy=rounds('add','1'.repeat(10),{at:NOW-20*DAY,keys:i=>of('1.1')[i%of('1.1').length].id+'@r'}),next=rounds('add','1'.repeat(20),{at:NOW-DAY,keys:i=>of('1.2')[i].id+'@r'});
- assert.deepEqual(reached(easy),[],'reached long ago');assert.deepEqual(reached([...easy,...next]),['Plus bis 10']);
+ assert.deepEqual(reached(easy),[],'reached long ago');assert.deepEqual(reached([...easy,...next]),['Plus bis 10, minus bis 5']);
  const week=at=>rounds('add','11111',{at,keys:i=>of('1.1')[i].id+'@r'});
  assert.deepEqual(reached(week(NOW-DAY)),[],'one round is no step yet');assert.deepEqual(reached([...week(NOW-DAY),...week(NOW-DAY+36e5)]),[],'nor are two rounds on one day');
  assert.deepEqual(reached([...week(NOW-2*DAY),...week(NOW-DAY)]),['Plus bis 5']);

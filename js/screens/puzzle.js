@@ -240,9 +240,6 @@
     const start=button('Los!',go,'puzzle-plan-go','Los!');
     scene.append(board,strip);answerArea.append(h('div',{class:'puzzle-plan-actions'},arrows,start));drawBoard();drawPlan();
   }
-  function renderSyllable(q) {
-    scene.append(picture(q.picture),h('p',{class:'puzzle-read-text',text:FK.text.word(q.word)}));numeric();
-  }
   // Verstecke wiederfinden: the child looks, covers the hiding places with leaves (check button) and taps where they are.
   // Pictures of the hiding places (owner, 21 Dec 2026: the first ones did not look good).
   const hideArt={spot:null,nut:'acorn',cover:'oak-leaf'};
@@ -450,7 +447,7 @@
     root.scrollTop=0;
     body.replaceChildren(context(host,session.round,{total:session.questions.length,back:backButton,showTaskNumber:!!session.review,...(session.review?{taskNumber:FK.puzzleCatalogue.iterations(game).findIndex(it=>it.id===session.iterationIds[session.round])+1,taskTotal:FK.puzzleCatalogue.iterations(game).length}:{})}),progress(session.round,session.questions.length),h('h2',{class:'puzzle-prompt',text:question.prompt}));
     scene=h('div',{class:'puzzle-scene'});answerArea=h('div',{class:'puzzle-answers'});status=h('p',{class:'puzzle-status sr-only',role:'status','aria-live':'polite'});body.append(scene,answerArea,status);
-    const renderers={nuts:renderCount,count:renderCount,reading:renderReading,rhyme:renderReading,pattern:renderPattern,fireflies:renderFireflies,picnic:renderPicnic,matrix:renderMatrix,syllable:renderSyllable,robot:renderRobot,order:renderOrder,treasure:renderTreasure,neighbours:renderNeighbours,compare:renderCompare,mirror:renderMirror,vowels:renderVowels,syllables:renderSyllables,colours:renderColours,'shape-match':renderShapeMatch,leaves:renderLeaves,hide:renderHide,bridge:renderBridge,dam:renderDam};
+    const renderers={nuts:renderCount,count:renderCount,reading:renderReading,rhyme:renderReading,pattern:renderPattern,fireflies:renderFireflies,picnic:renderPicnic,matrix:renderMatrix,robot:renderRobot,order:renderOrder,treasure:renderTreasure,neighbours:renderNeighbours,compare:renderCompare,mirror:renderMirror,vowels:renderVowels,syllables:renderSyllables,colours:renderColours,'shape-match':renderShapeMatch,leaves:renderLeaves,hide:renderHide,bridge:renderBridge,dam:renderDam};
     renderers[question.kind](question);body.scrollTop=0;
     if(session.review)FK.puzzleReview.attachPreview(root,session,advance);
     // Restore a pending correct transition without accepting the same answer twice.

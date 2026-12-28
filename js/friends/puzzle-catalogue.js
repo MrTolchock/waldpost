@@ -482,7 +482,7 @@
     const shown=new Set(),fresh=it=>pictures(it.question).every(p=>!shown.has(p));
     const chosen=[];for(const strict of [true,false])for(const it of pool){if(chosen.length===5)break;if(chosen.includes(it)||strict&&!fresh(it))continue;if(it.question.glyph&&chosen.some(c=>c.question.glyph===it.question.glyph))continue;chosen.push(it);pictures(it.question).forEach(p=>shown.add(p));}return arrange(chosen,r);}
   // Number cards always read in ascending order, like the neighbours row; other choices are shuffled (23 Nov review).
-  const numberKinds=new Set(['nuts','count','add','subtract','fireflies','syllable']);
+  const numberKinds=new Set(['nuts','count','add','fireflies','syllable']);
   function arrange(items,r){return clone(items).map(item=>{const q=item.question;if(q.choices&&q.kind!=='neighbours'){q.choices=R.mix(q.choices,r);if(numberKinds.has(q.kind))q.choices.sort((a,b)=>a-b);}if(q.kind==='count')q.bugs=R.mix(q.bugs,r);if(q.kind==='syllables')q.order=R.mix(q.order,r);if(q.kind==='order')q.order=R.mix(q.order,r);return item;});}
   const prepare=(items,seed)=>arrange(items,R.rng(seed));
   function matchesSession(s){

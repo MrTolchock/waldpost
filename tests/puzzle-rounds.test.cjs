@@ -5,10 +5,10 @@ function setup(saved){
  for(const path of ['js/learn/glyphs.js','js/learn/routes.js','js/friends/puzzles.js','js/friends/library.js','js/friends/puzzle-rounds.js','js/friends/puzzle-catalogue.js'])vm.runInContext(fs.readFileSync(path,'utf8'),ctx);
  return {FK,memory};
 }
-test('all 21 active riddles have one route, one instruction and five tasks; retired games are absent',()=>{
+test('all 20 active riddles have one route, one instruction and five tasks; retired games are absent',()=>{
  // 9.4.43: six reading Rätsel are one Rätsel of Dachs; 9.4.47 retires Mengen zählen; Mengen abziehen is added on 5 Dec 2026;
  // 10.2.2 (21 Dec 2026) adds Verstecke wiederfinden, Lesen und tun and Brücke bauen.
- const {FK}=setup(),entries=FK.friendsLibrary.catalogue();assert.equal(entries.length,21);assert.equal(new Set(entries.map(g=>g.id)).size,21);
+ const {FK}=setup(),entries=FK.friendsLibrary.catalogue();assert.equal(entries.length,20);assert.equal(new Set(entries.map(g=>g.id)).size,20);
  for(const g of entries){assert.ok(FK.puzzleRounds.instructions[g.id],g.id);assert.ok(g.host);assert.ok(['puzzle','trace','board'].includes(g.screen));}
  assert.ok(!entries.some(g=>['rhyme','dots','double','shapes','survey'].includes(g.id)));assert.ok(!entries.some(g=>['trace', 'trace-numbers', 'friends-frog', 'friends-kingfisher', 'read-colours', 'read-leaves', 'read-word'].includes(g.id)));
 });

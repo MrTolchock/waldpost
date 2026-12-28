@@ -37,7 +37,7 @@ Children are uneven, so the level is held per subject, not as one number.
 
 | Lernpfad | Rätsel today |
 | --- | --- |
-| Zahlen und Rechnen | Mengen vergleichen, Mengen gezielt zählen, Mengen addieren, Mengen abziehen, Zahlennachbarn bestimmen, Mengen ergänzen, Mengen verteilen |
+| Zahlen und Rechnen | Mengen vergleichen, Mengen gezielt zählen, Addieren und abziehen, Zahlennachbarn bestimmen, Mengen ergänzen, Mengen verteilen |
 | Formen, Muster und Raum | Muster fortsetzen, Reihen ergänzen, Muster spiegeln, Schritte im Raum planen |
 | Laute und Silben | Reime erkennen, Wörter in Silben zerlegen, Einen Vokal ergänzen |
 | Lesen und Verstehen | Silben zu Wörtern verbinden, Lesen und verstehen |
@@ -61,12 +61,11 @@ First estimates (all current content lies in 1.1–1.4):
 | Mengen vergleichen | 1.1 | quantities to 10 |
 | Reime erkennen | 1.1 | hearing rhymes |
 | Mengen gezielt zählen | 1.1–1.2 | to 10 / 11–15 |
-| Mengen addieren | 1.1–1.2 | sum to 5 / 6–10 |
+| Addieren und abziehen | 1.1–2.1 | plus: sum to 5 / 6–10 / to 20 without / with crossing ten (1.1 / 1.2 / 1.3 / 1.4); minus: from up to 5 / 6–10 / 11–19 fish without / with crossing ten (1.2 / 1.3 / 1.4 / 2.1); one Rätsel since version 14 |
 | Zahlennachbarn bestimmen | 1.1–1.2 | to 10 / to 20 |
 | Muster fortsetzen | 1.1–1.4 | unit of three / four; building the pattern on with a unit of three / four / five (1.2 / 1.3 / 1.4, since 10.2.2) |
 | Reihen ergänzen | 1.1–1.2 | two / three different things |
 | Wörter in Silben zerlegen | 1.1–1.3 | 1–2 / 3 / 4–5 syllables |
-| Mengen abziehen | 1.2–1.3 | from up to 5 / from 6–10 fish (new, Entwicklung 10.1.1) |
 | Mengen ergänzen | 1.2–1.3 | to 7 / to 8–10 |
 | Mengen verteilen | 1.2–2.2 | to 10 / 11–20 berries shared fairly / read «mehr, weniger als» / «doppelt, halb so viele» / three friends |
 | Muster spiegeln | 1.2–1.3 | three / four–five leaves |

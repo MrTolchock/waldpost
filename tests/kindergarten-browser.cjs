@@ -31,9 +31,9 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
  assert.ok(state.mine);assert.ok(state.log>0,'her own play log records');assert.equal(state.older,before,'the older child\'s journey is untouched');
  for(const k of ['farbtupf.friends.child2.v1','farbtupf.friends.child2.v1.log','farbtupf.puzzles.child2.v1'])assert.ok(state.keys.includes(k),k);
  assert.equal(state.keys.includes('farbtupf.puzzles.v1'),false,'her round is not in the older child\'s memory');
- // Her Settings recommend Mengen addieren once counting and small gaps work; the parent accepts, and switches Rätsel off in the middle of a letter.
+ // Her Settings recommend Addieren und abziehen once counting and small gaps work; the parent accepts, and switches Rätsel off in the middle of a letter.
  await page.evaluate(()=>{const K=FK.kindergarten,R=FK.puzzleRating;for(const id of ['count','rocket'])for(const it of K.items(id).sort((a,b)=>K.step(K.level(id,a)).rank-K.step(K.level(id,b)).rank).slice(0,28))R.record(id,it.id,{correct:true,ms:5000});FK.go('settings',{tab:'raetsel'});});
- await page.locator('.pa-recommend b').waitFor();assert.match(await page.locator('.pa-recommend').innerText(),/Mengen addieren[\s\S]*Plus bis 5/);
+ await page.locator('.pa-recommend b').waitFor();assert.match(await page.locator('.pa-recommend').innerText(),/Addieren und abziehen[\s\S]*Plus bis 5/);
  for(const [w,h]of [[1080,810],[390,844],[320,640]]){await page.setViewportSize({width:w,height:h});await page.locator('.pa-recommend').scrollIntoViewIfNeeded();assert.ok(await page.evaluate(()=>{const s=document.querySelector('.pa-recommend').closest('.scroll');return s.scrollWidth<=s.clientWidth;}),w+' px: the recommendation fits');await shot('recommend-'+w);await page.locator('.pa-choices').scrollIntoViewIfNeeded();await shot('choice-'+w);}
  await page.setViewportSize({width:1080,height:810});
  await page.locator('.pa-recommend button').first().click();assert.equal(await page.locator('[data-puzzle=add] input').isChecked(),true);assert.ok(await page.evaluate(()=>FK.friendsLibrary.forPlayer().some(g=>g.id==='add')));

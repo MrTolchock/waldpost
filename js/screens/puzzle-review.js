@@ -146,7 +146,7 @@
     }
     if(!list.children.length)list.append(h('li',{text:'Keine Aufgaben in dieser Auswahl.'}));
     body.append(list,FK.reviewConnection.statusLine());
-    const history=V.exportData().history.filter(d=>d.key==='puzzle:'+selected||d.key.startsWith(selected+'/'));
+    const history=V.exportData().history.filter(d=>FK.friendsLibrary.now(d.key.replace(/^puzzle:/,'').split('/')[0])===selected);
     if(history.length)body.append(h('details',{},h('summary',{text:'Bisherige Entscheidungen ('+history.length+')'}),history.slice().reverse().map(d=>h('p',{text:d.key+' · '+names[d.status]+' · '+d.at}))));
   }
   function returnToGallery(id){FK.go('puzzle-review',{reviewPuzzle:id});}
