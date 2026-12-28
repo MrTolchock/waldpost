@@ -536,3 +536,9 @@ Poses of the plush friends flow into each other over .24 s, both paws hold the s
 - Over the forest lie only a small warm light on what may be touched, a thin ring where the finger was, a pale fade between two places and a round paper button with the familiar arrow. No text, no hand, no counter.
 - Same cast, same forest; new are only small things and animals: skis, Marroni and fire, reed and Kaulquappen, Siebenschläfer, three kinds of small birds, a dream of flying. Filmed from beginning to end in the game on a phone, single moments at iPad size.
 - For the Eichhörnchen's scene the tall plants between camera and friends lie flat; on a phone they covered the lower third. The raspberry at the ant hill is no longer free: it is the Eisvogel's present. Dachs' bank has three ways in, all wide enough for Fuchs.
+
+## 28 December 2026: the Blaumeise's thank-you (development)
+
+- The twelfth thank-you, approved by the owner on the plan page (eighth draft): three young ones are fed, two fly for the first time, the third hops back and is hugged. New pictures: none; new in the forest only during the scene: the broken birch, the young birds, three caterpillars. The calls of the young ones are a field recording.
+
+- **The Blaumeise's thank-you, movement (28 December 2026):** measured picture by picture at 30 and 60 pictures per second with several orders of feeding. Repaired: after its flight a young bird whirled once round itself while standing (58 rad/s), because its angle had grown by a whole turn; caterpillars jumped into the paw and into the beak within one picture and now travel there in about .2 s; the bird on the paw hung 3.5 cm above it; the first wingbeats and the smallest one's hop began with a jump; the mother braked with a jerk; a bird in flight turned faster than 16 rad/s, now at most 7; the one that flies to the paw no longer turns its back.
