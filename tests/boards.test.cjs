@@ -1,4 +1,4 @@
-/* Waage and Walduhr: the Aufgaben add up, the cards hold one right answer, and the hands never start on the right time. */
+/* Waage, Walduhr and the pool of the Fisch: the Aufgaben add up, the cards hold one right answer, and the hands never start on the right time. */
 const test=require('node:test'),assert=require('node:assert/strict'),{setup}=require('../tools/puzzle-catalogue.cjs');
 const {FK}=setup(),C=FK.puzzleCatalogue,sum=a=>a.reduce((x,y)=>x+y,0),questions=id=>C.iterations(id).map(it=>it.question);
 test('Waage: exactly one card makes both sides equally heavy',()=>{
@@ -26,4 +26,25 @@ test('both belong to the Waldkauz, have their Stufen and Kann-Sätze, and wait f
   for(const {level}of FK.puzzleLevels.levels(id))assert.ok(FK.lernweg.step(id,level),id+' '+level);
   for(let seed=0;seed<20;seed++){const s=C.select(id,seed);assert.equal(new Set(s.map(it=>it.id)).size,5);}
  }
+});
+test('the pool of the Fisch holds every plus and minus Aufgabe under its old ID, and waits for the owner’s review',()=>{
+ const items=C.iterations('add'),p=C.puzzle('add');assert.equal(items.length,252);assert.equal(items.filter(it=>it.id.startsWith('subtract/')).length,126);
+ assert.equal(p.host,'fish');assert.equal(p.screen,'board');assert.equal(C.puzzle('subtract'),null);assert.equal(FK.friendsLibrary.now('subtract'),'add');assert.equal(FK.puzzleReview.ready('add'),false);
+ for(const {id,question:q}of items){
+  assert.equal(id,q.kind+'/'+q.a+'-'+q.b);assert.equal(q.answer,q.kind==='add'?q.a+q.b:q.a-q.b);
+  // ten places at the back, ten in front; for plus ten may wait in the lake
+  assert.ok(Math.max(q.a,q.answer)<=20&&q.answer>0&&q.b<=10,id);
+ }
+ for(const {level}of FK.puzzleLevels.levels('add'))assert.ok(FK.lernweg.step('add',level),level);
+});
+test('what a child reached in Mengen addieren and Mengen abziehen counts in the one Rätsel they became',()=>{
+ const {environment}=require('../tools/puzzle-environment.cjs'),rating={version:1,child:{add:{r:3,n:30},subtract:{r:1.5,n:10}},subject:{zahlen:{r:2,n:40}},items:{'subtract/12-4':{r:3.1,n:2}},misses:{subtract:2,add:0},seeded:true};
+ const rounds={version:1,sessions:{subtract:{id:'subtract',seed:1,round:2,solved:false,work:{}}},previous:{add:['add/1-1'],subtract:['subtract/5-2']},missed:{subtract:['subtract/12-4']}};
+ const player={young:()=>false,guest:()=>false,namespace:()=>'',who:()=>'child',key:(area,child)=>'farbtupf.'+area+'.v1',letters:()=>({total:0})};
+ const {FK:own}=environment({review:false,saved:[['farbtupf.ratings.v1',JSON.stringify(rating)],['farbtupf.puzzles.v1',JSON.stringify(rounds)],['farbtupf.raetsel.v1',JSON.stringify({on:{add:false,subtract:true}})]],fields:{player}});
+ const s=own.puzzleRating.summary('add');assert.equal(s.rating,2.63,'her two ratings, each with the weight of its answers');assert.equal(s.played,40);assert.equal(own.puzzleRating.item('subtract/12-4').r,3.1,'an Aufgabe keeps its own rating');
+ assert.equal(own.choices.of('child').picked('add'),true,'one of the two was switched on');
+ const round=own.puzzleRounds.start('add');assert.equal(round.iterationIds[1],'subtract/12-4','a guessed Aufgabe comes back');
+ const S=require('../js/friends/child-stats.js'),play=['add','subtract'].map((puzzleId,i)=>['iteration_presented','puzzle_attempt'].map(event=>({event,puzzleId,runId:'r'+i,taskKey:puzzleId+'/5-2@x',timestamp:i,correct:true,activeMs:900}))).flat();
+ assert.deepEqual(S.aufgaben(play,own.friendsLibrary.now).map(t=>t.puzzleId),['add','add']);
 });

@@ -13,7 +13,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
   await page.goto(base+'/');await page.waitForFunction(()=>!!window.FK?.puzzleRounds);
   await page.evaluate(()=>{
    FK.settings.set('sound',true);FK.friends={record(){},mail:()=>({host:'owl'}),flushLog(){}};
-   FK.friendsLibrary.canPlay=()=>true;FK.puzzleReview.ready=()=>true;FK.puzzleRounds.clear('add');FK.go('puzzle',{game:'add'});
+   FK.friendsLibrary.canPlay=()=>true;FK.puzzleReview.ready=()=>true;FK.puzzleRounds.clear('rocket');FK.go('puzzle',{game:'rocket'});
   });
   const active=page.locator('.screen:not([hidden])'),round=()=>active.locator('.puzzle-progress').getAttribute('aria-label');   // child play: five leaves, no task number
   const latest=()=>page.evaluate(()=>({count:soundContexts.length,state:soundContexts.at(-1)?.state}));
@@ -21,7 +21,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
   await active.locator('.puzzle-prompt').tap();await page.evaluate(()=>FK.sound.tick());
   await page.waitForFunction(()=>soundContexts.length===1&&soundContexts[0].state==='running');
   async function answer(){
-   const before=await round(),value=await page.evaluate(()=>String(FK.puzzleRounds.current(FK.puzzleRounds.start('add')).answer));
+   const before=await round(),value=await page.evaluate(()=>String(FK.puzzleRounds.current(FK.puzzleRounds.start('rocket')).answer));
    await active.locator('.puzzle-answer[data-answer="'+value+'"]').tap();
    await page.waitForFunction(text=>document.querySelector('.screen:not([hidden]) .puzzle-progress')?.getAttribute('aria-label')!==text,before);
   }

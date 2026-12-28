@@ -26,8 +26,10 @@
   }
   function seen(id,iteration){const r=revision(id,iteration);if(!r)return false;const next=clone(data);next.seen[recordKey(id,iteration)]=r;return persist(next);}
   function progress(id){const items=C.iterations(id),approved=items.filter(i=>status(id,i.id).status==='approved').length,improve=items.filter(i=>status(id,i.id).status==='improve').length;return {total:items.length,approved,improve,pending:items.length-approved-improve};}
+  // The Rätsel a record belongs to today: also what was said when it was still two (library.js, JOINED).
+  const home=key=>FK.friendsLibrary.now(key.replace(/^(puzzle|stufe):/,'').split('/')[0]);
   function feedback(id){
-    const notes=[...Object.values(data.decisions),...data.history].filter(d=>(d.key==='puzzle:'+id||d.key==='stufe:'+id||d.key.startsWith(id+'/'))&&d.note.trim()&&!['Alle Iterationen zusammen bestätigt','Alle Aufgaben zusammen bestätigt'].includes(d.note)&&!noteDeleted(d)).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)),unique=new Set();
+    const notes=[...Object.values(data.decisions),...data.history].filter(d=>home(d.key)===id&&d.note.trim()&&!['Alle Iterationen zusammen bestätigt','Alle Aufgaben zusammen bestätigt'].includes(d.note)&&!noteDeleted(d)).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)),unique=new Set();
     return notes.filter(d=>{const signature=d.key+'\n'+d.note;if(unique.has(signature))return false;unique.add(signature);return true;}).map(d=>({...clone(d),stale:d.key.startsWith('stufe:')?d.revision!==FK.puzzleLevels?.revision(id):!C.acceptsRevision(id,d.key.startsWith('puzzle:')?null:d.key,d.revision)}));
   }
   // Delete the displayed note across duplicate revisions, independently of all review decisions.
@@ -65,7 +67,7 @@
     // An import restores evidence, never manufactures a seen/approved revision.
     const next=clone(data);
     for(const [k,v]of Object.entries(d.decisions)){
-      const level=k.startsWith('stufe:'),id=k.startsWith('puzzle:')?k.slice(7):level?k.slice(6):k.split('/')[0],iteration=k.startsWith('puzzle:')||level?null:k;
+      const level=k.startsWith('stufe:'),id=home(k),iteration=k.startsWith('puzzle:')||level?null:k;
       if(!C.puzzle(id)||!(level?FK.puzzleLevels?.has(id):revision(id,iteration))){error="Die Prüfdatei enthält unbekannte Rätsel-IDs.";return false;}
       if(v.status==='approved'&&iteration&&d.seen[k]!==v.revision){error='Die Prüfdatei enthält eine unvollständige Freigabe.';return false;}
       if(next.decisions[k])next.history.push(next.decisions[k]);next.decisions[k]=v;

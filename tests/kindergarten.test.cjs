@@ -21,7 +21,7 @@ function young(){
  return FK;
 }
 test('her first rounds are easy, distinct and only hers',()=>{
- const FK=young(),K=FK.kindergarten;for(const g of FK.friendsLibrary.catalogue())if(K.has(g.id))K.pick(g.id,true);assert.equal(FK.friendsLibrary.forPlayer().length,16);const easiest=id=>K.distribution(id)[0][0];
+ const FK=young(),K=FK.kindergarten;for(const g of FK.friendsLibrary.catalogue())if(K.has(g.id))K.pick(g.id,true);assert.equal(FK.friendsLibrary.forPlayer().length,15);const easiest=id=>K.distribution(id)[0][0];
  for(const g of FK.friendsLibrary.forPlayer()){
   const ids=new Set(K.items(g.id).map(it=>it.id)),s=FK.puzzleRounds.start(g.id);
   assert.equal(new Set(s.iterationIds).size,5);assert.ok(s.iterationIds.every(id=>ids.has(id)),g.id);
