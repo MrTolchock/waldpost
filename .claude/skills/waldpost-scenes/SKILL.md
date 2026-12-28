@@ -73,6 +73,6 @@ Do not propose again: other faces or bodies for the friends, new fur, thinner pl
 ## Technique
 
 - three.js stays at r187 with WebGL. Leave out advice for WebGPU, TSL or "NodeMaterial", also when it stands on threejs.org: the game's materials are GLSL. See the skill `waldpost-shaders`.
-- Movement is formulas over the time of the scene, no physics engine and no animation library. The friends have one stiff piece for each arm and leg, so an elbow or a knee cannot bend; choose poses that need none.
+- Movement is formulas over the time of the scene, no physics engine and no animation library. The friends' elbows and knees bend by themselves (`js/friends/joints.js`): a pose sets `arms[i]` and `legs[i]` as before and says where paw and foot are; the joint follows, and what is held stays in the paw. Hang a thing on `arms[i]`, or on `joints.arms[i].tip` where it should also go along with the forearm when he walks or waves.
 - Same start, same result: `rng(seed)`, never `Math.random`. Everything depends on `t`, so that a slow device sees the same scene. Respect `reduced`.
 - House rules for reviews, saves and publishing are in `CLAUDE.md`.

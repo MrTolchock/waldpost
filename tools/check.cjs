@@ -20,7 +20,7 @@ const REGEN=['tools/illustrations/style.cjs','tools/illustrations/library.cjs','
 const FOREST=['forest-deeds','friend-faces','swamp-navigation','water','world-streaming','drawn-map','audio','thanks'];
 const AREAS=[
  [/^(docs|design|legacy|tools|tests|\.claude|\.github)\/|\.md$|^sw\.js$|^js\/core\/util\.js$|puzzle-implementation\.js$|\.gitignore$/,[]],
- [/^js\/friends\/(world\/|forest3d|characters3d|gestures|faces|fur|fox-gear|surround|weather|visits)|^js\/scene\/|^assets\/(characters|meadow|factory)\//,FOREST],
+ [/^js\/friends\/(world\/|forest3d|characters3d|joints|gestures|faces|fur|fox-gear|surround|weather|visits)|^js\/scene\/|^assets\/(characters|meadow|factory)\//,FOREST],
  [/^js\/friends\/thanks\//,['thanks']],
  [/^js\/friends\/(audio|soundscape|recordings)|^js\/core\/sound|^assets\/audio\//,['audio','puzzle-sound','forest-deeds','friend-faces']],
  [/world-map/,['drawn-map','navigation']],
