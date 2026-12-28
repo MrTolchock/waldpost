@@ -135,7 +135,7 @@ export function createGestures(parts, face, id) {
       for (const [i, name, k, dx, dy, dz] of queue) {
         const a = arms[i], s = spots[name], paw = paws[i]; if (!held.has(a)) held.set(a, a.rotation.clone());
         at.set(s.x + dx, s.y + dy, s.z + dz); if (s.head && p.head) at.applyQuaternion(p.head.quaternion).add(p.head.position); at.sub(a.position);
-        const far = at.length(), len = paw.length(), grow = clamp(far / len, .8, 1.75); q.setFromUnitVectors(s1.copy(paw).normalize(), at.normalize()); a.quaternion.slerp(q, k);
+        const far = at.length(), len = paw.length(), grow = clamp(far / len, .8, 1.75); q.setFromUnitVectors(s1.copy(paw).normalize(), at.normalize()); a.quaternion.slerp(q, k); a.userData.placed = k;
         const hang = abs(paw.y) > len * .8, wide = hang ? 1 + (grow - 1) * .18 : 1 + (grow - 1) * .7; a.scale.set(lerp(a.scale.x, wide, k), lerp(a.scale.y, hang ? grow : wide, k), lerp(a.scale.z, hang ? wide : grow, k));
       }
       queue.length = 0;
