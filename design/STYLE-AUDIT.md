@@ -522,3 +522,10 @@ Poses of the plush friends flow into each other over .24 s, both paws hold the s
 - **Branches, sticks and roots** made with `limb` in `world/big/craft.js` had their triangles the wrong way round, so one looked at the hollow inside of the far half. They are solid now: Biber's dam and lodge, Dachs' bank, the old trees, the rope ladder. Moved with them: Waldkauz and his branch, the root over Dachs' main entrance and the thin roots beside it, whose ends now lie in the earth. The rooms inside look the same; what stands on branches and stumps there still does. Checked before and after from close by.
 - **Eichhörnchen's acorn** is no longer painted onto the belly but held: by both paws while they are together, by one when they part. Looked at in all greetings, idle gestures, duets, running, digging and sleep.
 - No new pictures, colours or models. The owner approved both repairs from pictures of Waldkauz, the dam and the acorn; Dachs' bank was shown to him afterwards.
+
+## Mengen verteilen: friends stay still (28 Dec 2026, owner approved the look)
+
+- A taken berry keeps its place in the supply, so nothing below it moves.
+- Upright phone: the supply lies below the friends and the paper starts at the top.
+- Side by side (wider screens): every card has room for one row of berries from the start.
+- Measured on all 55 Aufgaben: the first berry moves no friend.

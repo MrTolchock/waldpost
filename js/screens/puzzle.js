@@ -160,7 +160,9 @@
     const guests=q.guests||['fox','mouse','bird','deer'],guestName=i=>({fox:'Fuchs',mouse:'Maus',bird:'Blaumeise',deer:'Reh'})[guests[i]];
     const berry=from=>draggable(button(from==='bank'?'Beere auswählen':'Beere von '+guestName(from)+' zurücknehmen',()=>{if(from==='bank'){selected='bank';announcement('Wähle einen Freund.');}else move(from,'bank');},'puzzle-picnic-berry',picture('forest-berry')),'[data-picnic-target]',target=>move(from,target.dataset.picnicTarget==='bank'?'bank':Number(target.dataset.picnicTarget)));
     const redraw=()=>{
-      basket.replaceChildren(...Array.from({length:q.total-counts.reduce((a,b)=>a+b,0)},()=>berry('bank')));
+      // A berry that was taken keeps its empty place, so the friends below never move under the finger (12.4 review).
+      const shared=counts.reduce((a,b)=>a+b,0);
+      basket.replaceChildren(...Array.from({length:q.total-shared},()=>berry('bank')),...Array.from({length:shared},()=>h('span',{class:'puzzle-picnic-berry is-taken','aria-hidden':'true'})));
       places.replaceChildren();
       for(let i=0;i<q.friends;i++){
         const friend=button('Beere zu '+guestName(i)+' legen',()=>move(selected,i),'puzzle-picnic-friend',FK.friendsLibrary.portrait(guests[i]));
