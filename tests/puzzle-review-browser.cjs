@@ -94,7 +94,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
   await verifyCompletion(inspected);
  };
 
- await page.locator('.screen:not([hidden]) .btn-back').click();await page.locator('[data-puzzle="add"]').click();
+ await page.locator('.screen:not([hidden]) .btn-back').click();await page.locator('[data-puzzle="rocket"]').click();
  assert.equal(await page.getByRole('button',{name:"Rätsel freigeben",exact:true}).count(),0);
  await page.screenshot({path:shots+'/puzzle-overview-tablet.png'});
  await page.getByRole('button',{name:/^Offene Aufgaben prüfen/}).click();
@@ -139,7 +139,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
    }),false,it.id+' success has no check mark');checked++;
   }console.log('PASS every iteration:',g.id,pool.length);
  }
- if(!process.env.FARBTUPF_GAMES)assert.equal(checked,1100);assert.deepEqual(await snapshot(),before,'review leaves child saves unchanged');
+ if(!process.env.FARBTUPF_GAMES)assert.equal(checked,801);assert.deepEqual(await snapshot(),before,'review leaves child saves unchanged');
  // All puzzle types accept real taps, including SVG/image descendants and redrawing controls.
  for(const width of [1080,390]){
   await page.setViewportSize({width,height:width===390?844:810});nativeInput=width===390?'mouse':true;

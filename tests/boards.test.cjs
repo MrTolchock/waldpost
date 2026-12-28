@@ -44,7 +44,7 @@ test('what a child reached in Mengen addieren and Mengen abziehen counts in the 
  const {FK:own}=environment({review:false,saved:[['farbtupf.ratings.v1',JSON.stringify(rating)],['farbtupf.puzzles.v1',JSON.stringify(rounds)],['farbtupf.raetsel.v1',JSON.stringify({on:{add:false,subtract:true}})]],fields:{player}});
  const s=own.puzzleRating.summary('add');assert.equal(s.rating,2.63,'her two ratings, each with the weight of its answers');assert.equal(s.played,40);assert.equal(own.puzzleRating.item('subtract/12-4').r,3.1,'an Aufgabe keeps its own rating');
  assert.equal(own.choices.of('child').picked('add'),true,'one of the two was switched on');
- const round=own.puzzleRounds.start('add');assert.equal(round.iterationIds[1],'subtract/12-4','a guessed Aufgabe comes back');
+ const round=own.puzzleRounds.start('add');assert.ok(round.iterationIds.slice(0,2).includes('subtract/12-4'),'a guessed Aufgabe comes back early (first when the draw already put it there)');
  const S=require('../js/friends/child-stats.js'),play=['add','subtract'].map((puzzleId,i)=>['iteration_presented','puzzle_attempt'].map(event=>({event,puzzleId,runId:'r'+i,taskKey:puzzleId+'/5-2@x',timestamp:i,correct:true,activeMs:900}))).flat();
  assert.deepEqual(S.aufgaben(play,own.friendsLibrary.now).map(t=>t.puzzleId),['add','add']);
 });

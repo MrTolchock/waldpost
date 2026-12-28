@@ -1126,8 +1126,7 @@
       },
       "tokens": [],
       "usedBy": [
-        "friends-badger",
-        "syllable"
+        "friends-badger"
       ]
     },
     {
@@ -1148,7 +1147,6 @@
       ],
       "usedBy": [
         "friends-badger",
-        "syllable",
         "vowels",
         "read-puzzle"
       ]
@@ -1417,7 +1415,6 @@
       ],
       "usedBy": [
         "friends-badger",
-        "syllable",
         "vowels",
         "read-puzzle"
       ]
@@ -1588,7 +1585,6 @@
       ],
       "usedBy": [
         "friends-badger",
-        "syllable",
         "vowels",
         "read-puzzle"
       ]
@@ -1681,7 +1677,6 @@
         "friends-bird",
         "friends-badger",
         "count",
-        "syllable",
         "vowels",
         "read-puzzle"
       ]
@@ -1783,7 +1778,6 @@
         "🔔"
       ],
       "usedBy": [
-        "syllable",
         "vowels",
         "read-puzzle"
       ]
@@ -1955,7 +1949,6 @@
       "usedBy": [
         "friends-badger",
         "picnic",
-        "syllable",
         "vowels",
         "read-puzzle"
       ]
@@ -2431,7 +2424,6 @@
       ],
       "usedBy": [
         "friends-badger",
-        "syllable",
         "vowels",
         "read-puzzle"
       ]
@@ -2503,7 +2495,6 @@
         "🍰"
       ],
       "usedBy": [
-        "syllable",
         "vowels",
         "read-puzzle"
       ]
@@ -2544,7 +2535,6 @@
         "📷"
       ],
       "usedBy": [
-        "syllable",
         "vowels",
         "read-puzzle"
       ]
@@ -2635,7 +2625,6 @@
       ],
       "usedBy": [
         "friends-badger",
-        "syllable",
         "vowels",
         "read-puzzle"
       ]
@@ -2729,7 +2718,6 @@
       ],
       "usedBy": [
         "friends-badger",
-        "syllable",
         "vowels",
         "read-puzzle"
       ]
@@ -2904,8 +2892,7 @@
         "🍫"
       ],
       "usedBy": [
-        "friends-badger",
-        "syllable"
+        "friends-badger"
       ]
     },
     {
@@ -2961,7 +2948,6 @@
       ],
       "usedBy": [
         "friends-badger",
-        "syllable",
         "vowels",
         "read-puzzle"
       ]
@@ -3577,9 +3563,7 @@
         "height": 320
       },
       "tokens": [],
-      "usedBy": [
-        "syllable"
-      ]
+      "usedBy": []
     },
     {
       "id": "dandelion-flower",
@@ -4182,9 +4166,7 @@
       "tokens": [
         "🚒"
       ],
-      "usedBy": [
-        "syllable"
-      ]
+      "usedBy": []
     },
     {
       "id": "fire-salamander",
@@ -4254,7 +4236,6 @@
       "usedBy": [
         "friends-bird",
         "friends-badger",
-        "syllable",
         "compare",
         "vowels"
       ]
@@ -4312,7 +4293,6 @@
       "tokens": [],
       "usedBy": [
         "friends-badger",
-        "syllable",
         "treasure",
         "vowels",
         "read-puzzle"
@@ -4373,7 +4353,6 @@
         "count",
         "rocket",
         "picnic",
-        "syllable",
         "robot",
         "treasure",
         "neighbours",
@@ -4419,7 +4398,6 @@
         "friends-bird",
         "friends-beaver",
         "friends-badger",
-        "syllable",
         "treasure",
         "vowels",
         "read-puzzle"
@@ -4443,7 +4421,6 @@
         "friends-bird",
         "friends-badger",
         "friends-ibex",
-        "syllable",
         "robot",
         "vowels",
         "read-puzzle",
@@ -4472,7 +4449,6 @@
         "count",
         "rocket",
         "picnic",
-        "syllable",
         "robot",
         "treasure",
         "neighbours",
@@ -4558,7 +4534,6 @@
         "count",
         "rocket",
         "picnic",
-        "syllable",
         "robot",
         "treasure",
         "neighbours",
@@ -4620,7 +4595,6 @@
       "tokens": [],
       "usedBy": [
         "friends-badger",
-        "syllable",
         "treasure",
         "vowels"
       ]
@@ -4723,7 +4697,6 @@
       "usedBy": [
         "friends-bird",
         "friends-badger",
-        "syllable",
         "vowels",
         "read-puzzle"
       ]
@@ -4800,7 +4773,6 @@
       ],
       "usedBy": [
         "friends-badger",
-        "syllable",
         "vowels",
         "read-puzzle"
       ]
@@ -5442,7 +5414,6 @@
       "usedBy": [
         "friends-bird",
         "friends-badger",
-        "syllable",
         "vowels",
         "read-puzzle"
       ]
@@ -5538,7 +5509,6 @@
       ],
       "usedBy": [
         "friends-badger",
-        "syllable",
         "vowels",
         "read-puzzle"
       ]
@@ -6175,8 +6145,7 @@
       ],
       "usedBy": [
         "friends-badger",
-        "count",
-        "syllable"
+        "count"
       ]
     },
     {
@@ -6408,7 +6377,6 @@
         "🔍"
       ],
       "usedBy": [
-        "syllable",
         "vowels",
         "read-puzzle"
       ]
@@ -7247,8 +7215,7 @@
       "usedBy": [
         "friends-bird",
         "friends-badger",
-        "picnic",
-        "syllable"
+        "picnic"
       ]
     },
     {
@@ -7370,7 +7337,6 @@
         "🪡"
       ],
       "usedBy": [
-        "syllable",
         "vowels",
         "read-puzzle"
       ]
@@ -7409,7 +7375,6 @@
       ],
       "usedBy": [
         "friends-badger",
-        "syllable",
         "vowels"
       ]
     },
@@ -8821,7 +8786,6 @@
       ],
       "usedBy": [
         "friends-badger",
-        "syllable",
         "vowels",
         "read-puzzle"
       ]
@@ -8856,9 +8820,7 @@
         "height": 320
       },
       "tokens": [],
-      "usedBy": [
-        "syllable"
-      ]
+      "usedBy": []
     },
     {
       "id": "raincoat",
@@ -10258,7 +10220,6 @@
         "friends-bird",
         "friends-badger",
         "count",
-        "syllable",
         "vowels",
         "read-puzzle"
       ]
@@ -10401,7 +10362,6 @@
       "tokens": [],
       "usedBy": [
         "friends-badger",
-        "syllable",
         "vowels",
         "read-puzzle"
       ]
@@ -10591,8 +10551,7 @@
       },
       "tokens": [],
       "usedBy": [
-        "friends-badger",
-        "syllable"
+        "friends-badger"
       ]
     },
     {
@@ -10903,9 +10862,7 @@
         "height": 313.5
       },
       "tokens": [],
-      "usedBy": [
-        "syllable"
-      ]
+      "usedBy": []
     },
     {
       "id": "stool",
@@ -10958,8 +10915,7 @@
         "🍓"
       ],
       "usedBy": [
-        "friends-badger",
-        "syllable"
+        "friends-badger"
       ]
     },
     {
@@ -10997,7 +10953,6 @@
       "usedBy": [
         "friends-bird",
         "friends-badger",
-        "syllable",
         "vowels",
         "read-puzzle"
       ]
@@ -11035,8 +10990,7 @@
         "🌻"
       ],
       "usedBy": [
-        "friends-badger",
-        "syllable"
+        "friends-badger"
       ]
     },
     {
@@ -11344,7 +11298,6 @@
         "🍅"
       ],
       "usedBy": [
-        "syllable",
         "vowels",
         "read-puzzle"
       ]
@@ -11382,8 +11335,7 @@
         "🐢"
       ],
       "usedBy": [
-        "friends-badger",
-        "syllable"
+        "friends-badger"
       ]
     },
     {
@@ -11440,8 +11392,7 @@
       ],
       "usedBy": [
         "friends-bird",
-        "friends-badger",
-        "syllable"
+        "friends-badger"
       ]
     },
     {
@@ -11980,7 +11931,6 @@
       "tokens": [],
       "usedBy": [
         "friends-bird",
-        "syllable",
         "vowels"
       ]
     },
@@ -12071,9 +12021,7 @@
       "tokens": [
         "🍉"
       ],
-      "usedBy": [
-        "syllable"
-      ]
+      "usedBy": []
     },
     {
       "id": "weasel",
