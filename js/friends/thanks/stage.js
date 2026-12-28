@@ -3,6 +3,7 @@
    round arrow that leaves the scene) and starts and ends it. The scenes themselves (scenes.js and one file per friend) are
    loaded when she opens the Rätsel. Nothing here is counted or saved. */
 import {THANKS} from './friends.js';
+import {LOOKS} from './looks.js';
 
 /* The scenes were tuned at this level beside the sounds of the forest. */
 const LOUD = 1.5;
@@ -13,6 +14,8 @@ export function createThanksStage({canvas, forest, weather, paint, size, onEnd})
   const arrow = h('button', {type: 'button', class: 'ff-button ff-thanks-leave', 'aria-label': 'Weiter in den Wald', title: 'Weiter in den Wald', onclick: () => leaveEarly()}, icons.element('next'));
   const root = h('div', {class: 'ff-thanks', hidden: true}, haze, cloud, glow, ring, fade, arrow); glow.append(document.createElement('b')); cloud.hidden = glow.hidden = true; canvas.after(root);
   let module = null, scenes = null, on = null, covered = 0, cue = null, done = null, holding = false, from = null, shows = '', turn = 0;
+  /** The wood is built where the cameras of friend `id`'s scene will look, too (the game's own only looks north), or no longer (null). */
+  const looks = id => forest.looks(id && LOOKS[THANKS[id]]?.map(([x, z, yaw]) => ({x, z, yaw})) || null);
   const load = () => module ||= import('./scenes.js').catch(error => { module = null; throw error; });
 
   /** One sound of a scene: a take of a recording, or `call:` and a bird. */
@@ -37,18 +40,20 @@ export function createThanksStage({canvas, forest, weather, paint, size, onEnd})
 
   const api = {
     has: id => id in THANKS,
-    /** The scenes are fetched while she plays the Rätsel. */
-    prepare(id) { if (this.has(id)) load().catch(() => {}); },
+    /** The scenes are fetched, and the wood behind them built, while she plays the Rätsel. */
+    prepare(id) { if (this.has(id)) { load().catch(() => {}); looks(id); } },
+    /** The Rätsel is closed: nothing more to prepare. (`start` asks for it again.) */
+    rest() { if (!on) looks(null); },
     get on() { return !!on; }, /** The place still grows behind the fade: the scene has not begun. */ get covered() { return covered > 0; }, get scenes() { return scenes; },
     /** Plays the thank-you of friend `id`; `cue` makes its sounds, `done` is called once, when the forest is hers again. */
     async start(id, {cue: c, done: d}) {
-      this.leave(); const me = ++turn; veil(1); root.hidden = false; arrow.hidden = true; let made;
+      this.leave(); looks(id); const me = ++turn; veil(1); root.hidden = false; arrow.hidden = true; let made;
       try { made = await load(); } catch (error) { console.warn('The thank-you could not be loaded.', error); }
       if (me !== turn) return false; if (!made) { this.leave(); d?.(); return false; }
       cue = c; done = d; scenes ||= made.createThanks({forest, weather, ui, sound}); weather.force(false, true, true); on = id; covered = 1; scenes.start(THANKS[id]); scenes.resize(); veil(1); return true;
     },
     /** At once, without a word: Fuchs goes home, or something else begins. */
-    leave() { turn++; if (on) { on = null; scenes.leave(); weather.force(false); } done = null; covered = 0; holding = false; shows = ''; glow.hidden = true; veil(0); dream.end(); root.hidden = true; },
+    leave() { turn++; if (on) { on = null; scenes.leave(); weather.force(false); } done = null; covered = 0; holding = false; shows = ''; looks(null); glow.hidden = true; veil(0); dream.end(); root.hidden = true; },
     step(dt) {
       if (!on) return;
       if (covered) { const more = forest.build(12); covered++; if ((more && covered < 150) || covered < 16) return; covered = 0; arrow.hidden = false; fade.animate([{opacity: 1}, {opacity: 0}], {duration: 450, easing: 'ease-out'}); veil(0); }

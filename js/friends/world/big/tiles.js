@@ -7,7 +7,7 @@ import {THREE} from '../../../scene/materials.js';
 import {TAU, clamp, lerp, sstep, fbm, rng, tileSeed} from '../noise.js';
 import {craftPictures} from './craft.js';
 import {oldTree} from './old-tree.js';
-import {TILE, Buffer, quads, templates, trunkGeometry, rootGeometries, crownCards, leafCard, instanced} from '../tiles.js';
+import {TILE, bank, Buffer, quads, templates, trunkGeometry, rootGeometries, crownCards, leafCard, instanced} from '../tiles.js';
 import {waterMesh} from './water.js';
 import {ATLAS} from './atlas.js';
 import {DECALS} from './decals.js';
@@ -36,7 +36,7 @@ function solid(buf, geo, colour) {
   if (geo.index) { const a = geo.index.array; for (let k = 0; k < a.length; k++) buf.idx[buf.ni++] = base + a[k]; } else for (let i = 0; i < p.count; i++) buf.idx[buf.ni++] = base + i;
   buf.n += p.count; geo.dispose();
 }
-const BIRCH = C('#f1ece0'), BIRCH_D = C('#3b352d'), SNAG = C('#9a9384'), SNAG_D = C('#6c6659'), SPRUCE_BARK = C('#c9a58a');
+const BIRCH_D = C('#3b352d'), SNAG = C('#9a9384'), SNAG_D = C('#6c6659'), SPRUCE_BARK = C('#c9a58a');
 /* What the near ring's plants look like from afar, for the far ring's ground: the grass's sunny blades, the meadow's
    warm tall grass, and its drifts of flowers (the same drifts as in the near ring: kind, colour) as soft patches. */
 const COVER = {grass: C('#a6c45a'), meadow: C('#cdc479')}, FAR_FLOWERS = [[0, C('#f3efe2')], [1, C('#e7c53c')], [2, C('#8d7cd0')], [3, C('#d77fa6')], [4, C('#d8452e')], [5, C('#4b6bd2')]];
@@ -77,12 +77,12 @@ export function* buildBigTile(world, look, i, j, ring) {
   if (ring === 'far') { yield* farTile(); return group; }
 
   /* trees */
-  const trunks = new Buffer(), stand = new Buffer(), leaves = [];
+  const trunks = new Buffer(), stand = new Buffer(), white = new Buffer(), leaves = [];
   for (const tree of trees) {
     yield 'trunk';
     const R = rng(tileSeed(SEED, Math.round(tree.x * 10), Math.round(tree.z * 10))), y0 = T.ground(tree.x, tree.z);
     if (tree.kind === 'spruce') { spruce(tree, y0, R, trunks, stand); continue; }
-    if (tree.kind === 'birch') { birch(tree, y0, R, stand, leaves); continue; }
+    if (tree.kind === 'birch') { birch(tree, y0, R, white, leaves); continue; }
     if (tree.kind === 'snag') { snag(tree, y0, R, stand); continue; }
     const big = tree.kind === 'oak' || tree.kind === 'hollow', small = tree.kind === 'alder' || tree.kind === 'willow';
     const home = tree.kind === 'hollow' || tree.kind === 'oak' && Math.hypot(tree.x - L.SETT[0], tree.z - L.SETT[1]) < 5;   // the Eule lives in the one, Dachs under the other
@@ -98,13 +98,13 @@ export function* buildBigTile(world, look, i, j, ring) {
     leaves.push(...cards);
   }
   yield 'leaves';
-  meshOf(trunks, M.bark, {cast: true, name: 'trunks'});
+  meshOf(trunks, M.bark, {cast: true, name: 'trunks'}); meshOf(white, M.birch, {cast: true, name: 'birches'});
   { const m = instanced(cardGeo ??= leafCard(), M.leaves, leaves.sort((a, b) => b.z - a.z), {cast: M.shadows, receive: false, depth: M.leafDepth, name: 'leaf cards'}); if (m) { m.userData.shared = true; group.add(m); } }
   yield 'stand';
   meshOf(stand, M.plants, {cast: true, depth: M.plantDepth, name: 'stand'});
 
   /* terrain: heights on the grid plus a one-cell ring, so normals agree across tile edges */
-  yield 'terrain';
+  yield 'terrain'; let lie = null;   // how high the drawn ground is at a place in this tile or just beside it
   {
     const N = GRID + 1, W = N + 2, step = TILE / GRID, pos = new Float32Array(N * N * 3), nor = new Float32Array(N * N * 3), col = new Float32Array(N * N * 3), uv = new Float32Array(N * N * 2), H = new Float32Array(W * W), rk = new Float32Array(N * N);
     // what stands on the ground here or just over the tile's edge darkens it a little where it meets it
@@ -120,6 +120,7 @@ export function* buildBigTile(world, look, i, j, ring) {
       }
       if (r % 2) yield 'terrain';
     }
+    lie = (x, z) => { const a = clamp((x - x0) / step + 1, 0, W - 1.001), b = clamp((z - z0) / step + 1, 0, W - 1.001), k = Math.floor(a), r = Math.floor(b), u = a - k, v = b - r; return (H[r * W + k] * (1 - u) + H[r * W + k + 1] * u) * (1 - v) + (H[(r + 1) * W + k] * (1 - u) + H[(r + 1) * W + k + 1] * u) * v; };
     yield 'normals';
     for (let r = 0; r < N; r++) for (let k = 0; k < N; k++) {
       const hx = H[(r + 1) * W + k + 2] - H[(r + 1) * W + k], hz = H[(r + 2) * W + k + 1] - H[r * W + k + 1], l = Math.hypot(hx, 2 * step, hz), v = r * N + k, up = 2 * step / l;
@@ -147,9 +148,24 @@ export function* buildBigTile(world, look, i, j, ring) {
     const [x, z] = spot(), s = T.site(x, z), h = s.h; if (!dry(s, -.1 + (R() - .5) * .3) || T.snow(x, z) > R() * .3) continue;   // no grass on the snow
     T.biome(x, z, bm); if (R() < bm.spruce * .62 + bm.rock * .62 + bm.swamp * .35 || T.under(x, z) > .02) continue;
     if (world.blocked(x, z, -.2) || T.onCrossing(x, z)) continue;
-    const v = .82 + R() * .3, warm = fbm(x * .05 + 9, z * .05), tall = R() < bm.meadow * .7;
-    if (tall) foliage.add(bt.tall, {x, y: h - .02, z, ry: R() * TAU, sx: .9 + R() * .5, sy: .9 + R() * .7, sz: .9 + R() * .5, cell: ATLAS.tallgrass, up: true, c: tone.setRGB(v * 1.02, v, v * .8)});
-    else foliage.add(t.grass, {x, y: h - .02, z, ry: R() * TAU, sx: .8 + R() * .6, sy: .7 + R() * .8, sz: .8 + R() * .6, cell: ATLAS.grass, up: true, c: tone.setRGB(v * (1 + warm * .12), v, v * .86).lerp(tone2.setRGB(.62, .7, .5), bm.swamp * .6)});
+    const v = .82 + R() * .3, warm = fbm(x * .05 + 9, z * .05), tall = R() < bm.meadow * .7, first = foliage.n, wide = bank(s), short = .55 + .45 * wide;
+    if (tall) foliage.add(bt.tall, {x, y: h - .02, z, ry: R() * TAU, sx: (.9 + R() * .5) * wide, sy: (.9 + R() * .7) * short, sz: (.9 + R() * .5) * wide, cell: ATLAS.tallgrass, up: true, c: tone.setRGB(v * 1.02, v, v * .8)});
+    else foliage.add(t.grass, {x, y: h - .02, z, ry: R() * TAU, sx: (.8 + R() * .6) * wide, sy: (.7 + R() * .8) * short, sz: (.8 + R() * .6) * wide, cell: ATLAS.grass, up: true, c: tone.setRGB(v * (1 + warm * .12), v, v * .86).lerp(tone2.setRGB(.62, .7, .5), bm.swamp * .6)});
+    for (let q = first; q < foliage.n; q++) foliage.pos[q * 3 + 1] += clamp(lie(foliage.pos[q * 3], foliage.pos[q * 3 + 2]) - h, -.5, .3);   // every corner of a card keeps to the slope it stands on
+  }
+  yield 'banks';
+  // the brook's banks: small tufts, clover and pebbles down to the water, thicker here and thinner there, so that no bare slope of earth is left between meadow and brook
+  for (const s of T.streams) if (!s.def.grow) for (let k = 0; k < s.N; k++) {
+    const p = s.samples[k]; if (!inTile(p.x, p.z) || T.snow(p.x, p.z) > .02) continue; if (k % 12 === 0) yield 'banks';
+    const Rb = rng(tileSeed(SEED + 5, k, s.N)), q = s.samples[k + 1], dx = q.x - p.x, dz = q.z - p.z, l = Math.hypot(dx, dz) || 1, rock = T.biome(p.x, p.z, bm).rock;
+    for (const side of [-1, 1]) for (let n = 0, m = Math.round(l * 15 * (1 - .6 * rock)); n < m; n++) {
+      const along = Rb(), far = Rb(), off = s.width(k) / 2 + .06 + far * far * 1.9, x = p.x + dx * along - dz / l * off * side, z = p.z + dz * along + dx / l * off * side, pick = Rb(), size = .3 + Rb() * .3 + far * .22, v = .74 + Rb() * .3, turn = Rb() * TAU;
+      if (fbm(x * .9 + 5, z * .9) < .4 - far * .12) continue; const c = T.site(x, z); if (c.sd < c.sw / 2 + .03 || c.still - c.h > -.02 || c.pd < c.pw / 2 + .1 || T.cave(x, z).k > .05 || T.onCrossing(x, z) || world.blocked(x, z, -.1)) continue;
+      if (pick < .1) { rocks.add(t.stone, {x, y: c.h, z, ry: turn, sx: size * .2, sy: size * .13, sz: size * .17, c: tone.setRGB(v * .8, v * .8, v * .78)}); continue; }
+      const first = foliage.n; if (pick < .3) foliage.add(t.flat, {x, y: c.h + .035, z, ry: turn, sx: size, sz: size, cell: ATLAS.clover, up: true, c: tone.setRGB(v * .8, v * .92, v * .7)});
+      else foliage.add(t.grass, {x, y: c.h - .02, z, ry: turn, sx: size * .8, sy: .5 + size * .7, sz: size * .8, cell: ATLAS.grass, up: true, c: tone.setRGB(v * .92, v, v * .8)});
+      for (let i = first; i < foliage.n; i++) foliage.pos[i * 3 + 1] += clamp(lie(foliage.pos[i * 3], foliage.pos[i * 3 + 2]) - c.h, -.4, .3);
+    }
   }
   yield 'flowers';
   { // drifts of flowers: four kinds in the woods; the meadow adds poppies and cornflowers and many more of each
@@ -290,13 +306,14 @@ export function* buildBigTile(world, look, i, j, ring) {
     }
     for (const a of [lean, lean + Math.PI / 2]) { const ca = Math.cos(a) * .6 * tree.s, sa = Math.sin(a) * .6 * tree.s, top = y0 + H + .5; quad(standBuf, [tree.x - ca, top - 2.3, tree.z - sa, tree.x + ca, top - 2.3, tree.z + sa, tree.x + ca * .1, top, tree.z + sa * .1, tree.x - ca * .1, top, tree.z - sa * .1], ATLAS.bough, .95, 1, .92); }
   }
-  function birch(tree, y0, R, standBuf, leafList) {
+  function birch(tree, y0, R, whiteBuf, leafList) {
     const H = (7 + R() * 2.5) * tree.s, r = tree.r, bend = (R() - .5) * .5, ba = R() * TAU, seed = R() * 40;
-    const g = new THREE.CylinderGeometry(r * .45, r, H, 9, 8, true), p = g.attributes.position;
-    for (let k = 0; k < p.count; k++) { const u = p.getY(k) / H + .5, off = bend * u * u; p.setXYZ(k, p.getX(k) + Math.cos(ba) * off + tree.x, p.getY(k) + H / 2 + y0 - .1, p.getZ(k) + Math.sin(ba) * off + tree.z); }
+    const g = new THREE.CylinderGeometry(r * .45, r, H, 14, 12, true), p = g.attributes.position, uv = g.attributes.uv;
+    const painted = (g, dark) => { const p = g.attributes.position, c = new Float32Array(p.count * 3); for (let k = 0; k < p.count; k++) { dark(p.getY(k) - y0, k); c[k * 3] = tone.r; c[k * 3 + 1] = tone.g; c[k * 3 + 2] = tone.b; } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); whiteBuf.addGeometry(g); g.dispose(); };
+    for (let k = 0; k < p.count; k++) { const u = p.getY(k) / H + .5, off = bend * u * u, y = p.getY(k) + H / 2, a = Math.atan2(p.getZ(k), p.getX(k)), foot = 1 + (.35 + .2 * Math.sin(a * 4 + seed)) * sstep(.9, 0, y); p.setXYZ(k, p.getX(k) * foot + Math.cos(ba) * off + tree.x, y + y0 - .1, p.getZ(k) * foot + Math.sin(ba) * off + tree.z); uv.setXY(k, uv.getX(k) + seed, y / 2.4 + seed); }
     g.computeVertexNormals();
-    solid(standBuf, g, (x, y, z, out) => { const yy = y - y0, mark = sstep(.62, .7, fbm(yy * 2.6 + seed, Math.atan2(z - tree.z, x - tree.x) * 1.3)) + sstep(.5, .1, yy) * .7; return out.copy(BIRCH).lerp(BIRCH_D, clamp(mark, 0, 1) * .85); });
-    if (tree.branch) { const [dx, dy, rr] = tree.branch, pts = [[0, dy - .25, 0], [dx * .5, dy, .1], [dx, dy + .08, .25]].map(([a, b, c]) => new THREE.Vector3(tree.x + a, y0 + b, tree.z + c)); solid(standBuf, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 8, rr * .2, 6), (x, y, z, out) => out.copy(BIRCH).lerp(BIRCH_D, .25)); }
+    painted(g, y => tone.setRGB(1, 1, 1).lerp(BIRCH_D, sstep(.75, .05, y) * .6));   // rough and dark at the foot
+    if (tree.branch) { const [dx, dy, rr] = tree.branch, pts = [[0, dy - .25, 0], [dx * .5, dy, .1], [dx, dy + .08, .25]].map(([a, b, c]) => new THREE.Vector3(tree.x + a, y0 + b, tree.z + c)), b = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 8, rr * .2, 7), w = b.attributes.uv; for (let k = 0; k < w.count; k++) w.setXY(k, w.getY(k) * .4, w.getX(k) * .7); painted(b, () => tone.setRGB(.86, .82, .78)); }
     const cx = tree.x + Math.cos(ba) * bend * .8, cz = tree.z + Math.sin(ba) * bend * .8;
     for (const c of crownCards(cx, y0 + H * .78, cz, 1.9 + r * 3, 46, R, world.sunDir, [1.15, .8], 1.25)) { c.c = new THREE.Color(c.c * 1.45, c.c * 1.5, c.c * .72); leafList.push(c); }
   }

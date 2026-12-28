@@ -164,7 +164,7 @@ function meet(id){
   // a short close shot of the two friends, then the puzzle opens
   world.thanks?.prepare(id);
   if(framing)return;const wait=world.frame?.(id)||0;framing=true;
-  setTimeout(()=>{framing=false;if(!state.canPuzzle(id)||panel==='puzzle')return;state.record('friend_visited',{host:id,puzzleId:game.id});if(panel)close();world.pause(true);
+  setTimeout(()=>{framing=false;if(!state.canPuzzle(id)||panel==='puzzle')return;state.record('friend_visited',{host:id,puzzleId:game.id});if(panel)close();world.pause(true);world.thanks?.prepare(id);
     // A child is playing now: the parents' area asks its calculation again (js/core/adult.js).
     if(FK.playLog.recording())FK.adult?.lock();
     FK.friendsLibrary.visit(game);},wait*1000);

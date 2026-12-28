@@ -45,3 +45,16 @@ test('the near ring follows the picture: far ahead where the camera looks, not b
   assert.deepEqual(worst, {holes: 0, plain: 0});
   assert.ok(most <= 25, 'near tiles ' + most);
 });
+
+test('the wood is built where the cameras of a scene look, and given back afterwards', async () => {
+  const {createStreamer} = await load('js/friends/world/streamer.js'), {THREE} = await load('js/scene/materials.js'), {LOOKS} = await load('js/friends/thanks/looks.js'), {THANKS} = await load('js/friends/thanks/friends.js');
+  for (const [id, scene] of Object.entries(THANKS)) assert.ok(LOOKS[scene]?.length, id + ': its cameras are listed in thanks/looks.js');
+  const tiles = []; for (let i = -12; i < 12; i++) for (let j = -12; j < 12; j++) tiles.push([i, j]);
+  const built = new Set(), world = {tiles: () => tiles, regions: [], landmarkSteps: () => [], *buildTile(w, look, i, j, ring) { yield 'ground'; const g = new THREE.Group(); built.add(i + ',' + j + ',' + ring); return g; }};
+  const streamer = createStreamer(world, {steps: []}, new THREE.Scene());
+  streamer.setView({back: 24, tan: .8, near: .6, far: 100}); streamer.focus(8, 8); streamer.complete(); const sum = () => streamer.counts.near + streamer.counts.far, before = sum();
+  assert.ok(!built.has('0,3,far') && !built.has('0,3,near'), 'nothing 48 m behind Fuchs');
+  streamer.setLooks([{x: 8, z: 8, tan: .7, dir: [0, 1]}]); assert.ok(streamer.pending(), 'planned at once, without Fuchs taking a step'); streamer.complete();
+  assert.ok(built.has('0,2,near'), 'full detail close to the camera'); assert.ok(built.has('0,4,far'), 'and trees far off');
+  streamer.setLooks([]); streamer.complete(); assert.equal(sum(), before);
+});

@@ -537,6 +537,10 @@ Poses of the plush friends flow into each other over .24 s, both paws hold the s
 - Same cast, same forest; new are only small things and animals: skis, Marroni and fire, reed and Kaulquappen, Siebenschläfer, three kinds of small birds, a dream of flying. Filmed from beginning to end in the game on a phone, single moments at iPad size.
 - For the Eichhörnchen's scene the tall plants between camera and friends lie flat; on a phone they covered the lower third. The raspberry at the ant hill is no longer free: it is the Eisvogel's present. Dachs' bank has three ways in, all wide enough for Fuchs.
 
+## 2026-12-28: The forest behind the thank-yous (13)
+
+Andreas: "the background often looks shit because the forest is badly modelled from that perspective"; the comparison "Forest behind the thank-yous" approved the same day ("the forest background proposal is great"). Seen from a scene's low camera: the wood is now built where that camera looks, a painted wood closes the distance instead of flat grey hills, no green strips in the sky. Everywhere: birches have bark, grass follows the slope and frays at its foot, tufts, clover and pebbles grow on the brook's banks, and within 11 m of the camera the floor has a fine picture. Looked at in the game: all eleven scenes; on the proposal also in rain, at night and on an upright phone. Not checked: real iPad and iPhone.
+
 ## 28 December 2026: the Blaumeise's thank-you (development)
 
 - The twelfth thank-you, approved by the owner on the plan page (eighth draft): three young ones are fed, two fly for the first time, the third hops back and is hugged. New pictures: none; new in the forest only during the scene: the broken birch, the young birds, three caterpillars. The calls of the young ones are a field recording.
