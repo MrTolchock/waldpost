@@ -13,7 +13,7 @@
     add:'Lies die Rechnung. Tippe auf die Baumstämme, dann schwimmen die Fische in den Teich oder hinaus. Wähle die Zahl, die stimmt. Du kannst auch zuerst rechnen und danach zuschauen.',
     rocket:'Jede Fliege hat einen Platz. Zähle die freien Plätze.',
     picnic:'Ziehe die Beeren zu den Freunden, bis alle gleich viele haben. Du kannst Beeren zurück oder zu einem anderen Freund ziehen. Steht ein Satz da, dann lies zuerst, wer wie viele bekommt. Verteile alle Beeren und tippe auf das Häkchen.',
-    syllable:'Sprich das Bildwort langsam. Zähle seine Silben und wähle die passende Zahl.',
+    syllable:'Sprich das Wort langsam und trommle bei jeder Silbe einmal. Für jeden Schlag fliegt eine Eichel in den Baumstamm. Ein Tippen auf den Baumstamm bringt sie zurück. Tippe dann auf das Häkchen.',
     robot:'Bring das Reh zum Wald. Um die Felsen musst du herumgehen. Manchmal geht das Reh bei jedem Pfeil sofort einen Schritt. Siehst du «Los!», dann plane zuerst den ganzen Weg: Tippe die Pfeile der Reihe nach und dann auf «Los!». Liegt eine Eichel da, holt das Reh zuerst die Eichel. Ein Pfeil im Plan lässt sich antippen und wegnehmen.',
     treasure:'Merke dir die vier Dinge. Tippe dann auf das Häkchen. Welches Ding fehlt?',
     neighbours:'Tippe zuerst auf die Zahl davor, dann auf die Zahl danach.',

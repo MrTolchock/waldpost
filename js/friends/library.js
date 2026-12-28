@@ -64,7 +64,7 @@ const games=[
     "host": "bird",
     "title": "Wörter in Silben zerlegen",
     "picture": "forest-branch",
-    "screen": "puzzle"
+    "screen": "board"
   },
   {
     "id": "robot",

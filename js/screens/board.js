@@ -1,10 +1,10 @@
-/* The screen of the Rätsel that are played in the forest itself (Waage, Walduhr, the pool of the Fisch): no paper and no frame, the 3D forest
+/* The screen of the Rätsel that are played in the forest itself (Waage, Walduhr, the pool of the Fisch, the drum): no paper and no frame, the 3D forest
    fills it, and only the question, the answer cards and the way back lie on it. Everything seen in 3D belongs to
    js/friends/boards/; rounds, records, reviews and the letters work exactly as on the painted page (js/screens/puzzle.js).
    A page of its own, so that a change here never reopens a review of the painted Rätsel. */
 (function () {
   'use strict';
-  const FK=window.FK,h=FK.h,R=FK.puzzleRounds,AFTER=1900,PLACE={add:'lake'};
+  const FK=window.FK,h=FK.h,R=FK.puzzleRounds,AFTER=1900,PLACE={add:'lake',syllable:'birch'};
   let root,backButton,page,touch,gate,cover,context,ask,answers,low,status,session,game,host,origin,question,locked=false,alive=false,entered=false,timer=0,run=0,laid=null;
   const S=()=>FK.friendsBoards,calm=()=>!!FK.reduced;
   const say=text=>{status.textContent=text;};
@@ -81,22 +81,39 @@
   /** The closed logs as something to tap, where the scene says they are. */
   function logs(at){gate.hidden=!at;if(at)Object.assign(gate.style,{left:at.x+'px',top:at.y+'px',width:at.w+'px',height:at.h+'px'});}
 
-  const renderers={balance:renderBalance,clock:renderClock,add:renderPool,subtract:renderPool};
+  // ── Drum: she says the word and drums it. A tap on the log gives the acorns back; only the check mark answers. ──
+  function renderDrum(q){
+    const word=FK.text.word(q.word),again='Sprich es nochmals und trommle neu.';words(word,q.prompt);let node;
+    node=button('Fertig',()=>when(()=>{
+      const n=S().beats;if(!n)return;
+      if(n!==q.answer){words(word,again);node.classList.remove('is-wrong');void node.offsetWidth;node.classList.add('is-wrong');node.disabled=true;S().shrug();S().back();FK.sound.undo();wrong(n,again);delete session.work.beats;persist();return;}
+      solved(node,n,shown=>{
+        const parts=q.parts.map(p=>h('span',{class:'bd-syl',text:FK.text.word(p)}));ask.replaceChildren(h('span',{class:'bd-sum','aria-label':q.word},parts),' ',h('span',{class:'bd-count',text:n===1?'1 Silbe':n+' Silben'}));ask.classList.add('is-good','is-spoken');
+        S().speak(n,k=>parts[k].classList.add('is-on'),()=>{ask.classList.remove('is-spoken');shown();});},2200);
+    }),'bd-check',FK.icons.element('check'));node.disabled=!session.work.beats;answers.append(node);
+  }
+  function drummed(what){
+    if(!what)return;const n=S().beats,node=answers.firstElementChild;if(node){node.disabled=!n;node.classList.remove('is-wrong');}
+    if(n)session.work.beats=n;else delete session.work.beats;persist();FK.playLog?.place?.('drum',{beats:n});say(String(n));
+  }
+
+  const renderers={balance:renderBalance,clock:renderClock,add:renderPool,subtract:renderPool,syllable:renderDrum};
   function draw(opening=false){
     clearTimeout(timer);run++;locked=false;laid=null;page.querySelectorAll('.bd-fly').forEach(n=>n.remove());
     if(!session.review&&!session.gallery&&!FK.friendsLibrary.canPlay(game)){FK.go('friends');return;}
     if(!session.review&&!FK.puzzleReview.ready(game)){blocked();return;}
     if(session.round===session.questions.length){finish();return;}
-    question=R.current(session);root.dataset.game=game;root.dataset.kind=question.kind;ask.classList.remove('is-cheer','is-good');answers.replaceChildren();answers.hidden=false;say('');
+    question=R.current(session);root.dataset.game=game;root.dataset.kind=question.kind;ask.classList.remove('is-cheer','is-good','is-spoken');answers.replaceChildren();answers.hidden=false;say('');
     if(!session.review)FK.playLog?.show(question);
     const total=session.questions.length,all=session.review&&FK.puzzleCatalogue.iterations(game);
     context.replaceChildren(session.review?h('b',{class:'bd-number-of',text:(all.findIndex(it=>it.id===session.iterationIds[session.round])+1)+' / '+all.length}):h('span',{class:'sr-only',text:session.round+' von '+total+' Aufgaben geschafft'}));
     renderers[question.kind](question);
     if(question.kind==='clock'){for(const [k,v]of Object.entries({role:'slider',tabindex:'0','aria-label':'Uhr','aria-valuemin':'0','aria-valuemax':'719'}))touch.setAttribute(k,v);}
     else{for(const k of ['role','tabindex','aria-label','aria-valuemin','aria-valuemax','aria-valuenow','aria-valuetext'])touch.removeAttribute(k);}
+    if(question.kind==='syllable'){touch.setAttribute('role','button');touch.setAttribute('tabindex','0');touch.setAttribute('aria-label','Trommel');}
     if(session.review)FK.puzzleReview.attachPreview(root,session,advance);
     const kept=session.work,start=Number.isFinite(kept.time)?kept.time:question.start,card=question.choices?.includes(kept.laid)?kept.laid:null;
-    S().show(question.kind,question.kind==='clock'?{...question,start}:{...question,laid:card},slices(session.round),opening);if(question.kind==='clock')turned(start,false);
+    S().show(question.kind,question.kind==='clock'?{...question,start}:{...question,laid:card,beats:kept.beats},slices(session.round),opening);if(question.kind==='clock')turned(start,false);
     // Restore a pending correct transition without accepting the same answer twice.
     if(session.solved){locked=true;for(const b of answers.children)b.disabled=true;later(advance,900);}
     ask.tabIndex=-1;ask.focus({preventScroll:true});
@@ -129,10 +146,13 @@
       page.addEventListener('pointerdown',event=>{if(!event.target.closest('button')&&S()?.skip()){event.stopPropagation();event.preventDefault();}},true);
       touch.addEventListener('pointerdown',event=>{if(locked||!event.isPrimary||!S()?.on)return;const at=spot(event.clientX,event.clientY);
         if(question?.kind==='balance'){if(S().take(...at)){laid?.classList.remove('is-away');laid=null;delete session.work.laid;persist();}return;}
+        if(question?.kind==='syllable'){event.preventDefault();drummed(S().strike(...at));return;}
         if(S().grip(...at)){touch.setPointerCapture(event.pointerId);touch.classList.add('is-held');event.preventDefault();}});
       touch.addEventListener('pointermove',event=>{if(event.isPrimary&&touch.classList.contains('is-held'))S().pull(...spot(event.clientX,event.clientY));});
       for(const type of ['pointerup','pointercancel'])touch.addEventListener(type,event=>{if(event.isPrimary&&touch.classList.contains('is-held')){touch.classList.remove('is-held');S().release();}});
-      touch.addEventListener('keydown',event=>{const step={ArrowRight:5,ArrowUp:30,ArrowLeft:-5,ArrowDown:-30}[event.key];if(!step||question?.kind!=='clock'||locked||S().busy)return;event.preventDefault();S().set(S().time+step);turned(S().time,true);});
+      touch.addEventListener('keydown',event=>{
+        if(question?.kind==='syllable'&&!locked&&!event.repeat){if(event.key===' '||event.key==='Enter'){event.preventDefault();drummed(S().strike());}else if(event.key==='Backspace'){event.preventDefault();if(S().back())drummed('back');}return;}
+        const step={ArrowRight:5,ArrowUp:30,ArrowLeft:-5,ArrowDown:-30}[event.key];if(!step||question?.kind!=='clock'||locked||S().busy)return;event.preventDefault();S().set(S().time+step);turned(S().time,true);});
       FK.on('puzzle-review-change',()=>{if(alive&&session&&!session.review&&!FK.puzzleReview.ready(game)){run++;clearTimeout(timer);locked=true;blocked();}});
     },
     enter(params){

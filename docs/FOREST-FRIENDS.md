@@ -50,6 +50,7 @@ The active game follows [letter sessions](LETTER-SESSIONS.md), [visual style](..
 | `js/screens/puzzle.js`, `trace.js` | Shared puzzle page and writing stroke engine |
 | `js/screens/board.js`, `css/boards.css` | Page of the Rätsel in the forest itself (Waage, Walduhr): question, answer cards and way back lie free on the 3D forest; rounds, records and reviews as on the painted page |
 | `js/friends/boards/scene.js`, `stage.js` | The Waldkauz's branch with Waage, Walduhr and the five tree slices; `FK.friendsBoards` lends the forest's canvas, light and friends to the page and gives them back |
+| `js/friends/boards/drum.js`, `things.js` | The drum at the birch of the Blaumeise for *Wörter in Silben zerlegen*: skin, acorns, log and swing; `things.js` makes what every word means as a real thing (`MAKE`), or names the friend who sits there (`FRIEND`). A new word needs an entry there (`tests/drum.test.cjs`). The drum's sound is `assets/audio/drum.mp3` |
 | `js/friends/puzzle-review.js`, `js/screens/puzzle-review.js` | Individual editorial decisions, previews, revision gate and backup |
 | `js/friends/players.js`, `js/core/player.js` | «Wer spielt?» and whose game this page is ([channels](CHANNELS.md#wer-spielt)) |
 | `js/core/adult.js`, `js/ui/parent-gate.js` | The parents' calculation, its pause after five wrong answers and the open minute; the keypad |
