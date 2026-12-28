@@ -69,7 +69,8 @@ export function createNut(c) {
     step(dt) {
       if (me.phase === 'off') return; acorn(0);
       if (beast.g.visible) beast.pose(dt); if (owner === 'beast') { got = Math.min(1, got + dt / .18); nut.position.lerp(beast.nut, got * got); nut.quaternion.slerp(q.setFromEuler(e.set(.9 + .2 * Math.sin(c.t * 5) * beast.eats, Math.atan2(-S[0], -S[1]), 0)), got * got); }
-      for (const b of bits) if (b.visible) { b.t += dt; b.v.y -= 9.8 * dt; b.position.addScaledVector(b.v, dt); b.rotation.x += dt * 9; b.rotation.z += dt * 7; const f = ground(b.position.x, b.position.z) + .006; if (b.position.y < f) { b.position.y = f; b.v.set(0, 0, 0); } if (b.t > 4) b.visible = false; }
+      const real = dt / D.tempo;   // the crumbs fall as fast as in a real wood, however calm the scene is
+      for (const b of bits) if (b.visible) { b.t += real; b.v.y -= 9.8 * real; b.position.addScaledVector(b.v, real); b.rotation.x += real * 9; b.rotation.z += real * 7; const f = ground(b.position.x, b.position.z) + .006; if (b.position.y < f) { b.position.y = f; b.v.set(0, 0, 0); } if (b.t > 4) b.visible = false; }
     },
     resize() { if (cam.k >= 1) c.cut(['give', 'ready'].includes(me.phase) ? shots.give() : shots.near()); },
   });

@@ -101,7 +101,7 @@ export function createGrains(c) {
     },
     stop() { me.phase = 'off'; for (const o of [set, heap, bite, ...loose, ...birds.map(b => b.g)]) o?.removeFromParent(); },
     step(dt) {
-      if (me.phase === 'off') return; falling(dt); for (const b of birds) b.step(dt);
+      if (me.phase === 'off') return; falling(dt / D.tempo); for (const b of birds) b.step(dt);
       if (bite.visible) { const A = onPaw(-.165, .085), f = fox.yaw; bite.children.forEach((o, i) => { o.position.set(A.x + Math.sin(f + i * 2.1) * .024, A.y + .024, A.z + Math.cos(f + i * 2.1) * .024); o.rotation.y = i * 1.3; }); } if (riding) { const A = onPaw(-.235, .072); riding.x = A.x; riding.y = A.y; riding.z = A.z; }
     },
     resize() { const s = {give: shots.give, ready: shots.table, paw: shots.paw, end: shots.table}[me.phase]; if (s && cam.k >= 1) c.cut(s()); },

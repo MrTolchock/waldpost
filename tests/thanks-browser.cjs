@@ -27,6 +27,11 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
    return {on,ended:window.ended,hold:!!forest.stage,walked:Math.hypot(forest.position.x-from.x,forest.position.z-from.z),more:forest.scene.children.length-count};},id);
   assert.equal(r.on,true,id+' plays');assert.equal(r.ended,id);assert.ok(!r.hold);assert.ok(r.walked>1,id+': Fuchs can walk on afterwards ('+r.walked.toFixed(1)+' m)');
  }
+ // Fuchs flows from standing into walking and back: his head never jumps from one picture to the next (13 review: 18 cm of his own height; now 8)
+ const jerk=await page.evaluate(async()=>{const T=FK.friendsThanks,F=FK.friendsForest,at=()=>{const {group,parts:{head:h}}=F.foxRig;h.updateWorldMatrix(true,false);return group.worldToLocal(h.getWorldPosition(h.position.clone())).toArray();};await T.start('beaver',{cue(){},done(){}});await begun();
+  let most=0,walked=0,was=null,kept=null;for(let i=0;i<900&&T.on&&walked<40;i++){go(33);if(i%60===0)await new Promise(r=>setTimeout(r));const s=T.scenes.sign;if(s)T.scenes.press(s.x,s.y);const now=at(),fox=F.stage.fox,on=!!fox.state.moving;if(on)walked++;if(kept!==null&&(on||kept))most=Math.max(most,Math.hypot(...now.map((v,k)=>v-was[k])));was=now;kept=on;}
+  T.leave();return {most,walked};});
+ assert.ok(jerk.walked>=40,'Fuchs walks to the bridge');assert.ok(jerk.most<.13,'his head jumps '+(jerk.most*100).toFixed(0)+' cm');
  // going home in the middle of it ends it without a word
  const home=await page.evaluate(async()=>{await FK.friendsThanks.start('mouse',{cue(){},done(){window.ended='never';}});await begun();FK.friendsStartSession(1);go(33);return {on:FK.friendsThanks.on,area:FK.friendsView().area,ended:window.ended,stage:!!FK.friendsForest.stage};});
  assert.deepEqual(home,{on:false,area:'den',ended:'bird',stage:false});
