@@ -55,7 +55,7 @@ export function createCompany(c) {
   const together = () => { if (leap || own) return false; leap = {t: 0, fox: {who: fox, t: -.1, high: .92}, fish: {who: fish, t: 0, high: 1.12}}; return true; }, between = () => V((fox.x + fish.x) / 2, LEVEL + .2, (fox.z + fish.z) / 2), looksAt = () => ({yaw: clamp(c.turned(fox.yaw, Math.atan2(fish.x - fox.x, fish.z - fox.z)), -.6, .6), pitch: .2});
 
   function* give() {
-    yield* D.over(.75, u => { fish.state = {action: 'gesture', gesture: 'waving', u}; }, u => u); 
+    yield* D.over(.75, u => { fish.state = {action: 'gesture', gesture: 'waving', u}; }, u => u);
     // come on in: he shows how
     const b = NEAR, x0 = fish.x, z0 = fish.z, y0 = fish.yaw, to = Math.atan2(b[0] - x0, b[1] - z0); own = {t: 0, high: .85}; yield* D.over(.98, u => { { const k = soft(u * 4); fox.state = {rest: 'surprised', lookAt: {yaw: .1 * k, pitch: .15 * k}}; } fish.yaw = y0 + c.turned(y0, to) * Math.min(1, u * 5); fish.x = lerp(x0, b[0], u); fish.z = lerp(z0, b[1], u); own.t = u * .98; hop(own, fish, .85); }, u => u); own = null; fox.state = {rest: 'delighted', lookAt: looksAt()};
     D.play((function* () { yield* D.over(.5, u => { fish.yaw = to + c.turned(to, Math.atan2(BANK[0] - b[0], BANK[1] - b[1])) * u; fish.y = LEVEL - .3; fish.state = {action: 'trick', trick: 'fishgo', u: {v: .4, pitch: 0, turn: .6}, rest: 'happy'}; }); fish.state = {rest: 'delighted'}; })());

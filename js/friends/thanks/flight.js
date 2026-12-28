@@ -109,7 +109,7 @@ export function createFlight(c) {
     press(x, y) { if (me.phase !== 'fly') return false; me.down = {x, y, t: f.t}; lead(x, y); return true; }, drag(x, y) { if (me.phase === 'fly') lead(x, y); },
     release(x, y) { f.aim = null; const d = me.down; me.down = null; if (me.phase === 'fly' && d && f.t - d.t < .28 && Math.hypot(d.x - x, d.y - y) < .08 && !f.roll) { f.roll = .001; f.spin = 0; sound('gust', .3); } },
     step(dt) {
-      if (me.phase === 'off') return; 
+      if (me.phase === 'off') return;
       breath += dt; if (me.phase === 'give' && !sky) forest.fogSea(7); if (me2) { flying(dt); shine(); sky.step(dt, {camera: forest.camera, wind: WIND, speed: 4.3, tips: f.t > .25 ? [c.pawsOf('fox', 0), c.pawsOf('fox', 1)] : null}); } else { lying(); if (me.nose) onNose(); }
     },
     resize() { const s = {give: shots.give, wake: shots.near, end: shots.near}[me.phase]; if (s && cam.k >= 1) c.cut(s()); if (me2) look(); },

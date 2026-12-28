@@ -56,7 +56,7 @@ export function createRaspberry(c) {
     sound('pop', .25); yield* D.all(D.over(.4, bow), c.pose('bowl', .4, 'happy')); yield .12;
     // it lets go, and the raspberry falls as far as there is to fall
     forest.scene.attach(berry); berry.scale.setScalar(SIZE); const top = berry.position.clone(), turn = berry.quaternion.clone(), rest = inPaws(V()) || V(fox.x, fox.y + .8, fox.z), drop = Math.max(.1, top.y - rest.y); yield* c.quick(D.over(Math.sqrt(2 * drop / 9.8), u => { berry.position.set(lerp(top.x, rest.x, u), top.y - drop * u * u, lerp(top.z, rest.z, u)); berry.quaternion.copy(turn).slerp(LEVEL, u); fox.state = {action: 'trick', trick: 'bowl', u: 1, rest: 'surprised'}; }, u => u)); sound('pop', .5);
-    D.play(D.over(.4, u => bow(1 - u))); yield* D.over(.7, () => { fox.state = {action: 'trick', trick: 'marvelat', u: 1, rest: 'delighted'}; inPaws(berry.position); }, u => u); 
+    D.play(D.over(.4, u => bow(1 - u))); yield* D.over(.7, () => { fox.state = {action: 'trick', trick: 'marvelat', u: 1, rest: 'delighted'}; inPaws(berry.position); }, u => u);
     // a blink, and he stands at the ant hill with it
     yield* c.dip(() => { fold('paw'); c.enter({friends: {}, clear: null}); ants.clear = [H.x + .4, H.z + 1.05, 2.75]; c.place(H.x + 1.32, H.z + 1.3, Math.atan2(-1, -.25)); c.cut(shots.choose()); phase = 'choose'; fox.state = {rest: 'curious'}; });
     D.play((function* () { let k = 0; while (phase === 'choose') { k += D.dt; fox.state = {rest: 'curious', lookAt: {yaw: -.1 + Math.sin(k * 1.4) * .25, pitch: .35}}; yield null; } })());

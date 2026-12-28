@@ -156,7 +156,7 @@ export function createBurrow(c) {
     },
     stop() { me.phase = 'off'; for (const o of [dusk, chin, crumbs?.mesh, ...cubs.map(w => w.rig.group), clods.fox, clods.badger, ...(clods.cubs || [])]) o?.removeFromParent(); for (const o of [clods.fox, clods.badger, ...(clods.cubs || [])]) if (o) o.on = o.free = null; layer(forest.foxRig, false); layer(forest.friendRig('badger'), false); for (const a of [...(forest.foxRig.parts.arms || []), ...(forest.friendRig('badger').parts.arms || [])]) a.rotation.y = 0; },
     step(dt) {
-      if (me.phase === 'off') return; 
+      if (me.phase === 'off') return;
       { const k = Math.max(0, ...[who.fox, who.badger, ...cubs].map(w => w.at === H[0] ? clamp((w.a + .25) / .3) : 0)); chin.visible = k > .01; chin.material.uniforms.uK.value = .55 * k; }
       crumbs.step(dt); for (const w of cubs) { const {o} = w; w.rig.group.position.set(o.x, o.y, o.z); w.rig.group.rotation.set(0, o.yaw, 0); w.rig.group.visible = o.y > G - 3; if (w.rig.group.visible) w.rig.update(dt, o.state); } for (const o of [clods.fox, clods.badger, ...clods.cubs]) ride(o, dt);
     },
