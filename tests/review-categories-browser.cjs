@@ -23,9 +23,9 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
    for(const name of ['Zahlen','Merken']){await root.locator('.review-categories').getByRole('button',{name,exact:true}).click();assert.equal(await root.locator('.review-category').count(),1);assert.notEqual(await root.locator('.review-categories [aria-pressed=true]').evaluate(e=>getComputedStyle(e).backgroundColor),await root.locator('.review-categories [aria-pressed=false]').first().evaluate(e=>getComputedStyle(e).backgroundColor),'the chosen category is visible');await plain(name);await fits(device+' '+name);if(name[0]==='Z'){await top('.review-categories');await shot('zahlen-'+device);}}
    await root.locator('.review-categories').getByRole('button',{name:'Zahlen',exact:true}).click();
    await root.getByRole('button',{name:'Addieren und abziehen: Plus bis 20 mit Zehnerübergang, minus ohne',exact:true}).click();
-   assert.equal(await root.locator('.review-iterations li').count(),36,'only the Aufgaben of the chosen step');await plain('Rätsel');await fits(device+' Rätsel');await shot('step-'+device);
+   assert.equal(await root.locator('.review-iterations li').count(),81,'only the Aufgaben of the chosen step: 36 plus, 45 minus');await plain('Rätsel');await fits(device+' Rätsel');await shot('step-'+device);
    await root.locator('.review-level').scrollIntoViewIfNeeded();await shot('raetsel-'+device);
-   await root.locator('.review-step-filter').getByRole('button',{name:'Alle Schritte',exact:true}).click();assert.equal(await root.locator('.review-iterations li').count(),126);
+   await root.locator('.review-step-filter').getByRole('button',{name:'Alle Schritte',exact:true}).click();assert.equal(await root.locator('.review-iterations li').count(),252);
    await root.locator('.btn-back').click();assert.equal(await root.locator('.review-category').count(),1,'back keeps the category');
    await root.locator('.review-categories').getByRole('button',{name:'Alle',exact:true}).click();
   }
