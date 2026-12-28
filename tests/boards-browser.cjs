@@ -13,7 +13,13 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
   const open=()=>page.evaluate(g=>FK.go('board',{game:g,returnTo:'friends'}),game),S=page.locator('.screen-board'),low=page.locator('.bd-low');
   const rest=async n=>{await page.waitForFunction(n=>FK.friendsBoards.on&&!FK.friendsBoards.busy&&!document.querySelector('.bd-low').classList.contains('is-hidden')&&!document.querySelector('.bd-cover').classList.contains('is-on')&&!document.querySelector('.bd-tile.is-right')&&FK.puzzleRounds.start(document.querySelector('.screen-board').dataset.game).round===n,n,{polling:100});};
   const task=()=>page.evaluate(g=>{const s=FK.puzzleRounds.start(g);return {...s.questions[s.round],round:s.round,work:s.work};},game);
-  await open();await rest(0);
+  await open();
+  // Once the cards are to be seen a tap counts, even while the picture still moves closer; a wrong card, taken off again.
+  if(game==='balance'){await page.waitForFunction(()=>!document.querySelector('.bd-low').classList.contains('is-hidden'),null,{polling:50});const q=await page.evaluate(()=>FK.puzzleRounds.start('balance').questions[0]),v=q.choices.find(c=>c!==q.answer);
+   await page.locator(`.bd-tile[data-answer="${v}"]`).evaluate(b=>b.click());await page.waitForFunction(v=>FK.puzzleRounds.start('balance').work.laid===v&&!FK.friendsBoards.busy,v);
+   await page.evaluate(()=>{const S=FK.friendsBoards,c=S.board.toScreen(S.board.thing.slot()),p=document.querySelector('.bd-page').getBoundingClientRect();document.querySelector('.bd-touch').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,isPrimary:true,pointerId:5,clientX:p.left+c.x,clientY:p.top+c.y}));});
+   assert.equal(await page.evaluate(()=>FK.puzzleRounds.start('balance').work.laid),undefined,'a tap on the laid card takes it back');}
+  await rest(0);
   assert.equal(await page.evaluate(()=>document.querySelector('.bd-page>canvas')!==null),true,'the forest itself is the picture');
   assert.equal(await page.evaluate(()=>{const p=document.querySelector('.bd-page').getBoundingClientRect(),b=[...document.querySelectorAll('.bd-ask,.bd-answers .bd-tile,.bd-back button')].map(e=>e.getBoundingClientRect());return b.every(r=>r.left>=p.left&&r.right<=p.right&&r.top>=p.top&&r.bottom<=p.bottom);}),true,'question, cards and way back stand on the screen');
   for(let n=0;n<5;n++){

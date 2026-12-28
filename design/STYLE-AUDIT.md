@@ -550,3 +550,8 @@ Andreas: "the background often looks shit because the forest is badly modelled f
 ## 28 December 2026: review of version 13 (development)
 
 - All twelve thank-yous were measured picture by picture and looked at as film strips, on the iPad's and an upright phone's screen. Repaired: the crumbs of the hazelnut, the grains, the clods and crumbs of earth fell with the calm tempo of their scene (about 3.8 instead of 9.4 m/s²) and now fall at natural speed; Fuchs' pose changed from one picture to the next when he began or stopped walking (his head jumped 22 cm in Biber's scene, 15 cm in Eisvogel's) and now flows. No picture, camera or length changed. Ordinary walks at twelve places compared with 12.4: same look, birches with bark, 0 to 4 % more triangles. Not checked: real iPad and iPhone, sound by ear.
+
+
+## 28 December 2026, Waage and Walduhr in the game (version 14, on a branch)
+
+- Two Rätsel of the Waldkauz are played in the forest itself (`js/screens/board.js`, `js/friends/boards/`), as the owner approved them on the page: no paper, no frame, question and cards free at the bottom, five tree slices as progress, Fuchs dances at the end. Looked at as film strips at 410 × 590, 590 × 410, 844 × 390 and 1180 × 820, by day and at night. Repaired: the meadow ended in streaks below while the picture moved closer on an upright screen; a tap on a card in that moment was lost. The fingerprints of the 1100 painted Aufgaben are unchanged. Not checked: speed on the real iPad and iPhone, sound by ear.

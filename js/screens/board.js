@@ -27,14 +27,18 @@
   /** Where something on the page lies in the canvas's own pixels. */
   const spot=(x,y)=>{const r=page.getBoundingClientRect(),k=page.offsetWidth/(r.width||1);return [(x-r.left)*k,(y-r.top)*k];};
 
+  /** A tap always counts: it ends the way in, or waits the moment until the scene stands still. The last tap wins. */
+  let waiting=0;
+  function when(fn){clearInterval(waiting);if(locked)return;if(!S().busy||S().skip()){fn();return;}const mine=run;waiting=setInterval(()=>{if(!alive||mine!==run||locked)clearInterval(waiting);else if(!S().busy){clearInterval(waiting);fn();}},50);}
+
   // ── Waage: a card is tapped or drawn onto the scale; the scale itself shows whether it fits. ──
   function renderBalance(q){
     ask.textContent=q.prompt;
-    for(const value of q.choices.slice().sort((a,b)=>a-b)){let node;node=button(String(value),()=>lay(value,node),'bd-number');node.dataset.answer=value;drag(node,(x,y)=>lay(value,node,x,y));answers.append(node);}
+    for(const value of q.choices.slice().sort((a,b)=>a-b)){let node;node=button(String(value),()=>when(()=>lay(value,node)),'bd-number');node.dataset.answer=value;drag(node,(x,y)=>when(()=>lay(value,node,x,y)));answers.append(node);}
     laid=[...answers.children].find(n=>Number(n.dataset.answer)===session.work.laid)||null;laid?.classList.add('is-away');
   }
   async function lay(value,node,x=0,y=0){
-    if(locked||S().busy)return;const mine=run;S().hold(true);laid?.classList.remove('is-away');laid=node;S().board.thing.mine.v!==null&&S().board.thing.put(null);
+    const mine=run;S().hold(true);laid?.classList.remove('is-away');laid=node;S().board.thing.mine.v!==null&&S().board.thing.put(null);
     const from=node.getBoundingClientRect(),[left,top]=spot(from.left+x,from.top+y),[right]=spot(from.right+x,0),to=S().slot(),width=right-left,height=width*node.offsetHeight/node.offsetWidth,k=width/node.offsetWidth;
     const fly=node.cloneNode(true);fly.classList.add('bd-fly');fly.setAttribute('aria-hidden','true');fly.tabIndex=-1;Object.assign(fly.style,{left:left+'px',top:top+'px',width:node.offsetWidth+'px',height:node.offsetHeight+'px',transformOrigin:'0 0',transform:'scale('+k+')'});page.append(fly);node.classList.add('is-away');
     const end=to.w/width*k;
@@ -46,7 +50,7 @@
   }
   function drag(node,drop){
     let press=null;const end=event=>{if(!press||event.pointerId!==press.id)return;const {moved,x,y}=press,over=moved&&event.type==='pointerup'&&y<-node.offsetHeight*.6;press=null;node.style.translate='';node.classList.remove('is-drawn');if(moved){event.fkPlayHandled=true;FK.play?.consumeGesture(event);event.preventDefault();}if(over){FK.sound.tick();FK.playLog?.button('Karte auf die Waage ziehen',node);drop(x,y);}};
-    node.addEventListener('pointerdown',event=>{if(locked||S().busy||!event.isPrimary||event.button!==0)return;press={id:event.pointerId,from:[event.clientX,event.clientY],moved:false};node.setPointerCapture(event.pointerId);});
+    node.addEventListener('pointerdown',event=>{if(locked||!event.isPrimary||event.button!==0)return;press={id:event.pointerId,from:[event.clientX,event.clientY],moved:false};node.setPointerCapture(event.pointerId);});
     node.addEventListener('pointermove',event=>{if(!press||event.pointerId!==press.id)return;const x=event.clientX-press.from[0],y=event.clientY-press.from[1];if(!press.moved&&Math.hypot(x,y)<8)return;press.moved=true;press.x=x;press.y=y;const k=scale(node);node.style.translate=x/k+'px '+y/k+'px';node.classList.add('is-drawn');FK.play?.consumeGesture(event);event.preventDefault();});
     node.addEventListener('pointerup',end);node.addEventListener('pointercancel',end);
   }
@@ -54,12 +58,12 @@
   // ── Walduhr: she turns the hands on the clock itself; only the check mark answers. ──
   function renderClock(q){
     ask.replaceChildren(h('span',{text:q.text}),' ',h('span',{text:q.prompt}));let node;
-    node=button('Fertig',()=>{
-      if(locked||S().busy)return;const time=Math.round(S().time);
+    node=button('Fertig',()=>when(()=>{
+      const time=Math.round(S().time);
       // Both hands stand right: the light goes to the hour of the day that was asked for.
       if(((time-q.answer)%720+720)%720===0){S().set(q.answer);solved(node,time);return;}
       node.classList.remove('is-wrong');void node.offsetWidth;node.classList.add('is-wrong');S().shrug();FK.sound.undo();wrong(time,'Versuche es noch einmal.');
-    },'bd-check',FK.icons.element('check'));answers.append(node);
+    }),'bd-check',FK.icons.element('check'));answers.append(node);
   }
   function turned(time,rest){for(const b of answers.children)b.classList.remove('is-wrong');touch.setAttribute('aria-valuetext',spoken(time));touch.setAttribute('aria-valuenow',((Math.round(time)%720)+720)%720);if(rest){session.work.time=time;persist();FK.playLog?.place?.('hands',{time});}}
 
