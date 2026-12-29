@@ -40768,11 +40768,11 @@
     "puzzle:clock@3f445893a013f71d": {
       "key": "puzzle:clock",
       "revision": "3f445893a013f71d",
-      "status": "approved",
-      "note": "Nach einer gewissen anzahl falschen antworten soll es weiter gehen, weil sonst könnte man stuck forever sein wenn man die antwort nicht kennt",
-      "at": "2026-12-29T20:19:51.888Z",
+      "status": "improve",
+      "note": "Halten und drehen nur am langen zeiger erlauben nicht am kurzen",
+      "at": "2026-12-29T20:20:19.351Z",
       "seen": true,
-      "operation": "46fcf73a-76ac-441a-b44a-1024a77af379"
+      "operation": "0660445c-bb6b-497c-963c-35f2a066a484"
     },
     "clock/time-720@ebb2a9603ee6422a": {
       "key": "clock/time-720",
@@ -41450,6 +41450,15 @@
       "at": "2026-12-29T20:17:27.698Z",
       "seen": true,
       "operation": "03e59539-48a1-4b97-9eb4-17d79102bad2"
+    },
+    {
+      "key": "puzzle:clock",
+      "revision": "3f445893a013f71d",
+      "status": "approved",
+      "note": "Nach einer gewissen anzahl falschen antworten soll es weiter gehen, weil sonst könnte man stuck forever sein wenn man die antwort nicht kennt",
+      "at": "2026-12-29T20:19:51.888Z",
+      "seen": true,
+      "operation": "46fcf73a-76ac-441a-b44a-1024a77af379"
     }
   ],
   "deletedNotes": [
