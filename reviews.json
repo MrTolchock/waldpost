@@ -42024,6 +42024,24 @@
       "at": "2026-12-29T21:15:47.248Z",
       "seen": true,
       "operation": "e383bd82-334a-463b-8c61-01e4e95f5b94"
+    },
+    "balance/6+2=4@267ecf25ec05fd49": {
+      "key": "balance/6+2=4",
+      "revision": "267ecf25ec05fd49",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-29T21:15:52.314Z",
+      "seen": true,
+      "operation": "e41881d3-7585-43fd-b98f-21a517e957b6"
+    },
+    "balance/5+5=3@b28291f8418a220e": {
+      "key": "balance/5+5=3",
+      "revision": "b28291f8418a220e",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-29T21:15:56.475Z",
+      "seen": true,
+      "operation": "42368b5a-a7a1-4ebd-be1a-4e9e7b7493d6"
     }
   },
   "history": [
