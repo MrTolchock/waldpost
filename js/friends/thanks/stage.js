@@ -34,7 +34,7 @@ export function createThanksStage({canvas, forest, weather, paint, size, onEnd})
   const dream = dreamCloud({canvas, cloud, haze, paint, size}), veil = v => { fade.style.opacity = v; };
   const ui = {height: () => size()[1], touched, dream, fade: veil,
     // the forest shows again as the game wants it, still behind the fade; then the fade goes
-    end() { arrow.hidden = true; const then = done; done = null; weather.force(false); onEnd(); then?.(); },
+    end() { arrow.hidden = true; const then = done; done = null; weather.release(); onEnd(); then?.(); },
     gone() { api.leave(); }};
   const leaveEarly = () => { arrow.hidden = true; scenes?.skip(); };
 
@@ -50,10 +50,10 @@ export function createThanksStage({canvas, forest, weather, paint, size, onEnd})
       this.leave(); looks(id); const me = ++turn; veil(1); root.hidden = false; arrow.hidden = true; let made;
       try { made = await load(); } catch (error) { console.warn('The thank-you could not be loaded.', error); }
       if (me !== turn) return false; if (!made) { this.leave(); d?.(); return false; }
-      cue = c; done = d; scenes ||= made.createThanks({forest, weather, ui, sound}); weather.force(false, true, true); on = id; covered = 1; scenes.start(THANKS[id]); scenes.resize(); veil(1); return true;
+      cue = c; done = d; scenes ||= made.createThanks({forest, weather, ui, sound}); weather.hold(); on = id; covered = 1; scenes.start(THANKS[id]); scenes.resize(); veil(1); return true;
     },
     /** At once, without a word: Fuchs goes home, or something else begins. */
-    leave() { turn++; if (on) { on = null; scenes.leave(); weather.force(false); } done = null; covered = 0; holding = false; shows = ''; looks(null); glow.hidden = true; veil(0); dream.end(); root.hidden = true; },
+    leave() { turn++; if (on) { on = null; scenes.leave(); weather.release(); } done = null; covered = 0; holding = false; shows = ''; looks(null); glow.hidden = true; veil(0); dream.end(); root.hidden = true; },
     step(dt) {
       if (!on) return;
       if (covered) { const more = forest.build(12); covered++; if ((more && covered < 150) || covered < 16) return; covered = 0; arrow.hidden = false; fade.animate([{opacity: 1}, {opacity: 0}], {duration: 450, easing: 'ease-out'}); veil(0); }
