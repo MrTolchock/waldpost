@@ -41529,6 +41529,15 @@
       "at": "2026-12-29T21:09:19.754Z",
       "seen": true,
       "operation": "46db7992-ea61-4927-9dbb-1daf59af23ce"
+    },
+    "rocket/6-4@daf6b9301b7d63ba": {
+      "key": "rocket/6-4",
+      "revision": "daf6b9301b7d63ba",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-29T21:09:33.400Z",
+      "seen": true,
+      "operation": "c06346e2-26f8-4f4f-bca7-e56d481e4779"
     }
   },
   "history": [
