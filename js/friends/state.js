@@ -17,7 +17,7 @@
     // A letter goes only to a friend whose puzzles are ready (`eligible`, from the game: signed off in the review); if none is, as before.
     const ok=id=>{try{return !eligible||!!eligible(id);}catch{return true;}};
     const letterLimit=n=>Number.isInteger(n)&&n>=1&&n<=50;
-    const session=(limit=3)=>({id:uid(),limit,completed:0});
+    const session=(limit=3)=>({id:uid(),limit,completed:0,hosts:[]});
     const firstMail=()=>{const all=shuffled(activeMailHosts),k=Math.max(0,all.findIndex(ok)),[host]=all.splice(k,1);return {phase:'den-letter',host,skills:[skill(host)],remaining:all,index:0,completed:0,session:session()};};
     const prepare=s=>{
       s.settings.letterLimit=letterLimit(s.settings.letterLimit)?s.settings.letterLimit:3;s.mail=s.mail||firstMail();
@@ -37,9 +37,12 @@
     const stranded=s=>['den-letter','to-friend'].includes(s.mail.phase)&&!ok(s.mail.host)&&activeMailHosts.some(id=>id!==s.mail.host&&ok(id));
     // Letters in a row train different skills (owner, 23 Dec 2026). Friends of one bag swap places until as few letters as
     // possible repeat the skill of the letter before, and then of the one before that. Every friend still gets one turn per bag.
+    // A friend who already had a letter in this game (`session.hosts`) waits until the game is over: a new bag may begin in the
+    // middle of it, and the Eisvogel came twice within four letters (29 Dec 2026). With too few friends, the longest ago comes first.
     function spread(bag,m){
-      const ready=bag.filter(ok),skills=new Map(ready.map(id=>[id,skill(id)]));
+      const ready=bag.filter(ok),skills=new Map(ready.map(id=>[id,skill(id)])),seen=m.session?.hosts||[],left=(m.session?.limit||0)-(m.session?.completed||0);
       const cost=list=>{let sum=list[0]===m.host?1e6:0,before=m.skills.at(-2)||null,last=m.skills.at(-1)||null;
+        for(let i=0;i<left&&i<list.length;i++){const at=seen.lastIndexOf(list[i]);if(at>=0)sum+=10*(at+1)*(list.length-i);}
         for(const id of list){const now=skills.get(id);if(now&&now===last)sum+=1000;if(now&&now===before)sum+=1;before=last;last=now;}return sum;};
       let list=ready,least=cost(ready);
       // Swaps can end in a dead end, so a few fresh orders are tried as well.
@@ -66,7 +69,7 @@
       if(k<0){m.remaining=shuffled(activeMailHosts.filter(id=>id!==m.host));k=0;}
       m.host=m.remaining.splice(k,1)[0];m.skills=[...m.skills,skill(m.host)].slice(-2);m.index++;
     }
-    function finishMail(s,host){if(s.mail.phase!=='to-friend'||s.mail.host!==host||s.mail.session.completed>=s.mail.session.limit)return false;s.mail.completed++;s.mail.session.completed++;s.mail.phase=s.mail.session.completed>=s.mail.session.limit?'return-home':'to-mailman';return true;}
+    function finishMail(s,host){if(s.mail.phase!=='to-friend'||s.mail.host!==host||s.mail.session.completed>=s.mail.session.limit)return false;s.mail.completed++;s.mail.session.completed++;(s.mail.session.hosts||=[]).push(host);s.mail.phase=s.mail.session.completed>=s.mail.session.limit?'return-home':'to-mailman';return true;}
     const fresh=()=>({schema:SCHEMA,revision:0,contentVersion:content.version,wallet:{nuts:0,seeds:0,feathers:0,logs:0,berries:0},inventory:{apple:0,bath:0},unlocks:{leaf:true,pencils:true},rounds:{},previous:{},completed:{},seenExamples:{},selectedPage:'free',drawings:{free:[],leaf:[]},settings:{music:true,ambience:true,speech:false,letterLimit:3},world:{x:0,z:5},collected:{},animation:null,transactions:[],legacyPreserved:true,mail:firstMail()});
     function valid(s){
       const quantity=n=>Number.isSafeInteger(n)&&n>=0;
@@ -78,6 +81,7 @@
       if(s.mail?.remaining!==undefined&&(!Array.isArray(s.mail.remaining)||s.mail.remaining.length>mailHosts.length||new Set(s.mail.remaining).size!==s.mail.remaining.length||!s.mail.remaining.every(id=>mailHosts.includes(id))))return false;
       if(s.mail&&['return-home','sleeping','finished'].includes(s.mail.phase)&&s.mail.session===undefined)return false;
       if(s.mail?.session!==undefined){const m=s.mail,j=m.session;if(!object(j)||typeof j.id!=='string'||!letterLimit(j.limit)||!quantity(j.completed)||j.completed>j.limit)return false;
+        if(j.hosts!==undefined&&(!Array.isArray(j.hosts)||!j.hosts.every(id=>mailHosts.includes(id))))return false;
         if(['return-home','sleeping','finished'].includes(m.phase)!==(j.completed===j.limit))return false;
         if(m.phase==='den-letter'&&j.completed!==0)return false;
       }

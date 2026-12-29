@@ -84,14 +84,14 @@ export function createBoardStage({canvas, forest, weather, renderer, picture, pe
         cover(yes), time(minutes, done), gate(where the logs are, or null), failed(). */
     open(host, screen) {
       if (on) this.close(); on = screen; shown = there = false; growing = 0; gate = ''; at = PLACES[screen.place]; const mine = ++visit; back = document.createComment('forest'); canvas.replaceWith(back); host.prepend(canvas); const badge = document.querySelector('.ff-fps'); if (badge) canvas.after(badge);
-      home = outside() ? {x: forest.position.x, z: forest.position.z, yaw: forest.foxRig.group.rotation.y} : null; on.cover(true); weather.force(false, true, true);
+      home = outside() ? {x: forest.position.x, z: forest.position.z, yaw: forest.foxRig.group.rotation.y} : null; on.cover(true); weather.hold();
       load(screen.place).then(scene => { if (mine !== visit || !on) return; if (!home) forest.enter({x: at.x, z: at.z}); else if (Math.hypot(home.x - at.x, home.z - at.z) > 12) forest.teleport(at.x, at.z); B = scene; there = true; this.resize(canvas.clientWidth, canvas.clientHeight); hang(); }).catch(error => { console.warn('The Rätsel in the forest could not be loaded.', error); if (mine === visit) on?.failed(); });
     },
     /** One Aufgabe: `done` of the five slices show their leaf; with `opening` the Waldkauz lets the thing down first. */
     show(kind, question, done, opening) { wanted = {kind, question, done, opening}; hang(); },
     close() {
       if (!on) return; on = null; there = false; visit++; turn++; film = act = held = wanted = shows = replay = null; right = 0; growing = 0; B?.leave(); const badge = canvas.parentElement.querySelector('.ff-fps'); back.replaceWith(canvas); back = null; if (badge) canvas.after(badge); sharp(perf.stats.scale);
-      weather.force(false); if (home) { forest.teleport(home.x, home.z); forest.foxRig.group.rotation.y = home.yaw; } else forest.stop(); home = null;
+      weather.release(); if (home) { forest.teleport(home.x, home.z); forest.foxRig.group.rotation.y = home.yaw; } else forest.stop(); home = null;
     },
     /** She has seen enough of the opening. */
     skip() { if (film?.way !== 'in' || film.t < .3 || growing) return false; film = null; B.lift(0); B.aim(1); on.text(true); return true; },
