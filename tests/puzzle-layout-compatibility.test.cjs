@@ -325,8 +325,8 @@ test('version 14: frogs that come back and the long hand alone reopen the 44 Auf
 });
 
 test('version 14: chestnuts in tens and the list of the Igel reopen; every other review of 13.2.2 stays',()=>{
- const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.at(-1);assert.ok(before.iterations['count/12-4'],'the release before is recorded');let kept=0,reopened=0;
- for(const game of FK.friendsLibrary.catalogue()){const stays=notIgel(game);assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),stays,game.id);
+ const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit.startsWith('fa7d1ca3'));assert.ok(before.iterations['count/12-4'],'the release before is recorded');let kept=0,reopened=0;
+ for(const game of FK.friendsLibrary.catalogue()){const stays=notIgel(game);assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),stays&&!N29.puzzles.has(game.id),game.id);
   for(const it of N29.earlier(C,game.id)){const old=before.iterations[it.id];assert.equal(!!old&&C.acceptsRevision(game.id,it.id,old.revision),stays,it.id);stays?kept++:reopened++;}}
  assert.equal(kept,1024);assert.equal(reopened,64);
 });
