@@ -9,14 +9,14 @@ const assignments={
  // 10.2.2 (21 Dec 2026): Eichhörnchen hides nuts, Dachs reads then does, Steinbock builds bridges (and Muster fortsetzen gains building Stufen).
  squirrel:['treasure','hide'],
  bird:['friends-bird','syllable'],
- owl:['read-puzzle','balance','clock'],
+ owl:['read-puzzle','clock'],
  beaver:['mirror'],
  mouse:['vowels'],
  hedgehog:['count'],
- fish:['add','compare'],
+ fish:['add'],
  deer:['robot'],
  kingfisher:['neighbours'],
- frog:['rocket','picnic'],
+ frog:['balance','picnic'],
  // 9.4.43: the six reading Rätsel are one Rätsel of Dachs («Lesen und verstehen»).
  badger:['friends-badger'],
  ibex:['friends-ibex','bridge']
@@ -24,7 +24,7 @@ const assignments={
 
 test('all twelve letter friends have their reviewed riddle assignments',()=>{
  const games=setup().FK.friendsLibrary.catalogue();
- assert.equal(games.length,19);
+ assert.equal(games.length,17);
  assert.deepEqual(Object.keys(assignments).sort(),Object.keys(content.hosts).sort());
  for(const [host,ids]of Object.entries(assignments)){
   const actual=Array.from(games.filter(game=>game.host===host),game=>game.id);
@@ -98,7 +98,7 @@ test('colour discrimination tasks remain distinct and shape matching is retired'
 
 test('Fisch tasks count fish and the wayfinding prompt guides Reh to the forest',()=>{
  const {FK}=setup(),catalogue=FK.puzzleCatalogue;
- for(const id of ['add','compare'])for(const {question:q}of catalogue.iterations(id)){
+ for(const id of ['add'])for(const {question:q}of catalogue.iterations(id)){
   assert.equal(q.item,'fish-swim');
   assert.match(q.prompt,/Fische/);
  }

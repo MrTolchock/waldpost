@@ -29,7 +29,7 @@ test('every active puzzle has at least 25 unique finite definitions, competence 
    if(q.kind==='survey'&&q.task==='most'){const max=Math.max(...q.counts);assert.equal(q.counts.filter(n=>n===max).length,1);assert.equal(q.answer,q.fruit[q.counts.indexOf(max)]);}
   }
  }
- assert.equal(total,1161); // Mengen zählen retired in 9.4.47; Mengen abziehen (45) added 5 Dec 2026; 10.2.2: 24 Reh boards and four new Rätsel (126); 10.2.3: harder maths (250); 10.2.17: 30 Reh steps back beside planning; 10.2.19: 30 berry Aufgaben to read replace «Lesen und tun» (32)
+ assert.equal(total,1103); // Mengen zählen retired in 9.4.47; Mengen abziehen (45) added 5 Dec 2026; 10.2.2: 24 Reh boards and four new Rätsel (126); 10.2.3: harder maths (250); 10.2.17: 30 Reh steps back beside planning; 10.2.19: 30 berry Aufgaben to read replace «Lesen und tun» (32)
 });
 test('rhyme pairs are distinct even when their word order is ignored',()=>{
  const pool=setup().FK.puzzleCatalogue.iterations('friends-bird'),pairs=pool.map(it=>[it.question.text,it.question.answer].map(w=>w.toLocaleLowerCase('de-CH')).sort().join('/'));
@@ -291,14 +291,11 @@ test('«Lesen und verstehen» asks about every subject once with plausible wrong
  for(const [i,chips]of extra.entries()){assert.equal(chips.length,1,syllables[i].id);assert.ok(!syllables[i].question.parts.some(p=>p.toLowerCase()===chips[0]),syllables[i].id);}
  assert.ok(new Set(extra.flat()).size>=25,'the distractor differs from word to word');assert.ok(extra.flat().filter(s=>s==='ma').length<=1);
 });
-test('rhymes offer a third card that sounds close; fish comparisons vary their difference on both sides',()=>{
+test('rhymes offer a third card that sounds close',()=>{
  const C=setup().FK.puzzleCatalogue,W=setup().FK.puzzleRounds.wordArt,ending=w=>w.toLocaleLowerCase('de-CH').replace(/^[^aeiouäöü]*/,'').replace(/(.)\1/g,'$1');
  for(const {id,question:q}of C.iterations('friends-bird')){
   assert.equal(q.choices.length,3,id);assert.equal(new Set(q.choices).size,3,id);assert.ok(q.choices.every(word=>W[word]),id+' pictures every card');
   assert.equal(ending(q.answer),ending(q.text),id+' the answer rhymes');
   for(const word of q.choices.filter(word=>word!==q.answer))assert.notEqual(ending(word),ending(q.text),id+' '+word+' does not rhyme');
  }
- const compare=C.iterations('compare'),count=answer=>compare.filter(it=>it.question.answer===answer).length;
- assert.equal(compare.length,48);assert.equal(count('left'),19);assert.equal(count('right'),19);assert.equal(count('equal'),10); // 10.2.3: 20 pairs with 11–20 fish
- for(const side of ['left','right']){const gaps=new Set(compare.filter(it=>it.question.answer===side).map(it=>Math.abs(it.question.a-it.question.b)));assert.deepEqual([...gaps].sort(),[1,2,3],side+' wins by 1, 2 or 3');}
 });

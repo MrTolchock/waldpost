@@ -15948,7 +15948,6 @@
           "usedBy": [
             "friends-bird",
             "friends-badger",
-            "compare",
             "vowels"
           ]
         },
@@ -16323,12 +16322,10 @@
           "usedBy": [
             "friends-badger",
             "count",
-            "rocket",
             "picnic",
             "robot",
             "treasure",
             "neighbours",
-            "compare",
             "vowels",
             "read-puzzle"
           ]
@@ -16352,12 +16349,10 @@
             "friends-badger",
             "friends-ibex",
             "count",
-            "rocket",
             "picnic",
             "robot",
             "treasure",
             "neighbours",
-            "compare",
             "mirror",
             "vowels",
             "read-puzzle",
@@ -16451,12 +16446,10 @@
             "friends-badger",
             "friends-ibex",
             "count",
-            "rocket",
             "picnic",
             "robot",
             "treasure",
             "neighbours",
-            "compare",
             "mirror",
             "vowels",
             "read-puzzle",
@@ -18845,8 +18838,7 @@
           },
           "tokens": [],
           "usedBy": [
-            "friends-bird",
-            "rocket"
+            "friends-bird"
           ]
         }
       ],

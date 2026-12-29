@@ -5,10 +5,10 @@ function setup(saved){
  for(const path of ['js/learn/glyphs.js','js/learn/routes.js','js/friends/puzzles.js','js/friends/library.js','js/friends/puzzle-rounds.js','js/friends/puzzle-catalogue.js'])vm.runInContext(fs.readFileSync(path,'utf8'),ctx);
  return {FK,memory};
 }
-test('all 19 active riddles have one route, one instruction and five tasks; retired games are absent',()=>{
+test('all 17 active riddles have one route, one instruction and five tasks; retired games are absent',()=>{
  // 9.4.43: six reading Rätsel are one Rätsel of Dachs; 9.4.47 retires Mengen zählen; Mengen abziehen is added on 5 Dec 2026;
  // 10.2.2 (21 Dec 2026) adds Verstecke wiederfinden, Lesen und tun and Brücke bauen.
- const {FK}=setup(),entries=FK.friendsLibrary.catalogue();assert.equal(entries.length,19);assert.equal(new Set(entries.map(g=>g.id)).size,19);
+ const {FK}=setup(),entries=FK.friendsLibrary.catalogue();assert.equal(entries.length,17);assert.equal(new Set(entries.map(g=>g.id)).size,17);
  for(const g of entries){assert.ok(FK.puzzleRounds.instructions[g.id],g.id);assert.ok(g.host);assert.ok(['puzzle','trace','board'].includes(g.screen));}
  assert.ok(!entries.some(g=>['rhyme','dots','double','shapes','survey'].includes(g.id)));assert.ok(!entries.some(g=>['trace', 'trace-numbers', 'friends-frog', 'friends-kingfisher', 'read-colours', 'read-leaves', 'read-word'].includes(g.id)));
 });
@@ -27,7 +27,7 @@ test('generated questions stay deterministic, solvable and distinct in a five-ta
    if(id==='mirror')assert.deepEqual(Array.from(q.answer),Array.from(q.left,i=>Math.floor(i/3)*3+2-i%3).sort((a,b)=>a-b));
    if(id==='picnic')assert.equal(q.each*q.friends,q.total);
    if(id==='shapes'){assert.equal(q.holes.length,2);assert.equal(new Set(q.holes).size,2);assert.ok(q.holes.every(i=>q.choices.includes(q.parts[i][0])));}
-   if(id==='rocket')assert.equal(q.filled+q.answer,q.total);
+   if(id==='balance'&&q.kind==='frogs')assert.equal(Math.abs(q.left-q.right),q.answer);
    if(id==='vowels'){assert.equal(q.word[q.index],q.answer);assert.ok(!/(au|ei|ie|eu|äu)/i.test(q.word));}
   }
   const property=['trace','trace-numbers'].includes(id)?'glyph':id==='read-word'?'text':['syllable','vowels','read-puzzle'].includes(id)?'word':null;

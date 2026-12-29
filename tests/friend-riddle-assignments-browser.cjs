@@ -25,7 +25,7 @@ const output=process.env.FARBTUPF_SHOTS||'/tmp/waldpost-friend-assignments';
   await page.evaluate(()=>document.fonts.ready);
   const games=await page.evaluate(()=>FK.friendsLibrary.catalogue());
   const hosts=await page.evaluate(()=>Object.fromEntries(Object.entries(FriendsContent.hosts).map(([id,host])=>[id,host.name])));
-  assert.equal(games.length,19);
+  assert.equal(games.length,17);
   await seedFromPage(page,remote,games.map(game=>game.id));
   const snapshot=()=>page.evaluate(()=>Object.fromEntries(Object.entries(localStorage).filter(([key])=>!key.startsWith('farbtupf.puzzle-review.'))));
   const before=await snapshot();
@@ -35,7 +35,7 @@ const output=process.env.FARBTUPF_SHOTS||'/tmp/waldpost-friend-assignments';
     const {width,height}=node.getBoundingClientRect();
     return {width:Math.round(width*100)/100,height:Math.round(height*100)/100,overflow:node.scrollWidth>node.clientWidth+1||node.scrollHeight>node.clientHeight+1};
    }));
-   assert.equal(sizes.length,19,'all puzzle tiles are measured');
+   assert.equal(sizes.length,17,'all puzzle tiles are measured');
    assert.ok(sizes.every(size=>Math.abs(size.width-sizes[0].width)<1&&Math.abs(size.height-sizes[0].height)<1&&!size.overflow),'all tiles have the same size with no clipped content: '+JSON.stringify(sizes));
    return sizes[0];
   };
@@ -43,7 +43,7 @@ const output=process.env.FARBTUPF_SHOTS||'/tmp/waldpost-friend-assignments';
   for(const [width,height]of [[1024,700],[390,844]]){
    await page.setViewportSize({width,height});
    await page.evaluate(()=>FK.go('puzzle-gallery'));
-   await active().getByRole('button',{name:'Alle (19)',exact:true}).click();
+   await active().getByRole('button',{name:'Alle (17)',exact:true}).click();
    await page.evaluate(()=>document.fonts.ready);
    const gallerySize=await cardSize();
    await active().locator('.review-grid').evaluate(grid=>grid.scrollIntoView({block:'start'}));
@@ -57,7 +57,7 @@ const output=process.env.FARBTUPF_SHOTS||'/tmp/waldpost-friend-assignments';
     const expected=games.filter(game=>game.host===host).map(game=>game.id).sort();
     // since 9.4.43 the reading Rätsel are Dachs' only one; Maus, Igel, Reh, Eisvogel and Steinbock keep one each
     // 10.2.2: Eichhörnchen and Steinbock gain one Rätsel each (Dachs' second one is retired in 10.2.19)
-    assert.equal(expected.length,host==='owl'?3:['fish','bird','frog','squirrel','ibex'].includes(host)?2:1,host);
+    assert.equal(expected.length,['owl','bird','frog','squirrel','ibex'].includes(host)?2:1,host);
     await active().getByRole('button',{name:name+' ('+expected.length+')',exact:true}).click();
     const cards=active().locator('.gallery-puzzle');
     assert.deepEqual((await cards.evaluateAll(nodes=>nodes.map(node=>node.dataset.puzzle))).sort(),expected);
@@ -78,11 +78,6 @@ const output=process.env.FARBTUPF_SHOTS||'/tmp/waldpost-friend-assignments';
    assert.equal(await active().locator('.hedge [data-subject="forest-stone"]').count(),3); // 23 Nov: rocks [1,5,10] force a detour
    assert.equal(await active().locator('[data-character="mailman"],[data-subject="swiss-postbox"]').count(),0);
    await page.screenshot({path:output+'/deer-route-'+width+'.png'});
-   for(const [id,key,selector]of [['compare','3-4','.puzzle-compare']]){
-    await page.evaluate(({id,key})=>FK.puzzleReview.preview(id,id+'/'+key),{id,key});
-    assert.ok(await active().locator(selector+' [data-subject="fish-swim"]').count());
-    assert.equal(await active().locator(selector+' [data-subject="forest-apple"],'+selector+' [data-subject="forest-berry"]').count(),0);
-   }
    for(const [id,key]of [['friends-badger','colour-words/rot-gelb-blau']]){ // colour words are part of Dachs' reading Rätsel since 9.4.43
     const question=await page.evaluate(({id,key})=>{
      const item=FK.puzzleCatalogue.iterations(id).find(item=>item.id===key);

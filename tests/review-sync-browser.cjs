@@ -18,49 +18,49 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
  async function connect(page){
   await active(page).locator('.review-connection summary').click();await active(page).getByLabel('GitHub-Zugriffstoken',{exact:true}).fill('test-review-token');await active(page).getByRole('button',{name:'Mit GitHub verbinden',exact:true}).click();await page.waitForFunction(()=>FK.reviewRepository.state.connected&&FK.reviewRepository.state.phase==='saved');
  }
- await connect(a.page);await a.page.locator('[data-puzzle="rocket"]').click();
+ await connect(a.page);await a.page.locator('[data-puzzle="count"]').click();
  await a.page.getByLabel("Allgemeiner Kommentar zum Rätsel",{exact:true}).fill("Die Bilder im ganzen Rätsel prüfen.");
  await a.page.getByRole('button',{name:'Offen',exact:true}).click();assert.equal(await a.page.getByLabel("Allgemeiner Kommentar zum Rätsel",{exact:true}).inputValue(),"Die Bilder im ganzen Rätsel prüfen.",'filtering preserves the comment draft');
- await active(a.page).locator('.btn-back').click();await a.page.locator('[data-puzzle="rocket"]').click();assert.equal(await a.page.getByLabel("Allgemeiner Kommentar zum Rätsel",{exact:true}).inputValue(),"Die Bilder im ganzen Rätsel prüfen.",'Back and reselect preserve the comment draft');
+ await active(a.page).locator('.btn-back').click();await a.page.locator('[data-puzzle="count"]').click();assert.equal(await a.page.getByLabel("Allgemeiner Kommentar zum Rätsel",{exact:true}).inputValue(),"Die Bilder im ganzen Rätsel prüfen.",'Back and reselect preserve the comment draft');
  await a.page.getByRole('button',{name:'Kommentar speichern',exact:true}).click();await a.page.evaluate(()=>FK.reviewRepository.refresh());await a.page.waitForFunction(()=>FK.reviewRepository.state.pending===0);
- assert.equal(Object.values(server.ledger.entries).find(e=>e.key==='puzzle:rocket').note,"Die Bilder im ganzen Rätsel prüfen.");
- assert.equal(await a.page.evaluate(()=>FK.puzzleReview.status('rocket').status),'improve','a comment reopens the puzzle');
- await a.page.locator('[data-iteration="rocket/12-4"]').click();
+ assert.equal(Object.values(server.ledger.entries).find(e=>e.key==='puzzle:count').note,"Die Bilder im ganzen Rätsel prüfen.");
+ assert.equal(await a.page.evaluate(()=>FK.puzzleReview.status('count').status),'improve','a comment reopens the puzzle');
+ await a.page.locator('[data-iteration="count/12-4"]').click();
  await active(a.page).locator('[data-answer="8"]').tap();await a.page.evaluate(()=>FK.reviewRepository.refresh());await a.page.waitForFunction(()=>FK.reviewRepository.state.pending===0&&FK.reviewRepository.state.phase==='saved');
- assert.equal(Object.values(server.ledger.entries).find(e=>e.key==='rocket/12-4').status,'approved');
- await a.page.waitForFunction(()=>document.querySelector('.screen:not([hidden])').dataset.reviewIteration!=='rocket/12-4').catch(async error=>{
+ assert.equal(Object.values(server.ledger.entries).find(e=>e.key==='count/12-4').status,'approved');
+ await a.page.waitForFunction(()=>document.querySelector('.screen:not([hidden])').dataset.reviewIteration!=='count/12-4').catch(async error=>{
   const state=await a.page.evaluate(()=>({hidden:document.hidden,modal:document.querySelector('.modal')?.textContent,status:document.querySelector('.puzzle-status')?.textContent}));
   throw Error(JSON.stringify({state,errors}),{cause:error});
  });
  const second=await active(a.page).getAttribute('data-review-iteration');await active(a.page).getByRole('button',{name:"Aufgabe ablehnen",exact:true}).tap();await a.page.getByRole('button',{name:'Ablehnen und weiter',exact:true}).tap();await a.page.evaluate(()=>FK.reviewRepository.refresh());await a.page.waitForFunction(()=>FK.reviewRepository.state.pending===0);
  assert.equal(Object.values(server.ledger.entries).find(e=>e.key===second).status,'improve');
- const b=await device(390);assert.equal(await b.page.evaluate(()=>FK.reviewRepository.state.connected),false);assert.equal(await b.page.evaluate(()=>FK.puzzleReview.status('rocket','rocket/12-4').status),'approved');assert.equal(await b.page.evaluate(id=>FK.puzzleReview.status('rocket',id).status,second),'improve');
- await b.page.locator('[data-puzzle="rocket"]').click();assert.equal(await b.page.getByLabel("Allgemeiner Kommentar zum Rätsel",{exact:true}).inputValue(),'');assert.match(await b.page.locator('.review-feedback').innerText(),/Die Bilder im ganzen Rätsel prüfen\./);
+ const b=await device(390);assert.equal(await b.page.evaluate(()=>FK.reviewRepository.state.connected),false);assert.equal(await b.page.evaluate(()=>FK.puzzleReview.status('count','count/12-4').status),'approved');assert.equal(await b.page.evaluate(id=>FK.puzzleReview.status('count',id).status,second),'improve');
+ await b.page.locator('[data-puzzle="count"]').click();assert.equal(await b.page.getByLabel("Allgemeiner Kommentar zum Rätsel",{exact:true}).inputValue(),'');assert.match(await b.page.locator('.review-feedback').innerText(),/Die Bilder im ganzen Rätsel prüfen\./);
  assert.equal(await active(b.page).locator('.review-connection').count(),0);
  await b.page.screenshot({path:shots+'/puzzle-comment-phone.png'});
  await active(b.page).locator('.btn-back').click();await b.page.screenshot({path:shots+'/fresh-browser-phone.png'});
  // An approved pool has no empty queue. A new general comment withdraws only its puzzle release.
- await seedFromPage(a.page,server,['rocket']);await active(a.page).getByRole('button',{name:"Zur Rätsel-Prüfung",exact:true}).click();
- await a.page.waitForFunction(()=>FK.puzzleReview.ready('rocket'));
+ await seedFromPage(a.page,server,['count']);await active(a.page).getByRole('button',{name:"Zur Rätsel-Prüfung",exact:true}).click();
+ await a.page.waitForFunction(()=>FK.puzzleReview.ready('count'));
  assert.equal(await a.page.getByRole('button',{name:/Prüfung abschliessen|Offene Iterationen prüfen/}).count(),0);
  const comment=a.page.getByLabel("Allgemeiner Kommentar zum Rätsel",{exact:true});
  await comment.fill("Nochmals das ganze Rätsel prüfen.");
  await a.page.getByRole('button',{name:'Kommentar speichern',exact:true}).click();
  assert.equal(await comment.inputValue(),'');
- assert.deepEqual(await a.page.evaluate(()=>{const v=FK.puzzleReview,p=v.progress('rocket');return [v.ready('rocket'),p.approved===p.total];}),[false,true]);
+ assert.deepEqual(await a.page.evaluate(()=>{const v=FK.puzzleReview,p=v.progress('count');return [v.ready('count'),p.approved===p.total];}),[false,true]);
  await a.page.evaluate(()=>FK.reviewRepository.refresh());await a.page.waitForFunction(()=>FK.reviewRepository.state.pending===0);
- await b.page.evaluate(()=>FK.reviewRepository.refresh());assert.equal(await b.page.evaluate(()=>FK.puzzleReview.ready('rocket')),false);
+ await b.page.evaluate(()=>FK.reviewRepository.refresh());assert.equal(await b.page.evaluate(()=>FK.puzzleReview.ready('count')),false);
  await a.page.getByRole('button',{name:'Alle bestätigen',exact:true}).click();
  await a.page.locator('.modal').getByRole('button',{name:'Alle bestätigen',exact:true}).click();
- await a.page.evaluate(()=>FK.reviewRepository.refresh());await a.page.waitForFunction(()=>FK.reviewRepository.state.pending===0&&FK.puzzleReview.ready('rocket'));
- await b.page.evaluate(()=>FK.reviewRepository.refresh());assert.equal(await b.page.evaluate(()=>FK.puzzleReview.ready('rocket')),true);await b.page.waitForFunction(()=>document.querySelector('.review-intro')?.textContent.startsWith('1 / '+FK.friendsLibrary.catalogue().length+' Rätsel'));
+ await a.page.evaluate(()=>FK.reviewRepository.refresh());await a.page.waitForFunction(()=>FK.reviewRepository.state.pending===0&&FK.puzzleReview.ready('count'));
+ await b.page.evaluate(()=>FK.reviewRepository.refresh());assert.equal(await b.page.evaluate(()=>FK.puzzleReview.ready('count')),true);await b.page.waitForFunction(()=>document.querySelector('.review-intro')?.textContent.startsWith('1 / '+FK.friendsLibrary.catalogue().length+' Rätsel'));
  // A flagged offline decision blocks this device immediately, persists and later conflicts safely.
- await a.context.setOffline(true);await a.page.evaluate(()=>FK.puzzleReview.decide('rocket','rocket/12-4','improve'));assert.equal(await a.page.evaluate(()=>FK.puzzleReview.ready('rocket')),false);await a.page.evaluate(()=>FK.reviewRepository.refresh());assert.equal(await a.page.evaluate(()=>FK.reviewRepository.state.pending),1);
- await connect(b.page);await b.page.evaluate(()=>FK.puzzleReview.decide('rocket','rocket/12-4','pending'));await b.page.evaluate(()=>FK.reviewRepository.refresh());
- await a.context.setOffline(false);await a.page.evaluate(()=>FK.reviewRepository.refresh());assert.equal(await a.page.evaluate(()=>FK.reviewRepository.state.phase),'conflict');assert.equal(Object.values(server.ledger.entries).find(e=>e.key==='rocket/12-4').status,'pending');
- await active(a.page).locator('.btn-back').click();await active(a.page).getByRole('button',{name:'GitHub behalten',exact:true}).click();await a.page.waitForFunction(()=>FK.reviewRepository.state.pending===0);assert.equal(await a.page.evaluate(()=>FK.puzzleReview.status('rocket','rocket/12-4').status),'pending');
+ await a.context.setOffline(true);await a.page.evaluate(()=>FK.puzzleReview.decide('count','count/12-4','improve'));assert.equal(await a.page.evaluate(()=>FK.puzzleReview.ready('count')),false);await a.page.evaluate(()=>FK.reviewRepository.refresh());assert.equal(await a.page.evaluate(()=>FK.reviewRepository.state.pending),1);
+ await connect(b.page);await b.page.evaluate(()=>FK.puzzleReview.decide('count','count/12-4','pending'));await b.page.evaluate(()=>FK.reviewRepository.refresh());
+ await a.context.setOffline(false);await a.page.evaluate(()=>FK.reviewRepository.refresh());assert.equal(await a.page.evaluate(()=>FK.reviewRepository.state.phase),'conflict');assert.equal(Object.values(server.ledger.entries).find(e=>e.key==='count/12-4').status,'pending');
+ await active(a.page).locator('.btn-back').click();await active(a.page).getByRole('button',{name:'GitHub behalten',exact:true}).click();await a.page.waitForFunction(()=>FK.reviewRepository.state.pending===0);assert.equal(await a.page.evaluate(()=>FK.puzzleReview.status('count','count/12-4').status),'pending');
  // A fresh install with no cache/token restores the authoritative decision automatically.
- await b.page.evaluate(()=>FK.puzzleReview.decide('rocket','rocket/12-4','improve'));await b.page.evaluate(()=>FK.reviewRepository.refresh());const c=await device(1080);assert.equal(await c.page.evaluate(()=>FK.puzzleReview.status('rocket','rocket/12-4').status),'improve');assert.equal(await c.page.evaluate(()=>FK.reviewRepository.state.connected),false);
+ await b.page.evaluate(()=>FK.puzzleReview.decide('count','count/12-4','improve'));await b.page.evaluate(()=>FK.reviewRepository.refresh());const c=await device(1080);assert.equal(await c.page.evaluate(()=>FK.puzzleReview.status('count','count/12-4').status),'improve');assert.equal(await c.page.evaluate(()=>FK.reviewRepository.state.connected),false);
  assert.equal(await a.page.evaluate(()=>JSON.stringify(FK.puzzleReview.exportData()).includes('test-review-token')),false);assert.deepEqual(await a.page.evaluate(()=>Object.entries(localStorage).filter(([,v])=>v.includes('test-review-token')).map(([k])=>k)),['farbtupf.github-review-session.v1'],'the editing token stays on the device under its own key only, never inside saves or review data');
  // Notes attached to yesterday's graphics survive a fresh browser and link to today's task.
  const previous={key:'syllable/word-6',revision:'before-new-graphics',status:'improve',note:'Das Klopfen braucht es nicht, einfach nur Silben zählen.',at:'2026-11-15T20:58:24.776Z',seen:true};

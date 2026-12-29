@@ -568,3 +568,9 @@ Andreas: "the background often looks shit because the forest is badly modelled f
 ## Reihen ergänzen in Muster fortsetzen (29. Dezember 2026)
 
 Die 43 Aufgaben mit drei Reihen stehen jetzt am Anfang von *Muster fortsetzen* beim Steinbock. Frage, Bilder, Antworten und Masse sind unverändert; neu sind nur das Porträt des Steinbocks und sein Berghintergrund statt Biber und Biberteich.
+
+## 29 December 2026, the Waage in the pond of the Frosch (version 14, on a branch)
+
+- *Beide Seiten ausgleichen* moved from the Waldkauz to the Frosch and took in *Mengen ergänzen* and *Mengen vergleichen*: 89 Aufgaben, 39 with missing frogs, 22 with more frogs on one side, 28 with number cards as before. The balance stands on two posts in the water; little frogs sit in rows of five on two shelves a side. IDs, saved progress and play log of the two old Rätsel go on in the Waage. Their pictures, layout rules and code are gone.
+- All 61 Aufgaben with frogs were played and measured at 1180 × 820 and 390 × 664 with every answer card (`tools/scenes/scales.cjs`): the right number sits on each side, the scale is level only for the right answer, no frog comes nearer than 15 cm to another or goes through a shelf; the way in takes at most 3.2 s, an answer 2.5 s. «0» is no answer card, because something must leap; the right card stands first, second and third in 22, 22 and 17 Aufgaben.
+- Walduhr, pool and drum keep their pictures and reviews; the painted Rätsel keep theirs. Not checked: speed on the real iPad and iPhone, sounds by ear.

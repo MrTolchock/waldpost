@@ -17,7 +17,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
  const entries=(await page.evaluate(()=>FK.friendsLibrary.catalogue())).filter(g=>g.screen!=='board');
  // The gallery itself is now behind the adult gate; child access is covered by letter-sessions-browser.cjs.
  await passGate(page);
- await page.waitForFunction(()=>FK.current()==='puzzle-review');await page.evaluate(()=>FK.reviewRepository.connect('test-review-token'));assert.equal(await page.locator('.review-puzzle').count(),19);await page.evaluate(()=>{window.menuSounds={tick:0,open:0};for(const name of ['tick','open']){const fn=FK.sound[name];FK.sound[name]=(...args)=>{menuSounds[name]++;return fn(...args);};}});
+ await page.waitForFunction(()=>FK.current()==='puzzle-review');await page.evaluate(()=>FK.reviewRepository.connect('test-review-token'));assert.equal(await page.locator('.review-puzzle').count(),17);await page.evaluate(()=>{window.menuSounds={tick:0,open:0};for(const name of ['tick','open']){const fn=FK.sound[name];FK.sound[name]=(...args)=>{menuSounds[name]++;return fn(...args);};}});
  assert.equal(await page.locator('.review-puzzle').evaluateAll(nodes=>nodes.some(n=>n.scrollWidth>n.clientWidth+2)),false,'review card contents fit');
  await page.screenshot({path:shots+'/review-catalogue-tablet.png'});
  // Each puzzle overview shows its rule as text; nothing is read aloud.
@@ -29,7 +29,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
   assert.equal(await page.locator('.screen:not([hidden]) .review-instruction p').textContent(),await page.evaluate(id=>FK.puzzleCatalogue.puzzle(id).instruction,g.id),g.id+' written rule');
   assert.equal(await page.getByRole('button',{name:'Spielerklärung anhören',exact:true}).count(),0,g.id+' has no read-aloud');
  }
- console.log('PASS written rule and no read-aloud on each of 19 riddle overviews');assert.deepEqual(await page.evaluate(()=>menuSounds),{tick:0,open:0},'menu navigation does not click');
+ console.log('PASS written rule and no read-aloud on each of 17 riddle overviews');assert.deepEqual(await page.evaluate(()=>menuSounds),{tick:0,open:0},'menu navigation does not click');
 
  const active=()=>page.locator('.screen:not([hidden])');
  const preview=async(id,iteration)=>page.evaluate(({id,iteration})=>FK.puzzleReview.preview(id,iteration),{id,iteration});
@@ -94,25 +94,25 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
   await verifyCompletion(inspected);
  };
 
- await page.locator('.screen:not([hidden]) .btn-back').click();await page.locator('[data-puzzle="rocket"]').click();
+ await page.locator('.screen:not([hidden]) .btn-back').click();await page.locator('[data-puzzle="count"]').click();
  assert.equal(await page.getByRole('button',{name:"Rätsel freigeben",exact:true}).count(),0);
  await page.screenshot({path:shots+'/puzzle-overview-tablet.png'});
  await page.getByRole('button',{name:/^Offene Aufgaben prüfen/}).click();
- const addPool=await page.evaluate(()=>FK.puzzleCatalogue.iterations('rocket')),total=addPool.length;
+ const addPool=await page.evaluate(()=>FK.puzzleCatalogue.iterations('count')),total=addPool.length;
  const reviewCounter=()=>page.evaluate(()=>{const root=document.querySelector('.screen:not([hidden])'),items=FK.puzzleCatalogue.iterations(root.dataset.game);return (items.findIndex(it=>it.id===root.dataset.reviewIteration)+1)+' / '+items.length;});
  assert.ok(total>5);assert.equal(await active().locator('.puzzle-round').textContent(),await reviewCounter());
  assert.equal(await active().locator('.review-preview,.review-decision,textarea').count(),0);
  assert.equal(await active().getByRole('button',{name:'Spiel erklären',exact:true}).count(),0);
  const first=await currentId(),q1=addPool.find(i=>i.id===first).question;
- nativeInput=true;await answer(q1.choices.find(v=>v!==q1.answer));assert.equal(await page.evaluate(id=>FK.puzzleReview.status('rocket',id).status,first),'pending');assert.equal(await currentId(),first);
- await solve(q1);assert.equal(await page.evaluate(id=>FK.puzzleReview.status('rocket',id).status,first),'approved');
+ nativeInput=true;await answer(q1.choices.find(v=>v!==q1.answer));assert.equal(await page.evaluate(id=>FK.puzzleReview.status('count',id).status,first),'pending');assert.equal(await currentId(),first);
+ await solve(q1);assert.equal(await page.evaluate(id=>FK.puzzleReview.status('count',id).status,first),'approved');
  assert.equal(await active().getByRole('button',{name:"Aufgabe ablehnen",exact:true}).isDisabled(),true);
  await page.waitForFunction(id=>document.querySelector('.screen:not([hidden])').dataset.reviewIteration!==id,first);
- const second=await currentId();await active().getByRole('button',{name:"Aufgabe ablehnen",exact:true}).tap();await page.getByLabel('Kommentar (optional)',{exact:true}).fill('Draft to cancel');await page.getByRole('button',{name:'Weiter prüfen',exact:true}).tap();assert.equal(await currentId(),second);assert.equal(await page.evaluate(id=>FK.puzzleReview.status('rocket',id).status,second),'pending');
- await reject();assert.equal(await page.evaluate(id=>FK.puzzleReview.status('rocket',id).decision.note,second),'');
- const third=await currentId();await reject('Bitte Bildgrösse prüfen');assert.equal(await page.evaluate(id=>FK.puzzleReview.status('rocket',id).decision.note,third),'Bitte Bildgrösse prüfen');
+ const second=await currentId();await active().getByRole('button',{name:"Aufgabe ablehnen",exact:true}).tap();await page.getByLabel('Kommentar (optional)',{exact:true}).fill('Draft to cancel');await page.getByRole('button',{name:'Weiter prüfen',exact:true}).tap();assert.equal(await currentId(),second);assert.equal(await page.evaluate(id=>FK.puzzleReview.status('count',id).status,second),'pending');
+ await reject();assert.equal(await page.evaluate(id=>FK.puzzleReview.status('count',id).decision.note,second),'');
+ const third=await currentId();await reject('Bitte Bildgrösse prüfen');assert.equal(await page.evaluate(id=>FK.puzzleReview.status('count',id).decision.note,third),'Bitte Bildgrösse prüfen');
  await page.screenshot({path:shots+'/review-gameplay-tablet.png'});await back();
- assert.equal(await page.getByRole('button',{name:'Prüfung exportieren',exact:true}).count(),0);assert.equal(await page.getByLabel('Prüfdatei importieren',{exact:true}).count(),0);assert.equal(await page.getByRole('searchbox').count(),0);assert.equal(await page.evaluate(id=>FK.puzzleReview.status('rocket',id).status,third),'improve');
+ assert.equal(await page.getByRole('button',{name:'Prüfung exportieren',exact:true}).count(),0);assert.equal(await page.getByLabel('Prüfdatei importieren',{exact:true}).count(),0);assert.equal(await page.getByRole('searchbox').count(),0);assert.equal(await page.evaluate(id=>FK.puzzleReview.status('count',id).status,third),'improve');
  const before=await snapshot();nativeInput=false;
  let checked=0;
  for(const g of entries.filter(g=>!process.env.FARBTUPF_GAMES||process.env.FARBTUPF_GAMES.split(',').includes(g.id))){
@@ -143,7 +143,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
  // All puzzle types accept real taps, including SVG/image descendants and redrawing controls.
  for(const width of [1080,390]){
   await page.setViewportSize({width,height:width===390?844:810});nativeInput=width===390?'mouse':true;
-  for(const g of entries){const it=await page.evaluate(id=>FK.puzzleCatalogue.iterations(id)[0],g.id);await preview(g.id,it.id);assert.equal(await active().evaluate(e=>e.scrollWidth>e.clientWidth+2),false,g.id+' '+width);await solve(it.question);if(['rocket','trace','read-colours'].includes(g.id))await page.screenshot({path:shots+'/'+g.id+'-'+width+'.png'});}
+  for(const g of entries){const it=await page.evaluate(id=>FK.puzzleCatalogue.iterations(id)[0],g.id);await preview(g.id,it.id);assert.equal(await active().evaluate(e=>e.scrollWidth>e.clientWidth+2),false,g.id+' '+width);await solve(it.question);if(['count','trace','read-colours'].includes(g.id))await page.screenshot({path:shots+'/'+g.id+'-'+width+'.png'});}
  }console.log('PASS native touch/mouse for '+entries.length+' puzzles at phone and tablet sizes');
  // Quiet button clicks use Web Audio and obey mute.
  await preview('count','count/6-2');
@@ -160,20 +160,20 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
  await wrongCount.scrollIntoViewIfNeeded();const fresh=await wrongCount.boundingBox();await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:fresh.x+fresh.width/2,y:fresh.y+fresh.height/2,id:1}]});await touch.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});assert.equal(await page.evaluate(()=>reviewSoundCounts.clicks),12,'cancel is not a tap');await wrongCount.tap();assert.equal(await page.evaluate(()=>reviewSoundCounts.clicks),13);
  await active().getByRole('button',{name:"Aufgabe ablehnen",exact:true}).tap();await page.locator('.modal-x').tap();await page.evaluate(()=>reviewSoundCounts.clicks=0);await wrongCount.tap();assert.equal(await page.evaluate(()=>reviewSoundCounts.clicks),1,'closing a modal does not eat the next tap');
  // Complete a whole review queue through the actual answers, beyond the normal fifth item.
- await page.evaluate(()=>{for(const it of FK.puzzleCatalogue.iterations('rocket'))FK.puzzleReview.decide('rocket',it.id,'pending');FK.puzzleReview.decide('rocket',null,'pending');FK.puzzleReview.start('rocket');});
+ await page.evaluate(()=>{for(const it of FK.puzzleCatalogue.iterations('count'))FK.puzzleReview.decide('count',it.id,'pending');FK.puzzleReview.decide('count',null,'pending');FK.puzzleReview.start('count');});
  for(let n=0;n<total;n++){
   const id=await currentId();assert.equal(await active().locator('.puzzle-round').textContent(),await reviewCounter());await solve(addPool.find(it=>it.id===id).question);
   if(n<total-1)await page.waitForFunction(id=>document.querySelector('.screen:not([hidden])').dataset.reviewIteration!==id,id);
  }
- await active().locator('.puzzle-completion').waitFor({state:'visible'});assert.equal(await page.evaluate(()=>FK.puzzleReview.status('rocket').status),'approved','all current iterations passed; release follows their GitHub confirmation');assert.equal(await active().locator('.puzzle-completion .done').count(),5);await page.waitForFunction(()=>FK.current()==='puzzle-review');await page.evaluate(()=>FK.reviewRepository.refresh());assert.equal(await page.evaluate(()=>FK.puzzleReview.ready('rocket')),true);
+ await active().locator('.puzzle-completion').waitFor({state:'visible'});assert.equal(await page.evaluate(()=>FK.puzzleReview.status('count').status),'approved','all current iterations passed; release follows their GitHub confirmation');assert.equal(await active().locator('.puzzle-completion .done').count(),5);await page.waitForFunction(()=>FK.current()==='puzzle-review');await page.evaluate(()=>FK.reviewRepository.refresh());assert.equal(await page.evaluate(()=>FK.puzzleReview.ready('count')),true);
  // A rejection is not repeated forever; only that item remains for the next run.
- await page.evaluate(ids=>{for(const id of ids)FK.puzzleReview.decide('rocket',id,'pending');FK.puzzleReview.start('rocket');},addPool.slice(0,2).map(i=>i.id));
- const reopen=await currentId();await reject('One more look');assert.equal(await active().locator('.puzzle-round').textContent(),await reviewCounter());const last=await currentId();await solve(addPool.find(i=>i.id===last).question);await active().locator('.puzzle-completion').waitFor({state:'visible'});await page.waitForFunction(()=>FK.current()==='puzzle-review');assert.equal(await page.evaluate(()=>FK.puzzleReview.ready('rocket')),false);
- await page.evaluate(()=>FK.puzzleReview.start('rocket'));assert.equal(await currentId(),reopen);assert.equal(await active().locator('.puzzle-round').textContent(),await reviewCounter());
+ await page.evaluate(ids=>{for(const id of ids)FK.puzzleReview.decide('count',id,'pending');FK.puzzleReview.start('count');},addPool.slice(0,2).map(i=>i.id));
+ const reopen=await currentId();await reject('One more look');assert.equal(await active().locator('.puzzle-round').textContent(),await reviewCounter());const last=await currentId();await solve(addPool.find(i=>i.id===last).question);await active().locator('.puzzle-completion').waitFor({state:'visible'});await page.waitForFunction(()=>FK.current()==='puzzle-review');assert.equal(await page.evaluate(()=>FK.puzzleReview.ready('count')),false);
+ await page.evaluate(()=>FK.puzzleReview.start('count'));assert.equal(await currentId(),reopen);assert.equal(await active().locator('.puzzle-round').textContent(),await reviewCounter());
  // Storage failure must keep the item open and offer a retry, rather than silently approve.
  await page.evaluate(()=>{window.reviewWrite=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k===FK.puzzleReview.key)throw Error('quota');return reviewWrite.call(this,k,v);};});
- await answer(addPool.find(i=>i.id===reopen).question.answer);await page.getByRole('dialog',{name:'Prüfung nicht gespeichert',exact:true}).waitFor();assert.equal(await page.evaluate(id=>FK.puzzleReview.status('rocket',id).status,reopen),'improve');await page.evaluate(()=>Storage.prototype.setItem=reviewWrite);await page.getByRole('button',{name:'Erneut versuchen',exact:true}).click();await active().locator('.puzzle-completion').waitFor({state:'visible'});await page.waitForFunction(()=>FK.current()==='puzzle-review');
- await page.evaluate(()=>FK.reviewRepository.refresh());assert.equal(await page.evaluate(()=>FK.puzzleReview.ready('rocket')),true);
+ await answer(addPool.find(i=>i.id===reopen).question.answer);await page.getByRole('dialog',{name:'Prüfung nicht gespeichert',exact:true}).waitFor();assert.equal(await page.evaluate(id=>FK.puzzleReview.status('count',id).status,reopen),'improve');await page.evaluate(()=>Storage.prototype.setItem=reviewWrite);await page.getByRole('button',{name:'Erneut versuchen',exact:true}).click();await active().locator('.puzzle-completion').waitFor({state:'visible'});await page.waitForFunction(()=>FK.current()==='puzzle-review');
+ await page.evaluate(()=>FK.reviewRepository.refresh());assert.equal(await page.evaluate(()=>FK.puzzleReview.ready('count')),true);
  // Vowels uses the same open-item queue beyond five, including rejection and its next pass.
  const childBeforeVowels=await snapshot();nativeInput=false;
  const vowels=await page.evaluate(()=>{
@@ -189,8 +189,8 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
  await active().locator('.puzzle-completion').waitFor();await page.waitForFunction(()=>FK.current()==='puzzle-review');assert.equal(await page.evaluate(()=>FK.puzzleReview.status('vowels').status),'pending');
  await page.evaluate(()=>FK.puzzleReview.start('vowels'));assert.equal(await active().locator('.puzzle-round').textContent(),await reviewCounter());await solve(vowels[2].question);await active().locator('.puzzle-completion').waitFor();await page.waitForFunction(()=>FK.current()==='puzzle-review');assert.equal(await page.evaluate(()=>FK.puzzleReview.status('vowels').status),'approved');assert.deepEqual(await snapshot(),childBeforeVowels,'vowels review leaves child saves unchanged');
  // Flagging survives refresh and offline use; a fresh review resumes only unconfirmed items.
- await page.evaluate(id=>FK.puzzleReview.decide('rocket',id,'improve','Check image'),reopen);await page.reload();await page.waitForFunction(()=>!!window.FK?.puzzleReview);assert.equal(await page.evaluate(()=>FK.puzzleReview.ready('rocket')),false);
- await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.FK?.puzzleReview);assert.equal(await page.evaluate(id=>FK.puzzleReview.status('rocket',id).status,reopen),'improve');assert.equal(await page.evaluate(()=>window.reviewSpeechRequests?.length||0),0);
+ await page.evaluate(id=>FK.puzzleReview.decide('count',id,'improve','Check image'),reopen);await page.reload();await page.waitForFunction(()=>!!window.FK?.puzzleReview);assert.equal(await page.evaluate(()=>FK.puzzleReview.ready('count')),false);
+ await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.FK?.puzzleReview);assert.equal(await page.evaluate(id=>FK.puzzleReview.status('count',id).status,reopen),'improve');assert.equal(await page.evaluate(()=>window.reviewSpeechRequests?.length||0),0);
  assert.deepEqual(errors,[]);console.log('PASS '+checked+' finite solutions, native input for all puzzles, whole-pool review, retries, optional rejection, celebration, isolated saves, no export/import or search, persistence and offline review.');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
