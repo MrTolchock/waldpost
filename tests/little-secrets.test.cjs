@@ -53,3 +53,12 @@ test('every gesture that a little secret asks for exists', () => {
   const fs = require('node:fs'), path = require('node:path'), root = path.join(__dirname, '../js/friends'), gestures = fs.readFileSync(path.join(root, 'gestures.js'), 'utf8'), dir = path.join(root, 'world/secrets');
   for (const file of fs.readdirSync(dir)) for (const [, name] of fs.readFileSync(path.join(dir, file), 'utf8').matchAll(/gesture: '(\w+)'/g)) assert.match(gestures, new RegExp('\\n  ' + name + ': \\['), `${file}: ${name}`);
 });
+test('the well brings a frog or an apple one time in six, by chance and not after a fixed number of pulls',async()=>{
+ const {brings}=await load('js/friends/world/secrets/well-guest.js'),{rng}=await load('js/friends/world/noise.js'),N=24000,dice=rng(7),got=[],gaps=new Set();let gap=0;
+ for(let i=0;i<N;i++){const g=brings(dice);got.push(g);if(g){gaps.add(gap);gap=0;}else gap++;}
+ const share=(list,what)=>list.filter(g=>what?g===what:g).length/list.length;
+ assert.ok(Math.abs(share(got)-1/6)<.012,'one in six');assert.ok(Math.abs(share(got,'frog')-1/12)<.01&&Math.abs(share(got,'apple')-1/12)<.01,'each as often');
+ assert.ok(gaps.has(0)&&gaps.has(5)&&gaps.has(12),'at once, or after a long while');
+ // the first pull after the game starts is no different (each start has a seed of its own)
+ const first=Array.from({length:6000},(_,i)=>brings(rng(i*163+11)));assert.ok(Math.abs(share(first)-1/6)<.025,'the first pull too: '+share(first));
+});

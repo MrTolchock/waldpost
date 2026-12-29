@@ -568,3 +568,7 @@ Andreas: "the background often looks shit because the forest is badly modelled f
 ## Reihen ergänzen in Muster fortsetzen (29. Dezember 2026)
 
 Die 43 Aufgaben mit drei Reihen stehen jetzt am Anfang von *Muster fortsetzen* beim Steinbock. Frage, Bilder, Antworten und Masse sind unverändert; neu sind nur das Porträt des Steinbocks und sein Berghintergrund statt Biber und Biberteich.
+
+## Gast im Brunnen (29. Dezember 2026)
+
+Beim Brunnen kommt eins von sechs Malen, rein zufällig, ein Grasfrosch oder ein Apfel mit dem Eimer herauf; sonst bleibt die Szene, wie sie war. Andreas hat das auf der Seite *Tiny answers of the forest* gesehen und freigegeben. Beide Enden sind gemessen und als Bildstreifen angesehen. Schon vorher da und unverändert: Fuchs' Fuss steht rund 12 cm im Stein neben dem Brunnen, und ein Fuss rutscht, wenn er heruntersteigt.

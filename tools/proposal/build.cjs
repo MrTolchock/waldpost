@@ -8,6 +8,7 @@
     "about": ["What is different, a paragraph each."],
     "places": [{"name": "Where it begins", "at": [89.6, -79.5]},
                {"name": "The stone, close", "at": [90, -80.5], "eye": [88.2, 18.7, -79.4], "look": [88.65, 17, -84]}],
+    a place may also have "say": what to do there, shown under the buttons, and "bring": "frog" or "apple" in the well's bucket
     "time": 0.4,                      time of day, 0 to 1
     "rain": 0.8,                      optional, keeps it raining
     "today": true,                    false when there is nothing to compare with

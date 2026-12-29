@@ -18,9 +18,11 @@ export async function start(host,which,{place,time,rain,secrets,progress}){
   canvas.addEventListener('pointerup',e=>{if(!down||close||Math.hypot(e.clientX-down[0],e.clientY-down[1])>14)return;const r=canvas.getBoundingClientRect();forest.pick((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);});
   addEventListener('keydown',e=>{if(/^Arrow/.test(e.key)&&seen&&!close&&document.activeElement===document.body){keys.add(e.key);e.preventDefault();}},on);addEventListener('keyup',e=>keys.delete(e.key),on);
   // a place with `eye` and `look` is seen from close by
+  // `bring`: what the well's bucket brings next (secrets/well.js), again after every time while he is at that place
+  let place0=place;const wish=()=>{if(place0.bring)forest.secrets?.of?.bucket?.bring?.(place0.bring);};wish();
   const eye=new THREE.Vector3(),aim=new THREE.Vector3(),was=new THREE.Vector3(),turn=new THREE.Quaternion(),q=new THREE.Quaternion(),m=new THREE.Matrix4(),up=new THREE.Vector3(0,1,0);
   const aimAt=p=>{close=p.eye&&p.look?p:null;if(close){eye.fromArray(p.eye);aim.fromArray(p.look);}frames=[];};
-  const step=dt=>{clock+=dt;weather.step(dt);forest.update(dt,clock,{keys,stick});};
+  const step=dt=>{clock+=dt;weather.step(dt);forest.update(dt,clock,{keys,stick});if(place0.bring&&!forest.fox.doing)wish();};
   const draw=(dt=0)=>{const c=forest.camera;glide=Math.max(0,Math.min(1,glide+(close?1:-1)*(FK.reduced||test?1:dt*1.2)));
     if(!glide){renderer.render(forest.scene,c);return;}
     was.copy(c.position);turn.copy(c.quaternion);const k=glide*glide*(3-2*glide),e=eye.clone().lerp(aim,-.35*Math.max(0,1-c.aspect));q.setFromRotationMatrix(m.lookAt(e,aim,up));c.position.lerp(e,k);c.quaternion.slerp(q,k);c.updateMatrixWorld(true);renderer.render(forest.scene,c);c.position.copy(was);c.quaternion.copy(turn);c.updateMatrixWorld(true);};
@@ -28,5 +30,5 @@ export async function start(host,which,{place,time,rain,secrets,progress}){
   aimAt(place);if(!test)requestAnimationFrame(tick);
   const steps=(s,fps=60)=>{for(let i=0,n=Math.round(s*fps);i<n;i++)step(1/fps);};
   window.preview={THREE,forest,renderer,keys,stick,weather,draw,get time(){return clock;},step(s,{fps=60}={}){steps(s,fps);draw();}};
-  return {forest,step:steps,draw,audio,go(p){forest.teleport(p.at[0],p.at[1]);aimAt(p);},stop(){over=true;off.abort();ro.disconnect();io.disconnect();audio.dispose();renderer.dispose();renderer.forceContextLoss();canvas.remove();},get fps(){return frames.length>40?Math.round(1000/(frames.reduce((a,b)=>a+b)/frames.length)):0;}};
+  return {forest,step:steps,draw,audio,go(p){place0=p;wish();forest.teleport(p.at[0],p.at[1]);aimAt(p);},stop(){over=true;off.abort();ro.disconnect();io.disconnect();audio.dispose();renderer.dispose();renderer.forceContextLoss();canvas.remove();},get fps(){return frames.length>40?Math.round(1000/(frames.reduce((a,b)=>a+b)/frames.length)):0;}};
 }
