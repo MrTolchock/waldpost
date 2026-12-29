@@ -1,10 +1,10 @@
-/* The screen of the Rätsel that are played in the forest itself (Waage, Walduhr, the pool of the Fisch, the drum): no paper and no frame, the 3D forest
+/* The screen of the Rätsel that are played in the forest itself (the Waage at the pond, Walduhr, the pool of the Fisch, the drum): no paper and no frame, the 3D forest
    fills it, and only the question, the answer cards and the way back lie on it. Everything seen in 3D belongs to
    js/friends/boards/; rounds, records, reviews and the letters work exactly as on the painted page (js/screens/puzzle.js).
    A page of its own, so that a change here never reopens a review of the painted Rätsel. */
 (function () {
   'use strict';
-  const FK=window.FK,h=FK.h,R=FK.puzzleRounds,AFTER=1900,PLACE={add:'lake',syllable:'birch'};
+  const FK=window.FK,h=FK.h,R=FK.puzzleRounds,AFTER=1900,PLACE={add:'lake',syllable:'birch',balance:'pond'};
   let root,backButton,page,touch,gate,cover,context,ask,answers,low,status,session,game,host,origin,question,locked=false,alive=false,entered=false,timer=0,run=0,laid=null;
   const S=()=>FK.friendsBoards,calm=()=>!!FK.reduced;
   const say=text=>{status.textContent=text;};
@@ -48,6 +48,18 @@
     S().put(value);session.work.laid=value;persist();FK.playLog?.place?.('card',{value});requestAnimationFrame(()=>requestAnimationFrame(()=>fly.remove()));
     const diff=S().diff;if(diff)wrong(value,diff>0?'Die rechte Seite ist zu schwer.':'Die rechte Seite ist zu leicht.');
     later(()=>{if(mine!==run)return;S().hold(false);if(!diff)solved(node,value);},calm()?150:diff?450:1300);
+  }
+  // ── Waage with the little frogs: they leap on, or off, as many as she says; the scale shows whether it is right. ──
+  const sentence=(q,n)=>{const few=Math.min(q.left,q.right),many=Math.max(q.left,q.right);return q.more?many+' − '+n+' = '+few:few+' + '+n+' = '+many;};
+  function renderFrogs(q){
+    ask.textContent=q.prompt;
+    for(const value of q.choices.slice().sort((a,b)=>a-b)){let node;node=button(String(value),()=>when(()=>{
+      const mine=run;for(const b of answers.children)b.classList.remove('is-chosen');
+      if(value===q.answer){solved(node,value,done=>S().hop(value,()=>{if(mine!==run||!alive)return;words(sentence(q,value),q.more?(value===1?'1 Frosch mehr.':value+' Frösche mehr.'):'Beide Seiten sind gleich schwer.');ask.classList.add('is-good');done();}),2100);return;}
+      node.classList.add('is-chosen');S().hop(value,()=>{
+        if(mine!==run||!alive)return;node.classList.remove('is-chosen');node.classList.add('is-wrong');node.disabled=true;FK.sound.undo();S().shrug();
+        const over=value>q.answer;wrong(value,q.more?(over?'Jetzt sind es zu wenige.':'Es sind noch zu viele.'):over?'Das sind zu viele.':'Es fehlen noch Frösche.');});
+    }),'bd-number');node.dataset.answer=value;answers.append(node);}
   }
   function drag(node,drop){
     let press=null;const end=event=>{if(!press||event.pointerId!==press.id)return;const {moved,x,y}=press,over=moved&&event.type==='pointerup'&&y<-node.offsetHeight*.6;press=null;node.style.translate='';node.classList.remove('is-drawn');if(moved){event.fkPlayHandled=true;FK.play?.consumeGesture(event);event.preventDefault();}if(over){FK.sound.tick();FK.playLog?.button('Karte auf die Waage ziehen',node);drop(x,y);}};
@@ -97,7 +109,7 @@
     if(n)session.work.beats=n;else delete session.work.beats;persist();FK.playLog?.place?.('drum',{beats:n});say(String(n));
   }
 
-  const renderers={balance:renderBalance,clock:renderClock,add:renderPool,subtract:renderPool,syllable:renderDrum};
+  const renderers={balance:renderBalance,frogs:renderFrogs,clock:renderClock,add:renderPool,subtract:renderPool,syllable:renderDrum};
   function draw(opening=false){
     clearTimeout(timer);run++;locked=false;laid=null;page.querySelectorAll('.bd-fly').forEach(n=>n.remove());
     if(!session.review&&!session.gallery&&!FK.friendsLibrary.canPlay(game)){FK.go('friends');return;}

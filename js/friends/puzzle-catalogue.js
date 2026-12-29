@@ -10,13 +10,11 @@
     'friends-ibex':['MA.2.A.2.a','Wiederholungsmuster fortsetzen und ergänzen','AAB, ABB, ABC, ABAC, AABC mit Stein, Tanne und Blume; Lücke am Ende oder in der zweiten Gruppe','Muster aus drei bis fünf Dingen; ein Bild ergänzen oder das Muster weiterbauen'],
     count:['MA.1.A.2.a','Mengen gezielt zählen','6–15 Marienkäfer zwischen Bienen und Schnecken'],
     add:['MA.1.A.3.a','Sichtbar dazutun und wegnehmen','Fische schwimmen in den Teich oder hinaus; bis 20, ohne und mit Zehnerübergang; nie mehr als 20 Fische'],
-    rocket:['MA.1.A.4.b','Mengen ergänzen','Gesamtmenge 5–10; besetzte und freie Plätze','Gesamtmenge 5–20; höchstens 9 fehlen'],
     picnic:['MA.1.A.4.a (Übung)','Eins zu eins gerecht verteilen','2–4 Freunde; 1–10 Beeren je Freund; insgesamt höchstens 20','2–4 Freunde, höchstens 20 Beeren. Leicht: gerecht verteilen. Danach: lesen, wer wie viele bekommt («2 mehr als», «doppelt so viele», drei Freunde), und alle Beeren so verteilen; erst das Häkchen prüft'],
     syllable:['D.1.A.1.b','Wörter in Silben zerlegen','1–5 Silben; vertraute Bildwörter'],
     robot:['MA.2.A.1.c (Unterstützung)','Einen Weg im Raum vorausplanen','4 × 4; der ganze Weg wird zuerst mit Pfeilen geplant, dann läuft das Reh; Felsen erzwingen einen Umweg; bei Eichel-Aufgaben zuerst die Eichel holen','4 × 4; Felsen erzwingen einen Umweg. Leicht: jeder Pfeil ist sofort ein Schritt. Danach: den ganzen Weg zuerst planen, dann läuft das Reh; bei Eichel-Aufgaben zuerst die Eichel holen'],
     treasure:['Optionale Gedächtnisübung','Gegenstände wiedererkennen','Vier Dinge, eines fehlt; kein Zeitlimit'],
     neighbours:['MA.1.A.2.a/b','Zahlennachbarn bestimmen','Mitte 1–18; Mengenrahmen bis 20; ein Nachbar kann vorgegeben sein','Zahlen bis 100; ein Nachbar kann vorgegeben sein'],
-    compare:['MA.1.A.1.a (Übung)','Mengen vergleichen','1–10 Fische; mehr oder gleich viele','1–20 Fische; mehr oder gleich viele'],
     mirror:['MA.2.A.2.c','Ein Muster spiegeln','3 × 3; drei bis fünf Blätter; senkrechte Spiegelachse'],
     vowels:['D.4.A.1.c (Unterstützung)','Einen Vokal ergänzen','Bildwörter; keine Lücke innerhalb von au/ei/ie/eu/äu'],
     'read-puzzle':['D.2.A.1.b','Silben zu Wörtern verbinden','28 Bildwörter; zwei bis drei Silben; ein Ablenker'],
@@ -24,7 +22,7 @@
     hide:['Optionale Gedächtnisübung','Verstecke wiederfinden','Drei bis fünf Eicheln in 9 oder 12 Löchern; das Kind deckt sie selbst zu; kein Zeitlimit'],
     bridge:['MA.1.A.3.a; MA.1.A.4.a','Zahlen zerlegen','Lücke 6–15 Felder; zwei oder drei Stämme von 1 bis 9 Feldern; oft mehrere richtige Lösungen'],
     // Version 14 (owner, 28 Dec 2026): played in the forest itself (js/screens/board.js).
-    balance:['MA.1.A.3 (Übung)','Fehlende Zahlen finden, bis beide Seiten gleich viel sind','Zahlen bis 20 auf zwei Seiten einer Waage; eine Zahl fehlt; höchstens zwei Karten je Seite'],
+    balance:['MA.1.A.1.a; MA.1.A.4.b; MA.1.A.3 (Übung)','Herausfinden, wie viel fehlt oder zu viel ist, bis beide Seiten gleich schwer sind','Leicht: bis 10 Frösche je Seite, einige fehlen oder sind mehr. Danach: Zahlen bis 20 auf beiden Seiten; eine Zahl fehlt; höchstens zwei Karten je Seite'],
     clock:['MA.3.A.2 (Unterstützung)','Uhrzeiten einstellen','Zeigeruhr; volle, halbe und Viertelstunden, einzelne auf fünf Minuten genau'],
   };
   const pools={},clone=v=>JSON.parse(JSON.stringify(v));
@@ -195,8 +193,8 @@
   ];
   animalQuestions.forEach((q,i)=>{if(!q)return;const [text,answer,wrong,other]=q;add('friends-hedgehog','nature-question-'+i,text,{kind:'reading',prompt:'Welches Tier passt?',text,answer,choices:[answer,wrong,other]});});
   // Harder maths (owner, 21 Dec 2026, M5): up to 20 places; at most 8 still missing.
-  for(const total of [12,15,18,20])for(let filled=total-8;filled<total;filled++)add('rocket',total+'-'+filled,total+' insgesamt, '+filled+' besetzt',{kind:'fireflies',prompt:'Wie viele Fliegen fehlen noch?',total,filled,answer:total-filled,choices:numeric(total-filled,10)});
-  for(let total=5;total<=10;total++)for(let filled=1;filled<total;filled++)add('rocket',total+'-'+filled,total+' insgesamt, '+filled+' besetzt',{kind:'fireflies',prompt:'Wie viele Fliegen fehlen noch?',total,filled,answer:total-filled,choices:numeric(total-filled,10)});
+  // Waage, easy Aufgaben with little frogs (owner, 29 Dec 2026). They come from Mengen ergänzen and keep its IDs. The side where some are missing changes.
+  for(let total=5;total<=10;total++)for(let filled=1;filled<total;filled++){const [left,right]=(total*3+filled*5+Math.floor(filled/2))%2?[total,filled]:[filled,total];add('rocket',total+'-'+filled,filled+' und '+total+' Frösche, '+(total-filled)+(total-filled===1?' fehlt':' fehlen'),{kind:'frogs',prompt:'Wie viele Frösche fehlen?',left,right,answer:total-filled,choices:numeric(total-filled,10)});}
   for(let friends=2;friends<=4;friends++)for(let each=1;each<=Math.floor(20/friends);each++){
     add('picnic',friends+'-'+each,friends+' Freunde, '+(friends*each)+' Beeren',{kind:'picnic',prompt:'Teile alle Beeren gerecht auf.',friends,each,total:friends*each,answer:each});
   }
@@ -324,12 +322,11 @@
   [23,29,30,31,34,39,40,41,45,47,49,50,51,52,56,59,60,61,64,68,69,70,71,73,77,79,80,81,85,88,89,90,91,94,96,99].forEach((n,i)=>{const given=i%2?'left':null;
     add('neighbours',n+'-'+(given||'both'),'Mitte '+n+(given?' / Vorgänger gegeben':''),{kind:'neighbours',prompt:given==='left'?'Welche Zahl kommt danach?':'Welche Zahlen kommen davor und danach?',n,given,answer:[n-1,n+1],choices:neighbourChoices(n,given)});});
   for(let n=1;n<=18;n++)for(const given of [null,'left'])add('neighbours',n+'-'+(given||'both'),'Mitte '+n+(given?' / Vorgänger gegeben':''),{kind:'neighbours',prompt:given==='left'?'Welche Zahl kommt danach?':'Welche Zahlen kommen davor und danach?',n,given,answer:[n-1,n+1],choices:neighbourChoices(n,given)});
-  // 25 Nov (owner, release review C-6): either group can be bigger by 1, 2 or 3 fish (left 11, right 11, equal 6),
+  // Waage: which side is heavier, and by how many frogs (from Mengen vergleichen, whose IDs they keep).
+  // 25 Nov (owner, release review C-6): either side can be bigger by 1, 2 or 3 (left 11, right 11),
   // so no fixed difference gives the answer away. Kept pairs keep their IDs.
-  const comparePairs=[[1,1],[2,1],[1,3],[2,4],[3,2],[3,3],[3,4],[4,3],[4,7],[5,3],[5,5],[5,6],[5,8],[6,3],[6,6],[6,8],[7,6],[7,9],[7,10],[8,5],[8,6],[8,8],[8,9],[9,7],[9,10],[10,7],[10,9],[10,10]];
-  // Harder maths (owner, 21 Dec 2026, M6): 11–20 fish, bigger by 1, 2 or 3 or equal.
-  comparePairs.push([12,11],[11,13],[14,12],[13,13],[15,12],[12,15],[16,16],[17,15],[14,17],[18,17],[16,19],[19,19],[20,18],[17,20],[11,11],[13,12],[15,16],[18,20],[17,19],[19,16]);
-  for(const [a,b]of comparePairs)add('compare',a+'-'+b,a+' und '+b,{kind:'compare',item:'fish-swim',prompt:'Wo sind mehr Fische?',a,b,answer:a===b?'equal':a>b?'left':'right',choices:['left','equal','right']});
+  const comparePairs=[[2,1],[1,3],[2,4],[3,2],[3,4],[4,3],[4,7],[5,3],[5,6],[5,8],[6,3],[6,8],[7,6],[7,9],[7,10],[8,5],[8,6],[8,9],[9,7],[9,10],[10,7],[10,9]];
+  for(const [a,b]of comparePairs)add('compare',a+'-'+b,a+' und '+b+' Frösche, '+Math.abs(a-b)+' mehr',{kind:'frogs',more:true,prompt:'Wo sind mehr Frösche? Wie viele mehr?',left:a,right:b,answer:Math.abs(a-b),choices:numeric(Math.abs(a-b),10)});
   const mirrorMasks=[7,56,448,73,146,292,273,84,15,30,60,120,240,480,31,62,124,248,496,91,182,364,341,170,85,340,325,387,457,199];
   mirrorMasks.forEach((mask,n)=>{const left=Array.from({length:9},(_,i)=>i).filter(i=>mask&(1<<i));add('mirror','grid-'+mask,'Blattmuster '+(n+1),{kind:'mirror',prompt:'Ergänze rechts das Spiegelbild.',width:3,rows:3,left,answer:left.map(i=>Math.floor(i/3)*3+2-i%3).sort((a,b)=>a-b)});});
   // 23 November review: number cards stand in ascending order, so each Aufgabe gets its own window of numbers.
@@ -359,9 +356,9 @@
     [490,'Um 10 nach 8 läutet die Glocke.'],[595,'Um 5 vor 10 packt der Fuchs den Rucksack.'],[860,'Um 20 nach 2 kommt der Bus.'],[950,'Um 10 vor 4 findet die Maus einen Apfel.'],[1060,'Um 20 vor 6 am Abend kommt der Dachs aus dem Bau.']
   ];
   times.forEach(([answer,text,start],i)=>add('clock','time-'+answer,text,{kind:'clock',prompt:'Stelle die Uhr.',text,answer,start:start??Math.floor(answer/30)*30-[60,90,120][i%3]}));
-  const slotSalts={count:'39:',add:'24:',subtract:'949:',rocket:'39:','neighbours-both':'25:','neighbours-left':'13:','neighbours-hundred-both':'10:','neighbours-hundred-left':'47:'};
+  const slotSalts={count:'39:',add:'24:',subtract:'949:',rocket:'39:',compare:'39:','neighbours-both':'25:','neighbours-left':'13:','neighbours-hundred-both':'10:','neighbours-hundred-left':'47:'};
   function balanceSlots(pool,items,slots,apply){for(const it of items){const allowed=slots(it);apply(it,allowed[spread(slotSalts[pool]+it.id)%allowed.length]);}}
-  const numberWindows={count:[0,20],add:[0,20],subtract:[0,10],rocket:[0,10]};
+  const numberWindows={count:[0,20],add:[0,20],subtract:[0,10],rocket:[0,10],compare:[0,10]};
   // Subtraction from more than 10 fish (21 Dec 2026) may show cards up to 20; the window of every older Aufgabe stays as it was.
   const windowMax=(id,max,q)=>id==='subtract'&&q.a>10?20:max;
   for(const [id,[min,max]]of Object.entries(numberWindows))balanceSlots(id,pools[id],it=>[0,1,2].filter(slot=>it.question.answer-slot>=min&&it.question.answer-slot+2<=windowMax(id,max,it.question)),(it,slot)=>{const start=it.question.answer-slot;it.question.choices=[start,start+1,start+2];});
@@ -458,6 +455,8 @@
   pools['friends-badger']=pools['friends-badger'].filter(it=>{const [home,key]=it.id.split('/');return home!=='friends-mouse'&&!retiredReading[home]?.includes(key);}).map(it=>{const wrong=plausibleReading[it.id];if(wrong)it.question.choices=[it.question.answer,...wrong];return it;});
   // Version 14 (owner, 28 Dec 2026): plus and minus are one Rätsel, the pool of the Fisch. Every Aufgabe keeps its ID.
   pools.add.push(...pools.subtract);delete pools.subtract;
+  // The Waage at the pond of the Frosch also holds what was Mengen ergänzen and Mengen vergleichen (owner, 29 Dec 2026).
+  pools.balance=[...pools.rocket,...pools.compare,...pools.balance];delete pools.rocket;delete pools.compare;
   const canonical=v=>Array.isArray(v)?'['+v.map(canonical).join(',')+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}':JSON.stringify(v);
   function hash(v){const s=canonical(v);let a=2166136261,b=5381;for(let i=0;i<s.length;i++){a=Math.imul(a^s.charCodeAt(i),16777619);b=Math.imul(b,33)^s.charCodeAt(i);}return (a>>>0).toString(16).padStart(8,'0')+(b>>>0).toString(16).padStart(8,'0');}
   function puzzle(id){const g=FK.friendsLibrary.catalogue().find(g=>g.id===id),m=meta[id];return g&&m?{...g,hostName:C.hosts[g.host].name,reference:m[0],competence:m[1],difficulty:m[2],displayDifficulty:m[3]||m[2],instruction:R.instructions[id]}:null;}

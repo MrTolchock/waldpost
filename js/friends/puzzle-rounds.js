@@ -11,19 +11,17 @@
     'friends-beaver':'In jeder Reihe liegen die gleichen Dinge wie in der ersten Reihe. Welches Bild fehlt?',
     count:'Zähle nur die roten Marienkäfer zwischen den anderen Waldbewohnern. Wähle dann die Zahl.',
     add:'Lies die Rechnung. Tippe auf die Baumstämme, dann schwimmen die Fische in den Teich oder hinaus. Wähle die Zahl, die stimmt. Du kannst auch zuerst rechnen und danach zuschauen.',
-    rocket:'Jede Fliege hat einen Platz. Zähle die freien Plätze.',
     picnic:'Ziehe die Beeren zu den Freunden, bis alle gleich viele haben. Du kannst Beeren zurück oder zu einem anderen Freund ziehen. Steht ein Satz da, dann lies zuerst, wer wie viele bekommt. Verteile alle Beeren und tippe auf das Häkchen.',
     syllable:'Sprich das Wort langsam und trommle bei jeder Silbe einmal. Für jeden Schlag fliegt eine Eichel in den Baumstamm. Ein Tippen auf den Baumstamm bringt sie zurück. Tippe dann auf das Häkchen.',
     robot:'Bring das Reh zum Wald. Um die Felsen musst du herumgehen. Manchmal geht das Reh bei jedem Pfeil sofort einen Schritt. Siehst du «Los!», dann plane zuerst den ganzen Weg: Tippe die Pfeile der Reihe nach und dann auf «Los!». Liegt eine Eichel da, holt das Reh zuerst die Eichel. Ein Pfeil im Plan lässt sich antippen und wegnehmen.',
     treasure:'Merke dir die vier Dinge. Tippe dann auf das Häkchen. Welches Ding fehlt?',
     neighbours:'Tippe zuerst auf die Zahl davor, dann auf die Zahl danach.',
-    compare:'Vergleiche die beiden Fischgruppen. Tippe auf die mit mehr Fischen. Sind es gleich viele, wähle das Gleichheitszeichen.',
     mirror:'Ergänze rechts das Spiegelbild. Felder in derselben Reihe liegen gleich weit von der Spiegellinie entfernt. Ein zweites Tippen leert ein Feld wieder.',
     vowels:'Lies das Bildwort. Welcher Buchstabe fehlt in der Lücke?',
     'read-puzzle':'Das Bild zeigt ein Wort. Tippe seine Silben in der richtigen Reihenfolge an.',
     hide:'Merke dir, in welchen Löchern die Eicheln liegen. Tippe auf das Häkchen, dann deckt das Moos sie zu. Tippe auf die Löcher mit den Eicheln.',
     bridge:'Lege Stämme in die Lücke, bis die Brücke genau passt. Nimm so viele Stämme, wie die Frage sagt. Ein gelegter Stamm lässt sich antippen und zurücknehmen.',
-    balance:'Rechne aus, welche Zahl auf der rechten Seite fehlt. Lege die Karte auf die Waage. Sind beide Seiten gleich schwer, steht die Waage gerade. Eine gelegte Karte lässt sich antippen und zurücknehmen.',
+    balance:'Sitzen Frösche auf der Waage, dann finde heraus, wie viele fehlen oder wie viele mehr es sind. Tippe auf die Zahl: So viele springen auf die Waage oder ins Wasser. Hängen Zahlen daran, dann rechne aus, welche Zahl rechts fehlt, und lege die Karte auf die Waage. Sind beide Seiten gleich schwer, steht die Waage gerade. Eine gelegte Karte lässt sich antippen und zurücknehmen.',
     clock:'Lies den Satz. Drehe die beiden Zeiger der Walduhr auf diese Zeit. Tippe dann auf das Häkchen.',
   };
   const title=id=>FK.friendsLibrary?.catalogue().find(g=>g.id===id)?.title||(id.startsWith('friends-')?base[id.slice(8)]:id==='trace-numbers'?'Zahlenspuren':FK.puzzles.names[id]);
@@ -65,10 +63,6 @@
       ],r)[round];
       return {...q,kind:'reading',prompt:'Welches Tier bin ich?',text:row[0],answer:row[1],choices:mix(row[2],random)};
     }
-    if(id==='rocket'){
-      const [total,filled]=mix([[5,2],[6,4],[8,3],[9,5],[10,6]],r)[round];
-      return {...q,kind:'fireflies',prompt:'Wie viele Fliegen fehlen noch?',total,filled,answer:total-filled,choices:numbers(total-filled,10,random)};
-    }
     if(id==='picnic'){
       const [friends,each]=mix([[2,3],[3,2],[2,4],[3,3],[4,2]],r)[round];
       return {...q,kind:'picnic',prompt:'Teile alle Beeren gerecht auf.',friends,each,total:friends*each,answer:each};
@@ -99,9 +93,6 @@
     }
     if(id==='neighbours'){
       const n=mix([3,5,7,9,12],r)[round];return {...q,kind:'neighbours',prompt:'Welche Zahlen kommen davor und danach?',n,answer:[n-1,n+1],choices:mix([n-2,n-1,n+1,n+2],random)};
-    }
-    if(id==='compare'){
-      const [a,b]=mix([[3,5],[7,4],[6,6],[8,9],[10,7]],r)[round];return {...q,kind:'compare',item:'fish-swim',prompt:'Wo sind mehr Fische?',a,b,answer:a===b?'equal':a>b?'left':'right',choices:['left','equal','right']};
     }
     if(id==='mirror'){
       const width=3,rows=3,left=mix(Array.from({length:9},(_,i)=>i),random).slice(0,3+round%3).sort((a,b)=>a-b),answer=left.map(i=>Math.floor(i/width)*width+width-1-i%width).sort((a,b)=>a-b);

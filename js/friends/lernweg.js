@@ -6,14 +6,12 @@
   'use strict';
   const FK=window.FK;
   const STEPS={
-    compare:{'1.1':'Mengen bis 10 vergleichen','1.2':'Mengen bis 20 vergleichen'},
     count:{'1.1':'Bis 10 zählen','1.2':'Bis 15 zählen'},
     add:{'1.1':'Plus bis 5','1.2':'Plus bis 10, minus bis 5','1.3':'Plus bis 20 ohne Zehnerübergang, minus bis 10','1.4':'Plus bis 20 mit Zehnerübergang, minus ohne','2.1':'Minus bis 20 mit Zehnerübergang'},
     neighbours:{'1.1':'Zahlennachbarn bis 10','1.2':'Zahlennachbarn bis 20','2.1':'Zahlennachbarn bis 100'},
-    rocket:{'1.2':'Ergänzen bis 7','1.3':'Ergänzen bis 10','1.4':'Ergänzen bis 20'},
     picnic:{'1.2':'Bis 10 gerecht verteilen','1.3':'Bis 20 gerecht verteilen','1.4':'«Mehr als» lesen und verteilen','2.1':'«Doppelt so viele» lesen und verteilen','2.2':'Für drei Freunde lesen und verteilen'},
     bridge:{'1.2':'Zahlen bis 10 zerlegen','1.3':'Zahlen bis 15 zerlegen','1.4':'In drei Teile zerlegen'},
-    balance:{'1.3':'Bis 10 ergänzen, bis 20 ohne Zehnerübergang','1.4':'Bis 20 mit Zehnerübergang ausgleichen','2.1':'Zwei Rechnungen bis 20 ausgleichen'},
+    balance:{'1.2':'Sehen, wie viele bis 7 fehlen oder mehr sind','1.3':'Bis 10 ergänzen, bis 20 ohne Zehnerübergang','1.4':'Bis 20 mit Zehnerübergang ausgleichen','2.1':'Zwei Rechnungen bis 20 ausgleichen'},
     clock:{'1.2':'Volle Stunden einstellen','1.4':'Halbe Stunden einstellen','2.1':'Viertelstunden einstellen','2.3':'Die Uhr auf fünf Minuten einstellen'},
     'friends-ibex':{'1.1':'Muster mit drei Dingen fortsetzen','1.2':'Muster mit vier Dingen fortsetzen','1.3':'Lange Muster weiterbauen','1.4':'Sehr lange Muster weiterbauen'},
     'friends-beaver':{'1.1':'Reihen mit zwei Dingen ergänzen','1.2':'Reihen mit drei Dingen ergänzen'},

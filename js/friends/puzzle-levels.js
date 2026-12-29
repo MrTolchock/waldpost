@@ -18,11 +18,9 @@
   const words=t=>String(t||'').trim().split(/\s+/).filter(Boolean).length;
   // [Lernpfad, rule shown to the reviewer, level of one Aufgabe]
   const RULES={
-    compare:['zahlen','Mengen bis 10 vergleichen: 1.1; 11–20 Fische: 1.2',q=>Math.max(q.a,q.b)<=10?'1.1':'1.2'],
     count:['zahlen','Bis 10 Marienkäfer: 1.1; 11–15: 1.2',q=>q.count<=10?'1.1':'1.2'],
     add:['zahlen','Plus: Summe bis 5: 1.1; 6–10: 1.2; bis 20 ohne Zehnerübergang: 1.3; mit Zehnerübergang: 1.4. Minus: von bis zu 5 Fischen: 1.2; von 6–10: 1.3; von 11–19 ohne Zehnerübergang: 1.4; mit Zehnerübergang: 2.1',q=>q.kind==='subtract'?(q.a<=5?'1.2':q.a<=10?'1.3':q.a-q.b>=10?'1.4':'2.1'):q.answer<=5?'1.1':q.answer<=10?'1.2':q.a%10+q.b<10?'1.3':'1.4'],
     neighbours:['zahlen','Nachbarn bis 10: 1.1; bis 20: 1.2; bis 100: 2.1',q=>q.n+1<=10?'1.1':q.n+1<=20?'1.2':'2.1'],
-    rocket:['zahlen','Ergänzen bis 7: 1.2; bis 8–10: 1.3; bis 11–20: 1.4',q=>q.total<=7?'1.2':q.total<=10?'1.3':'1.4'],
     picnic:['zahlen','Bis 10 Beeren gerecht verteilen: 1.2; 11–20: 1.3; lesen und verteilen mit «mehr/weniger als»: 1.4, mit «doppelt/halb so viele»: 2.1, mit drei Freunden: 2.2',q=>q.goal?(q.friends===3?'2.2':/(doppelt|halb) so viele/.test(q.text)?'2.1':'1.4'):q.total<=10?'1.2':'1.3'],
     'friends-ibex':['formen','Muster mit Dreiereinheit (AAB, ABB, ABC): 1.1; Vierereinheit (ABAC, AABC): 1.2; Muster weiterbauen mit Einheit aus drei Dingen: 1.2, vier: 1.3, fünf: 1.4',q=>{if(q.kind==='dam'){const n=[2,3,4,5].find(n=>q.row.every((v,i)=>v===q.row[i%n]));return n<=3?'1.2':n===4?'1.3':'1.4';}return q.sequence.length<=7?'1.1':'1.2';}], // 7 pictures: unit of three; 9: unit of four (content.js)
     'friends-beaver':['formen','Zwei verschiedene Dinge je Reihe: 1.1; drei: 1.2',q=>new Set(q.matrix).size<=2?'1.1':'1.2'],
@@ -30,7 +28,7 @@
     // Since 21 Dec 2026 the whole route is planned before the Reh walks, so the length of the plan sets the level.
     robot:['formen','Schritt für Schritt führen: 1.1; Plan bis 5 Schritte: 1.2; 6–7 Schritte: 1.3; 8 und mehr Schritte oder zuerst eine Eichel holen: 1.4',q=>{if(!q.plan)return '1.1';const n=FK.routes.shortest(q);return q.collect!==undefined||n>=8?'1.4':n<=5?'1.2':'1.3';}],
     bridge:['zahlen','Zwei Stämme, Lücke bis 10: 1.2; zwei Stämme, Lücke 11–15 (über den Zehner): 1.3; drei Stämme: 1.4',q=>q.count===3?'1.4':q.gap<=10?'1.2':'1.3'],
-    balance:['zahlen','Fehlende Zahl bis 10: 1.3; bis 20 ohne Zehnerübergang: 1.3; mit Zehnerübergang: 1.4; Rechnung auf beiden Seiten bis 10: 1.4; bis 20: 2.1',q=>{const sum=q.left.reduce((a,b)=>a+b,0);if(q.left.length===2)return sum<=10?'1.4':'2.1';return sum<=10||q.right[0]>=10?'1.3':'1.4';}],
+    balance:['zahlen','Frösche, die fehlen oder mehr sind: bis 7 je Seite 1.2, bis 10 1.3. Zahlen: fehlende Zahl bis 10: 1.3; bis 20 ohne Zehnerübergang: 1.3; mit Zehnerübergang: 1.4; Rechnung auf beiden Seiten bis 10: 1.4; bis 20: 2.1',q=>{if(q.kind==='frogs')return Math.max(q.left,q.right)<=7?'1.2':'1.3';const sum=q.left.reduce((a,b)=>a+b,0);if(q.left.length===2)return sum<=10?'1.4':'2.1';return sum<=10||q.right[0]>=10?'1.3':'1.4';}],
     clock:['zahlen','Volle Stunden: 1.2; halbe Stunden: 1.4; Viertelstunden: 2.1; auf fünf Minuten genau: 2.3',q=>({0:'1.2',30:'1.4',15:'2.1',45:'2.1'})[q.answer%60]||'2.3'],
     hide:['merken','Drei Eicheln in 9 Löchern: Merkstufe 1; vier in 9: Merkstufe 2; fünf in 12: Merkstufe 3',q=>'M'+(q.acorns.length-2)],
     'friends-bird':['laute','Reime hören: 1.1',()=>'1.1'],
