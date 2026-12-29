@@ -62,8 +62,9 @@ const output=process.env.FARBTUPF_SHOTS||'/tmp/waldpost-friend-assignments';
     const cards=active().locator('.gallery-puzzle');
     assert.deepEqual((await cards.evaluateAll(nodes=>nodes.map(node=>node.dataset.puzzle))).sort(),expected);
     assert.deepEqual(await cards.locator('[data-character]').evaluateAll(nodes=>nodes.map(node=>node.dataset.character)),expected.map(()=>host));
-    // Waage and Walduhr need the 3D forest, which is not built here: tests/boards-browser.cjs plays them.
-    await active().locator('.gallery-puzzle[data-puzzle="'+games.find(g=>g.host===host&&g.screen==='puzzle').id+'"]').click();
+    // The Rätsel in the forest itself need the 3D forest, which is not built here: tests/boards-browser.cjs plays them. The Fisch has no other.
+    const painted=games.find(g=>g.host===host&&g.screen==='puzzle');if(!painted)continue;
+    await active().locator('.gallery-puzzle[data-puzzle="'+painted.id+'"]').click();
     await page.waitForFunction(()=>FK.current()==='puzzle');
     assert.equal(await active().getAttribute('data-host'),host);
     assert.equal(await active().locator('.puzzle-context>[data-character]').getAttribute('data-character'),host);
