@@ -40769,10 +40769,10 @@
       "key": "puzzle:clock",
       "revision": "3f445893a013f71d",
       "status": "improve",
-      "note": "Auch pysik zwischen uhr und fuchs stimmt nicht, die beiden überlappen sich teilweilse",
-      "at": "2026-12-29T20:15:32.979Z",
+      "note": "Nach einer gewissen anzahl falschen antworten soll es weiter gehen, weil sonst könnte man stuck forever sein wenn man die antwort nicht kennt",
+      "at": "2026-12-29T20:17:27.698Z",
       "seen": true,
-      "operation": "4a7805be-9af2-4678-aa7d-b9176c306f22"
+      "operation": "03e59539-48a1-4b97-9eb4-17d79102bad2"
     },
     "clock/time-720@ebb2a9603ee6422a": {
       "key": "clock/time-720",
@@ -41306,6 +41306,15 @@
       "at": "2026-12-29T20:13:01.212Z",
       "seen": true,
       "operation": "2b1a3dcc-1c96-46da-9168-b54e97464b48"
+    },
+    {
+      "key": "puzzle:clock",
+      "revision": "3f445893a013f71d",
+      "status": "improve",
+      "note": "Auch pysik zwischen uhr und fuchs stimmt nicht, die beiden überlappen sich teilweilse",
+      "at": "2026-12-29T20:15:32.979Z",
+      "seen": true,
+      "operation": "4a7805be-9af2-4678-aa7d-b9176c306f22"
     }
   ],
   "deletedNotes": [
