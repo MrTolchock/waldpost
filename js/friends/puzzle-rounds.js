@@ -20,7 +20,7 @@
     'read-puzzle':'Das Bild zeigt ein Wort. Tippe seine Silben in der richtigen Reihenfolge an.',
     hide:'Merke dir, in welchen Löchern die Eicheln liegen. Tippe auf das Häkchen, dann deckt das Moos sie zu. Tippe auf die Löcher mit den Eicheln.',
     bridge:'Lege Stämme in die Lücke, bis die Brücke genau passt. Nimm so viele Stämme, wie die Frage sagt. Ein gelegter Stamm lässt sich antippen und zurücknehmen.',
-    balance:'Sitzen Frösche auf der Waage, dann finde heraus, auf welcher Seite mehr sind und wie viele mehr. Tippe auf die Zahl: So viele springen von dort ins Wasser. Hängen Zahlen daran, dann rechne aus, welche Zahl rechts fehlt, und lege die Karte auf die Waage. Sind beide Seiten gleich schwer, steht die Waage gerade. Tippst du die gelegte Karte an, geht sie zurück zu den anderen.',
+    balance:'Sitzen Frösche auf der Waage, dann finde heraus, wie viele Frösche mehr auf der schweren Seite sitzen. Tippe auf die Zahl: So viele springen von dort ins Wasser. Hängen Zahlen daran, dann rechne aus, welche Zahl rechts fehlt, und lege die Karte auf die Waage. Sind beide Seiten gleich schwer, steht die Waage gerade. Tippst du die gelegte Karte an, geht sie zurück zu den anderen.',
     clock:'Lies den Satz. Drehe die beiden Zeiger der Walduhr auf diese Zeit. Tippe dann auf das Häkchen.',
   };
   const title=id=>FK.friendsLibrary?.catalogue().find(g=>g.id===id)?.title||(id.startsWith('friends-')?base[id.slice(8)]:id==='trace-numbers'?'Zahlenspuren':FK.puzzles.names[id]);

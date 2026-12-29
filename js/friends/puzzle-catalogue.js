@@ -318,9 +318,9 @@
   [23,29,30,31,34,39,40,41,45,47,49,50,51,52,56,59,60,61,64,68,69,70,71,73,77,79,80,81,85,88,89,90,91,94,96,99].forEach((n,i)=>{const given=i%2?'left':null;
     add('neighbours',n+'-'+(given||'both'),'Mitte '+n+(given?' / Vorgänger gegeben':''),{kind:'neighbours',prompt:given==='left'?'Welche Zahl kommt danach?':'Welche Zahlen kommen davor und danach?',n,given,answer:[n-1,n+1],choices:neighbourChoices(n,given)});});
   for(let n=1;n<=18;n++)for(const given of [null,'left'])add('neighbours',n+'-'+(given||'both'),'Mitte '+n+(given?' / Vorgänger gegeben':''),{kind:'neighbours',prompt:given==='left'?'Welche Zahl kommt danach?':'Welche Zahlen kommen davor und danach?',n,given,answer:[n-1,n+1],choices:neighbourChoices(n,given)});
-  // Waage with little frogs (owner, 29 Dec 2026): one question for all of them, which side has more and by how many. Every pair of
+  // Waage with little frogs (owner, 29 Dec 2026): one question for all of them, how many more the heavy side has. Every pair of
   // amounts up to 10 stands there once. The first come from Mengen vergleichen, the others from Mengen ergänzen; both keep their IDs.
-  const frogs=(pool,key,left,right)=>{const more=Math.abs(left-right);add(pool,key,left+' und '+right+' Frösche, '+more+' mehr',{kind:'frogs',prompt:'Wo sind mehr Frösche? Wie viele mehr?',left,right,answer:more,choices:numeric(more,10)});};
+  const frogs=(pool,key,left,right)=>{const more=Math.abs(left-right);add(pool,key,left+' und '+right+' Frösche, '+more+' mehr',{kind:'frogs',prompt:'Wie viele Frösche mehr hat die schwere Seite?',left,right,answer:more,choices:numeric(more,10)});};
   const comparePairs=[[2,1],[1,3],[2,4],[3,2],[3,4],[4,7],[5,3],[5,6],[6,3],[7,6],[8,5],[8,6],[8,9],[9,7],[9,10],[10,7]];
   for(const [a,b]of comparePairs)frogs('compare',a+'-'+b,a,b);
   for(let many=5;many<=10;many++)for(let few=1;few<many;few++)if(!comparePairs.some(p=>Math.max(...p)===many&&Math.min(...p)===few)){const turned=(many*3+few*5+Math.floor(few/2))%2;frogs('rocket',many+'-'+few,turned?many:few,turned?few:many);}
