@@ -163,6 +163,7 @@ const ASSETS = [
   './js/friends/boards/gather.js',
   './js/friends/boards/place.js',
   './js/friends/boards/scales.js',
+  './js/friends/boards/pen.js',
   './js/friends/boards/things.js',
   './js/friends/perf.js',
   './js/friends/world/index.js',

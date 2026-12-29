@@ -21,8 +21,10 @@ export function createPlate({renderer, scene}) {
   // depth of field in one gathering pass: every point collects its neighbours on a spiral, as far as its own blur reaches
   const lens = pass({map: {value: null}, depth: {value: null}, near: {value: .1}, far: {value: 400}, focus: {value: 6}, strength: {value: 1}, least: {value: 1}, most: {value: 14}, px: {value: new THREE.Vector2()}}, `varying vec2 vUv;uniform sampler2D map,depth;uniform float near,far,focus,strength,least,most;uniform vec2 px;
     float dist(vec2 p){float d=texture2D(depth,p).x;return near*far/(far-d*(far-near));}
+    // now and then the forest leaves a pixel that is no colour at all; the blur would spread it into a white disc
+    vec3 pick(vec2 p,vec3 other){vec3 q=texture2D(map,p).rgb;return q.x>=0.&&q.y>=0.&&q.z>=0.&&!any(isnan(q))?min(q,vec3(3.)):other;}
     float size(float z){return clamp(least+abs(1.-focus/z)*strength,least,most);}
-    void main(){float z=dist(vUv),s=size(z),t=1.,r=1.,a=0.;vec3 c=min(texture2D(map,vUv).rgb,vec3(3.));for(int i=0;i<150;i++){if(r>most)break;a+=2.39996323;vec2 p=vUv+vec2(cos(a),sin(a))*px*r;vec3 q=min(texture2D(map,p).rgb,vec3(3.));float zq=dist(p),sq=size(zq);if(zq>z)sq=clamp(sq,0.,s*2.);c+=mix(c/t,q,smoothstep(r-.5,r+.5,sq));t+=1.;r+=1./r;}gl_FragColor=vec4(c/t,1.);}`);
+    void main(){float z=dist(vUv),s=size(z),t=1.,r=1.,a=0.;vec3 c=pick(vUv,pick(vUv+px*3.,vec3(.3,.3,.12)));for(int i=0;i<150;i++){if(r>most)break;a+=2.39996323;vec2 p=vUv+vec2(cos(a),sin(a))*px*r;vec3 q=pick(p,c/t);float zq=dist(p),sq=size(zq);if(zq>z)sq=clamp(sq,0.,s*2.);c+=mix(c/t,q,smoothstep(r-.5,r+.5,sq));t+=1.;r+=1./r;}gl_FragColor=vec4(c/t,1.);}`);
   const smooth = pass({map: {value: null}, px: {value: new THREE.Vector2()}}, `varying vec2 vUv;uniform sampler2D map;uniform vec2 px;void main(){vec3 c=vec3(0.);float t=0.;for(int y=-2;y<=2;y++)for(int x=-2;x<=2;x++){float w=exp(-float(x*x+y*y)/3.2);c+=texture2D(map,vUv+vec2(float(x),float(y))*px).rgb*w;t+=w;}gl_FragColor=vec4(c/t,1.);}`);
   // on the screen: a little less colour and a breath of haze, most of it behind the thing
   const U = {far: {value: null}, near: {value: null}, now: {value: new THREE.Vector4()}, wide: {value: new THREE.Vector4()}, tight: {value: new THREE.Vector4()}, k: {value: 0}, haze: {value: new THREE.Color('#f8dc8a')}, warm: {value: new THREE.Color()}, veil: {value: .1}, pale: {value: .15}, feet: {value: [0, 1, 2].map(() => new THREE.Vector4())}};
@@ -76,11 +78,12 @@ export function createParts({W, font}) {
 
   /* the card: the same measures and colours as the answer card of the game, only that it can be hung up */
   const cards = new Map(), CARD = {w: .44, h: .34}, px = 520;
-  const cardPicture = (text, kind) => { const key = text + kind; if (!cards.has(key)) cards.set(key, new THREE.MeshBasicMaterial({fog: false, transparent: true, toneMapped: false, map: paint(px, Math.round(px * CARD.h / CARD.w), (g, w, h) => {
-    const open = kind === 'open', m = 5; g.beginPath(); g.roundRect(m, m, w - 2 * m, h - 2 * m, 62); g.fillStyle = kind === 'yes' ? '#e4edcd' : open ? 'rgba(255,250,240,.9)' : '#fffcf5'; g.fill(); g.lineWidth = open ? 8 : 6; if (open) g.setLineDash([30, 22]); g.strokeStyle = kind === 'yes' ? '#8fa760' : open ? '#a98d61' : '#bda482'; g.stroke();
-    g.fillStyle = open ? '#8d7650' : '#4b3b2d'; g.font = `700 ${text.length > 2 ? 160 : 236}px "${font}",Verdana,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; const q = g.measureText(/^\d/.test(text) ? '0' : text); g.fillText(text, w / 2, h / 2 + q.actualBoundingBoxAscent / 2); })})); return cards.get(key); };
+  const cardPicture = kind => { const key = 'card ' + kind; if (!cards.has(key)) cards.set(key, new THREE.MeshBasicMaterial({fog: false, transparent: true, toneMapped: false, map: paint(px, Math.round(px * CARD.h / CARD.w), (g, w, h) => {
+    const open = kind === 'open', m = 5; g.beginPath(); g.roundRect(m, m, w - 2 * m, h - 2 * m, 62); g.fillStyle = kind === 'yes' ? '#e4edcd' : open ? 'rgba(255,250,240,.9)' : '#fffcf5'; g.fill(); g.lineWidth = open ? 8 : 6; if (open) g.setLineDash([30, 22]); g.strokeStyle = kind === 'yes' ? '#8fa760' : open ? '#a98d61' : '#bda482'; g.stroke(); })})); return cards.get(key); };
+  /** What stands on a card. It is not in its picture: the stage writes it over the forest, as sharp as the text below (`note`, see stage.js). */
+  const cardNote = (o, text, kind) => ({o, w: CARD.w, h: CARD.h, px, text, ink(g) { const H = px * CARD.h / CARD.w; g.fillStyle = kind === 'open' ? '#8d7650' : '#4b3b2d'; g.font = `700 ${text.length > 2 ? 160 : 236}px "${font}",Verdana,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; const q = g.measureText(/^\d/.test(text) ? '0' : text); g.fillText(text, px / 2, H / 2 + q.actualBoundingBoxAscent / 2); }});
   const board = (() => { const s = new THREE.Shape(), w = CARD.w / 2 - .004, h = CARD.h / 2 - .004, r = .052; s.moveTo(-w + r, -h); s.lineTo(w - r, -h); s.quadraticCurveTo(w, -h, w, -h + r); s.lineTo(w, h - r); s.quadraticCurveTo(w, h, w - r, h); s.lineTo(-w + r, h); s.quadraticCurveTo(-w, h, -w, h - r); s.lineTo(-w, -h + r); s.quadraticCurveTo(-w, -h, -w + r, -h); return new THREE.ExtrudeGeometry(s, {depth: .022, bevelEnabled: false}).translate(0, 0, -.024); })(), edge = new THREE.MeshBasicMaterial({fog: false, color: '#cdb58f', toneMapped: false}), sheet = new THREE.PlaneGeometry(CARD.w, CARD.h);
-  function card(text, kind = '') { const g = new THREE.Group(), f = new THREE.Mesh(sheet, cardPicture(String(text), kind)); f.renderOrder = 2; g.add(f); if (kind !== 'open') { const b = new THREE.Mesh(board, edge); b.castShadow = true; g.add(b); } g.userData = {text, set(k) { f.material = cardPicture(String(text), k); }}; return g; }
+  function card(text, kind = '') { const g = new THREE.Group(), f = new THREE.Mesh(sheet, cardPicture(kind)); f.renderOrder = 2; g.add(f); if (kind !== 'open') { const b = new THREE.Mesh(board, edge); b.castShadow = true; g.add(b); } g.userData = {text, note: cardNote(f, String(text), kind), set(k) { f.material = cardPicture(k); }}; return g; }
 
   /* the clock's face; `quiet` leaves out the rings of the tree */
   const dialPicture = o => paint(1536, 1536, (g, S) => { const c = S / 2, r = rnd(41); g.fillStyle = o.face; g.fillRect(0, 0, S, S);
@@ -110,7 +113,7 @@ export function createParts({W, font}) {
       p.userData.floor = -DROP; }
     return {g, beam, pans, ARM, DROP};
   }
-  return {honey, brass, limb, rope, ring, card, CARD, clock, balance, std, paint};
+  return {honey, brass, cord, limb, rope, ring, card, CARD, clock, balance, std, paint};
 }
 
 /* ---------- where it hangs, and how the forest is photographed: the whole place, and close by ---------- */
@@ -167,14 +170,14 @@ export function createBoards({forest, renderer, font = 'Andika', free}) {
   const kept = new Map(), keep = (k, f) => { if (!kept.has(k)) kept.set(k, f()); return kept.get(k); };
   function clock() {
     const c = keep('clock', () => P.clock()), g = new THREE.Group(), S = .78, y = TOP - .24 - c.R * S; c.g.scale.setScalar(S); c.g.position.y = y; g.add(c.g); for (const s of [-1, 1]) g.add(P.rope([[s * .42, TOP + .02, 0], [s * .40, y + Math.sqrt((c.R * S) ** 2 - .16) - .03, 0]], .014));
-    let min = task.start, to = min, sway = 0, vs = 0; c.turn(min); clockMin = min; mark(g);
-    return {g, face: c.g, R: S, get min() { return to; }, set(m, now) { to = m; if (now) { min = m; c.turn(min); clockMin = min; } }, nudge(v) { vs += v; }, get still() { return Math.abs(vs) < .002 && Math.abs(sway) < .001 && min === to; },
-      step(dt, calm) { if (min !== to) { min += (to - min) * Math.min(1, dt * 10); if (Math.abs(to - min) < .3) min = to; c.turn(min); clockMin = min; } { const v = lightAt(clockMin), d = clamp((v - .55) / .45) * (1 - clamp((v - 1.6) / .35)), k = clamp((v - 1) / .4) * (1 - clamp((v - 1.55) / .35)); c.dial.material.color.setRGB(1 - .06 * d - .24 * k, 1 - .16 * d - .16 * k, 1 - .30 * d + .08 * k); } vs += (-sway * 9 - vs * 1.2) * dt; sway += vs * dt; hung.rotation.z = calm ? 0 : sway * .5; }};
+    let min = task.start, to = min, sway = 0, vs = 0, pace = 10; c.turn(min); clockMin = min; mark(g);
+    return {g, face: c.g, R: S, edge: c.R * S, get min() { return to; }, /** The hands go there slowly, so that she can follow them. */ lead(m) { to = m; pace = 2.2; }, set(m, now) { to = m; pace = 10; if (now) { min = m; c.turn(min); clockMin = min; } }, nudge(v) { vs += v; }, get still() { return Math.abs(vs) < .002 && Math.abs(sway) < .001 && min === to; },
+      step(dt, calm) { if (min !== to) { min += (to - min) * Math.min(1, dt * pace); if (Math.abs(to - min) < .3) min = to; c.turn(min); clockMin = min; } { const v = lightAt(clockMin), d = clamp((v - .55) / .45) * (1 - clamp((v - 1.6) / .35)), k = clamp((v - 1) / .4) * (1 - clamp((v - 1.55) / .35)); c.dial.material.color.setRGB(1 - .06 * d - .24 * k, 1 - .16 * d - .16 * k, 1 - .30 * d + .08 * k); } vs += (-sway * 9 - vs * 1.2) * dt; sway += vs * dt; hung.rotation.z = calm ? 0 : sway * .5; perch(); }};
   }
 
   /* ---------- the picture ---------- */
   /* What must be seen, in metres: [the whole place, close by]. */
-  const SEEN = n => [{w: n ? 2.9 : 3.6, top: 4.0, low: -.5, dx: n ? .12 : .3}, {w: n ? 2.2 : 2.6, top: n ? 3.92 : 3.72, low: .16, dx: n ? .02 : .32}];
+  const SEEN = n => [{w: n ? 2.9 : 3.6, top: 4.0, low: -.5, dx: n ? .12 : .3}, {w: n ? 3.24 : 2.6, top: n ? 3.92 : 3.72, low: .16, dx: n ? .03 : .40}];
   /** The camera stands where it sees the whole place. Both views are parts of that one picture, so a zoom is all that moves. */
   function frame() {
     const n = W_ / H_ < 1, [far, near] = SEEN(n), m = n ? 4 : 14, room = [{x: m, y: m, w: W_ - 2 * m, h: H_ - 2 * m}, free()], fit = (b, r) => Math.min(r.w / b.w, r.h / (b.top - b.low)), s0 = fit(far, room[0]), s1 = fit(near, room[1]), d = H_ / (2 * Math.tan(THREE.MathUtils.degToRad(FOV / 2)) * s0), y0 = (far.top + far.low) / 2, x0 = far.dx || 0, p = out(x0, d * Math.cos(UP)), l = out(x0, 0);
@@ -188,9 +191,11 @@ export function createBoards({forest, renderer, font = 'Andika', free}) {
   function whole([a, b]) { const x = Math.min(a.x, b.x), y = Math.min(a.y, b.y), W = Math.max(a.x + a.w, b.x + b.w) - x, H = Math.max(a.y + a.h, b.y + b.h) - y, s = Math.max(W / a.w, H / a.h); return {x: x + (W - a.w * s) / 2, y: y + (H - a.h * s) / 2, w: a.w * s, h: a.h * s}; }
   function aim(k) { zoom = k; const [a, b] = view.parts, w = a.w * (b.w / a.w) ** k, u = Math.abs(b.w - a.w) < 1e-6 ? k : (w - a.w) / (b.w - a.w); view.now = {x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u), w, h: lerp(a.h, b.h, u)}; seePart(cam, view.now); }
   const stage = {noCast: true, cave: 2, fox: people.fox, friends: {owl: people.owl}, view: c => { c.position.copy(sight.position); c.quaternion.copy(sight.quaternion); }};
-  function cast() {
-    const n = W_ / H_ < 1; stand(people.fox, n ? 1.02 : 1.38, n ? -.95 : -.05, n ? -.3 : -.45); stand(people.owl, -.5, 0, .25, OWL + lift);
-    const lies = [[people.fox, .62], [{...out(0, -.1), floor: at.y}, 1.1], [null, 0]]; shades.forEach((m, i) => { const [p, r] = lies[i]; m.visible = !!p; if (p) { m.position.set(p.x, p.floor + .05, p.z); m.scale.setScalar(r); } });
+  /** The Waldkauz sits on the branch: when it swings, he swings with it. */
+  function perch() { const r = hung.rotation.z, x = -.5, y = OWL - PIV; stand(people.owl, x * Math.cos(r) - y * Math.sin(r), 0, .25, PIV + x * Math.sin(r) + y * Math.cos(r) + lift); owlGroup.rotation.z = r; }
+  function cast() {   // beside the clock, never behind it: on a narrow screen the clock hangs further left to make room
+    const n = W_ / H_ < 1, x = n ? -.63 : 0; thing.g.position.x = x; stand(people.fox, n ? 1.06 : 1.74, -.05, n ? -.35 : -.45); perch();
+    const lies = [[people.fox, .62], [{...out(x, -.1), floor: at.y}, 1.1], [null, 0]]; shades.forEach((m, i) => { const [p, r] = lies[i]; m.visible = !!p; if (p) { m.position.set(p.x, p.floor + .05, p.z); m.scale.setScalar(r); } });
   }
   const PIV = 6;
   function build() { forget(hung); hung.clear(); hung.rotation.z = 0; thing = clock(); const move = new THREE.Group(); move.position.y = -PIV; hung.add(move); branch.position.y = TOP; count.place(i => .06 + .245 * i); move.add(thing.g, branch); hung.position.y = PIV + lift; mark(hung); }
@@ -201,8 +206,8 @@ export function createBoards({forest, renderer, font = 'Andika', free}) {
     start(t) { const first = !on; task = t; Object.assign(at, PLACE); at.y = ground(at.x, at.z); root.position.set(at.x, at.y, at.z); root.rotation.y = at.a; build(); cast(); frame(); forest.stage = stage; on = true; light(true); return first; },
     fit() { if (!on) return; cast(); frame(); stale = [true, true]; }, aim, grown: count.grown,
     /** How far above its place the branch still is, with everything that hangs on it and the Waldkauz. */
-    lift(v) { lift = v; if (!on) return; hung.position.y = PIV + v; people.owl.y = at.y + OWL + v; },
-    leave() { on = false; plate.free(); root.visible = false; shades.forEach(m => { m.visible = false; }); forest.stage = null; }, redraw() { stale = [true, true]; },
+    lift(v) { lift = v; if (!on) return; hung.position.y = PIV + v; perch(); },
+    leave() { on = false; owlGroup.rotation.z = 0; plate.free(); root.visible = false; shades.forEach(m => { m.visible = false; }); forest.stage = null; }, redraw() { stale = [true, true]; },
     step(dt, t, calm) { time = t; thing?.step(dt, calm); count.step(dt, time, calm); if (on) light(false); }, get still() { return thing?.still; },
     /** One picture. The forest behind is drawn again only when `stale`. */
     draw(scale = 1, out = null) {

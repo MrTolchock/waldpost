@@ -326,23 +326,32 @@ test('version 14: frogs that come back and the long hand alone reopen the 44 Auf
  assert.equal(reopened,77);
 });
 
+// The Walduhr changed again after these releases (the very last test).
+const notClock=g=>g.id!=='clock';
 test('version 14: chestnuts in tens and the list of the Igel reopen; every other review of 13.2.2 stays',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit.startsWith('fa7d1ca3'));assert.ok(before.iterations['count/12-4'],'the release before is recorded');let kept=0,reopened=0;
- for(const game of FK.friendsLibrary.catalogue().filter(notDrum)){const stays=notIgel(game);assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),stays&&!N29.puzzles.has(game.id),game.id);
+ for(const game of FK.friendsLibrary.catalogue().filter(notDrum).filter(notClock)){const stays=notIgel(game);assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),stays&&!N29.puzzles.has(game.id),game.id);
   for(const it of N29.earlier(C,game.id)){const old=before.iterations[it.id];assert.equal(!!old&&C.acceptsRevision(game.id,it.id,old.revision),stays,it.id);stays?kept++:reopened++;}}
- assert.equal(kept,977);assert.equal(reopened,64);
+ assert.equal(kept,944);assert.equal(reopened,64);
 });
 
 test('version 14: harder Aufgaben for Muster spiegeln and Zahlennachbarn start open; every review before it stays',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit.startsWith('0534b7d4'));assert.ok(before,'the release before is recorded');let kept=0,added=0;
- for(const game of FK.friendsLibrary.catalogue().filter(notDrum))for(const it of C.iterations(game.id)){const old=before.iterations[it.id];
+ for(const game of FK.friendsLibrary.catalogue().filter(notDrum).filter(notClock))for(const it of C.iterations(game.id)){const old=before.iterations[it.id];
   if(N29.added(it.id)){assert.equal(old,undefined,it.id);added++;}else{assert.equal(C.acceptsRevision(game.id,it.id,old.revision),true,it.id);kept++;}}
- assert.equal(added,42);assert.equal(kept,1041);
+ assert.equal(added,42);assert.equal(kept,1008);
 });
 
 test('version 14: the new graphics of the drum reopen the 47 Aufgaben of Silben trommeln; every other review of 13.2.4 stays',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit.startsWith('ab40fcac'));assert.ok(before,'the release before is recorded');let kept=0,reopened=0;
- for(const game of FK.friendsLibrary.catalogue()){assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),true,game.id+': an unfinished round goes on');
+ for(const game of FK.friendsLibrary.catalogue().filter(notClock)){assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),true,game.id+': an unfinished round goes on');
   for(const it of C.iterations(game.id)){const stays=notDrum(game);assert.equal(C.acceptsRevision(game.id,it.id,before.iterations[it.id].revision),stays,it.id);stays?kept++:reopened++;}}
- assert.equal(kept,1083);assert.equal(reopened,47);
+ assert.equal(kept,1050);assert.equal(reopened,47);
+});
+
+test('version 14: Fuchs beside the Walduhr and going on after three wrong times reopen its 33 Aufgaben; every other review of 13.2.5 stays',()=>{
+ const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit.startsWith('ecf0c181'));assert.ok(before,'the release before is recorded');let kept=0,reopened=0;
+ for(const game of FK.friendsLibrary.catalogue()){assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),true,game.id+': an unfinished round goes on');
+  for(const it of C.iterations(game.id)){const stays=notClock(game);assert.equal(C.acceptsRevision(game.id,it.id,before.iterations[it.id].revision),stays,it.id);stays?kept++:reopened++;}}
+ assert.equal(kept,1097);assert.equal(reopened,33);
 });

@@ -4,6 +4,7 @@
    plays what is seen: the opening, the balance, the hands under her finger, the trout, the drum, the ending, the way back. The scenes
    (scene.js, scales.js, pool.js, drum.js, chestnuts.js, gather.js) are loaded with the first Rätsel that needs them. The forest keeps nothing of it: afterwards Fuchs stands where he was. */
 import {createScaler} from '../perf.js';
+import {createPen} from './pen.js';
 
 /* How loud the sounds are beside those of the forest; the most pixels in one picture (in millions). */
 const LOUD = 1.4, PIXELS = 3;
@@ -24,6 +25,7 @@ const gap = (a, b) => ((a - b) % 360 + 540) % 360 - 180;
 export function createBoardStage({canvas, forest, weather, renderer, picture, perf, outside}) {
   const FK = window.FK, calm = () => FK.reduced;
   const made = {}; let at = PLACES.tree, B = null, on = null, home = null, film = null, act = null, growing = 0, shown = false, W = 0, H = 0, clock = 0, turn = 0, back = null, held = null, was = 0, time = 0, scaler = null, laying = false, wanted = null, visit = 0, there = false, leapt = 0, shows = null, waits = 0, gate = '', replay = null, right = 0, last = false, bob = 0, idle = 0;
+  const pen = createPen();
   const load = place => made[place] ||= PLACES[place].make().then(create => create({forest, renderer, free: () => on.free(), heard})).catch(error => { made[place] = null; throw error; });
   const igel = () => at === PLACES.stump || at === PLACES.bank; let knocked = 0;
   /** At the Igel's: the ten hollows sound a little higher one after the other, the tenth like a hollow piece of wood. */
@@ -111,14 +113,14 @@ export function createBoardStage({canvas, forest, weather, renderer, picture, pe
     /** Borrows the canvas for `host`. The screen tells its `place`, where there is room (`free`) and is told what to show: text(yes),
         cover(yes), time(minutes, done), gate(where the logs are, or null), failed(). */
     open(host, screen) {
-      if (on) this.close(); on = screen; shown = there = false; growing = 0; gate = ''; at = PLACES[screen.place]; const mine = ++visit; back = document.createComment('forest'); canvas.replaceWith(back); host.prepend(canvas); const badge = document.querySelector('.ff-fps'); if (badge) canvas.after(badge);
+      if (on) this.close(); on = screen; shown = there = false; growing = 0; gate = ''; at = PLACES[screen.place]; const mine = ++visit; back = document.createComment('forest'); canvas.replaceWith(back); host.prepend(canvas); canvas.after(pen.page); const badge = document.querySelector('.ff-fps'); if (badge) canvas.after(badge);
       home = outside() ? {x: forest.position.x, z: forest.position.z, yaw: forest.foxRig.group.rotation.y} : null; on.cover(true); weather.hold();
       load(screen.place).then(scene => { if (mine !== visit || !on) return; if (!home) forest.enter({x: at.x, z: at.z}); else if (Math.hypot(home.x - at.x, home.z - at.z) > 12) forest.teleport(at.x, at.z); B = scene; there = true; this.resize(canvas.clientWidth, canvas.clientHeight); hang(); }).catch(error => { console.warn('The Rätsel in the forest could not be loaded.', error); if (mine === visit) on?.failed(); });
     },
     /** One Aufgabe: `done` of the five slices show their leaf; with `opening` the Waldkauz lets the thing down first. */
     show(kind, question, done, opening) { wanted = {kind, question, done, opening}; hang(); },
     close() {
-      if (!on) return; on = null; there = false; visit++; turn++; film = act = held = wanted = shows = replay = null; right = 0; growing = 0; B?.leave(); const badge = canvas.parentElement.querySelector('.ff-fps'); back.replaceWith(canvas); back = null; if (badge) canvas.after(badge); sharp(perf.stats.scale);
+      if (!on) return; on = null; there = false; visit++; pen.page.remove(); pen.clear(); turn++; film = act = held = wanted = shows = replay = null; right = 0; growing = 0; B?.leave(); const badge = canvas.parentElement.querySelector('.ff-fps'); back.replaceWith(canvas); back = null; if (badge) canvas.after(badge); sharp(perf.stats.scale);
       weather.release(); if (home) { forest.teleport(home.x, home.z); forest.foxRig.group.rotation.y = home.yaw; } else forest.stop(); home = null;
     },
     /** She has seen enough of the opening. */
@@ -175,7 +177,9 @@ export function createBoardStage({canvas, forest, weather, renderer, picture, pe
     pull(x, y) { if (!held) return; const [a] = this.dial(x, y), d = gap(a, was), o = Math.floor(time / 15); was = a; time += d / 6; if (Math.floor(time / 15) !== o) sound('windlass', .3); B.thing.set(time, true); on.time(time, false); },
     release() { if (!held) return; time = Math.round(time / 5) * 5; held = null; B.thing.set(time); on.time(time, true); },
     /** `at` minutes at once: with the arrow keys, or the same hands at the hour of the day that was asked for. */
-    set(at) { time = at; B.thing.set(at); }, 
+    set(at) { time = at; B.thing.set(at); },
+    /** After too many wrong tries the hands go to the right time by themselves. */
+    lead(at) { held = null; time = at; if (calm()) B.thing.set(at, true); else B.thing.lead(at); sound('windlass', .3); sound('windlass', .3, {at: .4}); sound('windlass', .3, {at: .9}); },
 
     resize(w, h) { if (!on || w < 40 || h < 40) return; if (w === W && h === H && scaler) { sharp(scaler.scale); if (wanted) hang(); return; } W = w; H = h; sizes(); if (wanted) hang(); else fit(); },
     restored() { if (there) B.redraw(); },
@@ -184,8 +188,8 @@ export function createBoardStage({canvas, forest, weather, renderer, picture, pe
       if (!there || !shown) return; clock += dt; if (!growing && scaler.frame(ms, stamp)) sharp(scaler.scale);
       roll(dt); if (!on) return; if (at === PLACES.lake) { logs(); if (shows && B.swum && (waits -= dt) <= 0) { const then = shows; shows = null; then(); } } if (at === PLACES.birch) drums(dt); if (igel()) tidies(dt); look(dt); B.step(dt, clock, calm()); weather.step(dt); forest.update(dt, now, {keys: new Set(), stick: {x: 0, z: 0}});
       // the wood grows behind the cover; then the picture appears complete
-      if (growing) { const more = forest.build(14); growing++; if (more && growing < 200 || growing < 12) return; growing = 0; B.redraw(); picture.paint(out => B.draw(scaler.scale, out)); on.cover(false); return; }
-      picture.paint(out => B.draw(scaler.scale, out)); perf.rendered();
+      if (growing) { const more = forest.build(14); growing++; if (more && growing < 200 || growing < 12) return; growing = 0; B.redraw(); picture.paint(out => B.draw(scaler.scale, out)); pen.write(B, W, H); on.cover(false); return; }
+      picture.paint(out => B.draw(scaler.scale, out)); pen.write(B, W, H); perf.rendered();
     },
   };
   return api;

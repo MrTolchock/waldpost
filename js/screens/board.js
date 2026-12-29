@@ -80,6 +80,12 @@
   }
 
   // ── Walduhr: she turns the long hand on the clock itself and the short one follows; only the check mark answers. ──
+  // After three different wrong times the hands go to the right one by themselves and the Rätsel goes on: she is never stuck.
+  const TRIES=3;
+  function shown(q){
+    locked=true;session.solved=true;persist();for(const b of answers.children)b.disabled=true;const mine=run;
+    later(()=>{if(mine!==run)return;S().lead(q.answer);const text='Schau, so steht die Uhr richtig.';ask.textContent=text;say(text);FK.playLog?.place?.('shown',{time:q.answer});later(advance,calm()?2600:4200);},900);
+  }
   function renderClock(q){
     ask.replaceChildren(h('span',{text:q.text}),' ',h('span',{text:q.prompt}));let node;
     node=button('Fertig',()=>when(()=>{
@@ -87,6 +93,7 @@
       // Both hands stand right: the light goes to the hour of the day that was asked for.
       if(((time-q.answer)%720+720)%720===0){S().set(q.answer);solved(node,time);return;}
       node.classList.remove('is-wrong');void node.offsetWidth;node.classList.add('is-wrong');S().shrug();FK.sound.undo();wrong(time,'Versuche es noch einmal.');
+      const at=((time%720)+720)%720,tried=session.work.tried||[];if(!tried.includes(at)){session.work.tried=[...tried,at];persist();if(tried.length+1>=TRIES)shown(q);}
     }),'bd-check',FK.icons.element('check'));answers.append(node);
   }
   function turned(time,rest){for(const b of answers.children)b.classList.remove('is-wrong');touch.setAttribute('aria-valuetext',spoken(time));touch.setAttribute('aria-valuenow',((Math.round(time)%720)+720)%720);if(rest){session.work.time=time;persist();FK.playLog?.place?.('hands',{time});}}

@@ -157,6 +157,8 @@ export function createScales({forest, renderer, font = 'Andika', free, heard = (
       plate.out = target; renderer.setRenderTarget(target); renderer.autoClear = false; renderer.clear(); plate.show({now: uv(view.now), wide: uv(view.stills[0]), tight: uv(view.stills[1]), k: zoom, veil: .17 + .08 * zoom, pale: .10, warm: [1.42, 1.12, .58]}); renderer.setRenderTarget(target); renderer.clearDepth(); const bg = scene.background, sv = [foxGroup.visible, hostGroup.visible]; scene.background = null; foxGroup.visible = hostGroup.visible = true; renderer.render(scene, cam); scene.background = bg; [foxGroup.visible, hostGroup.visible] = sv; renderer.autoClear = true;
     },
     /** Where a point of the thing is on the screen, in pixels, and how many pixels a metre has there. */
+    /** The numbers on the cards, for the stage to write. */
+    get notes() { const l = []; if (on && kind !== 'frogs') for (const h of holders) for (const c of h.children) if (c.userData.note) l.push(c.userData.note); return l; },
     toScreen(o, p = V()) { o.updateWorldMatrix(true, false); const q = p.clone().applyMatrix4(o.matrixWorld), z = -q.clone().applyMatrix4(cam.matrixWorldInverse).z; q.project(cam); return {x: (q.x + 1) / 2 * W_, y: (1 - q.y) / 2 * H_, k: H_ / (2 * Math.tan(THREE.MathUtils.degToRad(FOV / 2)) * z) * H_ / view.now.h}; },
   };
 }
