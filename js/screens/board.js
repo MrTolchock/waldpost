@@ -80,6 +80,17 @@
   }
 
   // ── Walduhr: she turns the long hand on the clock itself and the short one follows; only the check mark answers. ──
+  // Where nothing narrows the choice (clock, drum, basket, laying chestnuts) she is never stuck: after three wrong tries the
+  // right answer is shown and the Rätsel goes on. The same try twice in a row, or the same time again, counts once.
+  const TRIES=3;
+  /** One more wrong try; true when it was the last one. */
+  function tried(value,known=list=>list.at(-1)===value){const list=session.work.tried||[];if(known(list))return false;session.work.tried=[...list,value];persist();return list.length+1>=TRIES;}
+  /** `show(done)` lets her see what is right, then the next Aufgabe comes. No praise and no approval in the review. */
+  function reveal(show,rest){
+    locked=true;session.solved=true;persist();for(const b of answers.children)b.disabled=true;const mine=run,on=fn=>()=>{if(mine===run&&alive)fn();};FK.playLog?.place?.('shown',{});
+    later(on(()=>show(on(()=>later(on(()=>{S().over(slices(session.round+1)>4);later(advance,900);}),rest)))),900);
+  }
+  function shown(q){reveal(done=>{S().lead(q.answer);const text='Schau, so steht die Uhr richtig.';ask.textContent=text;say(text);done();},calm()?1700:3300);}
   function renderClock(q){
     ask.replaceChildren(h('span',{text:q.text}),' ',h('span',{text:q.prompt}));let node;
     node=button('Fertig',()=>when(()=>{
@@ -87,6 +98,7 @@
       // Both hands stand right: the light goes to the hour of the day that was asked for.
       if(((time-q.answer)%720+720)%720===0){S().set(q.answer);solved(node,time);return;}
       node.classList.remove('is-wrong');void node.offsetWidth;node.classList.add('is-wrong');S().shrug();FK.sound.undo();wrong(time,'Versuche es noch einmal.');
+      const at=((time%720)+720)%720;if(tried(at,list=>list.includes(at)))shown(q);
     }),'bd-check',FK.icons.element('check'));answers.append(node);
   }
   function turned(time,rest){for(const b of answers.children)b.classList.remove('is-wrong');touch.setAttribute('aria-valuetext',spoken(time));touch.setAttribute('aria-valuenow',((Math.round(time)%720)+720)%720);if(rest){session.work.time=time;persist();FK.playLog?.place?.('hands',{time});}}
@@ -109,11 +121,14 @@
     const word=FK.text.word(q.word),again='Sprich es nochmals und trommle neu.';words(word,q.prompt);let node;
     node=button('Fertig',()=>when(()=>{
       const n=S().beats;if(!n)return;
-      if(n!==q.answer){words(word,again);node.classList.remove('is-wrong');void node.offsetWidth;node.classList.add('is-wrong');node.disabled=true;S().shrug();S().back();FK.sound.undo();wrong(n,again);delete session.work.beats;persist();return;}
-      solved(node,n,shown=>{
-        const parts=q.parts.map(p=>h('span',{class:'bd-syl',text:FK.text.word(p)}));ask.replaceChildren(h('span',{class:'bd-sum','aria-label':q.word},parts),' ',h('span',{class:'bd-count',text:n===1?'1 Silbe':n+' Silben'}));ask.classList.add('is-good','is-spoken');
-        S().speak(n,k=>parts[k].classList.add('is-on'),()=>{ask.classList.remove('is-spoken');shown();});},2200);
+      if(n!==q.answer){words(word,again);node.classList.remove('is-wrong');void node.offsetWidth;node.classList.add('is-wrong');node.disabled=true;S().shrug();S().back();FK.sound.undo();wrong(n,again);delete session.work.beats;persist();if(tried(n,()=>false))reveal(done=>apart(q.answer,()=>{say(q.answer===1?'1 Silbe':q.answer+' Silben');done();},true),1500);return;}
+      solved(node,n,done=>apart(n,done),2200);
     }),'bd-check',FK.icons.element('check'));node.disabled=!session.work.beats;answers.append(node);
+    /** The word comes apart into its syllables, drummed once more; `throws`: the acorns are thrown for her. */
+    function apart(n,done,throws=false){
+        const parts=q.parts.map(p=>h('span',{class:'bd-syl',text:FK.text.word(p)}));ask.replaceChildren(h('span',{class:'bd-sum','aria-label':q.word},parts),' ',h('span',{class:'bd-count',text:n===1?'1 Silbe':n+' Silben'}));ask.classList.add('is-spoken');if(!throws)ask.classList.add('is-good');
+        S().speak(n,k=>parts[k].classList.add('is-on'),()=>{ask.classList.remove('is-spoken');done();},throws);
+    }
   }
   function drummed(what){
     if(!what)return;const n=S().beats,node=answers.firstElementChild;if(node){node.disabled=!n;node.classList.remove('is-wrong');}
@@ -121,15 +136,15 @@
   }
 
   // ── At the Igel's: what is right is counted once more, board by board or thing by thing. ──
-  function counted(parts,what,sign,text,done){
-    const spans=parts.map(p=>h('span',{class:'bd-part',text:String(p)}));ask.replaceChildren(h('span',{class:'bd-sum'+(sign===' + '?'':' is-long')},spans.flatMap((s,i)=>i?[sign,s]:[s])),' ',h('span',{class:'bd-count',text}));ask.classList.add('is-good','is-spoken');
+  function counted(parts,what,sign,text,done,good=true){
+    const spans=parts.map(p=>h('span',{class:'bd-part',text:String(p)}));ask.replaceChildren(h('span',{class:'bd-sum'+(sign===' + '?'':' is-long')},spans.flatMap((s,i)=>i?[sign,s]:[s])),' ',h('span',{class:'bd-count',text}));ask.classList.add('is-spoken');if(good)ask.classList.add('is-good');
     S().tell(what,k=>spans[k].classList.add('is-on'),()=>{ask.classList.remove('is-spoken');done();});
   }
   const again=node=>{node.classList.remove('is-wrong');void node.offsetWidth;node.classList.add('is-wrong');FK.sound.undo();S().shrug();};
   // Chestnuts: she strokes them into boards of ten, then says how many they are; or she lays down as many as are asked for.
   function renderNuts(q){
-    const tens=Math.floor(q.answer/10),parts=[...Array(tens).fill(10),...(q.answer%10?[q.answer%10]:[])],right=(node)=>solved(node,q.answer,done=>counted(q.answer<10&&q.answer>5?[5,q.answer-5]:parts,q.answer<10&&q.answer>5?[0,0]:parts.map((_,k)=>k),' + ',q.answer+' Kastanien',done),2100);
-    if(q.lay){phase='lay';words(q.answer+' Kastanien',q.prompt);let node;node=button('Fertig',()=>when(()=>{const n=S().board.total;if(n===q.answer){right(node);return;}const text=n>q.answer?'Das sind zu viele.':'Das sind zu wenige.';again(node);words(q.answer+' Kastanien',text);wrong(n,text);}),'bd-check',FK.icons.element('check'));node.disabled=true;answers.append(node);return;}
+    const tens=Math.floor(q.answer/10),parts=[...Array(tens).fill(10),...(q.answer%10?[q.answer%10]:[])],told=(done,good)=>counted(q.answer<10&&q.answer>5?[5,q.answer-5]:parts,q.answer<10&&q.answer>5?[0,0]:parts.map((_,k)=>k),' + ',q.answer+' Kastanien',done,good),right=(node)=>solved(node,q.answer,done=>told(done),2100);
+    if(q.lay){phase='lay';words(q.answer+' Kastanien',q.prompt);let node;node=button('Fertig',()=>when(()=>{const n=S().board.total;if(n===q.answer){right(node);return;}const text=n>q.answer?'Das sind zu viele.':'Das sind zu wenige.';again(node);words(q.answer+' Kastanien',text);wrong(n,text);if(tried(n))reveal(done=>{words(q.answer+' Kastanien','Schau, so viele sind es.');S().mend(q.answer,()=>told(done,false));},1500);}),'bd-check',FK.icons.element('check'));node.disabled=true;answers.append(node);return;}
     phase='count';ask.textContent=q.others?'Lege nur die Kastanien in die Brettchen.':'Lege die Kastanien in die Brettchen.';
     for(const value of q.choices.slice().sort((a,b)=>a-b)){let node;node=button(String(value),()=>when(()=>{
       if(value===q.answer){right(node);return;}node.classList.add('is-wrong');FK.sound.undo();S().shrug();wrong(value,'Schau nochmals.');
@@ -140,8 +155,9 @@
     phase='list';ask.textContent=q.prompt;let node;
     node=button('Fertig',()=>when(()=>{
       if(phase==='list'){phase='pack';node.disabled=true;ask.textContent=q.change?'Halt! Statt der '+FK.text.word(q.change[0])+' lieber die '+FK.text.word(q.change[1])+'.':'Lege alles in den Korb.';S().packs();return;}
-      const have=S().board.packed;if(have.slice().sort().join()!==q.answer.slice().sort().join()){const text='Das stimmt noch nicht. Schau die Liste nochmals an.';again(node);wrong(have.join(', '),text);phase='list';ask.textContent=text;S().listAgain(q);return;}
-      const kinds=[...new Set(q.answer)],names=q.lines&&!q.change&&q.lines.length<q.list.length?q.lines:kinds;solved(node,have.join(', '),done=>counted(names.map(w=>FK.text.word(w)),kinds,', ','Alles im Korb!',done),2100);
+      const kinds=[...new Set(q.answer)],names=q.lines&&!q.change&&q.lines.length<q.list.length?q.lines:kinds,told=(text,done,good)=>counted(names.map(w=>FK.text.word(w)),kinds,', ',text,done,good);
+      const have=S().board.packed;if(have.slice().sort().join()!==q.answer.slice().sort().join()){const text='Das stimmt noch nicht. Schau die Liste nochmals an.';again(node);wrong(have.join(', '),text);if(tried(have.join(', '),()=>false)){reveal(done=>{ask.textContent='Schau, das gehört in den Korb.';S().mend(q.answer,()=>told('Das war die Liste.',done,false));},1500);return;}phase='list';ask.textContent=text;S().listAgain(q);return;}
+      solved(node,have.join(', '),done=>told('Alles im Korb!',done),2100);
     }),'bd-check',FK.icons.element('check'));node.disabled=true;answers.append(node);
   }
   /** Every picture: what she may tap now. */

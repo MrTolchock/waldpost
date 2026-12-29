@@ -27,6 +27,8 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
   for(let n=0;n<5;n++){
    await rest(n);const q=await task();
    if(game==='balance'){
+    // the numbers on the cards are written over the forest, on a page with every pixel of the screen
+    await page.waitForFunction(yes=>{const c=document.querySelector('.bd-pen');return c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v)===yes;},q.kind==='balance');
     if(n===0){const wrong=q.choices.find(v=>v!==q.answer);await page.locator(`.bd-tile[data-answer="${wrong}"]`).tap();await page.waitForFunction(v=>FK.puzzleRounds.start('balance').work.laid===v&&!FK.friendsBoards.busy,wrong);assert.match(await S.locator('[role=status]').textContent(),/zu (schwer|leicht)/);assert.equal(Math.sign(await page.evaluate(()=>FK.friendsBoards.diff)),Math.sign(wrong-q.answer));
      await S.getByRole('button',{name:'Zurück zum Wald'}).tap();await page.waitForFunction(()=>FK.current()==='friends'&&!FK.friendsBoards.on);assert.equal(await page.evaluate(()=>document.querySelector('.bd-page canvas')),null,'the forest has its canvas back');
      await open();await rest(0);assert.equal((await task()).work.laid,wrong,'the laid card is still there');}
@@ -54,6 +56,9 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
      await send('touchStart',at.time/2,.45);for(let a=15;a<=60;a+=15)await send('touchMove',at.time/2+a,.45);await send('touchEnd');assert.equal(await page.evaluate(()=>FK.friendsBoards.time),at.time,'the short hand only follows');
      await send('touchStart',down);for(let a=15;a<=90;a+=15)await send('touchMove',down+a);await send('touchEnd');
      await page.waitForFunction(t=>FK.puzzleRounds.start('clock').work.time===t,(at.time+15),{timeout:15000}).catch(async()=>assert.fail('hands: '+at.time+' → '+await page.evaluate(()=>FK.friendsBoards.time)));}
+    if(n===1){ // three different wrong times: the hands go to the right one by themselves, and the next Aufgabe comes
+     for(const off of [35,70,70,105]){assert.equal(await page.locator('.bd-check').isDisabled(),false);await page.evaluate(m=>FK.friendsBoards.set(m),q.answer+off);await page.locator('.bd-check').tap();}
+     assert.equal(await page.locator('.bd-check').isDisabled(),true);await page.waitForFunction(q=>/steht die Uhr richtig/.test(document.querySelector('.bd-ask').textContent)&&Math.abs(FK.friendsBoards.board.thing.min-q.answer)<.5,q);await page.waitForFunction(()=>FK.puzzleRounds.start('clock').round===2);continue;}
     await page.locator('.bd-touch').focus();await page.evaluate(({answer})=>{const S=FK.friendsBoards,touch=document.querySelector('.bd-touch');S.set(answer-5);touch.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));},q);
     assert.equal(await page.evaluate(()=>FK.friendsBoards.time%720),q.answer%720);await page.locator('.bd-check').tap();
    }

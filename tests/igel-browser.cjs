@@ -33,11 +33,16 @@ const ROUND={count:['count/8-4','count/14-2','count/33-0','count/lege-23','count
     await press(`.bd-tile[data-answer="${q.answer}"]`);
    }else if(game==='count'){
     for(let i=0;i<3;i++){await tap(await where('pile'));await rest(n);await page.waitForTimeout(150);}assert.equal(await total(),30);await press('.bd-check');assert.match(await status.textContent(),/zu viele/);
+    // three wrong numbers: the boards fill by themselves, then the next Aufgabe comes
+    if(size.width>400){await tap(await where('tray',0));await rest(n);await press('.bd-check');await tap(await where('nut'));await rest(n);await press('.bd-check');await page.waitForFunction(()=>document.querySelector('.bd-count')&&FK.friendsBoards.board.total===23&&!document.querySelector('.bd-part:not(.is-on)'));assert.equal(await page.locator('.bd-ask.is-good').count(),0,'shown, not praised');await page.waitForFunction(n=>FK.puzzleRounds.start('count').round===n,n+1);continue;}
     await tap(await where('tray',0));await rest(n);await page.waitForTimeout(150);assert.equal(await total(),20,'a board she taps goes back');for(let i=0;i<3;i++){await tap(await where('nut'));await page.waitForTimeout(60);}await rest(n);assert.equal(await total(),23);await press('.bd-check');
    }else{
     await press('.bd-check');await page.waitForFunction(()=>FK.friendsBoards.board.shows==='bank');await rest(n);assert.equal(await page.locator('.bd-check').isDisabled(),true,'nothing in the basket yet');
     if(!n){await pack([q.bank.flat().find(w=>!q.list.includes(w))]);await rest(n);await press('.bd-check');assert.match(await status.textContent(),/noch nicht/);await page.waitForFunction(()=>FK.friendsBoards.board.shows==='list');await rest(n);assert.equal(await packed(),'','the list comes again and the basket is empty');await press('.bd-check');await page.waitForFunction(()=>FK.friendsBoards.board.shows==='bank');await rest(n);
      await pack([q.answer[0]]);await rest(n);await tap(await page.evaluate(()=>{const B=FK.friendsBoards.board;return B.where.item(B.items.findIndex(i=>i.slot!==null));}));await rest(n);assert.equal(await packed(),'','what she taps in the basket goes back');}
+    // three wrong baskets: the right one is packed for her, then the next Aufgabe comes
+    if(n===2&&size.width>400){const no=q.bank.flat().find(w=>!q.answer.includes(w));for(let k=0;k<3;k++){await pack([no]);await rest(n);await press('.bd-check');if(k<2){await page.waitForFunction(()=>FK.friendsBoards.board.shows==='list');await rest(n);await press('.bd-check');await page.waitForFunction(()=>FK.friendsBoards.board.shows==='bank');await rest(n);}}
+     await page.waitForFunction(want=>/Das war die Liste/.test(document.querySelector('.bd-ask').textContent)&&FK.friendsBoards.board.packed.sort().join()===want,[...q.answer].sort().join());await page.waitForFunction(n=>FK.puzzleRounds.start('treasure').round===n,n+1);continue;}
     if(q.change)assert.match(await text(),/lieber die Kastanie/);await pack(q.answer);await rest(n);assert.equal(await packed(),[...q.answer].sort().join());await press('.bd-check');
    }
    await page.waitForFunction(()=>document.querySelector('.screen-board [role=status]').textContent.match(/passt|geschafft/));if(n<4)assert.equal(await page.locator('.bd-part:not(.is-on)').count(),0,'everything was counted once more');

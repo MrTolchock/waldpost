@@ -2,6 +2,7 @@
 body .friends-interface .screen-board{padding:0!important;overflow:hidden;background:#cfc87f;touch-action:none}
 .bd-page{position:absolute;inset:0;overflow:hidden;--k:1;font:700 26px/1.3 var(--read);color:#4b3b2d;user-select:none;-webkit-user-select:none;isolation:isolate}
 .bd-page>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bd-page>.bd-pen{pointer-events:none}
 .bd-page .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .bd-touch{position:absolute;inset:0;touch-action:none;outline:none}
 .screen-board[data-kind=clock] .bd-touch{cursor:grab}

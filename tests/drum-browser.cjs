@@ -27,6 +27,9 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
     await open();await free(0);assert.equal(await beats(),1,'the drummed syllable is still there');assert.equal(await check.isDisabled(),false);
     for(let i=1;i<q.answer;i++)await tap('skin');
    }else if(n===1){await page.locator('.bd-touch').focus();for(let i=0;i<q.answer;i++)await page.keyboard.press('Space');}
+   else if(n===2&&size.width>400){ // three wrong tries: the word is drummed for her, then the next Aufgabe comes
+    for(let k=0;k<3;k++){for(let i=0;i<(q.answer===1?2:1);i++)await tap('skin');await check.tap();if(k<2)await free(2);}
+    await page.waitForFunction(a=>document.querySelectorAll('.bd-syl.is-on').length===a&&!document.querySelector('.is-spoken'),q.answer);assert.equal(await page.locator('.bd-ask.is-good').count(),0,'shown, not praised');assert.equal(await beats(),q.answer,'the acorns were thrown for her');await free(3);continue;}
    else for(let i=0;i<q.answer;i++)await tap('skin');
    assert.equal(await beats(),q.answer);await check.tap();
    await page.waitForFunction(()=>document.querySelector('.screen-board [role=status]').textContent.match(/passt|geschafft/));

@@ -60,6 +60,7 @@ export function createPlace({forest, renderer, font = 'Andika', free, spot, frie
         root.visible = true; mark(root); mark(foxGroup); mark(friendGroup); for (const i of [0, 1]) if (stale[i] && (i ? zoom > 0 : zoom < 1) || !plate.ready) { stale[i] = false; const w = Math.round(W_ * scale), h = Math.round(H_ * scale), k = Math.min(1, 1400 / Math.max(w, h)); see(sight, view.stills[i]); renderer.shadowMap.needsUpdate = true; plate.take(i, sight, loose(), Math.round(w * k), Math.round(h * k), {focus: view.d, ...LOOK[i]}); sight.clearViewOffset(); }
         plate.out = out; renderer.setRenderTarget(out); renderer.autoClear = false; renderer.clear(); plate.show({now: uv(view.now), wide: uv(view.stills[0]), tight: uv(view.stills[1]), k: zoom, veil: .05 + .03 * zoom, pale: .04, warm: [1.14, 1.05, .84]}); renderer.setRenderTarget(out); renderer.clearDepth(); const bg = scene.background, sv = [foxGroup.visible, friendGroup.visible]; scene.background = null; foxGroup.visible = friendGroup.visible = true; renderer.render(scene, cam); scene.background = bg; [foxGroup.visible, friendGroup.visible] = sv; renderer.autoClear = true;
       },
+      /** Point `p` of the object `o`. */ spot(o, p) { o.updateWorldMatrix(true, false); const q = p.applyMatrix4(o.matrixWorld).project(cam); return {x: (q.x + 1) / 2 * W_, y: (1 - q.y) / 2 * H_}; },
       toScreen(x, y, z) { const q = V(x, y, z).add(root.position).project(cam); return {x: (q.x + 1) / 2 * W_, y: (1 - q.y) / 2 * H_}; },
     },
   };
