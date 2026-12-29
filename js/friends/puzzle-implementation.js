@@ -1296,7 +1296,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "balance": {
-      "current": "1feba4b622055dce",
+      "current": "54be721462fa1cb4",
       "former": []
     },
     "clock": {
@@ -12849,291 +12849,291 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "rocket/5-1": {
-      "current": "703fd0184a89d546",
+      "current": "fc89da02355e779a",
       "former": []
     },
     "rocket/5-2": {
-      "current": "af614e5334cc6d83",
+      "current": "990af385a122d81f",
       "former": []
     },
     "rocket/5-4": {
-      "current": "9c18154f003d7b21",
+      "current": "b0c78cb972a9d6fd",
       "former": []
     },
     "rocket/6-1": {
-      "current": "0f5681abd3594607",
+      "current": "f1901c8d483e9b9b",
       "former": []
     },
     "rocket/6-2": {
-      "current": "3ab115be5bd66d26",
+      "current": "7c0ee530006a023a",
       "former": []
     },
     "rocket/6-4": {
-      "current": "2445b907009ed107",
+      "current": "1fa8f1f1db57581b",
       "former": []
     },
     "rocket/7-1": {
-      "current": "e61f0789b2ee2eaf",
+      "current": "5420cc936c3d5c73",
       "former": []
     },
     "rocket/7-2": {
-      "current": "3040c2e91c8f0941",
+      "current": "b0c83eb3090f155d",
       "former": []
     },
     "rocket/7-3": {
-      "current": "8c0f925c9258a286",
+      "current": "4493d99e720e8f5a",
       "former": []
     },
     "rocket/7-5": {
-      "current": "ff77f14123b9b427",
+      "current": "a54273dbeb02a0fb",
       "former": []
     },
     "rocket/8-1": {
-      "current": "f05b6d2b5dd378c3",
+      "current": "7686770d7deb145f",
       "former": []
     },
     "rocket/8-2": {
-      "current": "94f975a59bc61d41",
+      "current": "07c374d7f1fe985d",
       "former": []
     },
     "rocket/8-3": {
-      "current": "c5b5cb38cfcbf8c2",
+      "current": "6238a1023107b29e",
       "former": []
     },
     "rocket/8-4": {
-      "current": "91f35a51b1911ec1",
+      "current": "af0aa70b8743d75d",
       "former": []
     },
     "rocket/8-7": {
-      "current": "2431ab77888341e1",
+      "current": "e8244f71e80590bd",
       "former": []
     },
     "rocket/9-1": {
-      "current": "b413592819e7194e",
+      "current": "0ecf833255a5a092",
       "former": []
     },
     "rocket/9-2": {
-      "current": "723d5b93b5732983",
+      "current": "8857b9b501396b1f",
       "former": []
     },
     "rocket/9-3": {
-      "current": "e41dc36d62ff29af",
+      "current": "21c5c17fa15dfc73",
       "former": []
     },
     "rocket/9-4": {
-      "current": "f5985b2448ebf582",
+      "current": "3d9f821626cebd5e",
       "former": []
     },
     "rocket/9-5": {
-      "current": "56c1a547df1299e1",
+      "current": "5d5852c13a7e713d",
       "former": []
     },
     "rocket/9-6": {
-      "current": "2eb606d9f6f6afc1",
+      "current": "667eb49399224e5d",
       "former": []
     },
     "rocket/10-1": {
-      "current": "a4840619fe97edb9",
+      "current": "9dfeaf83e7a03fe5",
       "former": []
     },
     "rocket/10-2": {
-      "current": "1ede81c01d74d64e",
+      "current": "ebcfb82a39735f92",
       "former": []
     },
     "rocket/10-3": {
-      "current": "a68dc741c3e40063",
+      "current": "22d9cb49f535e8df",
       "former": []
     },
     "rocket/10-4": {
-      "current": "1922d19f6221f24f",
+      "current": "1c136b97da83def3",
       "former": []
     },
     "rocket/10-5": {
-      "current": "75c82522cc9acc62",
+      "current": "5d9fd35c714d1afe",
       "former": []
     },
     "rocket/10-6": {
-      "current": "8a356bf1ff0d8781",
+      "current": "6f7c631b019e799d",
       "former": []
     },
     "rocket/10-8": {
-      "current": "41e33cac8ecf1842",
+      "current": "a3e6893485cc94fe",
       "former": []
     },
     "compare/2-1": {
-      "current": "6a30082ab1c3a282",
+      "current": "f964b6c4c27f7cde",
       "former": []
     },
     "compare/1-3": {
-      "current": "3a1de6eb1e285e01",
+      "current": "3b4399ade161581d",
       "former": []
     },
     "compare/2-4": {
-      "current": "20dfbcdd509510a1",
+      "current": "5fefaddf9db26f7d",
       "former": []
     },
     "compare/3-2": {
-      "current": "d0bf8538fb583862",
+      "current": "dd900d92f566467e",
       "former": []
     },
     "compare/3-4": {
-      "current": "7a0affe009a1a8a2",
+      "current": "f8a4f0ca5283923e",
       "former": []
     },
     "compare/4-7": {
-      "current": "995efa343573a140",
+      "current": "161c0af6d7d6031c",
       "former": []
     },
     "compare/5-3": {
-      "current": "fcae79ab348d3801",
+      "current": "9455fe6d2a3bb21d",
       "former": []
     },
     "compare/5-6": {
-      "current": "f2761f582dd92e62",
+      "current": "21052712cbd2217e",
       "former": []
     },
     "compare/6-3": {
-      "current": "47b4353c68fe6f40",
+      "current": "3d4f7e3e4ebcec1c",
       "former": []
     },
     "compare/7-6": {
-      "current": "7910d1c00e3360e2",
+      "current": "48a682aa9f7bd6fe",
       "former": []
     },
     "compare/8-5": {
-      "current": "d2da1a3030b25180",
+      "current": "43e6fcea540f4bdc",
       "former": []
     },
     "compare/8-6": {
-      "current": "901009b9cecef2e1",
+      "current": "d83b86f39bb46b3d",
       "former": []
     },
     "compare/8-9": {
-      "current": "24455a8ac497fc02",
+      "current": "80fb58344e9a115e",
       "former": []
     },
     "compare/9-7": {
-      "current": "980511e3c32db881",
+      "current": "651faad5035e569d",
       "former": []
     },
     "compare/9-10": {
-      "current": "870ec1103e60af22",
+      "current": "57b463103d39491e",
       "former": []
     },
     "compare/10-7": {
-      "current": "829ff592f2931da0",
+      "current": "9034bf7cf05e8ebc",
       "former": []
     },
     "balance/8=5": {
-      "current": "d6902859b30e7157",
+      "current": "3862fd7cc3302ae8",
       "former": []
     },
     "balance/9=6": {
-      "current": "247b42371c0dd7d5",
+      "current": "75ac10d66ede9b6a",
       "former": []
     },
     "balance/7=3": {
-      "current": "c1ec34d0ae7fdfd0",
+      "current": "1f43e1f56dd8e46f",
       "former": []
     },
     "balance/10=6": {
-      "current": "64d689c8ebe7c1d0",
+      "current": "ac9e6dfdc622466f",
       "former": []
     },
     "balance/6=2": {
-      "current": "ed59d8fbee006215",
+      "current": "b9d664b2535c8eaa",
       "former": []
     },
     "balance/10=3": {
-      "current": "54f49643a86fdb95",
+      "current": "7790ed8a57c8eb2a",
       "former": []
     },
     "balance/12=8": {
-      "current": "ee9b5437b3d2d6b7",
+      "current": "fa3b92d6fb9c2d88",
       "former": []
     },
     "balance/15=9": {
-      "current": "bf0b3ee0c37f2554",
+      "current": "8a3c1765bf3158eb",
       "former": []
     },
     "balance/13=10": {
-      "current": "4006f55303abe877",
+      "current": "9c7472ba03628f48",
       "former": []
     },
     "balance/17=12": {
-      "current": "8a6ec847850c71f7",
+      "current": "0bf4b2c6a7e3fbc8",
       "former": []
     },
     "balance/18=15": {
-      "current": "4b6afe59e0b507f5",
+      "current": "13b7237c7cb229ca",
       "former": []
     },
     "balance/14=6": {
-      "current": "714917f841456458",
+      "current": "ac112c0de2460be7",
       "former": []
     },
     "balance/16=9": {
-      "current": "64ef8902238b1238",
+      "current": "64de09436a7a8607",
       "former": []
     },
     "balance/13=9": {
-      "current": "d7dca4553a74d535",
+      "current": "539a53b0b98ff20a",
       "former": []
     },
     "balance/11=7": {
-      "current": "fa023e0f0433ab77",
+      "current": "e16a6c7ea9709248",
       "former": []
     },
     "balance/3+4=5": {
-      "current": "f1c6e4a18cf76753",
+      "current": "0dc66e1440e154ec",
       "former": []
     },
     "balance/6+2=4": {
-      "current": "767d4449128c5a57",
+      "current": "aee9be0ccdb8d3e8",
       "former": []
     },
     "balance/5+5=3": {
-      "current": "23030a1c61b34990",
+      "current": "060a89b98670072f",
       "former": []
     },
     "balance/1+6=4": {
-      "current": "9a4d8fbcf4613950",
+      "current": "87adfc197dba20ef",
       "former": []
     },
     "balance/4+5=7": {
-      "current": "c3160c6db5583f93",
+      "current": "4b5dcb58686b2d2c",
       "former": []
     },
     "balance/2+7=6": {
-      "current": "bb0d7325e82cf917",
+      "current": "3141bba0cd4513a8",
       "former": []
     },
     "balance/8+4=6": {
-      "current": "c98d376ddad677d3",
+      "current": "d6c39e58276b026c",
       "former": []
     },
     "balance/7+7=10": {
-      "current": "c1277e02634e2412",
+      "current": "6dae56432597f4ad",
       "former": []
     },
     "balance/9+6=8": {
-      "current": "05258bd6581960d2",
+      "current": "ad215caf9a48726d",
       "former": []
     },
     "balance/12+3=9": {
-      "current": "f57245dcd377a190",
+      "current": "f599357940165f2f",
       "former": []
     },
     "balance/6+5=9": {
-      "current": "4d7df3d94e820f13",
+      "current": "a914c3fcbffa5dac",
       "former": []
     },
     "balance/9+4=7": {
-      "current": "954449427732d65e",
+      "current": "c542258362c312e1",
       "former": []
     },
     "balance/8+8=9": {
-      "current": "82239170a6b2dd90",
+      "current": "cc62f1d5f9ce9b2f",
       "former": []
     },
     "clock/time-540": {

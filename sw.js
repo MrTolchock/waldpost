@@ -3,7 +3,7 @@ const SCOPE=self.registration.scope;
 // The development copy lives inside the children's site (…/dev/). Each copy keeps its own cache, and the children's
 // worker leaves everything under dev/ alone: it neither answers those requests nor removes their cached files.
 const NESTED=new URL('dev/',SCOPE).href,DEV=/\/dev\/$/.test(new URL(SCOPE).pathname);
-const CACHE = 'farbtupf-v13.1-d13.1.6-waldpost'+(DEV?'-dev':'');
+const CACHE = 'farbtupf-v13.1-d13.1.7-waldpost'+(DEV?'-dev':'');
 const own=url=>url.startsWith(SCOPE)&&(DEV||!url.startsWith(NESTED));
 const INDEX=new URL('index.html',SCOPE).href;
 const ACTIVE_MARKER=new URL('.farbtupf-active-cache',SCOPE).href;
@@ -453,9 +453,9 @@ const HASHES = {
   './css/parents.css':'f50d853c5d1e2dae',
   './css/players.css':'5ef10d13f70ac056',
   './css/typography.css':'f9eb7a17595ae5b8',
-  './js/friends/puzzle-rounds.js':'8dc47ca43092b06d',
-  './js/friends/puzzle-implementation.js':'28cfd22e2ad934c1',
-  './js/friends/puzzle-catalogue.js':'861ec6adc1fff751',
+  './js/friends/puzzle-rounds.js':'4a1d03585537fd77',
+  './js/friends/puzzle-implementation.js':'fbb9a3e89e540d70',
+  './js/friends/puzzle-catalogue.js':'e33628e30117aef4',
   './js/friends/puzzle-levels.js':'fdb3c27580a3d2ea',
   './js/friends/choices.js':'0c991521bf9f2cbe',
   './js/friends/kindergarten.js':'dab289734d9f1b16',
@@ -761,7 +761,7 @@ const HASHES = {
   './assets/waldatelier/discovery.webp':'41b72e4e03b70976',
   './assets/waldatelier/people.webp':'f718a68c558c538d',
   './assets/waldatelier/alphabet.webp':'0d6613bbf5c54cbc',
-  './js/core/util.js':'3faec3c3ef8ad25a',
+  './js/core/util.js':'83fda67ce9d9c05f',
   './js/core/store.js':'3b34e0a8b53de9e6',
   './js/core/sound.js':'9285b43ed456a155',
   './js/learn/glyphs.js':'ab725f1136abe9b5',
