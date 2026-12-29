@@ -3,7 +3,7 @@
      url=http://localhost:8765     where the repository is served (an older commit in a worktree on another port, to compare)
      page=/tests/forest-preview.html   any page that sets window.preview the same way (a proposal page)
      from=x,z    where Fuchs sets off          again=s   further taps, every s seconds
-     bring=frog|apple   what comes up in the bucket of the well
+     bring=frog|apple   what comes up in the bucket of the well (nothing without it, never by chance)
      t=.4        the time of day, 0…1          size=1180x820   the screen (the iPad; the iPhone 13 is 390x844) */
 const {chromium} = require('playwright');
 
@@ -29,7 +29,7 @@ async function open({kind, place, seconds, opt}, size) {
       /** One step of the scene. False once it has been over for `rest` seconds, or after `seconds`. */
       step(dt, rest = .8) { stage.tick(dt); stage.t += dt; if (stage.t > next) { F.secrets.again(kind); next += +opt.again; } if (!F.fox.doing) stage.over ??= stage.t; else stage.over = null; return stage.t < seconds && (stage.over === null || stage.t < stage.over + rest); },
       /** Taps it and lets Fuchs walk there. True when the scene begins. */
-      start() { sameDice(); F.teleport(x, z); for (let i = 0; i < 20 || F.fox.doing && i < 400; i++) stage.tick(1 / 40); if (opt.bring) secret.bring(opt.bring); F.tapSecret(kind, place); while (!F.fox.doing && stage.walked < 25) { stage.tick(1 / 60); stage.walked += 1 / 60; } return !!F.fox.doing; }};
+      start() { sameDice(); F.teleport(x, z); for (let i = 0; i < 20 || F.fox.doing && i < 400; i++) stage.tick(1 / 40); secret.bring?.(opt.bring || 'nothing'); F.tapSecret(kind, place); while (!F.fox.doing && stage.walked < 25) { stage.tick(1 / 60); stage.walked += 1 / 60; } return !!F.fox.doing; }};
     return null;
   }, {kind, place, seconds, opt});
   if (known) { await browser.close(); console.error(`There is no "${kind}" with place ${place}. There are: ${known.join(', ')}`); process.exit(2); }

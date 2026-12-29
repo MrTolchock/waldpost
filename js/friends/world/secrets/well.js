@@ -1,15 +1,15 @@
 /* The well near the den. Fuchs hops onto the stone beside it, pushes the crank and lets the bucket run down until it splashes far
    below. He winds it up again, takes it over the rim, drinks, shakes the drops off his snout and gives what is left to the
-   forget-me-nots. Then the bucket hangs on its rope again and sways itself still. Now and then, on every fourth to sixth time, something
+   forget-me-nots. Then the bucket hangs on its rope again and sways itself still. One time in six, by chance and never counted, something
    has come up with the water, a frog (well-guest.js) or an apple, and then the scene ends with that instead. What moves is built with the well (big/well.js). */
 import {THREE} from '../../../scene/materials.js';
 import {TAU, ease, leaf, lumpy, mesh, part, trick, twig} from './common.js';
 import {PAIL, REEL, REST} from '../big/well.js';
 import {fbm, rng} from '../noise.js';
-import {frog} from './well-guest.js';
+import {brings, frog} from './well-guest.js';
 
 const T = {hop: .7, push: .95, splash: 2.75, wind: 3.35, up: 7.3, step: 7.55, there: 8.7, have: 9.75, turned: 10.35, drink: 10.6, full: 13.3, sigh: 14.7, tip: 15.1, poured: 16.7, back: 17.3, hung: 18.2, end: 18.7};
-const TURNS = 6, DEEP = 4.6, STEP = [2.12, .02, .32], FRONT = [.86, 1.24], BED = [.24, 1.84], HOPS = [[-.32, 1.62], [-.95, 2.12], [-1.62, 2.5]], SOME = [4, 6], EAT = 3.2, FLOAT = -.064, AHEAD = .43, HELD = .72, CHILD = .12;   // [across, to the front(, height)] in the well's directions
+const TURNS = 6, DEEP = 4.6, STEP = [2.12, .02, .32], FRONT = [.86, 1.24], BED = [.24, 1.84], HOPS = [[-.32, 1.62], [-.95, 2.12], [-1.62, 2.5]], EAT = 3.2, FLOAT = -.064, AHEAD = .43, HELD = .72, CHILD = .12;   // [across, to the front(, height)] in the well's directions
 
 /** A small bed of forget-me-nots, their stalks from the origin: [how many, seed]. */
 function flowers(n, seed) {
@@ -26,7 +26,7 @@ function boulder() { const g = lumpy(new THREE.SphereGeometry(1, 30, 20), .1, 1.
 export function drawWell(c) {
   const w = c.world.layout.WONDERS.find(o => o.kind === 'well'), cos = Math.cos(w.yaw), sin = Math.sin(w.yaw), out = (a, b) => ({x: w.x + cos * a + sin * b, z: w.z - sin * a + cos * b}), y0 = c.world.terrain.ground(w.x, w.z), g = c.groundY;
   const step = out(STEP[0], STEP[1]), front = out(...FRONT), bed = out(...BED), stand = out(2.62, .5), high = g(step.x, step.z) + STEP[2] - .02, ALONG = -Math.PI / 2 + w.yaw, toBed = Math.atan2(bed.x - front.x, bed.z - front.z);   // ALONG: looking along the beam to the well
-  const place = {x: w.x, z: w.z, up: .8, stand, touch: [[w.x, y0 + .5, w.z, 1.0], [w.x, y0 + 1.9, w.z, 1.05], [out(1.3, 0).x, y0 + 1.3, out(1.3, 0).z, .4]]}, beds = [], dice = rng(Math.floor(Math.random() * 1e6)), after = () => SOME[0] + Math.floor(dice() * (SOME[1] - SOME[0] + 1)); let run = null, sway = 0, swing = 0, wet = 0, left = 0, pulls = after() - 1, turnOf = dice() < .5 ? 'frog' : 'apple', guest = null, apple = null, wish = null;
+  const place = {x: w.x, z: w.z, up: .8, stand, touch: [[w.x, y0 + .5, w.z, 1.0], [w.x, y0 + 1.9, w.z, 1.05], [out(1.3, 0).x, y0 + 1.3, out(1.3, 0).z, .4]]}, beds = [], dice = rng(Math.floor(Math.random() * 1e6)); let run = null, sway = 0, swing = 0, wet = 0, left = 0, guest = null, apple = null, wish = null;
   const works = () => { const o = c.scene.getObjectByName?.('well works'); return o?.userData.hang ? o.userData : null; };
   const turnTo = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a)), toWell = Math.atan2(w.x - front.x, w.z - front.z), rim = REST - PAIL.bail, under = out(REEL, .1);
   /** The bucket held at q {x, y above the well's ground, z}. */
@@ -71,7 +71,7 @@ export function drawWell(c) {
     bring(what) { wish = what; },
     start(p, x, z) {
       run = {x, z, y: g(x, z), said: {}, guest: null}; swing = 0; if (guest) guest.group.visible = false;
-      if (wish || --pulls < 0) { run.guest = wish === 'nothing' ? null : wish || turnOf; if (!wish) { pulls = after() - 1; turnOf = turnOf === 'frog' ? 'apple' : 'frog'; } wish = null; }
+      run.guest = wish ? wish === 'nothing' ? null : wish : brings(dice); wish = null;
       if (run.guest === 'frog' && !guest) { guest = frog(); this.group.add(guest.group); guest.group.visible = false; } if (run.guest === 'apple' && !apple) { apple = c.gear.piece('apple0'); apple.scale.setScalar(1.5); this.group.add(apple); } if (apple) apple.visible = false;
     },
     update(t, dt, reduced) {

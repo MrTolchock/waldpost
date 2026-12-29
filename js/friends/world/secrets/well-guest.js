@@ -6,6 +6,9 @@ import {ease, mesh, painted, part} from './common.js';
 import {skin} from './creature.js';
 import {fbm} from '../noise.js';
 
+/** What a pull at the well brings: one time in six, by chance, a frog or an apple; otherwise only water. */
+export const brings = dice => dice() < 1 / 6 ? dice() < .5 ? 'frog' : 'apple' : null;
+
 const G = 9.4, C = new THREE.Color(), D = new THREE.Color(), SIZE = 2.1;
 const colour = (x, y, z, n) => { const spots = fbm(x * 70 + 5, z * 70 + y * 40), mask = z > .022 && y > .03 && y < .044 && Math.abs(x) > .011; C.set(mask ? '#4b3a1c' : '#7f9440').lerp(D.set('#4c5a26'), spots > .56 ? .75 : 0).lerp(D.set('#e6d9a8'), Math.max(0, Math.min(1, (.022 - y) * 90)) * (n && n.y < .3 ? 1 : .3)); return C; };
 const LEG = [['thigh', .036, .0095, .0075], ['shin', .037, .0072, .004], ['foot', .034, .004, .0062]];
