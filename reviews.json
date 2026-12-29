@@ -41934,6 +41934,24 @@
       "at": "2026-12-29T21:14:57.382Z",
       "seen": true,
       "operation": "eece0fd0-4d73-44cf-b6b1-339f5ae474f6"
+    },
+    "balance/12=8@49b4ef5b00ab89e9": {
+      "key": "balance/12=8",
+      "revision": "49b4ef5b00ab89e9",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-29T21:15:01.197Z",
+      "seen": true,
+      "operation": "d475974e-7fd1-47ab-94f3-d6f7566a8238"
+    },
+    "balance/15=9@b4076574aa6a358a": {
+      "key": "balance/15=9",
+      "revision": "b4076574aa6a358a",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-29T21:15:09.512Z",
+      "seen": true,
+      "operation": "c4644f99-d629-4751-a0c9-19086b6f209b"
     }
   },
   "history": [
