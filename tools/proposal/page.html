@@ -18,21 +18,21 @@ header,.bar{background:var(--water);color:#fff;padding:14px max(4vw,16px)}
 #wait{position:absolute;inset:0;display:grid;place-content:center;gap:12px;background:#0d454e;color:#fff;text-align:center;font-size:18px;z-index:3;padding:16px}
 #wait[hidden]{display:none}#wait i{display:block;width:240px;height:10px;border-radius:5px;background:#082d34;overflow:hidden;margin:auto}#wait b{display:block;height:100%;width:0;background:#ffe2b0}
 #fps{position:absolute;right:12px;top:10px;z-index:2;pointer-events:none;color:#fff;background:#0b2f36cc;border-radius:9px;padding:1px 10px;font-size:15px;font-variant-numeric:tabular-nums}#fps:empty{display:none}
-.bar{display:flex;flex-wrap:wrap;gap:10px 28px}.bar div{display:flex;flex-wrap:wrap;gap:8px}#which button{font-weight:700;padding-inline:24px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 28px}.bar div{display:flex;flex-wrap:wrap;gap:8px}#say{flex-basis:100%;margin:0;color:#fff}#say:empty{display:none}#which button{font-weight:700;padding-inline:24px}
 main{padding:clamp(26px,4vw,52px) max(4vw,16px);max-width:1240px;margin:auto;display:grid;gap:clamp(30px,4vw,48px)}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:14px}
 figure{margin:0}img{display:block;width:100%;height:auto;border-radius:12px}figcaption{color:var(--soft);padding-top:6px}
 </style></head><body>
 <header><h1>{{TITLE}}</h1></header>
 <div id="stage"><div id="wait" role="status"><div id="msg">Loading the forest</div><i><b id="prog"></b></i></div><div id="fps"></div></div>
-<div class="bar"><div id="which" role="group" aria-label="Version"></div><div id="spot" role="group" aria-label="Place"></div></div>
+<div class="bar"><div id="which" role="group" aria-label="Version"></div><div id="spot" role="group" aria-label="Place"></div><p id="say" role="status"></p></div>
 <main><section>{{ABOUT}}<p>Tap the ground and Fuchs walks there. The first tap starts the sound.</p></section>{{PICTURES}}</main>
 <script type="application/json" id="plan">{{PLAN}}</script>
 <script type="module">
 const $=id=>document.getElementById(id),plan=JSON.parse($('plan').textContent);
 window.FK={reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,on:()=>()=>{}};
 let world=null,which='new',spot=0;
-const mark=()=>{for(const b of document.querySelectorAll('.bar button'))b.setAttribute('aria-pressed',b.dataset.v===String(b.parentNode.id==='which'?which:spot));};
+const mark=()=>{for(const b of document.querySelectorAll('.bar button'))b.setAttribute('aria-pressed',b.dataset.v===String(b.parentNode.id==='which'?which:spot));$('say').textContent=plan.places[spot].say||'';};
 const lock=v=>{for(const b of document.querySelectorAll('.bar button'))b.disabled=v;};
 async function load(){
   lock(true);$('wait').hidden=false;
