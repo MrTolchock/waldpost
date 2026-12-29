@@ -17,7 +17,9 @@
   const P=(theta,beta)=>1/(1+Math.exp(beta-theta));
   const round2=x=>Math.round(x*100)/100;
   // Moves get smaller as evidence grows; the child keeps a floor so she can always climb further.
-  const kChild=n=>Math.max(0.25,0.6/(1+n/10)),kItem=n=>Math.max(0.05,0.4/(1+n/5));
+  // The older child's floor was doubled on 29 Dec 2026 (owner): each Rätsel comes once or twice a week, and a step took her
+  // four to five flawless rounds. The kindergarten child keeps the slower one.
+  const kChild=(n,gentle)=>Math.max(gentle?0.25:0.5,0.6/(1+n/10)),kItem=n=>Math.max(0.05,0.4/(1+n/5));
   /* A Rätsel that became part of another one: her two ratings become one, each with the weight of its answers. The
      Aufgaben keep their IDs and so their own ratings. */
   function join(state,joined){
@@ -43,9 +45,9 @@
       const theta=childRating(id,items),beta=itemRating(id,item),p=P(theta,beta),score=correct?1:0;
       const guess=!correct&&Number.isFinite(ms)&&ms<GUESS_MS;
       const c=state.child[id]||{r:theta,n:0},it=state.items[item.id]||{r:beta,n:0},sub=subject(id),s=state.subject[sub]||{r:theta,n:0};
-      const kc=kChild(c.n)*(guess?0.5:1);
+      const kc=kChild(c.n,gentle())*(guess?0.5:1);
       c.r=round2(c.r+kc*(score-p));c.n++;state.child[id]=c;
-      s.r=round2(s.r+kChild(s.n)*0.5*(guess?0.5:1)*(score-p));s.n++;state.subject[sub]=s;
+      s.r=round2(s.r+kChild(s.n,gentle())*0.5*(guess?0.5:1)*(score-p));s.n++;state.subject[sub]=s;
       // One child's answers move an Aufgabe at most one Stufe away from its written rule.
       if(!guess){const home=rank(id,item);it.r=round2(Math.min(home+1,Math.max(home-1,it.r-kItem(it.n)*(score-p))));it.n++;state.items[item.id]=it;}
       state.misses[id]=correct?0:(state.misses[id]||0)+1;

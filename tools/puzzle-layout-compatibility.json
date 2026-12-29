@@ -108682,6 +108682,163 @@
           "after": "6578b547adff897a71964c1e6fe2cfed9b33d3c8b8b71fa9fadf910fa5228642"
         }
       }
+    },
+    {
+      "reason": "Harder Aufgaben for Muster spiegeln (4 × 4) and Zahlennachbarn; the earlier ones look and work as before",
+      "baselineCommit": "0534b7d4ba288cc35776c1a6c67012988a6d1e45",
+      "puzzles": {},
+      "iterations": {
+        "mirror/grid-7": {
+          "definition": "afbd48e396f22ecd727a5834d1f73870a234f06346ed1c9d986af71069f4081f",
+          "before": "2670716873aa163d66985960565895fa14198450b955f5105ae3039188231cd0",
+          "after": "ef2e5b748b61ee875ff143c0df5cfdf7f281a3be91261abd1ac2974146180df9"
+        },
+        "mirror/grid-56": {
+          "definition": "dd38507ca9554fba8cbcca41c5b1d58b6558464a0cc5adf5569734b2628bb7f4",
+          "before": "2670716873aa163d66985960565895fa14198450b955f5105ae3039188231cd0",
+          "after": "ef2e5b748b61ee875ff143c0df5cfdf7f281a3be91261abd1ac2974146180df9"
+        },
+        "mirror/grid-448": {
+          "definition": "d45607d86bba20735fee28b41027cbed403ff296e99917ea2e435570224730b7",
+          "before": "2670716873aa163d66985960565895fa14198450b955f5105ae3039188231cd0",
+          "after": "ef2e5b748b61ee875ff143c0df5cfdf7f281a3be91261abd1ac2974146180df9"
+        },
+        "mirror/grid-73": {
+          "definition": "61ade2b6a3e4ae6c0c51008b9f5ae9228d58df9cf1e5b72aa3f31995316ae71d",
+          "before": "2670716873aa163d66985960565895fa14198450b955f5105ae3039188231cd0",
+          "after": "ef2e5b748b61ee875ff143c0df5cfdf7f281a3be91261abd1ac2974146180df9"
+        },
+        "mirror/grid-146": {
+          "definition": "c3bf78275e38560ee58e8797b65e503968a2fac307529c7317a1b4d5c7248b91",
+          "before": "2670716873aa163d66985960565895fa14198450b955f5105ae3039188231cd0",
+          "after": "ef2e5b748b61ee875ff143c0df5cfdf7f281a3be91261abd1ac2974146180df9"
+        },
+        "mirror/grid-292": {
+          "definition": "a9b1501d9047107e4145e986b77a964cd4aa89c2c17c2b9ef1c88f2360648506",
+          "before": "2670716873aa163d66985960565895fa14198450b955f5105ae3039188231cd0",
+          "after": "ef2e5b748b61ee875ff143c0df5cfdf7f281a3be91261abd1ac2974146180df9"
+        },
+        "mirror/grid-273": {
+          "definition": "4eae71dab24f15ff0b374b1296355ee4633ecfc413395c3fb6e1cf9040a55f1f",
+          "before": "2670716873aa163d66985960565895fa14198450b955f5105ae3039188231cd0",
+          "after": "ef2e5b748b61ee875ff143c0df5cfdf7f281a3be91261abd1ac2974146180df9"
+        },
+        "mirror/grid-84": {
+          "definition": "92da7250b3c1ba2af7ff1b745cfe4b4ac548585b169c5a510a09de125225b257",
+          "before": "2670716873aa163d66985960565895fa14198450b955f5105ae3039188231cd0",
+          "after": "ef2e5b748b61ee875ff143c0df5cfdf7f281a3be91261abd1ac2974146180df9"
+        },
+        "mirror/grid-15": {
+          "definition": "b910a392b4974957a89bd7e0f9a8686c6e90a42f83d1867e4aa9b7fec8b7a4ff",
+          "before": "2670716873aa163d66985960565895fa14198450b955f5105ae3039188231cd0",
+          "after": "ef2e5b748b61ee875ff143c0df5cfdf7f281a3be91261abd1ac2974146180df9"
+        },
+        "mirror/grid-30": {
+          "definition": "e3f3989db0936af5597fcd116e71033718b8380af9dd3a12e402ef935fc046ce",
+          "before": "2670716873aa163d66985960565895fa14198450b955f5105ae3039188231cd0",
+          "after": "ef2e5b748b61ee875ff143c0df5cfdf7f281a3be91261abd1ac2974146180df9"
+        },
+        "mirror/grid-60": {
+          "definition": "43dd197359c83e4130583b242d54876db8836ba9f14580f5669dcee807663aa8",
+          "before": "2670716873aa163d66985960565895fa14198450b955f5105ae3039188231cd0",
+          "after": "ef2e5b748b61ee875ff143c0df5cfdf7f281a3be91261abd1ac2974146180df9"
+        },
+        "mirror/grid-120": {
+          "definition": "08ee33f7b7a9abc158654762de78120154f16e110863cab50d99cd05839ddd72",
+          "before": "2670716873aa163d66985960565895fa14198450b955f5105ae3039188231cd0",
+          "after": "ef2e5b748b61ee875ff143c0df5cfdf7f281a3be91261abd1ac2974146180df9"
+        },
+        "mirror/grid-240": {
+          "definition": "41e05e15e2ddc1e98bf060551cad5256357d862529d400bb304ae23e98be3878",
+          "before": "2670716873aa163d66985960565895fa14198450b955f5105ae3039188231cd0",
+          "after": "ef2e5b748b61ee875ff143c0df5cfdf7f281a3be91261abd1ac2974146180df9"
+        },
+        "mirror/grid-480": {
+          "definition": "93c1608eafc0aaf6d3f762fb9cdd308c7d6e68af252f1b5364a5f131ac294c38",
+          "before": "2670716873aa163d66985960565895fa14198450b955f5105ae3039188231cd0",
+          "after": "ef2e5b748b61ee875ff143c0df5cfdf7f281a3be91261abd1ac2974146180df9"
+        },
+        "mirror/grid-31": {
+          "definition": "03e256d0cd06bc7f7b15f2e91cc24963a596970568b11b2bc3ca814588942420",
+          "before": "2670716873aa163d66985960565895fa14198450b955f5105ae3039188231cd0",
+          "after": "ef2e5b748b61ee875ff143c0df5cfdf7f281a3be91261abd1ac2974146180df9"
+        },
+        "mirror/grid-62": {
+          "definition": "3cf887fadd80f1887bbde451c9fb2ef4afd201908c98d2dfe10709edc94258d7",
+          "before": "2670716873aa163d66985960565895fa14198450b955f5105ae3039188231cd0",
+          "after": "ef2e5b748b61ee875ff143c0df5cfdf7f281a3be91261abd1ac2974146180df9"
+        },
+        "mirror/grid-124": {
+          "definition": "dfce3c6f9a170cdbae9de40c387ec35253c0b2961fb38f84559c0b3636a65928",
+          "before": "2670716873aa163d66985960565895fa14198450b955f5105ae3039188231cd0",
+          "after": "ef2e5b748b61ee875ff143c0df5cfdf7f281a3be91261abd1ac2974146180df9"
+        },
+        "mirror/grid-248": {
+          "definition": "95a2c2c649e5990215e77fc4e25962adcf4bb4b14115f3f3704ca03ccd4e990c",
+          "before": "2670716873aa163d66985960565895fa14198450b955f5105ae3039188231cd0",
+          "after": "ef2e5b748b61ee875ff143c0df5cfdf7f281a3be91261abd1ac2974146180df9"
+        },
+        "mirror/grid-496": {
+          "definition": "3c5d792865320667e12edad4b5028911dcec87266ef8a7b39eb4b7b65094a269",
+          "before": "2670716873aa163d66985960565895fa14198450b955f5105ae3039188231cd0",
+          "after": "ef2e5b748b61ee875ff143c0df5cfdf7f281a3be91261abd1ac2974146180df9"
+        },
+        "mirror/grid-91": {
+          "definition": "bdc9da3c0237c1ae71e2eb8e3212072be83f1c79ebce9c12c44b2c30b1251363",
+          "before": "2670716873aa163d66985960565895fa14198450b955f5105ae3039188231cd0",
+          "after": "ef2e5b748b61ee875ff143c0df5cfdf7f281a3be91261abd1ac2974146180df9"
+        },
+        "mirror/grid-182": {
+          "definition": "bdc40cb753e163439eea7bbc1650155ad0d62bf6cea19531fc714fdf496b79c0",
+          "before": "2670716873aa163d66985960565895fa14198450b955f5105ae3039188231cd0",
+          "after": "ef2e5b748b61ee875ff143c0df5cfdf7f281a3be91261abd1ac2974146180df9"
+        },
+        "mirror/grid-364": {
+          "definition": "dea6152d61dda0a5b4942d84acbd5cd4efee732492ad8448d30d0955636bbfe4",
+          "before": "2670716873aa163d66985960565895fa14198450b955f5105ae3039188231cd0",
+          "after": "ef2e5b748b61ee875ff143c0df5cfdf7f281a3be91261abd1ac2974146180df9"
+        },
+        "mirror/grid-341": {
+          "definition": "74dfb818aac1de1c731b92f3dfd7b1b830d3488ae4b615052b1ad24208141c80",
+          "before": "2670716873aa163d66985960565895fa14198450b955f5105ae3039188231cd0",
+          "after": "ef2e5b748b61ee875ff143c0df5cfdf7f281a3be91261abd1ac2974146180df9"
+        },
+        "mirror/grid-170": {
+          "definition": "4bf69fa36aa8ba09390f512a4b54b45b942d22d86b6245b1124a144d59b2ec1a",
+          "before": "2670716873aa163d66985960565895fa14198450b955f5105ae3039188231cd0",
+          "after": "ef2e5b748b61ee875ff143c0df5cfdf7f281a3be91261abd1ac2974146180df9"
+        },
+        "mirror/grid-85": {
+          "definition": "c7538b0a474db3e978062d563803160737a294da74feb0656f3ac5a48c7effec",
+          "before": "2670716873aa163d66985960565895fa14198450b955f5105ae3039188231cd0",
+          "after": "ef2e5b748b61ee875ff143c0df5cfdf7f281a3be91261abd1ac2974146180df9"
+        },
+        "mirror/grid-340": {
+          "definition": "f9ac974db6c8446eac04c5747ce5461971fbf06781155d6240469c8443f2287c",
+          "before": "2670716873aa163d66985960565895fa14198450b955f5105ae3039188231cd0",
+          "after": "ef2e5b748b61ee875ff143c0df5cfdf7f281a3be91261abd1ac2974146180df9"
+        },
+        "mirror/grid-325": {
+          "definition": "f9a67a9caff85e57683be99acbe66bf578ddcdd80d870c9b6e0276cb71d777e9",
+          "before": "2670716873aa163d66985960565895fa14198450b955f5105ae3039188231cd0",
+          "after": "ef2e5b748b61ee875ff143c0df5cfdf7f281a3be91261abd1ac2974146180df9"
+        },
+        "mirror/grid-387": {
+          "definition": "5ae9e486fa2a9060dbe7c6869fc8232e6df97f13b6a2fdabf259515a38abfaf2",
+          "before": "2670716873aa163d66985960565895fa14198450b955f5105ae3039188231cd0",
+          "after": "ef2e5b748b61ee875ff143c0df5cfdf7f281a3be91261abd1ac2974146180df9"
+        },
+        "mirror/grid-457": {
+          "definition": "e5f3f63a1307aba2bd6dcfde8447187523ff312de0d718965187653885cc6dfc",
+          "before": "2670716873aa163d66985960565895fa14198450b955f5105ae3039188231cd0",
+          "after": "ef2e5b748b61ee875ff143c0df5cfdf7f281a3be91261abd1ac2974146180df9"
+        },
+        "mirror/grid-199": {
+          "definition": "1f663dc308023ae07100b28beb3b0e67ac401b168fd3512c77e7903f631234ed",
+          "before": "2670716873aa163d66985960565895fa14198450b955f5105ae3039188231cd0",
+          "after": "ef2e5b748b61ee875ff143c0df5cfdf7f281a3be91261abd1ac2974146180df9"
+        }
+      }
     }
   ]
 }

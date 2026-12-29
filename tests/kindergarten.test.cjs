@@ -1,7 +1,7 @@
 /* The kindergarten player (js/core/player.js, js/friends/kindergarten.js; design/LEVELS.md «Kindergarten»). */
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const {setup}=require('../tools/puzzle-catalogue.cjs'),{environment}=require('../tools/puzzle-environment.cjs');
-const root=path.join(__dirname,'..'),PICKS={picnic:25,'friends-ibex':105,hide:30,robot:84,neighbours:72};
+const root=path.join(__dirname,'..'),PICKS={picnic:25,'friends-ibex':105,hide:30,robot:84,neighbours:90};
 
 test('she gets exactly the Rätsel the owner picked, at every level but without reading, each step with a Kann-Satz',()=>{
  const {FK}=setup(),K=FK.kindergarten;
