@@ -3,7 +3,7 @@ const SCOPE=self.registration.scope;
 // The development copy lives inside the children's site (…/dev/). Each copy keeps its own cache, and the children's
 // worker leaves everything under dev/ alone: it neither answers those requests nor removes their cached files.
 const NESTED=new URL('dev/',SCOPE).href,DEV=/\/dev\/$/.test(new URL(SCOPE).pathname);
-const CACHE = 'farbtupf-v13.2-d13.2.3-waldpost'+(DEV?'-dev':'');
+const CACHE = 'farbtupf-v13.2-d13.2.4-waldpost'+(DEV?'-dev':'');
 const own=url=>url.startsWith(SCOPE)&&(DEV||!url.startsWith(NESTED));
 const INDEX=new URL('index.html',SCOPE).href;
 const ACTIVE_MARKER=new URL('.farbtupf-active-cache',SCOPE).href;
@@ -458,7 +458,7 @@ const HASHES = {
   './css/players.css':'5ef10d13f70ac056',
   './css/typography.css':'f9eb7a17595ae5b8',
   './js/friends/puzzle-rounds.js':'16062a0b5a463e91',
-  './js/friends/puzzle-implementation.js':'a59b527e540f5305',
+  './js/friends/puzzle-implementation.js':'2fbcb606028e2581',
   './js/friends/puzzle-catalogue.js':'d02dee429fde7072',
   './js/friends/puzzle-levels.js':'afec7a90444f8155',
   './js/friends/choices.js':'0c991521bf9f2cbe',
@@ -557,7 +557,7 @@ const HASHES = {
   './js/friends/boards/gather.js':'082f8b592c34eaa6',
   './js/friends/boards/place.js':'e32e7b45364d7920',
   './js/friends/boards/scales.js':'4e1f59745e42376d',
-  './js/friends/boards/things.js':'ca0537050dc7a031',
+  './js/friends/boards/things.js':'5749458fd5200247',
   './js/friends/perf.js':'992c8ad0a5f05f5b',
   './js/friends/world/index.js':'99e47708a22017b3',
   './js/friends/world/noise.js':'b36ee9cea01a9c02',
@@ -769,7 +769,7 @@ const HASHES = {
   './assets/waldatelier/discovery.webp':'41b72e4e03b70976',
   './assets/waldatelier/people.webp':'f718a68c558c538d',
   './assets/waldatelier/alphabet.webp':'0d6613bbf5c54cbc',
-  './js/core/util.js':'64df475ff26c22e7',
+  './js/core/util.js':'9a2c27dec8849a2e',
   './js/core/store.js':'3b34e0a8b53de9e6',
   './js/core/sound.js':'9285b43ed456a155',
   './js/learn/glyphs.js':'ab725f1136abe9b5',
