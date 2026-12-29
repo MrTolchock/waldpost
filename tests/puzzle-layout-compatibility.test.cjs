@@ -293,7 +293,7 @@ test('9.4.48: cleared retry rings in Zahlennachbarn reopen only its Aufgaben; ev
 test('version 14: plus and minus reopen for the pool of the Fisch, the syllables for the drum; every other review of 13.1.1 stays',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit==='e579a214'||r.commit.startsWith('e579a214'));assert.ok(before,'the release before is recorded');let kept=0,reopened=0;
  for(const game of FK.friendsLibrary.catalogue())for(const it of C.iterations(game.id)){const old=before.iterations[it.id],stays=!['add','syllable','balance'].includes(game.id);assert.ok(old,it.id);assert.equal(C.acceptsRevision(game.id,it.id,old.revision),stays,it.id);stays?kept++:reopened++;}
- assert.equal(reopened,388);assert.equal(kept,715);
+ assert.equal(reopened,371);assert.equal(kept,715);
  // The step of the drum alone: the pool, Waage and Walduhr share its page and keep the reviews of 13.1.2.
  const pool=baselines.releases.find(r=>r.commit.startsWith('4fde58e1'));
  for(const game of FK.friendsLibrary.catalogue())for(const it of C.iterations(game.id))assert.equal(C.acceptsRevision(game.id,it.id,pool.iterations[it.id].revision),!['syllable','balance'].includes(game.id),it.id);
@@ -307,8 +307,8 @@ test('version 14: the rows of Reihen ergänzen move into Muster fortsetzen; ever
 });
 
 test('version 14: the Waage moves to the Frosch and takes in Mengen ergänzen and Mengen vergleichen; only its Aufgaben reopen',()=>{
- const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit.startsWith('6c5725c'));assert.ok(before,'the release before is recorded');let kept=0,reopened=0;
+ const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit.startsWith('f29ece6b'));assert.ok(before,'the release before is recorded');let kept=0,reopened=0;
  for(const game of FK.friendsLibrary.catalogue()){const stays=game.id!=='balance';assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),stays,game.id);
   for(const it of C.iterations(game.id)){assert.equal(C.acceptsRevision(game.id,it.id,before.iterations[it.id].revision),stays,it.id);stays?kept++:reopened++;}}
- assert.equal(kept,1014);assert.equal(reopened,89);
+ assert.equal(kept,1014);assert.equal(reopened,72);
 });

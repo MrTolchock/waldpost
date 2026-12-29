@@ -13,7 +13,7 @@ Seit 9.4.43 sind die sechs Lese-Rätsel (Kurze Sätze, Lebensräume, Tiermerkmal
 | Fisch | [Addieren und abziehen](puzzles/add.md) | Am Rand seines Sees Fische in einen Teich hinein- oder hinausschwimmen lassen und bestimmen, wie viele es danach sind (Version 14) |
 | Reh | [Schritte im Raum planen](puzzles/robot.md) | Den Weg zurück zum Wald finden |
 | Eisvogel | [Zahlennachbarn bestimmen](puzzles/neighbours.md) | Reihenfolgen am Bach üben |
-| Frosch | [Beide Seiten ausgleichen](puzzles/balance.md), [Mengen verteilen](puzzles/picnic.md) | Auf der Waage im Teich sehen, wie viele kleine Frösche fehlen oder mehr sind, und fehlende Zahlen einsetzen (Version 14); gemeinsames Picknick mit den Freunden: gerecht verteilen und später lesen, wer wie viele Beeren bekommt |
+| Frosch | [Beide Seiten ausgleichen](puzzles/balance.md), [Mengen verteilen](puzzles/picnic.md) | Auf der Waage im Teich sehen, auf welcher Seite mehr kleine Frösche sitzen und wie viele mehr, und fehlende Zahlen einsetzen (Version 14); gemeinsames Picknick mit den Freunden: gerecht verteilen und später lesen, wer wie viele Beeren bekommt |
 | Dachs | [Lesen und verstehen](puzzles/friends-badger.md) | Kurze Sätze und Naturfragen lesen und das passende Bild wählen |
 | Steinbock | [Muster fortsetzen](puzzles/friends-ibex.md), [Zahlen zerlegen](puzzles/bridge.md) | Zuerst drei Reihen mit den gleichen Waldgegenständen ergänzen (bis Version 13 das Rätsel Reihen ergänzen beim Biber), dann Wiederholungen mit Stein, Tanne und Blume ergänzen und auf höheren Stufen weiterbauen; eine Brücke aus zwei oder drei Stämmen über die Schlucht bauen |
 
