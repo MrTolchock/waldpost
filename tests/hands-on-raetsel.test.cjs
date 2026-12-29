@@ -122,7 +122,7 @@ test('no Aufgabe of a round repeats the material of another one, in any Rätsel 
  // Owner, 29 Dec 2026: the same word with another gap and the same four things with another one missing came in one round.
  const {FK}=setup(),M=FK.puzzleRounds.material,same=(a,b)=>{const x=item(a),y=item(b);return M(x).some(m=>M(y).includes(m));};
  const all=FK.friendsLibrary.catalogue().flatMap(g=>FK.puzzleCatalogue.iterations(g.id)),item=id=>all.find(it=>it.id===id).question;
- for(const [a,b]of [['vowels/word-0-1','vowels/word-0-3'],['treasure/0-0','treasure/0-3'],['friends-beaver/matrix-three-0-6','friends-beaver/matrix-three-0-8'],['robot/0-0','robot/plan-0'],['rocket/12-4','rocket/12-8'],['compare/3-4','compare/4-3'],['neighbours/4-both','neighbours/4-left'],['count/8-2','count/8-4'],['picnic/2-3','picnic/started-2-3'],['picnic/doppelt-0','picnic/weniger-0'],['friends-bird/rhyme-4','friends-bird/rhyme-6']])assert.ok(same(a,b),a+' and '+b);
+ for(const [a,b]of [['vowels/word-0-1','vowels/word-0-3'],['treasure/0-0','treasure/0-3'],['friends-beaver/matrix-three-0-6','friends-beaver/matrix-three-0-8'],['robot/0-0','robot/plan-0'],['rocket/9-4','rocket/9-5'],['compare/10-7','balance/10=3'],['neighbours/4-both','neighbours/4-left'],['count/8-2','count/8-4'],['picnic/2-3','picnic/started-2-3'],['picnic/doppelt-0','picnic/weniger-0'],['friends-bird/rhyme-4','friends-bird/rhyme-6']])assert.ok(same(a,b),a+' and '+b);
  for(const [a,b]of [['treasure/0-0','treasure/1-0'],['vowels/word-0-1','vowels/word-1-1'],['robot/0-0','robot/0-1']])assert.ok(!same(a,b),a+' and '+b);
  for(const young of [false,true])for(let child=0;child<4;child++){
   const {FK}=setup(young?{player:{young:()=>true,namespace:()=>'child2',guest:()=>false}}:{});
