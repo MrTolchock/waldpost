@@ -26,7 +26,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
  assert.equal(Object.values(server.ledger.entries).find(e=>e.key==='puzzle:friends-bird').note,"Die Bilder im ganzen Rätsel prüfen.");
  assert.equal(await a.page.evaluate(()=>FK.puzzleReview.status('friends-bird').status),'improve','a comment reopens the puzzle');
  await a.page.locator('[data-iteration="friends-bird/rhyme-4"]').click();
- await active(a.page).locator('[data-answer="12"]').tap();await a.page.evaluate(()=>FK.reviewRepository.refresh());await a.page.waitForFunction(()=>FK.reviewRepository.state.pending===0&&FK.reviewRepository.state.phase==='saved');
+ await active(a.page).locator('[data-answer="Dose"]').tap();await a.page.evaluate(()=>FK.reviewRepository.refresh());await a.page.waitForFunction(()=>FK.reviewRepository.state.pending===0&&FK.reviewRepository.state.phase==='saved');
  assert.equal(Object.values(server.ledger.entries).find(e=>e.key==='friends-bird/rhyme-4').status,'approved');
  await a.page.waitForFunction(()=>document.querySelector('.screen:not([hidden])').dataset.reviewIteration!=='friends-bird/rhyme-4').catch(async error=>{
   const state=await a.page.evaluate(()=>({hidden:document.hidden,modal:document.querySelector('.modal')?.textContent,status:document.querySelector('.puzzle-status')?.textContent}));
