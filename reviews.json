@@ -40769,10 +40769,10 @@
       "key": "puzzle:clock",
       "revision": "3f445893a013f71d",
       "status": "improve",
-      "note": "Die uhr schaukelt hin und her ohne die eule, fixe das",
-      "at": "2026-12-29T20:13:01.212Z",
+      "note": "Auch pysik zwischen uhr und fuchs stimmt nicht, die beiden überlappen sich teilweilse",
+      "at": "2026-12-29T20:15:32.979Z",
       "seen": true,
-      "operation": "2b1a3dcc-1c96-46da-9168-b54e97464b48"
+      "operation": "4a7805be-9af2-4678-aa7d-b9176c306f22"
     },
     "clock/time-720@ebb2a9603ee6422a": {
       "key": "clock/time-720",
@@ -41270,6 +41270,15 @@
       "at": "2026-12-27T21:19:25.312Z",
       "seen": true,
       "operation": "7e402354-413c-412b-ac19-878ecac23703"
+    },
+    {
+      "key": "puzzle:clock",
+      "revision": "3f445893a013f71d",
+      "status": "improve",
+      "note": "Die uhr schaukelt hin und her ohne die eule, fixe das",
+      "at": "2026-12-29T20:13:01.212Z",
+      "seen": true,
+      "operation": "2b1a3dcc-1c96-46da-9168-b54e97464b48"
     }
   ],
   "deletedNotes": [
