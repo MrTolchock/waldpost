@@ -38,27 +38,36 @@
     for(const value of q.choices.slice().sort((a,b)=>a-b)){let node;node=button(String(value),()=>when(()=>lay(value,node)),'bd-number');node.dataset.answer=value;drag(node,(x,y)=>when(()=>lay(value,node,x,y)));answers.append(node);}
     laid=[...answers.children].find(n=>Number(n.dataset.answer)===session.work.laid)||null;laid?.classList.add('is-away');
   }
-  async function lay(value,node,x=0,y=0){
-    const mine=run;S().hold(true);laid?.classList.remove('is-away');laid=node;S().board.thing.mine.v!==null&&S().board.thing.put(null);
+  /** The card flies from its place in the row onto the scale (`on`), or from there back to its place. */
+  async function fly(node,on,x=0,y=0){
     const from=node.getBoundingClientRect(),[left,top]=spot(from.left+x,from.top+y),[right]=spot(from.right+x,0),to=S().slot(),width=right-left,height=width*node.offsetHeight/node.offsetWidth,k=width/node.offsetWidth;
-    const fly=node.cloneNode(true);fly.classList.add('bd-fly');fly.setAttribute('aria-hidden','true');fly.tabIndex=-1;Object.assign(fly.style,{left:left+'px',top:top+'px',width:node.offsetWidth+'px',height:node.offsetHeight+'px',transformOrigin:'0 0',transform:'scale('+k+')'});page.append(fly);node.classList.add('is-away');
-    const end=to.w/width*k;
-    await fly.animate([{transform:'scale('+k+')'},{transform:'translate('+(to.x-left-to.w/2)+'px,'+(to.y-top-height*to.w/width/2)+'px) scale('+end+')'}],{duration:calm()?1:380,easing:'cubic-bezier(.4,.1,.3,1)',fill:'forwards'}).finished.catch(()=>{});
-    if(mine!==run||!alive){fly.remove();return;}
-    S().put(value);session.work.laid=value;persist();FK.playLog?.place?.('card',{value});requestAnimationFrame(()=>requestAnimationFrame(()=>fly.remove()));
-    const diff=S().diff;if(diff)wrong(value,diff>0?'Die rechte Seite ist zu schwer.':'Die rechte Seite ist zu leicht.');
-    later(()=>{if(mine!==run)return;S().hold(false);if(!diff)solved(node,value);},calm()?150:diff?450:1300);
+    const card=node.cloneNode(true);card.classList.remove('is-away');card.classList.add('bd-fly');card.setAttribute('aria-hidden','true');card.tabIndex=-1;Object.assign(card.style,{left:left+'px',top:top+'px',width:node.offsetWidth+'px',height:node.offsetHeight+'px',transformOrigin:'0 0',transform:'scale('+k+')'});page.append(card);
+    const way=[{transform:'scale('+k+')'},{transform:'translate('+(to.x-left-to.w/2)+'px,'+(to.y-top-height*to.w/width/2)+'px) scale('+to.w/width*k+')'}];
+    await card.animate(on?way:way.reverse(),{duration:calm()?1:380,easing:'cubic-bezier(.4,.1,.3,1)',fill:'forwards'}).finished.catch(()=>{});return card;
   }
-  // ── Waage with the little frogs: they leap on, or off, as many as she says; the scale shows whether it is right. ──
-  const sentence=(q,n)=>{const few=Math.min(q.left,q.right),many=Math.max(q.left,q.right);return q.more?many+' − '+n+' = '+few:few+' + '+n+' = '+many;};
+  async function lay(value,node,x=0,y=0){
+    const mine=run;S().hold(true);laid?.classList.remove('is-away');laid=node;if(S().board.thing.mine.v!==null)S().board.thing.put(null);
+    const flown=fly(node,true,x,y);node.classList.add('is-away');const card=await flown;
+    if(mine!==run||!alive){card.remove();return;}
+    S().put(value);session.work.laid=value;persist();FK.playLog?.place?.('card',{value});requestAnimationFrame(()=>requestAnimationFrame(()=>card.remove()));
+    const diff=S().diff;if(diff)wrong(value,diff>0?'Die rechte Seite ist zu schwer.':'Die rechte Seite ist zu leicht.');
+    later(()=>{if(mine!==run)return;S().hold(false);if(!diff)solved(node,value);},calm()?150:450);
+  }
+  /** A tap on the card in the scale: it goes back to its place among the others. */
+  async function takeBack(){
+    const node=laid,mine=run;if(!node)return;laid=null;delete session.work.laid;persist();S().hold(true);const flown=fly(node,false);S().take();const card=await flown;card.remove();
+    if(mine!==run||!alive)return;node.classList.remove('is-away');S().hold(false);
+  }
+  // ── Waage with the little frogs: as many as she says leap off the heavier side; the scale shows whether it is right. ──
+  const sentence=(q,n)=>{return Math.max(q.left,q.right)+' − '+n+' = '+Math.min(q.left,q.right);};
   function renderFrogs(q){
     ask.textContent=q.prompt;
     for(const value of q.choices.slice().sort((a,b)=>a-b)){let node;node=button(String(value),()=>when(()=>{
       const mine=run;for(const b of answers.children)b.classList.remove('is-chosen');
-      if(value===q.answer){solved(node,value,done=>S().hop(value,()=>{if(mine!==run||!alive)return;words(sentence(q,value),q.more?(value===1?'1 Frosch mehr.':value+' Frösche mehr.'):'Beide Seiten sind gleich schwer.');ask.classList.add('is-good');done();}),2100);return;}
+      if(value===q.answer){solved(node,value,done=>S().hop(value,()=>{if(mine!==run||!alive)return;words(sentence(q,value),value===1?'1 Frosch mehr.':value+' Frösche mehr.');ask.classList.add('is-good');done();}),2100);return;}
       node.classList.add('is-chosen');S().hop(value,()=>{
         if(mine!==run||!alive)return;node.classList.remove('is-chosen');node.classList.add('is-wrong');node.disabled=true;FK.sound.undo();S().shrug();
-        const over=value>q.answer;wrong(value,q.more?(over?'Jetzt sind es zu wenige.':'Es sind noch zu viele.'):over?'Das sind zu viele.':'Es fehlen noch Frösche.');});
+        wrong(value,value>q.answer?'Jetzt sind es zu wenige.':'Es sind noch zu viele.');});
     }),'bd-number');node.dataset.answer=value;answers.append(node);}
   }
   function drag(node,drop){
@@ -157,7 +166,7 @@
       page=h('div',{class:'bd-page'},touch,gate,low,cover,h('div',{class:'puzzle-context bd-back'},backButton),context,status);root.append(page);FK.play.bindTouch(root);
       page.addEventListener('pointerdown',event=>{if(!event.target.closest('button')&&S()?.skip()){event.stopPropagation();event.preventDefault();}},true);
       touch.addEventListener('pointerdown',event=>{if(locked||!event.isPrimary||!S()?.on)return;const at=spot(event.clientX,event.clientY);
-        if(question?.kind==='balance'){if(S().take(...at)){laid?.classList.remove('is-away');laid=null;delete session.work.laid;persist();}return;}
+        if(question?.kind==='balance'){if(S().laid(...at))when(takeBack);return;}
         if(question?.kind==='syllable'){event.preventDefault();drummed(S().strike(...at));return;}
         if(S().grip(...at)){touch.setPointerCapture(event.pointerId);touch.classList.add('is-held');event.preventDefault();}});
       touch.addEventListener('pointermove',event=>{if(event.isPrimary&&touch.classList.contains('is-held'))S().pull(...spot(event.clientX,event.clientY));});

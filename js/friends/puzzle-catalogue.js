@@ -21,7 +21,7 @@
     hide:['Optionale Gedächtnisübung','Verstecke wiederfinden','Drei bis fünf Eicheln in 9 oder 12 Löchern; das Kind deckt sie selbst zu; kein Zeitlimit'],
     bridge:['MA.1.A.3.a; MA.1.A.4.a','Zahlen zerlegen','Lücke 6–15 Felder; zwei oder drei Stämme von 1 bis 9 Feldern; oft mehrere richtige Lösungen'],
     // Version 14 (owner, 28 Dec 2026): played in the forest itself (js/screens/board.js).
-    balance:['MA.1.A.1.a; MA.1.A.4.b; MA.1.A.3 (Übung)','Herausfinden, wie viel fehlt oder zu viel ist, bis beide Seiten gleich schwer sind','Leicht: bis 10 Frösche je Seite, einige fehlen oder sind mehr. Danach: Zahlen bis 20 auf beiden Seiten; eine Zahl fehlt; höchstens zwei Karten je Seite'],
+    balance:['MA.1.A.1.a; MA.1.A.4.b; MA.1.A.3 (Übung)','Zwei Mengen vergleichen und den Unterschied bestimmen; eine fehlende Zahl finden, bis beide Seiten gleich schwer sind','Leicht: bis 10 Frösche je Seite, auf einer sind mehr. Danach: Zahlen bis 20 auf beiden Seiten; eine Zahl fehlt; höchstens zwei Karten je Seite'],
     clock:['MA.3.A.2 (Unterstützung)','Uhrzeiten einstellen','Zeigeruhr; volle, halbe und Viertelstunden, einzelne auf fünf Minuten genau'],
   };
   const pools={},clone=v=>JSON.parse(JSON.stringify(v));
@@ -191,9 +191,6 @@
     ["Wer baut einen Damm aus Ästen?","beaver","cat","bee"]
   ];
   animalQuestions.forEach((q,i)=>{if(!q)return;const [text,answer,wrong,other]=q;add('friends-hedgehog','nature-question-'+i,text,{kind:'reading',prompt:'Welches Tier passt?',text,answer,choices:[answer,wrong,other]});});
-  // Harder maths (owner, 21 Dec 2026, M5): up to 20 places; at most 8 still missing.
-  // Waage, easy Aufgaben with little frogs (owner, 29 Dec 2026). They come from Mengen ergänzen and keep its IDs. The side where some are missing changes.
-  for(let total=5;total<=10;total++)for(let filled=1;filled<total;filled++){const [left,right]=(total*3+filled*5+Math.floor(filled/2))%2?[total,filled]:[filled,total];add('rocket',total+'-'+filled,filled+' und '+total+' Frösche, '+(total-filled)+(total-filled===1?' fehlt':' fehlen'),{kind:'frogs',prompt:'Wie viele Frösche fehlen?',left,right,answer:total-filled,choices:numeric(total-filled,10)});}
   for(let friends=2;friends<=4;friends++)for(let each=1;each<=Math.floor(20/friends);each++){
     add('picnic',friends+'-'+each,friends+' Freunde, '+(friends*each)+' Beeren',{kind:'picnic',prompt:'Teile alle Beeren gerecht auf.',friends,each,total:friends*each,answer:each});
   }
@@ -321,11 +318,12 @@
   [23,29,30,31,34,39,40,41,45,47,49,50,51,52,56,59,60,61,64,68,69,70,71,73,77,79,80,81,85,88,89,90,91,94,96,99].forEach((n,i)=>{const given=i%2?'left':null;
     add('neighbours',n+'-'+(given||'both'),'Mitte '+n+(given?' / Vorgänger gegeben':''),{kind:'neighbours',prompt:given==='left'?'Welche Zahl kommt danach?':'Welche Zahlen kommen davor und danach?',n,given,answer:[n-1,n+1],choices:neighbourChoices(n,given)});});
   for(let n=1;n<=18;n++)for(const given of [null,'left'])add('neighbours',n+'-'+(given||'both'),'Mitte '+n+(given?' / Vorgänger gegeben':''),{kind:'neighbours',prompt:given==='left'?'Welche Zahl kommt danach?':'Welche Zahlen kommen davor und danach?',n,given,answer:[n-1,n+1],choices:neighbourChoices(n,given)});
-  // Waage: which side is heavier, and by how many frogs (from Mengen vergleichen, whose IDs they keep).
-  // 25 Nov (owner, release review C-6): either side can be bigger by 1, 2 or 3 (left 11, right 11),
-  // so no fixed difference gives the answer away. Kept pairs keep their IDs.
-  const comparePairs=[[2,1],[1,3],[2,4],[3,2],[3,4],[4,3],[4,7],[5,3],[5,6],[5,8],[6,3],[6,8],[7,6],[7,9],[7,10],[8,5],[8,6],[8,9],[9,7],[9,10],[10,7],[10,9]];
-  for(const [a,b]of comparePairs)add('compare',a+'-'+b,a+' und '+b+' Frösche, '+Math.abs(a-b)+' mehr',{kind:'frogs',more:true,prompt:'Wo sind mehr Frösche? Wie viele mehr?',left:a,right:b,answer:Math.abs(a-b),choices:numeric(Math.abs(a-b),10)});
+  // Waage with little frogs (owner, 29 Dec 2026): one question for all of them, which side has more and by how many. Every pair of
+  // amounts up to 10 stands there once. The first come from Mengen vergleichen, the others from Mengen ergänzen; both keep their IDs.
+  const frogs=(pool,key,left,right)=>{const more=Math.abs(left-right);add(pool,key,left+' und '+right+' Frösche, '+more+' mehr',{kind:'frogs',prompt:'Wo sind mehr Frösche? Wie viele mehr?',left,right,answer:more,choices:numeric(more,10)});};
+  const comparePairs=[[2,1],[1,3],[2,4],[3,2],[3,4],[4,7],[5,3],[5,6],[6,3],[7,6],[8,5],[8,6],[8,9],[9,7],[9,10],[10,7]];
+  for(const [a,b]of comparePairs)frogs('compare',a+'-'+b,a,b);
+  for(let many=5;many<=10;many++)for(let few=1;few<many;few++)if(!comparePairs.some(p=>Math.max(...p)===many&&Math.min(...p)===few)){const turned=(many*3+few*5+Math.floor(few/2))%2;frogs('rocket',many+'-'+few,turned?many:few,turned?few:many);}
   const mirrorMasks=[7,56,448,73,146,292,273,84,15,30,60,120,240,480,31,62,124,248,496,91,182,364,341,170,85,340,325,387,457,199];
   mirrorMasks.forEach((mask,n)=>{const left=Array.from({length:9},(_,i)=>i).filter(i=>mask&(1<<i));add('mirror','grid-'+mask,'Blattmuster '+(n+1),{kind:'mirror',prompt:'Ergänze rechts das Spiegelbild.',width:3,rows:3,left,answer:left.map(i=>Math.floor(i/3)*3+2-i%3).sort((a,b)=>a-b)});});
   // 23 November review: number cards stand in ascending order, so each Aufgabe gets its own window of numbers.
@@ -355,7 +353,7 @@
     [490,'Um 10 nach 8 läutet die Glocke.'],[595,'Um 5 vor 10 packt der Fuchs den Rucksack.'],[860,'Um 20 nach 2 kommt der Bus.'],[950,'Um 10 vor 4 findet die Maus einen Apfel.'],[1060,'Um 20 vor 6 am Abend kommt der Dachs aus dem Bau.']
   ];
   times.forEach(([answer,text,start],i)=>add('clock','time-'+answer,text,{kind:'clock',prompt:'Stelle die Uhr.',text,answer,start:start??Math.floor(answer/30)*30-[60,90,120][i%3]}));
-  const slotSalts={count:'39:',add:'24:',subtract:'949:',rocket:'127:',compare:'5:','neighbours-both':'25:','neighbours-left':'13:','neighbours-hundred-both':'10:','neighbours-hundred-left':'47:'};
+  const slotSalts={count:'39:',add:'24:',subtract:'949:',rocket:'7:',compare:'50:','neighbours-both':'25:','neighbours-left':'13:','neighbours-hundred-both':'10:','neighbours-hundred-left':'47:'};
   function balanceSlots(pool,items,slots,apply){for(const it of items){const allowed=slots(it);apply(it,allowed[spread(slotSalts[pool]+it.id)%allowed.length]);}}
   const numberWindows={count:[0,20],add:[0,20],subtract:[0,10],rocket:[1,10],compare:[1,10]};   // no frog at all is no answer: something must leap
   // Subtraction from more than 10 fish (21 Dec 2026) may show cards up to 20; the window of every older Aufgabe stays as it was.

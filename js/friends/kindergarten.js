@@ -33,7 +33,7 @@
     picnic:{'0.2':'Bis 8 gerecht verteilen','0.3':'Bis 12 gerecht verteilen','0.4':'Bis 16 gerecht verteilen','1.1':'Bis 20 gerecht verteilen'},
     'friends-ibex':{'0.2':'Reihen mit zwei Dingen ergänzen','0.3':'Reihen mit drei Dingen ergänzen, Muster aus zwei Dingen fortsetzen','0.4':'Muster aus drei Dingen fortsetzen','1.1':'Muster mit vier Dingen fortsetzen','1.2':'Muster mit drei Dingen weiterbauen'},
     count:{'0.3':'Bis 8 zählen','0.4':'Bis 10 zählen','1.1':'Bis 12 zählen','1.2':'Bis 15 zählen'},
-    balance:{'0.2':'Sehen, wie viele fehlen oder mehr sind (bis 5)','0.3':'Bis 10 kleine Unterschiede bestimmen','0.4':'Bis 10 grosse Unterschiede bestimmen'},
+    balance:{'0.2':'Sehen, wie viele mehr es sind (bis 5)','0.3':'Bis 10 kleine Unterschiede bestimmen','0.4':'Bis 10 grosse Unterschiede bestimmen'},
     neighbours:{'0.3':'Die Zahl danach (bis 10)','0.4':'Beide Zahlennachbarn bis 10','1.1':'Die Zahl danach (bis 20)','1.2':'Beide Zahlennachbarn bis 20','1.4':'Die Zahl danach (bis 100)','2.1':'Beide Zahlennachbarn bis 100'},
     add:{'0.4':'Plus bis 5','1.1':'Plus bis 10, minus bis 5','1.2':'Minus bis 10','1.3':'Plus bis 20 ohne Zehnerübergang'},
     robot:{'0.3':'Das Reh Schritt für Schritt führen','0.4':'Das Reh einen langen Weg führen','1.1':'Einen Weg bis 5 Schritte planen','1.2':'Einen Weg bis 7 Schritte planen','1.3':'Lange Wege mit Umweg planen'}

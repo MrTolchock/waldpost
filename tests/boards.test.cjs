@@ -10,16 +10,14 @@ test('Waage: exactly one card makes both sides equally heavy',()=>{
  }
  assert.ok(Math.max(...slots)<=12,'the place of the right card gives nothing away: '+slots);
 });
-test('Waage with frogs: the missing ones make it level, or the answer says how many more there are; never more than ten on a side',()=>{
- const items=C.iterations('balance').filter(it=>it.question.kind==='frogs');assert.equal(items.length,61);
- const {items:before}=(()=>{const {FK:F}=setup();return {items:new Set(F.puzzleCatalogue.iterations('balance').map(it=>it.id))};})();assert.equal(before.size,89);
+test('Waage with frogs: one question for all, how many more there are; every pair of amounts up to ten once',()=>{
+ const items=C.iterations('balance').filter(it=>it.question.kind==='frogs');assert.equal(items.length,44);assert.equal(C.iterations('balance').length,72);
+ assert.equal(new Set(items.map(it=>it.question.prompt)).size,1);assert.equal(new Set(items.map(({question:q})=>Math.max(q.left,q.right)+'-'+Math.min(q.left,q.right))).size,44);
  for(const {id,question:q}of items){
-  const [a,b]=id.split('/')[1].split('-').map(Number),d=Math.abs(q.left-q.right);assert.equal(q.answer,d,id);assert.ok(d>0&&Math.max(q.left,q.right)<=10&&Math.min(q.left,q.right)>0,id);
-  if(q.more){assert.ok(id.startsWith('compare/'));assert.deepEqual([q.left,q.right],[a,b],id);}else{assert.ok(id.startsWith('rocket/'));assert.deepEqual([Math.max(q.left,q.right),Math.min(q.left,q.right)],[a,b],id);}
+  assert.deepEqual(id.split('/')[1].split('-').map(Number).sort((a,b)=>a-b),[q.left,q.right].sort((a,b)=>a-b),id);assert.equal(q.answer,Math.abs(q.left-q.right),id);assert.ok(q.answer>0&&Math.max(q.left,q.right)<=10&&Math.min(q.left,q.right)>0,id);
   assert.deepEqual([...q.choices],[0,1,2].map(i=>q.choices[0]+i),id);assert.ok(q.choices[0]>=1&&q.choices.includes(q.answer),id);
  }
- // the heavier side stands left as often as right, so the side gives nothing away
- for(const more of [true,false]){const l=items.filter(it=>!!it.question.more===more),left=l.filter(it=>it.question.left>it.question.right).length;assert.ok(left>l.length*.35&&left<l.length*.65,left+' of '+l.length);}
+ const left=items.filter(it=>it.question.left>it.question.right).length;assert.ok(left>15&&left<29,'the heavier side stands left as often as right: '+left);
 });
 test('Walduhr: every sentence names the time of its Aufgabe, in steps the hands can reach',()=>{
  const named=t=>{ // the time as the sentence says it, in minutes on a dial of twelve hours

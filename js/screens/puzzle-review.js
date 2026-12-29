@@ -13,7 +13,7 @@
     'friends-ibex':'Zuerst vergleicht das Kind drei Reihen mit zwei oder drei verschiedenen Waldgegenständen und ergänzt die dritte, sodass sie dieselben Dinge enthält wie die erste. Danach erkennt es wiederkehrende Gruppen aus Stein, Tanne und Blume und ergänzt ein fehlendes Bild innerhalb oder am Ende des Musters oder baut das Muster weiter.',
     'friends-badger':'Das Kind liest einen kurzen Satz oder eine Naturfrage und wählt das passende Bild: Tiere und ihre Handlungen, Merkmale, Lebensräume und Nahrung, Wachstum und Wetter sowie Farbwörter.',
     count:'Das Kind unterscheidet Marienkäfer von anderen kleinen Tieren und zählt gezielt nur die gesuchte Menge.',
-    balance:'Das Kind sieht, welche Seite der Waage schwerer ist, und bestimmt, wie viele Frösche fehlen oder mehr sind; so viele springen dann. Bei den schwierigeren Aufgaben hängen Zahlen an der Waage, und es legt die fehlende dazu. Die Waage zeigt immer, ob es stimmt.',
+    balance:'Das Kind sieht, welche Seite der Waage schwerer ist, und bestimmt, wie viele Frösche dort mehr sitzen; so viele springen dann ins Wasser. Bei den schwierigeren Aufgaben hängen Zahlen an der Waage, und es legt die fehlende dazu. Die Waage zeigt immer, ob es stimmt.',
     add:'Das Kind öffnet die Baumstämme vor dem Teich: Fische schwimmen dazu oder hinaus. Es bestimmt, wie viele es danach sind. In jeder Hälfte des Teichs haben zehn Fische Platz, so sieht es die Zehn und was darüber ist.',
     pattern:'Das Kind erkennt die wiederkehrende Einheit eines Musters und setzt die Folge nach derselben Regel fort.',
     nature:'Das Kind liest einen kurzen Hinweis und findet das passende Tierbild.',

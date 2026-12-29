@@ -87,7 +87,7 @@
       case 'add':return q.a+' + '+q.b;
       case 'subtract':return q.a+' − '+q.b;
       case 'count':return q.count+' Marienkäfer zählen';
-      case 'frogs':return q.more?q.left+' und '+q.right+' Frösche: wie viele mehr?':'Von '+Math.min(q.left,q.right)+' auf '+Math.max(q.left,q.right)+' Frösche ergänzen';
+      case 'frogs':return q.left+' und '+q.right+' Frösche: wie viele mehr?';
       case 'neighbours':return q.given==='left'?'Die Zahl nach '+q.n:'Die Nachbarn von '+q.n;
       case 'picnic':return q.text?'«'+q.text+'»':q.total+' Beeren auf '+q.friends+' Freunde verteilen';
       case 'reading':case 'colours':return '«'+q.text+'»';

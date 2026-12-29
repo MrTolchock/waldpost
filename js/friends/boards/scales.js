@@ -114,7 +114,7 @@ export function createScales({forest, renderer, font = 'Andika', free, heard = (
   /** After the opening: the frogs leap on. */
   function begin() { if (kind === 'frogs') { gather(); moving = true; } }
   /** `n` frogs come to the lighter side, or go from the heavier one; `then` when the scale has come to rest. */
-  function hop(n, then) { const L = task.left, R = task.right, light = L < R ? 0 : 1; want[0] = L; want[1] = R; if (task.more) want[1 - light] = Math.max(0, want[1 - light] - n); else want[light] = want[light] + n; told = then; settled = 0; if (calm) put(); else gather(.05); moving = true; }
+  function hop(n, then) { const L = task.left, R = task.right, heavy = L < R ? 1 : 0; want[0] = L; want[1] = R; want[heavy] = Math.max(0, want[heavy] - n); told = then; settled = 0; if (calm) put(); else gather(.05); moving = true; }
   function stepWay(dt) {
     if (way) { way.t += dt; const u = clamp(way.t / (way.down ? .75 : 1.0)); own = DOWN * (way.down ? u * u : (1 - u) ** 2.4); if (u === 1) { if (way.down) { const q = next; next = null; build(q); for (const f of herd) if (f.where !== 'pond') Object.assign(f, {where: 'pond', trip: null}); landed[0] = landed[1] = 0; lean(); tip = to; vt = 0; way = {t: 0, down: false}; heard('pull'); } else { way = null; own = 0; if (kind === 'frogs') gather(); } } settled = 0; return; }
     if (!moving) return; if (herd.some(f => f.trip)) { settled = 0; return; } settled += dt; if (settled > .22 && Math.abs(tip - to) < .02 && Math.abs(vt) < .16 || settled > 1.2 || calm) { moving = false; const then = told; told = null; then?.(); }

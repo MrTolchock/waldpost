@@ -62,7 +62,7 @@ export function createBoardStage({canvas, forest, weather, renderer, picture, pe
     if (right && (right -= dt) <= 0) { right = 0; B.again(); if (!last) B.away(); }
     if (!api.busy && !B.out && !replay && !B.returning) { idle += dt; if (idle > 1.2) { idle = -2.2; if (!calm()) B.stir(); } }
   }
-  const leap = () => { if (at === PLACES.pond && !calm()) { leapt = 1.3; sound('frog', .5, {at: .05}); return; } if (at === PLACES.lake && !calm()) { leapt = 1.1; sound('plop', .8, {at: .82}); } };
+  const leap = () => { if (at === PLACES.pond && !calm()) { leapt = 1.3; return; } if (at === PLACES.lake && !calm()) { leapt = 1.1; sound('plop', .8, {at: .82}); } };
   /** One step of the camera's way: 'in' at the start of a Rätsel, 'out' after its last Aufgabe, 'up' when she leaves. */
   function roll(dt) {
     if (!film || growing) return; film.t += dt; const t = film.t, then = film.then;
@@ -127,11 +127,13 @@ export function createBoardStage({canvas, forest, weather, renderer, picture, pe
     /** Where the next card belongs, in the canvas's own pixels, and how wide a card is there. */
     slot() { const m = B.thing.slot(), p = B.toScreen(m); return {x: p.x, y: p.y, w: p.k * B.CARD.w * 1.12}; },
     hold(yes) { laying = yes; },
-    /** The little frogs leap: `n` onto the lighter side, or from the heavier one; `then` when the scale has come to rest. */
+    /** The little frogs leap: `n` from the heavier side into the water; `then` when the scale has come to rest. */
     hop(n, then) { act = null; B.hop(n, then); },
     put(value) { B.thing.put(value); sound('land', .25); if (B.thing.diff) sound('creak', .8, {at: .05}); },
-    /** A tap on the card in the scale takes it off again; whether one was hit. */
-    take(x, y) { if (this.busy || at !== PLACES.pond || B.thing.mine.v === null) return false; const c = B.toScreen(B.thing.slot()); if (Math.abs(x - c.x) > Math.max(26, c.k * .26) || Math.abs(y - c.y) > Math.max(26, c.k * .22)) return false; B.thing.put(null); sound('pop', .5); return true; },
+    /** Whether a point of the canvas lies on the card she laid. */
+    laid(x, y) { if (at !== PLACES.pond || !B.thing || B.thing.mine.v === null) return false; const c = B.toScreen(B.thing.slot()); return Math.abs(x - c.x) <= Math.max(30, c.k * .3) && Math.abs(y - c.y) <= Math.max(30, c.k * .26); },
+    /** That card leaves the scale again. */
+    take() { B.thing.put(null); sound('pop', .5); },
     /* the Walduhr: a finger on the hand she means turns it, in the canvas's own pixels */
     dial(x, y) { const c = B.toScreen(B.thing.face); return [Math.atan2(x - c.x, c.y - y) * 180 / Math.PI, Math.hypot(x - c.x, y - c.y) / (c.k * .78)]; },
     grip(x, y) { if (this.busy || at !== PLACES.tree) return false; const [a, r] = this.dial(x, y); if (r > 1.3) return false; const h = Math.abs(gap(a, time / 2)), m = Math.abs(gap(a, time * 6)); held = r < .56 && h < m + 8 || h < 16 && m > 30 ? 'hour' : 'minute'; was = a; return true; },

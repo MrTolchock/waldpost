@@ -14,7 +14,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
   const rest=async n=>{await page.waitForFunction(n=>FK.friendsBoards.on&&!FK.friendsBoards.busy&&!document.querySelector('.bd-low').classList.contains('is-hidden')&&!document.querySelector('.bd-cover').classList.contains('is-on')&&!document.querySelector('.bd-tile.is-right')&&FK.puzzleRounds.start(document.querySelector('.screen-board').dataset.game).round===n,n,{polling:100});};
   const task=()=>page.evaluate(g=>{const s=FK.puzzleRounds.start(g);return {...s.questions[s.round],round:s.round,work:s.work};},game);
   // The Waage shows cards and frogs in one round, so that it changes between the two and back.
-  if(game==='balance')await page.evaluate(()=>{const R=FK.puzzleRounds,s=R.start('balance'),all=FK.puzzleCatalogue.iterations('balance'),pick=['balance/8=5','rocket/9-5','compare/7-10','balance/8+4=6','rocket/10-7'].map(id=>all.find(it=>it.id===id));s.iterationIds=pick.map(it=>it.id);s.questions=pick.map(it=>JSON.parse(JSON.stringify(it.question)));R.save(s);});
+  if(game==='balance')await page.evaluate(()=>{const R=FK.puzzleRounds,s=R.start('balance'),all=FK.puzzleCatalogue.iterations('balance'),pick=['balance/8=5','rocket/9-5','compare/10-7','balance/8+4=6','rocket/9-6'].map(id=>all.find(it=>it.id===id));s.iterationIds=pick.map(it=>it.id);s.questions=pick.map(it=>JSON.parse(JSON.stringify(it.question)));R.save(s);});
   await open();
   // Once the cards are to be seen a tap counts, even while the picture still moves closer; a wrong card, taken off again.
   if(game==='balance'){await page.waitForFunction(()=>!document.querySelector('.bd-low').classList.contains('is-hidden'),null,{polling:50});const q=await page.evaluate(()=>FK.puzzleRounds.start('balance').questions[0]),v=q.choices.find(c=>c!==q.answer);
@@ -32,7 +32,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
      await open();await rest(0);assert.equal((await task()).work.laid,wrong,'the laid card is still there');}
     if(q.kind==='frogs'){ // a wrong number of frogs leaps and the scale stays crooked; the right number makes it level
      const wrong=q.choices.find(v=>v!==q.answer);assert.equal(await page.evaluate(()=>FK.friendsBoards.board.landed.join()),[q.left,q.right].join());
-     await page.locator(`.bd-tile[data-answer="${wrong}"]`).tap();await page.waitForFunction(()=>/fehlen noch|zu viele|zu wenige/.test(document.querySelector('.screen-board [role=status]').textContent));assert.notEqual(await page.evaluate(()=>FK.friendsBoards.board.thing.diff),0);}
+     await page.locator(`.bd-tile[data-answer="${wrong}"]`).tap();await page.waitForFunction(()=>/zu viele|zu wenige/.test(document.querySelector('.screen-board [role=status]').textContent));assert.notEqual(await page.evaluate(()=>FK.friendsBoards.board.thing.diff),0);}
     await page.locator(`.bd-tile[data-answer="${q.answer}"]`).tap();
     if(q.kind==='frogs'){await page.waitForFunction(()=>document.querySelector('.bd-ask.is-good'));assert.equal(await page.evaluate(()=>FK.friendsBoards.board.thing.diff),0);}
    }else if(game==='add'){
