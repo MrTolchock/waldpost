@@ -6,8 +6,6 @@ for(const dev of devs.split(','))for(const v of variants.split(',')){
  const {ctx,page,games,play}=await open(b,DEV[dev],v==='vorschlag'?css:null);
  for(const g of games){await play(g.id);await page.screenshot({path:`${out}/${g.id}-${dev}-${v}.jpg`,type:'jpeg',quality:82});
   const act=page.locator('.screen:not([hidden])');
-  if(g.id==='treasure'){await act.getByRole('button',{name:'Ich habe sie mir gemerkt',exact:true}).click({force:true});
-   await page.waitForTimeout(500);await page.screenshot({path:`${out}/treasure_auswahl-${dev}-${v}.jpg`,type:'jpeg',quality:82});}
  }
  const act=page.locator('.screen:not([hidden])');
  for(const combo of ['2x10','3x6','4x5']){

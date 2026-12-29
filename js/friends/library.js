@@ -28,8 +28,8 @@ const games=[
     "id": "count",
     "host": "hedgehog",
     "title": "Mengen gezielt zählen",
-    "picture": "ladybird",
-    "screen": "puzzle"
+    "picture": "forest-nut",
+    "screen": "board"
   },
   {
     "id": "add",
@@ -61,10 +61,10 @@ const games=[
   },
   {
     "id": "treasure",
-    "host": "squirrel",
+    "host": "hedgehog",
     "title": "Gegenstände merken",
     "picture": "forest-basket",
-    "screen": "puzzle"
+    "screen": "board"
   },
   {
     "id": "neighbours",

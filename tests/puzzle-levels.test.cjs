@@ -22,8 +22,8 @@ test('every Aufgabe of every Rätsel has a level, a subject and a written rule',
  }
  // Spot checks of the rules against the Aufgaben themselves.
  const of=(id,key)=>L.level(id,C.iterations(id).find(it=>it.id===key));
- assert.equal(of('count','count/6-2'),'1.1');assert.equal(of('count','count/15-4'),'1.2');
- assert.equal(of('balance','rocket/7-3'),'1.2');assert.equal(of('balance','compare/10-7'),'1.3');assert.equal(L.range('balance').text,'Stufe 1.2–2.1');assert.equal(L.range('treasure').text,'Merkstufe 1');
+ assert.equal(of('count','count/6-2'),'1.1');assert.equal(of('count','count/15-4'),'1.2');assert.equal(of('count','count/42-0'),'1.3');assert.equal(of('count','count/lege-34'),'1.4');assert.equal(of('treasure','treasure/5-0'),'M2');
+ assert.equal(of('balance','rocket/7-3'),'1.2');assert.equal(of('balance','compare/10-7'),'1.3');assert.equal(L.range('balance').text,'Stufe 1.2–2.1');assert.equal(L.range('treasure').text,'Merkstufe 1–3');
 });
 
 test('the level decision is separate: Aufgaben approvals, release and play stay as they are',()=>{
