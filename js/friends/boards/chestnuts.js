@@ -142,6 +142,8 @@ export function createNuts({forest, renderer, free, heard = () => {}}) {
       const w = waiting(true); if (w.length && inside(rect(heap(true, 0), STEP[1] * w.length), x, y, 10)) return addFull() ? 'full' : null;
       for (const t of row) if (!t.trip && inside(rect(t.p, TRAY.h), x, y)) return t.stock ? dropFull(t) && 'less' : giveBack(t) && 'less'; return null;
     },
+    /** One move towards `n` chestnuts in the boards, as she would make it; false when nothing is left to do. */
+    mend(n) { const full = row.filter(t => t.stock), own = row.find(t => !t.stock), tens = Math.floor(n / 10), ones = n % 10; if (full.length > tens) return dropFull(full.at(-1)); if (full.length < tens) return addFull(); if (own && load(own) > ones) return giveBack(own); return (own ? load(own) : 0) < ones && nuts.some(m => m.on === 'stump' && !m.trip && take(m)); },
     /** She has not begun yet: a few chestnuts stir. */
     stir() { const l = nuts.filter(n => n.on === 'stump' && !n.trip); for (let i = 0; i < l.length; i += 3) { l[i].v = .55; l[i].vt = 2; } if (q.lay) { const t = waiting(true).at(-1); if (t) { t.v = .4; for (const n of t.nuts) n.v = .5; } } },
     step(dt, t) { time = t; for (let left = dt; left > 1e-6;) { const h = Math.min(left, 1 / 90); left -= h; settle(h); } PL.count.step(dt, t, calm); },

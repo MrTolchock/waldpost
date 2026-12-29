@@ -24,7 +24,7 @@ const gap = (a, b) => ((a - b) % 360 + 540) % 360 - 180;
 
 export function createBoardStage({canvas, forest, weather, renderer, picture, perf, outside}) {
   const FK = window.FK, calm = () => FK.reduced;
-  const made = {}; let at = PLACES.tree, B = null, on = null, home = null, film = null, act = null, growing = 0, shown = false, W = 0, H = 0, clock = 0, turn = 0, back = null, held = null, was = 0, time = 0, scaler = null, laying = false, wanted = null, visit = 0, there = false, leapt = 0, shows = null, waits = 0, gate = '', replay = null, right = 0, last = false, bob = 0, idle = 0;
+  const made = {}; let at = PLACES.tree, B = null, on = null, home = null, film = null, act = null, growing = 0, shown = false, W = 0, H = 0, clock = 0, turn = 0, back = null, held = null, was = 0, time = 0, scaler = null, laying = false, wanted = null, visit = 0, there = false, leapt = 0, shows = null, waits = 0, gate = '', replay = null, mending = null, right = 0, last = false, bob = 0, idle = 0;
   const pen = createPen();
   const load = place => made[place] ||= PLACES[place].make().then(create => create({forest, renderer, free: () => on.free(), heard})).catch(error => { made[place] = null; throw error; });
   const igel = () => at === PLACES.stump || at === PLACES.bank; let knocked = 0;
@@ -67,7 +67,7 @@ export function createBoardStage({canvas, forest, weather, renderer, picture, pe
   }
   /** What goes on at the drum by itself: the finished word syllable by syllable, the acorns on their way back, a little stir before she begins. */
   function drums(dt) {
-    if (replay && B.resting) { const R = replay; R.t += dt; while (R.k < R.n && R.t >= R.k * BEAT) { sound('drum', .85, {low: 1, high: 1, own: true}); B.echo(R.k); R.on(R.k++); } if (R.t > R.n * BEAT + .12) { replay = null; R.then(); } }
+    if (replay && B.resting) { const R = replay; R.t += dt; while (R.k < R.n && R.t >= R.k * BEAT) { sound('drum', .85, {low: 1, high: 1, own: true}); if (R.throws) B.beat(0, .08); else B.echo(R.k); R.on(R.k++); } if (R.t > R.n * BEAT + .12) { replay = null; R.then(); } }
     if (right && (right -= dt) <= 0) { right = 0; B.again(); if (!last) B.away(); }
     if (!api.busy && !B.out && !replay && !B.returning) { idle += dt; if (idle > 1.2) { idle = -2.2; if (!calm()) B.stir(); } }
   }
@@ -78,10 +78,10 @@ export function createBoardStage({canvas, forest, weather, renderer, picture, pe
   }
   /** What goes on there by itself: the counting at the end, the chestnuts that hop off, a little stir before she begins. */
   function tidies(dt) {
-    on.state();
+    on.state(); if (mending && (mending.wait -= dt) <= 0) { const M = mending; if (B.mend(M.goal)) { M.wait = .2; bob = 1; sound('pop', .4); } else if (B.resting) { mending = null; M.then(); } }
     if (replay) { const R = replay; R.t += dt; while (R.k < R.n && R.t >= R.k * COUNT) { sound('knock', .5, {low: .9 + .06 * R.k, high: .92 + .06 * R.k}); B.tell(R.what[R.k]); bob = 1; R.on(R.k++); } if (R.t > R.n * COUNT + .1) { replay = null; R.then(); } }
     if (right && (right -= dt) <= 0) { right = 0; if (at === PLACES.stump && !last) B.away(); }
-    if (!api.busy && !replay && !right && B.resting && (at === PLACES.stump ? !B.went : !B.packed.length)) { idle += dt; if (idle > 1.6) { idle = -2.4; if (!calm()) B.stir(); } }
+    if (!api.busy && !replay && !mending && !right && B.resting && (at === PLACES.stump ? !B.went : !B.packed.length)) { idle += dt; if (idle > 1.6) { idle = -2.4; if (!calm()) B.stir(); } }
   }
   const leap = () => { if (at === PLACES.pond && !calm()) { leapt = 1.3; return; } if (at === PLACES.lake && !calm()) { leapt = 1.1; sound('plop', .8, {at: .82}); } };
   /** One step of the camera's way: 'in' at the start of a Rätsel, 'out' after its last Aufgabe, 'up' when she leaves. */
@@ -100,7 +100,7 @@ export function createBoardStage({canvas, forest, weather, renderer, picture, pe
 
   /** Hangs up what `show` asked for, as soon as the scene is loaded. */
   function hang() {
-    if (!on || !there || !W || !wanted) return; const {kind, question, done, opening} = wanted; wanted = null; turn++; film = null; act = null; held = shows = replay = null; laying = false; leapt = right = bob = idle = 0; B.calm = calm();
+    if (!on || !there || !W || !wanted) return; const {kind, question, done, opening} = wanted; wanted = null; turn++; film = null; act = null; held = shows = replay = mending = null; laying = false; leapt = right = bob = idle = 0; B.calm = calm();
     B.size(W, H); if (at === PLACES.lake) B.start(question); else if (at === PLACES.birch) { B.start(shown); B.bring(question.word, !shown); if (question.beats) B.fill(question.beats); } else if (at === PLACES.pond) B.start(question, {shown, wait: opening && !calm()}); else if (igel()) B.start(question, !shown); else B.start({start: question.start}); B.grown(done, true); B.lift(0); B.aim(1); time = question.start || 0; if (question.laid) B.thing.put(question.laid);
     if (!shown) { shown = true; growing = 1; on.cover(true); }
     if (opening && !calm()) play('in'); else on.text(true);
@@ -120,7 +120,7 @@ export function createBoardStage({canvas, forest, weather, renderer, picture, pe
     /** One Aufgabe: `done` of the five slices show their leaf; with `opening` the Waldkauz lets the thing down first. */
     show(kind, question, done, opening) { wanted = {kind, question, done, opening}; hang(); },
     close() {
-      if (!on) return; on = null; there = false; visit++; pen.page.remove(); pen.clear(); turn++; film = act = held = wanted = shows = replay = null; right = 0; growing = 0; B?.leave(); const badge = canvas.parentElement.querySelector('.ff-fps'); back.replaceWith(canvas); back = null; if (badge) canvas.after(badge); sharp(perf.stats.scale);
+      if (!on) return; on = null; there = false; visit++; pen.page.remove(); pen.clear(); turn++; film = act = held = wanted = shows = replay = mending = null; right = 0; growing = 0; B?.leave(); const badge = canvas.parentElement.querySelector('.ff-fps'); back.replaceWith(canvas); back = null; if (badge) canvas.after(badge); sharp(perf.stats.scale);
       weather.release(); if (home) { forest.teleport(home.x, home.z); forest.foxRig.group.rotation.y = home.yaw; } else forest.stop(); home = null;
     },
     /** She has seen enough of the opening. */
@@ -143,12 +143,16 @@ export function createBoardStage({canvas, forest, weather, renderer, picture, pe
     },
     back() { if (this.busy || replay || right || !B.again()) return false; idle = 0; return true; },
     /** The word comes apart into its `n` syllables, each with its beat: `on(k)` when it sounds, `then` after the last. */
-    speak(n, on, then) { act = null; if (calm()) { for (let k = 0; k < n; k++) on(k); setTimeout(then, 600); return; } replay = {n, on, then, t: -.18, k: 0}; },
+    speak(n, on, then, throws = false) { act = null; if (calm()) { if (throws) B.fill(n); for (let k = 0; k < n; k++) on(k); setTimeout(then, 600); return; } replay = {n, on, then, throws, t: throws ? -.6 : -.18, k: 0}; },
     /* at the Igel's */
     /** A finger at a point of the canvas; `first`: it has just come down. Returns what it moved, or null. */
     finger(x, y, first) { if (this.busy || replay || right) return null; const did = B.touch(x, y, first); if (!did) return null; idle = 0; bob = 1; act = null; if (did === 'other') sound('knock', .3, {low: .7, high: .75}); else if (did === 'less' || did === 'out') sound('pop', .5); return did; },
     /** What is right is counted once more, board by board or thing by thing: `on(k)` when its turn comes, `then` after the last. */
     tell(what, on, then) { act = null; if (calm()) { what.forEach((_, k) => on(k)); setTimeout(then, 600); return; } replay = {n: what.length, what, on, then, t: -.12, k: 0}; },
+    /** After too many wrong tries the boards or the basket fill by themselves, move by move, with what is right. */
+    mend(goal, then) { act = null; mending = {goal, then, wait: .1}; },
+    /** What was shown to her leaves again, before the next Aufgabe. */
+    over(last) { if (at === PLACES.birch) { B.again(); if (!last) B.away(); } else if (at === PLACES.stump && !last) B.away(); },
     /** She has the list in her head: it goes up and the leaves blow away. */
     packs() { ropes(1); idle = 0; B.ready(); },
     /** The list comes down again and everything lies under the leaves as before. */

@@ -106,6 +106,8 @@ export function createList({forest, renderer, free, font = 'Andika', heard = () 
       if (!first || !packing()) return null; const k = S(.5, 1, BZ).x - S(-.5, 1, BZ).x, tall = q.k * .72, l = items.filter(i => !i.trip).map(it => { const c = S(it.p.x, it.p.y + tall * .45, it.p.z), w = Math.max(.23 * k, 24), h = Math.max(.23 * k, 24), dx = Math.abs(c.x - x) / w, dy = Math.abs(c.y - y) / h; return [Math.max(dx, dy) + (it.slot === null ? 0 : -it.p.z * .2 + BZ * .2), it]; }).filter(([d]) => d < 1).sort((a, b) => a[0] - b[0]); const it = l[0]?.[1]; if (!it) return null;
       if (it.slot !== null) { send(it, null); return 'out'; } const free_ = slots.indexOf(null); if (free_ < 0) { it.v = .9; return 'other'; } send(it, free_); return 'in';
     },
+    /** One move towards a basket with the things `l`: what is wrong goes back first; false when nothing is left to do. */
+    mend(l) { const need = [...l]; for (const s of slots) { if (!s) continue; const k = need.indexOf(s.w); if (k < 0) { send(s, null); return true; } need.splice(k, 1); } const it = need.length && items.find(i => i.slot === null && !i.trip && i.w === need[0]), k = slots.indexOf(null); if (!it || k < 0) return false; send(it, k); return true; },
     /** Thing `w` of the solved basket jumps, or on the list while she looks at it. */
     tell(w) { for (const s of slots) if (s?.w === w) { s.v = 1.5; s.vt = 2; } },
     stir() { if (list.way === 'down') list.has.forEach((l, i) => { l.v = .5 + .1 * (i % 3); }); else items.forEach((i, k) => { if (i.slot === null && k % 3 === ((time | 0) % 3)) i.v = .55; }); },
