@@ -37,13 +37,14 @@ export function createPlate({renderer, scene}) {
   const grass = pass(U, soft('float blades(){float a=0.;for(int i=0;i<3;i++){vec4 f=feet[i];if(f.z<=0.)continue;vec2 d=(vUv-f.xy)/f.zw;float n=.5+.28*sin(d.x*23.+float(i))+.22*sin(d.x*51.+1.3);a=max(a,(1.-smoothstep(-.25+.75*n,.25+.75*n,d.y))*(1.-smoothstep(.8,1.,abs(d.x)))*step(-3.,d.y));}return a;}', 'blades()'), {toneMapped: true, transparent: true});
   const draw = (m, to) => { quad.material = m; renderer.setRenderTarget(to); renderer.render(flat, eye); };
   function size(w, h) {
-    if (a && a.width === w && a.height === h) return; for (const t of [a, b, ...kept]) t?.dispose();
-    a = new THREE.WebGLRenderTarget(w, h, {type: THREE.HalfFloatType, samples: 4, depthTexture: new THREE.DepthTexture(w, h, THREE.UnsignedIntType)}); b = new THREE.WebGLRenderTarget(w, h, {type: THREE.HalfFloatType, depthBuffer: false}); kept[0] = b.clone(); kept[1] = b.clone();
+    if (a && a.width === w && a.height === h) return; for (const t of [a, b]) t?.dispose();
+    a = new THREE.WebGLRenderTarget(w, h, {type: THREE.HalfFloatType, samples: 4, depthTexture: new THREE.DepthTexture(w, h, THREE.UnsignedIntType)}); b = new THREE.WebGLRenderTarget(w, h, {type: THREE.HalfFloatType, depthBuffer: false});
   }
   return {
     /** Draws the forest again. `hidden`: what is drawn live and must not stand in the picture. */
     take(which, camera, hidden, w, h, look) {
-      size(w, h); const c = kept[which]; const was = hidden.map(o => o.visible); hidden.forEach(o => { o.visible = false; }); const cl = renderer.autoClear; renderer.autoClear = true; renderer.setRenderTarget(a); renderer.render(scene, camera); hidden.forEach((o, i) => { o.visible = was[i]; });
+      size(w, h); let c = kept[which]; if (!c || c.width !== w || c.height !== h) { c?.dispose(); c = kept[which] = b.clone(); }   // each has its own size: the other one stays when the resolution changes in between
+      const was = hidden.map(o => o.visible); hidden.forEach(o => { o.visible = false; }); const cl = renderer.autoClear; renderer.autoClear = true; renderer.setRenderTarget(a); renderer.render(scene, camera); hidden.forEach((o, i) => { o.visible = was[i]; });
       const u = lens.uniforms, k = h / 540; u.map.value = a.texture; u.depth.value = a.depthTexture; u.near.value = camera.near; u.far.value = camera.far; u.focus.value = look.focus; u.strength.value = look.strength * k; u.least.value = look.least * k; u.most.value = Math.min(16.5, look.most * k); u.px.value.set(1 / w, 1 / h); draw(lens, b);
       smooth.uniforms.map.value = b.texture; smooth.uniforms.px.value.set(1 / w, 1 / h); draw(smooth, c); if (look.twice) { u.map.value = c.texture; u.least.value *= .8; draw(lens, b); smooth.uniforms.map.value = b.texture; draw(smooth, c); }
       renderer.setRenderTarget(null); renderer.autoClear = cl; (which ? U.near : U.far).value = c.texture;
