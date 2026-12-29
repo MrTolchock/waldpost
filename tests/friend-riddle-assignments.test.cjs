@@ -5,14 +5,14 @@ const content=require('../js/friends/content.js');
 const {create}=require('../js/friends/state.js');
 
 const assignments={
- // 9.4.47: Mengen zählen is retired; Eichhörnchen keeps Gegenstände merken.
+ // 29 Dec 2026: Gegenstände merken became the list of the Igel, so that the friends stay balanced.
  // 10.2.2 (21 Dec 2026): Eichhörnchen hides nuts, Dachs reads then does, Steinbock builds bridges (and Muster fortsetzen gains building Stufen).
- squirrel:['treasure','hide'],
+ squirrel:['hide'],
  bird:['friends-bird','syllable'],
  owl:['read-puzzle','clock'],
  beaver:['mirror'],
  mouse:['vowels'],
- hedgehog:['count'],
+ hedgehog:['count','treasure'],
  fish:['add'],
  deer:['robot'],
  kingfisher:['neighbours'],

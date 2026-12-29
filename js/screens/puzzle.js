@@ -346,12 +346,6 @@
     }
     scene.append(slots,cards);redraw();
   }
-  function renderTreasure(q) {
-    const reveal=!!work().hidden,items=h('div',{class:'puzzle-treasures'},q.objects.map((id,i)=>h('span',{class:reveal&&i===q.missing?'gap':'',role:'img','aria-label':reveal&&i===q.missing?'Lücke':pictureName(id)},reveal&&i===q.missing?'?':picture(id))));
-    scene.append(items);
-    if(!reveal)answerArea.append(button('Ich habe sie mir gemerkt',()=>{if(locked)return;work().hidden=true;persist();draw();},'puzzle-memory-ready puzzle-memory-button',FK.icons.element('check')));
-    else {body.querySelector('.puzzle-prompt').textContent='Welcher Gegenstand fehlt?';q.choices.forEach(v=>fillsGap(option(v,picture(v),'Diesen Gegenstand wählen: '+pictureName(v)),v,items.querySelector('.gap')));}
-  }
   function renderNeighbours(q) {
     const saved=work().neighbours;
     const values=[0,1].map(i=>saved?.[i]===q.answer[i]?saved[i]:null);
@@ -436,7 +430,7 @@
     root.scrollTop=0;
     body.replaceChildren(context(host,session.round,{total:session.questions.length,back:backButton,showTaskNumber:!!session.review,...(session.review?{taskNumber:FK.puzzleCatalogue.iterations(game).findIndex(it=>it.id===session.iterationIds[session.round])+1,taskTotal:FK.puzzleCatalogue.iterations(game).length}:{})}),progress(session.round,session.questions.length),h('h2',{class:'puzzle-prompt',text:question.prompt}));
     scene=h('div',{class:'puzzle-scene'});answerArea=h('div',{class:'puzzle-answers'});status=h('p',{class:'puzzle-status sr-only',role:'status','aria-live':'polite'});body.append(scene,answerArea,status);
-    const renderers={nuts:renderCount,count:renderCount,reading:renderReading,rhyme:renderReading,pattern:renderPattern,picnic:renderPicnic,matrix:renderMatrix,robot:renderRobot,order:renderOrder,treasure:renderTreasure,neighbours:renderNeighbours,mirror:renderMirror,vowels:renderVowels,syllables:renderSyllables,colours:renderColours,'shape-match':renderShapeMatch,leaves:renderLeaves,hide:renderHide,bridge:renderBridge,dam:renderDam};
+    const renderers={nuts:renderCount,reading:renderReading,rhyme:renderReading,pattern:renderPattern,picnic:renderPicnic,matrix:renderMatrix,robot:renderRobot,order:renderOrder,neighbours:renderNeighbours,mirror:renderMirror,vowels:renderVowels,syllables:renderSyllables,colours:renderColours,'shape-match':renderShapeMatch,leaves:renderLeaves,hide:renderHide,bridge:renderBridge,dam:renderDam};
     renderers[question.kind](question);body.scrollTop=0;
     if(session.review)FK.puzzleReview.attachPreview(root,session,advance);
     // Restore a pending correct transition without accepting the same answer twice.

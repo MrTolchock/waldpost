@@ -10,9 +10,9 @@ const different=(a,b,id)=>{
 };
 test('unrelated content and renderer changes keep counting approvals valid',()=>{
  const content=changed('js/friends/puzzle-catalogue.js',s=>s.replace('Welches Wort reimt sich?','Welches Wort klingt gleich?'));
- same(base,content,'count');assert.notEqual(base.puzzles['friends-bird'].definition,content.puzzles['friends-bird'].definition);
+ same(base,content,'bridge');assert.notEqual(base.puzzles['friends-bird'].definition,content.puzzles['friends-bird'].definition);
  const renderer=changed('js/screens/puzzle.js',s=>s.replace('function renderMatrix(q) {','function renderMatrix(q) { const layoutRevision=2;'));
- same(base,renderer,'count');different(base,renderer,'friends-ibex');
+ same(base,renderer,'bridge');different(base,renderer,'friends-ibex');
 });
 test('zero-basket rendering reopens nothing: no active Rätsel shows an empty basket',()=>{
  const basket=changed('js/screens/puzzle.js',s=>s.replace("function picture(id,label='') {","function picture(id,label='') { if(id==='empty-basket')return h('span',{class:'puzzle-basket-fixture'},'Korb');"));
@@ -20,8 +20,8 @@ test('zero-basket rendering reopens nothing: no active Rätsel shows an empty ba
  for(const id of Object.keys(base.puzzles))same(base,basket,id);
 });
 test('puzzle-specific CSS stays scoped; shared progress CSS invalidates affected puzzles',()=>{
- const matrix=changed('css/puzzle-rounds.css',s=>s+'\n.puzzle-matrix{row-gap:27px}\n');same(base,matrix,'count');different(base,matrix,'friends-ibex');
- const common=changed('css/puzzle-rounds.css',s=>s+'\n.puzzle-progress{gap:27px}\n');different(base,common,'count');different(base,common,'friends-bird');different(base,common,'picnic');
+ const matrix=changed('css/puzzle-rounds.css',s=>s+'\n.puzzle-matrix{row-gap:27px}\n');same(base,matrix,'bridge');different(base,matrix,'friends-ibex');
+ const common=changed('css/puzzle-rounds.css',s=>s+'\n.puzzle-progress{gap:27px}\n');different(base,common,'bridge');different(base,common,'friends-bird');different(base,common,'picnic');
 });
 test('habitat paintings reopen only their hosts, including both mouse word puzzles',()=>{
  const games=require('../tools/puzzle-catalogue.cjs').setup().FK.friendsLibrary.catalogue();
@@ -62,12 +62,12 @@ test('only actual image cells affect a puzzle, including shared-atlas changes',a
  const sharp=require('../tools/node_modules/sharp'),file='assets/waldatelier/forest-objects.webp';
  const {data,info}=await sharp(reader.read(file)).ensureAlpha().raw().toBuffer({resolveWithObject:true});
  async function cell(index){const pixels=Buffer.from(data),x=Math.floor((index%4+.5)*info.width/4),y=Math.floor((Math.floor(index/4)+.5)*info.height/4),at=(y*info.width+x)*4;pixels.set([255,0,255,255],at);const bytes=await sharp(pixels,{raw:info}).png().toBuffer();return build({...reader,read:name=>name===file?bytes:reader.read(name)});}
- const lantern=await cell(12);same(base,lantern,'count');different(base,lantern,'read-puzzle'); // the lantern is the owl host's progress item
- const nut=await cell(0);different(base,nut,'treasure'); // the acorn is a picture of Gegenstände merken
+ const lantern=await cell(12);same(base,lantern,'bridge');different(base,lantern,'read-puzzle'); // the lantern is the owl host's progress item
+ const nut=await cell(0);different(base,nut,'hide'); // the acorn lies in Verstecke wiederfinden
  const basketFile='assets/waldatelier/review-nature.webp',basket=await sharp(reader.read(basketFile)).ensureAlpha().raw().toBuffer({resolveWithObject:true});
  basket.data.set([255,0,255,255],(Math.floor(basket.info.height/4)*basket.info.width+Math.floor(basket.info.width/4))*4);
  const basketBytes=await sharp(basket.data,{raw:basket.info}).png().toBuffer(),basketChange=build({...reader,read:name=>name===basketFile?basketBytes:reader.read(name)});
- for(const id of ['friends-ibex','count','add','picnic'])same(base,basketChange,id);
+ for(const id of ['friends-ibex','bridge','add','picnic'])same(base,basketChange,id);
  assert.deepEqual(Object.keys(base.iterations).filter(key=>base.iterations[key].presentation!==basketChange.iterations[key].presentation),[]);
 });
 test('registered but unused artwork does not reopen existing puzzles',()=>{
@@ -78,7 +78,7 @@ test('registered but unused artwork does not reopen existing puzzles',()=>{
 });
 test('the actual shared text helper invalidates reading tasks without reopening numeric counting',()=>{
  const text=changed('js/core/util.js',s=>s.replace("mode() { return 'normal'; }","mode() { return 'gross'; }"));
- same(base,text,'count');different(base,text,'friends-bird');different(base,text,'read-puzzle');
+ same(base,text,'bridge');different(base,text,'friends-bird');different(base,text,'read-puzzle');
 });
 test('approvals from the former shared leaf cannot approve the redrawn gallery artwork',()=>{
  const {FK}=require('../tools/puzzle-catalogue.cjs').setup(),releases=JSON.parse(fs.readFileSync(path.join(__dirname,'../tools/puzzle-review-baselines.json'))).releases;

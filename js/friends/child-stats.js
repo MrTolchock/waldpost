@@ -45,7 +45,9 @@
       case 'bridge':return q.count;
       case 'syllables':return q.parts.length;
       case 'neighbours':return q.given?1:2;
-      case 'treasure':case 'clock':return 2;
+      case 'treasure':return q.list.length+2;
+      case 'count':return q.lay?4:Math.ceil(q.count/10)+1;
+      case 'clock':return 2;
       default:return 1;
     }
   }
@@ -86,7 +88,7 @@
     switch(q?.kind){
       case 'add':return q.a+' + '+q.b;
       case 'subtract':return q.a+' − '+q.b;
-      case 'count':return q.count+' Marienkäfer zählen';
+      case 'count':return q.count+' Kastanien '+(q.lay?'hinlegen':'zählen');
       case 'frogs':return q.left+' und '+q.right+' Frösche: wie viele mehr?';
       case 'neighbours':return q.given==='left'?'Die Zahl nach '+q.n:'Die Nachbarn von '+q.n;
       case 'picnic':return q.text?'«'+q.text+'»':q.total+' Beeren auf '+q.friends+' Freunde verteilen';
@@ -98,7 +100,7 @@
       case 'pattern':return 'Muster: '+q.sequence.map((id,i)=>i===q.gap?'?':name(id)).join(', ');
       case 'matrix':return 'Reihe, in der '+name(q.answer)+' fehlt';
       case 'dam':return 'Muster weiterbauen: '+q.row.slice(0,q.shown).map(name).join(', ');
-      case 'treasure':return 'Was fehlt im Korb? ('+name(q.answer)+')';
+      case 'treasure':return 'Liste merken: '+(q.lines||q.list).join(', ');
       case 'hide':return q.acorns.length+' Verstecke merken';
       case 'mirror':return q.left.length+' Blätter spiegeln';
       case 'robot':return q.collect!==undefined?'Weg mit Eichel planen':q.plan?'Weg planen':'Weg Schritt für Schritt';

@@ -21,11 +21,16 @@ test('across real rounds no answer position dominates in any Rätsel',()=>{
 });
 test('number choices are ascending windows whose answer is not always the middle value',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue;
- for(const id of ['count','add','frogs']){
+ for(const id of ['add','frogs']){
   const items=id==='frogs'?C.iterations('balance').filter(it=>it.question.kind==='frogs'):C.iterations(id),middle=items.filter(it=>it.question.choices[1]===it.question.answer).length;
   for(const it of items){const c=it.question.choices;assert.deepEqual([...c],[c[0],c[0]+1,c[0]+2],it.id);assert.ok(c.includes(it.question.answer),it.id);}
   assert.ok(middle/items.length<0.45,id+': middle value correct in '+middle+' of '+items.length);
  }
+});
+test('grouping in tens offers neighbours and the number with one ten more or less, the answer in every place equally often',()=>{
+ const {FK}=setup(),items=FK.puzzleCatalogue.iterations('count').filter(it=>!it.question.lay),slots=[0,0,0];
+ for(const {id,question:q} of items){assert.deepEqual([...q.choices],[...q.choices].sort((a,b)=>a-b),id);assert.equal(new Set(q.choices).size,3,id);assert.ok(q.choices.every(c=>[0,1,2,10].includes(Math.abs(c-q.answer))),id);slots[q.choices.indexOf(q.answer)]++;}
+ assert.equal(Math.max(...slots)-Math.min(...slots),0);
 });
 test('adding an Aufgabe never moves the number windows of existing ones',()=>{
  const {FK,ctx}=setup(),before=JSON.stringify(FK.puzzleCatalogue.iterations('add'));

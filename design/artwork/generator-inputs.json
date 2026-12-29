@@ -3674,7 +3674,6 @@
           "usedBy": [
             "friends-bird",
             "friends-badger",
-            "count",
             "vowels",
             "read-puzzle"
           ]
@@ -3698,7 +3697,6 @@
           "usedBy": [
             "friends-bird",
             "friends-badger",
-            "count",
             "vowels",
             "read-puzzle"
           ]
@@ -3784,8 +3782,7 @@
             "🐞"
           ],
           "usedBy": [
-            "friends-badger",
-            "count"
+            "friends-badger"
           ]
         },
         {
@@ -16279,7 +16276,6 @@
             "friends-badger",
             "friends-ibex",
             "robot",
-            "treasure",
             "hide",
             "bridge"
           ]
@@ -16300,7 +16296,6 @@
           "tokens": [],
           "usedBy": [
             "friends-badger",
-            "treasure",
             "vowels",
             "read-puzzle"
           ]
@@ -16321,10 +16316,8 @@
           "tokens": [],
           "usedBy": [
             "friends-badger",
-            "count",
             "picnic",
             "robot",
-            "treasure",
             "neighbours",
             "vowels",
             "read-puzzle"
@@ -16348,10 +16341,8 @@
             "friends-bird",
             "friends-badger",
             "friends-ibex",
-            "count",
             "picnic",
             "robot",
-            "treasure",
             "neighbours",
             "mirror",
             "vowels",
@@ -16378,7 +16369,6 @@
             "friends-bird",
             "friends-badger",
             "friends-ibex",
-            "treasure",
             "vowels",
             "read-puzzle"
           ]
@@ -16423,7 +16413,6 @@
           "tokens": [],
           "usedBy": [
             "friends-badger",
-            "treasure",
             "vowels"
           ]
         },
@@ -16445,10 +16434,8 @@
             "friends-bird",
             "friends-badger",
             "friends-ibex",
-            "count",
             "picnic",
             "robot",
-            "treasure",
             "neighbours",
             "mirror",
             "vowels",
@@ -16512,8 +16499,7 @@
           "tokens": [],
           "usedBy": [
             "friends-ibex",
-            "robot",
-            "treasure"
+            "robot"
           ]
         },
         {

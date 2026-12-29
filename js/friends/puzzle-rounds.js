@@ -8,12 +8,12 @@
     'friends-badger':'Lies den Satz oder die Frage. Tippe auf das passende Bild.',
     'friends-ibex':'Liegen drei Reihen da, dann hat jede Reihe die gleichen Dinge wie die erste. Welches fehlt? Bei einem Muster suche die Bildgruppe, die sich wiederholt. Welches Bild gehört in die Lücke?',
     'friends-bird':'Lies das Wort und die Wörter bei den Bildern. Wähle das Wort, das sich reimt.',
-    count:'Zähle nur die roten Marienkäfer zwischen den anderen Waldbewohnern. Wähle dann die Zahl.',
+    count:'Streiche über die Kastanien, dann hüpfen sie in die Brettchen. In ein volles Brettchen passen zehn. Eicheln bleiben liegen. Wie viele Kastanien sind es? Manchmal legst du selbst so viele hin, wie der Igel möchte: Volle Brettchen kannst du antippen, einzelne Kastanien auch. Ein Tippen auf ein gelegtes Brettchen nimmt wieder weg.',
     add:'Lies die Rechnung. Tippe auf die Baumstämme, dann schwimmen die Fische in den Teich oder hinaus. Wähle die Zahl, die stimmt. Du kannst auch zuerst rechnen und danach zuschauen.',
     picnic:'Ziehe die Beeren zu den Freunden, bis alle gleich viele haben. Du kannst Beeren zurück oder zu einem anderen Freund ziehen. Steht ein Satz da, dann lies zuerst, wer wie viele bekommt. Verteile alle Beeren und tippe auf das Häkchen.',
     syllable:'Sprich das Wort langsam und trommle bei jeder Silbe einmal. Für jeden Schlag fliegt eine Eichel in den Baumstamm. Ein Tippen auf den Baumstamm bringt sie zurück. Tippe dann auf das Häkchen.',
     robot:'Bring das Reh zum Wald. Um die Felsen musst du herumgehen. Manchmal geht das Reh bei jedem Pfeil sofort einen Schritt. Siehst du «Los!», dann plane zuerst den ganzen Weg: Tippe die Pfeile der Reihe nach und dann auf «Los!». Liegt eine Eichel da, holt das Reh zuerst die Eichel. Ein Pfeil im Plan lässt sich antippen und wegnehmen.',
-    treasure:'Merke dir die vier Dinge. Tippe dann auf das Häkchen. Welches Ding fehlt?',
+    treasure:'Merke dir, was auf der Liste des Igels steht. Tippe dann auf das Häkchen: Die Liste verschwindet, und der Wind bläst das Laub weg. Lege alles, was auf der Liste war, in den Korb. Ein Ding im Korb lässt sich antippen und zurücklegen. Tippe dann wieder auf das Häkchen.',
     neighbours:'Tippe zuerst auf die Zahl davor, dann auf die Zahl danach.',
     mirror:'Ergänze rechts das Spiegelbild. Felder in derselben Reihe liegen gleich weit von der Spiegellinie entfernt. Ein zweites Tippen leert ein Feld wieder.',
     vowels:'Lies das Bildwort. Welcher Buchstabe fehlt in der Lücke?',
@@ -39,10 +39,6 @@
     const r=rng(seed),order=mix(Array.from({length:words.length},(_,i)=>i),r),entry=words[order[round]],word=entry[0].replaceAll('-','');
     // Round-local random stream; choosing another task never changes earlier questions.
     const random=rng((seed+Math.imul(round+1,2654435761))>>>0),q={id,round};
-    if(id==='count'){
-      const count=mix([6,8,9,11,13],r)[round];
-      return {...q,kind:'count',prompt:'Wie viele Marienkäfer sind hier?',count,answer:count,choices:numbers(count,15,random),bugs:mix([...Array(count).fill('ladybird'),...Array(3+round%2).fill('bee'),...Array(2).fill('snail')],random)};
-    }
     if(id==='add'){
       const [a,b]=mix([[2,3],[4,2],[3,4],[5,3],[6,4]],r)[round];
       return {...q,kind:'add',item:'fish-swim',prompt:'Wie viele Fische sind es zusammen?',a,b,answer:a+b,choices:numbers(a+b,12,random)};
@@ -85,10 +81,6 @@
     if(id==='robot'){
       const size=4,start=[0,12,3,15,0][round],goal=[15,3,12,0,15][round],obstacles=[[5,6],[5,9],[6,10],[9,10],[2,5,9]][round];
       return {...q,kind:'robot',mode:'route',prompt:'Führe das Reh zum Wald.',size,start,goal,obstacles};
-    }
-    if(id==='treasure'){
-      const objects=mix(['forest-leaf','forest-feather','forest-mushroom','forest-stone','forest-berry','forest-nut','forest-apple','forest-flower'],random).slice(0,4),missing=int(random,0,3);
-      return {...q,kind:'treasure',prompt:'Merke dir die vier Gegenstände.',objects,missing,answer:objects[missing],choices:mix([objects[missing],...mix(objects.filter((_,i)=>i!==missing),random).slice(0,2)],random)};
     }
     if(id==='neighbours'){
       const n=mix([3,5,7,9,12],r)[round];return {...q,kind:'neighbours',prompt:'Welche Zahlen kommen davor und danach?',n,answer:[n-1,n+1],choices:mix([n-2,n-1,n+1,n+2],random)};
@@ -169,7 +161,7 @@
      whose Aufgaben can differ only in what is asked needs a line here; every other kind repeats nothing by itself. */
   const sorted=(...xs)=>xs.map(Number).sort((a,b)=>a-b).join('-');
   const MATERIAL={
-    treasure:q=>[q.objects.slice().sort().join()],
+    treasure:q=>[[...new Set(q.list)].sort().join()],
     matrix:q=>[q.matrix.join()],
     robot:q=>[[q.size,q.start,q.goal,q.collect??'',q.obstacles].join()],
     // 3 + 7, 7 + 3, 10 − 3 and 10 − 7 are the same three numbers.

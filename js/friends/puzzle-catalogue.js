@@ -7,12 +7,12 @@
     'friends-bird':['D.2.A.1.b; D.1.A.1.b','Reime erkennen','25 verschiedene Reimpaare ohne vertauschte Doppelungen; eingeführte Buchstaben'],
     'friends-badger':['D.2.A.1.b; D.2.B.1.b; NMG.2.1.a; NMG.2.3.a; NMG.2.4.a','Lesen und verstehen','Kurze Sätze und Naturfragen lesen; zwei oder drei Bildantworten'], // no single words since 9.4.45; rule and difficulty say so since 9.4.47
     'friends-ibex':['MA.2.A.1.a; MA.2.A.2.a','Reihen ergänzen, Wiederholungsmuster fortsetzen und ergänzen','Drei Reihen mit den gleichen Waldgegenständen; AAB, ABB, ABC, ABAC, AABC mit Stein, Tanne und Blume; Lücke am Ende oder in der zweiten Gruppe','Zuerst drei Reihen mit den gleichen Dingen ergänzen; dann Muster aus drei bis fünf Dingen: ein Bild ergänzen oder das Muster weiterbauen'],
-    count:['MA.1.A.2.a','Mengen gezielt zählen','6–15 Marienkäfer zwischen Bienen und Schnecken'],
+    count:['MA.1.A.2.a','Mengen gezielt zählen','6–50 Kastanien in Brettchen mit zehn Mulden; Eicheln bleiben liegen; ab 27 sind volle Brettchen schon da; auch eine Anzahl selbst hinlegen'],
     add:['MA.1.A.3.a','Sichtbar dazutun und wegnehmen','Fische schwimmen in den Teich oder hinaus; bis 20, ohne und mit Zehnerübergang; nie mehr als 20 Fische'],
     picnic:['MA.1.A.4.a (Übung)','Eins zu eins gerecht verteilen','2–4 Freunde; 1–10 Beeren je Freund; insgesamt höchstens 20','2–4 Freunde, höchstens 20 Beeren. Leicht: gerecht verteilen. Danach: lesen, wer wie viele bekommt («2 mehr als», «doppelt so viele», drei Freunde), und alle Beeren so verteilen; erst das Häkchen prüft'],
     syllable:['D.1.A.1.b','Wörter in Silben zerlegen','1–5 Silben; vertraute Bildwörter'],
     robot:['MA.2.A.1.c (Unterstützung)','Einen Weg im Raum vorausplanen','4 × 4; der ganze Weg wird zuerst mit Pfeilen geplant, dann läuft das Reh; Felsen erzwingen einen Umweg; bei Eichel-Aufgaben zuerst die Eichel holen','4 × 4; Felsen erzwingen einen Umweg. Leicht: jeder Pfeil ist sofort ein Schritt. Danach: den ganzen Weg zuerst planen, dann läuft das Reh; bei Eichel-Aufgaben zuerst die Eichel holen'],
-    treasure:['Optionale Gedächtnisübung','Gegenstände wiedererkennen','Vier Dinge, eines fehlt; kein Zeitlimit'],
+    treasure:['Optionale Gedächtnisübung','Gegenstände wiedererkennen','3–6 Dinge auf der Liste des Igels, als Bilder oder Wörter, auch mit Anzahl oder einer Änderung; aus 6–14 Dingen auf dem Moos; kein Zeitlimit'],
     neighbours:['MA.1.A.2.a/b','Zahlennachbarn bestimmen','Mitte 1–18; Mengenrahmen bis 20; ein Nachbar kann vorgegeben sein','Zahlen bis 100; ein Nachbar kann vorgegeben sein'],
     mirror:['MA.2.A.2.c','Ein Muster spiegeln','3 × 3; drei bis fünf Blätter; senkrechte Spiegelachse'],
     vowels:['D.4.A.1.c (Unterstützung)','Einen Vokal ergänzen','Bildwörter; keine Lücke innerhalb von au/ei/ie/eu/äu'],
@@ -150,7 +150,11 @@
   }
   const animals=C.pools.frog.map(t=>t.answer==='nest'?['Ente','duck-swim']:t.answer==='egg'?['Fuchs','forest-fox']:['mushroom','forest-mushroom'].includes(t.answer)?['Eichhörnchen','squirrel-sit']:[t.target,t.answer]).concat([['Steinbock','alpine-ibex'],['Murmeltier','alpine-marmot'],['Storch','stork'],['Reiher','heron'],['Wildschwein','wild-boar'],['Maulwurf','mole'],['Libelle','dragonfly'],['Dachs','badger']]); // local animals instead of zoo animals (23 Nov)
   animals.forEach(([text,answer],i)=>addMouseWord('friends-frog-animal-'+i,text,answer,[answer,animals[(i+4)%animals.length][1],animals[(i+9)%animals.length][1]]));
-  for(let n=6;n<=15;n++)for(let b=2;b<=4;b++)add('count',n+'-'+b,n+' Käfer, '+b+' Bienen',{kind:'count',prompt:'Wie viele Marienkäfer sind hier?',count:n,answer:n,choices:numeric(n),bugs:[...Array(n).fill('ladybird'),...Array(b).fill('bee'),...Array(2).fill('snail')]});
+  // Grouping in tens (owner, 29 Dec 2026): n chestnuts among b acorns, id n-b; from 27 on full boards are already there; «lege-n»: she lays them herself.
+  const swapped=n=>n>20?[[n,n+1,n+10],[n-1,n,n+10],[n-10,n-1,n]]:[[n,n+1,n+2],[n-1,n,n+1],[n-2,n-1,n]];
+  [[6,2],[7,3],[8,4],[9,2],[10,3],[11,2],[12,4],[13,3],[14,2],[15,4],[16,3],[17,2],[18,4],[19,3],[20,2],[21,0],[24,0],[26,0],[29,0,1],[33,0,2],[37,0,2],[42,0,3],[46,0,3],[50,0,3]].forEach(([n,others,full=0],i)=>
+    add('count',n+'-'+others,n+' Kastanien'+(others?', '+others+' Eicheln':'')+(full?', '+full*10+' schon im Brettchen':''),{kind:'count',prompt:'Wie viele Kastanien sind es?',count:n,others,full,answer:n,choices:swapped(n)[i%3]}));
+  for(const n of [23,25,28,31,34,40,43,45])add('count','lege-'+n,n+' Kastanien hinlegen',{kind:'count',prompt:'Lege so viele hin.',count:n,lay:true,answer:n});
   // Sums 2–10; the ten-partners (sum 10) were added on 23 Nov.
   for(let a=1;a<=9;a++)for(let b=1;b<=10-a;b++)add('add',a+'-'+b,a+' + '+b,{kind:'add',item:'fish-swim',prompt:'Wie viele Fische sind es zusammen?',a,b,answer:a+b,choices:numeric(a+b)});
   // Harder maths (owner, 21 Dec 2026, M1/M2): sums to 20 without crossing ten (12 + 5), then crossing ten (8 + 5).
@@ -304,14 +308,26 @@
     [["forest-flower","forest-fir","forest-flower","forest-leaf","forest-stone"],11,2]
   ].forEach(([unit,shown,build],n)=>{const row=Array.from({length:shown+build},(_,i)=>unit[i%unit.length]);add('friends-ibex','bauen-'+n,'Muster bauen '+(n+1)+': Einheit '+unit.length+', '+build+' Felder',{kind:'dam',prompt:'Baue das Muster weiter.',row,shown,choices:['forest-stone','forest-fir','forest-flower','forest-leaf'],answer:row.slice(shown)});});
   // «Zeitliche Abfolgen ordnen» (sequence) was retired after the 22 November review.
-  const treasures=['forest-leaf','forest-feather','forest-mushroom','forest-stone','forest-berry','forest-nut','forest-apple','forest-flower'];
-  for(let i=0;i<treasures.length;i++){
-    const objects=Array.from({length:4},(_,n)=>treasures[(i+n)%treasures.length]),decoys=treasures.filter(id=>!objects.includes(id));
-    for(let missing=0;missing<objects.length;missing++){
-      const answer=objects[missing],choices=[answer,decoys[missing],decoys[(missing+1)%decoys.length]];
-      add('treasure',i+'-'+missing,'Korb '+(i+1)+', fehlt: '+answer,{kind:'treasure',prompt:'Merke dir die vier Gegenstände.',objects,missing,answer,choices});
-    }
-  }
+  /* The Igel's list (owner, 29 Dec 2026): [list, what is special]. `written`: words instead of the things; `lines`: with amounts; `change`: after the list is gone
+     he wants something else. What else lies on the moss comes from the same fixed store, always the same for an Aufgabe. */
+  const FINDS=['Pilz','Zapfen','Eichel','Kastanie','Hagebutte','Schneckenhaus','Stein','Ast','Blatt','Feder','Heidelbeere','Nuss','Himbeere','Gänseblümchen'],ANZAHL={3:'drei',4:'vier',5:'fünf',6:'sechs'};
+  const lists=[
+    [['Pilz','Feder','Hagebutte']],[['Zapfen','Himbeere','Stein']],[['Schneckenhaus','Blatt','Nuss']],[['Eichel','Heidelbeere','Ast']],
+    [['Kastanie','Gänseblümchen','Pilz','Stein']],[['Feder','Zapfen','Himbeere','Schneckenhaus']],[['Ast','Hagebutte','Eichel','Blatt']],[['Heidelbeere','Stein','Nuss','Pilz']],
+    [['Feder','Stein','Nuss','Ast'],{written:true}],[['Pilz','Eichel','Blatt','Zapfen'],{written:true}],[['Himbeere','Ast','Kastanie','Stein'],{written:true}],[['Nuss','Feder','Pilz','Blatt'],{written:true}],
+    [['Zapfen','Kastanie','Blatt','Schneckenhaus','Heidelbeere']],[['Pilz','Himbeere','Feder','Stein','Eichel']],[['Hagebutte','Nuss','Ast','Gänseblümchen','Zapfen']],[['Schneckenhaus','Kastanie','Pilz','Heidelbeere','Feder']],
+    [['Stein','Blatt','Eichel','Feder','Ast'],{written:true}],[['Kastanie','Pilz','Zapfen','Nuss','Himbeere'],{written:true}],[['Feder','Schneckenhaus','Stein','Pilz','Eichel'],{written:true}],[['Ast','Nuss','Blatt','Hagebutte','Zapfen'],{written:true}],
+    [['Blatt','Ast','Eichel','Pilz'],{change:['Eichel','Kastanie']}],[['Himbeere','Stein','Zapfen','Schneckenhaus'],{change:['Himbeere','Heidelbeere']}],[['Pilz','Feder','Gänseblümchen','Nuss'],{change:['Feder','Hagebutte']}],[['Kastanie','Zapfen','Ast','Stein'],{change:['Kastanie','Eichel']}],
+    [['Zapfen','Zapfen','Nuss','Nuss','Nuss','Pilz'],{lines:['2 Zapfen','3 Nüsse','1 Pilz']}],[['Stein','Eichel','Eichel','Feder','Feder','Feder'],{lines:['1 Stein','2 Eicheln','3 Federn']}],[['Kastanie','Kastanie','Kastanie','Blatt','Ast','Ast'],{lines:['3 Kastanien','1 Blatt','2 Äste']}],[['Pilz','Pilz','Himbeere','Stein','Stein','Stein'],{lines:['2 Pilze','1 Himbeere','3 Steine']}],
+    [['Feder','Pilz','Kastanie','Heidelbeere','Schneckenhaus','Ast']],[['Hagebutte','Stein','Zapfen','Gänseblümchen','Nuss','Blatt']],
+    [['Eichel','Stein','Blatt','Feder','Zapfen'],{written:true,change:['Feder','Nuss']}],[['Pilz','Ast','Nuss','Schneckenhaus','Kastanie'],{written:true,change:['Nuss','Eichel']}]
+  ];
+  lists.forEach(([list,{written,lines,change}={}],i)=>{
+    const id=Math.floor(i/4)+'-'+i%4,r=R.rng(i*7919+11),kinds=[...new Set([...list,...(change?[change[1]]:[])])],rest=R.mix(FINDS.filter(w=>!kinds.includes(w)),r);
+    // With amounts one more of everything on the list lies there, and two of something else; otherwise twice as many things as she needs, at most ten.
+    const all=lines?[...kinds.flatMap(w=>Array(list.filter(v=>v===w).length+1).fill(w)),rest[0],rest[1],rest[1]]:[...kinds,...rest].slice(0,Math.min(10,Math.max(6,2*list.length))),mixed=R.mix(all,r),half=Math.ceil(mixed.length/2);
+    add('treasure',id,(lines||list).join(', ')+(change?' (statt '+change[0]+': '+change[1]+')':''),{kind:'treasure',prompt:written||lines?'Lies die Liste und merke sie dir.':'Merke dir die '+ANZAHL[list.length]+' Dinge.',list,...(written?{lines:list}:lines?{lines}:{}),...(change?{change}:{}),bank:[mixed.slice(0,half),mixed.slice(half)],answer:list.map(w=>w===change?.[0]?change[1]:w)});
+  });
   // A given left neighbour is already on the card row, so it is never offered again (22 Nov review); three choices remain.
   const neighbourChoices=(n,given)=>{const c=Array.from(new Set([Math.max(0,n-2),n-1,n+1,n+2])).filter(v=>!(given==='left'&&v===n-1));if(c.length<3)c.push(n+3);return c;};
   // Harder maths (owner, 21 Dec 2026, M4): neighbours to 100, a third of them across a ten (29 · 30 · 31).
@@ -353,9 +369,9 @@
     [490,'Um 10 nach 8 läutet die Glocke.'],[595,'Um 5 vor 10 packt der Fuchs den Rucksack.'],[860,'Um 20 nach 2 kommt der Bus.'],[950,'Um 10 vor 4 findet die Maus einen Apfel.'],[1060,'Um 20 vor 6 am Abend kommt der Dachs aus dem Bau.']
   ];
   times.forEach(([answer,text,start],i)=>add('clock','time-'+answer,text,{kind:'clock',prompt:'Stelle die Uhr.',text,answer,start:start??Math.floor(answer/30)*30-[60,90,120][i%3]}));
-  const slotSalts={count:'39:',add:'24:',subtract:'949:',rocket:'7:',compare:'50:','neighbours-both':'25:','neighbours-left':'13:','neighbours-hundred-both':'10:','neighbours-hundred-left':'47:'};
+  const slotSalts={add:'24:',subtract:'949:',rocket:'7:',compare:'50:','neighbours-both':'25:','neighbours-left':'13:','neighbours-hundred-both':'10:','neighbours-hundred-left':'47:'};
   function balanceSlots(pool,items,slots,apply){for(const it of items){const allowed=slots(it);apply(it,allowed[spread(slotSalts[pool]+it.id)%allowed.length]);}}
-  const numberWindows={count:[0,20],add:[0,20],subtract:[0,10],rocket:[1,10],compare:[1,10]};   // no frog at all is no answer: something must leap
+  const numberWindows={add:[0,20],subtract:[0,10],rocket:[1,10],compare:[1,10]};   // no frog at all is no answer: something must leap
   // Subtraction from more than 10 fish (21 Dec 2026) may show cards up to 20; the window of every older Aufgabe stays as it was.
   const windowMax=(id,max,q)=>id==='subtract'&&q.a>10?20:max;
   for(const [id,[min,max]]of Object.entries(numberWindows))balanceSlots(id,pools[id],it=>[0,1,2].filter(slot=>it.question.answer-slot>=min&&it.question.answer-slot+2<=windowMax(id,max,it.question)),(it,slot)=>{const start=it.question.answer-slot;it.question.choices=[start,start+1,start+2];});
@@ -481,11 +497,11 @@
     const chosen=[];for(const strict of [true,false])for(const it of pool){if(chosen.length===5)break;if(chosen.includes(it)||strict&&!fresh(it))continue;if(it.question.glyph&&chosen.some(c=>c.question.glyph===it.question.glyph))continue;chosen.push(it);pictures(it.question).forEach(p=>shown.add(p));}return arrange(chosen,r);}
   // Number cards always read in ascending order, like the neighbours row; other choices are shuffled (23 Nov review).
   const numberKinds=new Set(['nuts','count','add','syllable']);
-  function arrange(items,r){return clone(items).map(item=>{const q=item.question;if(q.choices&&q.kind!=='neighbours'){q.choices=R.mix(q.choices,r);if(numberKinds.has(q.kind))q.choices.sort((a,b)=>a-b);}if(q.kind==='count')q.bugs=R.mix(q.bugs,r);if(q.kind==='syllables')q.order=R.mix(q.order,r);if(q.kind==='order')q.order=R.mix(q.order,r);return item;});}
+  function arrange(items,r){return clone(items).map(item=>{const q=item.question;if(q.choices&&q.kind!=='neighbours'){q.choices=R.mix(q.choices,r);if(numberKinds.has(q.kind))q.choices.sort((a,b)=>a-b);}if(q.kind==='syllables')q.order=R.mix(q.order,r);if(q.kind==='order')q.order=R.mix(q.order,r);return item;});}
   const prepare=(items,seed)=>arrange(items,R.rng(seed));
   function matchesSession(s){
     if(!Array.isArray(s.questions)||s.questions.length!==5||!Array.isArray(s.iterationIds)||s.iterationIds.length!==5||new Set(s.iterationIds).size!==5)return false;
-    const normalize=q=>{const v=clone(q);if(v.choices)v.choices.sort((a,b)=>canonical(a).localeCompare(canonical(b)));if(v.bugs)v.bugs.sort();if(v.order)v.order.sort();return canonical(v);};
+    const normalize=q=>{const v=clone(q);if(v.choices)v.choices.sort((a,b)=>canonical(a).localeCompare(canonical(b)));if(v.order)v.order.sort();return canonical(v);};
     return s.iterationIds.every((id,i)=>{const it=iterations(s.id).find(it=>it.id===id);return it&&normalize(it.question)===normalize(s.questions[i]);});
   }
   FK.puzzleCatalogue={matchesSession,meta,puzzle,iterations,canonical,hash,iterationRevision,puzzleRevision,iterationRevisions,puzzleRevisions,acceptsRevision,formerIterationRevisions,formerPuzzleRevisions,select,prepare};

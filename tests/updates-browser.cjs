@@ -55,11 +55,11 @@ const server=http.createServer((req,res)=>{
  const shots=process.env.FARBTUPF_SHOTS||'/tmp/pwa-updates';fs.mkdirSync(shots,{recursive:true});
  for(const width of [390,1024]){await page.setViewportSize({width,height:width===390?844:900});await page.locator('.pa-versions').scrollIntoViewIfNeeded();await page.screenshot({path:shots+'/settings-'+width+'.png',animations:'disabled'});}
  // A release arriving during a partially answered puzzle cannot reload it.
- await seedFromPage(page,reviewServer,['count']);await page.evaluate(()=>{const game=FK.friendsLibrary.catalogue().find(g=>g.id==='count');for(let n=0;FK.friends.mail().host!==game.host&&n<11;n++)FK.friends.startLetterSession(3);FK.friends.openLetter();FK.friendsLibrary.visit(game);});const answer=await page.evaluate(()=>FK.puzzleRounds.current(FK.puzzleRounds.start('count')).answer);await page.locator('.screen-puzzle [data-answer]:not([data-answer="'+answer+'"])').first().tap();
- const partial=await page.evaluate(()=>FK.puzzleRounds.start('count')),inPuzzle=navigations;
+ await seedFromPage(page,reviewServer,['friends-bird']);await page.evaluate(()=>{const game=FK.friendsLibrary.catalogue().find(g=>g.id==='friends-bird');for(let n=0;FK.friends.mail().host!==game.host&&n<11;n++)FK.friends.startLetterSession(3);FK.friends.openLetter();FK.friendsLibrary.visit(game);});const answer=await page.evaluate(()=>FK.puzzleRounds.current(FK.puzzleRounds.start('friends-bird')).answer);await page.locator('.screen-puzzle [data-answer]:not([data-answer="'+answer+'"])').first().tap();
+ const partial=await page.evaluate(()=>FK.puzzleRounds.start('friends-bird')),inPuzzle=navigations;
  version='9.0.4';await page.evaluate(()=>window.dispatchEvent(new Event('online')));await page.waitForFunction(()=>FK.updates.get().status==='ready');
- assert.equal(navigations,inPuzzle);assert.equal(await page.evaluate(()=>FK.current()),'puzzle');assert.equal(await page.evaluate(()=>FK.VERSION),'9.0.3');assert.deepEqual(await page.evaluate(()=>FK.puzzleRounds.start('count')),partial);
- await page.evaluate(()=>FK.go('settings',{tab:'app'}));await page.waitForFunction(()=>window.FK?.VERSION==='9.0.4'&&!!FK.current?.());await saved();assert.deepEqual(await page.evaluate(()=>FK.puzzleRounds.start('count')),partial);
+ assert.equal(navigations,inPuzzle);assert.equal(await page.evaluate(()=>FK.current()),'puzzle');assert.equal(await page.evaluate(()=>FK.VERSION),'9.0.3');assert.deepEqual(await page.evaluate(()=>FK.puzzleRounds.start('friends-bird')),partial);
+ await page.evaluate(()=>FK.go('settings',{tab:'app'}));await page.waitForFunction(()=>window.FK?.VERSION==='9.0.4'&&!!FK.current?.());await saved();assert.deepEqual(await page.evaluate(()=>FK.puzzleRounds.start('friends-bird')),partial);
  console.log('PASS: update found after startup; puzzle stays untouched until the menu, then one reload preserves partial answers.');
  // A freshly reloaded world must finish its startup check before a separate resume check is triggered.
  await page.waitForFunction(()=>!!FK.friends&&FK.updates.get().status==='current');
