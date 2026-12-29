@@ -173,12 +173,35 @@
   let missedNow=false,first=null,watching=null;
   FK.on?.('puzzle-answer',({correct,ms}={})=>{if(!correct)missedNow=true;if(!first)first={correct:!!correct,ms};});
   const rated=id=>!!FK.puzzleRating?.has(id)&&!!FK.puzzleCatalogue;
+  /* What an Aufgabe is made of. Two Aufgaben of one round share none of it (owner, 29 Dec 2026): the same word with
+     another gap, the same four things with another one missing or the same way of the Reh is a repetition. A new kind
+     whose Aufgaben can differ only in what is asked needs a line here; every other kind repeats nothing by itself. */
+  const sorted=(...xs)=>xs.map(Number).sort((a,b)=>a-b).join('-');
+  const MATERIAL={
+    treasure:q=>[q.objects.slice().sort().join()],
+    matrix:q=>[q.matrix.join()],
+    robot:q=>[[q.size,q.start,q.goal,q.collect??'',q.obstacles].join()],
+    // 3 + 7, 7 + 3, 10 − 3 and 10 − 7 are the same three numbers.
+    add:q=>[sorted(q.a,q.b,q.answer)],subtract:q=>[sorted(q.a,q.b,q.answer)],
+    fireflies:q=>[sorted(q.total,q.filled,q.answer)],
+    compare:q=>[sorted(q.a,q.b)],neighbours:q=>[String(q.n)],count:q=>[String(q.count)],
+    picnic:q=>[q.guests?q.guests.map((g,i)=>g+q.goal[i]).sort().join():q.friends+'x'+q.each],
+    rhyme:q=>[q.text,q.answer],
+    // No picture twice, so an answer is never offered again as a wrong picture.
+    reading:q=>q.choices.map(c=>Array.isArray(c)?c[0]:c)
+  };
+  const material=q=>[...(q.word?[q.word]:[]),...(MATERIAL[q.kind]?.(q)||[])];
+  // The Aufgaben that repeat least of what the other places of the round show: nothing, as long as the pool allows.
+  function unlike(items,questions){
+    const shown=new Set(questions.flatMap(material)),n=items.map(it=>material(it.question).filter(m=>shown.has(m)).length),least=Math.min(...n);
+    return items.filter((_,k)=>n[k]===least);
+  }
   function pickAt(session,index){
     const C=FK.puzzleCatalogue,R=FK.puzzleRating,id=session.id;
     if((session.kept||[]).includes(index))return;   // a guessed Aufgabe that came back stays where it was put
     const used=new Set(session.iterationIds.filter((_,k)=>k!==index)),recent=recently(id);
-    const open=(young()?.items(id)||C.iterations(id)).filter(it=>!used.has(it.id));
-    const chosenItem=R.choose(id,open,R.target(id,index),rng((session.seed+Math.imul(index+7,2654435761))>>>0),recent);
+    const open=(young()?.items(id)||C.iterations(id)).filter(it=>!used.has(it.id)),others=session.questions.filter((_,k)=>k!==index);
+    const chosenItem=R.choose(id,open,R.target(id,index),rng((session.seed+Math.imul(index+7,2654435761))>>>0),recent,pool=>unlike(pool,others));
     if(!chosenItem)return;
     const [chosen]=C.prepare([chosenItem],(session.seed^(index*40503))>>>0);
     session.iterationIds[index]=chosen.id;session.questions[index]=chosen.question;
@@ -204,10 +227,16 @@
     if(rated(id)){FK.puzzleRating.seed();pickAt(session,0);}
     const pool=young()?.items(id)||FK.puzzleCatalogue.iterations(id),find=it=>pool.find(x=>x.id===it);
     // For the kindergarten child only while she is ready for it.
-    const back=(missed[id]||[]).filter(it=>!session.iterationIds.includes(it)&&find(it)&&(!rated(id)||FK.puzzleRating.ready(id,find(it)))).slice(0,2);
+    // One that repeats something of this round waits for the next round.
+    const early=new Set(material(session.questions[0])),waiting=[],back=[],there=rated(id)?session.iterationIds.slice(0,1):session.iterationIds;
+    for(const it of new Set(missed[id]||[])){
+      if(there.includes(it)||!find(it)||rated(id)&&!FK.puzzleRating.ready(id,find(it)))continue;
+      const own=material(find(it).question);if(own.some(m=>early.has(m)))waiting.push(it);else if(back.length<2){back.push(it);own.forEach(m=>early.add(m));}
+    }
     back.forEach((iteration,k)=>{const item=find(iteration),[chosen]=FK.puzzleCatalogue.prepare([item],(session.seed^(k*7919))>>>0);session.iterationIds[k+1]=chosen.id;session.questions[k+1]=chosen.question;(session.kept||=[]).push(k+1);});
-    delete missed[id];watching={id,seed:session.seed,round:0};missedNow=false;first=null;
+    if(rated(id))for(let index=1;index<session.questions.length;index++)pickAt(session,index);
+    delete missed[id];if(waiting.length)missed[id]=waiting;watching={id,seed:session.seed,round:0};missedNow=false;first=null;
   }
   function pending(id){return !!valid(sessions[id],id);}
-  FK.puzzleRounds={base,instructions,title,wordArt,words,shapes,shapeNames,rng,mix,question,current,start,save,clear,complete,pending,rating:id=>FK.puzzleRating?.summary(id)||null};
+  FK.puzzleRounds={base,instructions,title,wordArt,words,shapes,shapeNames,rng,mix,question,current,start,save,clear,complete,pending,material,rating:id=>FK.puzzleRating?.summary(id)||null};
 })();
