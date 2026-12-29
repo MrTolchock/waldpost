@@ -42528,6 +42528,15 @@
       "at": "2026-12-29T21:31:38.961Z",
       "seen": true,
       "operation": "d90774f8-3235-491f-ba34-39d0bfc8d4ea"
+    },
+    "puzzle:treasure@66168107e4230d17": {
+      "key": "puzzle:treasure",
+      "revision": "66168107e4230d17",
+      "status": "improve",
+      "note": "Schrift auf tafel oben wirkt weniger scharf als schrift unten. War auch so bei zahlen auf der waage. Fix it.",
+      "at": "2026-12-29T21:32:21.563Z",
+      "seen": true,
+      "operation": "0d0864b9-bfbc-48df-9dbc-40efcc015aa7"
     }
   },
   "history": [
