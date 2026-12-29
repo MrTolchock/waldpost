@@ -41907,6 +41907,15 @@
       "at": "2026-12-29T21:14:42.384Z",
       "seen": true,
       "operation": "7181ea3e-506b-4f87-849b-82d1184582a0"
+    },
+    "balance/10=6@69800750757fae8e": {
+      "key": "balance/10=6",
+      "revision": "69800750757fae8e",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-29T21:14:46.400Z",
+      "seen": true,
+      "operation": "ff516de0-86b1-4cbb-8877-a60fae51cdb7"
     }
   },
   "history": [
