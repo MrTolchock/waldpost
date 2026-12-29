@@ -41970,6 +41970,24 @@
       "at": "2026-12-29T21:15:17.962Z",
       "seen": true,
       "operation": "eb2808af-c640-4406-9255-bad8a04500e2"
+    },
+    "balance/18=15@5f494fb11395886b": {
+      "key": "balance/18=15",
+      "revision": "5f494fb11395886b",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-29T21:15:23.448Z",
+      "seen": true,
+      "operation": "71281426-16bd-42a0-a909-a06b94543628"
+    },
+    "balance/14=6@41245b28e4607406": {
+      "key": "balance/14=6",
+      "revision": "41245b28e4607406",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-29T21:15:28.836Z",
+      "seen": true,
+      "operation": "978406f3-1d10-4226-80ec-823077fc432a"
     }
   },
   "history": [
