@@ -24,6 +24,9 @@ test('every Aufgabe of every Rätsel has a level, a subject and a written rule',
  const of=(id,key)=>L.level(id,C.iterations(id).find(it=>it.id===key));
  assert.equal(of('count','count/6-2'),'1.1');assert.equal(of('count','count/15-4'),'1.2');assert.equal(of('count','count/42-0'),'1.3');assert.equal(of('count','count/lege-34'),'1.4');assert.equal(of('treasure','treasure/5-0'),'M2');
  assert.equal(of('balance','rocket/7-3'),'1.2');assert.equal(of('balance','compare/10-7'),'1.3');assert.equal(L.range('balance').text,'Stufe 1.2–2.1');assert.equal(L.range('treasure').text,'Merkstufe 1–3');
+ // No gap between the steps (owner, 29 Dec 2026): Zahlennachbarn climb from 20 to 100, Muster spiegeln goes on to 4 × 4 fields.
+ for(const [key,level]of [['18-both','1.2'],['31-left','1.3'],['29-left','1.4'],['34-both','1.4'],['30-both','2.1'],['49-both','2.1']])assert.equal(of('neighbours','neighbours/'+key),level,key);
+ for(const id of ['neighbours','mirror']){const d=L.distribution(id),ranks=d.map(([l])=>L.step(l).rank);ranks.forEach((r,i)=>assert.ok(!i||r===ranks[i-1]+1,id+' has a gap'));for(const [l,n]of d)assert.ok(n>=8,id+' '+l+' has '+n);}
 });
 
 test('the level decision is separate: Aufgaben approvals, release and play stay as they are',()=>{

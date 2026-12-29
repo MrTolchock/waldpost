@@ -447,6 +447,15 @@ body .screen-puzzle :is(.puzzle-nuts,.puzzle-meadow)>.puzzle-counter{width:var(-
 /* two 3-column grids (3 px gaps), the 12 px mirror and its two 14 px gaps */
 body .screen-puzzle .puzzle-mirror{--pv-cell:min(var(--pv-mirror-cell),calc((100cqi - 12px - 28px - 4 * 3px) / 6))}
 body .screen-puzzle .puzzle-mirror-grid{gap:3px !important}
+/* The harder ones have two grids of 4 × 4 (29 Dec 2026). */
+body .screen-puzzle .puzzle-mirror.is-wide{--pv-cell:min(var(--pv-mirror-cell),calc((100cqi - 12px - 28px - 6 * 3px) / 8))}
+body .screen-puzzle .puzzle-mirror.is-wide .puzzle-mirror-grid{grid-template-columns:repeat(4,var(--pv-cell)) !important}
+@media(max-width:600px){ /* an upright phone: the frame uses the paper's whole width, so the fields stay large enough for a finger */
+ body .screen-puzzle .puzzle-paper>.puzzle-scene:has(>.puzzle-mirror.is-wide){box-sizing:border-box;width:calc(100% + 28px) !important;max-width:none !important;margin-inline:-14px !important;padding-inline:5px !important}
+ body .screen-puzzle .puzzle-mirror.is-wide{--pv-cell:min(var(--pv-mirror-cell),calc((100cqi - 6px - 8px - 6 * 2px) / 8));gap:4px !important}
+ body .screen-puzzle .puzzle-mirror.is-wide .puzzle-mirror-grid{gap:2px !important}
+ body .screen-puzzle .puzzle-mirror.is-wide .puzzle-mirror-line{width:6px !important}
+}
 
 /* ---- 9.4.43: release review 2026-11-24 ---- */
 /* B-2 Muster fortsetzen: the whole sequence stays on one line, so no line break cuts a repeating unit.

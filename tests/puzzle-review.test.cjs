@@ -25,11 +25,11 @@ test('every active puzzle has at least 25 unique finite definitions, competence 
    if(q.kind==='vowels'){assert.equal(q.word[q.index],q.answer);assert.ok(!/(au|ei|ie|eu|äu)/i.test(q.word.slice(Math.max(0,q.index-1),q.index+2)),it.id);}
    if(q.kind==='matrix')assert.equal(q.matrix[q.gap],q.answer);
    if(q.kind==='robot')assert.ok(FK.routes.validQuestion(q),it.id);
-   if(q.kind==='mirror')assert.deepEqual(plain(q.answer),Array.from(q.left,i=>Math.floor(i/3)*3+2-i%3).sort((a,b)=>a-b));
+   if(q.kind==='mirror')assert.deepEqual(plain(q.answer),Array.from(q.left,i=>Math.floor(i/q.width)*q.width+q.width-1-i%q.width).sort((a,b)=>a-b));
    if(q.kind==='survey'&&q.task==='most'){const max=Math.max(...q.counts);assert.equal(q.counts.filter(n=>n===max).length,1);assert.equal(q.answer,q.fruit[q.counts.indexOf(max)]);}
   }
  }
- assert.equal(total,1088); // Mengen zählen retired in 9.4.47; Mengen abziehen (45) added 5 Dec 2026; 10.2.2: 24 Reh boards and four new Rätsel (126); 10.2.3: harder maths (250); 10.2.17: 30 Reh steps back beside planning; 10.2.19: 30 berry Aufgaben to read replace «Lesen und tun» (32)
+ assert.equal(total,1130); // 29 Dec 2026: 42 harder ones for mirror and neighbours; Mengen zählen retired in 9.4.47; Mengen abziehen (45) added 5 Dec 2026; 10.2.2: 24 Reh boards and four new Rätsel (126); 10.2.3: harder maths (250); 10.2.17: 30 Reh steps back beside planning; 10.2.19: 30 berry Aufgaben to read replace «Lesen und tun» (32)
 });
 test('rhyme pairs are distinct even when their word order is ignored',()=>{
  const pool=setup().FK.puzzleCatalogue.iterations('friends-bird'),pairs=pool.map(it=>[it.question.text,it.question.answer].map(w=>w.toLocaleLowerCase('de-CH')).sort().join('/'));
@@ -194,10 +194,11 @@ test('rejection, a failed save, an unvisited queue or changed revision never gra
  const skipped=V.previewSession('add');skipped.round=skipped.questions.length;assert.equal(V.finishSession(skipped),false);
 });
 test('generated GitHub pages and revision reflect the exact runtime',()=>assert.deepEqual(check(),[]));
+const N29=require('./review-changes-2026-12-29.cjs');
 test('verified unchanged historical reviews remain valid without rewriting decisions or inspection evidence',()=>{
  const id='mirror',{environment}=require('../tools/puzzle-environment.cjs'),{snapshotReader}=require('../tools/puzzle-review-build.cjs'),old=environment({read:snapshotReader('073657f32f87daa47739910df090e4250289cc55').read});old.execute('js/friends/puzzle-implementation.js');approve(old.FK,id);
  const memory=old.memory,before=JSON.stringify([...memory]),{FK}=setup(memory),C=FK.puzzleCatalogue,items=C.iterations(id);
- assert.equal(FK.puzzleReview.status(id,items[0].id).status,'approved');assert.equal(FK.puzzleReview.status(id,items[0].id).seen,true);assert.ok(FK.puzzleReview.ready(id));
+ assert.equal(FK.puzzleReview.status(id,items[0].id).status,'approved');assert.equal(FK.puzzleReview.status(id,items[0].id).seen,true);for(const it of N29.earlier(C,id))assert.equal(FK.puzzleReview.status(id,it.id).status,'approved',it.id);assert.equal(FK.puzzleReview.ready(id),false,'the 4 × 4 Aufgaben of 29 Dec 2026 wait for their review');
  assert.equal(JSON.stringify([...memory]),before,'read-only recovery preserves timestamps, notes and history');
  const V=owner(FK);assert.ok(V.decide(id,items[0].id,'approved'));
  assert.equal(V.exportData().seen[items[0].id],C.iterationRevision(id,items[0]),'an explicit review records exact inspection evidence');

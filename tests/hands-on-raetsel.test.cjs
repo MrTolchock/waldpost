@@ -109,6 +109,12 @@ test('the rating engine aims rounds at warm-up, edge and stretch and spots an ex
  const used=seeded.replay([{event:'puzzle_attempt',puzzleId:'x',taskKey:'x/1@a',runId:'r',correct:true,activeMs:3000,timestamp:'1'},{event:'puzzle_attempt',puzzleId:'x',taskKey:'x/1@a',runId:'r',correct:false,timestamp:'2'},{event:'puzzle_attempt',development:true,puzzleId:'x',taskKey:'x/2@a',runId:'r',correct:true,timestamp:'3'}],(_,id)=>items.find(it=>it.id===id));
  assert.equal(used,1,'only the first answer of child play seeds the ratings');assert.ok(seeded.state.seeded);
 });
+test('the older child climbs a step in two or three flawless rounds, the kindergarten child more slowly',()=>{
+ const E=require('../js/friends/puzzle-rating.js'),items=Array.from({length:9},(_,r)=>({id:'x/'+r,r:r/2})),climb=gentle=>{
+  const e=E.create(null,{rank:(_,it)=>it.r,subject:()=>'zahlen',gentle:()=>gentle});for(let n=0;n<30;n++)e.record('x',items[n%2],{correct:n%5>0,ms:4000},items);
+  const from=e.childRating('x',items);for(let n=0;n<15;n++)e.record('x',e.choose('x',items,e.target('x',n%5),()=>0,new Set(),items),{correct:true,ms:4000},items);return e.childRating('x',items)-from;};
+ const older=climb(false),younger=climb(true);assert.ok(older>=1,'three flawless rounds: '+older);assert.ok(younger<older*.75,'younger: '+younger);
+});
 test('a guessed Aufgabe comes back early in the next round unless the setting turns it off',()=>{
  for(const on of [false,true]){
   const {FK}=setup();if(!on)FK.settings.set('puzzles.returnGuesses',false);
