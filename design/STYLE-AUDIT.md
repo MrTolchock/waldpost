@@ -581,3 +581,7 @@ Beim Brunnen kommt eins von sechs Malen, rein zufällig, ein Grasfrosch oder ein
 ## 29 December 2026: Muster spiegeln on 4 × 4 fields
 
 24 harder Aufgaben use the same cells, leaves, mirror line and frame with four columns and rows (`.puzzle-mirror.is-wide`). iPad: 78 px per field, phone held sideways 47 px. On an upright phone the frame uses the paper's whole width, so a field is about 38 px. The 3 × 3 Aufgaben are unchanged. Zahlennachbarn gained 18 Aufgaben without a new look.
+
+## Frösche kommen zurück, nur der lange Zeiger (29. Dezember 2026)
+
+Zwei Bemerkungen von Andreas aus der Rätsel-Prüfung. *Beide Seiten ausgleichen*: Nach einer falschen Zahl bleibt die Waage kurz schief, dann springen die Frösche zurück, damit beide Seiten wieder gezählt werden können; alle 44 Aufgaben mit jeder falschen Karte und dem Weg zurück gemessen (`tools/scenes/scales.cjs`). *Walduhr*: Nur der lange Zeiger lässt sich halten, der kurze läuft mit. Die 44 Aufgaben mit Fröschen und die 33 der Walduhr sind wieder offen, die Zahlenkarten der Waage bleiben, wie sie waren.
