@@ -20,7 +20,7 @@ function normal(node,{kinds=[],special={},items=[],pictureIds=[]}={},owner=''){
  const values=n=>{
   if(n?.type==='Literal')return [n.value];
   if(n?.type==='MemberExpression'&&['q','question'].includes(n.object?.name)&&['kind','item'].includes(property(n)))return [...new Set(items.map(q=>q[property(n)]))];
-  if(n?.type==='Identifier'&&n.name==='id'&&owner==='renderCount')return [...new Set(items.map(q=>q.item||'forest-nut'))];
+  if(n?.type==='Identifier'&&n.name==='id'&&owner==='renderCount')return [...new Set(items.flatMap(q=>q.kind==='nuts'?[q.item||'forest-nut']:q.bugs||[]))];
   if(n?.type==='Identifier'&&n.name==='id'&&owner==='picture')return pictureIds;
   return null;
  };
