@@ -37,7 +37,10 @@ export function createNearGrass({scene, world, look, software}) {
     const v = .84 + h2 * .3, wide = bank(s0), tall = ok ? (.62 + h3 * .5 + bm.meadow * .35) * (.55 + .45 * wide) : 0; grass.setMatrixAt(k, m.compose(p, q, s.set(ok ? (.6 + h1 * .45) * wide : 0, tall, ok ? (.6 + h1 * .45) * wide : 0))); grass.setColorAt(k, c.setRGB(v * 1.04, v, v * .82));
     const bloom = ok && hash(i * 7.7, j * 4.3) < .1 + bm.meadow * .12 ? .75 + h3 * .4 : 0; cells.setX(k, Math.floor(h1 * 3.99 % 4) === 2 ? 0 : Math.floor(h1 * 3.99) / 8); flowers.setMatrixAt(k, m.compose(p, q, s.setScalar(bloom)));
   }
+  const KIND = [0, 1, 0, 3];   // the atlas cells of the flowers here, as kinds of touches.js
   return {
+    /** The flowers within `by` of (x, z), added to `out`: [x, y of the blossom, z, kind]. */
+    flowers(x, z, by, out) { if (!flowers) return; for (let k = 0; k < N * N; k++) { flowers.getMatrixAt(k, m); const e = m.elements; if (e[5] > .3 && Math.hypot(e[12] - x, e[14] - z) < by) out.push([e[12], e[13] + .2 * e[5], e[14], KIND[Math.round(cells.getX(k) * 8)] ?? 0]); } },
     get count() { return count; },
     /** After Fuchs moved: the places that came into reach on one side take over from those left behind on the other. */
     update(pos, hidden) {

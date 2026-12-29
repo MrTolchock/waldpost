@@ -15,7 +15,7 @@ export function createLife({scene, canvasTex, groundY, walkable, terrain, random
   function spotNear(pos, heading, from = 8, to = 16, test = walkable) { for (let k = 0; k < 10; k++) { const a = heading + r(-1.3, 1.3) + (k > 5 ? Math.PI : 0), d = r(from, to), x = pos.x + Math.sin(a) * d, z = pos.z + Math.cos(a) * d; if (test(x, z)) return [x, z]; } return null; }
 
   /* ---------- falling leaves ---------- */
-  const LEAVES = 46, leafTex = canvasTex(64, 64, g => { g.translate(32, 32); g.rotate(-.6); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(0, -27); g.bezierCurveTo(21, -15, 19, 14, 0, 27); g.bezierCurveTo(-19, 14, -21, -15, 0, -27); g.fill(); g.strokeStyle = 'rgba(0,0,0,.28)'; g.lineWidth = 2.2; g.beginPath(); g.moveTo(0, -24); g.lineTo(0, 25); g.stroke(); });
+  const FLIGHT = 1.9, LEAVES = 46, leafTex = canvasTex(64, 64, g => { g.translate(32, 32); g.rotate(-.6); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(0, -27); g.bezierCurveTo(21, -15, 19, 14, 0, 27); g.bezierCurveTo(-19, 14, -21, -15, 0, -27); g.fill(); g.strokeStyle = 'rgba(0,0,0,.28)'; g.lineWidth = 2.2; g.beginPath(); g.moveTo(0, -24); g.lineTo(0, 25); g.stroke(); });
   const seeds = new Float32Array(LEAVES * 4); for (let i = 0; i < seeds.length; i++) seeds[i] = random();
   const leaves = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(LEAVES * 3), 3)).setAttribute('aSeed', new THREE.BufferAttribute(seeds, 4)),
     new THREE.ShaderMaterial({uniforms: {uMap: {value: leafTex}, uTime: {value: 0}, uScale: {value: 600}, uCentre: {value: new THREE.Vector3()}, uAmount: {value: 0}, uSnow: {value: 0}},
@@ -103,6 +103,12 @@ export function createLife({scene, canvasTex, groundY, walkable, terrain, random
   const frogTex = canvasTex(56, 44, g => { g.fillStyle = '#4f8a34'; g.beginPath(); g.ellipse(26, 28, 18, 12, -.15, 0, TAU); g.fill(); g.beginPath(); g.ellipse(14, 34, 10, 6, .4, 0, TAU); g.fill(); g.fillStyle = '#7fb24a'; g.beginPath(); g.ellipse(30, 32, 12, 6, -.1, 0, TAU); g.fill();
     g.fillStyle = '#4f8a34'; g.beginPath(); g.arc(38, 17, 6, 0, TAU); g.fill(); g.fillStyle = '#f4f0d0'; g.beginPath(); g.arc(39, 15, 3.4, 0, TAU); g.fill(); g.fillStyle = '#14100c'; g.beginPath(); g.arc(40, 15, 1.8, 0, TAU); g.fill(); g.strokeStyle = '#2f5a24'; g.lineWidth = 1.5; g.beginPath(); g.arc(44, 26, 5, .2, 1.4); g.stroke(); });
   const critters = [['snail', snailTex, .26], ['snail', snailTex, .23], ['bug', bugTex, .15], ['bug', bugTex, .14], ['frog', frogTex, .3], ['frog', frogTex, .27]].map(([kind, map, h]) => ({kind, s: solid(sprite(map, h, 3)), on: false, x: 0, z: 0, y: 0, vx: 0, vz: 0, t: 0, hop: -1, face: 1}));
+  // the snail's house and the snail are two pictures: when a finger or Fuchs comes near, only the house is left (the body draws itself in)
+  const shellTex = canvasTex(64, 40, g => { const sh = g.createRadialGradient(26, 18, 2, 26, 20, 16); sh.addColorStop(0, '#e2a65a'); sh.addColorStop(1, '#8a5530'); g.fillStyle = sh; g.beginPath(); g.arc(26, 20, 14, 0, TAU); g.fill(); g.strokeStyle = '#5e3a20'; g.lineWidth = 2; g.beginPath(); for (let k = 0; k < 40; k++) { const a = k * .38, rr = 12 - k * .28; g.lineTo(26 + Math.cos(a) * rr, 20 + Math.sin(a) * rr); } g.stroke(); });
+  const footTex = canvasTex(64, 40, g => { g.fillStyle = '#c9b48a'; g.beginPath(); g.moveTo(4, 34); g.quadraticCurveTo(30, 30, 60, 34); g.quadraticCurveTo(62, 26, 54, 24); g.lineTo(10, 30); g.fill(); g.strokeStyle = '#a89470'; g.lineWidth = 2; g.beginPath(); g.moveTo(56, 25); g.lineTo(60, 14); g.moveTo(52, 25); g.lineTo(53, 15); g.stroke(); });
+  // the ladybird with its wings out, seen in flight
+  const wingsTex = canvasTex(64, 48, g => { g.fillStyle = 'rgba(225,232,238,.95)'; for (const [x, y, a] of [[20, 15, .5], [36, 13, -.1]]) { g.beginPath(); g.ellipse(x, y, 14, 6, a, 0, TAU); g.fill(); } g.fillStyle = '#1e1a16'; g.beginPath(); g.ellipse(32, 30, 13, 7, 0, 0, TAU); g.fill(); g.beginPath(); g.arc(45, 29, 5, 0, TAU); g.fill(); g.fillStyle = '#d33a2a'; for (const [x, y, a] of [[24, 20, .9], [38, 18, -.7]]) { g.beginPath(); g.ellipse(x, y, 11, 6, a, 0, TAU); g.fill(); } g.fillStyle = '#1e1a16'; for (const [x, y] of [[21, 18], [27, 23], [39, 16]]) { g.beginPath(); g.arc(x, y, 2, 0, TAU); g.fill(); } });
+  for (const c of critters) if (c.kind === 'snail') { c.s.material.map = shellTex; c.foot = solid(sprite(footTex, c.s.userData.h, 2)); c.out = 1; c.hide = 0; }
   const nearWet = (x, z) => { const s0 = terrain.site(x, z); return (s0.sd - s0.sw / 2 < 2.5 && s0.sd - s0.sw / 2 > .4) || (s0.still === s0.still && s0.h - s0.still > .05 && s0.h - s0.still < .5); };
 
   /* ---------- sunbeams through the trees, wherever Fuchs walks in the wood ---------- */
@@ -172,32 +178,47 @@ export function createLife({scene, canvasTex, groundY, walkable, terrain, random
     if (beams) placeBeams(pos);
     // small creatures: placed a few metres from Fuchs, moving in their own way; they hide in the rain and at dusk
     for (const c of critters) {
+      if (c.foot) c.foot.visible = false;
       if (shelter || reduced && !c.on) { c.s.visible = c.on = false; continue; }
       if (clear && c.on && Math.hypot(c.x - clear[0], c.z - clear[1]) < clear[2] + .4) { c.s.visible = c.on = false; continue; }   // somebody has set something up there
       if (!c.on || Math.hypot(c.x - pos.x, c.z - pos.z) > 16) { const p = spotNear(pos, (random() - .5) * 2.2, 2.5, 6.5, (x, z) => walkable(x, z) && !terrain.onCrossing(x, z) && !(clear && Math.hypot(x - clear[0], z - clear[1]) < clear[2] + 1) && (c.kind === 'frog' ? nearWet(x, z) : terrain.biome(x, z, bm).meadow < .8 && bm.snow < .1));
         if (!p) { c.s.visible = c.on = false; continue; } c.x = p[0]; c.z = p[1]; c.on = true; c.t = r(.5, 3); c.hop = -1; fit(c.s); }
       const d = Math.hypot(c.x - pos.x, c.z - pos.z), away = Math.atan2(c.x - pos.x, c.z - pos.z), base = groundY(c.x, c.z);
       if (!reduced) { c.t -= dt;
-        if (c.kind === 'snail') { if (c.t < 0) { const a = r(0, TAU); c.vx = Math.sin(a) * .035; c.vz = Math.cos(a) * .035; c.t = r(4, 9); } }
+        if (c.kind === 'snail') { c.hide = Math.max(d < 1 ? .8 : 0, c.hide - dt); c.out += THREE.MathUtils.clamp((c.hide > 0 ? 0 : 1) - c.out, -dt * 5, dt * .9); if (c.t < 0) { const a = r(0, TAU); c.vx = Math.sin(a) * .035; c.vz = Math.cos(a) * .035; c.t = r(4, 9); } }
+        else if (c.fly > 0) { c.fly = Math.max(0, c.fly - dt); }
         else if (c.kind === 'bug') { if (d < 1.4) { c.vx = Math.sin(away) * .5; c.vz = Math.cos(away) * .5; c.t = .6; } else if (c.t < 0) { const go = random() < .55, a = r(0, TAU); c.vx = go ? Math.sin(a) * .22 : 0; c.vz = go ? Math.cos(a) * .22 : 0; c.t = r(.4, 1.6); } }
         else if (c.hop < 0 && (d < 2.2 || c.t < 0)) { const a = d < 2.2 ? away + r(-.5, .5) : r(0, TAU), l = d < 2.2 ? r(.7, 1.1) : r(.3, .6); c.hop = 0; c.vx = Math.sin(a) * l / .45; c.vz = Math.cos(a) * l / .45; c.t = r(2, 5); }
-        let nx = c.x + c.vx * dt, nz = c.z + c.vz * dt;
+        const slow = c.kind === 'snail' ? Math.max(0, c.out * 2 - 1) : 1; let nx = c.x + c.vx * dt * slow, nz = c.z + c.vz * dt * slow;
         if (c.kind === 'frog') { if (c.hop >= 0) { c.hop += dt / .45; if (c.hop >= 1) c.hop = -1; } else { nx = c.x; nz = c.z; } }
-        if (walkable(nx, nz)) { c.x = nx; c.z = nz; } else { c.vx = -c.vx; c.vz = -c.vz; }
+        if (c.fly > 0 || walkable(nx, nz)) { c.x = nx; c.z = nz; } else { c.vx = -c.vx; c.vz = -c.vz; }
         if (Math.abs(c.vx) > .01) c.face = c.vx < 0 ? -1 : 1; }
-      c.y = base + c.s.userData.h * .45 + (c.kind === 'frog' && c.hop >= 0 ? Math.sin(c.hop * Math.PI) * .22 : 0);
-      c.s.visible = true; c.s.position.set(c.x, c.y, c.z); const h = c.s.userData.h, img = c.s.material.map.image; c.s.scale.set(h * img.width / img.height * c.face, h, 1); }
+      c.y = base + c.s.userData.h * .45 + (c.kind === 'frog' && c.hop >= 0 ? Math.sin(c.hop * Math.PI) * .22 : 0) + (c.fly > 0 ? Math.sin(Math.min(1, (FLIGHT - c.fly) / FLIGHT) ** .7 * Math.PI) * .95 : 0);
+      c.s.visible = true; c.s.position.set(c.x, c.y, c.z); const h = c.s.userData.h, img = c.s.material.map.image; c.s.scale.set(h * img.width / img.height * c.face, h, 1);
+      if (c.kind === 'bug') { const up = c.fly > 0; if (up !== !!c.up) { c.up = up; c.s.material.map = up ? wingsTex : bugTex; } if (up) c.s.scale.set(h * 1.9 * c.face, h * 1.42 * (.86 + .14 * Math.cos(time * 60)), 1); }
+      if (c.foot) { const k = .12 + .88 * c.out, w = h * 1.6; c.foot.visible = c.out > .02; c.foot.position.set(c.x - .094 * w * c.face * (1 - k), c.y - h * .3 * (1 - k), c.z); c.foot.scale.set(w * c.face * k, h * (.4 + .6 * c.out), 1); c.s.position.y -= h * .1 * (1 - c.out); } }
     // little birds: a few hop about together ahead of Fuchs and fly off when he is close
     if (!flockAt && !reduced && !shelter && birds.every(b => b.state === 'wait' && b.t <= 0)) { flockAt = spotNear(pos, heading, 9, 15, (x, z) => walkable(x, z) && !terrain.onCrossing(x, z)); if (flockAt) for (const b of birds) { b.told = birds.indexOf(b) > 0; b.state = 'ground'; b.x = flockAt[0] + r(-.9, .9); b.z = flockAt[1] + r(-.9, .9); b.y = groundY(b.x, b.z) + .1; b.t = r(.3, 1.5); b.s.material.map = birdTex[0]; fit(b.s); } }
     for (const b of birds) {
       b.t -= dt; const d = Math.hypot(b.x - pos.x, b.z - pos.z);
       if (b.state === 'ground') { const base = groundY(b.x, b.z) + .1;
-        if (d < 3.4 || d > 30) { if (d < 3.4 && !b.told) { b.told = true; onFlyUp?.(b.x, b.z); } b.state = 'fly'; b.t = 2.6; const a = Math.atan2(b.x - pos.x, b.z - pos.z) + r(-.5, .5); b.vx = Math.sin(a) * r(3, 4.5); b.vz = Math.cos(a) * r(3, 4.5); b.vy = r(2.2, 3.2); b.face = b.vx < 0 ? -1 : 1; if (d > 30) { b.state = 'wait'; b.t = 0; b.s.visible = false; flockAt = null; continue; } }
+        if (d < 3.4 || d > 30 || b.startled) { b.startled = false; if (d < 3.4 && !b.told) { b.told = true; onFlyUp?.(b.x, b.z); } b.state = 'fly'; b.t = 2.6; const a = Math.atan2(b.x - pos.x, b.z - pos.z) + r(-.5, .5); b.vx = Math.sin(a) * r(3, 4.5); b.vz = Math.cos(a) * r(3, 4.5); b.vy = r(2.2, 3.2); b.face = b.vx < 0 ? -1 : 1; if (d > 30) { b.state = 'wait'; b.t = 0; b.s.visible = false; flockAt = null; continue; } }
         else { if (b.t < 0) { b.t = r(.6, 2.4); b.hop = .22; const a = r(0, TAU); b.vx = Math.sin(a) * .9; b.vz = Math.cos(a) * .9; b.face = b.vx < 0 ? -1 : 1; }
           if (b.hop > 0) { b.hop -= dt; const nx = b.x + b.vx * dt, nz = b.z + b.vz * dt; if (walkable(nx, nz)) { b.x = nx; b.z = nz; } b.y = base + Math.sin((1 - b.hop / .22) * Math.PI) * .09; } else b.y = base + (Math.sin(time * 5 + b.x * 9) > .86 ? -.025 : 0); }
       } else if (b.state === 'fly') { b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt; b.s.material.map = birdTex[Math.floor(time * 11) % 2]; if (b.t < 0) { b.state = 'wait'; b.t = r(5, 11); b.s.visible = false; flockAt = null; } }
       if (b.state !== 'wait') { b.s.visible = true; b.s.position.set(b.x, b.y, b.z); const k = b.state === 'fly' ? Math.max(.2, b.t / 2.6) : 1; b.s.scale.set(b.s.userData.h * 64 / 48 * b.face * k, b.s.userData.h * k, 1); }
     }
   }
-  return {update, get counts() { return {leaves: LEAVES, butterflies: butterflies.length, dragonflies: dragons.filter(d => d.on).length, birds: birds.filter(b => b.state !== 'wait').length}; }};
+  /** A finger along `ray`: the small animal under it answers. `finger(d)`: how wide a finger is at that distance (m). True when one did and Fuchs should leave it its time. */
+  function tap(ray, finger) {
+    let best = null, bd = 1; const test = (o, y, size, what) => { v3.set(o.x, y, o.z); const away = v3.distanceTo(ray.origin); if (away > 26) return; const d = ray.distanceToPoint(v3) / Math.max(size, finger(away) * .75); if (d < bd) { bd = d; best = [what, o]; } };
+    for (const c of critters) if (c.on) test(c, c.y, c.s.userData.h * .7, c.kind); for (const b of butterflies) if (b.placed && b.s.visible) test(b, b.y, .2, 'butterfly'); for (const b of birds) if (b.state === 'ground') test(b, b.y, .16, 'bird');
+    if (!best) return false; const [what, o] = best, a = r(0, TAU);
+    if (what === 'snail') { o.hide = 2.2; return true; }
+    if (what === 'bug') { if (o.fly > 0) return true; for (let k = 0; k < 12; k++) { const b = a + k * .52, x = o.x + Math.sin(b) * 2.4, z = o.z + Math.cos(b) * 2.4; if (walkable(x, z)) { o.vx = Math.sin(b) * 2.4 / FLIGHT; o.vz = Math.cos(b) * 2.4 / FLIGHT; break; } } o.fly = FLIGHT; o.t = r(.4, 1.6); return true; }
+    if (what === 'frog') { if (o.hop < 0) o.t = 0; return true; }
+    if (what === 'bird') { for (const b of birds) if (b.state === 'ground') b.startled = true; return true; }
+    o.flee = 1.6; return false;   // (a butterfly only flutters off: behind it the finger means the ground)
+  }
+  return {update, tap, creatures: {critters, butterflies, birds}, get counts() { return {leaves: LEAVES, butterflies: butterflies.length, dragonflies: dragons.filter(d => d.on).length, birds: birds.filter(b => b.state !== 'wait').length}; }};
 }

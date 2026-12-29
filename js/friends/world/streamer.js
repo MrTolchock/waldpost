@@ -184,6 +184,8 @@ export function createStreamer(world, look, scene, options = {}) {
     },
     /** Development and tests: is the tile meant to have its full detail now? */
     nearWanted: (i, j) => nearWanted(i, j),
+    /** The flowers of the near tiles, one list each (touches.js). */
+    flowers() { const out = []; for (const e of live.values()) if (e.ring === 'near' && e.group.userData.flowers) out.push(e.group.userData.flowers); return out; },
     terrain() { const out = []; for (const e of live.values()) if (e.ring === 'near') e.group.traverse(o => { if (o.userData.terrain) out.push(o); }); return out; },
   };
 }
