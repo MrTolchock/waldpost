@@ -1,14 +1,23 @@
-/* Waage, Walduhr and the pool of the Fisch: the Aufgaben add up, the cards hold one right answer, and the hands never start on the right time. */
+/* Waage at the pond, Walduhr and the pool of the Fisch: the Aufgaben add up, the cards hold one right answer, and the hands never start on the right time. */
 const test=require('node:test'),assert=require('node:assert/strict'),{setup}=require('../tools/puzzle-catalogue.cjs');
 const {FK}=setup(),C=FK.puzzleCatalogue,sum=a=>a.reduce((x,y)=>x+y,0),questions=id=>C.iterations(id).map(it=>it.question);
 test('Waage: exactly one card makes both sides equally heavy',()=>{
- const slots=[0,0,0];assert.equal(questions('balance').length,28);
- for(const q of questions('balance')){
+ const slots=[0,0,0],all=questions('balance').filter(q=>q.kind==='balance');assert.equal(all.length,28);
+ for(const q of all){
   const right=q.choices.filter(v=>sum(q.right)+v===sum(q.left));assert.deepEqual([...right],[q.answer]);
   assert.ok(sum(q.left)<=20&&q.left.length+q.right.length<=3&&q.left.length<=2&&q.right.length===1,'no plain sums');
   assert.deepEqual([...q.choices],[0,1,2].map(i=>q.choices[0]+i));assert.ok(q.choices[0]>=1);slots[q.choices.indexOf(q.answer)]++;
  }
  assert.ok(Math.max(...slots)<=12,'the place of the right card gives nothing away: '+slots);
+});
+test('Waage with frogs: one question for all, how many more there are; every pair of amounts up to ten once',()=>{
+ const items=C.iterations('balance').filter(it=>it.question.kind==='frogs');assert.equal(items.length,44);assert.equal(C.iterations('balance').length,72);
+ assert.equal(new Set(items.map(it=>it.question.prompt)).size,1);assert.equal(new Set(items.map(({question:q})=>Math.max(q.left,q.right)+'-'+Math.min(q.left,q.right))).size,44);
+ for(const {id,question:q}of items){
+  assert.deepEqual(id.split('/')[1].split('-').map(Number).sort((a,b)=>a-b),[q.left,q.right].sort((a,b)=>a-b),id);assert.equal(q.answer,Math.abs(q.left-q.right),id);assert.ok(q.answer>0&&Math.max(q.left,q.right)<=10&&Math.min(q.left,q.right)>0,id);
+  assert.deepEqual([...q.choices],[0,1,2].map(i=>q.choices[0]+i),id);assert.ok(q.choices[0]>=1&&q.choices.includes(q.answer),id);
+ }
+ const left=items.filter(it=>it.question.left>it.question.right).length;assert.ok(left>15&&left<29,'the heavier side stands left as often as right: '+left);
 });
 test('Walduhr: every sentence names the time of its Aufgabe, in steps the hands can reach',()=>{
  const named=t=>{ // the time as the sentence says it, in minutes on a dial of twelve hours
@@ -20,9 +29,9 @@ test('Walduhr: every sentence names the time of its Aufgabe, in steps the hands 
   assert.ok(q.answer%5===0&&q.start%30===0&&q.start>=0);assert.notEqual(q.start%720,q.answer%720,q.text);
  }
 });
-test('both belong to the Waldkauz, have their Stufen and Kann-Sätze, and wait for the owner’s review',()=>{
+test('the Waage belongs to the Frosch, the Walduhr to the Waldkauz; both have their Stufen and Kann-Sätze, and wait for the owner’s review',()=>{
  for(const id of ['balance','clock']){
-  const p=C.puzzle(id);assert.equal(p.host,'owl');assert.equal(p.screen,'board');assert.ok(p.instruction);assert.equal(FK.puzzleReview.ready(id),false);
+  const p=C.puzzle(id);assert.equal(p.host,id==='clock'?'owl':'frog');assert.equal(p.screen,'board');assert.ok(p.instruction);assert.equal(FK.puzzleReview.ready(id),false);
   for(const {level}of FK.puzzleLevels.levels(id))assert.ok(FK.lernweg.step(id,level),id+' '+level);
   for(let seed=0;seed<20;seed++){const s=C.select(id,seed);assert.equal(new Set(s.map(it=>it.id)).size,5);}
  }
@@ -47,6 +56,15 @@ test('what a child reached in Mengen addieren and Mengen abziehen counts in the 
  const round=own.puzzleRounds.start('add');assert.ok(round.iterationIds.slice(0,2).includes('subtract/12-4'),'a guessed Aufgabe comes back early (first when the draw already put it there)');
  const S=require('../js/friends/child-stats.js'),play=['add','subtract'].map((puzzleId,i)=>['iteration_presented','puzzle_attempt'].map(event=>({event,puzzleId,runId:'r'+i,taskKey:puzzleId+'/5-2@x',timestamp:i,correct:true,activeMs:900}))).flat();
  assert.deepEqual(S.aufgaben(play,own.friendsLibrary.now).map(t=>t.puzzleId),['add','add']);
+});
+test('what a child reached in Mengen ergänzen and Mengen vergleichen counts in the Waage',()=>{
+ const {environment}=require('../tools/puzzle-environment.cjs'),rating={version:1,child:{rocket:{r:2,n:20},compare:{r:1,n:20}},subject:{},items:{'rocket/9-4':{r:1.7,n:2}},misses:{rocket:1},seeded:true};
+ const rounds={version:1,sessions:{rocket:{id:'rocket',seed:1,round:2,solved:false,work:{}}},previous:{compare:['compare/9-7']},missed:{rocket:['rocket/9-4','rocket/12-4']}};
+ const player={young:()=>false,guest:()=>false,namespace:()=>'',who:()=>'child',key:(area,child)=>'farbtupf.'+area+'.v1',letters:()=>({total:0})};
+ const {FK:own}=environment({review:false,saved:[['farbtupf.ratings.v1',JSON.stringify(rating)],['farbtupf.puzzles.v1',JSON.stringify(rounds)]],fields:{player}}),s=own.puzzleRating.summary('balance');
+ assert.equal(s.played,40);assert.equal(s.rating,1.5);assert.equal(own.puzzleRating.item('rocket/9-4').r,1.7,'an Aufgabe keeps its own rating');
+ const round=own.puzzleRounds.start('balance');assert.equal(round.iterationIds.length,5);assert.ok(round.iterationIds.includes('rocket/9-4'),'a guessed Aufgabe comes back');assert.ok(!round.iterationIds.includes('rocket/12-4'),'one that is gone does not');
+ assert.equal(own.friendsLibrary.now('rocket'),'balance');assert.equal(own.friendsLibrary.now('compare'),'balance');
 });
 test('what a child reached in Reihen ergänzen counts in Muster fortsetzen, for both children',()=>{
  const {environment}=require('../tools/puzzle-environment.cjs'),{setup}=require('../tools/puzzle-catalogue.cjs');

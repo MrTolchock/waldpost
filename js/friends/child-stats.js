@@ -86,9 +86,8 @@
     switch(q?.kind){
       case 'add':return q.a+' + '+q.b;
       case 'subtract':return q.a+' − '+q.b;
-      case 'compare':return many(q.a,'Fisch','Fische')+' und '+many(q.b,'Fisch','Fische')+' vergleichen';
       case 'count':return q.count+' Marienkäfer zählen';
-      case 'fireflies':return 'Von '+q.filled+' auf '+q.total+' ergänzen';
+      case 'frogs':return q.left+' und '+q.right+' Frösche: wie viele mehr?';
       case 'neighbours':return q.given==='left'?'Die Zahl nach '+q.n:'Die Nachbarn von '+q.n;
       case 'picnic':return q.text?'«'+q.text+'»':q.total+' Beeren auf '+q.friends+' Freunde verteilen';
       case 'reading':case 'colours':return '«'+q.text+'»';

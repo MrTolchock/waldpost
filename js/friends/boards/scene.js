@@ -1,9 +1,10 @@
-/* Waage and Walduhr in the game's own 3D forest. Everything here is code: no picture is loaded.
+/* The Walduhr in the game's own 3D forest. Everything here is code: no picture is loaded.
    One scene, seen twice: first the whole place with the Waldkauz, who lets the thing down, then a step closer, with room
    for the text and the answers below. Five tree slices on a cord show how far she is: one turns over to a leaf for every
    Aufgabe. The camera stands still and only zooms, so the forest behind is two still pictures, both blurred by distance;
    the thing, Fuchs and the Waldkauz are drawn live on top. stage.js plays it, js/screens/board.js holds text and answers.
-   The pool of the Fisch (pool.js) borrows the plate, the parts, the bark and the tree slices. */
+   The pool of the Fisch (pool.js), the drum (drum.js) and the Waage at the pond (scales.js) borrow the plate, the parts,
+   the bark and the tree slices. */
 import {THREE} from '../../scene/materials.js';
 import {craft, craftMaterial, BARK} from '../world/big/craft.js';
 const FG = 7, TAU = Math.PI * 2, clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, lerp = (a, b, k) => a + (b - a) * k;
@@ -113,7 +114,7 @@ export function createParts({W, font}) {
 
 /* ---------- where it hangs, and how the forest is photographed: the whole place, and close by ---------- */
 const PLACE = {x: 84.9, z: -3.1, a: 0}, FOV = 30, UP = .10, LOOK = [{strength: 26, least: 1.1, most: 13}, {strength: 40, least: 2.2, most: 16, twice: true}];
-const DAY = .5, TOP = 2.30, OWL = 2.38;
+const TOP = 2.30, OWL = 2.38;
 
 /** Branches in the forest's own bark, seen where they hang now and not where they were made. */
 export function createBark(look) {
@@ -143,7 +144,7 @@ export function createCount(P) {
 export function createBoards({forest, renderer, font = 'Andika', free}) {
   const scene = forest.scene, W = createBark(forest.look), P = createParts({W, font}), plate = createPlate({renderer, scene}), ground = (x, z) => forest.world.groundY(x, z);
   const cam = new THREE.PerspectiveCamera(30, 1, .15, 400), sight = new THREE.PerspectiveCamera(30, 1, .15, 400), root = new THREE.Group(), hung = new THREE.Group(), V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z); root.name = 'the board'; root.add(hung); scene.add(root);
-  const people = {fox: {x: 0, y: 0, z: 0, yaw: 0, state: {rest: 'happy'}}, owl: {x: 0, y: 0, z: 0, yaw: 0, state: {rest: 'happy'}}}; let game = '', task = null, thing = null, view = null, W_ = 0, H_ = 0, stale = [true, true], zoom = 0, lit = -1, drawn = 0, time = 0, on = false, clockMin = 0, lift = 0;
+  const people = {fox: {x: 0, y: 0, z: 0, yaw: 0, state: {rest: 'happy'}}, owl: {x: 0, y: 0, z: 0, yaw: 0, state: {rest: 'happy'}}}; let task = null, thing = null, view = null, W_ = 0, H_ = 0, stale = [true, true], zoom = 0, lit = -1, drawn = 0, time = 0, on = false, clockMin = 0, lift = 0;
   const at = {x: 0, z: 0, a: 0, y: 0}, out = (dx, dz) => ({x: at.x + Math.cos(at.a) * dx + Math.sin(at.a) * dz, z: at.z - Math.sin(at.a) * dx + Math.cos(at.a) * dz});
   const stand = (who, dx, dz, yaw, y) => { const p = out(dx, dz); who.x = p.x; who.z = p.z; who.floor = ground(p.x, p.z); who.y = y === undefined ? who.floor + .02 : at.y + y; who.yaw = at.a + yaw; };
   for (const l of [...scene.children]) if (l.isLight) l.layers.enable(FG); scene.traverse(o => { if (o.isLight) o.layers.enable(FG); });
@@ -163,20 +164,6 @@ export function createBoards({forest, renderer, font = 'Andika', free}) {
 
   /* ---------- the things of each version ---------- */
   const kept = new Map(), keep = (k, f) => { if (!kept.has(k)) kept.set(k, f()); return kept.get(k); };
-  function balance() {
-    const b = keep('balance', () => P.balance()), g = new THREE.Group(); g.add(b.g);
-    { const y = TOP - .30, fork = P.limb([[-.075, .05, 0], [-.085, .13, 0], [-.06, .205, 0], [0, .235, 0], [.06, .205, 0], [.085, .13, 0], [.075, .05, 0]], .013, P.brass, {seg: 40, sides: 12}), eye = P.ring(.03, .008); eye.position.y = .265; b.g.position.y = y; b.g.add(fork, eye); g.add(P.rope([[-.05, TOP + .02, 0], [0, y + .285, 0]], .012), P.rope([[.05, TOP + .02, 0], [0, y + .285, 0]], .012)); }
-    const mine = {v: null, m: null}, slots = []; const total = l => l.reduce((a, x) => a + x, 0), S = 1.12; let tip = 0, vt = 0, to = 0; const sway = [0, 0], vs = [0, 0];
-    const holders = b.pans.map(p => { const h = new THREE.Group(); h.position.y = p.userData.floor; for (const c of [...p.children]) if (c.userData.holder) p.remove(c); h.userData.holder = true; p.add(h); return h; });
-    const spot = (k, n) => V((k - (n - 1) / 2) * P.CARD.w * S * 1.06, -P.CARD.h * S / 2, 0);
-    function fill() { b.pans.forEach((p, i) => { const h = holders[i]; forget(h); h.clear(); const l = (i ? task.right : task.left).map(v => P.card(v)); if (i) { const c = mine.v === null ? P.card('?', 'open') : P.card(mine.v); mine.m = c; l.push(c); } l.forEach((c, k) => { c.position.copy(spot(k, l.length)); c.scale.setScalar(S); h.add(c); });
-        const w = l.length * P.CARD.w * S * 1.06 - .2; if (l.length > 1) h.add(P.limb([[-w / 2 - .02, .07, -.01], [w / 2 + .02, .07, -.01]], .012, P.honey, {seg: 6, sides: 12})); h.add(P.rope([[0, b.DROP - .02, 0], [-w / 2 * (l.length > 1 ? .9 : .55), l.length > 1 ? .075 : -.012, -.012]], .007), P.rope([[0, b.DROP - .02, 0], [w / 2 * (l.length > 1 ? .9 : .55), l.length > 1 ? .075 : -.012, -.012]], .007)); if (l.length > 1) l.forEach((c, k) => { for (const s of [-.1, .1]) h.add(P.rope([[c.position.x + s, .065, -.01], [c.position.x + s, -.012, -.012]], .006)); }); }); mark(g); }
-    const diff = () => total(task.right) + (mine.v || 0) - total(task.left), lean = () => { const d = diff(); to = d ? -Math.sign(d) * Math.min(.16, .05 + Math.abs(d) * .022) : 0; };
-    fill(); lean(); tip = to;
-    return {g, mine, slot: () => mine.m, get level() { return diff() === 0; }, get diff() { return diff(); },
-      put(v) { mine.v = v; fill(); lean(); vt += (v ? -1 : 1) * .25; }, yes() { holders.forEach(h => h.children.forEach(c => c.userData.set?.('yes'))); }, get tip() { return tip; }, get still() { return Math.abs(vt) < .003 && Math.abs(tip - to) < .002; },
-      step(dt, calm) { if (calm) { tip = to; vt = 0; } vt += ((to - tip) * 17 - vt * 2.5) * dt; tip += vt * dt; b.beam.rotation.z = tip; b.pans.forEach((p, i) => { vs[i] += (-sway[i] * 26 - vs[i] * 1.7 + vt * (i ? 3 : 2.6)) * dt; sway[i] += vs[i] * dt; p.rotation.z = -tip + clamp(sway[i], -.09, .09); }); }};
-  }
   function clock() {
     const c = keep('clock', () => P.clock()), g = new THREE.Group(), S = .78, y = TOP - .24 - c.R * S; c.g.scale.setScalar(S); c.g.position.y = y; g.add(c.g); for (const s of [-1, 1]) g.add(P.rope([[s * .42, TOP + .02, 0], [s * .40, y + Math.sqrt((c.R * S) ** 2 - .16) - .03, 0]], .014));
     let min = task.start, to = min, sway = 0, vs = 0; c.turn(min); clockMin = min; mark(g);
@@ -186,10 +173,10 @@ export function createBoards({forest, renderer, font = 'Andika', free}) {
 
   /* ---------- the picture ---------- */
   /* What must be seen, in metres: [the whole place, close by]. */
-  const SEEN = {balance: n => { const side = Math.sign(task.right.length + 1 - task.left.length); return [{w: n ? 3.0 : 3.6, top: 4.0, low: -.5}, {w: n ? 2.62 : 2.7, top: 3.72, low: .26, dx: side * .06}]; }, clock: n => [{w: n ? 2.9 : 3.6, top: 4.0, low: -.5, dx: n ? .12 : .3}, {w: n ? 2.2 : 2.6, top: n ? 3.92 : 3.72, low: .16, dx: n ? .02 : .32}]};
+  const SEEN = n => [{w: n ? 2.9 : 3.6, top: 4.0, low: -.5, dx: n ? .12 : .3}, {w: n ? 2.2 : 2.6, top: n ? 3.92 : 3.72, low: .16, dx: n ? .02 : .32}];
   /** The camera stands where it sees the whole place. Both views are parts of that one picture, so a zoom is all that moves. */
   function frame() {
-    const n = W_ / H_ < 1, [far, near] = SEEN[game](n), m = n ? 4 : 14, room = [{x: m, y: m, w: W_ - 2 * m, h: H_ - 2 * m}, free()], fit = (b, r) => Math.min(r.w / b.w, r.h / (b.top - b.low)), s0 = fit(far, room[0]), s1 = fit(near, room[1]), d = H_ / (2 * Math.tan(THREE.MathUtils.degToRad(FOV / 2)) * s0), y0 = (far.top + far.low) / 2, x0 = far.dx || 0, p = out(x0, d * Math.cos(UP)), l = out(x0, 0);
+    const n = W_ / H_ < 1, [far, near] = SEEN(n), m = n ? 4 : 14, room = [{x: m, y: m, w: W_ - 2 * m, h: H_ - 2 * m}, free()], fit = (b, r) => Math.min(r.w / b.w, r.h / (b.top - b.low)), s0 = fit(far, room[0]), s1 = fit(near, room[1]), d = H_ / (2 * Math.tan(THREE.MathUtils.degToRad(FOV / 2)) * s0), y0 = (far.top + far.low) / 2, x0 = far.dx || 0, p = out(x0, d * Math.cos(UP)), l = out(x0, 0);
     for (const c of [cam, sight]) { c.fov = FOV; c.aspect = W_ / H_; c.position.set(p.x, at.y + y0 + d * Math.sin(UP), p.z); c.up.set(0, 1, 0); c.lookAt(l.x, at.y + y0, l.z); c.updateMatrixWorld(); } cam.layers.set(FG);
     const part = (b, r, s) => { const m = s / s0; return {x: W_ / 2 + ((b.dx || 0) - x0) * s0 - (r.x + r.w / 2) / m, y: H_ / 2 - ((b.top + b.low) / 2 - y0) * Math.cos(UP) * s0 - (r.y + r.h / 2) / m, w: W_ / m, h: H_ / m}; };
     view = {d, parts: [part(far, room[0], s0), part(near, room[1], s1)]}; view.stills = [whole(view.parts), view.parts[1]]; aim(zoom);
@@ -201,24 +188,24 @@ export function createBoards({forest, renderer, font = 'Andika', free}) {
   function aim(k) { zoom = k; const [a, b] = view.parts, w = a.w * (b.w / a.w) ** k, u = Math.abs(b.w - a.w) < 1e-6 ? k : (w - a.w) / (b.w - a.w); view.now = {x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u), w, h: lerp(a.h, b.h, u)}; seePart(cam, view.now); }
   const stage = {noCast: true, cave: 2, fox: people.fox, friends: {owl: people.owl}, view: c => { c.position.copy(sight.position); c.quaternion.copy(sight.quaternion); }};
   function cast() {
-    const n = W_ / H_ < 1, w = game === 'balance'; if (w) stand(people.fox, -.15 * Math.sign(task.right.length + 1 - task.left.length), -.62, 0); else stand(people.fox, n ? 1.02 : 1.38, n ? -.95 : -.05, n ? -.3 : -.45); stand(people.owl, w ? .62 : -.5, 0, w ? -.25 : .25, OWL + lift);
+    const n = W_ / H_ < 1; stand(people.fox, n ? 1.02 : 1.38, n ? -.95 : -.05, n ? -.3 : -.45); stand(people.owl, -.5, 0, .25, OWL + lift);
     const lies = [[people.fox, .62], [{...out(0, -.1), floor: at.y}, 1.1], [null, 0]]; shades.forEach((m, i) => { const [p, r] = lies[i]; m.visible = !!p; if (p) { m.position.set(p.x, p.floor + .05, p.z); m.scale.setScalar(r); } });
   }
   const PIV = 6;
-  function build() { forget(hung); hung.clear(); hung.rotation.z = 0; thing = game === 'balance' ? balance() : clock(); const move = new THREE.Group(); move.position.y = -PIV; hung.add(move); branch.position.y = TOP; count.place(i => (game === 'balance' ? -1.03 : .06) + .245 * i); move.add(thing.g, branch); hung.position.y = PIV + lift; mark(hung); }
+  function build() { forget(hung); hung.clear(); hung.rotation.z = 0; thing = clock(); const move = new THREE.Group(); move.position.y = -PIV; hung.add(move); branch.position.y = TOP; count.place(i => .06 + .245 * i); move.add(thing.g, branch); hung.position.y = PIV + lift; mark(hung); }
   const api = {
-    CARD: P.CARD, people, get thing() { return thing; }, get view() { return view; }, get zoom() { return zoom; }, get game() { return game; },
+    CARD: P.CARD, people, get thing() { return thing; }, get view() { return view; }, get zoom() { return zoom; },
     size(w, h) { W_ = w; H_ = h; },
-    /** Hangs up game `g` with Aufgabe `t`; whether it is the first one there. */
-    start(g, t) { const first = !on || g !== game; game = g; task = t; Object.assign(at, PLACE); at.y = ground(at.x, at.z); root.position.set(at.x, at.y, at.z); root.rotation.y = at.a; build(); cast(); frame(); forest.stage = stage; on = true; if (g === 'balance') { if (first) { forest.timeOfDay(DAY, true); lit = -1; stale = [true, true]; } } else light(true); return first; },
+    /** Hangs up the clock with Aufgabe `t`; whether it is the first one there. */
+    start(t) { const first = !on; task = t; Object.assign(at, PLACE); at.y = ground(at.x, at.z); root.position.set(at.x, at.y, at.z); root.rotation.y = at.a; build(); cast(); frame(); forest.stage = stage; on = true; light(true); return first; },
     fit() { if (!on) return; cast(); frame(); stale = [true, true]; }, aim, grown: count.grown,
     /** How far above its place the branch still is, with everything that hangs on it and the Waldkauz. */
     lift(v) { lift = v; if (!on) return; hung.position.y = PIV + v; people.owl.y = at.y + OWL + v; },
     leave() { on = false; plate.free(); root.visible = false; shades.forEach(m => { m.visible = false; }); forest.stage = null; }, redraw() { stale = [true, true]; },
-    step(dt, t, calm) { time = t; thing?.step(dt, calm); count.step(dt, time, calm); if (game === 'clock' && on) light(false); }, get still() { return thing?.still; },
+    step(dt, t, calm) { time = t; thing?.step(dt, calm); count.step(dt, time, calm); if (on) light(false); }, get still() { return thing?.still; },
     /** One picture. The forest behind is drawn again only when `stale`. */
     draw(scale = 1, out = null) {
-      if (!on) return; root.visible = true; for (const g of [foxGroup, owlGroup]) mark(g); const night = game === 'clock' ? clamp((lightAt(clockMin) - .9) / .5) * (1 - clamp((lightAt(clockMin) - 1.55) / .35)) : 0; front.intensity = 1.15 - .75 * night;
+      if (!on) return; root.visible = true; for (const g of [foxGroup, owlGroup]) mark(g); const night = clamp((lightAt(clockMin) - .9) / .5) * (1 - clamp((lightAt(clockMin) - 1.55) / .35)); front.intensity = 1.15 - .75 * night;
       for (const i of [0, 1]) if (stale[i] && (i ? zoom > 0 : zoom < 1) || !plate.ready) { stale[i] = false; const w = Math.round(W_ * scale), h = Math.round(H_ * scale), k = Math.min(1, 900 / Math.max(w, h)); seePart(sight, view.stills[i]); renderer.shadowMap.needsUpdate = true; plate.take(i, sight, loose(), Math.round(w * k), Math.round(h * k), {focus: view.d, ...LOOK[i]}); }
       plate.out = out; renderer.setRenderTarget(out); renderer.autoClear = false; renderer.clear(); const g = 1 - night; plate.show({now: uv(view.now), wide: uv(view.stills[0]), tight: uv(view.stills[1]), k: zoom, veil: .12 * g + .05 + .08 * zoom * g, pale: .10, warm: [1 + .42 * g, 1 + .12 * g, 1 - .42 * g]}); renderer.setRenderTarget(out); renderer.clearDepth(); const bg = scene.background, sv = [foxGroup.visible, owlGroup.visible]; scene.background = null; foxGroup.visible = owlGroup.visible = true; renderer.render(scene, cam); scene.background = bg; [foxGroup.visible, owlGroup.visible] = sv;
       { const w = people.fox, o = V(w.x, w.floor, w.z), z = -o.clone().applyMatrix4(cam.matrixWorldInverse).z, k = 1 / (2 * Math.tan(THREE.MathUtils.degToRad(FOV / 2)) * z) * H_ / view.now.h; o.project(cam); plate.grass([[(o.x + 1) / 2, (o.y + 1) / 2, .36 * k * H_ / W_, .055 * k]]); } renderer.autoClear = true;

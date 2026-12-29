@@ -68,8 +68,6 @@
     node.dataset.answer=String(value);answerArea.append(node);return node;
   }
   function numeric(q=question) {q.choices.forEach(n=>option(n,null,String(n)));}
-  // Groups stand in rows of five (25 Nov, release review C-6); fewer than five stand in one centred row.
-  function objects(id,n,cls='') {return h('div',{class:'puzzle-objects '+cls,'aria-label':n+' Objekte',style:{'--pv-cols':String(Math.max(1,Math.min(5,n)))}},Array.from({length:n},()=>picture(id)));}
   function renderCount(q) {
     // Acorns keep one cell size whatever the number of columns (rows of four or five, 23 Nov review).
     const field=h('div',{class:q.kind==='nuts'?'puzzle-nuts':'puzzle-meadow',style:q.kind==='nuts'?{'--nut-columns':String(q.columns||5)}:q.columns?{gridTemplateColumns:'repeat('+q.columns+', minmax(0,1fr))'}:{}});
@@ -90,10 +88,6 @@
     const line=h('div',{class:'puzzle-pattern'});
     q.sequence.forEach((id,i)=>line.append(h('span',{class:'puzzle-pattern-cell'+(i===q.gap?' gap':''),role:'img','aria-label':i===q.gap?'Lücke':pictureName(id)},i===q.gap?'?':picture(id))));
     scene.append(line);q.choices.forEach(v=>fillsGap(option(v,picture(v),'Dieses Bild einsetzen: '+pictureName(v)),v,line.querySelector('.gap')));
-  }
-  function renderFireflies(q) {
-    const slots=h('div',{class:'puzzle-firefly-slots'});for(let i=0;i<q.total;i++)slots.append(h('span',{class:'puzzle-firefly-slot'+(i<q.filled?' filled':' is-empty'),'aria-label':i<q.filled?'Eine Fliege':'Ein freier Platz'},i<q.filled?picture('rhyme-fly','Fliege'):'?'));
-    scene.append(slots);numeric();
   }
   // Pointer dragging works with touch, pen and mouse. Ordinary taps/keyboard activation keep their button behavior.
   function draggable(node,selector,drop) {
@@ -398,11 +392,6 @@
       if(values.some((v,i)=>v===value&&!(i===0&&q.given==='left')))used(tile);
     }
   }
-  function renderCompare(q) {
-    const pair=h('div',{class:'puzzle-compare'});
-    for(const [id,n]of [['left',q.a],['right',q.b]]){let node;node=button((id==='left'?'Erste Gruppe hat mehr Fische':'Zweite Gruppe hat mehr Fische')+' ('+n+(n===1?' Fisch':' Fische')+')',()=>choose(id,node),'puzzle-berry-plate',h('span',{},objects(q.item||'forest-berry',n)));node.dataset.answer=id;pair.append(node);}
-    scene.append(pair);option('equal','=','Gleich viele');
-  }
   function renderMirror(q) {
     const selected=new Set(Array.isArray(work().mirror)?work().mirror:[]),pair=h('div',{class:'puzzle-mirror'}),left=h('div',{class:'puzzle-mirror-grid',role:'img','aria-label':'Vorlage links: Blätter in '+q.left.map(i=>'Reihe '+(Math.floor(i/3)+1)+' Spalte '+(i%3+1)).join(', ')}),right=h('div',{class:'puzzle-mirror-grid'});
     for(let i=0;i<9;i++){
@@ -447,7 +436,7 @@
     root.scrollTop=0;
     body.replaceChildren(context(host,session.round,{total:session.questions.length,back:backButton,showTaskNumber:!!session.review,...(session.review?{taskNumber:FK.puzzleCatalogue.iterations(game).findIndex(it=>it.id===session.iterationIds[session.round])+1,taskTotal:FK.puzzleCatalogue.iterations(game).length}:{})}),progress(session.round,session.questions.length),h('h2',{class:'puzzle-prompt',text:question.prompt}));
     scene=h('div',{class:'puzzle-scene'});answerArea=h('div',{class:'puzzle-answers'});status=h('p',{class:'puzzle-status sr-only',role:'status','aria-live':'polite'});body.append(scene,answerArea,status);
-    const renderers={nuts:renderCount,count:renderCount,reading:renderReading,rhyme:renderReading,pattern:renderPattern,fireflies:renderFireflies,picnic:renderPicnic,matrix:renderMatrix,robot:renderRobot,order:renderOrder,treasure:renderTreasure,neighbours:renderNeighbours,compare:renderCompare,mirror:renderMirror,vowels:renderVowels,syllables:renderSyllables,colours:renderColours,'shape-match':renderShapeMatch,leaves:renderLeaves,hide:renderHide,bridge:renderBridge,dam:renderDam};
+    const renderers={nuts:renderCount,count:renderCount,reading:renderReading,rhyme:renderReading,pattern:renderPattern,picnic:renderPicnic,matrix:renderMatrix,robot:renderRobot,order:renderOrder,treasure:renderTreasure,neighbours:renderNeighbours,mirror:renderMirror,vowels:renderVowels,syllables:renderSyllables,colours:renderColours,'shape-match':renderShapeMatch,leaves:renderLeaves,hide:renderHide,bridge:renderBridge,dam:renderDam};
     renderers[question.kind](question);body.scrollTop=0;
     if(session.review)FK.puzzleReview.attachPreview(root,session,advance);
     // Restore a pending correct transition without accepting the same answer twice.
