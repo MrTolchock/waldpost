@@ -38460,6 +38460,15 @@
       "at": "2026-12-29T19:57:39.665Z",
       "seen": true,
       "operation": "ebce93e8-fdce-4a4a-8894-34337e98087d"
+    },
+    "rocket/6-2@7c0ee530006a023a": {
+      "key": "rocket/6-2",
+      "revision": "7c0ee530006a023a",
+      "status": "improve",
+      "note": "In this aufgabe and all other similar, when i gave the wrong answer, frogs are already gone and then not logic to find right answer.",
+      "at": "2026-12-29T19:59:40.518Z",
+      "seen": true,
+      "operation": "6961cf5c-bfa8-4dfe-836c-9b4e46174217"
     }
   },
   "history": [
