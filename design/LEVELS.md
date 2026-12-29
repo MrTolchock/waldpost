@@ -61,11 +61,11 @@ First estimates (all current content lies in 1.1–1.4):
 | Reime erkennen | 1.1 | hearing rhymes |
 | Mengen gezielt zählen | 1.1–1.2 | to 10 / 11–15 |
 | Addieren und abziehen | 1.1–2.1 | plus: sum to 5 / 6–10 / to 20 without / with crossing ten (1.1 / 1.2 / 1.3 / 1.4); minus: from up to 5 / 6–10 / 11–19 fish without / with crossing ten (1.2 / 1.3 / 1.4 / 2.1); one Rätsel since version 14 |
-| Zahlennachbarn bestimmen | 1.1–1.2 | to 10 / to 20 |
+| Zahlennachbarn bestimmen | 1.1–2.1 | to 10 / to 20 / to 100: the number after (1.3), both or the number after across a ten (1.4), both across a ten (2.1) |
 | Muster fortsetzen | 1.1–1.4 | completing three rows with the same things (1.1; Reihen ergänzen until version 14, the owner finds it easier than the patterns); unit of three / four; building the pattern on with a unit of three / four / five (1.2 / 1.3 / 1.4, since 10.2.2) |
 | Wörter in Silben zerlegen | 1.1–1.3 | 1–2 / 3 / 4–5 syllables |
 | Mengen verteilen | 1.2–2.2 | to 10 / 11–20 berries shared fairly / read «mehr, weniger als» / «doppelt, halb so viele» / three friends |
-| Muster spiegeln | 1.2–1.3 | three / four–five leaves |
+| Muster spiegeln | 1.2–2.1 | three / four–five leaves on 3 × 3 / five–six (1.4), seven–eight (2.1) on 4 × 4 |
 | Schritte im Raum planen | 1.2–1.4 | plan up to 5 / 6–7 / 8+ steps or fetch an acorn first (plan-then-Los!, Entwicklung 10.2.2) |
 | Zahlen zerlegen (Brücke bauen) | 1.2–1.4 | two logs, gap to 10 / gap 11–15 / three logs (new, 10.2.2) |
 | Beide Seiten ausgleichen (Waage) | 1.2–2.1 | little frogs, how many more there are on one side: up to 7 on a side (1.2) / 8–10 (1.3); numbers: a missing number to 10, or to 20 without crossing ten (1.3) / crossing ten, or a sum on both sides to 10 (1.4) / a sum on both sides to 20 (2.1); plain sums belong to the fish (new, version 14) |
@@ -82,6 +82,7 @@ The owner calls the difficulty system **the rating system**. Goal: challenge the
 
 - **Ratings.** Every Aufgabe has a rating (difficulty); the child has a rating per Rätsel and per Lernpfad (skill), on one scale where one Waldpost-Stufe is one step. An Aufgabe starts at the rank of its written Stufe (1.1 = 0, 1.2 = 1 …; Merkstufe 1 = 0). Chance of a first-try success: P = 1 / (1 + e^(Aufgabe − child)).
 - **Updates.** Only the first answer counts. Both ratings move by the surprise (result − P), Elo/Math Garden style. One child's answers move an Aufgabe at most one Stufe from its written rule. A wrong answer under 2.5 s is a guess: the Aufgabe keeps its rating, the child's moves half as much. Speed never earns points; no timer.
+- **Pace.** The older child's rating never moves by less than half of the surprise per Aufgabe (0.5; 0.25 until 29 Dec 2026), because each Rätsel comes only once or twice a week and she got 94 % right on 29 Dec. The younger child keeps 0.25.
 - **Rounds.** Positions aim at P ≈ 0.9 (warm-up), 0.75, 0.75, 0.75, 0.6 (stretch); after two misses in a row the next one aims at 0.95 (sure success). The open Aufgabe closest to the target is chosen; once chosen it stays. Within a round no Aufgabe repeats the material of another one with only the asked part changed (the same word with another gap, the same four things with another one missing, the same three numbers): `MATERIAL` in `js/friends/puzzle-rounds.js` says per kind what counts, and a new kind adds its line there. For the younger child staying easy comes first: where her step has too few different ones, the least similar is chosen. A guessed Aufgabe still returns early in the next round and keeps its place. No hints.
 - **Start.** A new Rätsel starts from the child's Lernpfad rating, otherwise so that its easiest Aufgabe is a 75 % chance. On first start the exported play log is replayed once (first answers of child play only).
 - **Ausgeschöpft.** When even the hardest Aufgabe is a 90 % chance (after five answers), the Rätsel is used up and needs harder Aufgaben.

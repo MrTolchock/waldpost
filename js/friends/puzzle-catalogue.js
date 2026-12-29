@@ -14,7 +14,7 @@
     robot:['MA.2.A.1.c (Unterstützung)','Einen Weg im Raum vorausplanen','4 × 4; der ganze Weg wird zuerst mit Pfeilen geplant, dann läuft das Reh; Felsen erzwingen einen Umweg; bei Eichel-Aufgaben zuerst die Eichel holen','4 × 4; Felsen erzwingen einen Umweg. Leicht: jeder Pfeil ist sofort ein Schritt. Danach: den ganzen Weg zuerst planen, dann läuft das Reh; bei Eichel-Aufgaben zuerst die Eichel holen'],
     treasure:['Optionale Gedächtnisübung','Gegenstände wiedererkennen','Vier Dinge, eines fehlt; kein Zeitlimit'],
     neighbours:['MA.1.A.2.a/b','Zahlennachbarn bestimmen','Mitte 1–18; Mengenrahmen bis 20; ein Nachbar kann vorgegeben sein','Zahlen bis 100; ein Nachbar kann vorgegeben sein'],
-    mirror:['MA.2.A.2.c','Ein Muster spiegeln','3 × 3; drei bis fünf Blätter; senkrechte Spiegelachse'],
+    mirror:['MA.2.A.2.c','Ein Muster spiegeln','3 × 3; drei bis fünf Blätter; senkrechte Spiegelachse','3 × 3 mit drei bis fünf Blättern oder 4 × 4 mit fünf bis acht; senkrechte Spiegelachse'],
     vowels:['D.4.A.1.c (Unterstützung)','Einen Vokal ergänzen','Bildwörter; keine Lücke innerhalb von au/ei/ie/eu/äu'],
     'read-puzzle':['D.2.A.1.b','Silben zu Wörtern verbinden','28 Bildwörter; zwei bis drei Silben; ein Ablenker'],
     // 21 Dec 2026 (owner's picks from the ideas board): four Rätsel where the child does something and the forest answers.
@@ -317,6 +317,9 @@
   // Harder maths (owner, 21 Dec 2026, M4): neighbours to 100, a third of them across a ten (29 · 30 · 31).
   [23,29,30,31,34,39,40,41,45,47,49,50,51,52,56,59,60,61,64,68,69,70,71,73,77,79,80,81,85,88,89,90,91,94,96,99].forEach((n,i)=>{const given=i%2?'left':null;
     add('neighbours',n+'-'+(given||'both'),'Mitte '+n+(given?' / Vorgänger gegeben':''),{kind:'neighbours',prompt:given==='left'?'Welche Zahl kommt danach?':'Welche Zahlen kommen davor und danach?',n,given,answer:[n-1,n+1],choices:neighbourChoices(n,given)});});
+  // More between 20 and 100 (owner, 29 Dec 2026), so that every step there has enough: [Mitte, only the number after].
+  [[24,1],[27],[36,1],[38],[49,1],[50],[57,1],[59],[62],[65,1],[69,1],[70],[74],[79],[83,1],[89,1],[90],[99]].forEach(([n,after])=>{const given=after?'left':null;
+    add('neighbours',n+'-'+(given||'both'),'Mitte '+n+(given?' / Vorgänger gegeben':''),{kind:'neighbours',prompt:given==='left'?'Welche Zahl kommt danach?':'Welche Zahlen kommen davor und danach?',n,given,answer:[n-1,n+1],choices:neighbourChoices(n,given)});});
   for(let n=1;n<=18;n++)for(const given of [null,'left'])add('neighbours',n+'-'+(given||'both'),'Mitte '+n+(given?' / Vorgänger gegeben':''),{kind:'neighbours',prompt:given==='left'?'Welche Zahl kommt danach?':'Welche Zahlen kommen davor und danach?',n,given,answer:[n-1,n+1],choices:neighbourChoices(n,given)});
   // Waage with little frogs (owner, 29 Dec 2026): one question for all of them, how many more the heavy side has. Every pair of
   // amounts up to 10 stands there once. The first come from Mengen vergleichen, the others from Mengen ergänzen; both keep their IDs.
@@ -326,6 +329,10 @@
   for(let many=5;many<=10;many++)for(let few=1;few<many;few++)if(!comparePairs.some(p=>Math.max(...p)===many&&Math.min(...p)===few)){const turned=(many*3+few*5+Math.floor(few/2))%2;frogs('rocket',many+'-'+few,turned?many:few,turned?few:many);}
   const mirrorMasks=[7,56,448,73,146,292,273,84,15,30,60,120,240,480,31,62,124,248,496,91,182,364,341,170,85,340,325,387,457,199];
   mirrorMasks.forEach((mask,n)=>{const left=Array.from({length:9},(_,i)=>i).filter(i=>mask&(1<<i));add('mirror','grid-'+mask,'Blattmuster '+(n+1),{kind:'mirror',prompt:'Ergänze rechts das Spiegelbild.',width:3,rows:3,left,answer:left.map(i=>Math.floor(i/3)*3+2-i%3).sort((a,b)=>a-b)});});
+  // Harder mirror pictures (owner, 29 Dec 2026): 4 × 4 fields with five or six, then seven or eight leaves; no row is empty or full.
+  const mirrorWide=[42004,35416,4486,46145,24856,13443,4652,34435,33377,53780,10321,40002,
+    29836,23384,24100,10933,5929,47212,5278,19308,5601,50357,59448,31528];
+  mirrorWide.forEach((mask,n)=>{const left=Array.from({length:16},(_,i)=>i).filter(i=>mask&(1<<i));add('mirror','grid4-'+mask,'Grosses Blattmuster '+(n+1)+': '+left.length+' Blätter',{kind:'mirror',prompt:'Ergänze rechts das Spiegelbild.',width:4,rows:4,left,answer:left.map(i=>Math.floor(i/4)*4+3-i%4).sort((a,b)=>a-b)});});
   // 23 November review: number cards stand in ascending order, so each Aufgabe gets its own window of numbers.
   // Across every pool the answer stands left, in the middle and right about equally often; its position never gives it away.
   const spread=key=>{let a=2166136261;for(let i=0;i<key.length;i++)a=Math.imul(a^key.charCodeAt(i),16777619);return a>>>0;};

@@ -290,25 +290,33 @@ test('9.4.48: cleared retry rings in Zahlennachbarn reopen only its Aufgaben; ev
  assert.equal(kept,406);assert.equal(reopened,109); /* 10.2.17: the 30 Reh steps are back */
 });
 
+const N29=require('./review-changes-2026-12-29.cjs');
 test('version 14: plus and minus reopen for the pool of the Fisch, the syllables for the drum; every other review of 13.1.1 stays',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit==='e579a214'||r.commit.startsWith('e579a214'));assert.ok(before,'the release before is recorded');let kept=0,reopened=0;
- for(const game of FK.friendsLibrary.catalogue())for(const it of C.iterations(game.id)){const old=before.iterations[it.id],stays=!['add','syllable','balance'].includes(game.id);assert.ok(old,it.id);assert.equal(C.acceptsRevision(game.id,it.id,old.revision),stays,it.id);stays?kept++:reopened++;}
+ for(const game of FK.friendsLibrary.catalogue())for(const it of N29.earlier(C,game.id)){const old=before.iterations[it.id],stays=!['add','syllable','balance'].includes(game.id);assert.ok(old,it.id);assert.equal(C.acceptsRevision(game.id,it.id,old.revision),stays,it.id);stays?kept++:reopened++;}
  assert.equal(reopened,371);assert.equal(kept,715);
  // The step of the drum alone: the pool, Waage and Walduhr share its page and keep the reviews of 13.1.2.
  const pool=baselines.releases.find(r=>r.commit.startsWith('4fde58e1'));
- for(const game of FK.friendsLibrary.catalogue())for(const it of C.iterations(game.id))assert.equal(C.acceptsRevision(game.id,it.id,pool.iterations[it.id].revision),!['syllable','balance'].includes(game.id),it.id);
+ for(const game of FK.friendsLibrary.catalogue())for(const it of N29.earlier(C,game.id))assert.equal(C.acceptsRevision(game.id,it.id,pool.iterations[it.id].revision),!['syllable','balance'].includes(game.id),it.id);
 });
 
 test('version 14: the rows of Reihen ergänzen move into Muster fortsetzen; every review of 13.1.3 stays',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit.startsWith('bea02a4')),migration=proof.migrations.find(m=>m.baselineCommit===before.commit);let moved=0;
- for(const game of FK.friendsLibrary.catalogue().filter(g=>g.id!=='balance')){assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),true,game.id+': an unfinished round goes on');
-  for(const it of C.iterations(game.id)){assert.equal(C.acceptsRevision(game.id,it.id,before.iterations[it.id].revision),true,it.id);if(!it.id.startsWith(game.id+'/')&&it.id.startsWith('friends-beaver/')){moved++;assert.ok(migration.iterations[it.id].fromDefinition,it.id+' moves on a merge edge');}}}
+ for(const game of FK.friendsLibrary.catalogue().filter(g=>g.id!=='balance')){assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),!N29.puzzles.has(game.id),game.id+': an unfinished round goes on');
+  for(const it of N29.earlier(C,game.id)){assert.equal(C.acceptsRevision(game.id,it.id,before.iterations[it.id].revision),true,it.id);if(!it.id.startsWith(game.id+'/')&&it.id.startsWith('friends-beaver/')){moved++;assert.ok(migration.iterations[it.id].fromDefinition,it.id+' moves on a merge edge');}}}
  assert.equal(moved,43);assert.equal(Object.keys(before.iterations).length,1161);
 });
 
 test('version 14: the Waage moves to the Frosch and takes in Mengen ergänzen and Mengen vergleichen; only its Aufgaben reopen',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit.startsWith('f29ece6b'));assert.ok(before,'the release before is recorded');let kept=0,reopened=0;
- for(const game of FK.friendsLibrary.catalogue()){const stays=game.id!=='balance';assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),stays,game.id);
-  for(const it of C.iterations(game.id)){assert.equal(C.acceptsRevision(game.id,it.id,before.iterations[it.id].revision),stays,it.id);stays?kept++:reopened++;}}
+ for(const game of FK.friendsLibrary.catalogue()){const stays=game.id!=='balance';assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),stays&&!N29.puzzles.has(game.id),game.id);
+  for(const it of N29.earlier(C,game.id)){assert.equal(C.acceptsRevision(game.id,it.id,before.iterations[it.id].revision),stays,it.id);stays?kept++:reopened++;}}
  assert.equal(kept,1014);assert.equal(reopened,72);
+});
+
+test('version 14: harder Aufgaben for Muster spiegeln and Zahlennachbarn start open; every review before it stays',()=>{
+ const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit.startsWith('8081ee3'));assert.ok(before,'the release before is recorded');let kept=0,added=0;
+ for(const game of FK.friendsLibrary.catalogue())for(const it of C.iterations(game.id)){const old=before.iterations[it.id];
+  if(N29.added(it.id)){assert.equal(old,undefined,it.id);added++;}else{assert.equal(C.acceptsRevision(game.id,it.id,old.revision),true,it.id);kept++;}}
+ assert.equal(added,42);assert.equal(kept,1086);
 });

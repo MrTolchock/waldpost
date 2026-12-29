@@ -11,7 +11,7 @@ window.FK.puzzleImplementations = {
   "robot": "28e03428024eca41b44bcf4c74ce47b07f4060041d6052bde2c086158ff4bfc3",
   "treasure": "4d5ba8c5f9310923c3ccf8122b042cd63c5eb229df6422f397e640e9dbbe361b",
   "neighbours": "a4b08c6d5b1b921fb83d0809148e107b2013b3c4999f642ba1e1bc8032404279",
-  "mirror": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
+  "mirror": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
   "vowels": "3f0c3ef2aac5b85c000898e62ac5fa2b82cc78ee5605911fb854a3845ba2e1db",
   "read-puzzle": "41151ffaba569ccb2a4804251836186cb08fbb87f4bec696a516687d6d7d060e",
   "hide": "4e2aa9cce3d7b841300c19916b8af9034e11a0df94603bc3d10a49e1bb88b4d0",
@@ -764,6 +764,24 @@ window.FK.puzzleIterationImplementations = {
   "neighbours/94-left": "a4b08c6d5b1b921fb83d0809148e107b2013b3c4999f642ba1e1bc8032404279",
   "neighbours/96-both": "a4b08c6d5b1b921fb83d0809148e107b2013b3c4999f642ba1e1bc8032404279",
   "neighbours/99-left": "a4b08c6d5b1b921fb83d0809148e107b2013b3c4999f642ba1e1bc8032404279",
+  "neighbours/24-left": "a4b08c6d5b1b921fb83d0809148e107b2013b3c4999f642ba1e1bc8032404279",
+  "neighbours/27-both": "a4b08c6d5b1b921fb83d0809148e107b2013b3c4999f642ba1e1bc8032404279",
+  "neighbours/36-left": "a4b08c6d5b1b921fb83d0809148e107b2013b3c4999f642ba1e1bc8032404279",
+  "neighbours/38-both": "a4b08c6d5b1b921fb83d0809148e107b2013b3c4999f642ba1e1bc8032404279",
+  "neighbours/49-left": "a4b08c6d5b1b921fb83d0809148e107b2013b3c4999f642ba1e1bc8032404279",
+  "neighbours/50-both": "a4b08c6d5b1b921fb83d0809148e107b2013b3c4999f642ba1e1bc8032404279",
+  "neighbours/57-left": "a4b08c6d5b1b921fb83d0809148e107b2013b3c4999f642ba1e1bc8032404279",
+  "neighbours/59-both": "a4b08c6d5b1b921fb83d0809148e107b2013b3c4999f642ba1e1bc8032404279",
+  "neighbours/62-both": "a4b08c6d5b1b921fb83d0809148e107b2013b3c4999f642ba1e1bc8032404279",
+  "neighbours/65-left": "a4b08c6d5b1b921fb83d0809148e107b2013b3c4999f642ba1e1bc8032404279",
+  "neighbours/69-left": "a4b08c6d5b1b921fb83d0809148e107b2013b3c4999f642ba1e1bc8032404279",
+  "neighbours/70-both": "a4b08c6d5b1b921fb83d0809148e107b2013b3c4999f642ba1e1bc8032404279",
+  "neighbours/74-both": "a4b08c6d5b1b921fb83d0809148e107b2013b3c4999f642ba1e1bc8032404279",
+  "neighbours/79-both": "a4b08c6d5b1b921fb83d0809148e107b2013b3c4999f642ba1e1bc8032404279",
+  "neighbours/83-left": "a4b08c6d5b1b921fb83d0809148e107b2013b3c4999f642ba1e1bc8032404279",
+  "neighbours/89-left": "a4b08c6d5b1b921fb83d0809148e107b2013b3c4999f642ba1e1bc8032404279",
+  "neighbours/90-both": "a4b08c6d5b1b921fb83d0809148e107b2013b3c4999f642ba1e1bc8032404279",
+  "neighbours/99-both": "a4b08c6d5b1b921fb83d0809148e107b2013b3c4999f642ba1e1bc8032404279",
   "neighbours/1-both": "a4b08c6d5b1b921fb83d0809148e107b2013b3c4999f642ba1e1bc8032404279",
   "neighbours/1-left": "a4b08c6d5b1b921fb83d0809148e107b2013b3c4999f642ba1e1bc8032404279",
   "neighbours/2-both": "a4b08c6d5b1b921fb83d0809148e107b2013b3c4999f642ba1e1bc8032404279",
@@ -800,36 +818,60 @@ window.FK.puzzleIterationImplementations = {
   "neighbours/17-left": "a4b08c6d5b1b921fb83d0809148e107b2013b3c4999f642ba1e1bc8032404279",
   "neighbours/18-both": "a4b08c6d5b1b921fb83d0809148e107b2013b3c4999f642ba1e1bc8032404279",
   "neighbours/18-left": "a4b08c6d5b1b921fb83d0809148e107b2013b3c4999f642ba1e1bc8032404279",
-  "mirror/grid-7": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
-  "mirror/grid-56": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
-  "mirror/grid-448": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
-  "mirror/grid-73": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
-  "mirror/grid-146": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
-  "mirror/grid-292": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
-  "mirror/grid-273": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
-  "mirror/grid-84": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
-  "mirror/grid-15": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
-  "mirror/grid-30": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
-  "mirror/grid-60": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
-  "mirror/grid-120": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
-  "mirror/grid-240": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
-  "mirror/grid-480": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
-  "mirror/grid-31": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
-  "mirror/grid-62": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
-  "mirror/grid-124": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
-  "mirror/grid-248": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
-  "mirror/grid-496": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
-  "mirror/grid-91": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
-  "mirror/grid-182": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
-  "mirror/grid-364": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
-  "mirror/grid-341": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
-  "mirror/grid-170": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
-  "mirror/grid-85": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
-  "mirror/grid-340": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
-  "mirror/grid-325": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
-  "mirror/grid-387": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
-  "mirror/grid-457": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
-  "mirror/grid-199": "6a4ec81eb6ca5366e0bd66a81d8f6fbd986c72d6f9b9334295748703de61398f",
+  "mirror/grid-7": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid-56": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid-448": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid-73": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid-146": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid-292": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid-273": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid-84": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid-15": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid-30": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid-60": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid-120": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid-240": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid-480": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid-31": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid-62": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid-124": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid-248": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid-496": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid-91": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid-182": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid-364": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid-341": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid-170": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid-85": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid-340": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid-325": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid-387": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid-457": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid-199": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid4-42004": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid4-35416": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid4-4486": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid4-46145": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid4-24856": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid4-13443": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid4-4652": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid4-34435": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid4-33377": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid4-53780": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid4-10321": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid4-40002": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid4-29836": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid4-23384": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid4-24100": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid4-10933": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid4-5929": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid4-47212": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid4-5278": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid4-19308": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid4-5601": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid4-50357": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid4-59448": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
+  "mirror/grid4-31528": "c4c3907041b06ab3c0372b1c00d74cc208484c11a9b123c54f0fb427406d9d66",
   "vowels/word-0-1": "4564c32e502577a7dab37e731f1605312d39ef46041e71ceeb935c01cee1772c",
   "vowels/word-0-3": "4564c32e502577a7dab37e731f1605312d39ef46041e71ceeb935c01cee1772c",
   "vowels/word-1-1": "250f66997895a5eb6f230f6eb61ce46fdd28f66e4c13f0e0afa1eeff0ecb37d0",
@@ -1163,7 +1205,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "30ae148cff60d2b2",
         "644f7631b7ccedb5",
-        "2b12aa7064d64422"
+        "2b12aa7064d64422",
+        "5ef302b615c5968a"
       ]
     },
     "picnic": {
@@ -1181,7 +1224,8 @@ window.FK.puzzleReviewCompatibility = {
       "current": "c38e03a78c102d35",
       "former": [
         "9390bf819ff1bce7",
-        "2aeb745be70e6775"
+        "2aeb745be70e6775",
+        "c38e03a78c102d35"
       ]
     },
     "robot": {
@@ -1210,46 +1254,12 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "neighbours": {
-      "current": "ace83d13316c8ee7",
-      "former": [
-        "2aae4a354f402b97",
-        "a16990ae1ac07e86",
-        "8a5b0ed0bfe8fde6",
-        "cbafa5e866c2b6d0",
-        "cb60f97f64b4eb15",
-        "dc2f0afa5bf8c19e",
-        "ace83d13316c8ee7"
-      ]
+      "current": "4ff3301e8f14fdde",
+      "former": []
     },
     "mirror": {
-      "current": "289df404310bfa68",
-      "former": [
-        "1320ae443c862756",
-        "3c25f534eb3ca442",
-        "839d2f45d47059d9",
-        "280a235c37788da0",
-        "b7984778e5f81460",
-        "e05e6960fcbc66c6",
-        "2bf1ab589f1d58a0",
-        "10049301d72d4e5d",
-        "a072f7b88e5d333c",
-        "d5e30a1a104801b6",
-        "b5ee40b10ac03cc5",
-        "5879ffac09eee174",
-        "c206e029712fad15",
-        "140a739152744f19",
-        "33df8811e2252d9d",
-        "abc4d61e6290178c",
-        "9a0461c44ccc3fe0",
-        "410d565ca64c8782",
-        "3c9c002db7efd6c9",
-        "cf01fdd306043d8f",
-        "e30a4ec3a4643ded",
-        "f5392e83f0283bd7",
-        "fa8a5be00e985dde",
-        "52f6dd4a33c28c26",
-        "289df404310bfa68"
-      ]
+      "current": "76a9d3761e59efa8",
+      "former": []
     },
     "vowels": {
       "current": "70eb2380bbb1318c",
@@ -1313,7 +1323,8 @@ window.FK.puzzleReviewCompatibility = {
     "balance": {
       "current": "0b44dafd9235d8b3",
       "former": [
-        "54be721462fa1cb4"
+        "54be721462fa1cb4",
+        "0b44dafd9235d8b3"
       ]
     },
     "clock": {
@@ -1322,7 +1333,8 @@ window.FK.puzzleReviewCompatibility = {
         "ec5f290285b4ccac",
         "272c744bced59467",
         "7ae2b4991cf451cf",
-        "3f445893a013f71d"
+        "3f445893a013f71d",
+        "a2aa3db66a1e5e42"
       ]
     }
   },
@@ -4572,7 +4584,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "eced3167bf6e0259",
         "c889d5550f98ddb1",
-        "1b23ef305f66c908"
+        "1b23ef305f66c908",
+        "1f9222bdf9754d0b"
       ]
     },
     "add/1-2": {
@@ -4580,7 +4593,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "38dbf8afde84f23f",
         "670e04311aca8397",
-        "7ec3ae4467a87b2e"
+        "7ec3ae4467a87b2e",
+        "4241e859c23a6ded"
       ]
     },
     "add/1-3": {
@@ -4588,7 +4602,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "f78e811456cffad8",
         "39682beaa4f64530",
-        "018578bfb867fb09"
+        "018578bfb867fb09",
+        "df5c52325390e10a"
       ]
     },
     "add/1-4": {
@@ -4596,7 +4611,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "f536115a30608abc",
         "045fa0b83f938414",
-        "9fb90f51e846592d"
+        "9fb90f51e846592d",
+        "6b0ae940ad329fee"
       ]
     },
     "add/1-5": {
@@ -4604,7 +4620,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "126e835de23a57df",
         "4afbae1758d04e37",
-        "782ac7766d7c1e8e"
+        "782ac7766d7c1e8e",
+        "2e5dc79fc4da108d"
       ]
     },
     "add/1-6": {
@@ -4612,7 +4629,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "eaccfcf9e2e863bd",
         "8f1087b792b6d415",
-        "447f33f636695eac"
+        "447f33f636695eac",
+        "3e971d7f546c956f"
       ]
     },
     "add/1-7": {
@@ -4620,7 +4638,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "c4c77ab8c9a8f946",
         "8856f0f6c3e4f6ee",
-        "1f757585c85d0337"
+        "1f757585c85d0337",
+        "e43b763e67a2a654"
       ]
     },
     "add/1-8": {
@@ -4628,7 +4647,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "404aa9cd1f4bef5f",
         "45ce00bfed6b54b7",
-        "a069b1eac57eb58e"
+        "a069b1eac57eb58e",
+        "2f7c32073761d60d"
       ]
     },
     "add/1-9": {
@@ -4636,7 +4656,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "5494e4b5176cd967",
         "1aa9a73327767e8f",
-        "44adbd487b750fd6"
+        "44adbd487b750fd6",
+        "abfa92bb03f90775"
       ]
     },
     "add/2-1": {
@@ -4644,7 +4665,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "9cb0e1555b09b05f",
         "d3b6320f7f93a837",
-        "0a34ebd2d48f530e"
+        "0a34ebd2d48f530e",
+        "ae0f0c3734c3e98d"
       ]
     },
     "add/2-2": {
@@ -4652,7 +4674,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "b526fec9975a7a7d",
         "6c72edef4126a355",
-        "244167ee3bad686c"
+        "244167ee3bad686c",
+        "34b11717b54b822f"
       ]
     },
     "add/2-3": {
@@ -4660,7 +4683,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "fba995a398301799",
         "b879b7f91493cf71",
-        "5a486ae4e9e3fe48"
+        "5a486ae4e9e3fe48",
+        "4f6553e1868f834b"
       ]
     },
     "add/2-4": {
@@ -4668,7 +4692,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "63588bed213685b1",
         "7203d7937a2d6d99",
-        "54d0eae67a4ea1a0"
+        "54d0eae67a4ea1a0",
+        "590e884b6eb4b8e3"
       ]
     },
     "add/2-5": {
@@ -4676,7 +4701,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "e991d6135fe13add",
         "f7c5332983f719b5",
-        "0b1dd3c8d5589f8c"
+        "0b1dd3c8d5589f8c",
+        "73d0821162b6e80f"
       ]
     },
     "add/2-6": {
@@ -4684,7 +4710,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "b0d7e6af5c3756ff",
         "1da65449c231e0d7",
-        "7114751c2f9af8ee"
+        "7114751c2f9af8ee",
+        "2376b451b9edc8ad"
       ]
     },
     "add/2-7": {
@@ -4692,7 +4719,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "956a733198212da7",
         "7358e63ff4c3354f",
-        "4ca0fa988bcba8d6"
+        "4ca0fa988bcba8d6",
+        "04e537479d720d35"
       ]
     },
     "add/2-8": {
@@ -4700,7 +4728,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "ecb90e375b81589d",
         "65887a551a2abc75",
-        "510dfd902b41fd0c"
+        "510dfd902b41fd0c",
+        "6120645ddd7468cf"
       ]
     },
     "add/3-1": {
@@ -4708,7 +4737,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "99e1a229b14b4e5f",
         "f6e44eb3251064b7",
-        "942da47a0476780e"
+        "942da47a0476780e",
+        "ddf72efba722230d"
       ]
     },
     "add/3-2": {
@@ -4716,7 +4746,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "5b467063ac9f4fbf",
         "9e001795c38cc017",
-        "731562802d23f4ae"
+        "731562802d23f4ae",
+        "e0d9087d9049ce6d"
       ]
     },
     "add/3-3": {
@@ -4724,7 +4755,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "0a176ee439c9195c",
         "ca7ee0baecc385b4",
-        "5692b1ffc47dbc8d"
+        "5692b1ffc47dbc8d",
+        "968df4820217c18e"
       ]
     },
     "add/3-4": {
@@ -4732,7 +4764,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "9cfcbfe567cdb5fd",
         "dcb7e77b581e5d55",
-        "4602e19634a35fec"
+        "4602e19634a35fec",
+        "3260436359945e2f"
       ]
     },
     "add/3-5": {
@@ -4740,7 +4773,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "5f51b5b82be7bc86",
         "ac6c30e64e983d2e",
-        "5e859811b14d5577"
+        "5e859811b14d5577",
+        "44f8ea6e825b5314"
       ]
     },
     "add/3-6": {
@@ -4748,7 +4782,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "d12415f7874a1b87",
         "dfd44e654f967e2f",
-        "1fc2ec7ae02dc776"
+        "1fc2ec7ae02dc776",
+        "610d3c2dfbc8bb15"
       ]
     },
     "add/3-7": {
@@ -4756,7 +4791,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "22f25f6f87b77fbf",
         "23d09b097531d597",
-        "228a0310cdf4356e"
+        "228a0310cdf4356e",
+        "5984a831890df2ed"
       ]
     },
     "add/4-1": {
@@ -4764,7 +4800,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "8ebc05183e54651c",
         "9fc83836f56626f4",
-        "eb0e20db14dce24d"
+        "eb0e20db14dce24d",
+        "eb19e6de1d1d334e"
       ]
     },
     "add/4-2": {
@@ -4772,7 +4809,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "2a9f667129409ef1",
         "eb1616370a3eded9",
-        "584ceb76ac1a65e0"
+        "584ceb76ac1a65e0",
+        "7c35fd0fe49b81a3"
       ]
     },
     "add/4-3": {
@@ -4780,7 +4818,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "78f3f12bab9bb41d",
         "902bfcb19876f1f5",
-        "13d6c74c599fb6cc"
+        "13d6c74c599fb6cc",
+        "de81baf92a81e0cf"
       ]
     },
     "add/4-4": {
@@ -4788,7 +4827,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "495b9892cca28770",
         "07c17288f4310b58",
-        "a1511b21938a04e1"
+        "a1511b21938a04e1",
+        "3f15ed60248329a2"
       ]
     },
     "add/4-5": {
@@ -4796,7 +4836,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "137c4e27b71c52bf",
         "6ad01359eae7c197",
-        "4210df0016ae192e"
+        "4210df0016ae192e",
+        "e37347a190a3bf6d"
       ]
     },
     "add/4-6": {
@@ -4804,7 +4845,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "a9ae2877be98f7bf",
         "a96ea2217c7eda97",
-        "4a5342fc5b6fc56e"
+        "4a5342fc5b6fc56e",
+        "8c1e062932cc466d"
       ]
     },
     "add/5-1": {
@@ -4812,7 +4854,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "b35bd454aea0cf1c",
         "48687db272c4d374",
-        "e484819311ac924d"
+        "e484819311ac924d",
+        "8c2820fa22185fce"
       ]
     },
     "add/5-2": {
@@ -4820,7 +4863,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "338d019e158c93f0",
         "a1d78c740610f958",
-        "374628f90ec51161"
+        "374628f90ec51161",
+        "e9edc6cce735b5a2"
       ]
     },
     "add/5-3": {
@@ -4828,7 +4872,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "e9a1007172e4471f",
         "90e3d6f3c3c26d77",
-        "f2278c2eae4654ce"
+        "f2278c2eae4654ce",
+        "5f0e69bbfe61bd4d"
       ]
     },
     "add/5-4": {
@@ -4836,7 +4881,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "669352435e486a47",
         "d2826709d6a315ef",
-        "9d583ca2ec185336"
+        "9d583ca2ec185336",
+        "a7b7b3b1c139cf55"
       ]
     },
     "add/5-5": {
@@ -4844,7 +4890,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "d214dda331f4773f",
         "0781b0fde7f38917",
-        "507b11a4dd342aee"
+        "507b11a4dd342aee",
+        "89f99ba56c75446d"
       ]
     },
     "add/6-1": {
@@ -4852,7 +4899,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "397b6b40833f8410",
         "bd1df52e470d21f8",
-        "01231e4b176b2541"
+        "01231e4b176b2541",
+        "7dbf1b464114f742"
       ]
     },
     "add/6-2": {
@@ -4860,7 +4908,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "7498eaeecbb73f30",
         "812605dc15d42f18",
-        "e4d13f0194296da1"
+        "e4d13f0194296da1",
+        "d6b771b4772438e2"
       ]
     },
     "add/6-3": {
@@ -4868,7 +4917,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "d27b8027974b587f",
         "8ff531991fec1f57",
-        "6acb42ac4547f7ee"
+        "6acb42ac4547f7ee",
+        "d6e1c4417ff85aad"
       ]
     },
     "add/6-4": {
@@ -4876,7 +4926,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "f26a2adf3c14939d",
         "348542a584b10175",
-        "e83b92780bd5380c"
+        "e83b92780bd5380c",
+        "34068fedbe07a3cf"
       ]
     },
     "add/7-1": {
@@ -4884,7 +4935,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "bd45eb18f6418b06",
         "aa0f6de6b43ec9ae",
-        "296ee4f9be8325f7"
+        "296ee4f9be8325f7",
+        "df27b1ce72ac2394"
       ]
     },
     "add/7-2": {
@@ -4892,7 +4944,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "08a35e3f6e88ea07",
         "2b189795b53d0aaf",
-        "dc50204ad07e97f6"
+        "dc50204ad07e97f6",
+        "5bb027fd08fe8b95"
       ]
     },
     "add/7-3": {
@@ -4900,7 +4953,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "d221ca3ff52edfbf",
         "06840a11e2a93597",
-        "bc944f403b6b956e"
+        "bc944f403b6b956e",
+        "cde72319f68552ed"
       ]
     },
     "add/8-1": {
@@ -4908,7 +4962,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "68278c6b56d89b51",
         "60c95529e03e4e39",
-        "e04167406a4e1c00"
+        "e04167406a4e1c00",
+        "5d8025a1a7ee0383"
       ]
     },
     "add/8-2": {
@@ -4916,7 +4971,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "e994f769daa949e7",
         "7bf004a77ce9a20f",
-        "4a903228133e9a56"
+        "4a903228133e9a56",
+        "9dc7eccfcb808575"
       ]
     },
     "add/9-1": {
@@ -4924,7 +4980,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "0bbd469be4a4b83f",
         "5343b94d7e89c817",
-        "e855caac8fe46bee"
+        "e855caac8fe46bee",
+        "f29305b51f25856d"
       ]
     },
     "add/10-1": {
@@ -4932,7 +4989,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "03b6089a0516d27c",
         "52339ab0774d5754",
-        "c842382d3663d92d"
+        "c842382d3663d92d",
+        "bbd94a98af01792e"
       ]
     },
     "add/10-2": {
@@ -4940,7 +4998,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "30f1b7e89d6a111c",
         "a13d7d166f0b40f4",
-        "565af063a0ea518d"
+        "565af063a0ea518d",
+        "651e40de3323ba4e"
       ]
     },
     "add/10-3": {
@@ -4948,7 +5007,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "e58c07e37d2f0a5d",
         "e3a517993d8f7035",
-        "f6125ea811891c4c"
+        "f6125ea811891c4c",
+        "6128ce616af1ed8f"
       ]
     },
     "add/10-4": {
@@ -4956,7 +5016,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "7130cf4459261fd8",
         "f612c502927855b0",
-        "19516febd310b649"
+        "19516febd310b649",
+        "39e1770a5b1f3d8a"
       ]
     },
     "add/10-5": {
@@ -4964,7 +5025,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "c0e95f2b96461519",
         "46083fd10db7f9f1",
-        "564320041f723b08"
+        "564320041f723b08",
+        "c0da28b9bec176cb"
       ]
     },
     "add/10-6": {
@@ -4972,7 +5034,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "a1e863d7f5f5537f",
         "15dbe6a92a261457",
-        "5c87f86cb1f5a32e"
+        "5c87f86cb1f5a32e",
+        "55ba54b14f3e9c2d"
       ]
     },
     "add/10-7": {
@@ -4980,7 +5043,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "2bc60d31cc8ed49f",
         "b55584b36936c177",
-        "1e3e939a55d99f8e"
+        "1e3e939a55d99f8e",
+        "be1523fb62196f4d"
       ]
     },
     "add/10-8": {
@@ -4988,7 +5052,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "80b846ef01cd153f",
         "94718079ca15bb17",
-        "cb3fc250ef0591ee"
+        "cb3fc250ef0591ee",
+        "0dbb49218d7a056d"
       ]
     },
     "add/10-9": {
@@ -4996,7 +5061,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "7eb91d3b9006aa95",
         "239f95b97fb9b77d",
-        "07f74f70820db184"
+        "07f74f70820db184",
+        "ad551e918f55fac7"
       ]
     },
     "add/11-1": {
@@ -5004,7 +5070,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "ae84afdd91a2cd79",
         "fa090793fb76af51",
-        "f5c9cc4e923ffba8"
+        "f5c9cc4e923ffba8",
+        "f87fc07b0f0b2bab"
       ]
     },
     "add/11-2": {
@@ -5012,7 +5079,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "d168d15724cb4c9d",
         "617e246d3526d075",
-        "2938e4942869940c"
+        "2938e4942869940c",
+        "84682dd5a5baf1cf"
       ]
     },
     "add/11-3": {
@@ -5020,7 +5088,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "d1c670a8ac27fa18",
         "08a1868610f7c4f0",
-        "9cf2f63ffb26f809"
+        "9cf2f63ffb26f809",
+        "221a4bee641fb1ca"
       ]
     },
     "add/11-4": {
@@ -5028,7 +5097,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "df704861f1c7129f",
         "da49429b1128fd77",
-        "2d423156d89eff0e"
+        "2d423156d89eff0e",
+        "c2700963b9c171cd"
       ]
     },
     "add/11-5": {
@@ -5036,7 +5106,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "f043330b7eebcebf",
         "a7a7a83dec92f697",
-        "e106820861c40eee"
+        "e106820861c40eee",
+        "f5c820e5512e756d"
       ]
     },
     "add/11-6": {
@@ -5044,7 +5115,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "e555ba2e8ed36970",
         "9a3edd44cec42558",
-        "3f55b4051dad91a1"
+        "3f55b4051dad91a1",
+        "831f5e5c5e51b4a2"
       ]
     },
     "add/11-7": {
@@ -5052,7 +5124,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "71cc8a0cae080294",
         "b7aebeb22a39187c",
-        "1c00a467942c1f85"
+        "1c00a467942c1f85",
+        "bd9a3d0a568824c6"
       ]
     },
     "add/11-8": {
@@ -5060,7 +5133,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "d25fbb4f2abb44d5",
         "dd771bcdb69d14bd",
-        "3d3d623c46c11944"
+        "3d3d623c46c11944",
+        "c5f186e5fcba1707"
       ]
     },
     "add/12-1": {
@@ -5068,7 +5142,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "c0d30a8f1bb2885d",
         "3728a1cd8791cf35",
-        "0e1544140c9f1c4c"
+        "0e1544140c9f1c4c",
+        "efc75b356fdbed8f"
       ]
     },
     "add/12-2": {
@@ -5076,7 +5151,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "90ed1b39dcd6047d",
         "6eec5fb751c6e655",
-        "b7e658ce4ad5732c"
+        "b7e658ce4ad5732c",
+        "f4166d9ff9bcf22f"
       ]
     },
     "add/12-3": {
@@ -5084,7 +5160,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "9827392e80cb00fc",
         "c64afc44b7f8a2d4",
-        "f4e866a9ac4707ad"
+        "f4e866a9ac4707ad",
+        "7ea2ca8cc1ab65ae"
       ]
     },
     "add/12-4": {
@@ -5092,7 +5169,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "de83884531318cb1",
         "6b2c03339b70ef99",
-        "5d3600d606086e60"
+        "5d3600d606086e60",
+        "73d3eeeb91c868e3"
       ]
     },
     "add/12-5": {
@@ -5100,7 +5178,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "00011fa67d7eb830",
         "fbaeec8493d17e18",
-        "213ae4e535c933e1"
+        "213ae4e535c933e1",
+        "c71c2c3c91185762"
       ]
     },
     "add/12-6": {
@@ -5108,7 +5187,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "6f4a1593ed705e3f",
         "b48047157677c817",
-        "9484dc7c961b9aee"
+        "9484dc7c961b9aee",
+        "8540717db7a2506d"
       ]
     },
     "add/12-7": {
@@ -5116,7 +5196,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "909a7f877ba9f395",
         "279a782dbdb3257d",
-        "a70c24042923ba84"
+        "a70c24042923ba84",
+        "d7d2cbe5b97e45c7"
       ]
     },
     "add/13-1": {
@@ -5124,7 +5205,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "a01c2e7dc4f55fbd",
         "65eb092b70abc195",
-        "6f7e731ae889fcec"
+        "6f7e731ae889fcec",
+        "4c2384b32e0d036f"
       ]
     },
     "add/13-2": {
@@ -5132,7 +5214,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "3c143b3df998899f",
         "0c5d786fca0e1577",
-        "849155da24fdb60e"
+        "849155da24fdb60e",
+        "83ffb0970017eacd"
       ]
     },
     "add/13-3": {
@@ -5140,7 +5223,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "274838ef1f7155bf",
         "81355439ac94bd97",
-        "41d1a8845edc17ee"
+        "41d1a8845edc17ee",
+        "df4d45a1e6cb9c6d"
       ]
     },
     "add/13-4": {
@@ -5148,7 +5232,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "a235ba630c5ac21d",
         "9f421d69ae7ea6f5",
-        "0bdf2208d95d898c"
+        "0bdf2208d95d898c",
+        "aa3fd871b4f4a94f"
       ]
     },
     "add/13-5": {
@@ -5156,7 +5241,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "b84c3fbc024efa90",
         "1eaa9c323dc85d78",
-        "fab207c3efdbb881"
+        "fab207c3efdbb881",
+        "47be096a55a79042"
       ]
     },
     "add/13-6": {
@@ -5164,7 +5250,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "bdebfd0bd1d14dd5",
         "aa4831e1f49682bd",
-        "71af1e2032646244"
+        "71af1e2032646244",
+        "4490f339e2552207"
       ]
     },
     "add/14-1": {
@@ -5172,7 +5259,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "5451f113c9b91919",
         "14434d21412afdf1",
-        "2ef2871452e53f08"
+        "2ef2871452e53f08",
+        "d8f0cfa9f2347acb"
       ]
     },
     "add/14-2": {
@@ -5180,7 +5268,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "7e77c8ef2968577f",
         "066f40995d991857",
-        "eece61bce568a72e"
+        "eece61bce568a72e",
+        "4a7c2fe182b1a02d"
       ]
     },
     "add/14-3": {
@@ -5188,7 +5277,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "d29305190001d89f",
         "e446ff639ca9c577",
-        "06dc6ffa894ca38e"
+        "06dc6ffa894ca38e",
+        "309a9feb958c734d"
       ]
     },
     "add/14-4": {
@@ -5196,7 +5286,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "e1edc848d4287454",
         "6efd62564ad2f73c",
-        "4445411bbf4127c5"
+        "4445411bbf4127c5",
+        "b1339a2e48423e86"
       ]
     },
     "add/14-5": {
@@ -5204,7 +5295,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "95ee84c3a86d8895",
         "d39673797df0597d",
-        "c802ae009a748f84"
+        "c802ae009a748f84",
+        "45431051a7bcd8c7"
       ]
     },
     "add/15-1": {
@@ -5212,7 +5304,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "fa4947dd0f4d5cf1",
         "ccdb688b7ee8d2d9",
-        "ab0fcefeab374920"
+        "ab0fcefeab374920",
+        "88dc134328027923"
       ]
     },
     "add/15-2": {
@@ -5220,7 +5313,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "95d9390744b7c61d",
         "b3d4f34d97ef4bf5",
-        "634ecfc46e4d0f8c"
+        "634ecfc46e4d0f8c",
+        "9b4b4c1586eb2b4f"
       ]
     },
     "add/15-3": {
@@ -5228,7 +5322,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "2b79ef08fd164a90",
         "ba37ef1e580bed78",
-        "21ba47d72f304881"
+        "21ba47d72f304881",
+        "074c96763375c042"
       ]
     },
     "add/15-4": {
@@ -5236,7 +5331,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "ba77ce4f432222d5",
         "17b80905b4d3b6bd",
-        "2c3ea3545f27f744"
+        "2c3ea3545f27f744",
+        "c606e47d1520f507"
       ]
     },
     "add/16-1": {
@@ -5244,7 +5340,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "2dc30e96b0f1bc30",
         "86420c5cc7448218",
-        "20282d9d693c37e1"
+        "20282d9d693c37e1",
+        "280cb094c48b5b62"
       ]
     },
     "add/16-2": {
@@ -5252,7 +5349,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "cecf7ed37c01be3f",
         "1e36b17d05092817",
-        "8805fb2424acfaee"
+        "8805fb2424acfaee",
+        "cf31aca54633b06d"
       ]
     },
     "add/16-3": {
@@ -5260,7 +5358,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "9fef59f70a3b5395",
         "e39c5fa54c44857d",
-        "c4f046ecb7b51a84"
+        "c4f046ecb7b51a84",
+        "578db03d480fa5c7"
       ]
     },
     "add/17-1": {
@@ -5268,7 +5367,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "593c235f1814627f",
         "7cf767a9f631c257",
-        "07ffba78596dedae"
+        "07ffba78596dedae",
+        "d392a791c69078ad"
       ]
     },
     "add/17-2": {
@@ -5276,7 +5376,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "f4854bc36062add5",
         "df9433318327e2bd",
-        "326df350c0f5c244"
+        "326df350c0f5c244",
+        "ccdc934970e68207"
       ]
     },
     "add/18-1": {
@@ -5284,7 +5385,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "31431e1b512caa95",
         "82c7b829be93b77d",
-        "8e1d82904333b184"
+        "8e1d82904333b184",
+        "bf80a761507bfac7"
       ]
     },
     "add/2-9": {
@@ -5292,7 +5394,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "5a15639e5bfede66",
         "37e48c540adfaf0e",
-        "a2da174ba0e85057"
+        "a2da174ba0e85057",
+        "ee5f543c62d8c8f4"
       ]
     },
     "add/3-8": {
@@ -5300,7 +5403,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "68d2c562885721a6",
         "8971a768e702654e",
-        "cd86768fe264d797"
+        "cd86768fe264d797",
+        "f0cb9b90c11be134"
       ]
     },
     "add/3-9": {
@@ -5308,7 +5412,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "9a0566af91f50b99",
         "b33c9555c39e4071",
-        "49628f3476133908"
+        "49628f3476133908",
+        "93d728fdf6ed504b"
       ]
     },
     "add/4-7": {
@@ -5316,7 +5421,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "8edbf17ea2807ffc",
         "c82e7e143be583d4",
-        "25ffedb9f42dc0ad"
+        "25ffedb9f42dc0ad",
+        "17a2607c9cf5472e"
       ]
     },
     "add/4-8": {
@@ -5324,7 +5430,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "1d0993760f229efc",
         "a7acbfdc63e3bcd4",
-        "b2709aa16786e62d"
+        "b2709aa16786e62d",
+        "db8f1a84cd86ca2e"
       ]
     },
     "add/4-9": {
@@ -5332,7 +5439,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "66eec5e1594a77df",
         "f6d5291bf77327b7",
-        "5a48d65635a1fcce"
+        "5a48d65635a1fcce",
+        "d2af2cc3024fa58d"
       ]
     },
     "add/5-6": {
@@ -5340,7 +5448,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "a78387766eb9dca6",
         "33c450cc1cc26b4e",
-        "97dfe58b10acd297"
+        "97dfe58b10acd297",
+        "d0d301f4ee039c34"
       ]
     },
     "add/5-7": {
@@ -5348,7 +5457,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "d1b586e31a797899",
         "da6ffca998ff7571",
-        "82948b70e0fda408"
+        "82948b70e0fda408",
+        "c22971514d295b4b"
       ]
     },
     "add/5-8": {
@@ -5356,7 +5466,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "69b3ea27596f305d",
         "1043edfdd7e25935",
-        "e8920ea0df0e1d4c"
+        "e8920ea0df0e1d4c",
+        "550ec005b13fa48f"
       ]
     },
     "add/5-9": {
@@ -5364,7 +5475,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "bbcc96ffe9c7bf1d",
         "476f87fd4c3597f5",
-        "e3d497346ed5cd8c"
+        "e3d497346ed5cd8c",
+        "8b26cf45c772f1cf"
       ]
     },
     "add/6-5": {
@@ -5372,7 +5484,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "d0f08ae68996b966",
         "57014fe46b31540e",
-        "5afb8b93ce802b57"
+        "5afb8b93ce802b57",
+        "bad22bec9070a3f4"
       ]
     },
     "add/6-6": {
@@ -5380,7 +5493,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "093e77fd7120595f",
         "10891ce74dbb8137",
-        "a12f6eb248ee67ce"
+        "a12f6eb248ee67ce",
+        "4dae7e2f7b60fb0d"
       ]
     },
     "add/6-7": {
@@ -5388,7 +5502,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "742c6f1ea81dd5f8",
         "2ceb859c0ce897d0",
-        "ab366f692188f8a9"
+        "ab366f692188f8a9",
+        "63276e24affa2e2a"
       ]
     },
     "add/6-8": {
@@ -5396,7 +5511,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "030ee477ef42839d",
         "c62c716dadebe775",
-        "2a744380bf03280c"
+        "2a744380bf03280c",
+        "a34d2575713593cf"
       ]
     },
     "add/6-9": {
@@ -5404,7 +5520,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "e99f9513a0d41b19",
         "b9fec4b9f08a57f1",
-        "59f40ebc50317b08"
+        "59f40ebc50317b08",
+        "86395081aa43e14b"
       ]
     },
     "add/7-4": {
@@ -5412,7 +5529,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "c90b41a64c7a9f3c",
         "a71ad8c465abd614",
-        "68d5c3a9201593ed"
+        "68d5c3a9201593ed",
+        "6f171f6ce565ba6e"
       ]
     },
     "add/7-5": {
@@ -5420,7 +5538,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "740420e9a510175f",
         "0d933b4393a75337",
-        "fc0284122f8a49ce"
+        "fc0284122f8a49ce",
+        "8ab6310bd57b188d"
       ]
     },
     "add/7-6": {
@@ -5428,7 +5547,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "1e5633718cc8239f",
         "199516db15d2fa77",
-        "bc079e5eaac5478e"
+        "bc079e5eaac5478e",
+        "40458f834d59cf4d"
       ]
     },
     "add/7-7": {
@@ -5436,7 +5556,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "319c0d2297043cf8",
         "b76a05f819af1cd0",
-        "c1d7f141c1d48b29"
+        "c1d7f141c1d48b29",
+        "ac9748e0e866b8aa"
       ]
     },
     "add/7-8": {
@@ -5444,7 +5565,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "20fb41792a8aaa9f",
         "2c0d15133632b777",
-        "c5076776906bb28e"
+        "c5076776906bb28e",
+        "4b69c51b5f38284d"
       ]
     },
     "add/7-9": {
@@ -5452,7 +5574,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "4bc49726899ca97c",
         "961ca454786cdf54",
-        "ad5865bd33df58ad"
+        "ad5865bd33df58ad",
+        "d069a31c2f24b42e"
       ]
     },
     "add/8-3": {
@@ -5460,7 +5583,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "cc9415e912d02e5f",
         "7aad73d3f8464f37",
-        "a9afd54ea594954e"
+        "a9afd54ea594954e",
+        "f50457bb9827ec0d"
       ]
     },
     "add/8-4": {
@@ -5468,7 +5592,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "1fa2e3d666aafafc",
         "c8995154babca0d4",
-        "16b93501bf0f422d"
+        "16b93501bf0f422d",
+        "cd689c5c250f262e"
       ]
     },
     "add/8-5": {
@@ -5476,7 +5601,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "2dc7b391b0d2d3df",
         "31308ab34e4c0bb7",
-        "91aff0168d2a58ce"
+        "91aff0168d2a58ce",
+        "a7d6a91b59d8018d"
       ]
     },
     "add/8-6": {
@@ -5484,7 +5610,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "89103b9950dddddf",
         "ac91b76b97e882b7",
-        "ef5676eee75cc94e"
+        "ef5676eee75cc94e",
+        "86115eb376ac6a8d"
       ]
     },
     "add/8-7": {
@@ -5492,7 +5619,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "5b290a56085527fc",
         "1041d6041717a9d4",
-        "138794715a0268ad"
+        "138794715a0268ad",
+        "9dd3334c02c9ef2e"
       ]
     },
     "add/8-8": {
@@ -5500,7 +5628,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "58b78a3e014c8ffc",
         "18b3f1eca73fafd4",
-        "b8aaf93959b0d72d"
+        "b8aaf93959b0d72d",
+        "2c922a54bfb0bb2e"
       ]
     },
     "add/8-9": {
@@ -5508,7 +5637,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "2388b4a94b7468df",
         "28c7c22be55e5cb7",
-        "51dde5fe27cbedce"
+        "51dde5fe27cbedce",
+        "ebe00c33f479968d"
       ]
     },
     "add/9-2": {
@@ -5516,7 +5646,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "3a41403e77723da6",
         "4c50d34c86208a4e",
-        "3144fee319653397"
+        "3144fee319653397",
+        "c3461554f6bbfd34"
       ]
     },
     "add/9-3": {
@@ -5524,7 +5655,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "8cfffc6b3a3df999",
         "b0f414892e217471",
-        "b7ccd5e800c22508"
+        "b7ccd5e800c22508",
+        "1900e0f16ceddc4b"
       ]
     },
     "add/9-4": {
@@ -5532,7 +5664,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "f43196edede6df1f",
         "a54d3c6fc359d6f7",
-        "b10925624b91850e"
+        "b10925624b91850e",
+        "bf4e5f1752324ccd"
       ]
     },
     "add/9-5": {
@@ -5540,7 +5673,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "5d7b5526cded4a78",
         "b9e4590c45436850",
-        "7608dfe5719096a9"
+        "7608dfe5719096a9",
+        "f50cfb74b947a42a"
       ]
     },
     "add/9-6": {
@@ -5548,7 +5682,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "6194ac028476273c",
         "02bf3260c4187d14",
-        "6c7b361d9c9e5bed"
+        "6c7b361d9c9e5bed",
+        "151d2b283486426e"
       ]
     },
     "add/9-7": {
@@ -5556,7 +5691,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "1325f985b2d5f15f",
         "7a7421bfd9b46937",
-        "29f60cce1fb621ce"
+        "29f60cce1fb621ce",
+        "29370087b0f8908d"
       ]
     },
     "add/9-8": {
@@ -5564,7 +5700,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "e9ce2c058888741f",
         "e5a2c5375a6c27f7",
-        "c68f04aae6331a0e"
+        "c68f04aae6331a0e",
+        "b17092bfecd3e1cd"
       ]
     },
     "add/9-9": {
@@ -5572,7 +5709,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "80f8c736064c1470",
         "fb253bacd6350e58",
-        "b27ad91da9ef60a1"
+        "b27ad91da9ef60a1",
+        "63090324f1a66e22"
       ]
     },
     "subtract/2-1": {
@@ -5580,7 +5718,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "a5757cd40fc056a4",
         "a85c867e737ff64c",
-        "0f315fd11d13c495"
+        "0f315fd11d13c495",
+        "138e7746f9f16cb6"
       ]
     },
     "subtract/3-1": {
@@ -5588,7 +5727,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "9bfb03318df31467",
         "d8d6905f126a018f",
-        "bf280af079a04d56"
+        "bf280af079a04d56",
+        "ce9e5ac7c33bcaf5"
       ]
     },
     "subtract/3-2": {
@@ -5596,7 +5736,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "a73b606e3fdaf604",
         "548c5aa05ee6b22c",
-        "d98f44af069ee635"
+        "d98f44af069ee635",
+        "ab246d48cec28a16"
       ]
     },
     "subtract/4-1": {
@@ -5604,7 +5745,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "eccc59c5415b22e3",
         "a86197f32f2c2a8b",
-        "d64735b882039d52"
+        "d64735b882039d52",
+        "be35f8fb2072b5f1"
       ]
     },
     "subtract/4-2": {
@@ -5612,7 +5754,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "7202e226a5a9efc4",
         "0a70ea90b9db316c",
-        "0e1507bf9a016075"
+        "0e1507bf9a016075",
+        "a33710f866c440d6"
       ]
     },
     "subtract/4-3": {
@@ -5620,7 +5763,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "4bd51ae0f1b5ede4",
         "6614acea723f368c",
-        "89939231d46e83d5"
+        "89939231d46e83d5",
+        "29a043b27498b376"
       ]
     },
     "subtract/5-1": {
@@ -5628,7 +5772,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "0cc07a04c2e25c24",
         "5f413f0ebd1b7d4c",
-        "ffc3497da1736795"
+        "ffc3497da1736795",
+        "c0658df636b410b6"
       ]
     },
     "subtract/5-2": {
@@ -5636,7 +5781,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "fd3045c013dc2886",
         "12832d464e5587ae",
-        "f9e1a6350d5bb0b7"
+        "f9e1a6350d5bb0b7",
+        "3bfda88e40b4e194"
       ]
     },
     "subtract/5-3": {
@@ -5644,7 +5790,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "400cb34533c899a7",
         "7cc5c7db11437acf",
-        "6add9e30ed6f3f96"
+        "6add9e30ed6f3f96",
+        "ebdb728355a1b7b5"
       ]
     },
     "subtract/5-4": {
@@ -5652,7 +5799,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "3cd9ddde9d2887c4",
         "6442a4a0573bf2ec",
-        "6c27fc0b2286dcf5"
+        "6c27fc0b2286dcf5",
+        "24a30408ef80bc56"
       ]
     },
     "subtract/6-1": {
@@ -5660,7 +5808,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "82098c5a46cfd7a2",
         "ebe3fcc894abce4a",
-        "790fd3bb84c63793"
+        "790fd3bb84c63793",
+        "4868baf0a71ba9b0"
       ]
     },
     "subtract/6-2": {
@@ -5668,7 +5817,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "592466c2c6692344",
         "3c66a6ccb0c046ec",
-        "8dd78e8b73e8cef5"
+        "8dd78e8b73e8cef5",
+        "6e5103b40803b756"
       ]
     },
     "subtract/6-3": {
@@ -5676,7 +5826,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "94e17becaf5c8964",
         "fbf8d27e4e4d390c",
-        "71b12a25357d6255"
+        "71b12a25357d6255",
+        "e929b7a6f1fbb4f6"
       ]
     },
     "subtract/6-4": {
@@ -5684,7 +5835,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "b9419876a3547804",
         "b9de3fc01d7eadac",
-        "b9a0c873aeb064b5"
+        "b9a0c873aeb064b5",
+        "a12afbe87c016d96"
       ]
     },
     "subtract/6-5": {
@@ -5692,7 +5844,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "aa511204d5ed9924",
         "d2747c162d6ab2cc",
-        "5570c0013bb1c315"
+        "5570c0013bb1c315",
+        "cff8f13ec01eaf36"
       ]
     },
     "subtract/7-1": {
@@ -5700,7 +5853,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "eb9666f0bbed4b24",
         "018c00b260ecad4c",
-        "f5de20d91330f495"
+        "f5de20d91330f495",
+        "ef3b16ba82e740b6"
       ]
     },
     "subtract/7-2": {
@@ -5708,7 +5862,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "b588f533c5673b47",
         "5e404cc9853a036f",
-        "c16fd322a8f948f6"
+        "c16fd322a8f948f6",
+        "451b5e115902d055"
       ]
     },
     "subtract/7-3": {
@@ -5716,7 +5871,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "090f4722cf6631e6",
         "7669a6f0d3c4c60e",
-        "b611b7339efa5257"
+        "b611b7339efa5257",
+        "dcc2e3981278edf4"
       ]
     },
     "subtract/7-4": {
@@ -5724,7 +5880,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "b266d41059f7f2c6",
         "635d942e3cdef6ee",
-        "d64a57b9c9002bf7"
+        "d64a57b9c9002bf7",
+        "8313a53611831254"
       ]
     },
     "subtract/7-5": {
@@ -5732,7 +5889,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "3eb570e9ef6d14e7",
         "21783bff4ded000f",
-        "90062620338b09d6"
+        "90062620338b09d6",
+        "1e3e0c67e1d9c975"
       ]
     },
     "subtract/7-6": {
@@ -5740,7 +5898,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "291bd63e846ff684",
         "b427335018d16eac",
-        "f652a84fa6d526b5"
+        "f652a84fa6d526b5",
+        "54d71238303c8a96"
       ]
     },
     "subtract/8-1": {
@@ -5748,7 +5907,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "ac23ee15002dbeeb",
         "55dcaaeb42518883",
-        "061ada2040d6395a"
+        "061ada2040d6395a",
+        "20ff52a3df4551f9"
       ]
     },
     "subtract/8-2": {
@@ -5756,7 +5916,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "80cf63869b462dc4",
         "c862cd389636ed6c",
-        "488ab3ff8f9d9e75"
+        "488ab3ff8f9d9e75",
+        "bcb9cda05c607ed6"
       ]
     },
     "subtract/8-3": {
@@ -5764,7 +5925,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "1e2bdbd8e7522be4",
         "54a65bda4e9af28c",
-        "3f9b1831ca0ac1d5"
+        "3f9b1831ca0ac1d5",
+        "beb09de26a34f176"
       ]
     },
     "subtract/8-4": {
@@ -5772,7 +5934,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "9e0b7303236a3143",
         "910851b1b9acd0eb",
-        "2b3b9c5eba1ab472"
+        "2b3b9c5eba1ab472",
+        "58a430f9badb7ed1"
       ]
     },
     "subtract/8-5": {
@@ -5780,7 +5943,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "fcc0f27ad9a92f26",
         "8a4c08d81d91c2ce",
-        "f5b553ab9cd69017"
+        "f5b553ab9cd69017",
+        "264fafe0d89d5f34"
       ]
     },
     "subtract/8-6": {
@@ -5788,7 +5952,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "404ff2e089e41842",
         "9d770b86fe98f0ea",
-        "27d4d685e0980af3"
+        "27d4d685e0980af3",
+        "622feeceb69a4d50"
       ]
     },
     "subtract/8-7": {
@@ -5796,7 +5961,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "9e6ea5d8e1304d64",
         "94664a3a655e140c",
-        "6821e361852ca355"
+        "6821e361852ca355",
+        "d90d69428a0a14f6"
       ]
     },
     "subtract/9-1": {
@@ -5804,7 +5970,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "c919c7f47b8fb824",
         "5adebc56b020994c",
-        "11582c555a20c395"
+        "11582c555a20c395",
+        "96061e9eef616cb6"
       ]
     },
     "subtract/9-2": {
@@ -5812,7 +5979,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "840244e009786686",
         "60e140fe2ab143ae",
-        "1f8ac70d02f7eeb7"
+        "1f8ac70d02f7eeb7",
+        "be37440636511f94"
       ]
     },
     "subtract/9-3": {
@@ -5820,7 +5988,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "8f8d18252964d7a7",
         "1cf6a093ed9f36cf",
-        "5b666e08e30b7d96"
+        "5b666e08e30b7d96",
+        "7e0d177b4b3df5b5"
       ]
     },
     "subtract/9-4": {
@@ -5828,7 +5997,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "27a63f0024ae68c2",
         "d40cfe36bdad28ea",
-        "c1f39b018ad0fdf3"
+        "c1f39b018ad0fdf3",
+        "7a53aa9e66061f50"
       ]
     },
     "subtract/9-5": {
@@ -5836,7 +6006,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "48911a19b13de6e3",
         "0668563f4bb70f0b",
-        "4041e2c8fe417fd2"
+        "4041e2c8fe417fd2",
+        "ccd0a907fce5fc71"
       ]
     },
     "subtract/9-6": {
@@ -5844,7 +6015,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "ef291b13de74f843",
         "c3d31959402ffc6b",
-        "f39ead2a1862dff2"
+        "f39ead2a1862dff2",
+        "cf33ff810008ca51"
       ]
     },
     "subtract/9-7": {
@@ -5852,7 +6024,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "96a5cbe23ecfc8e2",
         "9c6f6278289b9c0a",
-        "4ec4cf1bb8080f53"
+        "4ec4cf1bb8080f53",
+        "a02b6f00bf3407f0"
       ]
     },
     "subtract/9-8": {
@@ -5860,7 +6033,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "6386c89e14589044",
         "8f57d5f0c4a72d6c",
-        "9a3178d3f227a175"
+        "9a3178d3f227a175",
+        "0f7e33585a6e3ed6"
       ]
     },
     "subtract/10-1": {
@@ -5868,7 +6042,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "c2bb8772059d47aa",
         "3e417650cb5df9c2",
-        "8c513edb0189b31b"
+        "8c513edb0189b31b",
+        "4b7dc46894975938"
       ]
     },
     "subtract/10-2": {
@@ -5876,7 +6051,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "c59744159c89e6eb",
         "ee0dfccba986aa03",
-        "2f3d8ebced07135a"
+        "2f3d8ebced07135a",
+        "ccda250305810bf9"
       ]
     },
     "subtract/10-3": {
@@ -5884,7 +6060,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "ad763bdcd63976a4",
         "22a7159e7c0526cc",
-        "e676f59997623115"
+        "e676f59997623115",
+        "6f9aba86325bde36"
       ]
     },
     "subtract/10-4": {
@@ -5892,7 +6069,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "dc6b2099beafffe7",
         "fbbf267f3d903e0f",
-        "f72a9b3851450e56"
+        "f72a9b3851450e56",
+        "7d4c7b273c07f5f5"
       ]
     },
     "subtract/10-5": {
@@ -5900,7 +6078,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "9bd038b45e7bc5a4",
         "bbae28d6cfd8d6cc",
-        "43d88bd129c53f15"
+        "43d88bd129c53f15",
+        "17cf787e5da69f36"
       ]
     },
     "subtract/10-6": {
@@ -5908,7 +6087,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "ca6b1c18cdeed8a4",
         "d8d68baa9d6f4ccc",
-        "7810b2799644fb95"
+        "7810b2799644fb95",
+        "414538f2e0a7deb6"
       ]
     },
     "subtract/10-7": {
@@ -5916,7 +6096,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "273a1e21c7d7d2e3",
         "e59fc9d7e9f44c0b",
-        "cf61771492bfd8d2"
+        "cf61771492bfd8d2",
+        "6d0471dfef8e1571"
       ]
     },
     "subtract/10-8": {
@@ -5924,7 +6105,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "f77bdf715ab92ee7",
         "8ac306071cc49f0f",
-        "eb819b18ed4e3d56"
+        "eb819b18ed4e3d56",
+        "7a8da22fd81124f5"
       ]
     },
     "subtract/10-9": {
@@ -5932,7 +6114,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "3bffa97d1e40c5e7",
         "7b801c938c49920f",
-        "04f6682871b148d6"
+        "04f6682871b148d6",
+        "8ea4a59b3c9bd875"
       ]
     },
     "subtract/11-1": {
@@ -5940,7 +6123,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "c31803444b3cf3a4",
         "6c1d379e1b5faf4c",
-        "af547f715ab56055"
+        "af547f715ab56055",
+        "8aea2c463cb8c636"
       ]
     },
     "subtract/12-1": {
@@ -5948,7 +6132,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "cd45d77514037dfd",
         "a45984837f64ca55",
-        "405a022e4092626c"
+        "405a022e4092626c",
+        "9344c52b7fe1802f"
       ]
     },
     "subtract/12-2": {
@@ -5956,7 +6141,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "8f0b9574330902e4",
         "574d3d367680ea8c",
-        "5663e2e1f0480415"
+        "5663e2e1f0480415",
+        "f507a69ebd2c0976"
       ]
     },
     "subtract/13-1": {
@@ -5964,7 +6150,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "1180049ae1eab544",
         "3345a00cbaa5536c",
-        "c7bed5d3e0b7e635"
+        "c7bed5d3e0b7e635",
+        "4449ce141bd46256"
       ]
     },
     "subtract/13-2": {
@@ -5972,7 +6159,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "2ca4dd7449de6664",
         "e3d7e0eec85cb68c",
-        "83a0db75e90d4015"
+        "83a0db75e90d4015",
+        "75b31fb6f08e7af6"
       ]
     },
     "subtract/13-3": {
@@ -5980,7 +6168,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "ff3e9c98241aee1c",
         "3df3978e02c0ba74",
-        "f48a8e13993a224d"
+        "f48a8e13993a224d",
+        "0984f076abff8c4e"
       ]
     },
     "subtract/14-1": {
@@ -5988,7 +6177,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "8ccce6b32b161f43",
         "f86f0df1e8549b6b",
-        "c7b80ec65ee0d0b2"
+        "c7b80ec65ee0d0b2",
+        "718b3a39252d66d1"
       ]
     },
     "subtract/14-2": {
@@ -5996,7 +6186,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "fb4001d4450647c2",
         "ecce1fa24bdd00ea",
-        "b4e360651aed1533"
+        "b4e360651aed1533",
+        "29c131caf5124550"
       ]
     },
     "subtract/14-3": {
@@ -6004,7 +6195,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "219a833125a982fd",
         "dc41280f13ffce55",
-        "77c93e4a7c72a66c"
+        "77c93e4a7c72a66c",
+        "4306e5f789f1a32f"
       ]
     },
     "subtract/14-4": {
@@ -6012,7 +6204,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "cfd99f70f634f95c",
         "9e3dbbd6193451b4",
-        "ef32740b2d9d800d"
+        "ef32740b2d9d800d",
+        "0188a47eebaa8e8e"
       ]
     },
     "subtract/15-1": {
@@ -6020,7 +6213,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "63440f98cb7fb0c6",
         "f1e9f84ecb612bee",
-        "d59fdcdd93eebeb7"
+        "d59fdcdd93eebeb7",
+        "1075d2f6597a6bd4"
       ]
     },
     "subtract/15-2": {
@@ -6028,7 +6222,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "c28147308ca60ba4",
         "ee21d422dfd6cccc",
-        "48f1d7adf81d8f55"
+        "48f1d7adf81d8f55",
+        "d83d8f6aedc307b6"
       ]
     },
     "subtract/15-3": {
@@ -6036,7 +6231,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "10da6f5d8bd24d27",
         "5370a3d309f9504f",
-        "f606726427e6c056"
+        "f606726427e6c056",
+        "a89c9c3bd8eb20b5"
       ]
     },
     "subtract/15-4": {
@@ -6044,7 +6240,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "02b5b5e8c9a52664",
         "6aa72d92d6a1578c",
-        "693df971873f2115"
+        "693df971873f2115",
+        "97582e3a0cea3af6"
       ]
     },
     "subtract/15-5": {
@@ -6052,7 +6249,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "ebc5d794b2406f1c",
         "9f101a9a1a753b74",
-        "cd64e3675833e34d"
+        "cd64e3675833e34d",
+        "3fbcb5027fac8b4e"
       ]
     },
     "subtract/16-1": {
@@ -6060,7 +6258,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "c4d96563c1a58187",
         "b41abb01b7e43aaf",
-        "893e42823a9dfdf6"
+        "893e42823a9dfdf6",
+        "232aa1e96903b695"
       ]
     },
     "subtract/16-2": {
@@ -6068,7 +6267,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "4298b49de8dc8323",
         "4040cc739a8c694b",
-        "cfbb93b8c43f56d2"
+        "cfbb93b8c43f56d2",
+        "02d17dbb19c1fb31"
       ]
     },
     "subtract/16-3": {
@@ -6076,7 +6276,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "f81a70f082a800e4",
         "894f086a8780910c",
-        "037de31d636f8015"
+        "037de31d636f8015",
+        "16520952fcb8e2f6"
       ]
     },
     "subtract/16-4": {
@@ -6084,7 +6285,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "a042aaa85e93b3c2",
         "6581ab1eb0c6acea",
-        "40bb51593c353f33"
+        "40bb51593c353f33",
+        "e0abfda6e52c3150"
       ]
     },
     "subtract/16-5": {
@@ -6092,7 +6294,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "7dc3a95d44ecbdfd",
         "46bdd0f3b04e0a55",
-        "6f738ac6717ba26c"
+        "6f738ac6717ba26c",
+        "2071da7bb0cac02f"
       ]
     },
     "subtract/16-6": {
@@ -6100,7 +6303,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "b65b540c4bca42e4",
         "6b3012c68f422a8c",
-        "1afffc9909094415"
+        "1afffc9909094415",
+        "8c1e41aed5ed4976"
       ]
     },
     "subtract/17-1": {
@@ -6108,7 +6312,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "35db66447188c20a",
         "a60f8f027aab1f22",
-        "465b3cc5d87ac1fb"
+        "465b3cc5d87ac1fb",
+        "3a3ba09a69900598"
       ]
     },
     "subtract/17-2": {
@@ -6116,7 +6321,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "2b8fbaefe3248247",
         "ad099f2d3a59dd6f",
-        "3ec201d65f403136"
+        "3ec201d65f403136",
+        "b4ca28157942fb55"
       ]
     },
     "subtract/17-3": {
@@ -6124,7 +6330,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "e600687ee9579804",
         "1f1b3808caa78c2c",
-        "eb9103e369dbf2f5"
+        "eb9103e369dbf2f5",
+        "18ff15b0e8b48096"
       ]
     },
     "subtract/17-4": {
@@ -6132,7 +6339,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "6839c8e38e284f03",
         "4abb13b99327632b",
-        "ecc289bec02606f2"
+        "ecc289bec02606f2",
+        "cb7511a187949691"
       ]
     },
     "subtract/17-5": {
@@ -6140,7 +6348,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "9372632a2ffbf544",
         "218e22b408b6936c",
-        "079553432ec92635"
+        "079553432ec92635",
+        "9993445c69e5a256"
       ]
     },
     "subtract/17-6": {
@@ -6148,7 +6357,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "03997b6497efa664",
         "e88ac706166df68c",
-        "65cd7985371e8015"
+        "65cd7985371e8015",
+        "d877b0ae3e9fbaf6"
       ]
     },
     "subtract/17-7": {
@@ -6156,7 +6366,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "88c2931855042e1c",
         "278b54a633a9fa74",
-        "0b1ac863ca23624d"
+        "0b1ac863ca23624d",
+        "222f75eedce8cc4e"
       ]
     },
     "subtract/18-1": {
@@ -6164,7 +6375,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "6304ba3cac35ad64",
         "86af6976bdd4de8c",
-        "82715721aaa2cd95"
+        "82715721aaa2cd95",
+        "9a1faffe6218af76"
       ]
     },
     "subtract/18-2": {
@@ -6172,7 +6384,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "136a9ce22f34d504",
         "b3eb7c546ec2852c",
-        "bde23e4b47496f75"
+        "bde23e4b47496f75",
+        "21a56a9c85d67e16"
       ]
     },
     "subtract/18-3": {
@@ -6180,7 +6393,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "7aee604f59fde087",
         "9e70f07d68f7b4af",
-        "07822dde44787bf6"
+        "07822dde44787bf6",
+        "b38793850709f395"
       ]
     },
     "subtract/18-4": {
@@ -6188,7 +6402,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "2e853fa673bb3144",
         "4d93f150147aec6c",
-        "44a7ccdb21e982b5"
+        "44a7ccdb21e982b5",
+        "95b65bb8cebb97d6"
       ]
     },
     "subtract/18-5": {
@@ -6196,7 +6411,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "b6b0c5434c646143",
         "82925cf940c9196b",
-        "230b10d6802f12b2"
+        "230b10d6802f12b2",
+        "025b1061467ba8d1"
       ]
     },
     "subtract/18-6": {
@@ -6204,7 +6420,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "15c27f54665489c2",
         "fb63ea7aa4517eea",
-        "d3cd54a53c3b5733"
+        "d3cd54a53c3b5733",
+        "5e59e08216608750"
       ]
     },
     "subtract/18-7": {
@@ -6212,7 +6429,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "a6c27b21553784fd",
         "907b79b7d0dc8c55",
-        "2861137aac00a86c"
+        "2861137aac00a86c",
+        "00aa705fb97fa52f"
       ]
     },
     "subtract/18-8": {
@@ -6220,7 +6438,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "9c9a4504bbecfb86",
         "70ce934a3ddeebae",
-        "5c8416216d8cd9f7"
+        "5c8416216d8cd9f7",
+        "861e301239be3a94"
       ]
     },
     "subtract/19-1": {
@@ -6228,7 +6447,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "1b9ddebd79985a6f",
         "3a43d793665c6287",
-        "d1e18a24fd7bae9e"
+        "d1e18a24fd7bae9e",
+        "e773456bf22a34fd"
       ]
     },
     "subtract/19-2": {
@@ -6236,7 +6456,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "c1bbc250ed398c24",
         "876fbefa08cecb4c",
-        "50fba72d32ba0dd5"
+        "50fba72d32ba0dd5",
+        "c82fe0624e568836"
       ]
     },
     "subtract/19-3": {
@@ -6244,7 +6465,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "fb30e1b5716189a7",
         "de1dc9cb0cfa4ccf",
-        "e5d4a6940d75fcd6"
+        "e5d4a6940d75fcd6",
+        "d240e2b3e4715f35"
       ]
     },
     "subtract/19-4": {
@@ -6252,7 +6474,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "77526c2b03d7e847",
         "ac423f9920b1606f",
-        "9babd87a9e5eb836"
+        "9babd87a9e5eb836",
+        "a9b0bd01368b6155"
       ]
     },
     "subtract/19-5": {
@@ -6260,7 +6483,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "e968c13add19df04",
         "13026cb4b0ff0f2c",
-        "db72b2a7a8fa79f5"
+        "db72b2a7a8fa79f5",
+        "1b981c3cd2ee0596"
       ]
     },
     "subtract/19-6": {
@@ -6268,7 +6492,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "4ea1d1b230b8dce6",
         "71a1e260e7c78c0e",
-        "a1d347ef80d55597"
+        "a1d347ef80d55597",
+        "2cfc8068decbb074"
       ]
     },
     "subtract/19-7": {
@@ -6276,7 +6501,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "e19e36f0e8eeb582",
         "b7ada0960f8a8caa",
-        "f81b3fb9fb727373"
+        "f81b3fb9fb727373",
+        "aefc7bbee4727710"
       ]
     },
     "subtract/19-8": {
@@ -6284,7 +6510,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "62fb08703dd66a64",
         "815bde92c64d938c",
-        "0b97fe59fb706515"
+        "0b97fe59fb706515",
+        "0c769b7a811b7ef6"
       ]
     },
     "subtract/19-9": {
@@ -6292,7 +6519,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "2e9a64dc0359331c",
         "adb5f98a6789f774",
-        "64cb8fdfa94ca74d"
+        "64cb8fdfa94ca74d",
+        "3cd34e92d0c54f4e"
       ]
     },
     "subtract/11-2": {
@@ -6300,7 +6528,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "268e8d3834758fca",
         "65f54e3ed157b462",
-        "132e8ef9bfb8fcfb"
+        "132e8ef9bfb8fcfb",
+        "036c80f620e653d8"
       ]
     },
     "subtract/11-3": {
@@ -6308,7 +6537,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "d0e7a59957c1ff3d",
         "1bbc76e70a5a1595",
-        "dbb735de0370cb6c"
+        "dbb735de0370cb6c",
+        "7d0ba62fb415fbef"
       ]
     },
     "subtract/11-4": {
@@ -6316,7 +6546,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "8fa6e3c21907f7c4",
         "299322dcaa5c816c",
-        "e9a9a3176eb546f5"
+        "e9a9a3176eb546f5",
+        "b78bf90402544cd6"
       ]
     },
     "subtract/11-5": {
@@ -6324,7 +6555,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "e4cacb37e9fddd07",
         "82d68f2d7d611eaf",
-        "065a7a3ae6f1b0b6"
+        "065a7a3ae6f1b0b6",
+        "da9c4a150203ba15"
       ]
     },
     "subtract/11-6": {
@@ -6332,7 +6564,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "960a98339a288d07",
         "7435a1a1309dccaf",
-        "7ae168267cf011b6"
+        "7ae168267cf011b6",
+        "e54ac8e9282f1615"
       ]
     },
     "subtract/11-7": {
@@ -6340,7 +6573,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "ae12a22e59e0eac4",
         "5300f4a022b7966c",
-        "7f162d936bd0e7f5"
+        "7f162d936bd0e7f5",
+        "4889062822dd0dd6"
       ]
     },
     "subtract/11-8": {
@@ -6348,7 +6582,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "19bc9a12f240e6c4",
         "b9111d848990e26c",
-        "267f571f47ee35f5"
+        "267f571f47ee35f5",
+        "4ad53b6cdb8d3bd6"
       ]
     },
     "subtract/11-9": {
@@ -6356,7 +6591,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "3515ec6786070c07",
         "22c9fb055c957faf",
-        "17ac0b1282fadfb6"
+        "17ac0b1282fadfb6",
+        "b8ddc06d9e0ce915"
       ]
     },
     "subtract/12-3": {
@@ -6364,7 +6600,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "1f014a12947f833c",
         "3a233058937bfa14",
-        "f2e719555de1f1ed"
+        "f2e719555de1f1ed",
+        "f17d15e06cfaebee"
       ]
     },
     "subtract/12-4": {
@@ -6372,7 +6609,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "3603d2284e0ff464",
         "4be4aae280257a8c",
-        "76ea8185380c1e55"
+        "76ea8185380c1e55",
+        "1f04b28ac4538cf6"
       ]
     },
     "subtract/12-5": {
@@ -6380,7 +6618,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "9cae1f453e4046ab",
         "e53978c3a2cad8c3",
-        "23b6f9cc5b3b949a"
+        "23b6f9cc5b3b949a",
+        "4b330b5b49cb13b9"
       ]
     },
     "subtract/12-6": {
@@ -6388,7 +6627,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "5e400f19617f5fa7",
         "4e3e572f50e213cf",
-        "e2605f34c20ddb16"
+        "e2605f34c20ddb16",
+        "8db300f70eb0ff35"
       ]
     },
     "subtract/12-7": {
@@ -6396,7 +6636,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "bf71c6e8b62ef764",
         "8b14c8c2ebe4f58c",
-        "8a47aef199b99ad5"
+        "8a47aef199b99ad5",
+        "aec2dbaa79d64076"
       ]
     },
     "subtract/12-8": {
@@ -6404,7 +6645,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "498305753b6ff5a3",
         "8742e0435adc96cb",
-        "6ad3b5188da84912"
+        "6ad3b5188da84912",
+        "09ce738bf6077f31"
       ]
     },
     "subtract/12-9": {
@@ -6412,7 +6654,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "8f4c9a40abdd4b64",
         "52639ebae83ba08c",
-        "637303f1bc3dafd5"
+        "637303f1bc3dafd5",
+        "c342e8c2f4ac6976"
       ]
     },
     "subtract/13-4": {
@@ -6420,7 +6663,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "c61b4f787eedae8a",
         "d2a75b46c709f222",
-        "dfee0a45641734bb"
+        "dfee0a45641734bb",
+        "02b36d3e90149718"
       ]
     },
     "subtract/13-5": {
@@ -6428,7 +6672,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "a61904bdc8c7e2fd",
         "dd0a3d53e43f6955",
-        "88c8ba36a058ba2c"
+        "88c8ba36a058ba2c",
+        "c186fdfb35bfdb2f"
       ]
     },
     "subtract/13-6": {
@@ -6436,7 +6681,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "41bb5cdb6a279fcb",
         "ce737e29c8628c63",
-        "18748a1a51ca617a"
+        "18748a1a51ca617a",
+        "8b7dfaa12f883559"
       ]
     },
     "subtract/13-7": {
@@ -6444,7 +6690,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "1f22228e4d853184",
         "82d32cd052bef12c",
-        "770f8a57f4c5a7b5"
+        "770f8a57f4c5a7b5",
+        "cb51a69824386316"
       ]
     },
     "subtract/13-8": {
@@ -6452,7 +6699,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "8b77899e7b9d3184",
         "d8601a4861603c2c",
-        "5d48b5e7c32339b5"
+        "5d48b5e7c32339b5",
+        "68b41910ed4c9016"
       ]
     },
     "subtract/13-9": {
@@ -6460,7 +6708,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "25ebd5eb4ce6c2c3",
         "c40147093af99e6b",
-        "eaf31d4256801772"
+        "eaf31d4256801772",
+        "869adf7116f2a751"
       ]
     },
     "subtract/14-5": {
@@ -6468,7 +6717,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "459b672ac4c24144",
         "85d60efc411decec",
-        "4c799a53a80d6d75"
+        "4c799a53a80d6d75",
+        "2b96d304e94dbd56"
       ]
     },
     "subtract/14-6": {
@@ -6476,7 +6726,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "5700a790642cc224",
         "23a8bb128745784c",
-        "7f09963184f3a115"
+        "7f09963184f3a115",
+        "9d2c15fa76e5c836"
       ]
     },
     "subtract/14-7": {
@@ -6484,7 +6735,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "939c73d137f5006b",
         "ac9a574fed9bbf83",
-        "038f3ea4a73bc65a"
+        "038f3ea4a73bc65a",
+        "03bf594768bd44f9"
       ]
     },
     "subtract/14-8": {
@@ -6492,7 +6744,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "6555351e4e429d2a",
         "c058b4ec94c8a342",
-        "b623c023635c921b"
+        "b623c023635c921b",
+        "71d2f3a41146b038"
       ]
     },
     "subtract/14-9": {
@@ -6500,7 +6753,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "42f42fa272686522",
         "532debf8f758834a",
-        "94089db3efed1293"
+        "94089db3efed1293",
+        "ea37e940c1b6f8b0"
       ]
     },
     "subtract/15-6": {
@@ -6508,7 +6762,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "02add4348856c8dc",
         "2479bd4a5ae359b4",
-        "00dc4c0b251f8a4d"
+        "00dc4c0b251f8a4d",
+        "e56603f2aaad758e"
       ]
     },
     "subtract/15-7": {
@@ -6516,7 +6771,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "2f7033a6f01ed444",
         "aeb21c18a7da7fec",
-        "d2fe42635a7f8d75"
+        "d2fe42635a7f8d75",
+        "3c30d3c0b91af756"
       ]
     },
     "subtract/15-8": {
@@ -6524,7 +6780,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "79cc772286575e44",
         "2e2952dcf623d7ec",
-        "01bd7ae734756975"
+        "01bd7ae734756975",
+        "5c4d7ce46fa3b356"
       ]
     },
     "subtract/15-9": {
@@ -6532,7 +6789,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "90069f17d5b50187",
         "8c433b352ddbb72f",
-        "9988dfd254411736"
+        "9988dfd254411736",
+        "781ddb3d0a9fde95"
       ]
     },
     "subtract/16-7": {
@@ -6540,7 +6798,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "4bf994f293e82fbc",
         "1f8eb1d01d8eea94",
-        "69ccf755c1fde06d"
+        "69ccf755c1fde06d",
+        "c1f870f8edfbda6e"
       ]
     },
     "subtract/16-8": {
@@ -6548,7 +6807,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "0c2a342dc5d3212b",
         "da693b9ba3a49443",
-        "55519f407cbeb69a"
+        "55519f407cbeb69a",
+        "b9c508d35a73a8b9"
       ]
     },
     "subtract/16-9": {
@@ -6556,7 +6816,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "81e2eff0db4080e4",
         "b59a01022ed7940c",
-        "a54f10316a08a355"
+        "a54f10316a08a355",
+        "f2d897ea072a9ef6"
       ]
     },
     "subtract/17-8": {
@@ -6564,7 +6825,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "60d663944923479c",
         "23ec5b324bace274",
-        "14851e0fb0fc700d"
+        "14851e0fb0fc700d",
+        "ea8761da558f49ce"
       ]
     },
     "subtract/17-9": {
@@ -6572,7 +6834,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "ca331dcac98b1904",
         "d4d166f416fd6eac",
-        "61f3161bb6565035"
+        "61f3161bb6565035",
+        "07f947dc9ab11896"
       ]
     },
     "subtract/18-9": {
@@ -6580,7 +6843,8 @@ window.FK.puzzleReviewCompatibility = {
       "former": [
         "c6c4a752942d48aa",
         "402dea503ccdf8c2",
-        "e0ed77cb9019b41b"
+        "e0ed77cb9019b41b",
+        "69444f6823275a38"
       ]
     },
     "picnic/2-1": {
@@ -7167,329 +7431,376 @@ window.FK.puzzleReviewCompatibility = {
       "current": "3dedd2dd24a147eb",
       "former": [
         "45d9d6b5baa1fe89",
-        "36abd68ac0cb482a"
+        "36abd68ac0cb482a",
+        "3dedd2dd24a147eb"
       ]
     },
     "syllable/word-1": {
       "current": "b94424e22bc1a450",
       "former": [
         "0151264a0c545ef2",
-        "23124df10ccd1711"
+        "23124df10ccd1711",
+        "b94424e22bc1a450"
       ]
     },
     "syllable/word-2": {
       "current": "30216b2d902cdeff",
       "former": [
         "8c6dae45e0e7f59d",
-        "f2ba097ad23b39be"
+        "f2ba097ad23b39be",
+        "30216b2d902cdeff"
       ]
     },
     "syllable/word-3": {
       "current": "175d130a99e33b08",
       "former": [
         "c0ad8a22044ca12a",
-        "f3315f4d398babc9"
+        "f3315f4d398babc9",
+        "175d130a99e33b08"
       ]
     },
     "syllable/word-4": {
       "current": "10b1b1dbfb0cc54d",
       "former": [
         "0358c00348ce2e6f",
-        "44199b824a92caac"
+        "44199b824a92caac",
+        "10b1b1dbfb0cc54d"
       ]
     },
     "syllable/word-5": {
       "current": "60925a99fe1126c7",
       "former": [
         "2c9ebe11f92423e5",
-        "86d150b461a1b8a6"
+        "86d150b461a1b8a6",
+        "60925a99fe1126c7"
       ]
     },
     "syllable/word-6": {
       "current": "a4fec95dcfb812a1",
       "former": [
         "98bcbdd5c1bedfc3",
-        "b92894d41c357080"
+        "b92894d41c357080",
+        "a4fec95dcfb812a1"
       ]
     },
     "syllable/word-7": {
       "current": "d35fd5a0b4b8ff78",
       "former": [
         "22dfbd382fb0241a",
-        "cfdccf6f22fcc8f9"
+        "cfdccf6f22fcc8f9",
+        "d35fd5a0b4b8ff78"
       ]
     },
     "syllable/word-8": {
       "current": "b7ffa9062f34cde2",
       "former": [
         "2f996c4ebdca0200",
-        "7dbc6fcdcec7a2e3"
+        "7dbc6fcdcec7a2e3",
+        "b7ffa9062f34cde2"
       ]
     },
     "syllable/word-9": {
       "current": "125fe322278385b4",
       "former": [
         "73e4041ade7b7a56",
-        "09873b8b78420b15"
+        "09873b8b78420b15",
+        "125fe322278385b4"
       ]
     },
     "syllable/word-10": {
       "current": "109b8e05c563562d",
       "former": [
         "5c5fcbcd0299dacf",
-        "6f7cb35841d0d44c"
+        "6f7cb35841d0d44c",
+        "109b8e05c563562d"
       ]
     },
     "syllable/word-11": {
       "current": "d8d65c2eedb51c44",
       "former": [
         "7dcc90764877d866",
-        "739b30dd6e5066c5"
+        "739b30dd6e5066c5",
+        "d8d65c2eedb51c44"
       ]
     },
     "syllable/word-12": {
       "current": "6eae503c1e69c448",
       "former": [
         "5637c324ce2e8a6a",
-        "56851c5ddc5d94a9"
+        "56851c5ddc5d94a9",
+        "6eae503c1e69c448"
       ]
     },
     "syllable/word-13": {
       "current": "395e0a0718f5366d",
       "former": [
         "6dc0be7f349b3b8f",
-        "1af46724ce950dac"
+        "1af46724ce950dac",
+        "395e0a0718f5366d"
       ]
     },
     "syllable/word-14": {
       "current": "c620962e60f6e764",
       "former": [
         "ee608086220b8d86",
-        "3e8843c38a221605"
+        "3e8843c38a221605",
+        "c620962e60f6e764"
       ]
     },
     "syllable/word-15": {
       "current": "e9fcd230004d2238",
       "former": [
         "06639fc84d9c8a5a",
-        "bc55b7db987035f9"
+        "bc55b7db987035f9",
+        "e9fcd230004d2238"
       ]
     },
     "syllable/word-16": {
       "current": "79a064edc6ddf717",
       "former": [
         "00775645547697b5",
-        "dac4fa2861237036"
+        "dac4fa2861237036",
+        "79a064edc6ddf717"
       ]
     },
     "syllable/word-17": {
       "current": "572a162fdf8ee083",
       "former": [
         "d81c7b57ad354121",
-        "24167028a84b6102"
+        "24167028a84b6102",
+        "572a162fdf8ee083"
       ]
     },
     "syllable/word-18": {
       "current": "35e9c0b2bdc1f21a",
       "former": [
         "f2307ffa5ab02738",
-        "8864d317a185933b"
+        "8864d317a185933b",
+        "35e9c0b2bdc1f21a"
       ]
     },
     "syllable/word-19": {
       "current": "243c79c4e5493d06",
       "former": [
         "e8e33b2c5cc39624",
-        "dd4a8ccb3ee93207"
+        "dd4a8ccb3ee93207",
+        "243c79c4e5493d06"
       ]
     },
     "syllable/word-20": {
       "current": "cbd4a49038ec033a",
       "former": [
         "4dd29238ad5330d8",
-        "42dafcc96c9e9b1b"
+        "42dafcc96c9e9b1b",
+        "cbd4a49038ec033a"
       ]
     },
     "syllable/word-21": {
       "current": "5c5168df2cb55773",
       "former": [
         "3328bed7ddc56111",
-        "91de535613310b92"
+        "91de535613310b92",
+        "5c5168df2cb55773"
       ]
     },
     "syllable/word-22": {
       "current": "ee5f9b144c5e64a8",
       "former": [
         "368641cc5b6de7ca",
-        "085cb61bcc5275e9"
+        "085cb61bcc5275e9",
+        "ee5f9b144c5e64a8"
       ]
     },
     "syllable/word-23": {
       "current": "1e7cf29a92f51da6",
       "former": [
         "cdd08d22708915c4",
-        "2130b3cd57b007e7"
+        "2130b3cd57b007e7",
+        "1e7cf29a92f51da6"
       ]
     },
     "syllable/word-24": {
       "current": "3c4c87be0c3708d4",
       "former": [
         "828a02864e334d76",
-        "3858bd210be627d5"
+        "3858bd210be627d5",
+        "3c4c87be0c3708d4"
       ]
     },
     "syllable/word-25": {
       "current": "c0f38f1052aa43a2",
       "former": [
         "ce0931485df16b40",
-        "871da2816aa22c43"
+        "871da2816aa22c43",
+        "c0f38f1052aa43a2"
       ]
     },
     "syllable/word-26": {
       "current": "9564a3c631d1fc52",
       "former": [
         "e40e203e91fd67f0",
-        "3e2dad4b85ea3ab3"
+        "3e2dad4b85ea3ab3",
+        "9564a3c631d1fc52"
       ]
     },
     "syllable/word-27": {
       "current": "b08292deadd89064",
       "former": [
         "088af1b674e4fc06",
-        "a3504cdfa1266445"
+        "a3504cdfa1266445",
+        "b08292deadd89064"
       ]
     },
     "syllable/word-28": {
       "current": "8946d8a43e824678",
       "former": [
         "fc8d01dc1f60481a",
-        "487582bfcf34ab79"
+        "487582bfcf34ab79",
+        "8946d8a43e824678"
       ]
     },
     "syllable/word-29": {
       "current": "337bdc4a62dd589c",
       "former": [
         "7f9f55c23766c53e",
-        "c1711845b169061d"
+        "c1711845b169061d",
+        "337bdc4a62dd589c"
       ]
     },
     "syllable/word-30": {
       "current": "5f08ac2212cbcf66",
       "former": [
         "10820e0a0a335784",
-        "38ef6bc171cdfde7"
+        "38ef6bc171cdfde7",
+        "5f08ac2212cbcf66"
       ]
     },
     "syllable/word-31": {
       "current": "81a2b76ad42416e8",
       "former": [
         "bddb79325fb4328a",
-        "6f448a2fba6f1fc9"
+        "6f448a2fba6f1fc9",
+        "81a2b76ad42416e8"
       ]
     },
     "syllable/word-32": {
       "current": "f486d5b1d2e35753",
       "former": [
         "737b98697f66ed71",
-        "3f782a24ffa927b2"
+        "3f782a24ffa927b2",
+        "f486d5b1d2e35753"
       ]
     },
     "syllable/word-33": {
       "current": "f4b21818f4ebac18",
       "former": [
         "92863720111b0a3a",
-        "53de85f5df31baf9"
+        "53de85f5df31baf9",
+        "f4b21818f4ebac18"
       ]
     },
     "syllable/word-34": {
       "current": "1ed32c542352ab78",
       "former": [
         "cf44906cad7ab29a",
-        "dfc8c657b9d358f9"
+        "dfc8c657b9d358f9",
+        "1ed32c542352ab78"
       ]
     },
     "syllable/word-35": {
       "current": "587effbea75c14b2",
       "former": [
         "193b7566517cba50",
-        "c8ab8709436bda33"
+        "c8ab8709436bda33",
+        "587effbea75c14b2"
       ]
     },
     "syllable/word-36": {
       "current": "69deac3bc7f91aab",
       "former": [
         "cd5acea399200d49",
-        "abea6c92b0cb7f4a"
+        "abea6c92b0cb7f4a",
+        "69deac3bc7f91aab"
       ]
     },
     "syllable/word-37": {
       "current": "9279f5c570acb659",
       "former": [
         "67e7b75d4262aafb",
-        "713662da138547d8"
+        "713662da138547d8",
+        "9279f5c570acb659"
       ]
     },
     "syllable/word-38": {
       "current": "8bf8c155c931e2fd",
       "former": [
         "c579bbdd6c596d9f",
-        "439817ec3134e55c"
+        "439817ec3134e55c",
+        "8bf8c155c931e2fd"
       ]
     },
     "syllable/word-39": {
       "current": "b86d945b60bc4e47",
       "former": [
         "180efa4369889665",
-        "1756430c1a0f7246"
+        "1756430c1a0f7246",
+        "b86d945b60bc4e47"
       ]
     },
     "syllable/word-40": {
       "current": "27306c86f48e9dc4",
       "former": [
         "79a5bc4e1a3bd9e6",
-        "d3363a6df5b6c505"
+        "d3363a6df5b6c505",
+        "27306c86f48e9dc4"
       ]
     },
     "syllable/word-41": {
       "current": "990b2cc0217d329a",
       "former": [
         "bdfda73829beed38",
-        "a9debe7bc7309d9b"
+        "a9debe7bc7309d9b",
+        "990b2cc0217d329a"
       ]
     },
     "syllable/word-42": {
       "current": "24b2e4fdc9f5b557",
       "former": [
         "67c29af5459167f5",
-        "680974c8e2a9c436"
+        "680974c8e2a9c436",
+        "24b2e4fdc9f5b557"
       ]
     },
     "syllable/word-43": {
       "current": "7588a80353341621",
       "former": [
         "f2b428abd40800c3",
-        "920cb8581b6baca0"
+        "920cb8581b6baca0",
+        "7588a80353341621"
       ]
     },
     "syllable/word-44": {
       "current": "f1e00f18d54c8796",
       "former": [
         "53c974802c6b14b4",
-        "928a01e7c9a6f317"
+        "928a01e7c9a6f317",
+        "f1e00f18d54c8796"
       ]
     },
     "syllable/word-45": {
       "current": "978b2836a7b63d5a",
       "former": [
         "5966b99eddf16af8",
-        "014117f33368dcfb"
+        "014117f33368dcfb",
+        "978b2836a7b63d5a"
       ]
     },
     "syllable/word-46": {
       "current": "3404ea887a1b79a4",
       "former": [
         "1976d8f035ced3c6",
-        "f6ef306752c81a65"
+        "f6ef306752c81a65",
+        "3404ea887a1b79a4"
       ]
     },
     "robot/0-0": {
@@ -9626,6 +9937,78 @@ window.FK.puzzleReviewCompatibility = {
         "2df43ad4c5583f6a"
       ]
     },
+    "neighbours/24-left": {
+      "current": "a2c3918715ab316f",
+      "former": []
+    },
+    "neighbours/27-both": {
+      "current": "a7d2ab89371c5da1",
+      "former": []
+    },
+    "neighbours/36-left": {
+      "current": "792504d02b1a7ac0",
+      "former": []
+    },
+    "neighbours/38-both": {
+      "current": "7c91080af8df204a",
+      "former": []
+    },
+    "neighbours/49-left": {
+      "current": "418cad1bb9348845",
+      "former": []
+    },
+    "neighbours/50-both": {
+      "current": "1f8dfb920d9e3842",
+      "former": []
+    },
+    "neighbours/57-left": {
+      "current": "18c61a633bd08785",
+      "former": []
+    },
+    "neighbours/59-both": {
+      "current": "c3a4fc626c3dbaac",
+      "former": []
+    },
+    "neighbours/62-both": {
+      "current": "6a33af6ef5927be8",
+      "former": []
+    },
+    "neighbours/65-left": {
+      "current": "e02b86026c8b72ac",
+      "former": []
+    },
+    "neighbours/69-left": {
+      "current": "93048071882b2425",
+      "former": []
+    },
+    "neighbours/70-both": {
+      "current": "af44e2448e082f66",
+      "former": []
+    },
+    "neighbours/74-both": {
+      "current": "ce13bff2ccf65d4a",
+      "former": []
+    },
+    "neighbours/79-both": {
+      "current": "1f08a38e82f231ca",
+      "former": []
+    },
+    "neighbours/83-left": {
+      "current": "e18617e34d72cf01",
+      "former": []
+    },
+    "neighbours/89-left": {
+      "current": "d574e0bfb64465c9",
+      "former": []
+    },
+    "neighbours/90-both": {
+      "current": "2d110104320e4966",
+      "former": []
+    },
+    "neighbours/99-both": {
+      "current": "ce013b16220c77a8",
+      "former": []
+    },
     "neighbours/1-both": {
       "current": "b1f6e9504d531dee",
       "former": [
@@ -10059,7 +10442,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "mirror/grid-7": {
-      "current": "87736e26101022ba",
+      "current": "c09ebd013833f5ef",
       "former": [
         "a274aad0235c1400",
         "8f8a656065d7d214",
@@ -10089,7 +10472,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "mirror/grid-56": {
-      "current": "aff7ddf20c7cf6ce",
+      "current": "ad230c53afb2de3b",
       "former": [
         "1ada6485088dafb7",
         "97018d1538868d23",
@@ -10119,7 +10502,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "mirror/grid-448": {
-      "current": "14f8a84b240aedb5",
+      "current": "60b48c9c3730e060",
       "former": [
         "26c15857ee1793cd",
         "173de7a7b87641d9",
@@ -10149,7 +10532,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "mirror/grid-73": {
-      "current": "abb9795b05ac55e3",
+      "current": "a48999bebc2cc616",
       "former": [
         "d537db9658a7155c",
         "1026e5a6c57eb5c8",
@@ -10179,7 +10562,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "mirror/grid-146": {
-      "current": "dc331de89b71979e",
+      "current": "1d9009379f185d0b",
       "former": [
         "1f07818edc3ba660",
         "e2cb699e8fdf9474",
@@ -10209,7 +10592,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "mirror/grid-292": {
-      "current": "b1e65334e2091e9e",
+      "current": "709a4327a39d0b8b",
       "former": [
         "0e111c570db6a463",
         "0b3466e7f88c0c77",
@@ -10239,7 +10622,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "mirror/grid-273": {
-      "current": "7e7811312870ecb7",
+      "current": "1970d866c3f08ce2",
       "former": [
         "ca52b3f16232a78b",
         "61a25e4119c7d39f",
@@ -10269,7 +10652,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "mirror/grid-84": {
-      "current": "3c114d3da898536d",
+      "current": "a028817c21ed0418",
       "former": [
         "b07df278c92b225e",
         "299a4c48d96221ca",
@@ -10299,7 +10682,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "mirror/grid-15": {
-      "current": "27a88f2d3b233fcf",
+      "current": "faf61658ff71e43a",
       "former": [
         "0ee9e0571e8fd0fd",
         "b4a4d1e7f52b7369",
@@ -10329,7 +10712,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "mirror/grid-30": {
-      "current": "60f775cac2236b4a",
+      "current": "0a554f4bd1b29e3f",
       "former": [
         "af4b346e41f145e0",
         "93b3927e072b3af4",
@@ -10359,7 +10742,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "mirror/grid-60": {
-      "current": "900015394fa195e9",
+      "current": "20fa5e9085d83c1c",
       "former": [
         "c81aacbcf23cbca2",
         "11e20d4c623f77b6",
@@ -10389,7 +10772,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "mirror/grid-120": {
-      "current": "5426e65a566c0050",
+      "current": "54585e65c00cc745",
       "former": [
         "a643400c17aa61f8",
         "aac9cc9cc9b7ff6c",
@@ -10419,7 +10802,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "mirror/grid-240": {
-      "current": "745f832b80a439d3",
+      "current": "27bcfc68c777f9c6",
       "former": [
         "cafdb4541f4ad31a",
         "f82e00e43b1ab28e",
@@ -10449,7 +10832,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "mirror/grid-480": {
-      "current": "8eee577388b81c97",
+      "current": "4e1095044ad30882",
       "former": [
         "c9a72f318da33899",
         "e41274418452970d",
@@ -10479,7 +10862,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "mirror/grid-31": {
-      "current": "0b7486cfe892f309",
+      "current": "32902afae621fdfc",
       "former": [
         "dbe4cf4e837dccc6",
         "0869395ec9036cd2",
@@ -10509,7 +10892,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "mirror/grid-62": {
-      "current": "111cc8c9010cbccb",
+      "current": "d36fabb85b05ca3e",
       "former": [
         "e02715c90df1a3c7",
         "3132cd594c01c5d3",
@@ -10539,7 +10922,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "mirror/grid-124": {
-      "current": "5f3ed3a8a6bdbd56",
+      "current": "16f69f6b50ba6ac3",
       "former": [
         "c4f19ead104391fb",
         "d7f2457d6d88696f",
@@ -10569,7 +10952,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "mirror/grid-248": {
-      "current": "58bf48435826013d",
+      "current": "cacc1e6c10195ce8",
       "former": [
         "0ba945f5345d997f",
         "859e1705fd3158eb",
@@ -10599,7 +10982,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "mirror/grid-496": {
-      "current": "d4e6d0a47cb40fb0",
+      "current": "4a0af80f303dcd65",
       "former": [
         "ba8860739ae8af53",
         "421b6843dcd30ac7",
@@ -10629,7 +11012,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "mirror/grid-91": {
-      "current": "c5f152153b0a46cf",
+      "current": "0d6829603e47f63a",
       "former": [
         "5dd599184bbca4a6",
         "2b8dbca80146e0b2",
@@ -10659,7 +11042,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "mirror/grid-182": {
-      "current": "3447d0d6cf6876f2",
+      "current": "350fdb651a39da27",
       "former": [
         "0d7de1ce40a6a1ba",
         "abae211ea5a3b82e",
@@ -10689,7 +11072,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "mirror/grid-364": {
-      "current": "5d60fae07f90ba9e",
+      "current": "0f1667ef143c628b",
       "former": [
         "06918ee908d60d95",
         "1349b6b98bfe2901",
@@ -10719,7 +11102,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "mirror/grid-341": {
-      "current": "abdb5d2bf71ce9db",
+      "current": "e7a38968d563394e",
       "former": [
         "3249ff9f1865ad71",
         "b41e1bafe3b969e5",
@@ -10749,7 +11132,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "mirror/grid-170": {
-      "current": "349b7da14daf157b",
+      "current": "33c4bbd65a9f3dae",
       "former": [
         "a8412ef870b27616",
         "1ad9e4c832c9d982",
@@ -10779,7 +11162,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "mirror/grid-85": {
-      "current": "6b80f9c04c844eae",
+      "current": "5df63975d152fe5b",
       "former": [
         "0333765c88831ba2",
         "efbb66ecfae9b4b6",
@@ -10809,7 +11192,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "mirror/grid-340": {
-      "current": "deb67dca82ca2d98",
+      "current": "78a2fb2958a20c8d",
       "former": [
         "53b0782367882bd7",
         "06def8f32e150d43",
@@ -10839,7 +11222,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "mirror/grid-325": {
-      "current": "daf9f21549503f99",
+      "current": "ac01799681de698c",
       "former": [
         "1475b515341b03f7",
         "11d9bca5b421c363",
@@ -10869,7 +11252,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "mirror/grid-387": {
-      "current": "747218f1146c9b1d",
+      "current": "07102ffa72faba88",
       "former": [
         "cf79f058a437737c",
         "348dd3e84f0933e8",
@@ -10899,7 +11282,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "mirror/grid-457": {
-      "current": "f49233bd61bbff3f",
+      "current": "556258aa2e83ac6a",
       "former": [
         "9825fdbbbd690c5f",
         "862e7b4b9fb28bcb",
@@ -10929,7 +11312,7 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "mirror/grid-199": {
-      "current": "5e867316bff5ad32",
+      "current": "dd68a06d95ce38e7",
       "former": [
         "a1738ad0a8b6d35a",
         "180595e042e98cce",
@@ -10957,6 +11340,102 @@ window.FK.puzzleReviewCompatibility = {
         "062125e8feea0892",
         "5e867316bff5ad32"
       ]
+    },
+    "mirror/grid4-42004": {
+      "current": "c379a242db356a26",
+      "former": []
+    },
+    "mirror/grid4-35416": {
+      "current": "26e7382b96ba515d",
+      "former": []
+    },
+    "mirror/grid4-4486": {
+      "current": "b79f6456cf5ca71e",
+      "former": []
+    },
+    "mirror/grid4-46145": {
+      "current": "feab20dd36493381",
+      "former": []
+    },
+    "mirror/grid4-24856": {
+      "current": "baf36f47b9eb26a9",
+      "former": []
+    },
+    "mirror/grid4-13443": {
+      "current": "67a1c5207844a586",
+      "former": []
+    },
+    "mirror/grid4-4652": {
+      "current": "a2361427bb27a515",
+      "former": []
+    },
+    "mirror/grid4-34435": {
+      "current": "452f0c074e5e7fdd",
+      "former": []
+    },
+    "mirror/grid4-33377": {
+      "current": "a8c356174fa303c3",
+      "former": []
+    },
+    "mirror/grid4-53780": {
+      "current": "10002d36e1e60c6a",
+      "former": []
+    },
+    "mirror/grid4-10321": {
+      "current": "a4984a650d931c01",
+      "former": []
+    },
+    "mirror/grid4-40002": {
+      "current": "c5c300904fe5023a",
+      "former": []
+    },
+    "mirror/grid4-29836": {
+      "current": "3b886e02211dd166",
+      "former": []
+    },
+    "mirror/grid4-23384": {
+      "current": "c7718fc71a757de9",
+      "former": []
+    },
+    "mirror/grid4-24100": {
+      "current": "cc43200f29b66f43",
+      "former": []
+    },
+    "mirror/grid4-10933": {
+      "current": "ef13222c8d12e650",
+      "former": []
+    },
+    "mirror/grid4-5929": {
+      "current": "82d9aa79f0714f17",
+      "former": []
+    },
+    "mirror/grid4-47212": {
+      "current": "0c7ba4afc4d8d961",
+      "former": []
+    },
+    "mirror/grid4-5278": {
+      "current": "bb0e26267c65d578",
+      "former": []
+    },
+    "mirror/grid4-19308": {
+      "current": "a8beca006095e320",
+      "former": []
+    },
+    "mirror/grid4-5601": {
+      "current": "0932871de7536589",
+      "former": []
+    },
+    "mirror/grid4-50357": {
+      "current": "625520d58a9e70e3",
+      "former": []
+    },
+    "mirror/grid4-59448": {
+      "current": "acd202d615a1db84",
+      "former": []
+    },
+    "mirror/grid4-31528": {
+      "current": "6d38a576b905452e",
+      "former": []
     },
     "vowels/word-0-1": {
       "current": "ca278bc7826f5c75",
@@ -13850,433 +14329,505 @@ window.FK.puzzleReviewCompatibility = {
     "rocket/5-1": {
       "current": "d797c40c002a341c",
       "former": [
-        "fc89da02355e779a"
+        "fc89da02355e779a",
+        "d797c40c002a341c"
       ]
     },
     "rocket/5-2": {
       "current": "90e3d577784ad919",
       "former": [
-        "990af385a122d81f"
+        "990af385a122d81f",
+        "90e3d577784ad919"
       ]
     },
     "rocket/5-4": {
       "current": "3abcd9f7b8f917fb",
       "former": [
-        "b0c78cb972a9d6fd"
+        "b0c78cb972a9d6fd",
+        "3abcd9f7b8f917fb"
       ]
     },
     "rocket/6-1": {
       "current": "29efca6f66790e1d",
       "former": [
-        "f1901c8d483e9b9b"
+        "f1901c8d483e9b9b",
+        "29efca6f66790e1d"
       ]
     },
     "rocket/6-2": {
       "current": "d9063c7a293f7e3c",
       "former": [
-        "7c0ee530006a023a"
+        "7c0ee530006a023a",
+        "d9063c7a293f7e3c"
       ]
     },
     "rocket/6-4": {
       "current": "67814ce337ab2a9d",
       "former": [
-        "1fa8f1f1db57581b"
+        "1fa8f1f1db57581b",
+        "67814ce337ab2a9d"
       ]
     },
     "rocket/7-1": {
       "current": "47c65a5d54bf66f5",
       "former": [
-        "5420cc936c3d5c73"
+        "5420cc936c3d5c73",
+        "47c65a5d54bf66f5"
       ]
     },
     "rocket/7-2": {
       "current": "6fdd4b613db56ddb",
       "former": [
-        "b0c83eb3090f155d"
+        "b0c83eb3090f155d",
+        "6fdd4b613db56ddb"
       ]
     },
     "rocket/7-3": {
       "current": "a2759ae0e45ade5c",
       "former": [
-        "4493d99e720e8f5a"
+        "4493d99e720e8f5a",
+        "a2759ae0e45ade5c"
       ]
     },
     "rocket/7-5": {
       "current": "acdda60dd25ed67d",
       "former": [
-        "a54273dbeb02a0fb"
+        "a54273dbeb02a0fb",
+        "acdda60dd25ed67d"
       ]
     },
     "rocket/8-1": {
       "current": "803393cf17525659",
       "former": [
-        "7686770d7deb145f"
+        "7686770d7deb145f",
+        "803393cf17525659"
       ]
     },
     "rocket/8-2": {
       "current": "6de1e40d544aad5b",
       "former": [
-        "07c374d7f1fe985d"
+        "07c374d7f1fe985d",
+        "6de1e40d544aad5b"
       ]
     },
     "rocket/8-3": {
       "current": "0724eccc53cd5718",
       "former": [
-        "6238a1023107b29e"
+        "6238a1023107b29e",
+        "0724eccc53cd5718"
       ]
     },
     "rocket/8-4": {
       "current": "5fe10369628e5b5b",
       "former": [
-        "af0aa70b8743d75d"
+        "af0aa70b8743d75d",
+        "5fe10369628e5b5b"
       ]
     },
     "rocket/8-7": {
       "current": "f927ef3fe0fe67bb",
       "former": [
-        "e8244f71e80590bd"
+        "e8244f71e80590bd",
+        "f927ef3fe0fe67bb"
       ]
     },
     "rocket/9-1": {
       "current": "986809f440b4e914",
       "former": [
-        "0ecf833255a5a092"
+        "0ecf833255a5a092",
+        "986809f440b4e914"
       ]
     },
     "rocket/9-2": {
       "current": "74825c271b432219",
       "former": [
-        "8857b9b501396b1f"
+        "8857b9b501396b1f",
+        "74825c271b432219"
       ]
     },
     "rocket/9-3": {
       "current": "73cbb9b1fbd7c4f5",
       "former": [
-        "21c5c17fa15dfc73"
+        "21c5c17fa15dfc73",
+        "73cbb9b1fbd7c4f5"
       ]
     },
     "rocket/9-4": {
       "current": "3f01b900668d30d8",
       "former": [
-        "3d9f821626cebd5e"
+        "3d9f821626cebd5e",
+        "3f01b900668d30d8"
       ]
     },
     "rocket/9-5": {
       "current": "ec57f6cf5cb01a3b",
       "former": [
-        "5d5852c13a7e713d"
+        "5d5852c13a7e713d",
+        "ec57f6cf5cb01a3b"
       ]
     },
     "rocket/9-6": {
       "current": "f66256b9476087db",
       "former": [
-        "667eb49399224e5d"
+        "667eb49399224e5d",
+        "f66256b9476087db"
       ]
     },
     "rocket/10-1": {
       "current": "daa3e83d7a56e823",
       "former": [
-        "9dfeaf83e7a03fe5"
+        "9dfeaf83e7a03fe5",
+        "daa3e83d7a56e823"
       ]
     },
     "rocket/10-2": {
       "current": "8d033decf2866314",
       "former": [
-        "ebcfb82a39735f92"
+        "ebcfb82a39735f92",
+        "8d033decf2866314"
       ]
     },
     "rocket/10-3": {
       "current": "ea3185e3b55226d9",
       "former": [
-        "22d9cb49f535e8df"
+        "22d9cb49f535e8df",
+        "ea3185e3b55226d9"
       ]
     },
     "rocket/10-4": {
       "current": "08f2f319503f96f5",
       "former": [
-        "1c136b97da83def3"
+        "1c136b97da83def3",
+        "08f2f319503f96f5"
       ]
     },
     "rocket/10-5": {
       "current": "33e1126e09e8c678",
       "former": [
-        "5d9fd35c714d1afe"
+        "5d9fd35c714d1afe",
+        "33e1126e09e8c678"
       ]
     },
     "rocket/10-6": {
       "current": "6e5bec11490f6c1b",
       "former": [
-        "6f7c631b019e799d"
+        "6f7c631b019e799d",
+        "6e5bec11490f6c1b"
       ]
     },
     "rocket/10-8": {
       "current": "5e2b9f2633fc71f8",
       "former": [
-        "a3e6893485cc94fe"
+        "a3e6893485cc94fe",
+        "5e2b9f2633fc71f8"
       ]
     },
     "compare/2-1": {
       "current": "ba171c4a756c5c98",
       "former": [
-        "f964b6c4c27f7cde"
+        "f964b6c4c27f7cde",
+        "ba171c4a756c5c98"
       ]
     },
     "compare/1-3": {
       "current": "e313f4ffcd4d925b",
       "former": [
-        "3b4399ade161581d"
+        "3b4399ade161581d",
+        "e313f4ffcd4d925b"
       ]
     },
     "compare/2-4": {
       "current": "8ce1fec9659b983b",
       "former": [
-        "5fefaddf9db26f7d"
+        "5fefaddf9db26f7d",
+        "8ce1fec9659b983b"
       ]
     },
     "compare/3-2": {
       "current": "7fb9f1b88f5f95b8",
       "former": [
-        "dd900d92f566467e"
+        "dd900d92f566467e",
+        "7fb9f1b88f5f95b8"
       ]
     },
     "compare/3-4": {
       "current": "11d1d1a06bf924f8",
       "former": [
-        "f8a4f0ca5283923e"
+        "f8a4f0ca5283923e",
+        "11d1d1a06bf924f8"
       ]
     },
     "compare/4-7": {
       "current": "2777e3e06153565a",
       "former": [
-        "161c0af6d7d6031c"
+        "161c0af6d7d6031c",
+        "2777e3e06153565a"
       ]
     },
     "compare/5-3": {
       "current": "07fedd2f8473385b",
       "former": [
-        "9455fe6d2a3bb21d"
+        "9455fe6d2a3bb21d",
+        "07fedd2f8473385b"
       ]
     },
     "compare/5-6": {
       "current": "b9c200988fac57b8",
       "former": [
-        "21052712cbd2217e"
+        "21052712cbd2217e",
+        "b9c200988fac57b8"
       ]
     },
     "compare/6-3": {
       "current": "b9b31330b6fa0a5a",
       "former": [
-        "3d4f7e3e4ebcec1c"
+        "3d4f7e3e4ebcec1c",
+        "b9b31330b6fa0a5a"
       ]
     },
     "compare/7-6": {
       "current": "d8b687f033238538",
       "former": [
-        "48a682aa9f7bd6fe"
+        "48a682aa9f7bd6fe",
+        "d8b687f033238538"
       ]
     },
     "compare/8-5": {
       "current": "8b5bf0fca0bebc9a",
       "former": [
-        "43e6fcea540f4bdc"
+        "43e6fcea540f4bdc",
+        "8b5bf0fca0bebc9a"
       ]
     },
     "compare/8-6": {
       "current": "0ee6e3d57eab8c7b",
       "former": [
-        "d83b86f39bb46b3d"
+        "d83b86f39bb46b3d",
+        "0ee6e3d57eab8c7b"
       ]
     },
     "compare/8-9": {
       "current": "7abb24dafda78d18",
       "former": [
-        "80fb58344e9a115e"
+        "80fb58344e9a115e",
+        "7abb24dafda78d18"
       ]
     },
     "compare/9-7": {
       "current": "80316977b64701db",
       "former": [
-        "651faad5035e569d"
+        "651faad5035e569d",
+        "80316977b64701db"
       ]
     },
     "compare/9-10": {
       "current": "a80e1116eb6e1f58",
       "former": [
-        "57b463103d39491e"
+        "57b463103d39491e",
+        "a80e1116eb6e1f58"
       ]
     },
     "compare/10-7": {
       "current": "c30c16d696e4b77a",
       "former": [
-        "9034bf7cf05e8ebc"
+        "9034bf7cf05e8ebc",
+        "c30c16d696e4b77a"
       ]
     },
     "balance/8=5": {
       "current": "4feefecac9e399ee",
       "former": [
-        "3862fd7cc3302ae8"
+        "3862fd7cc3302ae8",
+        "4feefecac9e399ee"
       ]
     },
     "balance/9=6": {
       "current": "e759a288bfa7f5ec",
       "former": [
-        "75ac10d66ede9b6a"
+        "75ac10d66ede9b6a",
+        "e759a288bfa7f5ec"
       ]
     },
     "balance/7=3": {
       "current": "dd06cb1f3dcd7fe9",
       "former": [
-        "1f43e1f56dd8e46f"
+        "1f43e1f56dd8e46f",
+        "dd06cb1f3dcd7fe9"
       ]
     },
     "balance/10=6": {
       "current": "25d1241f52fabae9",
       "former": [
-        "ac9e6dfdc622466f"
+        "ac9e6dfdc622466f",
+        "25d1241f52fabae9"
       ]
     },
     "balance/6=2": {
       "current": "94e0519c731ff92c",
       "former": [
-        "b9d664b2535c8eaa"
+        "b9d664b2535c8eaa",
+        "94e0519c731ff92c"
       ]
     },
     "balance/10=3": {
       "current": "9ebd713cd399962c",
       "former": [
-        "7790ed8a57c8eb2a"
+        "7790ed8a57c8eb2a",
+        "9ebd713cd399962c"
       ]
     },
     "balance/12=8": {
       "current": "1bb9cebce83f818e",
       "former": [
-        "fa3b92d6fb9c2d88"
+        "fa3b92d6fb9c2d88",
+        "1bb9cebce83f818e"
       ]
     },
     "balance/15=9": {
       "current": "9805bfefae3ebaed",
       "former": [
-        "8a3c1765bf3158eb"
+        "8a3c1765bf3158eb",
+        "9805bfefae3ebaed"
       ]
     },
     "balance/13=10": {
       "current": "db65cad08c9971ce",
       "former": [
-        "9c7472ba03628f48"
+        "9c7472ba03628f48",
+        "db65cad08c9971ce"
       ]
     },
     "balance/17=12": {
       "current": "03784ff4f365064e",
       "former": [
-        "0bf4b2c6a7e3fbc8"
+        "0bf4b2c6a7e3fbc8",
+        "03784ff4f365064e"
       ]
     },
     "balance/18=15": {
       "current": "2bf828f64d6674cc",
       "former": [
-        "13b7237c7cb229ca"
+        "13b7237c7cb229ca",
+        "2bf828f64d6674cc"
       ]
     },
     "balance/14=6": {
       "current": "125458f70dbed161",
       "former": [
-        "ac112c0de2460be7"
+        "ac112c0de2460be7",
+        "125458f70dbed161"
       ]
     },
     "balance/16=9": {
       "current": "7722436ddba4bf01",
       "former": [
-        "64de09436a7a8607"
+        "64de09436a7a8607",
+        "7722436ddba4bf01"
       ]
     },
     "balance/13=9": {
       "current": "f9e1139adcfae08c",
       "former": [
-        "539a53b0b98ff20a"
+        "539a53b0b98ff20a",
+        "f9e1139adcfae08c"
       ]
     },
     "balance/11=7": {
       "current": "926b7d8c90271a4e",
       "former": [
-        "e16a6c7ea9709248"
+        "e16a6c7ea9709248",
+        "926b7d8c90271a4e"
       ]
     },
     "balance/3+4=5": {
       "current": "25627cda7a77336a",
       "former": [
-        "0dc66e1440e154ec"
+        "0dc66e1440e154ec",
+        "25627cda7a77336a"
       ]
     },
     "balance/6+2=4": {
       "current": "b54b9f42f374b16e",
       "former": [
-        "aee9be0ccdb8d3e8"
+        "aee9be0ccdb8d3e8",
+        "b54b9f42f374b16e"
       ]
     },
     "balance/5+5=3": {
       "current": "72966b039d1d87a9",
       "former": [
-        "060a89b98670072f"
+        "060a89b98670072f",
+        "72966b039d1d87a9"
       ]
     },
     "balance/1+6=4": {
       "current": "04be0653fa924469",
       "former": [
-        "87adfc197dba20ef"
+        "87adfc197dba20ef",
+        "04be0653fa924469"
       ]
     },
     "balance/4+5=7": {
       "current": "09095736cf06ebaa",
       "former": [
-        "4b5dcb58686b2d2c"
+        "4b5dcb58686b2d2c",
+        "09095736cf06ebaa"
       ]
     },
     "balance/2+7=6": {
       "current": "bb23bf26c538e92e",
       "former": [
-        "3141bba0cd4513a8"
+        "3141bba0cd4513a8",
+        "bb23bf26c538e92e"
       ]
     },
     "balance/8+4=6": {
       "current": "73a3eb5eaf2b77ea",
       "former": [
-        "d6c39e58276b026c"
+        "d6c39e58276b026c",
+        "73a3eb5eaf2b77ea"
       ]
     },
     "balance/7+7=10": {
       "current": "2ae463114e97f32b",
       "former": [
-        "6dae56432597f4ad"
+        "6dae56432597f4ad",
+        "2ae463114e97f32b"
       ]
     },
     "balance/9+6=8": {
       "current": "5ff247f5d24ecaeb",
       "former": [
-        "ad215caf9a48726d"
+        "ad215caf9a48726d",
+        "5ff247f5d24ecaeb"
       ]
     },
     "balance/12+3=9": {
       "current": "51bcd85394a8e629",
       "former": [
-        "f599357940165f2f"
+        "f599357940165f2f",
+        "51bcd85394a8e629"
       ]
     },
     "balance/6+5=9": {
       "current": "907fb65a81020d2a",
       "former": [
-        "a914c3fcbffa5dac"
+        "a914c3fcbffa5dac",
+        "907fb65a81020d2a"
       ]
     },
     "balance/9+4=7": {
       "current": "70800bd1c64d5467",
       "former": [
-        "c542258362c312e1"
+        "c542258362c312e1",
+        "70800bd1c64d5467"
       ]
     },
     "balance/8+8=9": {
       "current": "183148ffd255ce29",
       "former": [
-        "cc62f1d5f9ce9b2f"
+        "cc62f1d5f9ce9b2f",
+        "183148ffd255ce29"
       ]
     },
     "clock/time-540": {
@@ -14285,7 +14836,8 @@ window.FK.puzzleReviewCompatibility = {
         "cb2517b4764bb39e",
         "7b2193797f5bee7f",
         "20adc395f66d419d",
-        "652707ed008a4627"
+        "652707ed008a4627",
+        "00ed52b90f2fb281"
       ]
     },
     "clock/time-480": {
@@ -14294,7 +14846,8 @@ window.FK.puzzleReviewCompatibility = {
         "255f4e938532baa3",
         "cace7dd87a764762",
         "77ab6ab400909780",
-        "f41111ec8c0307ba"
+        "f41111ec8c0307ba",
+        "043449180ba34b1c"
       ]
     },
     "clock/time-720": {
@@ -14303,7 +14856,8 @@ window.FK.puzzleReviewCompatibility = {
         "58ec6eb333b2f9b3",
         "f3c68cfc9c20e472",
         "1f9aca482d2eb590",
-        "ebb2a9603ee6422a"
+        "ebb2a9603ee6422a",
+        "697464bc2e6d390c"
       ]
     },
     "clock/time-420": {
@@ -14312,7 +14866,8 @@ window.FK.puzzleReviewCompatibility = {
         "7163cbfc13b529c6",
         "7838bdedbc80eea7",
         "a0de1199ef5b2145",
-        "0a10b0a15e08dfff"
+        "0a10b0a15e08dfff",
+        "27c2aeadeb078359"
       ]
     },
     "clock/time-600": {
@@ -14321,7 +14876,8 @@ window.FK.puzzleReviewCompatibility = {
         "5ac7e6ee450a4bb8",
         "5b1cc5c378f06519",
         "1731903768d8797b",
-        "62f876af6bd0b4c1"
+        "62f876af6bd0b4c1",
+        "c1af180343649567"
       ]
     },
     "clock/time-900": {
@@ -14330,7 +14886,8 @@ window.FK.puzzleReviewCompatibility = {
         "f5cfe68c616fb1da",
         "a11bcaa7ae6ab45b",
         "4e4de653c50e2ab9",
-        "d2fa5a3b762fe683"
+        "d2fa5a3b762fe683",
+        "920c83e708bc4225"
       ]
     },
     "clock/time-960": {
@@ -14339,7 +14896,8 @@ window.FK.puzzleReviewCompatibility = {
         "2bd2467401584b18",
         "706f12bb227ee799",
         "46c048a79cbd103b",
-        "1844fe8fa66f9941"
+        "1844fe8fa66f9941",
+        "c91fe37b20558ba7"
       ]
     },
     "clock/time-1080": {
@@ -14348,7 +14906,8 @@ window.FK.puzzleReviewCompatibility = {
         "6cff425291fbf5d6",
         "9ee88e75e8120d17",
         "e4e5871971807935",
-        "f9f35791969baacf"
+        "f9f35791969baacf",
+        "a2c23b35f5d45da9"
       ]
     },
     "clock/time-1200": {
@@ -14357,7 +14916,8 @@ window.FK.puzzleReviewCompatibility = {
         "aed7ee6e73be5654",
         "1a4a1b8d9e012155",
         "271b3ce1d682b2b7",
-        "3d5c59f9f4b4608d"
+        "3d5c59f9f4b4608d",
+        "742ec7cd31430a2b"
       ]
     },
     "clock/time-1260": {
@@ -14366,7 +14926,8 @@ window.FK.puzzleReviewCompatibility = {
         "b7565bbd897d98f3",
         "c0e1769a662dadf2",
         "6589c5d6891f1050",
-        "406f968ed32f272a"
+        "406f968ed32f272a",
+        "7a1a10daa399aacc"
       ]
     },
     "clock/time-630": {
@@ -14375,7 +14936,8 @@ window.FK.puzzleReviewCompatibility = {
         "d9734d537564988f",
         "8c61e610c527b6ce",
         "ccda725411930cac",
-        "ae1d4e1cefea4796"
+        "ae1d4e1cefea4796",
+        "b1fc13d027d5ff30"
       ]
     },
     "clock/time-990": {
@@ -14384,7 +14946,8 @@ window.FK.puzzleReviewCompatibility = {
         "a5e98b4ff691d841",
         "419e909a62433520",
         "1d34a42e0b8b9f02",
-        "f327fc16dbb6c9f8"
+        "f327fc16dbb6c9f8",
+        "fcab59daef40581e"
       ]
     },
     "clock/time-450": {
@@ -14393,7 +14956,8 @@ window.FK.puzzleReviewCompatibility = {
         "2cf164fa214ca73c",
         "9067ee079a9a8f5d",
         "6d0cfac3737a8c3f",
-        "65dbe89baa380705"
+        "65dbe89baa380705",
+        "e7e1df47eeb5ad23"
       ]
     },
     "clock/time-570": {
@@ -14402,7 +14966,8 @@ window.FK.puzzleReviewCompatibility = {
         "aaa0b02a177406d4",
         "f2e96e178c7955b5",
         "b65a7913fd938fd7",
-        "0fb3f41b31145f6d"
+        "0fb3f41b31145f6d",
+        "6fbae55778fe4ccb"
       ]
     },
     "clock/time-690": {
@@ -14411,7 +14976,8 @@ window.FK.puzzleReviewCompatibility = {
         "746f12a4c9dc00f4",
         "0680d4c51b1af395",
         "17bc5591fe461137",
-        "7300ab799ab9254d"
+        "7300ab799ab9254d",
+        "41a536051584582b"
       ]
     },
     "clock/time-750": {
@@ -14420,7 +14986,8 @@ window.FK.puzzleReviewCompatibility = {
         "f6785fcee4b2e7b2",
         "f1d14469db4337f3",
         "cbd35fa5120e72d1",
-        "01e599dd463cfd2b"
+        "01e599dd463cfd2b",
+        "036989a9cb493a4d"
       ]
     },
     "clock/time-870": {
@@ -14429,7 +14996,8 @@ window.FK.puzzleReviewCompatibility = {
         "3c171f2e7f204b42",
         "cde14f79510ca803",
         "9efc646505ebbf21",
-        "900b78ddea0904db"
+        "900b78ddea0904db",
+        "cc1ae43993f2ffbd"
       ]
     },
     "clock/time-930": {
@@ -14438,7 +15006,8 @@ window.FK.puzzleReviewCompatibility = {
         "8081422004e1589e",
         "54e2af55173e61ff",
         "3a9f6041fda9061d",
-        "15bab0393fb69a27"
+        "15bab0393fb69a27",
+        "f2a98c1510c4cc01"
       ]
     },
     "clock/time-1110": {
@@ -14447,7 +15016,8 @@ window.FK.puzzleReviewCompatibility = {
         "dc4ba43b3e8ebf8f",
         "be1ae6e6b61da2ae",
         "66d0f0f27a7cdc4c",
-        "6a68600a335591f6"
+        "6a68600a335591f6",
+        "555c02a694301350"
       ]
     },
     "clock/time-1230": {
@@ -14456,7 +15026,8 @@ window.FK.puzzleReviewCompatibility = {
         "0f95e277e4383b51",
         "51f33a688f3b7c90",
         "4b7dc594598980b2",
-        "7f8b20aca6d19548"
+        "7f8b20aca6d19548",
+        "202d4f281e169d2e"
       ]
     },
     "clock/time-465": {
@@ -14465,7 +15036,8 @@ window.FK.puzzleReviewCompatibility = {
         "547a59c102317683",
         "3e5b10bad1c45382",
         "a0ec6fd68e8e3b20",
-        "2960af0e6174605a"
+        "2960af0e6174605a",
+        "19bc967a59ee9ebc"
       ]
     },
     "clock/time-555": {
@@ -14474,7 +15046,8 @@ window.FK.puzzleReviewCompatibility = {
         "7b6df75ba6c695d5",
         "fa8ab19073744ed4",
         "e93acd04744b75f6",
-        "4202e67c4ae3ab0c"
+        "4202e67c4ae3ab0c",
+        "c28b33d0da349b6a"
       ]
     },
     "clock/time-615": {
@@ -14483,7 +15056,8 @@ window.FK.puzzleReviewCompatibility = {
         "4f676c150165ee19",
         "64eb67806280b278",
         "88d2af948957669a",
-        "c433876c884a2620"
+        "c433876c884a2620",
+        "d1d1dac069f89286"
       ]
     },
     "clock/time-705": {
@@ -14492,7 +15066,8 @@ window.FK.puzzleReviewCompatibility = {
         "16ee2e81ccd8327f",
         "ddc303deeaeda7fe",
         "5ddf3172a05c805c",
-        "6f003fbac2731626"
+        "6f003fbac2731626",
+        "d4b86d1e4473d9c0"
       ]
     },
     "clock/time-915": {
@@ -14501,7 +15076,8 @@ window.FK.puzzleReviewCompatibility = {
         "a8cc4d77e0061933",
         "b6e4b0d8d12f91b2",
         "d07805b4ee19bcd0",
-        "dca5902c3b5c686a"
+        "dca5902c3b5c686a",
+        "e7df5b983ac55a4c"
       ]
     },
     "clock/time-1005": {
@@ -14510,7 +15086,8 @@ window.FK.puzzleReviewCompatibility = {
         "f20dec675e53124d",
         "292f182eef289e6c",
         "222bc28aff8410ce",
-        "bc2d68e286303a34"
+        "bc2d68e286303a34",
+        "fe1d156e8a9de6d2"
       ]
     },
     "clock/time-1155": {
@@ -14519,7 +15096,8 @@ window.FK.puzzleReviewCompatibility = {
         "6672677dd553e9c5",
         "640dde1c71c51864",
         "51ef9be895bad206",
-        "7225233061b6313c"
+        "7225233061b6313c",
+        "e9834f5c43a8601a"
       ]
     },
     "clock/time-1245": {
@@ -14528,7 +15106,8 @@ window.FK.puzzleReviewCompatibility = {
         "acb7fa4e06a6c9e8",
         "bf0182b384136d89",
         "c6bb2277cadebfeb",
-        "0e67390f84dd94d1"
+        "0e67390f84dd94d1",
+        "f7fcae73b78d21f7"
       ]
     },
     "clock/time-490": {
@@ -14537,7 +15116,8 @@ window.FK.puzzleReviewCompatibility = {
         "7140bed7e892ae01",
         "0f9086b288d2a9e0",
         "5a5002d6cc4bb9c2",
-        "9a3ed49e7234f138"
+        "9a3ed49e7234f138",
+        "aaac3c72de342dde"
       ]
     },
     "clock/time-595": {
@@ -14546,7 +15126,8 @@ window.FK.puzzleReviewCompatibility = {
         "89926e62a3711d7e",
         "e574ee4f6580341f",
         "accea42b6aad183d",
-        "e362bd033f4e2047"
+        "e362bd033f4e2047",
+        "f5d31e0ffa468321"
       ]
     },
     "clock/time-860": {
@@ -14555,7 +15136,8 @@ window.FK.puzzleReviewCompatibility = {
         "99b241fdbf334b13",
         "ef3b0dd07da74c32",
         "6e9d30a48aae5010",
-        "b70a00cc952c6e6a"
+        "b70a00cc952c6e6a",
+        "ea94a190cf29980c"
       ]
     },
     "clock/time-950": {
@@ -14564,7 +15146,8 @@ window.FK.puzzleReviewCompatibility = {
         "9c2f7c8cafe7d39c",
         "e969d4cf5b09935d",
         "e342ab134ba2597f",
-        "2b508a1ba6ec5705"
+        "2b508a1ba6ec5705",
+        "b9ee0f8f4b0e00e3"
       ]
     },
     "clock/time-1060": {
@@ -14573,7 +15156,8 @@ window.FK.puzzleReviewCompatibility = {
         "92f1a4e5292ecb39",
         "cbedcc84946aa318",
         "009c0818e4b7707a",
-        "ea9c9550f41291c0"
+        "ea9c9550f41291c0",
+        "8ed924c44ce71866"
       ]
     }
   }

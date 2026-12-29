@@ -6,8 +6,8 @@
 - Host: kingfisher
 - Related competence: **MA.1.A.2.a/b** — Zahlennachbarn bestimmen
 - Difficulty: Zahlen bis 100; ein Nachbar kann vorgegeben sein
-- Waldpost-Stufe: Stufe 1.1–2.1 (Zahlen und Rechnen); Regel: Nachbarn bis 10: 1.1; bis 20: 1.2; bis 100: 2.1; Verteilung: 1.1 × 18, 1.2 × 18, 2.1 × 36
-- Pool: 72 Aufgaben; eine Runde enthält fünf.
+- Waldpost-Stufe: Stufe 1.1–2.1 (Zahlen und Rechnen); Regel: Nachbarn bis 10: 1.1; bis 20: 1.2; bis 100 nur «danach»: 1.3; beide Nachbarn oder «danach» über den Zehner: 1.4; beide Nachbarn über den Zehner: 2.1; Verteilung: 1.1 × 18, 1.2 × 18, 1.3 × 18, 1.4 × 23, 2.1 × 13
+- Pool: 90 Aufgaben; eine Runde enthält fünf.
 - Review: solve every unconfirmed iteration to approve it; × rejects with an optional note. The puzzle is released when all current iterations passed. Exact per-iteration revisions gate release; only affected iterations require review after changes.
 
 ## Mapping to the blueprint
@@ -27,42 +27,60 @@
 
 | Stabile Aufgaben-ID | Inhalt / Konfiguration | Expected answer or solution | Stufe |
 | --- | --- | --- | --- |
-| `neighbours/23-both` | Mitte 23 — Welche Zahlen kommen davor und danach? | [22,24] | 2.1 |
-| `neighbours/29-left` | Mitte 29 / Vorgänger gegeben — Welche Zahl kommt danach? | [28,30] | 2.1 |
+| `neighbours/23-both` | Mitte 23 — Welche Zahlen kommen davor und danach? | [22,24] | 1.4 |
+| `neighbours/29-left` | Mitte 29 / Vorgänger gegeben — Welche Zahl kommt danach? | [28,30] | 1.4 |
 | `neighbours/30-both` | Mitte 30 — Welche Zahlen kommen davor und danach? | [29,31] | 2.1 |
-| `neighbours/31-left` | Mitte 31 / Vorgänger gegeben — Welche Zahl kommt danach? | [30,32] | 2.1 |
-| `neighbours/34-both` | Mitte 34 — Welche Zahlen kommen davor und danach? | [33,35] | 2.1 |
-| `neighbours/39-left` | Mitte 39 / Vorgänger gegeben — Welche Zahl kommt danach? | [38,40] | 2.1 |
+| `neighbours/31-left` | Mitte 31 / Vorgänger gegeben — Welche Zahl kommt danach? | [30,32] | 1.3 |
+| `neighbours/34-both` | Mitte 34 — Welche Zahlen kommen davor und danach? | [33,35] | 1.4 |
+| `neighbours/39-left` | Mitte 39 / Vorgänger gegeben — Welche Zahl kommt danach? | [38,40] | 1.4 |
 | `neighbours/40-both` | Mitte 40 — Welche Zahlen kommen davor und danach? | [39,41] | 2.1 |
-| `neighbours/41-left` | Mitte 41 / Vorgänger gegeben — Welche Zahl kommt danach? | [40,42] | 2.1 |
-| `neighbours/45-both` | Mitte 45 — Welche Zahlen kommen davor und danach? | [44,46] | 2.1 |
-| `neighbours/47-left` | Mitte 47 / Vorgänger gegeben — Welche Zahl kommt danach? | [46,48] | 2.1 |
+| `neighbours/41-left` | Mitte 41 / Vorgänger gegeben — Welche Zahl kommt danach? | [40,42] | 1.3 |
+| `neighbours/45-both` | Mitte 45 — Welche Zahlen kommen davor und danach? | [44,46] | 1.4 |
+| `neighbours/47-left` | Mitte 47 / Vorgänger gegeben — Welche Zahl kommt danach? | [46,48] | 1.3 |
 | `neighbours/49-both` | Mitte 49 — Welche Zahlen kommen davor und danach? | [48,50] | 2.1 |
-| `neighbours/50-left` | Mitte 50 / Vorgänger gegeben — Welche Zahl kommt danach? | [49,51] | 2.1 |
-| `neighbours/51-both` | Mitte 51 — Welche Zahlen kommen davor und danach? | [50,52] | 2.1 |
-| `neighbours/52-left` | Mitte 52 / Vorgänger gegeben — Welche Zahl kommt danach? | [51,53] | 2.1 |
-| `neighbours/56-both` | Mitte 56 — Welche Zahlen kommen davor und danach? | [55,57] | 2.1 |
-| `neighbours/59-left` | Mitte 59 / Vorgänger gegeben — Welche Zahl kommt danach? | [58,60] | 2.1 |
+| `neighbours/50-left` | Mitte 50 / Vorgänger gegeben — Welche Zahl kommt danach? | [49,51] | 1.3 |
+| `neighbours/51-both` | Mitte 51 — Welche Zahlen kommen davor und danach? | [50,52] | 1.4 |
+| `neighbours/52-left` | Mitte 52 / Vorgänger gegeben — Welche Zahl kommt danach? | [51,53] | 1.3 |
+| `neighbours/56-both` | Mitte 56 — Welche Zahlen kommen davor und danach? | [55,57] | 1.4 |
+| `neighbours/59-left` | Mitte 59 / Vorgänger gegeben — Welche Zahl kommt danach? | [58,60] | 1.4 |
 | `neighbours/60-both` | Mitte 60 — Welche Zahlen kommen davor und danach? | [59,61] | 2.1 |
-| `neighbours/61-left` | Mitte 61 / Vorgänger gegeben — Welche Zahl kommt danach? | [60,62] | 2.1 |
-| `neighbours/64-both` | Mitte 64 — Welche Zahlen kommen davor und danach? | [63,65] | 2.1 |
-| `neighbours/68-left` | Mitte 68 / Vorgänger gegeben — Welche Zahl kommt danach? | [67,69] | 2.1 |
+| `neighbours/61-left` | Mitte 61 / Vorgänger gegeben — Welche Zahl kommt danach? | [60,62] | 1.3 |
+| `neighbours/64-both` | Mitte 64 — Welche Zahlen kommen davor und danach? | [63,65] | 1.4 |
+| `neighbours/68-left` | Mitte 68 / Vorgänger gegeben — Welche Zahl kommt danach? | [67,69] | 1.3 |
 | `neighbours/69-both` | Mitte 69 — Welche Zahlen kommen davor und danach? | [68,70] | 2.1 |
-| `neighbours/70-left` | Mitte 70 / Vorgänger gegeben — Welche Zahl kommt danach? | [69,71] | 2.1 |
-| `neighbours/71-both` | Mitte 71 — Welche Zahlen kommen davor und danach? | [70,72] | 2.1 |
-| `neighbours/73-left` | Mitte 73 / Vorgänger gegeben — Welche Zahl kommt danach? | [72,74] | 2.1 |
-| `neighbours/77-both` | Mitte 77 — Welche Zahlen kommen davor und danach? | [76,78] | 2.1 |
-| `neighbours/79-left` | Mitte 79 / Vorgänger gegeben — Welche Zahl kommt danach? | [78,80] | 2.1 |
+| `neighbours/70-left` | Mitte 70 / Vorgänger gegeben — Welche Zahl kommt danach? | [69,71] | 1.3 |
+| `neighbours/71-both` | Mitte 71 — Welche Zahlen kommen davor und danach? | [70,72] | 1.4 |
+| `neighbours/73-left` | Mitte 73 / Vorgänger gegeben — Welche Zahl kommt danach? | [72,74] | 1.3 |
+| `neighbours/77-both` | Mitte 77 — Welche Zahlen kommen davor und danach? | [76,78] | 1.4 |
+| `neighbours/79-left` | Mitte 79 / Vorgänger gegeben — Welche Zahl kommt danach? | [78,80] | 1.4 |
 | `neighbours/80-both` | Mitte 80 — Welche Zahlen kommen davor und danach? | [79,81] | 2.1 |
-| `neighbours/81-left` | Mitte 81 / Vorgänger gegeben — Welche Zahl kommt danach? | [80,82] | 2.1 |
-| `neighbours/85-both` | Mitte 85 — Welche Zahlen kommen davor und danach? | [84,86] | 2.1 |
-| `neighbours/88-left` | Mitte 88 / Vorgänger gegeben — Welche Zahl kommt danach? | [87,89] | 2.1 |
+| `neighbours/81-left` | Mitte 81 / Vorgänger gegeben — Welche Zahl kommt danach? | [80,82] | 1.3 |
+| `neighbours/85-both` | Mitte 85 — Welche Zahlen kommen davor und danach? | [84,86] | 1.4 |
+| `neighbours/88-left` | Mitte 88 / Vorgänger gegeben — Welche Zahl kommt danach? | [87,89] | 1.3 |
 | `neighbours/89-both` | Mitte 89 — Welche Zahlen kommen davor und danach? | [88,90] | 2.1 |
-| `neighbours/90-left` | Mitte 90 / Vorgänger gegeben — Welche Zahl kommt danach? | [89,91] | 2.1 |
-| `neighbours/91-both` | Mitte 91 — Welche Zahlen kommen davor und danach? | [90,92] | 2.1 |
-| `neighbours/94-left` | Mitte 94 / Vorgänger gegeben — Welche Zahl kommt danach? | [93,95] | 2.1 |
-| `neighbours/96-both` | Mitte 96 — Welche Zahlen kommen davor und danach? | [95,97] | 2.1 |
-| `neighbours/99-left` | Mitte 99 / Vorgänger gegeben — Welche Zahl kommt danach? | [98,100] | 2.1 |
+| `neighbours/90-left` | Mitte 90 / Vorgänger gegeben — Welche Zahl kommt danach? | [89,91] | 1.3 |
+| `neighbours/91-both` | Mitte 91 — Welche Zahlen kommen davor und danach? | [90,92] | 1.4 |
+| `neighbours/94-left` | Mitte 94 / Vorgänger gegeben — Welche Zahl kommt danach? | [93,95] | 1.3 |
+| `neighbours/96-both` | Mitte 96 — Welche Zahlen kommen davor und danach? | [95,97] | 1.4 |
+| `neighbours/99-left` | Mitte 99 / Vorgänger gegeben — Welche Zahl kommt danach? | [98,100] | 1.4 |
+| `neighbours/24-left` | Mitte 24 / Vorgänger gegeben — Welche Zahl kommt danach? | [23,25] | 1.3 |
+| `neighbours/27-both` | Mitte 27 — Welche Zahlen kommen davor und danach? | [26,28] | 1.4 |
+| `neighbours/36-left` | Mitte 36 / Vorgänger gegeben — Welche Zahl kommt danach? | [35,37] | 1.3 |
+| `neighbours/38-both` | Mitte 38 — Welche Zahlen kommen davor und danach? | [37,39] | 1.4 |
+| `neighbours/49-left` | Mitte 49 / Vorgänger gegeben — Welche Zahl kommt danach? | [48,50] | 1.4 |
+| `neighbours/50-both` | Mitte 50 — Welche Zahlen kommen davor und danach? | [49,51] | 2.1 |
+| `neighbours/57-left` | Mitte 57 / Vorgänger gegeben — Welche Zahl kommt danach? | [56,58] | 1.3 |
+| `neighbours/59-both` | Mitte 59 — Welche Zahlen kommen davor und danach? | [58,60] | 2.1 |
+| `neighbours/62-both` | Mitte 62 — Welche Zahlen kommen davor und danach? | [61,63] | 1.4 |
+| `neighbours/65-left` | Mitte 65 / Vorgänger gegeben — Welche Zahl kommt danach? | [64,66] | 1.3 |
+| `neighbours/69-left` | Mitte 69 / Vorgänger gegeben — Welche Zahl kommt danach? | [68,70] | 1.4 |
+| `neighbours/70-both` | Mitte 70 — Welche Zahlen kommen davor und danach? | [69,71] | 2.1 |
+| `neighbours/74-both` | Mitte 74 — Welche Zahlen kommen davor und danach? | [73,75] | 1.4 |
+| `neighbours/79-both` | Mitte 79 — Welche Zahlen kommen davor und danach? | [78,80] | 2.1 |
+| `neighbours/83-left` | Mitte 83 / Vorgänger gegeben — Welche Zahl kommt danach? | [82,84] | 1.3 |
+| `neighbours/89-left` | Mitte 89 / Vorgänger gegeben — Welche Zahl kommt danach? | [88,90] | 1.4 |
+| `neighbours/90-both` | Mitte 90 — Welche Zahlen kommen davor und danach? | [89,91] | 2.1 |
+| `neighbours/99-both` | Mitte 99 — Welche Zahlen kommen davor und danach? | [98,100] | 2.1 |
 | `neighbours/1-both` | Mitte 1 — Welche Zahlen kommen davor und danach? | [0,2] | 1.1 |
 | `neighbours/1-left` | Mitte 1 / Vorgänger gegeben — Welche Zahl kommt danach? | [0,2] | 1.1 |
 | `neighbours/2-both` | Mitte 2 — Welche Zahlen kommen davor und danach? | [1,3] | 1.1 |
@@ -804,6 +822,358 @@ These definitions are the same finite data used by the game and review previews.
       "choices": [
         96,
         97,
+        100
+      ]
+    }
+  },
+  {
+    "id": "neighbours/24-left",
+    "label": "Mitte 24 / Vorgänger gegeben",
+    "question": {
+      "kind": "neighbours",
+      "prompt": "Welche Zahl kommt danach?",
+      "n": 24,
+      "given": "left",
+      "answer": [
+        23,
+        25
+      ],
+      "choices": [
+        22,
+        25,
+        26
+      ]
+    }
+  },
+  {
+    "id": "neighbours/27-both",
+    "label": "Mitte 27",
+    "question": {
+      "kind": "neighbours",
+      "prompt": "Welche Zahlen kommen davor und danach?",
+      "n": 27,
+      "given": null,
+      "answer": [
+        26,
+        28
+      ],
+      "choices": [
+        26,
+        28,
+        29,
+        30
+      ]
+    }
+  },
+  {
+    "id": "neighbours/36-left",
+    "label": "Mitte 36 / Vorgänger gegeben",
+    "question": {
+      "kind": "neighbours",
+      "prompt": "Welche Zahl kommt danach?",
+      "n": 36,
+      "given": "left",
+      "answer": [
+        35,
+        37
+      ],
+      "choices": [
+        34,
+        37,
+        38
+      ]
+    }
+  },
+  {
+    "id": "neighbours/38-both",
+    "label": "Mitte 38",
+    "question": {
+      "kind": "neighbours",
+      "prompt": "Welche Zahlen kommen davor und danach?",
+      "n": 38,
+      "given": null,
+      "answer": [
+        37,
+        39
+      ],
+      "choices": [
+        35,
+        36,
+        37,
+        39
+      ]
+    }
+  },
+  {
+    "id": "neighbours/49-left",
+    "label": "Mitte 49 / Vorgänger gegeben",
+    "question": {
+      "kind": "neighbours",
+      "prompt": "Welche Zahl kommt danach?",
+      "n": 49,
+      "given": "left",
+      "answer": [
+        48,
+        50
+      ],
+      "choices": [
+        50,
+        51,
+        52
+      ]
+    }
+  },
+  {
+    "id": "neighbours/50-both",
+    "label": "Mitte 50",
+    "question": {
+      "kind": "neighbours",
+      "prompt": "Welche Zahlen kommen davor und danach?",
+      "n": 50,
+      "given": null,
+      "answer": [
+        49,
+        51
+      ],
+      "choices": [
+        48,
+        49,
+        51,
+        52
+      ]
+    }
+  },
+  {
+    "id": "neighbours/57-left",
+    "label": "Mitte 57 / Vorgänger gegeben",
+    "question": {
+      "kind": "neighbours",
+      "prompt": "Welche Zahl kommt danach?",
+      "n": 57,
+      "given": "left",
+      "answer": [
+        56,
+        58
+      ],
+      "choices": [
+        55,
+        58,
+        59
+      ]
+    }
+  },
+  {
+    "id": "neighbours/59-both",
+    "label": "Mitte 59",
+    "question": {
+      "kind": "neighbours",
+      "prompt": "Welche Zahlen kommen davor und danach?",
+      "n": 59,
+      "given": null,
+      "answer": [
+        58,
+        60
+      ],
+      "choices": [
+        57,
+        58,
+        60,
+        61
+      ]
+    }
+  },
+  {
+    "id": "neighbours/62-both",
+    "label": "Mitte 62",
+    "question": {
+      "kind": "neighbours",
+      "prompt": "Welche Zahlen kommen davor und danach?",
+      "n": 62,
+      "given": null,
+      "answer": [
+        61,
+        63
+      ],
+      "choices": [
+        61,
+        63,
+        64,
+        65
+      ]
+    }
+  },
+  {
+    "id": "neighbours/65-left",
+    "label": "Mitte 65 / Vorgänger gegeben",
+    "question": {
+      "kind": "neighbours",
+      "prompt": "Welche Zahl kommt danach?",
+      "n": 65,
+      "given": "left",
+      "answer": [
+        64,
+        66
+      ],
+      "choices": [
+        63,
+        66,
+        67
+      ]
+    }
+  },
+  {
+    "id": "neighbours/69-left",
+    "label": "Mitte 69 / Vorgänger gegeben",
+    "question": {
+      "kind": "neighbours",
+      "prompt": "Welche Zahl kommt danach?",
+      "n": 69,
+      "given": "left",
+      "answer": [
+        68,
+        70
+      ],
+      "choices": [
+        66,
+        67,
+        70
+      ]
+    }
+  },
+  {
+    "id": "neighbours/70-both",
+    "label": "Mitte 70",
+    "question": {
+      "kind": "neighbours",
+      "prompt": "Welche Zahlen kommen davor und danach?",
+      "n": 70,
+      "given": null,
+      "answer": [
+        69,
+        71
+      ],
+      "choices": [
+        67,
+        68,
+        69,
+        71
+      ]
+    }
+  },
+  {
+    "id": "neighbours/74-both",
+    "label": "Mitte 74",
+    "question": {
+      "kind": "neighbours",
+      "prompt": "Welche Zahlen kommen davor und danach?",
+      "n": 74,
+      "given": null,
+      "answer": [
+        73,
+        75
+      ],
+      "choices": [
+        71,
+        72,
+        73,
+        75
+      ]
+    }
+  },
+  {
+    "id": "neighbours/79-both",
+    "label": "Mitte 79",
+    "question": {
+      "kind": "neighbours",
+      "prompt": "Welche Zahlen kommen davor und danach?",
+      "n": 79,
+      "given": null,
+      "answer": [
+        78,
+        80
+      ],
+      "choices": [
+        78,
+        80,
+        81,
+        82
+      ]
+    }
+  },
+  {
+    "id": "neighbours/83-left",
+    "label": "Mitte 83 / Vorgänger gegeben",
+    "question": {
+      "kind": "neighbours",
+      "prompt": "Welche Zahl kommt danach?",
+      "n": 83,
+      "given": "left",
+      "answer": [
+        82,
+        84
+      ],
+      "choices": [
+        80,
+        81,
+        84
+      ]
+    }
+  },
+  {
+    "id": "neighbours/89-left",
+    "label": "Mitte 89 / Vorgänger gegeben",
+    "question": {
+      "kind": "neighbours",
+      "prompt": "Welche Zahl kommt danach?",
+      "n": 89,
+      "given": "left",
+      "answer": [
+        88,
+        90
+      ],
+      "choices": [
+        90,
+        91,
+        92
+      ]
+    }
+  },
+  {
+    "id": "neighbours/90-both",
+    "label": "Mitte 90",
+    "question": {
+      "kind": "neighbours",
+      "prompt": "Welche Zahlen kommen davor und danach?",
+      "n": 90,
+      "given": null,
+      "answer": [
+        89,
+        91
+      ],
+      "choices": [
+        87,
+        88,
+        89,
+        91
+      ]
+    }
+  },
+  {
+    "id": "neighbours/99-both",
+    "label": "Mitte 99",
+    "question": {
+      "kind": "neighbours",
+      "prompt": "Welche Zahlen kommen davor und danach?",
+      "n": 99,
+      "given": null,
+      "answer": [
+        98,
+        100
+      ],
+      "choices": [
+        96,
+        97,
+        98,
         100
       ]
     }

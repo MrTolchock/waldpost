@@ -577,3 +577,7 @@ Die 43 Aufgaben mit drei Reihen stehen jetzt am Anfang von *Muster fortsetzen* b
 ## Gast im Brunnen (29. Dezember 2026)
 
 Beim Brunnen kommt eins von sechs Malen, rein zufällig, ein Grasfrosch oder ein Apfel mit dem Eimer herauf; sonst bleibt die Szene, wie sie war. Andreas hat das auf der Seite *Tiny answers of the forest* gesehen und freigegeben. Beide Enden sind gemessen und als Bildstreifen angesehen. Schon vorher da und unverändert: Fuchs' Fuss steht rund 12 cm im Stein neben dem Brunnen, und ein Fuss rutscht, wenn er heruntersteigt.
+
+## 29 December 2026: Muster spiegeln on 4 × 4 fields
+
+24 harder Aufgaben use the same cells, leaves, mirror line and frame with four columns and rows (`.puzzle-mirror.is-wide`). iPad: 78 px per field, phone held sideways 47 px. On an upright phone the frame uses the paper's whole width, so a field is about 38 px. The 3 × 3 Aufgaben are unchanged. Zahlennachbarn gained 18 Aufgaben without a new look.

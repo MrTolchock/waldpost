@@ -1,6 +1,6 @@
 # Rätselkatalog und Kompetenzübersicht
 
-Die aktive Sammlung enthält **17 Rätsel und 1086 einzeln prüfbare Aufgaben**. Each play is five randomly selected, distinct iterations. Children start puzzles only at the friend on their current letter; the full gallery is in adult Settings. [Parent letter limits](LETTER-SESSIONS.md) end the journey at the den after sleeping.
+Die aktive Sammlung enthält **17 Rätsel und 1128 einzeln prüfbare Aufgaben**. Each play is five randomly selected, distinct iterations. Children start puzzles only at the friend on their current letter; the full gallery is in adult Settings. [Parent letter limits](LETTER-SESSIONS.md) end the journey at the den after sleeping.
 
 Generated from the runtime catalogue with `node tools/puzzle-catalogue.cjs`. Every linked puzzle page lists all iteration IDs, content and expected solutions. No generated item is automatically approved.
 
@@ -21,8 +21,8 @@ Each Aufgabe also has a **Waldpost-Stufe** from 1.1 (1st grade, August–October
 | [Wörter in Silben zerlegen](puzzles/syllable.md) | Blaumeise | D.1.A.1.b — Wörter in Silben zerlegen | 1–5 Silben; vertraute Bildwörter | Stufe 1.1–1.3 | 47 |
 | [Schritte im Raum planen](puzzles/robot.md) | Reh | MA.2.A.1.c (Unterstützung) — Einen Weg im Raum vorausplanen | 4 × 4; Felsen erzwingen einen Umweg. Leicht: jeder Pfeil ist sofort ein Schritt. Danach: den ganzen Weg zuerst planen, dann läuft das Reh; bei Eichel-Aufgaben zuerst die Eichel holen | Stufe 1.1–1.4 | 84 |
 | [Gegenstände merken](puzzles/treasure.md) | Eichhörnchen | Optionale Gedächtnisübung — Gegenstände wiedererkennen | Vier Dinge, eines fehlt; kein Zeitlimit | Merkstufe 1 | 32 |
-| [Zahlennachbarn bestimmen](puzzles/neighbours.md) | Eisvogel | MA.1.A.2.a/b — Zahlennachbarn bestimmen | Zahlen bis 100; ein Nachbar kann vorgegeben sein | Stufe 1.1–2.1 | 72 |
-| [Muster spiegeln](puzzles/mirror.md) | Biber | MA.2.A.2.c — Ein Muster spiegeln | 3 × 3; drei bis fünf Blätter; senkrechte Spiegelachse | Stufe 1.2–1.3 | 30 |
+| [Zahlennachbarn bestimmen](puzzles/neighbours.md) | Eisvogel | MA.1.A.2.a/b — Zahlennachbarn bestimmen | Zahlen bis 100; ein Nachbar kann vorgegeben sein | Stufe 1.1–2.1 | 90 |
+| [Muster spiegeln](puzzles/mirror.md) | Biber | MA.2.A.2.c — Ein Muster spiegeln | 3 × 3 mit drei bis fünf Blättern oder 4 × 4 mit fünf bis acht; senkrechte Spiegelachse | Stufe 1.2–2.1 | 54 |
 | [Einen Vokal ergänzen](puzzles/vowels.md) | Maus | D.4.A.1.c (Unterstützung) — Einen Vokal ergänzen | Bildwörter; keine Lücke innerhalb von au/ei/ie/eu/äu | Stufe 1.2–1.4 | 81 |
 | [Silben zu Wörtern verbinden](puzzles/read-puzzle.md) | Waldkauz | D.2.A.1.b — Silben zu Wörtern verbinden | 28 Bildwörter; zwei bis drei Silben; ein Ablenker | Stufe 1.2–1.3 | 28 |
 | [Verstecke wiederfinden](puzzles/hide.md) | Eichhörnchen | Optionale Gedächtnisübung — Verstecke wiederfinden | Drei bis fünf Eicheln in 9 oder 12 Löchern; das Kind deckt sie selbst zu; kein Zeitlimit | Merkstufe 1–3 | 30 |

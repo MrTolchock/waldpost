@@ -24,7 +24,7 @@ test('generated questions stay deterministic, solvable and distinct in a five-ta
    if(id==='add')assert.equal(q.a+q.b,q.answer);
    if(id==='subtract'){assert.equal(q.a-q.b,q.answer);assert.ok(q.answer>0);}
    if(id==='robot')assert.ok(FK.routes.validQuestion(q));
-   if(id==='mirror')assert.deepEqual(Array.from(q.answer),Array.from(q.left,i=>Math.floor(i/3)*3+2-i%3).sort((a,b)=>a-b));
+   if(id==='mirror')assert.deepEqual(Array.from(q.answer),Array.from(q.left,i=>Math.floor(i/q.width)*q.width+q.width-1-i%q.width).sort((a,b)=>a-b));
    if(id==='picnic')assert.equal(q.each*q.friends,q.total);
    if(id==='shapes'){assert.equal(q.holes.length,2);assert.equal(new Set(q.holes).size,2);assert.ok(q.holes.every(i=>q.choices.includes(q.parts[i][0])));}
    if(id==='balance'&&q.kind==='frogs')assert.equal(Math.abs(q.left-q.right),q.answer);

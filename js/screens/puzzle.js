@@ -393,10 +393,11 @@
     }
   }
   function renderMirror(q) {
-    const selected=new Set(Array.isArray(work().mirror)?work().mirror:[]),pair=h('div',{class:'puzzle-mirror'}),left=h('div',{class:'puzzle-mirror-grid',role:'img','aria-label':'Vorlage links: Blätter in '+q.left.map(i=>'Reihe '+(Math.floor(i/3)+1)+' Spalte '+(i%3+1)).join(', ')}),right=h('div',{class:'puzzle-mirror-grid'});
-    for(let i=0;i<9;i++){
+    const columns=q.width,row=i=>Math.floor(i/columns)+1,column=i=>i%columns+1;
+    const selected=new Set(Array.isArray(work().mirror)?work().mirror:[]),pair=h('div',{class:'puzzle-mirror'+(columns===4?' is-wide':'')}),left=h('div',{class:'puzzle-mirror-grid',role:'img','aria-label':'Vorlage links: Blätter in '+q.left.map(i=>'Reihe '+row(i)+' Spalte '+column(i)).join(', ')}),right=h('div',{class:'puzzle-mirror-grid'});
+    for(let i=0;i<columns*q.rows;i++){
       left.append(h('span',{class:'puzzle-mirror-cell'+(q.left.includes(i)?' filled':'')},q.left.includes(i)?picture('forest-leaf'):''));
-      let node;node=button('Spiegelfeld Reihe '+(Math.floor(i/3)+1)+' Spalte '+(i%3+1),()=>{
+      let node;node=button('Spiegelfeld Reihe '+row(i)+' Spalte '+column(i),()=>{
         if(locked)return;if(selected.has(i))selected.delete(i);else selected.add(i);node.classList.toggle('filled',selected.has(i));node.replaceChildren(selected.has(i)?picture('forest-leaf'):'');node.setAttribute('aria-pressed',String(selected.has(i)));work().mirror=[...selected];persist();
         if(selected.size===q.answer.length&&q.answer.every(v=>selected.has(v)))solved(right);
       },'puzzle-mirror-cell'+(selected.has(i)?' filled':''),selected.has(i)?picture('forest-leaf'):'');node.setAttribute('aria-pressed',String(selected.has(i)));node.dataset.cell=i;right.append(node);
