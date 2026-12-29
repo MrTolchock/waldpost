@@ -129,16 +129,23 @@ export function createBoardStage({canvas, forest, weather, renderer, picture, pe
     hold(yes) { laying = yes; },
     /** The little frogs leap: `n` from the heavier side into the water; `then` when the scale has come to rest. */
     hop(n, then) { act = null; B.hop(n, then); },
+    /** After a wrong number: those that left leap back on; `then` when both sides are as at the start. */
+    refill(then) { B.hop(0, then); },
     put(value) { B.thing.put(value); sound('land', .25); if (B.thing.diff) sound('creak', .8, {at: .05}); },
     /** Whether a point of the canvas lies on the card she laid. */
     laid(x, y) { if (at !== PLACES.pond || !B.thing || B.thing.mine.v === null) return false; const c = B.toScreen(B.thing.slot()); return Math.abs(x - c.x) <= Math.max(30, c.k * .3) && Math.abs(y - c.y) <= Math.max(30, c.k * .26); },
     /** That card leaves the scale again. */
     take() { B.thing.put(null); sound('pop', .5); },
-    /* the Walduhr: a finger on the hand she means turns it, in the canvas's own pixels */
-    dial(x, y) { const c = B.toScreen(B.thing.face); return [Math.atan2(x - c.x, c.y - y) * 180 / Math.PI, Math.hypot(x - c.x, y - c.y) / (c.k * .78)]; },
-    grip(x, y) { if (this.busy || at !== PLACES.tree) return false; const [a, r] = this.dial(x, y); if (r > 1.3) return false; const h = Math.abs(gap(a, time / 2)), m = Math.abs(gap(a, time * 6)); held = r < .56 && h < m + 8 || h < 16 && m > 30 ? 'hour' : 'minute'; was = a; return true; },
-    pull(x, y) { if (!held) return; const [a] = this.dial(x, y), d = gap(a, was), o = Math.floor(time / 15); was = a; time += held === 'hour' ? d * 2 : d / 6; if (Math.floor(time / 15) !== o) sound('windlass', .3); B.thing.set(time, true); on.time(time, false); },
-    release() { if (!held) return; time = held === 'hour' ? Math.round(time / 30) * 30 : Math.round(time / 5) * 5; held = null; B.thing.set(time); on.time(time, true); },
+    /* the Walduhr: a finger on the long hand turns it, in the canvas's own pixels; the short hand only follows */
+    dial(x, y) { const c = B.toScreen(B.thing.face), k = c.k * .78; return [Math.atan2(x - c.x, c.y - y) * 180 / Math.PI, Math.hypot(x - c.x, y - c.y) / k, k]; },
+    /** Where the two lie close together, the nearer one counts: a finger on the short hand holds nothing. */
+    grip(x, y) {
+      if (this.busy || at !== PLACES.tree) return false; const [a, r, k] = this.dial(x, y);
+      const off = (hand, long) => { const d = gap(a, hand) * Math.PI / 180, along = r * Math.cos(d), over = along - clamp(along, -.15, long); return Math.hypot(r * Math.sin(d), over); }, long = off(time * 6, .8), short = off(time / 2, .52);
+      if (long > Math.max(.16, 30 / k) || short < long - .03) return false; held = true; was = a; return true;
+    },
+    pull(x, y) { if (!held) return; const [a] = this.dial(x, y), d = gap(a, was), o = Math.floor(time / 15); was = a; time += d / 6; if (Math.floor(time / 15) !== o) sound('windlass', .3); B.thing.set(time, true); on.time(time, false); },
+    release() { if (!held) return; time = Math.round(time / 5) * 5; held = null; B.thing.set(time); on.time(time, true); },
     /** `at` minutes at once: with the arrow keys, or the same hands at the hour of the day that was asked for. */
     set(at) { time = at; B.thing.set(at); }, 
 

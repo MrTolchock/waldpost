@@ -20,7 +20,8 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright'),base=proce
    if(through.size)bad.push(name+' through a shelf: '+[...through].slice(0,4));if(touch.size)bad.push(name+' touches: '+[...touch].slice(0,4));return t-from;};
   const all=FK.puzzleCatalogue.iterations('balance').filter(it=>it.question.kind==='frogs');
   for(const it of all){const q=it.question;let done=false;B.start(q,{wait:true});prev=[];B.begin();top.come=Math.max(top.come,run(it.id+' come',()=>!B.moving));if(B.landed.join()!==[q.left,q.right].join())bad.push(it.id+' starts with '+B.landed);
-   for(const v of [...q.choices.filter(v=>v!==q.answer),q.answer]){done=false;B.hop(v,()=>{done=true;});top.hop=Math.max(top.hop,run(it.id+' '+v,()=>done));if(!done)bad.push(it.id+' '+v+' never ends');if((B.thing.diff===0)!==(v===q.answer)||B.thing.level!==(v===q.answer))bad.push(it.id+' '+v+' leaves '+B.landed);}}
+   for(const v of [...q.choices.filter(v=>v!==q.answer),q.answer]){done=false;B.hop(v,()=>{done=true;});top.hop=Math.max(top.hop,run(it.id+' '+v,()=>done));if(!done)bad.push(it.id+' '+v+' never ends');if((B.thing.diff===0)!==(v===q.answer)||B.thing.level!==(v===q.answer))bad.push(it.id+' '+v+' leaves '+B.landed);
+    if(v!==q.answer){done=false;B.hop(0,()=>{done=true;});top.hop=Math.max(top.hop,run(it.id+' back after '+v,()=>done));if(!done||B.landed.join()!==[q.left,q.right].join())bad.push(it.id+' back after '+v+' leaves '+B.landed);}}}
   B.leave();return {made,count:all.length,top,bad};
  },[w,h]);
  console.log(w+'×'+h+': '+out.count+' Aufgaben, made in '+out.made+' ms, fastest '+out.top.speed.toFixed(1)+' m/s, longest way in '+out.top.come.toFixed(1)+' s, longest answer '+out.top.hop.toFixed(1)+' s, nearest '+(out.top.near*100).toFixed(0)+' cm');

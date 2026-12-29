@@ -292,23 +292,30 @@ test('9.4.48: cleared retry rings in Zahlennachbarn reopen only its Aufgaben; ev
 
 test('version 14: plus and minus reopen for the pool of the Fisch, the syllables for the drum; every other review of 13.1.1 stays',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit==='e579a214'||r.commit.startsWith('e579a214'));assert.ok(before,'the release before is recorded');let kept=0,reopened=0;
- for(const game of FK.friendsLibrary.catalogue())for(const it of C.iterations(game.id)){const old=before.iterations[it.id],stays=!['add','syllable','balance'].includes(game.id);assert.ok(old,it.id);assert.equal(C.acceptsRevision(game.id,it.id,old.revision),stays,it.id);stays?kept++:reopened++;}
- assert.equal(reopened,371);assert.equal(kept,715);
- // The step of the drum alone: the pool, Waage and Walduhr share its page and keep the reviews of 13.1.2.
+ for(const game of FK.friendsLibrary.catalogue())for(const it of C.iterations(game.id)){const old=before.iterations[it.id],stays=!['add','syllable','balance','clock'].includes(game.id);assert.ok(old,it.id);assert.equal(C.acceptsRevision(game.id,it.id,old.revision),stays,it.id);stays?kept++:reopened++;}
+ assert.equal(reopened,404);assert.equal(kept,682);
+ // The step of the drum alone: the pool shares its page and keeps the reviews of 13.1.2 (Waage and Walduhr reopened later, see below).
  const pool=baselines.releases.find(r=>r.commit.startsWith('4fde58e1'));
- for(const game of FK.friendsLibrary.catalogue())for(const it of C.iterations(game.id))assert.equal(C.acceptsRevision(game.id,it.id,pool.iterations[it.id].revision),!['syllable','balance'].includes(game.id),it.id);
+ for(const game of FK.friendsLibrary.catalogue())for(const it of C.iterations(game.id))assert.equal(C.acceptsRevision(game.id,it.id,pool.iterations[it.id].revision),!['syllable','balance','clock'].includes(game.id),it.id);
 });
 
 test('version 14: the rows of Reihen ergänzen move into Muster fortsetzen; every review of 13.1.3 stays',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit.startsWith('bea02a4')),migration=proof.migrations.find(m=>m.baselineCommit===before.commit);let moved=0;
- for(const game of FK.friendsLibrary.catalogue().filter(g=>g.id!=='balance')){assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),true,game.id+': an unfinished round goes on');
+ for(const game of FK.friendsLibrary.catalogue().filter(g=>!['balance','clock'].includes(g.id))){assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),true,game.id+': an unfinished round goes on');
   for(const it of C.iterations(game.id)){assert.equal(C.acceptsRevision(game.id,it.id,before.iterations[it.id].revision),true,it.id);if(!it.id.startsWith(game.id+'/')&&it.id.startsWith('friends-beaver/')){moved++;assert.ok(migration.iterations[it.id].fromDefinition,it.id+' moves on a merge edge');}}}
  assert.equal(moved,43);assert.equal(Object.keys(before.iterations).length,1161);
 });
 
 test('version 14: the Waage moves to the Frosch and takes in Mengen ergänzen and Mengen vergleichen; only its Aufgaben reopen',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit.startsWith('f29ece6b'));assert.ok(before,'the release before is recorded');let kept=0,reopened=0;
- for(const game of FK.friendsLibrary.catalogue()){const stays=game.id!=='balance';assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),stays,game.id);
+ for(const game of FK.friendsLibrary.catalogue()){const stays=!['balance','clock'].includes(game.id);assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),stays,game.id);
   for(const it of C.iterations(game.id)){assert.equal(C.acceptsRevision(game.id,it.id,before.iterations[it.id].revision),stays,it.id);stays?kept++:reopened++;}}
- assert.equal(kept,1014);assert.equal(reopened,72);
+ assert.equal(kept,981);assert.equal(reopened,105);
+});
+
+test('version 14: frogs that come back and the long hand alone reopen the 44 Aufgaben with frogs and the Walduhr, nothing else',()=>{
+ const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit.startsWith('8081ee33'));assert.ok(before,'the release before is recorded');let reopened=0;
+ for(const game of FK.friendsLibrary.catalogue()){assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),game.id!=='clock',game.id);
+  for(const it of C.iterations(game.id)){const stays=!['frogs','clock'].includes(it.question.kind);assert.equal(C.acceptsRevision(game.id,it.id,before.iterations[it.id].revision),stays,it.id);if(!stays)reopened++;}}
+ assert.equal(reopened,77);
 });
