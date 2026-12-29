@@ -42537,6 +42537,15 @@
       "at": "2026-12-29T21:32:21.563Z",
       "seen": true,
       "operation": "0d0864b9-bfbc-48df-9dbc-40efcc015aa7"
+    },
+    "treasure/2-2@a6ebf134dc187d00": {
+      "key": "treasure/2-2",
+      "revision": "a6ebf134dc187d00",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-29T21:32:46.555Z",
+      "seen": true,
+      "operation": "6dd34bd9-6c77-4104-a563-fb4ca9651ceb"
     }
   },
   "history": [
