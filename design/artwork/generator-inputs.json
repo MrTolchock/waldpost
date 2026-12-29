@@ -16277,7 +16277,6 @@
           ],
           "usedBy": [
             "friends-bird",
-            "friends-beaver",
             "friends-badger",
             "friends-ibex",
             "robot",
@@ -16350,7 +16349,6 @@
           "tokens": [],
           "usedBy": [
             "friends-bird",
-            "friends-beaver",
             "friends-badger",
             "friends-ibex",
             "count",
@@ -16383,8 +16381,8 @@
           "tokens": [],
           "usedBy": [
             "friends-bird",
-            "friends-beaver",
             "friends-badger",
+            "friends-ibex",
             "treasure",
             "vowels",
             "read-puzzle"
@@ -16450,7 +16448,6 @@
           "tokens": [],
           "usedBy": [
             "friends-bird",
-            "friends-beaver",
             "friends-badger",
             "friends-ibex",
             "count",
@@ -16541,7 +16538,6 @@
           },
           "tokens": [],
           "usedBy": [
-            "friends-beaver",
             "mirror"
           ]
         },

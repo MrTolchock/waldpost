@@ -5,7 +5,9 @@
    node tools/puzzle-bridge.cjs "<reason>" <release commit> [--restore <release commit> <Rätsel-ID>] [--reopen <pattern>]
    --reopen: Aufgaben whose interaction changed although the definition did not; those keys (regular expression) get no edge.
    --restore: the owner brings Aufgaben of an earlier release back. Aufgaben of that Rätsel whose ID and question are identical
-   to that release keep its reviews although the written rule of the Rätsel has changed since («fromDefinition»). */
+   to that release keep its reviews although the written rule of the Rätsel has changed since («fromDefinition»). The same
+   carries Aufgaben into a Rätsel that took in another one (version 14: Reihen ergänzen into Muster fortsetzen). If every
+   Aufgabe the Rätsel had is still there, an unfinished round of it goes on as well. */
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const {environment}=require('./puzzle-environment.cjs'),{build,snapshotReader,generatorFingerprint}=require('./puzzle-review-build.cjs');
@@ -36,6 +38,11 @@ if(restore){
   if(!old||JSON.stringify(old.item.question)!==JSON.stringify(item.question))continue;
   const after=now.iterations[key];migration.iterations[key]={fromDefinition:was.definition,definition:after.definition,before:was.reviewPresentation,after:after.reviewPresentation};
   const i=reopened.indexOf(key);if(i>=0)reopened.splice(i,1);
+ }
+ const was=restore.value.puzzles[restoreId],after=now.puzzles[restoreId],had=[...restore.items].filter(([,v])=>v.id===restoreId);
+ if(!migration.puzzles[restoreId]&&was&&had.every(([key])=>migration.iterations[key]?.fromDefinition)){
+  migration.puzzles[restoreId]={fromDefinition:was.definition,definition:after.definition,before:was.reviewPresentation,after:after.reviewPresentation};
+  const i=reopened.indexOf(restoreId);if(i>=0)reopened.splice(i,1);
  }
 }
 proof.migrations=proof.migrations.filter(m=>m.baselineCommit!==base).concat(migration);

@@ -11,13 +11,6 @@ const games=[
     "screen": "puzzle"
   },
   {
-    "id": "friends-beaver",
-    "host": "beaver",
-    "title": "Reihen ergänzen",
-    "picture": "forest-leaf",
-    "screen": "puzzle"
-  },
-  {
     "id": "friends-badger",
     "host": "badger",
     "title": "Lesen und verstehen",
@@ -146,7 +139,7 @@ const games=[
 ];
 const hosts=Object.fromEntries(games.map(g=>[g.id,g.host]));
 // Rätsel that became part of another one: their saved results, play log and switches count there (version 14).
-const JOINED={subtract:'add'},now=id=>Object.hasOwn(JOINED,id)?JOINED[id]:id;
+const JOINED={subtract:'add','friends-beaver':'friends-ibex'},now=id=>Object.hasOwn(JOINED,id)?JOINED[id]:id;
 function catalogue(){return games.map(g=>({...g}));}
 // The Rätsel for whoever plays now, as the parents switched them on (js/friends/choices.js).
 const kindergarten=()=>FK.player?.young?.()?FK.kindergarten:null;

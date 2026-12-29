@@ -38,7 +38,7 @@ test('rhyme pairs are distinct even when their word order is ignored',()=>{
  assert.equal(pairs.filter(pair=>pair==='fisch/tisch').length,1);
 });
 test('owl reading uses one sentence and two pictures; beaver needs the upper rows to establish shape quantities',()=>{
- const C=setup().FK.puzzleCatalogue,owl=R25.items(C,'friends-owl'),beaver=C.iterations('friends-beaver').filter(it=>/^friends-beaver\/matrix-\d+$/.test(it.id));
+ const C=setup().FK.puzzleCatalogue,owl=R25.items(C,'friends-owl'),beaver=C.iterations('friends-ibex').filter(it=>/^friends-beaver\/matrix-\d+$/.test(it.id));
  // 25 Nov: one sentence per animal remains (one Aufgabe per answer subject in «Lesen und verstehen»)
  assert.equal(owl.length,12);assert.equal(beaver.length,25);assert.equal(new Set(owl.map(it=>it.question.answer.split('-')[0])).size,12);
  for(const it of owl){

@@ -6,9 +6,8 @@
   const base={squirrel:'Nüsse zählen',bird:'Reimpaare lesen',owl:'Lies und zeig',beaver:'Was fehlt im Wald?',mouse:'Wörter und Bilder',hedgehog:'Tierrätsel',fish:'Fische zählen',deer:'Wer wohnt wo?',kingfisher:'Am Bach zählen',frog:'Tierwörter lesen',badger:'Naturrätsel',ibex:'Bergmuster'};
   const instructions={
     'friends-badger':'Lies den Satz oder die Frage. Tippe auf das passende Bild.',
-    'friends-ibex':'Suche die Bildgruppe, die sich wiederholt. Welches Bild gehört in die Lücke?',
+    'friends-ibex':'Liegen drei Reihen da, dann hat jede Reihe die gleichen Dinge wie die erste. Welches fehlt? Bei einem Muster suche die Bildgruppe, die sich wiederholt. Welches Bild gehört in die Lücke?',
     'friends-bird':'Lies das Wort und die Wörter bei den Bildern. Wähle das Wort, das sich reimt.',
-    'friends-beaver':'In jeder Reihe liegen die gleichen Dinge wie in der ersten Reihe. Welches Bild fehlt?',
     count:'Zähle nur die roten Marienkäfer zwischen den anderen Waldbewohnern. Wähle dann die Zahl.',
     add:'Lies die Rechnung. Tippe auf die Baumstämme, dann schwimmen die Fische in den Teich oder hinaus. Wähle die Zahl, die stimmt. Du kannst auch zuerst rechnen und danach zuschauen.',
     rocket:'Jede Fliege hat einen Platz. Zähle die freien Plätze.',

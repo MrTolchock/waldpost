@@ -71,6 +71,12 @@ test('letters in a row train different skills for both children and every friend
   for(let i=0;i<seen.length;i+=size)assert.equal(new Set(seen.slice(i,i+size).map(x=>x[0])).size,size);
  }
 });
+// Without Reihen ergänzen (version 14) Biber has no Rätsel for the younger child: four of her seven friends count. So two number
+// letters can follow each other, but at most once per bag.
+test('with four number friends of seven, two number letters follow each other at most once per bag',()=>{
+ const seven={fish:['zahlen'],frog:['zahlen'],hedgehog:['zahlen'],kingfisher:['zahlen'],ibex:['formen'],deer:['formen'],squirrel:['merken']};
+ for(let run=0;run<15;run++){const {seen}=journey(seven,35);const twice=seen.filter((x,i)=>i&&x[1]===seen[i-1][1]).length;assert.ok(twice<=5,seen.map(x=>x[1]).join(' '));}
+});
 test('a journey saved before the skill rotation keeps its open letter, its bag and its progress',()=>{
  for(const phase of ['den-letter','to-friend','to-mailman']){
   const {state:s,storage}=fixture(),old=s.get();delete old.mail.skills;Object.assign(old.mail,{phase,host:'owl',remaining:['badger','fish','bird'],index:7,completed:7});old.mail.session.completed=phase==='den-letter'?0:1;storage.setItem(s.key,JSON.stringify(old));

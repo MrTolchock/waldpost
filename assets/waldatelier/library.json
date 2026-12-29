@@ -18,10 +18,6 @@
       "title": "Reime erkennen",
       "host": "bird"
     },
-    "friends-beaver": {
-      "title": "Reihen ergänzen",
-      "host": "beaver"
-    },
     "friends-badger": {
       "title": "Lesen und verstehen",
       "host": "badger"
@@ -4376,7 +4372,6 @@
       },
       "tokens": [],
       "usedBy": [
-        "friends-beaver",
         "mirror"
       ]
     },
@@ -4396,8 +4391,8 @@
       "tokens": [],
       "usedBy": [
         "friends-bird",
-        "friends-beaver",
         "friends-badger",
+        "friends-ibex",
         "treasure",
         "vowels",
         "read-puzzle"
@@ -4443,7 +4438,6 @@
       "tokens": [],
       "usedBy": [
         "friends-bird",
-        "friends-beaver",
         "friends-badger",
         "friends-ibex",
         "count",
@@ -4528,7 +4522,6 @@
       "tokens": [],
       "usedBy": [
         "friends-bird",
-        "friends-beaver",
         "friends-badger",
         "friends-ibex",
         "count",
@@ -4617,7 +4610,6 @@
       ],
       "usedBy": [
         "friends-bird",
-        "friends-beaver",
         "friends-badger",
         "friends-ibex",
         "robot",
