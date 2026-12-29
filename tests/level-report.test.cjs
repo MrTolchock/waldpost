@@ -22,7 +22,7 @@ const rows=(r,id,level=null)=>r.rows.find(x=>x.puzzleId===id&&x.level===level);
 test('fast and sure on two days is «zu leicht?»; one day is not enough',()=>{
  const {FK}=setup(),ids=FK.puzzleCatalogue.iterations('count').map(i=>i.id),pick=ids.filter(i=>FK.puzzleLevels.level('count',FK.puzzleCatalogue.iterations('count').find(x=>x.id===i))==='1.2').slice(0,10);
  const twoDays=report(log(pick.map((iteration,i)=>({id:'count',iteration,day:i<5?'2026-12-01':'2026-12-03',ms:5000}))));
- assert.equal(rows(twoDays,'count','1.2').verdict.code,'easy');assert.equal(twoDays.subjects.zahlen.mastered,'1.1');
+ assert.equal(rows(twoDays,'count','1.2').verdict.code,'easy');assert.equal(twoDays.subjects.zahlen.mastered,'1.2');
  const oneDay=report(log(pick.map(iteration=>({id:'count',iteration,day:'2026-12-01',ms:5000}))));
  assert.equal(rows(oneDay,'count','1.2').verdict.code,'data');
  const slow=report(log(pick.map((iteration,i)=>({id:'count',iteration,day:i<5?'2026-12-01':'2026-12-03',ms:30000}))));

@@ -42,10 +42,11 @@ function play(id,rounds,answer,prime){
 test('a beginner stays with the easiest Aufgaben until she manages them',()=>{
  for(const id of Object.keys(PICKS))for(const round of play(id,8,()=>false))assert.ok(round.every(x=>x.at===0),id);
 });
+// Only three numbers of the chestnuts stand on her easiest step, and one round never repeats an Aufgabe.
 test('doing well elsewhere does not skip the easiest Aufgaben, and nobody jumps a step',()=>{
  const prime=FK=>{for(const id of ['picnic','robot'])for(const it of FK.kindergarten.items(id))FK.puzzleRating.record(id,it.id,{correct:true,ms:5000});};
  for(const id of ['count','friends-ibex','hide','balance','neighbours']){
-  const rounds=play(id,25,()=>true,prime);assert.ok(rounds[0].slice(0,4).every(x=>x.at===0),id+' starts at its easiest');
+  const rounds=play(id,25,()=>true,prime);assert.ok(id==='count'?rounds[0].filter(x=>x.at===0).length===3:rounds[0].slice(0,4).every(x=>x.at===0),id+' starts at its easiest');
   let top=0;for(const {at} of rounds.flat()){assert.ok(at<=top+1,id+' climbs step by step');top=Math.max(top,at);}
   assert.ok(top>=2,id+' gets harder when all goes well');
  }
