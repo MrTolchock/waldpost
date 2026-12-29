@@ -12,7 +12,7 @@ test('unrelated content and renderer changes keep counting approvals valid',()=>
  const content=changed('js/friends/puzzle-catalogue.js',s=>s.replace('Welches Wort reimt sich?','Welches Wort klingt gleich?'));
  same(base,content,'count');assert.notEqual(base.puzzles['friends-bird'].definition,content.puzzles['friends-bird'].definition);
  const renderer=changed('js/screens/puzzle.js',s=>s.replace('function renderMatrix(q) {','function renderMatrix(q) { const layoutRevision=2;'));
- same(base,renderer,'count');different(base,renderer,'friends-beaver');
+ same(base,renderer,'count');different(base,renderer,'friends-ibex');
 });
 test('zero-basket rendering reopens nothing: no active Rätsel shows an empty basket',()=>{
  const basket=changed('js/screens/puzzle.js',s=>s.replace("function picture(id,label='') {","function picture(id,label='') { if(id==='empty-basket')return h('span',{class:'puzzle-basket-fixture'},'Korb');"));
@@ -20,7 +20,7 @@ test('zero-basket rendering reopens nothing: no active Rätsel shows an empty ba
  for(const id of Object.keys(base.puzzles))same(base,basket,id);
 });
 test('puzzle-specific CSS stays scoped; shared progress CSS invalidates affected puzzles',()=>{
- const matrix=changed('css/puzzle-rounds.css',s=>s+'\n.puzzle-matrix{row-gap:27px}\n');same(base,matrix,'count');different(base,matrix,'friends-beaver');
+ const matrix=changed('css/puzzle-rounds.css',s=>s+'\n.puzzle-matrix{row-gap:27px}\n');same(base,matrix,'count');different(base,matrix,'friends-ibex');
  const common=changed('css/puzzle-rounds.css',s=>s+'\n.puzzle-progress{gap:27px}\n');different(base,common,'count');different(base,common,'friends-bird');different(base,common,'rocket');
 });
 test('habitat paintings reopen only their hosts, including both mouse word puzzles',()=>{
@@ -67,7 +67,7 @@ test('only actual image cells affect a puzzle, including shared-atlas changes',a
  const basketFile='assets/waldatelier/review-nature.webp',basket=await sharp(reader.read(basketFile)).ensureAlpha().raw().toBuffer({resolveWithObject:true});
  basket.data.set([255,0,255,255],(Math.floor(basket.info.height/4)*basket.info.width+Math.floor(basket.info.width/4))*4);
  const basketBytes=await sharp(basket.data,{raw:basket.info}).png().toBuffer(),basketChange=build({...reader,read:name=>name===basketFile?basketBytes:reader.read(name)});
- for(const id of ['friends-beaver','count','add','rocket'])same(base,basketChange,id);
+ for(const id of ['friends-ibex','count','add','rocket'])same(base,basketChange,id);
  assert.deepEqual(Object.keys(base.iterations).filter(key=>base.iterations[key].presentation!==basketChange.iterations[key].presentation),[]);
 });
 test('registered but unused artwork does not reopen existing puzzles',()=>{

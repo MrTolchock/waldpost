@@ -12,15 +12,14 @@
   const step0=(q,label)=>({id:'0.'+q,grade:0,quarter:q,rank:q-5,label});
   const SCALE=[step0(1,'1. Kindergartenjahr, Anfang'),step0(2,'1. Kindergartenjahr'),step0(3,'2. Kindergartenjahr, Anfang'),step0(4,'2. Kindergartenjahr'),...L.SCALE];
   // The owner's Rätsel for her (22 and 23 Dec 2026); the parent can switch others on in her Settings.
-  const PICKS=['compare','picnic','count','friends-ibex','friends-beaver','hide','treasure','robot','rocket','neighbours'];
+  const PICKS=['compare','picnic','count','friends-ibex','hide','treasure','robot','rocket','neighbours'];
   const written=id=>[L.rule(id),(q,stufe)=>stufe];
   // Every Rätsel that works without reading. [rule for adults, her Stufe for one Aufgabe (null: not for her, it needs reading)]
   const RULES={
     // Neighbouring steps are close together, so she climbs gently; the easiest step holds enough Aufgaben for two rounds where the pool allows.
     compare:['Bis 5 Fische: 0.1; bis 10 mit 2 oder mehr Unterschied: 0.2, sonst 0.3; 11–20 Fische: 0.4',q=>{const most=Math.max(q.a,q.b);return most<=5?'0.1':most>10?'0.4':Math.abs(q.a-q.b)>1?'0.2':'0.3';}],
     picnic:['Bis 8 Beeren: 0.2; bis 12: 0.3; bis 16: 0.4; bis 20: 1.1; ohne die Aufgaben zum Lesen',q=>q.goal?null:q.total<=8?'0.2':q.total<=12?'0.3':q.total<=16?'0.4':'1.1'],
-    'friends-ibex':['Dreiermuster aus zwei Dingen: 0.3; aus drei Dingen: 0.4; Vierermuster: 1.1; Muster weiterbauen wie geschrieben',(q,written)=>q.kind==='dam'?written:written==='1.2'?'1.1':new Set(q.sequence).size===2?'0.3':'0.4'],
-    'friends-beaver':['Zwei verschiedene Dinge: 0.3; drei: 0.4',(q,written)=>written==='1.1'?'0.3':'0.4'],
+    'friends-ibex':['Reihen mit zwei verschiedenen Dingen: 0.2; mit drei: 0.3; Dreiermuster aus zwei Dingen: 0.3; aus drei Dingen: 0.4; Vierermuster: 1.1; Muster weiterbauen wie geschrieben',(q,written)=>q.kind==='matrix'?(new Set(q.matrix).size<=2?'0.2':'0.3'):q.kind==='dam'?written:written==='1.2'?'1.1':new Set(q.sequence).size===2?'0.3':'0.4'],
     count:['6–8 Marienkäfer: 0.3; 9–10: 0.4; 11–12: 1.1; 13–15: 1.2',q=>q.count<=8?'0.3':q.count<=10?'0.4':q.count<=12?'1.1':'1.2'],
     rocket:['Bis 7 Plätze, höchstens 4 leer: 0.2; bis 10 Plätze, höchstens 5 leer: 0.3, sonst 0.4; 11–20 Plätze, höchstens 4 leer: 1.1, sonst 1.2',q=>q.total<=7&&q.answer<=4?'0.2':q.total<=10?(q.answer<=5?'0.3':'0.4'):q.answer<=4?'1.1':'1.2'],
     neighbours:['Bis 10 nur «danach»: 0.3, beide Nachbarn: 0.4; bis 20: 1.1 und 1.2; bis 100: 1.4 und 2.1',q=>{const after=q.given==='left';return q.n<10?(after?'0.3':'0.4'):q.n<20?(after?'1.1':'1.2'):after?'1.4':'2.1';}],
@@ -34,8 +33,7 @@
   const STEPS={
     compare:{'0.1':'Sehen, wo mehr ist (bis 5)','0.2':'Sehen, wo mehr ist (bis 10)','0.3':'Bis 10 genau vergleichen','0.4':'Mengen bis 20 vergleichen'},
     picnic:{'0.2':'Bis 8 gerecht verteilen','0.3':'Bis 12 gerecht verteilen','0.4':'Bis 16 gerecht verteilen','1.1':'Bis 20 gerecht verteilen'},
-    'friends-ibex':{'0.3':'Muster aus zwei Dingen fortsetzen','0.4':'Muster aus drei Dingen fortsetzen','1.1':'Muster mit vier Dingen fortsetzen','1.2':'Muster mit drei Dingen weiterbauen'},
-    'friends-beaver':{'0.3':'Reihen mit zwei Dingen ergänzen','0.4':'Reihen mit drei Dingen ergänzen'},
+    'friends-ibex':{'0.2':'Reihen mit zwei Dingen ergänzen','0.3':'Reihen mit drei Dingen ergänzen, Muster aus zwei Dingen fortsetzen','0.4':'Muster aus drei Dingen fortsetzen','1.1':'Muster mit vier Dingen fortsetzen','1.2':'Muster mit drei Dingen weiterbauen'},
     count:{'0.3':'Bis 8 zählen','0.4':'Bis 10 zählen','1.1':'Bis 12 zählen','1.2':'Bis 15 zählen'},
     rocket:{'0.2':'Bis 4 leere Plätze zählen','0.3':'Bis 5 leere Plätze zählen','0.4':'Ergänzen bis 10','1.1':'Kleine Lücken bis 20 ergänzen','1.2':'Ergänzen bis 20'},
     neighbours:{'0.3':'Die Zahl danach (bis 10)','0.4':'Beide Zahlennachbarn bis 10','1.1':'Die Zahl danach (bis 20)','1.2':'Beide Zahlennachbarn bis 20','1.4':'Die Zahl danach (bis 100)','2.1':'Beide Zahlennachbarn bis 100'},

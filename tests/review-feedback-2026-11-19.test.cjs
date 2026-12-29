@@ -2,13 +2,13 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),fs=requir
 const {setup}=require('../tools/puzzle-catalogue.cjs');
 test('November 19 reviews merge the requested pools and add three-object rows',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue;
- assert.equal(FK.friendsLibrary.catalogue().length,20); // «Lesen und tun» joined Mengen verteilen in 10.2.19; six reading Rätsel are one since 9.4.43; Mengen zählen retired in 9.4.47; Mengen abziehen added 5 Dec 2026; three hands-on Rätsel added 21 Dec 2026
+ assert.equal(FK.friendsLibrary.catalogue().length,19); // «Lesen und tun» joined Mengen verteilen in 10.2.19; six reading Rätsel are one since 9.4.43; Mengen zählen retired in 9.4.47; Mengen abziehen added 5 Dec 2026; three hands-on Rätsel added 21 Dec 2026
  for(const id of ['pattern','nature']){assert.equal(C.puzzle(id),null);assert.deepEqual(Array.from(C.iterations(id)),[]);assert.equal(FK.puzzleRounds.instructions[id],undefined);}
  const mountain=C.iterations('friends-ibex').filter(it=>it.question.kind==='pattern');assert.equal(mountain.length,30); // plus 32 building Aufgaben since 10.2.2
 assert.equal(mountain.filter(it=>it.id.includes('/woodland-')).length,0);
  const R25=require('./review-changes-2026-11-24-reading.cjs'),animals=R25.items(C,'friends-hedgehog');assert.equal(animals.length,22);assert.equal(animals.filter(it=>it.id.includes('/nature-question-')).length,14); // 25 Nov: one Aufgabe per answer subject
  for(const it of animals){assert.match(it.question.text,/\?$/);assert.equal(it.question.choices.length,3);}
- const rows=C.iterations('friends-beaver');assert.equal(rows.length,43);let three=0;
+ const rows=C.iterations('friends-ibex').filter(it=>it.question.kind==='matrix');assert.equal(rows.length,43);let three=0;
  for(const it of rows){const q=it.question;if(new Set(q.matrix.slice(0,3)).size===3)three++;for(let n=1;n<3;n++)assert.deepEqual([...q.matrix.slice(n*3,n*3+3)].sort(),[...q.matrix.slice(0,3)].sort());assert.equal(q.matrix[q.gap],q.answer);}
  assert.equal(three,18);assert.equal(R25.items(C,'friends-mouse').length,0); // single words retired on 25 Nov
 });

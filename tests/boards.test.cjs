@@ -48,3 +48,20 @@ test('what a child reached in Mengen addieren and Mengen abziehen counts in the 
  const S=require('../js/friends/child-stats.js'),play=['add','subtract'].map((puzzleId,i)=>['iteration_presented','puzzle_attempt'].map(event=>({event,puzzleId,runId:'r'+i,taskKey:puzzleId+'/5-2@x',timestamp:i,correct:true,activeMs:900}))).flat();
  assert.deepEqual(S.aufgaben(play,own.friendsLibrary.now).map(t=>t.puzzleId),['add','add']);
 });
+test('what a child reached in Reihen ergänzen counts in Muster fortsetzen, for both children',()=>{
+ const {environment}=require('../tools/puzzle-environment.cjs'),{setup}=require('../tools/puzzle-catalogue.cjs');
+ for(const young of [false,true]){
+  const ns=young?'child2':'',at=area=>'farbtupf.'+area+'.'+(young?'child2.':'')+'v1',old=setup().FK.puzzleRounds.start('friends-ibex');Object.assign(old,{round:2});
+  const rating={version:1,child:{'friends-ibex':{r:2,n:20},'friends-beaver':{r:1,n:20}},subject:{},items:{'friends-beaver/matrix-3':{r:.7,n:2}},misses:{'friends-beaver':1},seeded:true};
+  const rounds={version:1,sessions:{'friends-ibex':old,'friends-beaver':{id:'friends-beaver',seed:1,round:2,solved:false,work:{}}},previous:{'friends-beaver':['friends-beaver/matrix-1']},missed:{'friends-beaver':['friends-beaver/matrix-3']}};
+  const player={young:()=>young,guest:()=>false,namespace:()=>ns,who:()=>young?'child2':'child',key:(area,child)=>'farbtupf.'+area+(child==='child2'?'.child2':'')+'.v1',letters:()=>({total:0})};
+  const {FK}=environment({review:false,saved:[[at('ratings'),JSON.stringify(rating)],[at('puzzles'),JSON.stringify(rounds)]],fields:{player}}),s=FK.puzzleRating.summary('friends-ibex');
+  assert.equal(s.rating,1.5);assert.equal(s.played,40);assert.equal(FK.puzzleRating.item('friends-beaver/matrix-3').r,.7,'an Aufgabe keeps its own rating');
+  assert.equal(FK.friendsLibrary.now('friends-beaver'),'friends-ibex');assert.equal(FK.friendsLibrary.forPlayer().filter(g=>/ergänzen|fortsetzen/.test(g.title)&&g.picture.startsWith('forest')).length,1);
+ }
+});
+test('an unfinished round of Muster fortsetzen from before the rows goes on where it was',()=>{
+ const {setup}=require('../tools/puzzle-catalogue.cjs'),before=require('../tools/puzzle-review-baselines.json').releases.find(r=>r.commit.startsWith('bea02a4')),{FK}=setup(),C=FK.puzzleCatalogue;
+ const items=C.prepare(C.iterations('friends-ibex').filter(it=>it.question.kind!=='matrix').slice(0,5),7),round={id:'friends-ibex',seed:7,round:3,solved:false,work:{},questions:items.map(i=>i.question),iterationIds:items.map(i=>i.id),catalogueRevision:before.puzzles['friends-ibex'].revision};
+ const again=setup([['farbtupf.puzzles.v1',JSON.stringify({version:1,sessions:{'friends-ibex':round}})]]).FK.puzzleRounds.start('friends-ibex');assert.equal(again.round,3);assert.equal(again.iterationIds.join(),round.iterationIds.join());
+});

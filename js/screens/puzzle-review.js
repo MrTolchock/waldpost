@@ -8,10 +8,9 @@
   const competences={
     'shape-match':'Das Kind erkennt Kreis, Dreieck, Quadrat und Rechteck in unterschiedlichen Lagen wieder.',
     'friends-bird':'Das Kind liest vertraute Wörter und erkennt an ihrem Klang, welche Wörter sich reimen.',
-    'friends-beaver':'Das Kind vergleicht die ersten zwei Reihen mit zwei oder drei verschiedenen Waldgegenständen. Es ergänzt die dritte Reihe, sodass sie dieselben Dinge enthält wie die erste.',
     'friends-kingfisher':'Das Kind zählt unterschiedliche Gegenstände am Bach und bestimmt ihre Anzahl bis 20.',
     'friends-frog':'Das Kind liest Tiernamen und erkennt, welches Tierbild zum gelesenen Wort gehört.',
-    'friends-ibex':'Das Kind erkennt wiederkehrende Gruppen aus Stein, Tanne und Blume und ergänzt ein fehlendes Bild innerhalb oder am Ende des Musters oder baut das Muster weiter.',
+    'friends-ibex':'Zuerst vergleicht das Kind drei Reihen mit zwei oder drei verschiedenen Waldgegenständen und ergänzt die dritte, sodass sie dieselben Dinge enthält wie die erste. Danach erkennt es wiederkehrende Gruppen aus Stein, Tanne und Blume und ergänzt ein fehlendes Bild innerhalb oder am Ende des Musters oder baut das Muster weiter.',
     'friends-badger':'Das Kind liest einen kurzen Satz oder eine Naturfrage und wählt das passende Bild: Tiere und ihre Handlungen, Merkmale, Lebensräume und Nahrung, Wachstum und Wetter sowie Farbwörter.',
     count:'Das Kind unterscheidet Marienkäfer von anderen kleinen Tieren und zählt gezielt nur die gesuchte Menge.',
     add:'Das Kind öffnet die Baumstämme vor dem Teich: Fische schwimmen dazu oder hinaus. Es bestimmt, wie viele es danach sind. In jeder Hälfte des Teichs haben zehn Fische Platz, so sieht es die Zehn und was darüber ist.',

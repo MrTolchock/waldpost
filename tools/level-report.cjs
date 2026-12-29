@@ -24,7 +24,7 @@ function catalogue(){
 
 /* One observation = one Aufgabe in one run (partial visits of the same run are combined). */
 function observations(log,{from}={}){
- const now=id=>id==='subtract'?'add':id;   // part of «Addieren und abziehen» since version 14
+ const now=id=>({subtract:'add','friends-beaver':'friends-ibex'})[id]||id;   // parts of «Addieren und abziehen» and «Muster fortsetzen» since version 14
  const groups=new Map();
  for(const e of log.events||[]){
   if(e.development||!e.runId||!e.taskKey||!e.puzzleId)continue;
