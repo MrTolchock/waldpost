@@ -1,6 +1,6 @@
 # Rätselkatalog und Kompetenzübersicht
 
-Die aktive Sammlung enthält **20 Rätsel und 1161 einzeln prüfbare Aufgaben**. Each play is five randomly selected, distinct iterations. Children start puzzles only at the friend on their current letter; the full gallery is in adult Settings. [Parent letter limits](LETTER-SESSIONS.md) end the journey at the den after sleeping.
+Die aktive Sammlung enthält **19 Rätsel und 1161 einzeln prüfbare Aufgaben**. Each play is five randomly selected, distinct iterations. Children start puzzles only at the friend on their current letter; the full gallery is in adult Settings. [Parent letter limits](LETTER-SESSIONS.md) end the journey at the den after sleeping.
 
 Generated from the runtime catalogue with `node tools/puzzle-catalogue.cjs`. Every linked puzzle page lists all iteration IDs, content and expected solutions. No generated item is automatically approved.
 
@@ -13,9 +13,8 @@ Each Aufgabe also has a **Waldpost-Stufe** from 1.1 (1st grade, August–October
 | Rätsel / alle Aufgaben | Host | Related competence | Schwierigkeit | Stufe | Aufgaben |
 | --- | --- | --- | --- | --- | ---: |
 | [Reime erkennen](puzzles/friends-bird.md) | Blaumeise | D.2.A.1.b; D.1.A.1.b — Reime erkennen | 25 verschiedene Reimpaare ohne vertauschte Doppelungen; eingeführte Buchstaben | Stufe 1.1 | 25 |
-| [Reihen ergänzen](puzzles/friends-beaver.md) | Biber | MA.2.A.1.a — Reihen mit Waldgegenständen ergänzen | Zwei oder drei verschiedene Waldgegenstände je Reihe; jede Reihe enthält dieselben Dinge wie die erste | Stufe 1.1–1.2 | 43 |
 | [Lesen und verstehen](puzzles/friends-badger.md) | Dachs | D.2.A.1.b; D.2.B.1.b; NMG.2.1.a; NMG.2.3.a; NMG.2.4.a — Lesen und verstehen | Kurze Sätze und Naturfragen lesen; zwei oder drei Bildantworten | Stufe 1.2–1.4 | 78 |
-| [Muster fortsetzen](puzzles/friends-ibex.md) | Steinbock | MA.2.A.2.a — Wiederholungsmuster fortsetzen und ergänzen | Muster aus drei bis fünf Dingen; ein Bild ergänzen oder das Muster weiterbauen | Stufe 1.1–1.4 | 62 |
+| [Muster fortsetzen](puzzles/friends-ibex.md) | Steinbock | MA.2.A.1.a; MA.2.A.2.a — Reihen ergänzen, Wiederholungsmuster fortsetzen und ergänzen | Zuerst drei Reihen mit den gleichen Dingen ergänzen; dann Muster aus drei bis fünf Dingen: ein Bild ergänzen oder das Muster weiterbauen | Stufe 1.1–1.4 | 105 |
 | [Mengen gezielt zählen](puzzles/count.md) | Igel | MA.1.A.2.a — Mengen gezielt zählen | 6–15 Marienkäfer zwischen Bienen und Schnecken | Stufe 1.1–1.2 | 30 |
 | [Addieren und abziehen](puzzles/add.md) | Fisch | MA.1.A.3.a — Sichtbar dazutun und wegnehmen | Fische schwimmen in den Teich oder hinaus; bis 20, ohne und mit Zehnerübergang; nie mehr als 20 Fische | Stufe 1.1–2.1 | 252 |
 | [Mengen ergänzen](puzzles/rocket.md) | Frosch | MA.1.A.4.b — Mengen ergänzen | Gesamtmenge 5–20; höchstens 9 fehlen | Stufe 1.2–1.4 | 71 |

@@ -5,10 +5,10 @@ function setup(saved){
  for(const path of ['js/learn/glyphs.js','js/learn/routes.js','js/friends/puzzles.js','js/friends/library.js','js/friends/puzzle-rounds.js','js/friends/puzzle-catalogue.js'])vm.runInContext(fs.readFileSync(path,'utf8'),ctx);
  return {FK,memory};
 }
-test('all 20 active riddles have one route, one instruction and five tasks; retired games are absent',()=>{
+test('all 19 active riddles have one route, one instruction and five tasks; retired games are absent',()=>{
  // 9.4.43: six reading Rätsel are one Rätsel of Dachs; 9.4.47 retires Mengen zählen; Mengen abziehen is added on 5 Dec 2026;
  // 10.2.2 (21 Dec 2026) adds Verstecke wiederfinden, Lesen und tun and Brücke bauen.
- const {FK}=setup(),entries=FK.friendsLibrary.catalogue();assert.equal(entries.length,20);assert.equal(new Set(entries.map(g=>g.id)).size,20);
+ const {FK}=setup(),entries=FK.friendsLibrary.catalogue();assert.equal(entries.length,19);assert.equal(new Set(entries.map(g=>g.id)).size,19);
  for(const g of entries){assert.ok(FK.puzzleRounds.instructions[g.id],g.id);assert.ok(g.host);assert.ok(['puzzle','trace','board'].includes(g.screen));}
  assert.ok(!entries.some(g=>['rhyme','dots','double','shapes','survey'].includes(g.id)));assert.ok(!entries.some(g=>['trace', 'trace-numbers', 'friends-frog', 'friends-kingfisher', 'read-colours', 'read-leaves', 'read-word'].includes(g.id)));
 });
@@ -49,8 +49,8 @@ test('friends use saved shuffled game bags, avoid repeated kinds and resume unfi
   assert.equal(new Set(seen).size,pool.length);if(pool.length>1)assert.notEqual(L.pick(host).id,seen.at(-1));
  }
  const session=R.start('robot');session.round=2;R.save(session);FK.settings.set('friends.active.deer','robot');assert.equal(L.pick('deer').id,'robot');
- FK.settings.set('friends.active.deer',null);FK.settings.set('friends.lastPuzzle','friends-beaver');FK.settings.set('friends.queue.beaver',['friends-beaver','mirror']);assert.equal(L.pick('beaver').id,'mirror','prefer a different interaction kind');
- const other=setup().FK;other.settings=FK.settings;assert.equal(other.friendsLibrary.pick('beaver').id,'mirror','bag survives a new runtime');
+ FK.settings.set('friends.active.deer',null);FK.settings.set('friends.lastPuzzle','friends-ibex');FK.settings.set('friends.queue.ibex',['friends-ibex','bridge']);assert.equal(L.pick('ibex').id,'bridge','prefer a different interaction kind');
+ const other=setup().FK;other.settings=FK.settings;assert.equal(other.friendsLibrary.pick('ibex').id,'bridge','bag survives a new runtime');
 });
 test('corrupt sessions are ignored without clearing historical saves',()=>{
  const key='farbtupf.puzzles.v1',old='{"doNotTouch":true}';

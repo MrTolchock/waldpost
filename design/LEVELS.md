@@ -38,7 +38,7 @@ Children are uneven, so the level is held per subject, not as one number.
 | Lernpfad | Rätsel today |
 | --- | --- |
 | Zahlen und Rechnen | Mengen vergleichen, Mengen gezielt zählen, Addieren und abziehen, Zahlennachbarn bestimmen, Mengen ergänzen, Mengen verteilen |
-| Formen, Muster und Raum | Muster fortsetzen, Reihen ergänzen, Muster spiegeln, Schritte im Raum planen |
+| Formen, Muster und Raum | Muster fortsetzen, Muster spiegeln, Schritte im Raum planen |
 | Laute und Silben | Reime erkennen, Wörter in Silben zerlegen, Einen Vokal ergänzen |
 | Lesen und Verstehen | Silben zu Wörtern verbinden, Lesen und verstehen |
 | Denken und Merken | Gegenstände merken (Merkstufen) |
@@ -63,8 +63,7 @@ First estimates (all current content lies in 1.1–1.4):
 | Mengen gezielt zählen | 1.1–1.2 | to 10 / 11–15 |
 | Addieren und abziehen | 1.1–2.1 | plus: sum to 5 / 6–10 / to 20 without / with crossing ten (1.1 / 1.2 / 1.3 / 1.4); minus: from up to 5 / 6–10 / 11–19 fish without / with crossing ten (1.2 / 1.3 / 1.4 / 2.1); one Rätsel since version 14 |
 | Zahlennachbarn bestimmen | 1.1–1.2 | to 10 / to 20 |
-| Muster fortsetzen | 1.1–1.4 | unit of three / four; building the pattern on with a unit of three / four / five (1.2 / 1.3 / 1.4, since 10.2.2) |
-| Reihen ergänzen | 1.1–1.2 | two / three different things |
+| Muster fortsetzen | 1.1–1.4 | completing three rows with the same things (1.1; Reihen ergänzen until version 14, the owner finds it easier than the patterns); unit of three / four; building the pattern on with a unit of three / four / five (1.2 / 1.3 / 1.4, since 10.2.2) |
 | Wörter in Silben zerlegen | 1.1–1.3 | 1–2 / 3 / 4–5 syllables |
 | Mengen ergänzen | 1.2–1.3 | to 7 / to 8–10 |
 | Mengen verteilen | 1.2–2.2 | to 10 / 11–20 berries shared fairly / read «mehr, weniger als» / «doppelt, halb so viele» / three friends |
@@ -96,7 +95,7 @@ Code: `js/friends/puzzle-rating.js`, `pickAt`/`grow`/`begin` in `js/friends/puzz
 
 The younger child (kindergarten, 4 years old) is the second player on «Wer spielt?», [from version 12](../docs/CHANNELS.md#the-kindergarten-child-comes-with-version-12). She cannot read, and nothing is read aloud, so an adult says what to do the first time. Her selection is written in [`js/friends/kindergarten.js`](../js/friends/kindergarten.js):
 
-- **The owner picks whole Rätsel, never levels (23 Dec 2026).** From the start: Mengen vergleichen, Mengen verteilen, Mengen gezielt zählen, Muster fortsetzen, Reihen ergänzen, Verstecke wiederfinden, Gegenstände merken, Schritte im Raum planen, Mengen ergänzen and Zahlennachbarn bestimmen. All their Aufgaben are open to her, without an upper limit; only those that need reading (the sentences in Mengen verteilen) stay out.
+- **The owner picks whole Rätsel, never levels (23 Dec 2026).** From the start: Mengen vergleichen, Mengen verteilen, Mengen gezielt zählen, Muster fortsetzen (with the rows of Reihen ergänzen since version 14), Verstecke wiederfinden, Gegenstände merken, Schritte im Raum planen, Mengen ergänzen and Zahlennachbarn bestimmen. All their Aufgaben are open to her, without an upper limit; only those that need reading (the sentences in Mengen verteilen) stay out.
 - **Her own Stufen** order the Aufgaben more finely than the written ones. They begin at 0.1 (rank −4), are close together, and the easiest step holds at least nine Aufgaben. Memory keeps its Merkstufen.
 - **Gentle rating.** Every Rätsel starts at its easiest Aufgaben, also when she does well in other Rätsel of the same Lernpfad. Her rounds aim at P ≈ 0.9, 0.8, 0.8, 0.8, 0.7, and an Aufgabe below 0.6 waits until she is ready. A guessed Aufgabe returns only while it is above that limit.
 - **Repeats.** Her Aufgaben of the last four rounds of a Rätsel are avoided, the latest ones most.

@@ -5,9 +5,8 @@
   const FK=window.FK,R=FK.puzzleRounds,C=window.FriendsContent;
   const meta={
     'friends-bird':['D.2.A.1.b; D.1.A.1.b','Reime erkennen','25 verschiedene Reimpaare ohne vertauschte Doppelungen; eingeführte Buchstaben'],
-    'friends-beaver':['MA.2.A.1.a','Reihen mit Waldgegenständen ergänzen','Zwei gleiche und ein anderer Gegenstand je Reihe; das Muster der ersten zwei Reihen ergänzen','Zwei oder drei verschiedene Waldgegenstände je Reihe; jede Reihe enthält dieselben Dinge wie die erste'],
     'friends-badger':['D.2.A.1.b; D.2.B.1.b; NMG.2.1.a; NMG.2.3.a; NMG.2.4.a','Lesen und verstehen','Kurze Sätze und Naturfragen lesen; zwei oder drei Bildantworten'], // no single words since 9.4.45; rule and difficulty say so since 9.4.47
-    'friends-ibex':['MA.2.A.2.a','Wiederholungsmuster fortsetzen und ergänzen','AAB, ABB, ABC, ABAC, AABC mit Stein, Tanne und Blume; Lücke am Ende oder in der zweiten Gruppe','Muster aus drei bis fünf Dingen; ein Bild ergänzen oder das Muster weiterbauen'],
+    'friends-ibex':['MA.2.A.1.a; MA.2.A.2.a','Reihen ergänzen, Wiederholungsmuster fortsetzen und ergänzen','Drei Reihen mit den gleichen Waldgegenständen; AAB, ABB, ABC, ABAC, AABC mit Stein, Tanne und Blume; Lücke am Ende oder in der zweiten Gruppe','Zuerst drei Reihen mit den gleichen Dingen ergänzen; dann Muster aus drei bis fünf Dingen: ein Bild ergänzen oder das Muster weiterbauen'],
     count:['MA.1.A.2.a','Mengen gezielt zählen','6–15 Marienkäfer zwischen Bienen und Schnecken'],
     add:['MA.1.A.3.a','Sichtbar dazutun und wegnehmen','Fische schwimmen in den Teich oder hinaus; bis 20, ohne und mit Zehnerübergang; nie mehr als 20 Fische'],
     picnic:['MA.1.A.4.a (Übung)','Eins zu eins gerecht verteilen','2–4 Freunde; 1–10 Beeren je Freund; insgesamt höchstens 20','2–4 Freunde, höchstens 20 Beeren. Leicht: gerecht verteilen. Danach: lesen, wer wie viele bekommt («2 mehr als», «doppelt so viele», drei Freunde), und alle Beeren so verteilen; erst das Häkchen prüft'],
@@ -455,6 +454,8 @@
   pools['friends-badger']=pools['friends-badger'].filter(it=>{const [home,key]=it.id.split('/');return home!=='friends-mouse'&&!retiredReading[home]?.includes(key);}).map(it=>{const wrong=plausibleReading[it.id];if(wrong)it.question.choices=[it.question.answer,...wrong];return it;});
   // Version 14 (owner, 28 Dec 2026): plus and minus are one Rätsel, the pool of the Fisch. Every Aufgabe keeps its ID.
   pools.add.push(...pools.subtract);delete pools.subtract;
+  // Version 14 (owner, 28 Dec 2026: the rows are easier than the patterns): Reihen ergänzen is the beginning of Muster fortsetzen.
+  pools['friends-ibex'].unshift(...pools['friends-beaver']);delete pools['friends-beaver'];
   // The Waage at the pond of the Frosch also holds what was Mengen ergänzen and Mengen vergleichen (owner, 29 Dec 2026).
   pools.balance=[...pools.rocket,...pools.compare,...pools.balance];delete pools.rocket;delete pools.compare;
   const canonical=v=>Array.isArray(v)?'['+v.map(canonical).join(',')+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}':JSON.stringify(v);
@@ -481,7 +482,7 @@
     const shown=new Set(),fresh=it=>pictures(it.question).every(p=>!shown.has(p));
     const chosen=[];for(const strict of [true,false])for(const it of pool){if(chosen.length===5)break;if(chosen.includes(it)||strict&&!fresh(it))continue;if(it.question.glyph&&chosen.some(c=>c.question.glyph===it.question.glyph))continue;chosen.push(it);pictures(it.question).forEach(p=>shown.add(p));}return arrange(chosen,r);}
   // Number cards always read in ascending order, like the neighbours row; other choices are shuffled (23 Nov review).
-  const numberKinds=new Set(['nuts','count','add','fireflies','syllable']);
+  const numberKinds=new Set(['nuts','count','add','syllable']);
   function arrange(items,r){return clone(items).map(item=>{const q=item.question;if(q.choices&&q.kind!=='neighbours'){q.choices=R.mix(q.choices,r);if(numberKinds.has(q.kind))q.choices.sort((a,b)=>a-b);}if(q.kind==='count')q.bugs=R.mix(q.bugs,r);if(q.kind==='syllables')q.order=R.mix(q.order,r);if(q.kind==='order')q.order=R.mix(q.order,r);return item;});}
   const prepare=(items,seed)=>arrange(items,R.rng(seed));
   function matchesSession(s){

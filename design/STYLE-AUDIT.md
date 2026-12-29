@@ -564,3 +564,7 @@ Andreas: "the background often looks shit because the forest is badly modelled f
 ## Die Silbentrommel (28. Dezember 2026)
 
 *Wörter in Silben zerlegen* spielt im Wald bei der Birke der Blaumeise statt auf der gemalten Seite. Geprüft im Spiel bei 1180×820, 390×720 und 844×390: Wort, Häkchen, Trommel, Baumstamm, Schaukel und die fünf Baumscheiben sind überall ganz zu sehen, nichts verdeckt etwas anderes. Alle 47 Wörter einzeln auf der Schaukel angesehen: 41 Dinge aus Code, fünf Freunde (Igel, Eichhörnchen, Biber, Maus, Fisch; Biber, Maus, Fisch und Eichhörnchen etwas kleiner als sonst, damit sie neben die Blaumeise passen) und die Blaumeise selbst für «Vogel». Schrift, Karten und Farben wie bei Waage und Walduhr.
+
+## Reihen ergänzen in Muster fortsetzen (29. Dezember 2026)
+
+Die 43 Aufgaben mit drei Reihen stehen jetzt am Anfang von *Muster fortsetzen* beim Steinbock. Frage, Bilder, Antworten und Masse sind unverändert; neu sind nur das Porträt des Steinbocks und sein Berghintergrund statt Biber und Biberteich.

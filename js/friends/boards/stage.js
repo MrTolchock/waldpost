@@ -80,7 +80,7 @@ export function createBoardStage({canvas, forest, weather, renderer, picture, pe
   /** Hangs up what `show` asked for, as soon as the scene is loaded. */
   function hang() {
     if (!on || !there || !W || !wanted) return; const {kind, question, done, opening} = wanted; wanted = null; turn++; film = null; act = null; held = shows = replay = null; laying = false; leapt = right = bob = idle = 0; B.calm = calm();
-    B.size(W, H); if (at === PLACES.lake) B.start(question); else if (at === PLACES.birch) { B.start(shown); B.bring(question.word, !shown); if (question.beats) B.fill(question.beats); } else if (at === PLACES.pond) B.start(question, {shown, wait: opening && !calm()}); else B.start(kind, {start: question.start}); B.grown(done, true); B.lift(0); B.aim(1); time = question.start || 0; if (question.laid) B.thing.put(question.laid);
+    B.size(W, H); if (at === PLACES.lake) B.start(question); else if (at === PLACES.birch) { B.start(shown); B.bring(question.word, !shown); if (question.beats) B.fill(question.beats); } else if (at === PLACES.pond) B.start(question, {shown, wait: opening && !calm()}); else B.start({start: question.start}); B.grown(done, true); B.lift(0); B.aim(1); time = question.start || 0; if (question.laid) B.thing.put(question.laid);
     if (!shown) { shown = true; growing = 1; on.cover(true); }
     if (opening && !calm()) play('in'); else on.text(true);
   }
@@ -131,10 +131,10 @@ export function createBoardStage({canvas, forest, weather, renderer, picture, pe
     hop(n, then) { act = null; B.hop(n, then); },
     put(value) { B.thing.put(value); sound('land', .25); if (B.thing.diff) sound('creak', .8, {at: .05}); },
     /** A tap on the card in the scale takes it off again; whether one was hit. */
-    take(x, y) { if (this.busy || B.game !== 'balance' || B.thing.mine.v === null) return false; const c = B.toScreen(B.thing.slot()); if (Math.abs(x - c.x) > Math.max(26, c.k * .26) || Math.abs(y - c.y) > Math.max(26, c.k * .22)) return false; B.thing.put(null); sound('pop', .5); return true; },
+    take(x, y) { if (this.busy || at !== PLACES.pond || B.thing.mine.v === null) return false; const c = B.toScreen(B.thing.slot()); if (Math.abs(x - c.x) > Math.max(26, c.k * .26) || Math.abs(y - c.y) > Math.max(26, c.k * .22)) return false; B.thing.put(null); sound('pop', .5); return true; },
     /* the Walduhr: a finger on the hand she means turns it, in the canvas's own pixels */
     dial(x, y) { const c = B.toScreen(B.thing.face); return [Math.atan2(x - c.x, c.y - y) * 180 / Math.PI, Math.hypot(x - c.x, y - c.y) / (c.k * .78)]; },
-    grip(x, y) { if (this.busy || B.game !== 'clock') return false; const [a, r] = this.dial(x, y); if (r > 1.3) return false; const h = Math.abs(gap(a, time / 2)), m = Math.abs(gap(a, time * 6)); held = r < .56 && h < m + 8 || h < 16 && m > 30 ? 'hour' : 'minute'; was = a; return true; },
+    grip(x, y) { if (this.busy || at !== PLACES.tree) return false; const [a, r] = this.dial(x, y); if (r > 1.3) return false; const h = Math.abs(gap(a, time / 2)), m = Math.abs(gap(a, time * 6)); held = r < .56 && h < m + 8 || h < 16 && m > 30 ? 'hour' : 'minute'; was = a; return true; },
     pull(x, y) { if (!held) return; const [a] = this.dial(x, y), d = gap(a, was), o = Math.floor(time / 15); was = a; time += held === 'hour' ? d * 2 : d / 6; if (Math.floor(time / 15) !== o) sound('windlass', .3); B.thing.set(time, true); on.time(time, false); },
     release() { if (!held) return; time = held === 'hour' ? Math.round(time / 30) * 30 : Math.round(time / 5) * 5; held = null; B.thing.set(time); on.time(time, true); },
     /** `at` minutes at once: with the arrow keys, or the same hands at the hour of the day that was asked for. */

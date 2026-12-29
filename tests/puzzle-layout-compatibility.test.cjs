@@ -198,7 +198,7 @@ test('one success look, the neighbour card shape and narrow-phone grids keep eve
 test('the six reading Rätsel are one Rätsel of Dachs and keep every review whose Aufgabe is unchanged',()=>{
  const migration=proof.migrations.find(m=>m.baselineCommit===R25.commit),{FK}=setup(),C=FK.puzzleCatalogue;
  assert.ok(migration&&/third sign-off/.test(migration.reason),'the owner-approved merge is recorded');
- const games=FK.friendsLibrary.historic();assert.equal(games.length,15); // Mengen zählen retired in 9.4.47
+ const games=FK.friendsLibrary.historic();assert.equal(games.length,14); // Mengen zählen retired in 9.4.47; Reihen ergänzen part of Muster fortsetzen since version 14
  for(const id of R25.moved)assert.equal(games.some(g=>g.id===id),false,id+' is no longer a separate Rätsel');
  const reading=C.iterations('friends-badger');assert.equal(reading.length,78); // 223 in 9.4.43; one Aufgabe per answer subject since 9.4.44assert.equal(games.find(g=>g.id==='friends-badger').host,'badger');
  let kept=0,reopened=0,moved=0;
@@ -208,7 +208,7 @@ test('the six reading Rätsel are one Rätsel of Dachs and keep every review who
    const accepted=C.acceptsRevision(game.id,it.id,release42.iterations[it.id].revision);
    assert.equal(accepted,!(R25.changed(it.id)||R26.changed(it.id)||R27.changed(it.id)||R28.changed(it.id)||(R29.changed(it.id)||R31.changed(it.id))),it.id);accepted?kept++:reopened++;
    if(R25.changed(it.id))assert.equal(Boolean(migration.iterations[it.id]),false,it.id+' has no bridge edge');
-   if(accepted&&R25.home(it.id)!==game.id){moved++;assert.ok(migration.iterations[it.id].fromDefinition,it.id+' moves on a merge edge');}
+   if(accepted&&R25.moved.has(R25.home(it.id))){moved++;assert.ok(migration.iterations[it.id].fromDefinition,it.id+' moves on a merge edge');}
   }
  }
  // 124 Aufgaben move with their reviews; Tiermerkmale (44) and Farbwörter (30) reopen for their new prompts.
@@ -220,7 +220,7 @@ test('the six reading Rätsel are one Rätsel of Dachs and keep every review who
 test('the 25 November content changes reopen exactly the changed Aufgaben; the presentation fixes keep all others',()=>{
  const migration=proof.migrations.find(m=>m.baselineCommit===R26.commit),{FK}=setup(),C=FK.puzzleCatalogue;
  assert.ok(migration&&/Owner request 2026-11-25/.test(migration.reason),'the owner-requested bridge is recorded');
- const games=FK.friendsLibrary.historic();assert.equal(games.length,15); // Mengen zählen retired in 9.4.47
+ const games=FK.friendsLibrary.historic();assert.equal(games.length,14); // Mengen zählen retired in 9.4.47; Reihen ergänzen part of Muster fortsetzen since version 14
  assert.equal(C.iterations('friends-badger').length,78);assert.equal(C.iterations('read-puzzle').length,28);
  for(const key of R26.retired)assert.equal(games.some(g=>C.iterations(g.id).some(it=>it.id===key)),false,key+' is retired');
  let kept=0,reopened=0;
@@ -297,4 +297,11 @@ test('version 14: plus and minus reopen for the pool of the Fisch, the syllables
  // The step of the drum alone: the pool, Waage and Walduhr share its page and keep the reviews of 13.1.2.
  const pool=baselines.releases.find(r=>r.commit.startsWith('4fde58e1'));
  for(const game of FK.friendsLibrary.catalogue())for(const it of C.iterations(game.id))assert.equal(C.acceptsRevision(game.id,it.id,pool.iterations[it.id].revision),game.id!=='syllable',it.id);
+});
+
+test('version 14: the rows of Reihen ergänzen move into Muster fortsetzen; every review of 13.1.3 stays',()=>{
+ const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit.startsWith('bea02a4')),migration=proof.migrations.find(m=>m.baselineCommit===before.commit);let moved=0;
+ for(const game of FK.friendsLibrary.catalogue()){assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),true,game.id+': an unfinished round goes on');
+  for(const it of C.iterations(game.id)){assert.equal(C.acceptsRevision(game.id,it.id,before.iterations[it.id].revision),true,it.id);if(!it.id.startsWith(game.id+'/')&&it.id.startsWith('friends-beaver/')){moved++;assert.ok(migration.iterations[it.id].fromDefinition,it.id+' moves on a merge edge');}}}
+ assert.equal(moved,43);assert.equal(Object.keys(before.iterations).length,1161);
 });

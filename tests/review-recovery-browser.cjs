@@ -22,7 +22,7 @@ if(!snapshot){
  // reworded questions of 24 November (9.4.41), the reading merge (9.4.43) and the 25 November content changes (9.4.44 to 9.4.47).
  if(process.env.WALDPOST_REVIEW_REF){const changedLater=new Set(['friends-hedgehog','treasure','neighbours',...require('./review-changes-2026-11-23.cjs').puzzles,...require('./review-changes-2026-11-24.cjs').puzzles,'friends-badger',...require('./review-changes-2026-11-25.cjs').puzzles,...require('./review-changes-2026-11-25-second.cjs').puzzles,...require('./review-changes-2026-11-25-third.cjs').puzzles,...require('./review-changes-2026-11-25-fourth.cjs').puzzles]);assert.deepEqual([...syntheticReady],Array.from(games,g=>g.id).filter(id=>!changedLater.has(id)),'every unchanged pre-background Rätsel remains compatible');}
  const key='puzzle:friends-bird',revision=C.puzzleRevision('friends-bird');ledger.entries[key+'@'+revision]={key,revision,status:'approved',note:'Späterer Kommentar.',at:'2026-11-17T21:00:00Z',seen:true};
- ledger.deletedNotes=[{key:'puzzle:friends-beaver',note:'Ursprünglicher Kommentar.',at:'2026-11-17T21:00:00Z'}];
+ ledger.deletedNotes=[{key:'puzzle:friends-ibex',note:'Ursprünglicher Kommentar.',at:'2026-11-17T21:00:00Z'}];
 }
 const expected=snapshot?JSON.parse(fs.readFileSync(process.env.WALDPOST_REVIEW_EXPECTED)).rows:null;
 const initialReady=expected?expected.filter(r=>r.ready).map(r=>r.id):syntheticReady;
@@ -44,15 +44,15 @@ const initialReady=expected?expected.filter(r=>r.ready).map(r=>r.id):syntheticRe
   if(expected)assert.deepEqual(restored,expected.map(({latest,...row})=>row));
   if(!snapshot){
    assert.equal(await page.evaluate(()=>FK.puzzleReview.status('friends-bird').decision.note),'Späterer Kommentar.');
-   assert.equal(await page.evaluate(()=>FK.puzzleReview.feedback('friends-beaver').length),0,'deleted historical comments remain deleted');
-   assert.equal(await page.evaluate(()=>FK.puzzleReview.status('friends-beaver').decision.at),'2026-11-17T20:00:00Z','recovery preserves the original timestamp');
+   assert.equal(await page.evaluate(()=>FK.puzzleReview.feedback('friends-ibex').length),0,'deleted historical comments remain deleted');
+   assert.equal(await page.evaluate(()=>FK.puzzleReview.status('friends-ibex').decision.at),'2026-11-17T20:00:00Z','recovery preserves the original timestamp');
   }
   const storage=await page.evaluate(()=>JSON.parse(localStorage.getItem(FK.puzzleReview.key)));assert.deepEqual(storage.repository.pending,{});assert.equal(server.writes.length,0);assert.deepEqual(server.ledger,ledger);
   await page.screenshot({path:'/tmp/waldpost-review-recovered.png'});
   await page.evaluate(()=>FK.puzzleReview.openGallery());await page.waitForFunction(()=>FK.current()==='puzzle-gallery');assert.equal(await page.locator('.gallery-puzzle').count(),initialReady.length,'restored approvals really re-enter the playable gallery');
   await page.reload();await page.waitForFunction(()=>FK.reviewRepository.state.phase==='saved');assert.deepEqual(await state(page),restored);
   // A later restriction still wins, even when written by another app revision.
-  const item=C.iterations('friends-beaver')[0],entry={key:item.id,revision:'later-unknown-renderer',status:'improve',note:'Späterer Hinweis hat Vorrang.',at:'2099-01-01T00:00:00Z',seen:true},next=server.ledger;next.entries[R.address(entry)]=entry;server.ledger=next;
+  const item=C.iterations('friends-ibex')[0],entry={key:item.id,revision:'later-unknown-renderer',status:'improve',note:'Späterer Hinweis hat Vorrang.',at:'2099-01-01T00:00:00Z',seen:true},next=server.ledger;next.entries[R.address(entry)]=entry;server.ledger=next;
   if(process.env.WALDPOST_REVIEW_REF){
    // A withdrawal and a general hold must survive the same background bridge.
    const key=C.iterations('robot')[0].id; // Reh's remaining Rätsel since 9.4.43
@@ -60,9 +60,9 @@ const initialReady=expected?expected.filter(r=>r.ready).map(r=>r.id):syntheticRe
    const hold={key:'puzzle:vowels',revision:'later-general-hold',status:'improve',note:'Allgemeiner Hinweis bleibt offen.',at:'2099-01-01T00:00:00Z',seen:true};
    next.entries[R.address(hold)]=hold;server.ledger=next;
   }
-  await page.evaluate(()=>FK.reviewRepository.refresh());assert.equal(await page.evaluate(()=>FK.puzzleReview.ready('friends-beaver')),false);
-  assert.equal(await page.evaluate(key=>FK.puzzleReview.status('friends-beaver',key).decision.note,item.id),entry.note);
-  const fresh=await reader();assert.equal(await fresh.page.evaluate(()=>FK.puzzleReview.ready('friends-beaver')),false,'a fresh device also respects the later flag');
+  await page.evaluate(()=>FK.reviewRepository.refresh());assert.equal(await page.evaluate(()=>FK.puzzleReview.ready('friends-ibex')),false);
+  assert.equal(await page.evaluate(key=>FK.puzzleReview.status('friends-ibex',key).decision.note,item.id),entry.note);
+  const fresh=await reader();assert.equal(await fresh.page.evaluate(()=>FK.puzzleReview.ready('friends-ibex')),false,'a fresh device also respects the later flag');
   if(process.env.WALDPOST_REVIEW_REF){
    for(const readerPage of [page,fresh.page]){
     assert.equal(await readerPage.evaluate(()=>FK.puzzleReview.ready('robot')),false,'a withdrawn approval stays open');
@@ -70,7 +70,7 @@ const initialReady=expected?expected.filter(r=>r.ready).map(r=>r.id):syntheticRe
     assert.equal(await readerPage.evaluate(()=>FK.puzzleReview.progress('vowels').approved),C.iterations('vowels').filter(it=>!require('./review-changes-2026-11-23.cjs').changed(it.id)).length,'the general hold retains task approvals');
    }
   }
-  server.offline=true;await page.reload();await page.waitForFunction(()=>FK.reviewRepository.state.phase==='error');assert.equal(await page.evaluate(()=>FK.puzzleReview.ready('friends-beaver')),false,'the flag survives offline restart');
+  server.offline=true;await page.reload();await page.waitForFunction(()=>FK.reviewRepository.state.phase==='error');assert.equal(await page.evaluate(()=>FK.puzzleReview.ready('friends-ibex')),false,'the flag survives offline restart');
   assert.equal(await page.evaluate(()=>FK.reviewRepository.state.pending),0);assert.equal(server.writes.length,0);assert.deepEqual(server.ledger,next);assert.deepEqual(errors,[]);
   await fresh.context.close();await context.close();console.log('PASS '+initialReady.length+' historical puzzle releases: gallery, unchanged timestamps, comments, deletions, fresh devices, later rejection, offline and zero GitHub writes.');
  }finally{await browser.close();}
