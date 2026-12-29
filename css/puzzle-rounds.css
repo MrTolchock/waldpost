@@ -74,9 +74,6 @@
 .puzzle-pattern{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:auto;max-width:740px}
 .puzzle-pattern-cell{display:grid;place-items:center;width:clamp(54px,8vw,74px);height:clamp(54px,8vw,74px);border:1px solid #cbb48d;border-radius:14px;background:#fffbef}
 .puzzle-pattern-cell .puzzle-picture{width:100%;height:100%}.gap{display:grid;place-items:center;font-size:36px;font-weight:700;border:2px dashed #b39360!important;background:#fff9e8}
-.puzzle-firefly-slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:430px;margin:auto}
-.puzzle-firefly-slot{display:grid;place-items:center;aspect-ratio:1;border:1px solid #cabb8f;background:#ece9cb;border-radius:16px;font-size:30px;color:#a69673}
-.puzzle-firefly-slot.is-empty{border-style:dashed;background:#fff9eb}.puzzle-firefly-slot>.puzzle-picture{width:100%;height:100%}
 .puzzle-picnic-basket{display:flex;justify-content:center;align-items:center;gap:12px;min-height:90px;padding:5px 12px;border-radius:20px;background:#eee4cc;border:1px solid #d9c59e;margin-bottom:18px}
 .puzzle-picnic-basket>.puzzle-picture{width:74px;height:74px}.puzzle-picnic-basket .puzzle-objects{max-width:350px;grid-template-columns:repeat(6,minmax(0,1fr))}
 .puzzle-plates{display:grid;grid-template-columns:repeat(var(--plates),minmax(0,1fr));gap:10px}
@@ -93,7 +90,6 @@
 .puzzle-story-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:auto auto 18px}.puzzle-story-slot:not(.puzzle-story-card){display:flex;flex-direction:column;min-height:130px;border:2px dashed #bfa77e;background:#fff9e9;font-size:28px}.puzzle-story-slot>b{font-size:16px;color:#9a825e}.puzzle-story-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.puzzle-story-card{min-width:0;min-height:130px;padding:8px;background:#fffcf5;font-size:16px}.puzzle-story-card>span{display:flex;flex-direction:column;align-items:center}.puzzle-story-card small{font:700 16px/1.35 var(--read);max-width:160px;overflow-wrap:anywhere}.puzzle-story-card .puzzle-picture{width:100px;height:100px}
 .puzzle-treasures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:10px auto;max-width:590px}.puzzle-treasures>span{aspect-ratio:1;min-width:0;border-radius:18px;background:#fff9e9}.puzzle-treasures .puzzle-picture{width:100%;height:100%}.puzzle-memory-button{flex-basis:100%;max-width:240px;min-height:52px;margin:8px auto 0;background:#f6edda;box-shadow:none}
 .puzzle-neighbours{display:flex;gap:14px;justify-content:center;align-items:center}.puzzle-number-house{display:grid;place-items:center;width:140px;min-width:0;min-height:140px;border:1px solid #b6a17d;border-radius:40px 40px 16px 16px;background:#fff9e9;padding:12px}.puzzle-number-house>span{display:flex;flex-direction:column;align-items:center}.puzzle-number-house small{font-size:16px}.puzzle-number-house b{font-size:43px}.puzzle-number-house.middle{background:#e7eccc}.puzzle-number-house.active{outline:3px solid #bb9a54;outline-offset:3px}
-.puzzle-compare{display:grid;grid-template-columns:1fr 1fr;gap:18px}.puzzle-berry-plate{min-width:0;min-height:170px;padding:12px;background:#fff9ea;border:3px double #b9ba8e;border-radius:28px;box-shadow:none}.puzzle-berry-plate>span{width:100%}.puzzle-berry-plate .puzzle-objects{min-height:80px}.puzzle-berry-plate small{font-size:var(--puzzle-context-size)}.puzzle-berry-plate .puzzle-picture{max-width:44px}
 .puzzle-mirror{display:grid;grid-template-columns:minmax(0,1fr) 4px minmax(0,1fr);gap:14px;max-width:540px;margin:5px auto}.puzzle-mirror-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.puzzle-mirror-cell{display:grid;place-items:center;aspect-ratio:1;min-width:0;min-height:0;padding:2px;border:1px solid #bbaa87;border-radius:9px;background:#fffaf0;box-shadow:none}.puzzle-mirror-cell .puzzle-picture{width:100%;height:100%}.puzzle-mirror-cell.filled{background:#dfe8c3}.puzzle-mirror-line{background:#8a9e9d;border-radius:4px}
 .puzzle-letter-gap{display:inline-block;min-width:45px;border-radius:8px;background:#eadfbd;color:#816d49;margin:0 2px}
 .puzzle-survey{display:flex;flex-direction:column;gap:12px;max-width:570px;margin:auto}.puzzle-survey-row{display:flex;align-items:center;gap:16px;border:1px solid #dcccae;border-radius:15px;background:#fff9ed;padding:6px 12px;min-height:74px}.puzzle-survey-row.target{border:2px solid #b49557;background:#f5e9c9}.puzzle-survey-row>.puzzle-picture{width:58px;height:58px}.puzzle-voters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;gap:6px}.puzzle-voters .forest-portrait{width:100%;height:auto;aspect-ratio:1;max-width:65px}
@@ -115,13 +111,12 @@
  .puzzle-progress{margin-top:12px;gap:8px}.puzzle-progress>span{width:24px;height:24px}.puzzle-progress .wa-illustration{width:20px;height:20px}.puzzle-prompt{margin:12px auto 14px}.puzzle-scene{padding:12px;margin-bottom:16px;border-radius:20px}
  .puzzle-answers{gap:9px}.puzzle-answer{min-width:74px;min-height:70px;padding:8px 12px}.puzzle-answer>.puzzle-picture,.puzzle-word-answer>.puzzle-picture{width:76px;height:76px}
  .puzzle-counter{border-radius:12px}.puzzle-nuts{gap:2px;--nut-cell:min(64px,calc((100vw - 96px) / 5),calc((100dvh - 440px) / 4))}.puzzle-meadow{gap:2px}.puzzle-meadow .puzzle-counter{min-height:48px}.puzzle-addition{gap:6px;grid-template-columns:1fr 20px 1fr}.puzzle-addition>section{padding:6px}.puzzle-addition .puzzle-objects{min-height:80px;grid-template-columns:repeat(3,minmax(0,1fr))}.puzzle-addition .forest-portrait{width:40px;height:40px}
- .puzzle-pattern{gap:5px}.puzzle-pattern-cell{width:49px;height:49px}.puzzle-firefly-slots{gap:5px}.puzzle-plates{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.puzzle-plates>section{padding:4px}.puzzle-plate{height:72px}.puzzle-plate .forest-portrait{width:48px;height:48px}.puzzle-plate-berries{min-height:44px}.puzzle-picnic-basket{gap:4px;padding:5px}.puzzle-picnic-basket>.puzzle-picture{width:55px;height:55px}
+ .puzzle-pattern{gap:5px}.puzzle-pattern-cell{width:49px;height:49px}.puzzle-plates{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.puzzle-plates>section{padding:4px}.puzzle-plate{height:72px}.puzzle-plate .forest-portrait{width:48px;height:48px}.puzzle-plate-berries{min-height:44px}.puzzle-picnic-basket{gap:4px;padding:5px}.puzzle-picnic-basket>.puzzle-picture{width:55px;height:55px}
  .puzzle-nut-pairs{gap:8px 12px}.puzzle-nut-pair>.puzzle-picture,.puzzle-partner{width:48px;height:48px}.puzzle-matrix{max-width:250px;gap:14px}.puzzle-matrix-row{padding:4px 7px;gap:6px}.puzzle-matrix-row>span{height:48px}.puzzle-answer>.puzzle-shape{width:54px;height:54px}.puzzle-construction{width:220px;height:220px}
  .puzzle-matrix-row .puzzle-shape{width:40px;height:40px}
  .puzzle-build-gallery{gap:12px}.puzzle-build-gallery .puzzle-construction{width:180px;height:180px}.puzzle-build-gallery .puzzle-build-reference{width:84px;height:84px}
  .puzzle-story-slots{gap:6px;margin-bottom:12px}.puzzle-story-slot:not(.puzzle-story-card),.puzzle-story-card{min-height:110px}.puzzle-story-cards{gap:6px}.puzzle-story-card{padding:6px 3px}.puzzle-story-card .puzzle-picture{width:66px;height:66px}
- .puzzle-route{max-width:285px;gap:5px}.puzzle-route-cell{min-height:48px}.puzzle-arrows{gap:7px}.puzzle-treasures{gap:7px}.puzzle-neighbours{gap:9px}.puzzle-number-house{width:85px;min-height:115px;padding:6px;border-radius:28px 28px 12px 12px}.puzzle-number-house small{font-size:14px}.puzzle-number-house b{font-size:34px}
- .puzzle-compare{gap:8px}.puzzle-berry-plate{padding:8px;min-height:145px}.puzzle-berry-plate .puzzle-objects{grid-template-columns:repeat(3,minmax(0,1fr))}.puzzle-mirror{gap:8px}.puzzle-mirror-grid{gap:4px}.puzzle-mirror-cell{min-width:48px;min-height:48px}.puzzle-mirror{grid-template-columns:minmax(152px,1fr) 4px minmax(152px,1fr);gap:4px}
+ .puzzle-route{max-width:285px;gap:5px}.puzzle-route-cell{min-height:48px}.puzzle-arrows{gap:7px}.puzzle-treasures{gap:7px}.puzzle-neighbours{gap:9px}.puzzle-number-house{width:85px;min-height:115px;padding:6px;border-radius:28px 28px 12px 12px}.puzzle-number-house small{font-size:14px}.puzzle-number-house b{font-size:34px}.puzzle-mirror{gap:8px}.puzzle-mirror-grid{gap:4px}.puzzle-mirror-cell{min-width:48px;min-height:48px}.puzzle-mirror{grid-template-columns:minmax(152px,1fr) 4px minmax(152px,1fr);gap:4px}
  .puzzle-survey-row{padding:5px;gap:8px;min-height:62px}.puzzle-survey-row>.puzzle-picture{width:43px;height:43px}.puzzle-voters{gap:3px}.puzzle-syllable-slots{gap:7px}.puzzle-syllable-slot{min-width:65px;min-height:56px;padding:5px 9px}.puzzle-syllable-chip{min-width:65px}.puzzle-syllable-leaf{width:95px;height:95px}
  .puzzle-completion{min-height:360px;padding:15px 0}.puzzle-completion p{font-size:15px}.friends-interface .screen-trace>.puzzle-trace-context{padding:8px 10px}
 }
@@ -229,7 +224,7 @@
 /* Three text roles throughout a task, including its secondary labels and controls. */
 :is(.puzzle-small,.puzzle-build-count,.puzzle-build-gallery small,.puzzle-story-card,.puzzle-story-card small,.puzzle-story-slot>b,.puzzle-group-result,.puzzle-completion p){font-size:var(--puzzle-context-size)}
 :is(.puzzle-reset,.puzzle-completion h2){font-size:var(--puzzle-prompt-size)}
-:is(.gap,.puzzle-firefly-slot,.puzzle-partner,.puzzle-story-slot:not(.puzzle-story-card)){font-size:var(--puzzle-score-size)}
+:is(.gap,.puzzle-partner,.puzzle-story-slot:not(.puzzle-story-card)){font-size:var(--puzzle-score-size)}
 
 /* Let the task use the available tablet height; keep answers in the lower part
    of the same page. Intrinsic minimum sizes preserve dense tasks and scrolling
@@ -268,7 +263,6 @@
  .puzzle-paper:has(>.puzzle-scene>.puzzle-read-text:only-child)>.puzzle-answers>.puzzle-answer{max-width:248px}
  .puzzle-paper:has(>.puzzle-scene>.puzzle-read-text:only-child)>.puzzle-answers>.puzzle-answer>.puzzle-picture{width:clamp(120px,24dvh,184px);height:clamp(120px,24dvh,184px)}
  /* Counted fish fill their groups instead of floating small in an empty panel. */
- .puzzle-compare .puzzle-berry-plate .puzzle-objects{max-width:360px}
 }
 .puzzle-woods { position:relative;display:block;width:100%;aspect-ratio:1 }
 .puzzle-woods>.puzzle-picture { position:absolute;width:64%;height:64%;left:0;top:4% }
@@ -316,9 +310,9 @@ body .screen-puzzle .puzzle-paper>.puzzle-scene>*{margin-top:0 !important;margin
 body .screen-puzzle .puzzle-paper>.puzzle-answers{margin:16px auto 0 !important}
 
 /* Innenkästchen alle gleich: helles Papier, eine Linie, eine Rundung */
-body .screen-puzzle :is(.puzzle-addition>section,.puzzle-matrix-row,.puzzle-picnic-bank,.puzzle-picnic-place,.puzzle-treasures>span,.puzzle-berry-plate,.puzzle-pattern-cell,.puzzle-number-card,.puzzle-firefly-slot,.puzzle-route-cell,.puzzle-mirror-cell,.puzzle-syllable-slot,.puzzle-neighbour-tile){
+body .screen-puzzle :is(.puzzle-addition>section,.puzzle-matrix-row,.puzzle-picnic-bank,.puzzle-picnic-place,.puzzle-treasures>span,.puzzle-pattern-cell,.puzzle-number-card,.puzzle-route-cell,.puzzle-mirror-cell,.puzzle-syllable-slot,.puzzle-neighbour-tile){
  background:var(--pv-card) !important;border:1px solid var(--pv-card-line) !important;border-radius:14px !important;box-shadow:none !important}
-body .screen-puzzle :is(.puzzle-pattern-cell.gap,.puzzle-firefly-slot.is-empty,.puzzle-syllable-slot:not(.filled),.puzzle-number-card[data-neighbour-slot]:not(.filled)){border:2px dashed #b39a70 !important}
+body .screen-puzzle :is(.puzzle-pattern-cell.gap,.puzzle-syllable-slot:not(.filled),.puzzle-number-card[data-neighbour-slot]:not(.filled)){border:2px dashed #b39a70 !important}
 body .screen-puzzle .puzzle-route-cell.hedge{background:#dfe6c4 !important}
 
 /* Eine Bildgrösse: im Rahmen und bei den Antworten */
@@ -328,11 +322,10 @@ body .screen-puzzle .puzzle-paper:has(>.puzzle-scene>.puzzle-read-text:only-chil
 body .screen-puzzle .puzzle-addition .puzzle-objects>.puzzle-picture{width:var(--pv-pic) !important;height:var(--pv-pic) !important;max-width:none !important;max-height:none !important;flex:none}
 /* Bilder, die eine Zelle füllen, bekommen die Zelle in Bildgrösse */
 body .screen-puzzle{--pv-cell:calc(var(--pv-pic) + 10px)}
-body .screen-puzzle :is(.puzzle-pattern-cell,.puzzle-treasures>span,.puzzle-firefly-slot,.puzzle-route-cell,.puzzle-mirror-cell){box-sizing:border-box;width:var(--pv-cell) !important;height:var(--pv-cell) !important;min-width:0 !important;min-height:0 !important;padding:4px !important;aspect-ratio:1}
+body .screen-puzzle :is(.puzzle-pattern-cell,.puzzle-treasures>span,.puzzle-route-cell,.puzzle-mirror-cell){box-sizing:border-box;width:var(--pv-cell) !important;height:var(--pv-cell) !important;min-width:0 !important;min-height:0 !important;padding:4px !important;aspect-ratio:1}
 body .screen-puzzle .puzzle-counter{width:var(--pv-pic) !important;height:var(--pv-pic) !important;min-width:0 !important;min-height:0 !important;padding:0 !important}
-body .screen-puzzle :is(.puzzle-pattern-cell,.puzzle-treasures>span,.puzzle-firefly-slot,.puzzle-route-cell,.puzzle-mirror-cell,.puzzle-counter) .puzzle-picture{width:100% !important;height:100% !important;position:static !important;inset:auto}
+body .screen-puzzle :is(.puzzle-pattern-cell,.puzzle-treasures>span,.puzzle-route-cell,.puzzle-mirror-cell,.puzzle-counter) .puzzle-picture{width:100% !important;height:100% !important;position:static !important;inset:auto}
 body .screen-puzzle :is(.puzzle-nuts,.puzzle-meadow){grid-template-columns:repeat(5,var(--pv-pic)) !important;max-width:none !important;justify-content:center;gap:8px !important}
-body .screen-puzzle .puzzle-firefly-slots{grid-template-columns:repeat(5,var(--pv-cell)) !important;max-width:none !important;justify-content:center}
 body .screen-puzzle .puzzle-route{grid-template-columns:repeat(var(--size),var(--pv-cell)) !important;max-width:none !important;justify-content:center}
 body .screen-puzzle .puzzle-treasures{grid-template-columns:repeat(4,var(--pv-cell)) !important;max-width:none !important;justify-content:center}
 body .screen-puzzle .puzzle-mirror{display:flex !important;justify-content:center;max-width:none !important}
@@ -356,7 +349,7 @@ body .screen-puzzle .puzzle-answers>.puzzle-answer.puzzle-word-answer:has(>.puzz
 @media(max-width:600px){
  body .screen-puzzle{padding:20px 12px !important}
  body .screen-puzzle .puzzle-paper>.puzzle-scene{padding:8px !important}
- body .screen-puzzle :is(.puzzle-firefly-slots,.puzzle-nuts,.puzzle-meadow,.puzzle-route,.puzzle-treasures){gap:4px !important}
+ body .screen-puzzle :is(.puzzle-nuts,.puzzle-meadow,.puzzle-route,.puzzle-treasures){gap:4px !important}
  body .screen-puzzle .puzzle-mirror{--pv-cell:46px;gap:6px !important}
  body .screen-puzzle .puzzle-mirror .puzzle-picture{width:100% !important;height:100% !important}
  body .screen-puzzle .puzzle-mirror-grid{gap:3px !important}
@@ -384,7 +377,7 @@ body .screen-puzzle .puzzle-mirror-line{flex:none;width:12px !important;min-heig
 
 /* Leere Felder überall gleich: helles Papier, 2 px gestrichelt, ohne Strich und Bogen.
    Ausnahme: die Buchstabenlücke beim Vokal-Rätsel bleibt im Text. */
-body .screen-puzzle :is(.gap,.puzzle-firefly-slot.is-empty,.puzzle-syllable-slot:not(.filled),.puzzle-number-card[data-neighbour-slot]:not(.filled),.puzzle-mirror-grid button.puzzle-mirror-cell:not(.filled)){
+body .screen-puzzle :is(.gap,.puzzle-syllable-slot:not(.filled),.puzzle-number-card[data-neighbour-slot]:not(.filled),.puzzle-mirror-grid button.puzzle-mirror-cell:not(.filled)){
  background:var(--pv-card) !important;border:2px dashed #b39a70 !important;border-radius:14px !important;color:#9a825e}
 body .screen-puzzle .puzzle-syllable-slot{padding:8px 14px !important}
 body .screen-puzzle .puzzle-syllable-slot::after{display:none !important}
@@ -411,7 +404,7 @@ body .screen-puzzle .puzzle-group-result{display:none !important}
 /* Spiegel flach: eine Fläche mit einer Linie, ohne Verlauf, Glanz oder Schatten */
 body .screen-puzzle .puzzle-mirror-line{background:#d3e1e3 !important;box-shadow:none !important;border:1px solid #9fb4b8;border-radius:6px !important}
 /* Bilder in Kästchen: ausdrücklich Kästchengrösse minus Rand (100 % ergibt in Raster-Knöpfen 0) */
-body .screen-puzzle :is(.puzzle-pattern-cell,.puzzle-treasures>span,.puzzle-firefly-slot,.puzzle-route-cell,.puzzle-mirror-cell)>.puzzle-picture{width:calc(var(--pv-cell) - 10px) !important;height:calc(var(--pv-cell) - 10px) !important}
+body .screen-puzzle :is(.puzzle-pattern-cell,.puzzle-treasures>span,.puzzle-route-cell,.puzzle-mirror-cell)>.puzzle-picture{width:calc(var(--pv-cell) - 10px) !important;height:calc(var(--pv-cell) - 10px) !important}
 /* Gegenstände merken: the check button and the later picture choices share one row height,
    so the remembered row stays where it was (the paper is centred on the screen). */
 body .screen-puzzle[data-game=treasure] .puzzle-paper>.puzzle-answers{min-height:calc(var(--pv-pic) + 28px) !important;align-items:center !important;align-content:center !important}
@@ -424,7 +417,7 @@ body .screen-puzzle{--pv-ok-bg:#e8efd6;--pv-ok-line:#7f9a48;--pv-ok-ring:0 0 0 2
 /* Gruppen bekommen keinen eigenen grünen Hintergrund */
 body .screen-puzzle .puzzle-scene :is(.puzzle-syllable-slots,.puzzle-picnic-friends,.puzzle-mirror-grid,.puzzle-neighbours).is-correct{background:transparent !important;border-color:transparent !important;box-shadow:none !important}
 /* die gelösten Teile werden grün wie eine richtige Antwortkachel */
-body .screen-puzzle .puzzle-scene :is(.puzzle-syllable-slots.is-correct>.puzzle-syllable-slot,.puzzle-picnic-friends.is-correct>.puzzle-picnic-place,.puzzle-mirror-grid.is-correct>.puzzle-mirror-cell.filled,.puzzle-number-card.is-correct,.puzzle-berry-plate.is-correct){
+body .screen-puzzle .puzzle-scene :is(.puzzle-syllable-slots.is-correct>.puzzle-syllable-slot,.puzzle-picnic-friends.is-correct>.puzzle-picnic-place,.puzzle-mirror-grid.is-correct>.puzzle-mirror-cell.filled,.puzzle-number-card.is-correct){
  background:var(--pv-ok-bg) !important;border:1px solid var(--pv-ok-line) !important;box-shadow:var(--pv-ok-ring) !important}
 /* die gefüllte Lücke in Muster, Reihe und Merkreihe wird grün wie die gewählte Antwort */
 body .screen-puzzle .puzzle-scene .puzzle-filled-gap{background:var(--pv-ok-bg) !important;border:1px solid var(--pv-ok-line) !important;box-shadow:var(--pv-ok-ring) !important;border-radius:var(--pv-r-cell,14px)}
@@ -446,8 +439,7 @@ body .screen-puzzle[data-game=neighbours] :is(.puzzle-neighbours .puzzle-number-
 body .screen-puzzle{--pv-gap:8px;--pv-mirror-cell:calc(var(--pv-pic) + 10px)}
 @media(max-width:600px){body .screen-puzzle{--pv-gap:4px;--pv-mirror-cell:46px}}
 body .screen-puzzle .puzzle-paper>.puzzle-scene{container-type:inline-size}
-body .screen-puzzle :is(.puzzle-firefly-slots,.puzzle-nuts,.puzzle-meadow,.puzzle-route,.puzzle-treasures){gap:var(--pv-gap) !important}
-body .screen-puzzle .puzzle-firefly-slots{--pv-cell:min(calc(var(--pv-pic) + 10px),calc((100cqi - 4 * var(--pv-gap)) / 5))}
+body .screen-puzzle :is(.puzzle-nuts,.puzzle-meadow,.puzzle-route,.puzzle-treasures){gap:var(--pv-gap) !important}
 body .screen-puzzle .puzzle-treasures{--pv-cell:min(calc(var(--pv-pic) + 10px),calc((100cqi - 3 * var(--pv-gap)) / 4))}
 body .screen-puzzle .puzzle-route{--pv-cell:min(calc(var(--pv-pic) + 10px),calc((100cqi - (var(--size) - 1) * var(--pv-gap)) / var(--size)))}
 body .screen-puzzle :is(.puzzle-nuts,.puzzle-meadow){--pv-count:min(var(--pv-pic),calc((100cqi - 4 * var(--pv-gap)) / 5));grid-template-columns:repeat(5,var(--pv-count)) !important}
@@ -482,15 +474,10 @@ body .screen-puzzle .puzzle-pattern:has(>:nth-child(12)) .puzzle-pattern-cell.ga
 /* ---- 9.4.44: release review 2026-11-25 ---- */
 /* B-3 On 320 px phones the fish and berry Rätsel keep every group and the answers on screen: their pictures
    shrink to 38 px there (berries 34 px) (exception table in design/RAETSEL-LAYOUT.md). */
-@media(max-width:340px){body .screen-puzzle:is([data-game=add],[data-game=compare]){--pv-pic:38px}body .screen-puzzle[data-game=picnic]{--pv-pic:34px}}
+@media(max-width:340px){body .screen-puzzle[data-game=picnic]{--pv-pic:34px}}
 /* C-6 The fish stand in rows of five, like acorns, ladybirds and the fly places, so 7 reads as 5 + 2 at a glance.
    Fewer than five stand in one centred row; a second row starts at the left, as on a Zwanzigerfeld. On tablets the
    fish are 56 px so two groups of five fit side by side; on phones the compared groups stand one above the other. */
-body .screen-puzzle:is([data-game=add],[data-game=compare]){--pv-fish:min(var(--pv-pic),calc((100cqi - 48px) / 5))}
-@media(min-width:601px){body .screen-puzzle:is([data-game=add],[data-game=compare]){--pv-fish:56px}}
-body .screen-puzzle :is(.puzzle-addition,.puzzle-compare) .puzzle-objects{display:grid !important;grid-template-columns:repeat(var(--pv-cols,5),var(--pv-fish)) !important;justify-content:center !important;gap:4px !important;width:auto !important;max-width:none !important;margin:0 auto !important}
-body .screen-puzzle :is(.puzzle-addition,.puzzle-compare) .puzzle-objects>.puzzle-picture{width:var(--pv-fish) !important;height:var(--pv-fish) !important;max-width:none !important;max-height:none !important}
-@media(max-width:600px){body .screen-puzzle .puzzle-compare{grid-template-columns:1fr !important}}
 
 /* ---- Entwicklung 10.2.2: Rätsel where the child acts and the forest answers (owner's picks, 21 Dec 2026) ---- */
 /* Groups never turn into a green band when solved; only their solved parts turn green (layout rule «Erfolg»). */
@@ -647,10 +634,6 @@ body .screen-puzzle .puzzle-picnic-berry.is-taken{display:block;visibility:hidde
  body .screen-puzzle .puzzle-answers>.puzzle-answer:has(>.puzzle-word-answer){flex:none;max-width:none;min-height:0;height:min(60px,calc((100dvh - 196px) / 3));padding:0 16px}
  body .screen-puzzle .puzzle-answer>.puzzle-word-answer{flex-direction:row;gap:14px}
  /* Fische: two groups of five side by side in the narrower frame. */
- body .screen-puzzle:is([data-game=add],[data-game=compare]){--pv-fish:min(44px,calc((100cqi - 84px) / 10))}
- body .screen-puzzle .puzzle-addition .puzzle-objects,body .screen-puzzle .puzzle-compare .puzzle-objects{gap:2px !important}
- body .screen-puzzle .puzzle-compare{gap:8px}
- body .screen-puzzle .puzzle-compare>.puzzle-berry-plate{padding:8px 4px !important;min-width:0}
  /* Reh: board and plan share the height; arrows and «Los!» stay in the left column. */
  body .screen-puzzle[data-game=robot]{--pv-pic:min(52px,calc((100dvh - 146px) / 4));--pv-plan:min(40px,calc((100cqi - 36px) / 10))}
  body .screen-puzzle .puzzle-plan{gap:4px;margin:0 auto}
@@ -672,7 +655,7 @@ body .screen-puzzle .puzzle-picnic-berry.is-taken{display:block;visibility:hidde
  body .screen-puzzle[data-game=neighbours]{--pv-num-w:88px;--pv-num-h:62px}
  body .screen-puzzle .puzzle-answers>.puzzle-answer:has(>.puzzle-picture){min-height:0;padding:7px !important}
  /* Zählen, Ergänzen, Reihen, Brücke: up to four or five rows share the height. */
- body .screen-puzzle:is([data-game=count],[data-game=rocket]){--pv-pic:min(52px,calc((100dvh - 80px) / 5))}
+ body .screen-puzzle[data-game=count]{--pv-pic:min(52px,calc((100dvh - 80px) / 5))}
  body .screen-puzzle[data-game=bridge] .puzzle-bridge-pile{gap:4px 12px}
  body .screen-puzzle :is(.puzzle-log,.puzzle-log-space){height:min(52px,calc((100dvh - 156px) / 4)) !important}
  /* Prüfung: the task number takes the place of the friend's name. */

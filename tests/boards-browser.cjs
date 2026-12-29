@@ -1,5 +1,5 @@
 /* Waage, Walduhr and the pool of the Fisch in the real forest: a round of five with a wrong try, hands turned by finger, trout let in and out, the ending, the way
-   back, unfinished work that is still there, and the Rätsel-Prüfung. The canvas always returns to the forest. */
+   back, frogs that leap on and off the Waage, unfinished work that is still there, and the Rätsel-Prüfung. The canvas always returns to the forest. */
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'/opt/codex/cua_node/lib/node_modules/playwright');
 const assert=require('node:assert/strict'),{installRemote}=require('./review-repository-support.cjs');
 const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
@@ -13,12 +13,14 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
   const open=()=>page.evaluate(g=>FK.go('board',{game:g,returnTo:'friends'}),game),S=page.locator('.screen-board'),low=page.locator('.bd-low');
   const rest=async n=>{await page.waitForFunction(n=>FK.friendsBoards.on&&!FK.friendsBoards.busy&&!document.querySelector('.bd-low').classList.contains('is-hidden')&&!document.querySelector('.bd-cover').classList.contains('is-on')&&!document.querySelector('.bd-tile.is-right')&&FK.puzzleRounds.start(document.querySelector('.screen-board').dataset.game).round===n,n,{polling:100});};
   const task=()=>page.evaluate(g=>{const s=FK.puzzleRounds.start(g);return {...s.questions[s.round],round:s.round,work:s.work};},game);
+  // The Waage shows cards and frogs in one round, so that it changes between the two and back.
+  if(game==='balance')await page.evaluate(()=>{const R=FK.puzzleRounds,s=R.start('balance'),all=FK.puzzleCatalogue.iterations('balance'),pick=['balance/8=5','rocket/9-5','compare/10-7','balance/8+4=6','rocket/9-6'].map(id=>all.find(it=>it.id===id));s.iterationIds=pick.map(it=>it.id);s.questions=pick.map(it=>JSON.parse(JSON.stringify(it.question)));R.save(s);});
   await open();
   // Once the cards are to be seen a tap counts, even while the picture still moves closer; a wrong card, taken off again.
   if(game==='balance'){await page.waitForFunction(()=>!document.querySelector('.bd-low').classList.contains('is-hidden'),null,{polling:50});const q=await page.evaluate(()=>FK.puzzleRounds.start('balance').questions[0]),v=q.choices.find(c=>c!==q.answer);
    await page.locator(`.bd-tile[data-answer="${v}"]`).evaluate(b=>b.click());await page.waitForFunction(v=>FK.puzzleRounds.start('balance').work.laid===v&&!FK.friendsBoards.busy,v);
    await page.evaluate(()=>{const S=FK.friendsBoards,c=S.board.toScreen(S.board.thing.slot()),p=document.querySelector('.bd-page').getBoundingClientRect();document.querySelector('.bd-touch').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,isPrimary:true,pointerId:5,clientX:p.left+c.x,clientY:p.top+c.y}));});
-   assert.equal(await page.evaluate(()=>FK.puzzleRounds.start('balance').work.laid),undefined,'a tap on the laid card takes it back');}
+   await page.waitForFunction(()=>FK.puzzleRounds.start('balance').work.laid===undefined&&!document.querySelector('.bd-tile.is-away,.bd-fly')&&FK.friendsBoards.board.thing.mine.v===null);} // a tap on the laid card takes it back to the others
   await rest(0);
   assert.equal(await page.evaluate(()=>document.querySelector('.bd-page>canvas')!==null),true,'the forest itself is the picture');
   assert.equal(await page.evaluate(()=>{const p=document.querySelector('.bd-page').getBoundingClientRect(),b=[...document.querySelectorAll('.bd-ask,.bd-answers .bd-tile,.bd-back button')].map(e=>e.getBoundingClientRect());return b.every(r=>r.left>=p.left&&r.right<=p.right&&r.top>=p.top&&r.bottom<=p.bottom);}),true,'question, cards and way back stand on the screen');
@@ -28,7 +30,11 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
     if(n===0){const wrong=q.choices.find(v=>v!==q.answer);await page.locator(`.bd-tile[data-answer="${wrong}"]`).tap();await page.waitForFunction(v=>FK.puzzleRounds.start('balance').work.laid===v&&!FK.friendsBoards.busy,wrong);assert.match(await S.locator('[role=status]').textContent(),/zu (schwer|leicht)/);assert.equal(Math.sign(await page.evaluate(()=>FK.friendsBoards.diff)),Math.sign(wrong-q.answer));
      await S.getByRole('button',{name:'Zurück zum Wald'}).tap();await page.waitForFunction(()=>FK.current()==='friends'&&!FK.friendsBoards.on);assert.equal(await page.evaluate(()=>document.querySelector('.bd-page canvas')),null,'the forest has its canvas back');
      await open();await rest(0);assert.equal((await task()).work.laid,wrong,'the laid card is still there');}
+    if(q.kind==='frogs'){ // a wrong number of frogs leaps and the scale stays crooked; the right number makes it level
+     const wrong=q.choices.find(v=>v!==q.answer);assert.equal(await page.evaluate(()=>FK.friendsBoards.board.landed.join()),[q.left,q.right].join());
+     await page.locator(`.bd-tile[data-answer="${wrong}"]`).tap();await page.waitForFunction(()=>/zu viele|zu wenige/.test(document.querySelector('.screen-board [role=status]').textContent));assert.notEqual(await page.evaluate(()=>FK.friendsBoards.board.thing.diff),0);}
     await page.locator(`.bd-tile[data-answer="${q.answer}"]`).tap();
+    if(q.kind==='frogs'){await page.waitForFunction(()=>document.querySelector('.bd-ask.is-good'));assert.equal(await page.evaluate(()=>FK.friendsBoards.board.thing.diff),0);}
    }else if(game==='add'){
     const pool=()=>page.evaluate(()=>{const B=FK.friendsBoards.board;return {swum:B.swum,opened:B.opened,trout:B.school.filter(f=>f.on&&f.z<1).length};}),card=v=>page.locator(`.bd-tile[data-answer="${v}"]`);
     assert.deepEqual(await pool(),{swum:false,opened:false,trout:q.a},'the pool starts with the first number');await page.locator('.bd-gate:not([hidden])').waitFor();
@@ -49,7 +55,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
    }
    await page.waitForFunction(()=>document.querySelector('.screen-board [role=status]').textContent.match(/passt|geschafft/));
   }
-  await page.waitForFunction(()=>window.finished.length===1);assert.deepEqual(await page.evaluate(()=>finished[0][0]),game==='add'?'fish':'owl');await page.waitForFunction(()=>FK.current()==='friends'&&!FK.friendsBoards.on);
+  await page.waitForFunction(()=>window.finished.length===1);assert.deepEqual(await page.evaluate(()=>finished[0][0]),{add:'fish',balance:'frog'}[game]||'owl');await page.waitForFunction(()=>FK.current()==='friends'&&!FK.friendsBoards.on);
   assert.equal(await page.evaluate(g=>FK.puzzleRounds.pending(g),game),false);assert.equal(await page.evaluate(()=>document.querySelectorAll('canvas').length>0&&!document.querySelector('.bd-page canvas')),true);
   assert.deepEqual(errors,[]);console.log('PASS',game,size.width+'×'+size.height);await context.close();
  };

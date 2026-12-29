@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   const FK = window.FK;
-  const TILE = '.learn-answer,.learn-button,.ff-answer,.rd-card,.puzzle-answer,.puzzle-berry-plate';
+  const TILE = '.learn-answer,.learn-button,.ff-answer,.rd-card,.puzzle-answer';
   const PAGE = '.learn-body,.rd-stage,.ff-illustrated-round,.puzzle-paper';
   const HOST = '.play-context>.forest-portrait,.ff-card-top>.ff-card-portrait,.puzzle-context>.forest-portrait';
   const TWIG = '.rd-step.cur,.ff-progress>span:not(.done),.woodland-progress-leaf:not(.done),.puzzle-progress>span.current';

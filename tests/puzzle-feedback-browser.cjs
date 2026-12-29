@@ -19,7 +19,6 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',out=process.en
  const counts=()=>active().locator('.puzzle-picnic-place').evaluateAll(nodes=>nodes.map(n=>n.querySelectorAll('.puzzle-picnic-berries .puzzle-picnic-berry').length));
  for(const width of [1080,390]){
   await page.setViewportSize({width,height:width===390?844:810});const mode=width===390?'touch':'mouse';
-  await preview('rocket','rocket/5-3');assert.equal(await active().locator('.puzzle-goal').count(),0);assert.equal(await active().locator('.puzzle-firefly-slot [data-subject="rhyme-fly"]').count(),3);assert.equal(await active().locator('.puzzle-firefly-slot.is-empty').count(),2);await page.screenshot({path:out+'/rocket-'+width+'.png'});
   // robot/2-3 starts at field 15 with two free fields to its left (rocks at 6 and 11, 23 Nov routes).
   await preview('robot','robot/2-3');assert.equal(await active().getByRole('button',{name:'Weg zurücksetzen',exact:true}).count(),0);const arrows=await active().locator('.puzzle-arrow').evaluateAll(nodes=>nodes.map(n=>({width:n.getBoundingClientRect().width,path:n.querySelector('path').getAttribute('d'),stroke:n.querySelector('path').getAttribute('stroke-width')})));assert.equal(arrows.length,4);assert.ok(arrows.every(n=>n.width>=64&&n.path===arrows[0].path&&n.stroke===arrows[0].stroke));
   const left=active().getByRole('button',{name:'Nach links',exact:true}),post=active().locator('.puzzle-route-cell.post');
@@ -36,7 +35,6 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',out=process.en
   await number(1).click();assert.equal((await target(0).innerText()).trim(),'1');
   assert.equal(await number(3).evaluate(el=>el.classList.contains('is-retry')),false,'filling «davor» clears the ring: 3 can be the number after');assert.equal(await number(4).evaluate(el=>el.classList.contains('is-retry')),false);
   await number(3).click();assert.equal((await target(1).innerText()).trim(),'3');assert.equal(await page.evaluate(()=>FK.puzzleReview.status('neighbours','neighbours/2-both').status),'approved');
-  await preview('compare','compare/1-1');assert.equal(await active().locator('.puzzle-compare small').count(),0);
   await preview('treasure','treasure/0-1');
   await active().getByRole('button',{name:'Ich habe sie mir gemerkt',exact:true}).click();assert.equal(await active().locator('.puzzle-look-again').count(),0);
   const sizes=await active().evaluate(root=>[root.querySelector('.puzzle-treasures .puzzle-picture'),root.querySelector('.puzzle-answer .puzzle-picture')].map(n=>{const r=n.getBoundingClientRect();return [r.width,r.height];}));assert.deepEqual(sizes[0],sizes[1]);
