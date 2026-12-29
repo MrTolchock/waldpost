@@ -38658,6 +38658,15 @@
       "at": "2026-12-29T20:04:53.260Z",
       "seen": true,
       "operation": "e90057b2-3544-4ea7-acd4-c21443ab5860"
+    },
+    "subtract/5-4@6c27fc0b2286dcf5": {
+      "key": "subtract/5-4",
+      "revision": "6c27fc0b2286dcf5",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-29T20:05:15.126Z",
+      "seen": true,
+      "operation": "f6bef48b-11f7-4eb4-afbf-eaf441ff8a9a"
     }
   },
   "history": [
