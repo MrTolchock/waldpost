@@ -15,6 +15,7 @@ const root=path.resolve(folder),types={html:'text/html',js:'text/javascript',web
   const page=await browser.newPage({viewport:{width,height}});page.on('pageerror',e=>errors.add(e.message));page.on('console',m=>{if(m.type()==='error'&&!/ERR_|Failed to load resource/.test(m.text()))errors.add(m.text());});
   await page.route(/googleapis|gstatic/,r=>r.abort());await page.goto(`http://127.0.0.1:${server.address().port}/index.html#test`);
   const loaded=()=>page.waitForFunction('document.getElementById("wait").hidden||/could not start/.test(document.getElementById("msg").textContent)',null,{timeout:180e3}),wide=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);if(wide)errors.add(`${device}: the page is wider than the screen`);
+  if(await page.$('#begin')){await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:`/tmp/proposal-films-${device}.png`,fullPage:true});await page.click('#begin');}
   await loaded();const states=await page.evaluate(()=>[...document.querySelectorAll('#which button')].map(b=>b.dataset.v).reverse()),places=await page.evaluate(()=>[...document.querySelectorAll('#spot button')].map(b=>b.textContent));
   for(const state of states.length?states:['new']){
    if(state==='today'){await page.click('#which button[data-v=today]');await loaded();}

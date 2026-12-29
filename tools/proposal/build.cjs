@@ -13,6 +13,9 @@
     "rain": 0.8,                      optional, keeps it raining
     "today": true,                    false when there is nothing to compare with
     "secrets": ["birch"],             optional: only these little secrets, as in tests/forest-preview.html
+    "intro": ["What to answer."], "films": [{"file": "tree.mp4", "title": "Tap a tree", "text": "Leaves fall."}],
+                                      optional: numbered short films above the forest, each with a tree.jpg beside it as its first picture;
+                                      the forest then starts only at a button
     "pictures": [{"file": "/tmp/new.jpg", "text": "Vorschlag"}]}     optional, below the forest
 
    Vorschlag is the working tree, Heute a commit (origin/dev). Publish every file of the page folder. `index.html#test` leaves the
@@ -24,7 +27,8 @@ const escape=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 /** The page's text from its description. */
 function page(plan,html){
  const pictures=(plan.pictures||[]).map((p,i)=>`<figure><img src="./img/${i}${path.extname(p.file)}" alt="${escape(p.text)}"><figcaption>${escape(p.text)}</figcaption></figure>`).join('');
- const fill={TITLE:escape(plan.title),ABOUT:(plan.about||[]).map(p=>`<p>${escape(p)}</p>`).join(''),PICTURES:pictures?`<section class="pair">${pictures}</section>`:'',PLAN:JSON.stringify({places:plan.places,time:plan.time??.4,rain:plan.rain,today:plan.today!==false,secrets:plan.secrets}).replace(/</g,'\\u003c')};
+ const films=(plan.films||[]).length?`<main class="films"><section>${(plan.intro||[]).map(p=>`<p>${escape(p)}</p>`).join('')}<ol>${plan.films.map((f,i)=>`<li><video src="./film/${path.basename(f.file)}" poster="./film/${path.basename(f.file,'.mp4')}.jpg" muted loop playsinline preload="metadata" aria-label="${escape(f.title)}"></video><h3>${i+1}. ${escape(f.title)}</h3><p>${escape(f.text)}</p></li>`).join('')}</ol></section></main>`:'';
+ const fill={TITLE:escape(plan.title),ABOUT:(plan.about||[]).map(p=>`<p>${escape(p)}</p>`).join(''),PICTURES:pictures?`<section class="pair">${pictures}</section>`:'',FILMS:films,PLAN:JSON.stringify({films:!!films,places:plan.places,time:plan.time??.4,rain:plan.rain,today:plan.today!==false,secrets:plan.secrets}).replace(/</g,'\\u003c')};
  return html.replace(/\{\{(\w+)\}\}/g,(all,k)=>k in fill?fill[k]:all);
 }
 /** Bundles one state; its files go to <out>/<name>/, because Heute and Vorschlag may differ in a file of the same name. */
@@ -49,6 +53,7 @@ async function main(){
   try{run('git',['archive','-o',tar,ref,'js','vendor','assets/characters','assets/audio','assets/meadow','assets/factory','assets/forest-friends']);run('tar',['-xf',tar,'-C',old]);await pack('today',old,out,esbuild);}finally{fs.rmSync(old,{recursive:true,force:true});}
  }
  (plan.pictures||[]).forEach((p,i)=>fs.copyFileSync(path.resolve(path.dirname(file),p.file),path.join(out,'img',i+path.extname(p.file))));
+ if(plan.films){fs.mkdirSync(path.join(out,'film'),{recursive:true});for(const f of plan.films)for(const g of [f.file,f.file.replace(/mp4$/,'jpg')])fs.copyFileSync(path.resolve(path.dirname(file),g),path.join(out,'film',path.basename(g)));}
  fs.copyFileSync(path.join(__dirname,'play.js'),path.join(out,'play.js'));fs.writeFileSync(path.join(out,'index.html'),page(plan,fs.readFileSync(path.join(__dirname,'page.html'),'utf8')));
  const files=fs.readdirSync(out,{recursive:true,withFileTypes:true}).filter(e=>e.isFile()).map(e=>path.join(e.parentPath,e.name));
  // the list for publishing, so that nobody has to write it

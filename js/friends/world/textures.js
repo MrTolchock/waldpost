@@ -71,6 +71,10 @@ export const BENDS = 8;
 export const bendAt = {value: Array.from({length: BENDS}, () => 0).map(() => new THREE.Vector4(1e4, 1e4, 1, 0))};
 /** How far from Fuchs the last of those places reaches (m): plants beyond it need not look at them. */
 export const bendReach = {value: 1e6};
+/** Breaths of wind that run out over the ground from where a finger or Fuchs touched it: [x, z, age (s), strength 0…1] (touches.js). */
+export const breezeAt = {value: Array.from({length: 5}, () => new THREE.Vector4(0, 0, 9, 0))};
+/** The tree that somebody has tapped: [x, z, age (s), strength]: its crown shivers (touches.js). */
+export const shakeAt = {value: new THREE.Vector4(1e4, 1e4, 9, 0)};
 /** The wind in the plants and leaves: [time, strength 0…1] (forest3d.js: slow gusts, more in rain and up high). */
 export const windAt = {value: new THREE.Vector2(0, 0)};
 /** The shade of the leaves above, moving with the wind: [offset x, offset z, strength 0…1, 1 / size] (forest3d.js). */
@@ -89,12 +93,22 @@ const BEND = `#include <begin_vertex>
   vec3 ffW = (modelMatrix * vec4(transformed, 1.)).xyz;
 #endif
   ffDw = ffW.xz;
-  float ffK = fract(MAP_UV.y * 4.); ffK *= ffK;
+  float ffK = fract(MAP_UV.y * 4.); ffK *= ffK; float ffLoose = ffK;
   // the wind: a slow sway that travels across the ground in waves, and a quicker flutter on top
   float ffPh = ffWind.x * 1.6 + ffW.x * .32 + ffW.z * .24, ffAmp = ffWind.y * (.05 + .04 * sin(ffWind.x * .37 + ffW.x * .06 + ffW.z * .05));
   transformed.x += (sin(ffPh) * .8 + sin(ffPh * 2.7 + ffW.z) * .2) * ffAmp * ffK; transformed.z += cos(ffPh * .8 + ffW.x * .5) * ffAmp * .45 * ffK;
   if (distance(ffW.xz, ffBend[0].xy) < ffBendReach) for (int i = 0; i < 8; i++) { vec4 b = ffBend[i]; vec2 d = ffW.xz - b.xy; float l = length(d), p = b.w * (1. - smoothstep(b.z * .3, b.z, l)) * ffK;
-    if (b.w > 1.9) { if (l < b.z) transformed.y -= 900.; } else if (b.w > 1.5) transformed.y -= (.3 + 1.2 * sqrt(ffK)) * (1. - smoothstep(b.z * .7, b.z * 1.1, l)); else if (l > .001) { transformed.xz += d / l * p * .32; transformed.y -= p * .16; } } }
+    if (b.w > 1.9) { if (l < b.z) transformed.y -= 900.; } else if (b.w > 1.5) transformed.y -= (.3 + 1.2 * sqrt(ffK)) * (1. - smoothstep(b.z * .7, b.z * 1.1, l)); else if (l > .001) { transformed.xz += d / l * p * .32; transformed.y -= p * .16; } }
+  // a breath of wind: its front runs out at 4.5 m/s, and each plant it has reached leans away, swings back and comes to rest
+  vec3 ffPush = vec3(0.);
+  for (int i = 0; i < 5; i++) if (ffBreeze[i].w > 0.) { vec4 b = ffBreeze[i]; vec2 d = ffW.xz - b.xy; float l = length(d), t = b.z - l / 4.5, far = 1.1 + 2.5 * b.w; if (t > 0. && l < far && l > .001) ffPush.xz += d / l * b.w * (1. - smoothstep(far * .35, far, l)) * sin(t * 8.5) * exp(-t * 2.3) * ffK; }
+  if (ffShake.w > 0.) { float l = distance(ffW.xz, ffShake.xy); if (l < 5.) ffPush += vec3(sin(ffShake.z * 21. + ffW.y * 2.1 + ffW.x), .7 * sin(ffShake.z * 25. + ffW.x * 1.7), cos(ffShake.z * 19. + ffW.z * 2.3)) * ffShake.w * .13 * min(1., ffShake.z * 12.) * exp(-ffShake.z * 2.6) * (1. - smoothstep(3.4, 5., l)) * ffLoose; }
+  if (dot(ffPush, ffPush) > 1e-7) {
+    ffPush.xz *= .62; ffPush.y -= dot(ffPush.xz, ffPush.xz) * .9;
+#ifdef USE_INSTANCING
+    mat3 ffTo = mat3(instanceMatrix); ffPush = vec3(dot(ffTo[0], ffPush) / max(dot(ffTo[0], ffTo[0]), 1e-4), dot(ffTo[1], ffPush) / max(dot(ffTo[1], ffTo[1]), 1e-4), dot(ffTo[2], ffPush) / max(dot(ffTo[2], ffTo[2]), 1e-4));
+#endif
+    transformed += ffPush; } }
 #endif`;
 const NOISE = '\nfloat ffNoise(vec2 p){return fract(52.9829189*fract(dot(floor(p),vec2(.06711056,.00583715))));}';
 const NEAR_COMMON = '#include <common>\nuniform vec3 ffFox;\nuniform float ffClose;' + NOISE;
@@ -168,7 +182,7 @@ export function patch(material, {foliage = false, near = false, rock = null, dap
     if (floor) { sh.uniforms.ffFloor = {value: floor}; sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D ffFloor;').replace('#include <color_fragment>', `#include <color_fragment>
  { float ffF = texture2D(ffFloor, ffRw.xz * .47).r; float ffN = (1. - smoothstep(3.5, 11., vViewPosition.z)) * (1. - ffRk) * (1. - smoothstep(.55, .8, min(diffuseColor.r, diffuseColor.b))); diffuseColor.rgb *= mix(1., clamp(1. + (ffF - .48) * 2.3, .5, 1.6), ffN); }`); }
     if (near) { sh.uniforms.ffFox = foxView; sh.uniforms.ffClose = closeBy; sh.fragmentShader = sh.fragmentShader.replace('#include <common>', NEAR_COMMON).replace('#include <clipping_planes_fragment>', NEAR_CLIP); }
-    if (foliage) { sh.fragmentShader = leafFragment(sh.fragmentShader).replace('#include <common>', '#include <common>\nvarying vec3 leafSun, leafSky;'); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 leafSun, leafSky;\n#include <lights_pars_begin>').replace('#include <fog_vertex>', LEAF_LIGHT.replace('FF_SHADE', dapple ? 'ffDapple(ffShade, ffSun, ffDw)' : 'vec3(1.)')); sh.uniforms.ffBend = bendAt; sh.uniforms.ffBendReach = bendReach; sh.uniforms.ffWind = windAt; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvec2 ffDw = vec2(0.);\nuniform vec4 ffBend[8];\nuniform float ffBendReach;\nuniform vec2 ffWind;').replace('#include <begin_vertex>', near ? BEND.replace('ffK *= ffK;', 'ffK = 0.;') : BEND);   // (the crowns' cards hang still)
+    if (foliage) { sh.fragmentShader = leafFragment(sh.fragmentShader).replace('#include <common>', '#include <common>\nvarying vec3 leafSun, leafSky;'); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 leafSun, leafSky;\n#include <lights_pars_begin>').replace('#include <fog_vertex>', LEAF_LIGHT.replace('FF_SHADE', dapple ? 'ffDapple(ffShade, ffSun, ffDw)' : 'vec3(1.)')); sh.uniforms.ffBend = bendAt; sh.uniforms.ffBendReach = bendReach; sh.uniforms.ffWind = windAt; sh.uniforms.ffBreeze = breezeAt; sh.uniforms.ffShake = shakeAt; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvec2 ffDw = vec2(0.);\nuniform vec4 ffBend[8];\nuniform float ffBendReach;\nuniform vec2 ffWind;\nuniform vec4 ffBreeze[5];\nuniform vec4 ffShake;').replace('#include <begin_vertex>', near ? BEND.replace('ffK *= ffK; float ffLoose = ffK;', 'ffK = 0.; float ffLoose = 1.;') : BEND);   // (the crowns' cards hang still)
       if (near) sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', GONE);
       else { sh.uniforms.ffLens = lensAt; sh.fragmentShader = sh.fragmentShader.replace('#include <common>', LENS_COMMON).replace('#include <clipping_planes_fragment>', LENS_CLIP); } }
   };
