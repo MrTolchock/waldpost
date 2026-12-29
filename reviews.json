@@ -41808,6 +41808,24 @@
       "at": "2026-12-29T21:13:27.454Z",
       "seen": true,
       "operation": "56dee78a-0764-48ab-a190-ac07ec7baaf4"
+    },
+    "compare/6-3@5b5b4e1d53bb69dd": {
+      "key": "compare/6-3",
+      "revision": "5b5b4e1d53bb69dd",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-29T21:13:33.381Z",
+      "seen": true,
+      "operation": "f4d72c3c-99f7-4b05-baeb-efe9b20875b3"
+    },
+    "compare/7-6@816fe8fda84ae87f": {
+      "key": "compare/7-6",
+      "revision": "816fe8fda84ae87f",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-29T21:13:39.436Z",
+      "seen": true,
+      "operation": "9f6ba434-cfb7-4905-901d-095a23527564"
     }
   },
   "history": [
