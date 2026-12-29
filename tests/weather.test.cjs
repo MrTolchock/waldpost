@@ -38,3 +38,24 @@ test('a shower can be started and stopped at once (development)', async () => {
   w.force(true, true); for (let i = 0; i < 2000; i++) w.step(1); assert.equal(w.state.rain, 1, 'kept rain does not end by itself');
   w.force(true); for (let i = 0; i < 125; i++) w.step(1); assert.equal(w.state.phase, 'dry', 'let go, the shower ends as usual');
 });
+
+// 29 Dec 2026: since version 13 every thank-you began the dry time anew, so in a game with a thank-you every few minutes it never rained.
+test('thank-yous every two minutes do not put off the showers', async () => {
+  const {createWeather} = await load('js/friends/weather.js');
+  for (const seed of [7, 99, 2024, 31337]) {
+    const w = createWeather({random: seeded(seed)}); let rained = 0;
+    for (let round = 0; round < 7; round++) {
+      for (let t = 0; t < 110; t += .1) if (w.step(.1).rain > .5) rained += .1;
+      w.hold(); for (let t = 0; t < 25; t += .1) assert.equal(w.step(.1).rain, 0, 'dry during the thank-you'); w.release(); w.release();
+    }
+    assert.ok(rained > 40, 'seconds of rain in the game: ' + rained.toFixed(0));
+  }
+});
+
+test('a shower goes on after a thank-you, eased in again', async () => {
+  const {createWeather} = await load('js/friends/weather.js'), w = createWeather({random: seeded(1)});
+  w.force(true); for (let i = 0; i < 200; i++) w.step(.1); const left = w.state.left;
+  w.hold(); w.hold(); assert.equal(w.state.rain, 0); assert.equal(w.state.wet, 0); w.step(1); w.release();
+  assert.equal(w.state.left, left, 'the clock stood still'); assert.equal(w.state.phase, 'rain'); assert.ok(w.state.wet > .99);
+  assert.ok(w.step(.1).rain < .02); for (let i = 0; i < 130; i++) w.step(.1); assert.equal(w.state.rain, 1);
+});

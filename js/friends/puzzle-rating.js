@@ -46,13 +46,16 @@
     const ready=(id,item,items)=>!gentle()||expect(id,item,items)>=GENTLE.floor;
     /* The Aufgabe whose chance is closest to the target. Near ties (within 0.04) are drawn with rand; Aufgaben seen
        in the last round come last. recent: a Set of those, or a Map with a penalty per Aufgabe. When she is ready for
-       none, the easiest ones are left. */
-    function choose(id,candidates,goal,rand=Math.random,recent=new Set(),items=candidates){
+       none, the easiest ones are left. narrow: a last choice among those, for variety; for the kindergarten child it never
+       leads to a higher Stufe than the Aufgabe she would get without it. */
+    function choose(id,candidates,goal,rand=Math.random,recent=new Set(),items=candidates,narrow=pool=>pool){
       if(!candidates.length)return null;
       let pool=candidates.filter(it=>ready(id,it,items));
       if(!pool.length){const low=Math.min(...candidates.map(it=>rank(id,it)));pool=candidates.filter(it=>rank(id,it)===low);}
       const penalty=it=>recent.get?recent.get(it.id)||0:recent.has(it.id)?1:0;
-      const scored=pool.map(it=>({it,d:Math.abs(expect(id,it,items)-goal)+penalty(it)})).sort((a,b)=>a.d-b.d);
+      const score=pool=>pool.map(it=>({it,d:Math.abs(expect(id,it,items)-goal)+penalty(it)})).sort((a,b)=>a.d-b.d);
+      if(gentle()){const most=rank(id,score(pool)[0].it);pool=pool.filter(it=>rank(id,it)<=most);}
+      const scored=score(narrow(pool));
       const close=scored.filter(x=>x.d<=scored[0].d+0.04);
       return close[Math.floor(rand()*close.length)%close.length].it;
     }
@@ -90,7 +93,7 @@
       seed,
       record(id,itemId,answer){const item=find(id,itemId);if(!item)return null;const r=engine.record(id,item,answer,items(id));store();return r;},
       target:(id,index)=>engine.target(id,index),
-      choose:(id,candidates,goal,rand,recent)=>engine.choose(id,candidates,goal,rand,recent,items(id)),
+      choose:(id,candidates,goal,rand,recent,narrow)=>engine.choose(id,candidates,goal,rand,recent,items(id),narrow),
       expect:(id,item)=>engine.expect(id,item,items(id)),
       ready:(id,item)=>engine.ready(id,item,items(id)),
       // Stufen of which she has answered at least one Aufgabe.

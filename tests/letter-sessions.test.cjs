@@ -71,6 +71,21 @@ test('letters in a row train different skills for both children and every friend
   for(let i=0;i<seen.length;i+=size)assert.equal(new Set(seen.slice(i,i+size).map(x=>x[0])).size,size);
  }
 });
+// Andreas, 29 Dec 2026: the Eisvogel came twice with the same Rätsel in one game of seven letters.
+test('no friend comes twice in one game while others have not had a letter',()=>{
+ for(const [friends,limits] of [[FIRST,[3,5,7,10,12]],[YOUNG,[3,5,6]]])for(const limit of limits)for(let run=0;run<12;run++){
+  const {state:s}=fixture(undefined,{puzzleHosts:()=>Object.keys(friends),skill:host=>friends[host][0]});let last=null;
+  for(let game=0;game<6;game++){
+   assert.ok(s.startLetterSession(limit));const seen=[];
+   for(let n=0;n<limit;n++){assert.ok(s.openLetter());const host=s.mail().host,now=friends[host][0];assert.notEqual(now,last,'different skills in a row');last=now;seen.push(host);assert.ok(s.completeMail(host));}
+   assert.equal(new Set(seen).size,limit,seen.join(' '));assert.ok(s.beginSleep());assert.ok(s.finishLetterSession());
+  }
+ }
+});
+test('a game in progress saved before the friends were remembered goes on',()=>{
+ const {state:s,storage}=fixture();s.startLetterSession(5);s.openLetter();const old=s.get();delete old.mail.session.hosts;storage.setItem(s.key,JSON.stringify(old));
+ const r=create({storage,content}),host=r.mail().host;assert.equal(r.blocked,false);assert.ok(r.completeMail(host));assert.deepEqual(r.mail().session.hosts,[host]);assert.ok(r.openLetter());
+});
 test('a journey saved before the skill rotation keeps its open letter, its bag and its progress',()=>{
  for(const phase of ['den-letter','to-friend','to-mailman']){
   const {state:s,storage}=fixture(),old=s.get();delete old.mail.skills;Object.assign(old.mail,{phase,host:'owl',remaining:['badger','fish','bird'],index:7,completed:7});old.mail.session.completed=phase==='den-letter'?0:1;storage.setItem(s.key,JSON.stringify(old));
