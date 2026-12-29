@@ -41790,6 +41790,24 @@
       "at": "2026-12-29T21:13:13.688Z",
       "seen": true,
       "operation": "a1fa2733-0ce6-4a6f-96d7-632aee8b5e76"
+    },
+    "compare/5-3@4d77a38e9a78e9dc": {
+      "key": "compare/5-3",
+      "revision": "4d77a38e9a78e9dc",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-29T21:13:20.436Z",
+      "seen": true,
+      "operation": "1c723084-4e50-43b0-9888-69098534131e"
+    },
+    "compare/5-6@2c6ff6a5248732ff": {
+      "key": "compare/5-6",
+      "revision": "2c6ff6a5248732ff",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-29T21:13:27.454Z",
+      "seen": true,
+      "operation": "56dee78a-0764-48ab-a190-ac07ec7baaf4"
     }
   },
   "history": [
