@@ -41754,6 +41754,24 @@
       "at": "2026-12-29T21:12:49.925Z",
       "seen": true,
       "operation": "939e61bb-d256-4382-ae93-35d6a16d043d"
+    },
+    "compare/2-4@cd6a3fc04594d47c": {
+      "key": "compare/2-4",
+      "revision": "cd6a3fc04594d47c",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-29T21:12:55.865Z",
+      "seen": true,
+      "operation": "5b5831cd-58e5-4fed-8b7d-f468726c67d0"
+    },
+    "compare/3-2@be279ae54e1b57ff": {
+      "key": "compare/3-2",
+      "revision": "be279ae54e1b57ff",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-29T21:13:02.106Z",
+      "seen": true,
+      "operation": "a08900c6-854c-4e65-a841-6f4066cf4543"
     }
   },
   "history": [
