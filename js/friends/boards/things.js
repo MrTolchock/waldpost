@@ -21,7 +21,8 @@ function surroundings(renderer) {
   const from = new THREE.PMREMGenerator(renderer), old = renderer.getRenderTarget(), made = from.fromScene(s, .02).texture; from.dispose(); renderer.setRenderTarget(old); t.dispose(); return made;
 }
 export function createThings(P, renderer) {
-  const env = surroundings(renderer), plain = P.std, shiny = o => ({envMap: env, envMapIntensity: (o.metalness || 0) > .5 ? 1.25 : .30 * (1 - (o.roughness ?? .62)) ** 1.6}); P = {...P, std: o => plain({...shiny(o), ...o})}; P.brass = new THREE.MeshStandardMaterial({fog: false, color: '#e3a93c', roughness: .27, metalness: .88, envMap: env, envMapIntensity: 1.15});
+  // Without a renderer (the list of the Igel, finds.js) nothing mirrors and P stays as it is.
+  if (renderer) { const env = surroundings(renderer), plain = P.std, shiny = o => ({envMap: env, envMapIntensity: (o.metalness || 0) > .5 ? 1.25 : .30 * (1 - (o.roughness ?? .62)) ** 1.6}); P = {...P, std: o => plain({...shiny(o), ...o})}; P.brass = new THREE.MeshStandardMaterial({fog: false, color: '#e3a93c', roughness: .27, metalness: .88, envMap: env, envMapIntensity: 1.15}); }
   const kinds = new Map(), std = (color, roughness = .7, o = {}) => { const key = color + roughness + JSON.stringify(o); if (!kinds.has(key)) kinds.set(key, P.std({color, roughness, emissive: color, emissiveIntensity: .1, ...o})); return kinds.get(key); }, steel = std('#dfe4e6', .25, {metalness: .92, emissive: '#000000'});
   const own = (roughness = .7, o = {}) => std('#ffffff', roughness, {vertexColors: true, emissiveIntensity: 0, side: THREE.DoubleSide, ...o});
   const group = (...l) => { const g = new THREE.Group(); g.add(...l); return g; }, at = (o, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => { o.position.set(x, y, z); o.rotation.set(rx, ry, rz); return o; };
