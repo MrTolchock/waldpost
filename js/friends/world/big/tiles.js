@@ -168,7 +168,6 @@ export function* buildBigTile(world, look, i, j, ring) {
     }
   }
   yield 'flowers';
-  const blossoms = [];   // where they stand, for touches.js: [x, y, z, kind] each
   { // drifts of flowers: four kinds in the woods; the meadow adds poppies and cornflowers and many more of each
     const kinds = [[ATLAS.daisy, t.flower, 1, 0], [ATLAS.buttercup, t.flower, 1, .05], [ATLAS.bell, t.bell, 1.15, 0], [ATLAS.campion, t.flower, 1, 0], [ATLAS.poppy, t.flower, 1.25, .1], [ATLAS.cornflower, t.flower, 1.05, .08]];
     for (let kind = 0; kind < kinds.length; kind++) {
@@ -181,11 +180,10 @@ export function* buildBigTile(world, look, i, j, ring) {
         if (drift < lerp(.58, .47, md) || R() > (meadowOnly ? md : lerp(.3 / per, 1, md)) || R() < bm.spruce * .8 + bm.rock * .7 + bm.swamp * .8) continue;
         if (world.blocked(x, z, 0) || T.onCrossing(x, z)) continue;
         const sc = size * (.8 + R() * .5) * (1 + md * .25);
-        foliage.add(tpl, {x, y: h + lift + md * .12, z, ry: R() * TAU, sx: sc, sy: sc * (1 + md * .5), sz: sc, cell: cellUv, up: true}); blossoms.push(x, h + lift + md * .12 + .2 * sc * (1 + md * .5), z, kind);
+        foliage.add(tpl, {x, y: h + lift + md * .12, z, ry: R() * TAU, sx: sc, sy: sc * (1 + md * .5), sz: sc, cell: cellUv, up: true});
       }
     }
   }
-  group.userData.flowers = new Float32Array(blossoms);
   yield 'ferns';
   for (let k = 0, n = Math.round(area * (.3 + .35 * mix.spruce)); k < n; k++) {
     const [x, z] = spot(), s0 = T.site(x, z); if (!dry(s0, .5) || T.snow(x, z) > .05) continue; const h = s0.h, nearWater = s0.sd - s0.sw / 2 < 1.6;

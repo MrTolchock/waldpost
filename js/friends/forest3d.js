@@ -30,7 +30,6 @@ import {createSwim} from './world/swim.js';
 import {createFinds} from './world/finds.js';
 import {createSecrets} from './world/secrets/index.js';
 import {createNearGrass} from './world/near-grass.js';
-import {createTouches} from './world/touches.js';
 import {createWaterLife} from './world/water-life.js';
 import {waterNow} from './world/big/water.js';
 import {createMirror} from './world/big/mirror.js';
@@ -403,7 +402,6 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   for (const [k, p] of Object.entries(visits.all)) TAPPED[k] = ['in', 0, 1.0, p.size];
   // the little secrets: dandelions, leaves, a boat of bark (world/secrets)
   const secrets = createSecrets({scene, world: WORLD, look, groundY, gear, cue, spray: visits.spray, drop: (x, z, s) => waterLife.drop(x, z, s), puff}, secretKinds); Object.assign(TAPPED, secrets.tapped);
-  const touches = software ? null : createTouches({scene, world: WORLD, groundY, near: nearGrass, tiles: () => streamer.flowers(), cue, spray: visits.spray, ring: (x, z, s) => waterLife.drop(x, z, s), random: rng(451)});   // the forest answers a finger and his feet
   const things = [...seats, {kind: 'log', ...through.along(0), touch: [-1.3, -.45, .45, 1.3].map(t => { const {x, z} = through.along(t); return [x, groundY(x, z) + .75, z, 1]; })}, ...spots.filter(p => TAPPED[p.kind] && p.kind !== 'log').map(p => ({...p, berry: WORLD.layout.WONDERS.find(w => w.x === p.x && w.z === p.z)?.berry})), ...Object.entries(visits.all).map(([kind, p]) => ({kind, x: p.hole.x, z: p.hole.z, up: p.up, stand: p.stand, touch: p.touch, inCave: !!p.cave})), ...secrets.things];
   { const w = WORLD.layout.WONDERS.find(q => q.kind === 'ring'); if (w) for (let k = 0; k < 12; k++) things.push({kind: 'ring', x: w.x + Math.cos(k / 12 * TAU) * 1.35, z: w.z + Math.sin(k / 12 * TAU) * 1.35}); }
   const seen = new THREE.Vector3();
@@ -568,6 +566,8 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
   let destination = null, path = [], arrival = null, near = null, lastSample = 0, lastPuff = 0, narrow = false, width = 1, height = 1, speedScale = 1, stuck = 0, replans = 0;
   const stuckAt = new THREE.Vector2();
   const calm = () => !!window.FK.reduced;
+  /** A finger on water: a ring runs out and a few drops jump. */
+  function rippleAt(p) { waterLife.drop(p.x, p.z, 1); visits.spray.ring(p.x, p.y + .025, p.z, 1.1, 1.3); visits.spray.burst(p.x, p.y + .02, p.z, 10, {out: .7, up: 2.6, wide: .06, floor: p.y, drop: .06}); cue('plop', .45); }
   const focus = new THREE.Vector3(), raycaster = new THREE.Raycaster(), floor = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
   function clear(a, b, skipStart = false) { const d = Math.hypot(b.x - a.x, b.z - a.z), n = Math.max(2, Math.ceil(d / .3)); for (let i = skipStart ? 1 : 0; i <= n; i++) { const t = i / n; if (skipStart && t * d < .35) continue; if (!walkable(a.x + (b.x - a.x) * t, a.z + (b.z - a.z) * t)) return false; } return true; }
   /** Where Fuchs gets back to ground he can walk on, when a scene that was broken off has left him inside a trunk or a stone: the nearest free spot with room around it. On free ground: where he stands. */
@@ -895,7 +895,6 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
     // the shade of the leaves wanders with the wind; none in the open, in the rain or late in the evening
     { const w = windAt.value, sway = reduced ? 0 : 1, open = (sound.trees ?? 1) * (1 - weather.state.rain) * (1 - .55 * dusk()) * (1 - caveK); dappleAt.value.set(Math.sin(time * .37) * .5 * sway * (.5 + w.y) + time * .03 * sway, Math.cos(time * .29) * .4 * sway * (.5 + w.y), dappleAt.value.z + (open * .85 - dappleAt.value.z) * Math.min(1, dt * 1.2), .055); }
     nearGrass.update(pos, visits.inside);
-    touches?.update(dt, time, pos, {moving: moving && !afloat && !sliding && !sound.wade, speed, wind: windAt.value.y, hidden: visits.inside || caveK > .5, reduced});
     waterLife.update(dt, time, pos, {wading: sound.wade && !visits.busy, moving, swimmers: others.filter(o => o.f?.onWater && o.d < 24).map(o => o.f), reduced});
     sprayScale.value = height * renderer.getPixelRatio() / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
     if (moving && !reduced && !sound.wade && time - lastPuff > .17) { lastPuff = time; const p = puffs.find(q => q.life <= 0); if (p) { p.life = .55; p.s.visible = true; p.s.material.color.set('#ffffff'); p.s.position.set(pos.x + (R() - .5) * .3, base + .12, pos.z + .15); } }
@@ -998,15 +997,14 @@ export function createForest({renderer, software, onPosition, onAction, onMove, 
       const tile = raycaster.intersectObjects(streamer.terrain(), false)[0]?.point, high = onMountain(raycaster.ray, tile ? tile.distanceTo(raycaster.ray.origin) : 90);
       if (high) { walkTo(nearestWalkable(high, walkable)); return; }
       const hit = tile || raycaster.ray.intersectPlane(floor, new THREE.Vector3());
-      if (!onRoof) { const w = paddle.under(raycaster.ray), st = tile && T.streamAt(tile.x, tile.z), brook = st?.stream && st.d < st.w / 2, y = w ? T.stillLevel(w.x, w.z) : brook ? st.level : 0, at = w && !(tile && tile.y > (y || 0) + .1) ? {x: w.x, y, z: w.z} : brook ? {x: tile.x, y, z: tile.z} : null; const t = touches?.tap(raycaster.ray, tile || null, at, {wet: Math.max(weather.state.rain, weather.state.wet), reduced: calm()});
-        if (t?.kind) { walkTo(nearestWalkable(new THREE.Vector3(t.x + .5, 0, t.z + t.r + 1.3), walkable)); return; } }   // he goes and stands before it, not behind
+      if (!onRoof) { const w = paddle.under(raycaster.ray), st = tile && T.streamAt(tile.x, tile.z), brook = st?.stream && st.d < st.w / 2, y = w ? T.stillLevel(w.x, w.z) : brook ? st.level : 0, at = w && !(tile && tile.y > (y || 0) + .1) ? {x: w.x, y, z: w.z} : brook ? {x: tile.x, y, z: tile.z} : null; if (at && !calm()) rippleAt(at); }
       if (onRoof && hit && under(hit.x, hit.z) && onRoof.distanceTo(raycaster.ray.origin) < hit.distanceTo(raycaster.ray.origin)) { walkTo(nearestWalkable(onRoof, (x, z) => !under(x, z))); return; }
       { const w = paddle.under(raycaster.ray); if (w && !raycaster.intersectObjects(streamer.terrain(), false).some(h => h.point.y > (T.stillLevel(w.x, w.z) || 0) + .1 && h.distance < raycaster.ray.origin.distanceTo(corner.set(w.x, T.stillLevel(w.x, w.z), w.z)))) { swimTo(w); return; } }
       if (hit) walkTo(hit);
     },
     stop() { errand = null; destination = null; path = []; arrival = null; ring.visible = false; vel.set(0, 0); },
     restored() { renderer.shadowMap.needsUpdate = true; },
-    get life() { return life.counts; }, touches, creatures: life.creatures,
+    get life() { return life.counts; }, creatures: life.creatures,
     /** Development and tests: what Fuchs is doing, carrying and wearing, and which secret place he is in. */
     get fox() { return {spying: visits.through > 0, high: fox.position.y - groundY(pos.x, pos.z), doing: reaction ? reaction.sp.trick : dressing ? 'dress' : hello ? 'hello' : duet ? 'together' : null, duet: duet ? {with: duet.f.id, step: duet.step} : null, mushrooms: gear.count, hat: gear.wearing, raincoat: !!gear.coated, swims: paddle.on, inside: visits.inside, where: visits.busy ? visits.kind : null, place: visits.inside ? visits.place : null}; },
     /** Tests: what a tap at (x, y) on the screen would send him to, or null. */
