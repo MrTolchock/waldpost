@@ -42483,6 +42483,15 @@
       "at": "2026-12-29T21:29:28.208Z",
       "seen": true,
       "operation": "7c119608-063d-41e7-8d1a-98776a57315d"
+    },
+    "treasure/1-1@266780721c430782": {
+      "key": "treasure/1-1",
+      "revision": "266780721c430782",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-29T21:29:41.543Z",
+      "seen": true,
+      "operation": "2b49ca3e-b0e3-475a-a004-9fb8146d9d37"
     }
   },
   "history": [
