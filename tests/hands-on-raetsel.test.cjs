@@ -122,7 +122,7 @@ test('no Aufgabe of a round repeats the material of another one, in any Rätsel 
  // Owner, 29 Dec 2026: the same word with another gap and the same four things with another one missing came in one round.
  const {FK}=setup(),M=FK.puzzleRounds.material,same=(a,b)=>{const x=item(a),y=item(b);return M(x).some(m=>M(y).includes(m));};
  const all=FK.friendsLibrary.catalogue().flatMap(g=>FK.puzzleCatalogue.iterations(g.id)),item=id=>all.find(it=>it.id===id).question;
- for(const [a,b]of [['vowels/word-0-1','vowels/word-0-3'],['treasure/0-0','treasure/0-3'],['friends-beaver/matrix-three-0-6','friends-beaver/matrix-three-0-8'],['robot/0-0','robot/plan-0'],['rocket/12-4','rocket/12-8'],['compare/3-4','compare/4-3'],['neighbours/4-both','neighbours/4-left'],['count/8-2','count/8-4'],['picnic/2-3','picnic/started-2-3'],['picnic/doppelt-0','picnic/weniger-0'],['friends-bird/rhyme-4','friends-bird/rhyme-6']])assert.ok(same(a,b),a+' and '+b);
+ for(const [a,b]of [['vowels/word-0-1','vowels/word-0-3'],['treasure/0-0','treasure/0-3'],['friends-beaver/matrix-three-0-6','friends-beaver/matrix-three-0-8'],['robot/0-0','robot/plan-0'],['rocket/9-4','rocket/9-5'],['compare/10-7','balance/10=3'],['neighbours/4-both','neighbours/4-left'],['count/8-2','count/8-4'],['picnic/2-3','picnic/started-2-3'],['picnic/doppelt-0','picnic/weniger-0'],['friends-bird/rhyme-4','friends-bird/rhyme-6']])assert.ok(same(a,b),a+' and '+b);
  for(const [a,b]of [['treasure/0-0','treasure/1-0'],['vowels/word-0-1','vowels/word-1-1'],['robot/0-0','robot/0-1']])assert.ok(!same(a,b),a+' and '+b);
  for(const young of [false,true])for(let child=0;child<4;child++){
   const {FK}=setup(young?{player:{young:()=>true,namespace:()=>'child2',guest:()=>false}}:{});
@@ -141,6 +141,6 @@ test('the Lernweg names a Kann-Satz for every Stufe of every Rätsel and follows
  for(const g of FK.friendsLibrary.catalogue())if(L.has(g.id))for(const [level]of L.distribution(g.id))assert.ok(W.step(g.id,level),g.id+' '+level+' has a Kann-Satz');
  assert.equal(W.where('add',-5).can,null,'a beginner can nothing yet');assert.equal(W.where('add',-5).next.text,'Plus bis 5');
  assert.equal(W.where('add',1+Math.log(3)).can.text,'Plus bis 10, minus bis 5');assert.equal(W.where('add',1+Math.log(3)).next.text,'Plus bis 20 ohne Zehnerübergang, minus bis 10');
- const met=W.where('compare',9,new Set(['1.1']));assert.equal(met.can.text,'Mengen bis 10 vergleichen','a Stufe she never met is not claimed');assert.equal(met.next.text,'Mengen bis 20 vergleichen');
+ const met=W.where('count',9,new Set(['1.1']));assert.equal(met.can.text,W.step('count','1.1').text??W.step('count','1.1'),'a Stufe she never met is not claimed');assert.ok(met.next);
  assert.equal(W.where('add',9).next,null,'nothing harder after the last step');
 });

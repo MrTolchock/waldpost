@@ -569,6 +569,11 @@ Andreas: "the background often looks shit because the forest is badly modelled f
 
 Die 43 Aufgaben mit drei Reihen stehen jetzt am Anfang von *Muster fortsetzen* beim Steinbock. Frage, Bilder, Antworten und Masse sind unverändert; neu sind nur das Porträt des Steinbocks und sein Berghintergrund statt Biber und Biberteich.
 
+## 29 December 2026, the Waage in the pond of the Frosch (version 14, on a branch)
+
+- *Beide Seiten ausgleichen* moved from the Waldkauz to the Frosch and took in *Mengen ergänzen* and *Mengen vergleichen*: 72 Aufgaben, 44 with frogs and one question («Wie viele Frösche mehr hat die schwere Seite?», the owner found two similar questions confusing), 28 with number cards as before. A tap on the laid card lets it fly back to the others; the Frosch does not croak after a right answer. The balance stands on two posts in the water; little frogs sit in rows of five on two shelves a side. IDs, saved progress and play log of the two old Rätsel go on in the Waage. Their pictures, layout rules and code are gone.
+- All 44 Aufgaben with frogs were played and measured at 1180 × 820 and 390 × 664 with every answer card (`tools/scenes/scales.cjs`): the right number sits on each side, the scale is level only for the right answer, no frog comes nearer than 15 cm to another or goes through a shelf; the way in takes at most 3.2 s, an answer 2.5 s. «0» is no answer card, because something must leap; the right card stands first, second and third in 16, 15 and 13 Aufgaben.
+- Walduhr, pool and drum keep their pictures and reviews; the painted Rätsel keep theirs. Not checked: speed on the real iPad and iPhone, sounds by ear.
 ## Gast im Brunnen (29. Dezember 2026)
 
 Beim Brunnen kommt eins von sechs Malen, rein zufällig, ein Grasfrosch oder ein Apfel mit dem Eimer herauf; sonst bleibt die Szene, wie sie war. Andreas hat das auf der Seite *Tiny answers of the forest* gesehen und freigegeben. Beide Enden sind gemessen und als Bildstreifen angesehen. Schon vorher da und unverändert: Fuchs' Fuss steht rund 12 cm im Stein neben dem Brunnen, und ein Fuss rutscht, wenn er heruntersteigt.

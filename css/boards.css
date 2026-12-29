@@ -32,6 +32,7 @@ body .friends-interface .screen-board{padding:0!important;overflow:hidden;backgr
 .bd-tile.is-away{opacity:0;pointer-events:none}
 .bd-tile.is-drawn{z-index:2;transition:none}
 .bd-tile.is-wrong{border-color:#b98a4e;box-shadow:inset 0 0 0 3px #fffcf5,inset 0 0 0 5px #d9a35d}
+.bd-tile.is-chosen{background:#f7edcf;border-color:#a98d61}
 .bd-tile.is-right{background:#e4edcd;border-color:#8fa760}
 .bd-tile .ic,.bd-tile svg{width:36px;height:36px}
 .bd-fly{position:absolute;z-index:5;margin:0;pointer-events:none;transition:none}
