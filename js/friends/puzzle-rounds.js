@@ -21,7 +21,7 @@
     hide:'Merke dir, in welchen Löchern die Eicheln liegen. Tippe auf das Häkchen, dann deckt das Moos sie zu. Tippe auf die Löcher mit den Eicheln.',
     bridge:'Lege Stämme in die Lücke, bis die Brücke genau passt. Nimm so viele Stämme, wie die Frage sagt. Ein gelegter Stamm lässt sich antippen und zurücknehmen.',
     balance:'Sitzen Frösche auf der Waage, dann finde heraus, wie viele Frösche mehr auf der schweren Seite sitzen. Tippe auf die Zahl: So viele springen von dort ins Wasser. Hängen Zahlen daran, dann rechne aus, welche Zahl rechts fehlt, und lege die Karte auf die Waage. Sind beide Seiten gleich schwer, steht die Waage gerade. Tippst du die gelegte Karte an, geht sie zurück zu den anderen.',
-    clock:'Lies den Satz. Drehe die beiden Zeiger der Walduhr auf diese Zeit. Tippe dann auf das Häkchen.',
+    clock:'Lies den Satz. Drehe den langen Zeiger der Walduhr, bis die Uhr diese Zeit zeigt. Tippe dann auf das Häkchen.',
   };
   const title=id=>FK.friendsLibrary?.catalogue().find(g=>g.id===id)?.title||(id.startsWith('friends-')?base[id.slice(8)]:id==='trace-numbers'?'Zahlenspuren':FK.puzzles.names[id]);
   const wordArt={...window.FriendsContent.words,Haus:'vocab-house',Tisch:'vocab-table',Schuh:'vocab-shoe',Bein:'vocab-leg',Stein:'vocab-stone',Tuch:'vocab-cloth',Turm:'vocab-tower',Wurm:'vocab-worm',Topf:'vocab-pot',Kopf:'vocab-head',Hand:'vocab-hand',Sand:'vocab-sand',Schal:'vocab-scarf',Seil:'vocab-rope',Pfeil:'vocab-arrow',Tasse:'vocab-cup',Kasse:'vocab-till',Bank:'vocab-bench',Schrank:'vocab-wardrobe',Kern:'vocab-seed',Ast:'forest-branch',

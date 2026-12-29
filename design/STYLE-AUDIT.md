@@ -578,6 +578,10 @@ Die 43 Aufgaben mit drei Reihen stehen jetzt am Anfang von *Muster fortsetzen* b
 
 Beim Brunnen kommt eins von sechs Malen, rein zufällig, ein Grasfrosch oder ein Apfel mit dem Eimer herauf; sonst bleibt die Szene, wie sie war. Andreas hat das auf der Seite *Tiny answers of the forest* gesehen und freigegeben. Beide Enden sind gemessen und als Bildstreifen angesehen. Schon vorher da und unverändert: Fuchs' Fuss steht rund 12 cm im Stein neben dem Brunnen, und ein Fuss rutscht, wenn er heruntersteigt.
 
+## Frösche kommen zurück, nur der lange Zeiger (29. Dezember 2026)
+
+Zwei Bemerkungen von Andreas aus der Rätsel-Prüfung. *Beide Seiten ausgleichen*: Nach einer falschen Zahl bleibt die Waage kurz schief, dann springen die Frösche zurück, damit beide Seiten wieder gezählt werden können; alle 44 Aufgaben mit jeder falschen Karte und dem Weg zurück gemessen (`tools/scenes/scales.cjs`). *Walduhr*: Nur der lange Zeiger lässt sich halten, der kurze läuft mit. Die 44 Aufgaben mit Fröschen und die 33 der Walduhr sind wieder offen, die Zahlenkarten der Waage bleiben, wie sie waren.
+
 ## 29 December 2026: the Igel's stump and mossy bank
 
 *Mengen gezielt zählen* and *Gegenstände merken* left the painted page for the forest. Both places share one background (`place.js`): soft light from the left, grass and ferns in front, trunks fading into the haze. The list shows fourteen forest things made in code. Looked at in the game at 1180×820, 844×390, 390×844 and 390×664: text, cards and boards stand on the screen, nothing covers what has to be tapped. Not checked: speed on iPad A16 and iPhone 13.

@@ -58,7 +58,7 @@
     const node=laid,mine=run;if(!node)return;laid=null;delete session.work.laid;persist();S().hold(true);const flown=fly(node,false);S().take();const card=await flown;card.remove();
     if(mine!==run||!alive)return;node.classList.remove('is-away');S().hold(false);
   }
-  // ── Waage with the little frogs: as many as she says leap off the heavier side; the scale shows whether it is right. ──
+  // ── Waage with the little frogs: as many as she says leap off the heavier side; the scale shows whether it is right. After a wrong number they leap back on. ──
   const sentence=(q,n)=>{return Math.max(q.left,q.right)+' − '+n+' = '+Math.min(q.left,q.right);};
   function renderFrogs(q){
     ask.textContent=q.prompt;
@@ -67,7 +67,9 @@
       if(value===q.answer){solved(node,value,done=>S().hop(value,()=>{if(mine!==run||!alive)return;words(sentence(q,value),value===1?'1 Frosch mehr.':value+' Frösche mehr.');ask.classList.add('is-good');done();}),2100);return;}
       node.classList.add('is-chosen');S().hop(value,()=>{
         if(mine!==run||!alive)return;node.classList.remove('is-chosen');node.classList.add('is-wrong');node.disabled=true;FK.sound.undo();S().shrug();
-        wrong(value,value>q.answer?'Jetzt sind es zu wenige.':'Es sind noch zu viele.');});
+        wrong(value,value>q.answer?'Jetzt sind es zu wenige.':'Es sind noch zu viele.');
+        // She sees that the scale is crooked; then they all come back, so that she can count both sides again.
+        S().hold(true);later(()=>{if(mine===run)S().refill(()=>{if(mine===run&&alive)S().hold(false);});},900);});
     }),'bd-number');node.dataset.answer=value;answers.append(node);}
   }
   function drag(node,drop){
@@ -77,7 +79,7 @@
     node.addEventListener('pointerup',end);node.addEventListener('pointercancel',end);
   }
 
-  // ── Walduhr: she turns the hands on the clock itself; only the check mark answers. ──
+  // ── Walduhr: she turns the long hand on the clock itself and the short one follows; only the check mark answers. ──
   function renderClock(q){
     ask.replaceChildren(h('span',{text:q.text}),' ',h('span',{text:q.prompt}));let node;
     node=button('Fertig',()=>when(()=>{

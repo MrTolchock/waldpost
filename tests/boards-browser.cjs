@@ -1,5 +1,5 @@
 /* Waage, Walduhr and the pool of the Fisch in the real forest: a round of five with a wrong try, hands turned by finger, trout let in and out, the ending, the way
-   back, frogs that leap on and off the Waage, unfinished work that is still there, and the Rätsel-Prüfung. The canvas always returns to the forest. */
+   back, frogs that leap off the Waage and back on after a wrong number, only the long hand that can be held, unfinished work that is still there, and the Rätsel-Prüfung. The canvas always returns to the forest. */
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'/opt/codex/cua_node/lib/node_modules/playwright');
 const assert=require('node:assert/strict'),{installRemote}=require('./review-repository-support.cjs');
 const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
@@ -32,7 +32,9 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
      await open();await rest(0);assert.equal((await task()).work.laid,wrong,'the laid card is still there');}
     if(q.kind==='frogs'){ // a wrong number of frogs leaps and the scale stays crooked; the right number makes it level
      const wrong=q.choices.find(v=>v!==q.answer);assert.equal(await page.evaluate(()=>FK.friendsBoards.board.landed.join()),[q.left,q.right].join());
-     await page.locator(`.bd-tile[data-answer="${wrong}"]`).tap();await page.waitForFunction(()=>/zu viele|zu wenige/.test(document.querySelector('.screen-board [role=status]').textContent));assert.notEqual(await page.evaluate(()=>FK.friendsBoards.board.thing.diff),0);}
+     await page.locator(`.bd-tile[data-answer="${wrong}"]`).tap();await page.waitForFunction(()=>/zu viele|zu wenige/.test(document.querySelector('.screen-board [role=status]').textContent));assert.notEqual(await page.evaluate(()=>FK.friendsBoards.board.thing.diff),0);
+     // then they all come back, so that both sides can be counted again
+     await page.waitForFunction(q=>!FK.friendsBoards.busy&&FK.friendsBoards.board.landed.join()===[q.left,q.right].join(),q);}
     await page.locator(`.bd-tile[data-answer="${q.answer}"]`).tap();
     if(q.kind==='frogs'){await page.waitForFunction(()=>document.querySelector('.bd-ask.is-good'));assert.equal(await page.evaluate(()=>FK.friendsBoards.board.thing.diff),0);}
    }else if(game==='add'){
@@ -47,7 +49,9 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
     if(n===0){await page.locator('.bd-check').tap();assert.match(await S.locator('[role=status]').textContent(),/noch einmal/);
      // the minute hand is drawn half a turn by finger
      const at=await page.evaluate(()=>{const B=FK.friendsBoards.board,d=B.toScreen(B.thing.face),r=document.querySelector('.bd-page').getBoundingClientRect(),k=r.width/document.querySelector('.bd-page').offsetWidth;return {x:r.left+d.x*k,y:r.top+d.y*k,r:d.k*.78*k,time:FK.friendsBoards.time};});
-     const cdp=await context.newCDPSession(page),down=(at.time%60)*6,send=(type,a)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:at.x+Math.sin(a*Math.PI/180)*at.r*.6,y:at.y-Math.cos(a*Math.PI/180)*at.r*.6,id:1}]});
+     const cdp=await context.newCDPSession(page),down=(at.time%60)*6,send=(type,a,far=.6)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:at.x+Math.sin(a*Math.PI/180)*at.r*far,y:at.y-Math.cos(a*Math.PI/180)*at.r*far,id:1}]});
+     // the short hand cannot be held
+     await send('touchStart',at.time/2,.45);for(let a=15;a<=60;a+=15)await send('touchMove',at.time/2+a,.45);await send('touchEnd');assert.equal(await page.evaluate(()=>FK.friendsBoards.time),at.time,'the short hand only follows');
      await send('touchStart',down);for(let a=15;a<=90;a+=15)await send('touchMove',down+a);await send('touchEnd');
      await page.waitForFunction(t=>FK.puzzleRounds.start('clock').work.time===t,(at.time+15),{timeout:15000}).catch(async()=>assert.fail('hands: '+at.time+' → '+await page.evaluate(()=>FK.friendsBoards.time)));}
     await page.locator('.bd-touch').focus();await page.evaluate(({answer})=>{const S=FK.friendsBoards,touch=document.querySelector('.bd-touch');S.set(answer-5);touch.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));},q);
