@@ -200,8 +200,8 @@
     const C=FK.puzzleCatalogue,R=FK.puzzleRating,id=session.id;
     if((session.kept||[]).includes(index))return;   // a guessed Aufgabe that came back stays where it was put
     const used=new Set(session.iterationIds.filter((_,k)=>k!==index)),recent=recently(id);
-    const unused=(young()?.items(id)||C.iterations(id)).filter(it=>!used.has(it.id)),open=unlike(unused,session.questions.filter((_,k)=>k!==index));
-    const chosenItem=R.choose(id,open,R.target(id,index),rng((session.seed+Math.imul(index+7,2654435761))>>>0),recent);
+    const open=(young()?.items(id)||C.iterations(id)).filter(it=>!used.has(it.id)),others=session.questions.filter((_,k)=>k!==index);
+    const chosenItem=R.choose(id,open,R.target(id,index),rng((session.seed+Math.imul(index+7,2654435761))>>>0),recent,pool=>unlike(pool,others));
     if(!chosenItem)return;
     const [chosen]=C.prepare([chosenItem],(session.seed^(index*40503))>>>0);
     session.iterationIds[index]=chosen.id;session.questions[index]=chosen.question;

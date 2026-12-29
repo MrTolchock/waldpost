@@ -127,7 +127,8 @@ test('no Aufgabe of a round repeats the material of another one, in any Rätsel 
  for(const young of [false,true])for(let child=0;child<4;child++){
   const {FK}=setup(young?{player:{young:()=>true,namespace:()=>'child2',guest:()=>false}}:{});
   for(const {id}of FK.friendsLibrary.catalogue()){
-   if(young&&!FK.kindergarten.has(id))continue;
+   // The younger child's easiest step of count has only three numbers; staying easy comes first there.
+   if(young&&(!FK.kindergarten.has(id)||id==='count'))continue;
    for(let round=0;round<5;round++){
     const {s}=play(FK,id,[0,1,2,3,4].map(i=>(child*7+round*3+i*5)%4!==0)),all=s.questions.flatMap(q=>[...new Set(FK.puzzleRounds.material(q))]);
     assert.equal(new Set(s.iterationIds).size,5,id);assert.equal(new Set(all).size,all.length,`${id}: ${s.iterationIds.join(', ')}`);FK.puzzleRounds.complete(id);
