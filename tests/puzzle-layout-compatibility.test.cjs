@@ -302,30 +302,39 @@ test('version 14: plus and minus reopen for the pool of the Fisch, the syllables
  for(const game of FK.friendsLibrary.catalogue().filter(notIgel))for(const it of C.iterations(game.id))assert.equal(C.acceptsRevision(game.id,it.id,pool.iterations[it.id].revision),!['syllable','balance','clock'].includes(game.id),it.id);
 });
 
+// The drum was drawn anew after these releases (the very last test).
+const notDrum=g=>g.id!=='syllable';
 test('version 14: the rows of Reihen ergänzen move into Muster fortsetzen; every review of 13.1.3 stays',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit.startsWith('bea02a4')),migration=proof.migrations.find(m=>m.baselineCommit===before.commit);let moved=0;
- for(const game of FK.friendsLibrary.catalogue().filter(g=>!['balance','clock'].includes(g.id)&&notIgel(g))){assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),true,game.id+': an unfinished round goes on');
+ for(const game of FK.friendsLibrary.catalogue().filter(g=>!['balance','clock'].includes(g.id)&&notIgel(g)&&notDrum(g))){assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),true,game.id+': an unfinished round goes on');
   for(const it of C.iterations(game.id)){assert.equal(C.acceptsRevision(game.id,it.id,before.iterations[it.id].revision),true,it.id);if(!it.id.startsWith(game.id+'/')&&it.id.startsWith('friends-beaver/')){moved++;assert.ok(migration.iterations[it.id].fromDefinition,it.id+' moves on a merge edge');}}}
  assert.equal(moved,43);assert.equal(Object.keys(before.iterations).length,1161);
 });
 
 test('version 14: the Waage moves to the Frosch and takes in Mengen ergänzen and Mengen vergleichen; only its Aufgaben reopen',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit.startsWith('f29ece6b'));assert.ok(before,'the release before is recorded');let kept=0,reopened=0;
- for(const game of FK.friendsLibrary.catalogue().filter(notIgel)){const stays=!['balance','clock'].includes(game.id);assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),stays,game.id);
+ for(const game of FK.friendsLibrary.catalogue().filter(notIgel).filter(notDrum)){const stays=!['balance','clock'].includes(game.id);assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),stays,game.id);
   for(const it of C.iterations(game.id)){assert.equal(C.acceptsRevision(game.id,it.id,before.iterations[it.id].revision),stays,it.id);stays?kept++:reopened++;}}
- assert.equal(kept,919);assert.equal(reopened,105);
+ assert.equal(kept,872);assert.equal(reopened,105);
 });
 
 test('version 14: frogs that come back and the long hand alone reopen the 44 Aufgaben with frogs and the Walduhr, nothing else',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit.startsWith('8081ee33'));assert.ok(before,'the release before is recorded');let reopened=0;
- for(const game of FK.friendsLibrary.catalogue().filter(notIgel)){assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),game.id!=='clock',game.id);
+ for(const game of FK.friendsLibrary.catalogue().filter(notIgel).filter(notDrum)){assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),game.id!=='clock',game.id);
   for(const it of C.iterations(game.id)){const stays=!['frogs','clock'].includes(it.question.kind);assert.equal(C.acceptsRevision(game.id,it.id,before.iterations[it.id].revision),stays,it.id);if(!stays)reopened++;}}
  assert.equal(reopened,77);
 });
 
 test('version 14: chestnuts in tens and the list of the Igel reopen; every other review of 13.2.2 stays',()=>{
- const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.at(-1);assert.ok(before.iterations['count/12-4'],'the release before is recorded');let kept=0,reopened=0;
- for(const game of FK.friendsLibrary.catalogue()){const stays=notIgel(game);assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),stays,game.id);
+ const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit.startsWith('fa7d1ca3'));assert.ok(before.iterations['count/12-4'],'the release before is recorded');let kept=0,reopened=0;
+ for(const game of FK.friendsLibrary.catalogue().filter(notDrum)){const stays=notIgel(game);assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),stays,game.id);
   for(const it of C.iterations(game.id)){const old=before.iterations[it.id];assert.equal(!!old&&C.acceptsRevision(game.id,it.id,old.revision),stays,it.id);stays?kept++:reopened++;}}
- assert.equal(kept,1024);assert.equal(reopened,64);
+ assert.equal(kept,977);assert.equal(reopened,64);
+});
+
+test('version 14: the new graphics of the drum reopen the 47 Aufgaben of Silben trommeln; every other review of 13.2.3 stays',()=>{
+ const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit.startsWith('0534b7d4'));assert.ok(before,'the release before is recorded');let kept=0,reopened=0;
+ for(const game of FK.friendsLibrary.catalogue()){assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),true,game.id+': an unfinished round goes on');
+  for(const it of C.iterations(game.id)){const stays=notDrum(game);assert.equal(C.acceptsRevision(game.id,it.id,before.iterations[it.id].revision),stays,it.id);stays?kept++:reopened++;}}
+ assert.equal(kept,1041);assert.equal(reopened,47);
 });

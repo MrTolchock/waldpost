@@ -585,3 +585,7 @@ Zwei Bemerkungen von Andreas aus der Rätsel-Prüfung. *Beide Seiten ausgleichen
 ## 29 December 2026: the Igel's stump and mossy bank
 
 *Mengen gezielt zählen* and *Gegenstände merken* left the painted page for the forest. Both places share one background (`place.js`): soft light from the left, grass and ferns in front, trunks fading into the haze. The list shows fourteen forest things made in code. Looked at in the game at 1180×820, 844×390, 390×844 and 390×664: text, cards and boards stand on the screen, nothing covers what has to be tapped. Not checked: speed on iPad A16 and iPhone 13.
+
+## Silben trommeln: neue Bilder (29. Dezember 2026)
+
+Andreas in der Rätsel-Prüfung: «Improve graphics of the scene and the objects.» Heute/Vorschlag auf der Seite *Silben trommeln: new graphics* gezeigt und freigegeben. Die Wiese ist wieder zu erkennen statt nur Unschärfe, der Stamm ist eine Birke, die Trommel ist bemalt, Hase und Murmeltier sehen aus wie die Freunde, Metall glänzt. Alle 47 Dinge angesehen, dazu Bilder auf 1180×820, 390×844 und 844×390. Die beiden Hintergrundbilder aller Rätsel im Wald haben jetzt je ihre eigene Grösse; vorher konnte das ferne schwarz werden, wenn sich die Auflösung änderte. Die 47 Aufgaben sind wieder offen, alle anderen behalten ihre Prüfung. Nicht gemessen: Tempo und Speicher auf dem iPad.
