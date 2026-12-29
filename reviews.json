@@ -40768,11 +40768,11 @@
     "puzzle:clock@3f445893a013f71d": {
       "key": "puzzle:clock",
       "revision": "3f445893a013f71d",
-      "status": "improve",
+      "status": "approved",
       "note": "Nach einer gewissen anzahl falschen antworten soll es weiter gehen, weil sonst könnte man stuck forever sein wenn man die antwort nicht kennt",
-      "at": "2026-12-29T20:17:27.698Z",
+      "at": "2026-12-29T20:19:51.888Z",
       "seen": true,
-      "operation": "03e59539-48a1-4b97-9eb4-17d79102bad2"
+      "operation": "46fcf73a-76ac-441a-b44a-1024a77af379"
     },
     "clock/time-720@ebb2a9603ee6422a": {
       "key": "clock/time-720",
@@ -41441,6 +41441,15 @@
       "at": "2026-12-29T20:15:32.979Z",
       "seen": true,
       "operation": "4a7805be-9af2-4678-aa7d-b9176c306f22"
+    },
+    {
+      "key": "puzzle:clock",
+      "revision": "3f445893a013f71d",
+      "status": "improve",
+      "note": "Nach einer gewissen anzahl falschen antworten soll es weiter gehen, weil sonst könnte man stuck forever sein wenn man die antwort nicht kennt",
+      "at": "2026-12-29T20:17:27.698Z",
+      "seen": true,
+      "operation": "03e59539-48a1-4b97-9eb4-17d79102bad2"
     }
   ],
   "deletedNotes": [
