@@ -1,11 +1,11 @@
-/* The screen of the Rätsel that are played in the forest itself (the Waage at the pond, Walduhr, the pool of the Fisch, the drum): no paper and no frame, the 3D forest
+/* The screen of the Rätsel that are played in the forest itself (the Waage at the pond, Walduhr, the pool of the Fisch, the drum, the chestnuts and the list of the Igel): no paper and no frame, the 3D forest
    fills it, and only the question, the answer cards and the way back lie on it. Everything seen in 3D belongs to
    js/friends/boards/; rounds, records, reviews and the letters work exactly as on the painted page (js/screens/puzzle.js).
    A page of its own, so that a change here never reopens a review of the painted Rätsel. */
 (function () {
   'use strict';
-  const FK=window.FK,h=FK.h,R=FK.puzzleRounds,AFTER=1900,PLACE={add:'lake',syllable:'birch',balance:'pond'};
-  let root,backButton,page,touch,gate,cover,context,ask,answers,low,status,session,game,host,origin,question,locked=false,alive=false,entered=false,timer=0,run=0,laid=null;
+  const FK=window.FK,h=FK.h,R=FK.puzzleRounds,AFTER=1900,PLACE={add:'lake',syllable:'birch',balance:'pond',count:'stump',treasure:'bank'};
+  let root,backButton,page,touch,gate,cover,context,ask,answers,low,status,session,game,host,origin,question,phase='',stroke=null,locked=false,alive=false,entered=false,timer=0,run=0,laid=null;
   const S=()=>FK.friendsBoards,calm=()=>!!FK.reduced;
   const say=text=>{status.textContent=text;};
   const persist=()=>{if(!session.review&&!session.gallery)R.save(session);};
@@ -120,9 +120,47 @@
     if(n)session.work.beats=n;else delete session.work.beats;persist();FK.playLog?.place?.('drum',{beats:n});say(String(n));
   }
 
-  const renderers={balance:renderBalance,frogs:renderFrogs,clock:renderClock,add:renderPool,subtract:renderPool,syllable:renderDrum};
+  // ── At the Igel's: what is right is counted once more, board by board or thing by thing. ──
+  function counted(parts,what,sign,text,done){
+    const spans=parts.map(p=>h('span',{class:'bd-part',text:String(p)}));ask.replaceChildren(h('span',{class:'bd-sum'+(sign===' + '?'':' is-long')},spans.flatMap((s,i)=>i?[sign,s]:[s])),' ',h('span',{class:'bd-count',text}));ask.classList.add('is-good','is-spoken');
+    S().tell(what,k=>spans[k].classList.add('is-on'),()=>{ask.classList.remove('is-spoken');done();});
+  }
+  const again=node=>{node.classList.remove('is-wrong');void node.offsetWidth;node.classList.add('is-wrong');FK.sound.undo();S().shrug();};
+  // Chestnuts: she strokes them into boards of ten, then says how many they are; or she lays down as many as are asked for.
+  function renderNuts(q){
+    const tens=Math.floor(q.answer/10),parts=[...Array(tens).fill(10),...(q.answer%10?[q.answer%10]:[])],right=(node)=>solved(node,q.answer,done=>counted(q.answer<10&&q.answer>5?[5,q.answer-5]:parts,q.answer<10&&q.answer>5?[0,0]:parts.map((_,k)=>k),' + ',q.answer+' Kastanien',done),2100);
+    if(q.lay){phase='lay';words(q.answer+' Kastanien',q.prompt);let node;node=button('Fertig',()=>when(()=>{const n=S().board.total;if(n===q.answer){right(node);return;}const text=n>q.answer?'Das sind zu viele.':'Das sind zu wenige.';again(node);words(q.answer+' Kastanien',text);wrong(n,text);}),'bd-check',FK.icons.element('check'));node.disabled=true;answers.append(node);return;}
+    phase='count';ask.textContent=q.others?'Lege nur die Kastanien in die Brettchen.':'Lege die Kastanien in die Brettchen.';
+    for(const value of q.choices.slice().sort((a,b)=>a-b)){let node;node=button(String(value),()=>when(()=>{
+      if(value===q.answer){right(node);return;}node.classList.add('is-wrong');FK.sound.undo();S().shrug();wrong(value,'Schau nochmals.');
+    }),'bd-number');node.dataset.answer=value;node.disabled=true;answers.append(node);}
+  }
+  // The Igel's list: she keeps it in her head, sends it up and packs the basket. When it does not fit, the list comes down again.
+  function renderList(q){
+    phase='list';ask.textContent=q.prompt;let node;
+    node=button('Fertig',()=>when(()=>{
+      if(phase==='list'){phase='pack';node.disabled=true;ask.textContent=q.change?'Halt! Statt der '+FK.text.word(q.change[0])+' lieber die '+FK.text.word(q.change[1])+'.':'Lege alles in den Korb.';S().packs();return;}
+      const have=S().board.packed;if(have.slice().sort().join()!==q.answer.slice().sort().join()){const text='Das stimmt noch nicht. Schau die Liste nochmals an.';again(node);wrong(have.join(', '),text);phase='list';ask.textContent=text;S().listAgain(q);return;}
+      const kinds=[...new Set(q.answer)],names=q.lines&&!q.change&&q.lines.length<q.list.length?q.lines:kinds;solved(node,have.join(', '),done=>counted(names.map(w=>FK.text.word(w)),kinds,', ','Alles im Korb!',done),2100);
+    }),'bd-check',FK.icons.element('check'));node.disabled=true;answers.append(node);
+  }
+  /** Every picture: what she may tap now. */
+  function state(){
+    const q=question,B=S().board;if(!q||!B||!['count','treasure'].includes(q.kind)||locked)return;const free=!S().busy&&B.resting;let can;
+    if(q.kind==='treasure')can=free&&(phase==='list'?B.shows==='list':B.packed.length>0);
+    else if(q.lay)can=free&&B.total>0;
+    else{can=free&&B.went>0&&!B.loose;if(can&&phase==='count'){phase='answer';ask.textContent=q.prompt;say(q.prompt);}}
+    for(const b of answers.children){const off=!can||!q.lay&&q.kind==='count'&&b.classList.contains('is-wrong');if(b.disabled!==off)b.disabled=off;}
+  }
+  /** Her finger at a point of the canvas: a tap takes one, a stroke takes every chestnut it passes. */
+  function finger(x,y,first){
+    if(locked||phase==='answer'||phase==='list')return;const did=S().finger(x,y,first);if(!did||did==='other')return;for(const b of answers.children)if(b.classList.contains('bd-check'))b.classList.remove('is-wrong');
+    if(question.lay)words(question.answer+' Kastanien',question.prompt);const B=S().board;if(first)FK.playLog?.place?.(question.kind==='count'?'chestnuts':'basket',question.kind==='count'?{total:B.total}:{things:B.packed.join(', ')});
+  }
+
+  const renderers={balance:renderBalance,frogs:renderFrogs,clock:renderClock,add:renderPool,subtract:renderPool,syllable:renderDrum,count:renderNuts,treasure:renderList};
   function draw(opening=false){
-    clearTimeout(timer);run++;locked=false;laid=null;page.querySelectorAll('.bd-fly').forEach(n=>n.remove());
+    clearTimeout(timer);run++;locked=false;laid=stroke=null;phase='';page.querySelectorAll('.bd-fly').forEach(n=>n.remove());
     if(!session.review&&!session.gallery&&!FK.friendsLibrary.canPlay(game)){FK.go('friends');return;}
     if(!session.review&&!FK.puzzleReview.ready(game)){blocked();return;}
     if(session.round===session.questions.length){finish();return;}
@@ -133,6 +171,7 @@
     renderers[question.kind](question);
     if(question.kind==='clock'){for(const [k,v]of Object.entries({role:'slider',tabindex:'0','aria-label':'Uhr','aria-valuemin':'0','aria-valuemax':'719'}))touch.setAttribute(k,v);}
     else{for(const k of ['role','tabindex','aria-label','aria-valuemin','aria-valuemax','aria-valuenow','aria-valuetext'])touch.removeAttribute(k);}
+    if(question.kind==='count'||question.kind==='treasure'){touch.setAttribute('role','img');touch.setAttribute('aria-label',question.kind==='count'?'Kastanien auf einem Baumstumpf und Brettchen mit zehn Mulden':'Die Liste des Igels, ein Laubhaufen und ein Korb');}
     if(question.kind==='syllable'){touch.setAttribute('role','button');touch.setAttribute('tabindex','0');touch.setAttribute('aria-label','Trommel');}
     if(session.review)FK.puzzleReview.attachPreview(root,session,advance);
     const kept=session.work,start=Number.isFinite(kept.time)?kept.time:question.start,card=question.choices?.includes(kept.laid)?kept.laid:null;
@@ -169,10 +208,11 @@
       page.addEventListener('pointerdown',event=>{if(!event.target.closest('button')&&S()?.skip()){event.stopPropagation();event.preventDefault();}},true);
       touch.addEventListener('pointerdown',event=>{if(locked||!event.isPrimary||!S()?.on)return;const at=spot(event.clientX,event.clientY);
         if(question?.kind==='balance'){if(S().laid(...at))when(takeBack);return;}
+        if(question?.kind==='count'||question?.kind==='treasure'){event.preventDefault();if(question.kind==='count'){touch.setPointerCapture(event.pointerId);stroke=at;}finger(...at,true);return;}
         if(question?.kind==='syllable'){event.preventDefault();drummed(S().strike(...at));return;}
         if(S().grip(...at)){touch.setPointerCapture(event.pointerId);touch.classList.add('is-held');event.preventDefault();}});
-      touch.addEventListener('pointermove',event=>{if(event.isPrimary&&touch.classList.contains('is-held'))S().pull(...spot(event.clientX,event.clientY));});
-      for(const type of ['pointerup','pointercancel'])touch.addEventListener(type,event=>{if(event.isPrimary&&touch.classList.contains('is-held')){touch.classList.remove('is-held');S().release();}});
+      touch.addEventListener('pointermove',event=>{if(stroke&&event.isPrimary){const [x,y]=stroke,at=spot(event.clientX,event.clientY),d=Math.hypot(at[0]-x,at[1]-y);if(d<9)return;const n=Math.ceil(d/12);for(let i=1;i<=n;i++)finger(x+(at[0]-x)*i/n,y+(at[1]-y)*i/n,false);stroke=at;FK.play?.consumeGesture(event);return;}if(event.isPrimary&&touch.classList.contains('is-held'))S().pull(...spot(event.clientX,event.clientY));});
+      for(const type of ['pointerup','pointercancel'])touch.addEventListener(type,event=>{if(event.isPrimary)stroke=null;if(event.isPrimary&&touch.classList.contains('is-held')){touch.classList.remove('is-held');S().release();}});
       touch.addEventListener('keydown',event=>{
         if(question?.kind==='syllable'&&!locked&&!event.repeat){if(event.key===' '||event.key==='Enter'){event.preventDefault();drummed(S().strike());}else if(event.key==='Backspace'){event.preventDefault();if(S().back())drummed('back');}return;}
         const step={ArrowRight:5,ArrowUp:30,ArrowLeft:-5,ArrowDown:-30}[event.key];if(!step||question?.kind!=='clock'||locked||S().busy)return;event.preventDefault();S().set(S().time+step);turned(S().time,true);});
@@ -187,7 +227,7 @@
       else if(params.gallery){session=FK.puzzleReview.gallerySession(game);if(!session){FK.go('puzzle-gallery');return;}}
       if(!session){if(!FK.friendsLibrary.canPlay(game)){FK.go('friends');return;}if(!FK.puzzleReview.ready(game)){blocked();return;}session=R.start(game);}
       root.classList.toggle('is-review',!!session.review);backButton.setAttribute('aria-label',session.review?"Zur Rätsel-Prüfung":session.gallery?"Zur Rätsel-Galerie":'Zurück zum Wald');
-      if(session.round<session.questions.length)S().open(page,{place:PLACE[game]||'tree',gate:logs,
+      if(session.round<session.questions.length)S().open(page,{place:PLACE[game]||'tree',gate:logs,state,
         text:yes=>low.classList.toggle('is-hidden',!yes),cover:yes=>cover.classList.toggle('is-on',yes),time:turned,failed:()=>{FK.ui.toast('Der Wald konnte nicht geladen werden.');away();},
         /** The room above the text, in the canvas's own pixels. */
         free(){const W=page.offsetWidth,H=page.offsetHeight,m=W<620?6:12,[,top]=spot(0,low.getBoundingClientRect().top);return {x:m,y:m,w:W-2*m,h:Math.max(H*.3,top-m*1.5)};}

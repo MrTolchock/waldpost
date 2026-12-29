@@ -10,7 +10,7 @@ test('every pictured answer and subject has a German accessible name',()=>{
   const q=it.question,pictures=[];
   if(q.kind==='reading')pictures.push(...q.choices);
   if(q.picture)pictures.push(q.picture);
-  if(['matrix','pattern','treasure'].includes(q.kind))pictures.push(...q.choices);
+  if(['matrix','pattern'].includes(q.kind))pictures.push(...q.choices);
   for(const id of pictures)if(typeof id==='string'&&!named(id))missing.add(id);
  }
  assert.deepEqual([...missing],[],'pictures without a German name');

@@ -15,9 +15,9 @@ test('every active puzzle has at least 25 unique finite definitions, competence 
   for(const it of pool){assert.ok(!seen.has(it.id));seen.add(it.id);const q=it.question;
    if(q.choices){assert.equal(new Set(q.choices.map(v=>JSON.stringify(v))).size,q.choices.length,it.id);if(q.answer!==undefined&&!Array.isArray(q.answer))assert.ok(q.choices.some(v=>Array.isArray(v)?v[0]===q.answer:v===q.answer),it.id);}
    if(q.kind==='reading')q.choices.forEach(art);if(q.kind==='rhyme'){art(q.picture);q.choices.forEach(w=>art(FK.puzzleRounds.wordArt[w]));}
-   if(q.picture)art(q.picture);if(q.item)art(q.item);if(q.quantity)art(q.quantity.item);if(q.bugs)q.bugs.forEach(art);if(q.sequence)q.sequence.forEach(art);if(q.objects)q.objects.forEach(art);if(q.fruit)q.fruit.forEach(art);if(q.items)q.items.forEach(([id])=>art(id));
+   if(q.picture)art(q.picture);if(q.item)art(q.item);if(q.quantity)art(q.quantity.item);if(q.sequence)q.sequence.forEach(art);if(q.fruit)q.fruit.forEach(art);if(q.items)q.items.forEach(([id])=>art(id));
    if(q.kind==='trace'){assert.ok(FK.glyphs.data[q.glyph]);if(q.quantity)assert.equal(q.quantity.count,Number(q.glyph),'pictured quantity matches the digit');}
-   if(q.kind==='count')assert.equal(q.bugs.filter(v=>v==='ladybird').length,q.answer);
+   if(q.kind==='count')assert.equal(q.count,q.answer);
    if(q.kind==='add')assert.ok(q.a+q.b===q.answer&&q.answer<=20); // to 20 since 10.2.3
    if(q.kind==='fireflies')assert.equal(q.filled+q.answer,q.total);
    if(q.kind==='picnic')assert.ok((q.goal?q.goal.length===q.friends&&q.goal.reduce((a,b)=>a+b,0)===q.total:q.each*q.friends===q.total)&&q.total<=20);
@@ -29,7 +29,7 @@ test('every active puzzle has at least 25 unique finite definitions, competence 
    if(q.kind==='survey'&&q.task==='most'){const max=Math.max(...q.counts);assert.equal(q.counts.filter(n=>n===max).length,1);assert.equal(q.answer,q.fruit[q.counts.indexOf(max)]);}
   }
  }
- assert.equal(total,1128); // 29 Dec 2026: 42 harder ones for mirror and neighbours; Mengen zählen retired in 9.4.47; Mengen abziehen (45) added 5 Dec 2026; 10.2.2: 24 Reh boards and four new Rätsel (126); 10.2.3: harder maths (250); 10.2.17: 30 Reh steps back beside planning; 10.2.19: 30 berry Aufgaben to read replace «Lesen und tun» (32)
+ assert.equal(total,1130); // 29 Dec 2026: 42 harder ones for mirror and neighbours; Mengen zählen retired in 9.4.47; Mengen abziehen (45) added 5 Dec 2026; 10.2.2: 24 Reh boards and four new Rätsel (126); 10.2.3: harder maths (250); 10.2.17: 30 Reh steps back beside planning; 10.2.19: 30 berry Aufgaben to read replace «Lesen und tun» (32)
 });
 test('rhyme pairs are distinct even when their word order is ignored',()=>{
  const pool=setup().FK.puzzleCatalogue.iterations('friends-bird'),pairs=pool.map(it=>[it.question.text,it.question.answer].map(w=>w.toLocaleLowerCase('de-CH')).sort().join('/'));
@@ -90,7 +90,7 @@ test('latest review fixes apply throughout the relevant pools and retire the req
  assert.equal(badger('riddle-22').answer,'watering-can');
  for(const it of C.iterations('syllable')){assert.equal(it.question.prompt,'Sprich das Wort und trommle seine Silben.');assert.equal(it.question.answer,it.question.parts.length);assert.equal(it.question.parts.join('').toLowerCase(),it.question.word.toLowerCase());assert.ok(it.question.answer<=5);assert.equal(it.question.choices,undefined);}
  assert.ok(C.iterations('syllable').some(it=>it.question.answer===4));assert.ok(C.iterations('syllable').some(it=>it.question.answer===5));
- for(const {question} of C.iterations('treasure'))assert.ok(question.choices.every(choice=>choice===question.answer||!question.objects.includes(choice)));
+ for(const {question} of C.iterations('treasure'))assert.ok(question.answer.every(w=>question.bank.flat().filter(x=>x===w).length>=question.answer.filter(x=>x===w).length));
  for(const {id,question:q} of C.iterations('neighbours')){assert.equal(q.choices.length>=3,true,id);assert.ok(q.choices.includes(q.answer[1]),id);if(q.given==='left')assert.equal(q.choices.includes(q.n-1),false,id+' never offers the given number again');else assert.ok(q.choices.includes(q.answer[0]),id);}
 });
 test('feedback remains readable across changed revisions without changing the review decision',()=>{
@@ -215,7 +215,7 @@ test('the expanded mouse reading pool keeps approval for all 25 original word ca
  for(const item of items)assert.equal(current.acceptsRevision(R25.owner(id),item.id,former.iterationRevision(id,item)),!R23.changed(item.id)&&!(R25.changed(item.id)||R26.changed(item.id)||R27.changed(item.id)||R28.changed(item.id)),item.id);
 });
 test('verified unchanged partial rounds resume verbatim; changed questions remain archived',()=>{
- const {FK,memory}=setup(),id='count',s=FK.puzzleRounds.start(id);s.round=2; // add gained Aufgaben in 10.2.3, count is unchanged
+ const {FK,memory}=setup(),id='bridge',s=FK.puzzleRounds.start(id);s.round=2; // add gained Aufgaben in 10.2.3, bridge is unchanged
  s.work={};s.catalogueRevision=FK.puzzleCatalogue.formerPuzzleRevisions(id)[0];FK.puzzleRounds.save(s);
  assert.deepEqual(plain(setup(memory).FK.puzzleRounds.start(id)),plain(s));
  s.questions[0].a=99;FK.puzzleRounds.save(s);const restored=setup(memory),next=restored.FK.puzzleRounds.start(id);assert.equal(next.round,0);assert.equal(JSON.parse(restored.memory.get('farbtupf.puzzles.v1')).legacy[id].questions[0].a,99,'the earlier snapshot is archived');

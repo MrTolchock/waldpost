@@ -33,7 +33,7 @@ const BASE=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
    await tab('raetsel');for(let k=0;k<2;k++){await page.getByRole('button',{name:"Rätsel-Prüfung",exact:true}).click();await page.waitForFunction(()=>FK.current()==='puzzle-review');await back();assert.equal(await current(),'settings','review back → settings');}
    await page.getByRole('button',{name:"Rätsel-Prüfung",exact:true}).click();await page.waitForFunction(()=>FK.current()==='puzzle-review');
    assert.equal(await page.locator('.review-puzzle').count(),gameCount);assert.equal(await page.getByRole('button',{name:"Alle Rätsel",exact:true}).count(),0);
-   const id=round===0?'count':'syllable',it=await page.evaluate(id=>FK.puzzleCatalogue.iterations(id)[0].id,id);
+   const id=round===0?'friends-bird':'syllable',it=await page.evaluate(id=>FK.puzzleCatalogue.iterations(id)[0].id,id);
    await page.locator('button[data-puzzle="'+id+'"]').click();assert.equal(await page.locator('.screen:not([hidden]) .review-connection').count(),0);assert.ok((await page.locator('.review-competence').innerText()).includes('Das Kind'));
    assert.ok(await page.evaluate(([id,it])=>FK.puzzleReview.preview(id,it),[id,it]),'preview opens');await page.waitForTimeout(400);assert.notEqual(await current(),'puzzle-review');
    await back();assert.equal(await current(),'puzzle-review','puzzle back → review');

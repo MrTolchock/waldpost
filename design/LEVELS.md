@@ -23,7 +23,7 @@ Every Aufgabe has one fixed **Waldpost-Stufe**: school year, then quarter of the
 | 2. Klasse | 2.1 | 2.2 | 2.3 | 2.4 |
 | 3. Klasse | 3.1 | 3.2 | 3.3 | 3.4 |
 
-Memory has no school grade. **Gegenstände merken** uses its own **Merkstufen**: M1 (4 things), M2 (5), M3 (6). The kindergarten levels from 0.1 are only for the younger child ([Kindergarten](#kindergarten-entwicklung-10215)).
+Memory has no school grade. **Gegenstände merken** uses its own **Merkstufen**: M1 (three or four things), M2 (five, or four with a change of mind), M3 (six, five with a change, or three kinds with amounts). The kindergarten levels from 0.1 are only for the younger child ([Kindergarten](#kindergarten-entwicklung-10215)).
 
 Orientation for the content, to be checked against the Zürich Lehrplan 21 and with a teacher:
 
@@ -59,7 +59,7 @@ First estimates (all current content lies in 1.1–1.4):
 | Rätsel | Stufe | Rule |
 | --- | --- | --- |
 | Reime erkennen | 1.1 | hearing rhymes |
-| Mengen gezielt zählen | 1.1–1.2 | to 10 / 11–15 |
+| Mengen gezielt zählen | 1.1–1.4 | to 10 / 11–20 / 21–50 counted in tens / a number laid by herself |
 | Addieren und abziehen | 1.1–2.1 | plus: sum to 5 / 6–10 / to 20 without / with crossing ten (1.1 / 1.2 / 1.3 / 1.4); minus: from up to 5 / 6–10 / 11–19 fish without / with crossing ten (1.2 / 1.3 / 1.4 / 2.1); one Rätsel since version 14 |
 | Zahlennachbarn bestimmen | 1.1–2.1 | to 10 / to 20 / to 100: the number after (1.3), both or the number after across a ten (1.4), both across a ten (2.1) |
 | Muster fortsetzen | 1.1–1.4 | completing three rows with the same things (1.1; Reihen ergänzen until version 14, the owner finds it easier than the patterns); unit of three / four; building the pattern on with a unit of three / four / five (1.2 / 1.3 / 1.4, since 10.2.2) |
@@ -73,7 +73,7 @@ First estimates (all current content lies in 1.1–1.4):
 | Silben zu Wörtern verbinden | 1.2–1.3 | two / three syllables |
 | Einen Vokal ergänzen | 1.2–1.4 | up to 4 / 5–6 / more letters |
 | Lesen und verstehen | 1.2–1.4 | colour sentences / up to 5 words / longer questions |
-| Gegenstände merken | M1 | four things |
+| Gegenstände merken | M1–M3 | three or four / five / six things, written words, amounts, a change of mind |
 | Verstecke wiederfinden | M1–M3 | three / four acorns in 9 holes / five in 12 (new, 10.2.2) |
 
 ## Rating system (Entwicklung 10.2.3)
@@ -94,7 +94,7 @@ Code: `js/friends/puzzle-rating.js`, `pickAt`/`grow`/`begin` in `js/friends/puzz
 
 The younger child (kindergarten, 4 years old) is the second player on «Wer spielt?», [from version 12](../docs/CHANNELS.md#the-kindergarten-child-comes-with-version-12). She cannot read, and nothing is read aloud, so an adult says what to do the first time. Her selection is written in [`js/friends/kindergarten.js`](../js/friends/kindergarten.js):
 
-- **The owner picks whole Rätsel, never levels (23 Dec 2026).** From the start: Mengen verteilen, Mengen gezielt zählen, Muster fortsetzen (with the rows of Reihen ergänzen since version 14), Verstecke wiederfinden, Gegenstände merken, Schritte im Raum planen and Zahlennachbarn bestimmen. (Mengen vergleichen and Mengen ergänzen were among them until version 14; the Waage that took them in is recommended to her once numbers and sharing go well.) All their Aufgaben are open to her, without an upper limit; only those that need reading (the sentences in Mengen verteilen) stay out.
+- **The owner picks whole Rätsel, never levels (23 Dec 2026).** From the start: Mengen verteilen, Muster fortsetzen (with the rows of Reihen ergänzen since version 14), Verstecke wiederfinden, Schritte im Raum planen and Zahlennachbarn bestimmen. (Mengen vergleichen and Mengen ergänzen were among them until version 14; the Waage that took them in is recommended to her once numbers and sharing go well. Mengen gezielt zählen and Gegenstände merken left her selection the same way when they got their new forms at the Igel's; Settings recommend them later.) All their Aufgaben are open to her, without an upper limit; only those that need reading (the sentences in Mengen verteilen) stay out.
 - **Her own Stufen** order the Aufgaben more finely than the written ones. They begin at 0.1 (rank −4), are close together, and the easiest step holds at least nine Aufgaben. Memory keeps its Merkstufen.
 - **Gentle rating.** Every Rätsel starts at its easiest Aufgaben, also when she does well in other Rätsel of the same Lernpfad. Her rounds aim at P ≈ 0.9, 0.8, 0.8, 0.8, 0.7, and an Aufgabe below 0.6 waits until she is ready. A guessed Aufgabe returns only while it is above that limit.
 - **Repeats.** Her Aufgaben of the last four rounds of a Rätsel are avoided, the latest ones most.

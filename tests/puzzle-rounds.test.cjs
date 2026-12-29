@@ -15,12 +15,11 @@ test('all 17 active riddles have one route, one instruction and five tasks; reti
 test('generated questions stay deterministic, solvable and distinct in a five-task session',()=>{
  const {FK}=setup(),R=FK.puzzleRounds;
  for(let seed=0;seed<80;seed++)// The Rätsel of 10.2.2 exist only as finite catalogue pools, without a legacy generator.
- for(const {id}of FK.friendsLibrary.catalogue().filter(g=>!g.id.startsWith('friends-')&&!['hide','bridge','balance','clock'].includes(g.id))){
+ for(const {id}of FK.friendsLibrary.catalogue().filter(g=>!g.id.startsWith('friends-')&&!['hide','bridge','balance','clock','count','treasure'].includes(g.id))){
   const questions=Array.from({length:5},(_,i)=>R.question(id,i,seed));
   for(const [i,q]of questions.entries()){
    assert.equal(JSON.stringify(q),JSON.stringify(R.question(id,i,seed)),id);
    if(q.choices){assert.equal(new Set(q.choices.map(v=>Array.isArray(v)?v[0]:v)).size,q.choices.length,id);if(q.answer!==undefined&&!Array.isArray(q.answer))assert.ok(q.choices.some(v=>Array.isArray(v)?v[0]===q.answer:v===q.answer),id);}
-   if(id==='count'){assert.equal(q.bugs.filter(v=>v==='ladybird').length,q.answer);assert.ok(q.answer>5&&q.bugs.length>q.answer);}
    if(id==='add')assert.equal(q.a+q.b,q.answer);
    if(id==='subtract'){assert.equal(q.a-q.b,q.answer);assert.ok(q.answer>0);}
    if(id==='robot')assert.ok(FK.routes.validQuestion(q));
