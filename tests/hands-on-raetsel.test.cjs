@@ -118,6 +118,16 @@ test('a guessed Aufgabe comes back early in the next round unless the setting tu
   assert.equal(next.iterationIds.slice(0,3).includes(guessed),on,on?'it returns early':'it stays away');
  }
 });
+test('a round of missing letters has five different words, also when guessed Aufgaben come back',()=>{
+ // Owner, 29 Dec 2026: the same word came twice in one round with another gap.
+ for(let child=0;child<40;child++){
+  const {FK}=setup();
+  for(let round=0;round<6;round++){
+   const {s}=play(FK,'vowels',[0,1,2,3,4].map(i=>(child*7+round*3+i*5)%4!==0)),words=s.questions.map(q=>q.word);
+   assert.equal(new Set(words).size,5,words.join(', '));FK.puzzleRounds.complete('vowels');
+  }
+ }
+});
 test('the Lernweg names a Kann-Satz for every Stufe of every Rätsel and follows her rating',()=>{
  const {FK}=setup(),L=FK.puzzleLevels,W=FK.lernweg;
  for(const g of FK.friendsLibrary.catalogue())if(L.has(g.id))for(const [level]of L.distribution(g.id))assert.ok(W.step(g.id,level),g.id+' '+level+' has a Kann-Satz');
