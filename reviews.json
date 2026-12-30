@@ -42573,6 +42573,15 @@
       "at": "2026-12-30T18:54:43.153Z",
       "seen": true,
       "operation": "4b894f03-e89e-4bd9-8866-02aec19b3df6"
+    },
+    "count/lege-28@9511e52ded1cb0a9": {
+      "key": "count/lege-28",
+      "revision": "9511e52ded1cb0a9",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-30T18:54:55.435Z",
+      "seen": true,
+      "operation": "ed5aca14-5289-4340-acb6-d9324caeb2a3"
     }
   },
   "history": [
