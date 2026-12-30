@@ -458,7 +458,7 @@ const HASHES = {
   './css/parents.css':'f50d853c5d1e2dae',
   './css/players.css':'5ef10d13f70ac056',
   './css/typography.css':'f9eb7a17595ae5b8',
-  './js/friends/puzzle-rounds.js':'16062a0b5a463e91',
+  './js/friends/puzzle-rounds.js':'88e45c0b44bd972f',
   './js/friends/puzzle-implementation.js':'738d7d8466a65e77',
   './js/friends/puzzle-catalogue.js':'d755cc2efe7739d0',
   './js/friends/puzzle-levels.js':'0f247a6b3b52a3a4',
