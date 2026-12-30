@@ -187,6 +187,8 @@
     right() { phrase([4, 6, 9], .09); },
     plip(n) { note(Math.min(17, 4 + (n | 0)), 0); },
     star() { phrase([7, 9, 12], .09); },
+    hoof(log) { wood([392, 494, 587][log] || 392, 0, .62, .1); },   // one step on the first, second or third log
+    munch(last) { noiseBurst({dur: .06, vol: .1, f0: 1500 + Math.random() * 300, f1: 520, q: .9}); if (last) drop(300, .03); },   // a bite into a berry; the last one is swallowed
     click() { wood(630, 0, .52, .07); },
     tada() { phrase([2, 4, 7, 9], .11); },
     fanfare() { phrase([0, 2, 4, 7, 5, 9], .13); },
