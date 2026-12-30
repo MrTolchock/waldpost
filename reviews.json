@@ -42789,6 +42789,24 @@
       "at": "2026-12-30T18:57:34.131Z",
       "seen": true,
       "operation": "f33c5476-4143-463a-9784-66e1ba9396dd"
+    },
+    "neighbours/99-both@b845b1de20472bec": {
+      "key": "neighbours/99-both",
+      "revision": "b845b1de20472bec",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-30T18:57:37.964Z",
+      "seen": true,
+      "operation": "5f2e282a-82f8-4acf-bc27-4ef6d3899fdb"
+    },
+    "puzzle:neighbours@32e0dc4c9a986fcc": {
+      "key": "puzzle:neighbours",
+      "revision": "32e0dc4c9a986fcc",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-30T18:57:41.176Z",
+      "seen": true,
+      "operation": "94d206fc-b467-4c65-bbfd-73997d348817"
     }
   },
   "history": [
