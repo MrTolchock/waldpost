@@ -42699,6 +42699,15 @@
       "at": "2026-12-30T18:57:07.563Z",
       "seen": true,
       "operation": "3ce0228d-1b78-4978-8fc8-f3d283d498a4"
+    },
+    "neighbours/59-both@6956654a2f6ed9e8": {
+      "key": "neighbours/59-both",
+      "revision": "6956654a2f6ed9e8",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-30T18:57:09.882Z",
+      "seen": true,
+      "operation": "a18508d8-3ce0-4cfa-8473-a312a225b4cd"
     }
   },
   "history": [
