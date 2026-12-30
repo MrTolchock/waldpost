@@ -179,11 +179,13 @@
     const shown=new Set(questions.flatMap(material)),n=items.map(it=>material(it.question).filter(m=>shown.has(m)).length),least=Math.min(...n);
     return items.filter((_,k)=>n[k]===least);
   }
-  function pickAt(session,index){
+  // `fresh`: a round that is only being put together. The places after this one are drawn by lot until their turn comes, so
+  // they take no Aufgabe away from it; a pool with few easy ones could otherwise begin a Stufe too high.
+  function pickAt(session,index,fresh=false){
     const C=FK.puzzleCatalogue,R=FK.puzzleRating,id=session.id;
     if((session.kept||[]).includes(index))return;   // a guessed Aufgabe that came back stays where it was put
-    const used=new Set(session.iterationIds.filter((_,k)=>k!==index)),recent=recently(id);
-    const open=(young()?.items(id)||C.iterations(id)).filter(it=>!used.has(it.id)),others=session.questions.filter((_,k)=>k!==index);
+    const counts=(_,k)=>k!==index&&(!fresh||k<index||(session.kept||[]).includes(k)),used=new Set(session.iterationIds.filter(counts)),recent=recently(id);
+    const open=(young()?.items(id)||C.iterations(id)).filter(it=>!used.has(it.id)),others=session.questions.filter(counts);
     const chosenItem=R.choose(id,open,R.target(id,index),rng((session.seed+Math.imul(index+7,2654435761))>>>0),recent,pool=>unlike(pool,others));
     if(!chosenItem)return;
     const [chosen]=C.prepare([chosenItem],(session.seed^(index*40503))>>>0);
@@ -207,7 +209,7 @@
   const returnGuesses=()=>FK.settings?.get('puzzles.returnGuesses')!==false;
   function begin(session){
     const id=session.id;
-    if(rated(id)){FK.puzzleRating.seed();pickAt(session,0);}
+    if(rated(id)){FK.puzzleRating.seed();pickAt(session,0,true);}
     const pool=young()?.items(id)||FK.puzzleCatalogue.iterations(id),find=it=>pool.find(x=>x.id===it);
     // For the kindergarten child only while she is ready for it.
     // One that repeats something of this round waits for the next round.
@@ -217,7 +219,7 @@
       const own=material(find(it).question);if(own.some(m=>early.has(m)))waiting.push(it);else if(back.length<2){back.push(it);own.forEach(m=>early.add(m));}
     }
     back.forEach((iteration,k)=>{const item=find(iteration),[chosen]=FK.puzzleCatalogue.prepare([item],(session.seed^(k*7919))>>>0);session.iterationIds[k+1]=chosen.id;session.questions[k+1]=chosen.question;(session.kept||=[]).push(k+1);});
-    if(rated(id))for(let index=1;index<session.questions.length;index++)pickAt(session,index);
+    if(rated(id))for(let index=1;index<session.questions.length;index++)pickAt(session,index,true);
     delete missed[id];if(waiting.length)missed[id]=waiting;watching={id,seed:session.seed,round:0};missedNow=false;first=null;
   }
   function pending(id){return !!valid(sessions[id],id);}
