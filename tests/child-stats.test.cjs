@@ -64,3 +64,14 @@ test('every kind of Aufgabe is described in words, without ids or undefined',()=
  assert.ok(seen.size>=18,[...seen].join());
  assert.equal(S.describe({kind:'subtract',a:14,b:3}),'14 − 3');assert.equal(S.chosen({kind:'subtract'},[12,10,12]),'zuerst 12, dann 10');assert.equal(S.chosen({kind:'compare'},['left']),'zuerst links');assert.equal(S.chosen({kind:'picnic'},[{plates:[1,2]}]),'');
 });
+test('Aufgaben played before version 14 are still read: older questions in the log keep their words and taps',()=>{
+ // Questions as version 13.2 logged them; the forms have changed since, and the Lernstand must open with either child's log.
+ const old=[[{kind:'treasure',objects:['forest-leaf','forest-feather','forest-mushroom','forest-stone'],missing:0,answer:'forest-leaf',choices:['forest-leaf','forest-berry','forest-nut']},2,'Was fehlt im Korb? (Bild)'],
+  [{kind:'count',count:6,answer:6,choices:[5,6,7],bugs:['ladybird','bee']},1,'6 Marienkäfer zählen'],
+  [{kind:'compare',a:1,b:5,answer:'right'},1,'1 Fisch und 5 Fische vergleichen'],
+  [{kind:'fireflies',total:12,filled:4,answer:8,choices:[7,8,9]},1,'Von 4 auf 12 ergänzen'],
+  [{kind:'syllable',word:'Hase',parts:['Ha','se'],answer:2,choices:[2,3,4]},1,'Silben von «Hase»']];
+ for(const [q,taps,text]of old){assert.equal(S.steps(q),taps,q.kind);assert.equal(S.describe(q,()=>'Bild'),text);}
+ // and every Aufgabe of today has a number of taps
+ const {FK}=environment({review:false});for(const g of FK.friendsLibrary.catalogue())for(const it of FK.puzzleCatalogue.iterations(g.id)){const n=S.steps(it.question,()=>5);assert.ok(Number.isFinite(n)&&n>=1,it.id+': '+n);}
+});

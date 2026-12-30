@@ -21,7 +21,7 @@
     vowels:{'1.2':'Vokale in kurzen Wörtern','1.3':'Vokale in Wörtern bis 6 Buchstaben','1.4':'Vokale in langen Wörtern'},
     'read-puzzle':{'1.2':'Wörter aus zwei Silben lesen','1.3':'Wörter aus drei Silben lesen'},
     'friends-badger':{'1.2':'Farbsätze lesen','1.3':'Kurze Sätze und Fragen lesen','1.4':'Längere Fragen lesen'},
-    treasure:{M1:'Vier Dinge einer Liste merken',M2:'Fünf Dinge einer Liste merken',M3:'Sechs Dinge einer Liste merken'},
+    treasure:{M1:'Drei oder vier Dinge einer Liste merken',M2:'Fünf Dinge einer Liste merken',M3:'Sechs Dinge einer Liste merken'},
     hide:{M1:'Drei Verstecke merken',M2:'Vier Verstecke merken',M3:'Fünf Verstecke merken'}
   };
   const K=()=>FK.player?.young?.()&&FK.kindergarten||null;

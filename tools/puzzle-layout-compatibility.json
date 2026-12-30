@@ -112763,7 +112763,7 @@
     },
     {
       "reason": "14.1: the Steinbock crosses the finished bridge and the guests eat their berries, after the answer; the Steinbock and the fir at the bridge are larger",
-      "baselineCommit": "26c3e54",
+      "baselineCommit": "67a4dbbc4130d91b014f115e0da2017a69dba7ec",
       "puzzles": {
         "picnic": {
           "definition": "1f9bcab4bcd5f7a6e9f58bb551eb39646941f41645f6433759a41a876e8e0894",
