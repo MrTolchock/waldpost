@@ -42591,6 +42591,15 @@
       "at": "2026-12-30T18:55:25.000Z",
       "seen": true,
       "operation": "b9d8b295-4902-463d-857d-8f1fd578ad99"
+    },
+    "count/lege-40@c86c417322c84c27": {
+      "key": "count/lege-40",
+      "revision": "c86c417322c84c27",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-30T18:55:32.281Z",
+      "seen": true,
+      "operation": "e0c4d07e-8f07-4897-a976-bf734a086a94"
     }
   },
   "history": [
