@@ -112,7 +112,7 @@ Until then (5 Dec 2026) the owner confirmed every Rätsel's levels once; those 1
 
 - Each Rätsel has **one level decision**, key `stufe:<id>`, in the same review ledger on GitHub. Its revision covers the scale version, the subject, the written rule and the level of every Aufgabe.
 - Any change to a rule or to one Aufgabe's level reopens that decision.
-- The decision is **separate from the Aufgaben approvals**. A level change does not reopen the 627 Aufgaben approvals, does not change the Rätsel revision and does not affect the children's release list.
+- The decision is **separate from the Aufgaben approvals**. A level change does not reopen approvals of Aufgaben, does not change the Rätsel revision and does not affect the children's release list.
 - In the Rätsel-Prüfung, every Rätsel card shows its range and «Stufe offen / bestätigt». The Rätsel page has a **Waldpost-Stufe** section with the rule, the count per Stufe and «Stufe bestätigen» / «Stufe passt nicht» (with a note). Each Aufgabe in the list shows its Stufe.
 - Levels do not change play until phase 3. From then on, the levels as set by the rules steer letters.
 

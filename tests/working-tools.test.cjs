@@ -28,3 +28,17 @@ test('a proposal page takes everything from its description',()=>{
  assert.doesNotMatch(html,/\{\{/);assert.match(html,/<title>Brook &amp; &lt;stone&gt;<\/title>/);
  const plan=JSON.parse(html.match(/id="plan">(.*?)<\/script>/)[1]);assert.equal(plan.today,false);assert.equal(plan.places[0].name,'</script>');
 });
+test('both halves of the browser suites together are all of them',()=>{
+ const {partOf}=require('../tools/check.cjs'),all=suites();
+ assert.deepEqual([...partOf(all,'1/2'),...partOf(all,'2/2')].sort(),all.sort());assert.throws(()=>partOf(all,'3/2'));
+});
+test('a release is published only when it is prepared, continues main and was checked',()=>{
+ const {kindOf,passed}=require('../tools/release.cjs'),r=(name,conclusion,status='completed')=>({name,conclusion,status});
+ assert.deepEqual(kindOf({dev:[15,0,0],mainInside:true,devInside:true}).branches,['main','dev']);
+ assert.deepEqual(kindOf({dev:[14,1,0],mainInside:true,devInside:false}).branches,['main'],'a release of fixes leaves dev alone');
+ assert.ok(kindOf({dev:[14,0,3],mainInside:true,devInside:true}).error);assert.ok(kindOf({dev:[15,0,0],mainInside:false,devInside:true}).error);
+ assert.ok(passed([r('known','success'),r('validate','success'),r('browser (a)','success'),r('remember','success')]));
+ assert.ok(passed([r('known','success'),r('validate','skipped'),r('browser','skipped'),r('remember','skipped')]),'the same content passed before');
+ assert.ok(!passed([r('known','success'),r('validate','success'),r('browser (a)','failure'),r('remember','skipped')]));
+ assert.ok(!passed([r('known','success'),r('validate',null,'in_progress')]));assert.ok(!passed([]));
+});
