@@ -43967,6 +43967,11 @@
       "at": "2026-11-19T20:31:30.091Z"
     },
     {
+      "key": "puzzle:syllable",
+      "note": "Improve graphics of the scene and the objects.",
+      "at": "2026-12-30T19:02:32.985Z"
+    },
+    {
       "key": "puzzle:treasure",
       "note": "Button für nochmals anzeigen ist in anderem format als button für habe es mir gemerkt, anpassen. Besser auch wenn bilder unten nicht bilder sind die oben schon drin sind, dann ist klar das immer das fehlt, was oben nicht sichtbar ist. Zb nuss oben drin, dann ist es unten nicht die nuss option. Besser neue bilder nehmen unten die in oberer zeile nicht drin sind",
       "at": "2026-11-18T20:17:52.396Z"
