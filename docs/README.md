@@ -9,6 +9,7 @@ Start with [current design](../design/README.md). The [visual style](../design/V
 - [Parent-controlled letter sessions](LETTER-SESSIONS.md)
 - [Lernstand: what is hard, new or slow for a child](LERNSTAND.md)
 - [Local gameplay log and AI export](PLAY-LOG.md)
+- [Sicherung](BACKUP.md): one file with both children's progress and play logs
 - [Current game implementation](FOREST-FRIENDS.md)
 - [Puzzle implementation overview](PUZZLES.md)
 - [Scenes that move: how they are made and checked](../.claude/skills/waldpost-scenes/SKILL.md) and [shaders](../.claude/skills/waldpost-shaders/SKILL.md), both also loaded by Claude as skills

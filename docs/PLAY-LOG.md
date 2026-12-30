@@ -1,8 +1,8 @@
 # Local gameplay log for AI analysis
 
-Open the [parents' area](CHANNELS.md#the-parents-area), choose the child at the top, then **App → Spielprotokoll → Exportieren**. What the log says about a child is shown in the [Lernstand](LERNSTAND.md); the export downloads a JSON file for analysis in an AI tool of your choice. The game does not send gameplay records to GitHub or an AI service. The separate [editorial review ledger](REVIEW-STORAGE.md) still uses GitHub.
+Open the [parents' area](CHANNELS.md#the-parents-area), then **App → Sicherung → Datei speichern**. That one file holds the play logs of both children and their whole progress; [Sicherung](BACKUP.md) describes the file and how it is loaded again. What the log says about a child is shown in the [Lernstand](LERNSTAND.md). The game does not send gameplay records to GitHub or an AI service. The separate [editorial review ledger](REVIEW-STORAGE.md) still uses GitHub.
 
-There is no manual **Spielstand sichern** control. The small automatic journey state retains the current letter, remaining parent allowance, shuffled order, unfinished questions and settings. It prevents a refresh from granting extra letters or discarding an interrupted task. Historical storage keys/data remain intact. This operational state is separate from the analysis log.
+The small automatic journey state retains the current letter, remaining parent allowance, shuffled order, unfinished questions and settings. It prevents a refresh from granting extra letters or discarding an interrupted task. Historical storage keys/data remain intact. This operational state is separate from the analysis log.
 
 ## What the log records
 
@@ -17,13 +17,13 @@ Owner review previews never produce child puzzle observations. Developer mode ad
 
 ## Players
 
-Both children record, each in their own log (the kindergarten child from [version 12](CHANNELS.md#the-kindergarten-child-comes-with-version-12); the kindergarten child's key is `farbtupf.friends.child2.v1.log`, her export is named `waldpost-spielprotokoll-kindergarten-YYYY-MM-DD.json`). The export covers the child chosen in the parents' area, whoever is playing. On **«Wer spielt?»** ([children's and development version](CHANNELS.md)) **Gast** plays the children's version with its own save and no play log, and the development version has its own saves and records nothing. The children's play log and journey stay exactly as they were. The choice is never remembered: every fresh app start asks again. A setting `developerMode` left by an earlier version is cleared.
+Both children record, each in their own log (the kindergarten child from [version 12](CHANNELS.md#the-kindergarten-child-comes-with-version-12); the kindergarten child's key is `farbtupf.friends.child2.v1.log`, up to version 14.0 her export was named `waldpost-spielprotokoll-kindergarten-YYYY-MM-DD.json`). The file covers both, whoever is playing. On **«Wer spielt?»** ([children's and development version](CHANNELS.md)) **Gast** plays the children's version with its own save and no play log, and the development version has its own saves and records nothing. The children's play log and journey stay exactly as they were. The choice is never remembered: every fresh app start asks again. A setting `developerMode` left by an earlier version is cleared.
 
 The older `?dev=1` route still uses its isolated save/review namespaces and records no new events. Switching its checkbox off removes the URL flag and reloads the normal profile. No saved journey or editorial decision is deleted by changing modes.
 
 ## Export format
 
-The download is named `waldpost-spielprotokoll-YYYY-MM-DD.json` and identifies `appName: "Waldpost"`. Its existing `format: "farbtupf-play-log"`, `schema: 2` identifier stays compatible with older exports. It contains:
+In the file the log is stored compactly (about 1 MB instead of 15). `node tools/play-log-file.cjs <file> --child child --out log.json` writes the readable form described here, the same as the exports up to version 14.0 (`waldpost-spielprotokoll-YYYY-MM-DD.json`), which all tools still read. It identifies `appName: "Waldpost"`. Its existing `format: "farbtupf-play-log"`, `schema: 2` identifier stays compatible with older exports. It contains:
 
 | Field | Purpose |
 | --- | --- |
@@ -52,7 +52,7 @@ The export includes the question definitions and interpretation guide, so the AI
 
 ### Level suggestions
 
-`node tools/level-report.cjs <export.json> [--from YYYY-MM-DD] [--json]` assigns each observed Aufgabe its current [Waldpost-Stufe](../design/LEVELS.md). It reports, per Rätsel and Stufe, the success rate (first try for choice Aufgaben, no wrong check for construction), median time, days and a suggestion: zu leicht?, passend, zu schwer? or zu wenig Daten. Nothing in the game or the reviews changes. Older exports are read too: a step into a rock that older versions logged as a wrong answer counts as a blocked step.
+`node tools/level-report.cjs <file> [--child child|child2] [--from YYYY-MM-DD] [--json]` reads the new file and the older exports, lists the game's own ratings where the file has them, and assigns each observed Aufgabe its current [Waldpost-Stufe](../design/LEVELS.md). It reports, per Rätsel and Stufe, the success rate (first try for choice Aufgaben, no wrong check for construction), median time, days and a suggestion: zu leicht?, passend, zu schwer? or zu wenig Daten. Nothing in the game or the reviews changes. Older exports are read too: a step into a rock that older versions logged as a wrong answer counts as a blocked step.
 
 Since Entwicklung 1.0.5:
 

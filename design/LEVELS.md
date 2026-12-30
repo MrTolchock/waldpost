@@ -173,7 +173,7 @@ The adult library already exists (Settings → Rätsel-Galerie). A child-facing 
 ## Using the report
 
 ```sh
-node tools/level-report.cjs waldpost-spielprotokoll-YYYY-MM-DD.json --from 2026-11-25
+node tools/level-report.cjs waldpost-spielstand-YYYY-MM-DD.json --from 2026-11-25
 ```
 
 The report prints a table per Rätsel and Stufe, with Aufgaben, days, success, median time, mistakes and a suggestion, plus a suggested level per subject. `--json` prints the same as data. `--from` leaves out earlier days, for example adult test sessions.
