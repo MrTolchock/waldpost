@@ -44750,6 +44750,11 @@
       "at": "2026-11-22T21:05:19.735Z"
     },
     {
+      "key": "puzzle:treasure",
+      "note": "Schrift auf tafel oben wirkt weniger scharf als schrift unten. War auch so bei zahlen auf der waage. Fix it.",
+      "at": "2026-12-30T19:06:23.844Z"
+    },
+    {
       "key": "puzzle:vowels",
       "note": "Gleiche aufgabe wie wörter und bilder. Lösche dieses rätsel aber füge diese iterationen hier in puzzle wörter und bilder ein",
       "at": "2026-11-18T20:40:32.940Z"
