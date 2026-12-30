@@ -43041,6 +43041,24 @@
       "at": "2026-12-30T19:02:55.053Z",
       "seen": true,
       "operation": "dfd24774-9e6a-46fe-b2e6-ba1dea6347af"
+    },
+    "syllable/word-1@a6b4c4d12e9825dd": {
+      "key": "syllable/word-1",
+      "revision": "a6b4c4d12e9825dd",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-30T19:03:00.980Z",
+      "seen": true,
+      "operation": "bb150f9e-a835-486e-bcca-cb9a3a387ed4"
+    },
+    "syllable/word-2@ff532e5a402f6072": {
+      "key": "syllable/word-2",
+      "revision": "ff532e5a402f6072",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-30T19:03:06.658Z",
+      "seen": true,
+      "operation": "a1155e29-09ef-4e66-85f3-241cac76e71d"
     }
   },
   "history": [
