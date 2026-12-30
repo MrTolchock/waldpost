@@ -44189,6 +44189,11 @@
       "at": "2026-11-18T08:09:24.583Z"
     },
     {
+      "key": "puzzle:clock",
+      "note": "Halten und drehen nur am langen zeiger erlauben nicht am kurzen",
+      "at": "2026-12-30T19:04:32.755Z"
+    },
+    {
       "key": "puzzle:compare",
       "note": "Ersetze gleich viele mit zeichen = auf button",
       "at": "2026-11-22T20:00:40.166Z"
