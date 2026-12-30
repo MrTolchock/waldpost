@@ -79,7 +79,7 @@ const output=process.env.FARBTUPF_SHOTS||'/tmp/waldpost-friend-assignments';
    assert.equal(await active().locator('.hedge [data-subject="forest-stone"]').count(),3); // 23 Nov: rocks [1,5,10] force a detour
    assert.equal(await active().locator('[data-character="mailman"],[data-subject="swiss-postbox"]').count(),0);
    await page.screenshot({path:output+'/deer-route-'+width+'.png'});
-   for(const [id,key]of [['friends-badger','colour-words/rot-gelb-blau']]){ // colour words are part of Dachs' reading Rätsel since 9.4.43
+   for(const [id,key]of [['friends-bird','friends-bird/rhyme-0']]){
     const question=await page.evaluate(({id,key})=>{
      const item=FK.puzzleCatalogue.iterations(id).find(item=>item.id===key);
      FK.puzzleReview.decide(id,item.id,'pending');

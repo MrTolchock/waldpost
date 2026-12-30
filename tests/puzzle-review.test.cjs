@@ -29,7 +29,7 @@ test('every active puzzle has at least 25 unique finite definitions, competence 
    if(q.kind==='survey'&&q.task==='most'){const max=Math.max(...q.counts);assert.equal(q.counts.filter(n=>n===max).length,1);assert.equal(q.answer,q.fruit[q.counts.indexOf(max)]);}
   }
  }
- assert.equal(total,1130); // 29 Dec 2026: 42 harder ones for mirror and neighbours; Mengen zählen retired in 9.4.47; Mengen abziehen (45) added 5 Dec 2026; 10.2.2: 24 Reh boards and four new Rätsel (126); 10.2.3: harder maths (250); 10.2.17: 30 Reh steps back beside planning; 10.2.19: 30 berry Aufgaben to read replace «Lesen und tun» (32)
+ assert.equal(total,1115); // Lesen und verstehen has 63 instead of 78 since version 15; 29 Dec 2026: 42 harder ones for mirror and neighbours; Mengen zählen retired in 9.4.47; Mengen abziehen (45) added 5 Dec 2026; 10.2.2: 24 Reh boards and four new Rätsel (126); 10.2.3: harder maths (250); 10.2.17: 30 Reh steps back beside planning; 10.2.19: 30 berry Aufgaben to read replace «Lesen und tun» (32)
 });
 test('rhyme pairs are distinct even when their word order is ignored',()=>{
  const pool=setup().FK.puzzleCatalogue.iterations('friends-bird'),pairs=pool.map(it=>[it.question.text,it.question.answer].map(w=>w.toLocaleLowerCase('de-CH')).sort().join('/'));
@@ -37,22 +37,9 @@ test('rhyme pairs are distinct even when their word order is ignored',()=>{
  assert.equal(new Set(pairs).size,pool.length,'a reversed pair cannot count as another iteration');
  assert.equal(pairs.filter(pair=>pair==='fisch/tisch').length,1);
 });
-test('owl reading uses one sentence and two pictures; beaver needs the upper rows to establish shape quantities',()=>{
- const C=setup().FK.puzzleCatalogue,owl=R25.items(C,'friends-owl'),beaver=C.iterations('friends-ibex').filter(it=>/^friends-beaver\/matrix-\d+$/.test(it.id));
- // 25 Nov: one sentence per animal remains (one Aufgabe per answer subject in «Lesen und verstehen»)
- assert.equal(owl.length,12);assert.equal(beaver.length,25);assert.equal(new Set(owl.map(it=>it.question.answer.split('-')[0])).size,12);
- for(const it of owl){
-  const q=it.question;
-  assert.match(q.text,/^[^.?!]+\.$/,it.id+' has exactly one sentence');
-  assert.equal(q.prompt,'Welches Bild passt zum Satz?',it.id+' uses the same task format');
-  assert.equal(q.choices.length,2,it.id+' has exactly two pictures');
-  assert.ok(q.choices.every(id=>!id.startsWith('scene:')),it.id+' has one animal per picture');
-  assert.ok(q.choices.includes(q.answer));
-  assert.ok(q.choices.every(id=>id.split('-')[0]===q.answer.split('-')[0]),it.id+' compares actions of the same animal');
- }
- assert.equal(new Set(owl.map(it=>it.question.text)).size,12,'new animals supply genuinely different sentences');
- assert.equal(new Set(owl.map(it=>it.question.answer)).size,12,'every sentence has its own pictured action');
- assert.equal(owl.find(it=>it.id==='friends-owl/sentence-4').question.answer,'mouse-sleep');
+test('beaver needs the upper rows to establish shape quantities',()=>{
+ const C=setup().FK.puzzleCatalogue,beaver=C.iterations('friends-ibex').filter(it=>/^friends-beaver\/matrix-\d+$/.test(it.id));
+ assert.equal(beaver.length,25);
  assert.equal(new Set(beaver.map(it=>C.canonical(it.question))).size,25);
  for(const it of beaver){
   const q=it.question;
@@ -68,13 +55,6 @@ test('owl reading uses one sentence and two pictures; beaver needs the upper row
  }
  assert.equal(new Set(beaver.map(it=>[...it.question.matrix.slice(0,3)].sort().join(','))).size,6,'both repeated quantities occur for every pair of shapes');
 });
-test('hedgehog riddles and every distractor use Swiss forest wildlife',()=>{
- const pool=R25.items(setup().FK.puzzleCatalogue,'friends-hedgehog').filter(it=>it.id.includes('/riddle-'));
- const allowed=new Set(['hedgehog','bird-sit','fish-swim','bee','snail','spider','butterfly','caterpillar','ladybird','hare-sit','squirrel-sit','squirrel-nut','badger-walk','beaver','frog-sit','ant','mouse-sit','fox-run','roe-stand','forest-woodpecker','forest-bat','forest-owl','forest-robin','forest-lynx','forest-marten','forest-fox','vocab-worm','duck-swim','mole']);
- // 25 Nov: eight riddles remain; their answers appear nowhere else in «Lesen und verstehen»
- assert.equal(pool.length,8);assert.equal(new Set(pool.map(it=>it.question.answer)).size,8);
- for(const it of pool){assert.equal(it.question.choices.length,3);assert.ok(it.question.text.split(/\s+/).length<=6,it.id+' has a short clue');assert.ok(it.question.choices.every(id=>allowed.has(id)),it.id+' contains only local wildlife');assert.doesNotMatch(it.question.text,/Honig|wird ein|Ameisenhaufen|Pinsel|klopft|schläft/i,it.id+' asks about the visible picture rather than hidden facts');}
-});
 test('latest review fixes apply throughout the relevant pools and retire the requested puzzles',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue;
  for(const id of ['double','shapes','survey','friends-fish','trace','trace-numbers','friends-frog','friends-kingfisher','read-colours','read-leaves','read-word','pattern','nature','sequence']){assert.equal(C.puzzle(id),null);assert.equal(C.iterations(id).length,0);assert.equal(FK.puzzleRounds.instructions[id],undefined);}
@@ -82,12 +62,6 @@ test('latest review fixes apply throughout the relevant pools and retire the req
  // 25 Nov: «Lesen und verstehen» reads only sentences and questions; the single-word Aufgaben are retired
  const mouse=R25.items(C,'friends-mouse');assert.equal(mouse.length,0);
  for(const it of mouse.filter(it=>it.id.includes('friends-frog-animal-')))assert.ok(it.question.choices.every(id=>animalPictures.has(id)),it.id+' has only animals');
- const added=R25.items(C,'friends-hedgehog').filter(it=>it.id.includes('/nature-question-'));assert.equal(added.length,14);
- for(const it of added){assert.match(it.question.text,/^[^.!?]+\?$/,it.id+' is a question');assert.equal(it.question.choices.length,3);}
- const badger=key=>C.iterations('friends-badger').find(it=>it.id==='friends-badger/'+key).question;
- assert.equal(badger('riddle-16').text,'Was braucht eine Pflanze zum Wachsen?');
- assert.equal(badger('riddle-24').text,'Was ernten wir vom Birnbaum?');
- assert.equal(badger('riddle-22').answer,'watering-can');
  for(const it of C.iterations('syllable')){assert.equal(it.question.prompt,'Sprich das Wort und trommle seine Silben.');assert.equal(it.question.answer,it.question.parts.length);assert.equal(it.question.parts.join('').toLowerCase(),it.question.word.toLowerCase());assert.ok(it.question.answer<=5);assert.equal(it.question.choices,undefined);}
  assert.ok(C.iterations('syllable').some(it=>it.question.answer===4));assert.ok(C.iterations('syllable').some(it=>it.question.answer===5));
  for(const {question} of C.iterations('treasure'))assert.ok(question.answer.every(w=>question.bank.flat().filter(x=>x===w).length>=question.answer.filter(x=>x===w).length));
@@ -237,14 +211,14 @@ test('general puzzle comments reopen the puzzle and retain individual decisions'
 });
 test('one changed iteration leaves all other approvals intact and the puzzle opens until that item passes',()=>{
  const {FK,execute}=setup(),id='friends-badger';approve(FK,id);const before=plain(FK.puzzleReview.exportData().decisions);
- execute('js/friends/puzzle-catalogue.js',source=>source.replace('Wer hat schwarze Punkte?','Wer hat schwarze Tupfen?'));execute('js/friends/puzzle-review.js');
- const C=FK.puzzleCatalogue,V=owner(FK),key='friends-hedgehog/riddle-8';assert.equal(V.progress(id).approved,C.iterations(id).length-1);assert.equal(V.status(id).status,'pending');assert.equal(V.ready(id),false);
+ execute('js/friends/puzzle-catalogue.js',source=>source.replace('Leg die Kastanie auf den Baumstumpf.','Leg eine Kastanie auf den Baumstumpf.'));execute('js/friends/puzzle-review.js');
+ const C=FK.puzzleCatalogue,V=owner(FK),key='friends-badger/leg-kastanie-stumpf';assert.equal(V.progress(id).approved,C.iterations(id).length-1);assert.equal(V.status(id).status,'pending');assert.equal(V.ready(id),false);
  assert.deepEqual(plain(V.previewSession(id).iterationIds),[key]);
  for(const it of C.iterations(id))if(it.id!==key){assert.equal(V.status(id,it.id).status,'approved');assert.deepEqual(plain(V.status(id,it.id).decision),before[it.id]);}
  assert.ok(V.seen(id,key));assert.ok(V.decide(id,key,'approved'));assert.equal(V.ready(id),true);assert.equal(V.status(id).status,'approved','no unrelated whole-puzzle sign-off is required');
 });
 test('an unrelated iteration change cannot invalidate the task currently being inspected',()=>{
- const {FK}=setup(),V=owner(FK),id='friends-badger',session=V.previewSession(id),changed='friends-hedgehog/riddle-8';FK.puzzleIterationImplementations[changed]='changed-rendering';
+ const {FK}=setup(),V=owner(FK),id='friends-badger',session=V.previewSession(id),changed='friends-badger/leg-kastanie-stumpf';FK.puzzleIterationImplementations[changed]='changed-rendering';
  assert.ok(V.sessionDecision(session,'approved'),'the unchanged task on screen can still be confirmed');session.round=session.iterationIds.indexOf(changed);assert.equal(V.sessionDecision(session,'approved'),false,'the changed task itself requires a fresh preview');assert.match(V.error,/geändert/);
 });
 
@@ -267,26 +241,8 @@ test('comment deletion requires the adult review and a successful local write; a
  assert.ok(V.approveAll('add'));assert.ok(V.ready('add'));const before=plain(V.exportData().decisions);assert.ok(V.deleteFeedback('add',V.feedback('add')[0]));assert.ok(V.ready('add'));assert.deepEqual(plain(V.exportData().decisions),before);
 });
 
-test('November 17 follow-up uses a pictured nut, real swimming habitat and a short replacement growth question',()=>{
- const C=setup().FK.puzzleCatalogue,q=(id,key)=>R25.items(C,id).find(it=>it.id===id+'/'+key).question;
- // «Wer hält eine Eichel?» and «Wo kann der Frosch schwimmen?» were retired on 25 Nov (one Aufgabe per answer subject)
- assert.equal(R25.items(C,'friends-hedgehog').some(it=>it.id==='friends-hedgehog/riddle-10'),false);
- for(const key of ['riddle-0']){const item=q('friends-deer',key);assert.equal(item.answer,'habitat-pond');assert.ok(!item.choices.includes('water'));}
- const growth=q('friends-badger','riddle-23');assert.equal(growth.text,'Was wächst aus einer Eichel?');assert.equal(growth.answer,'tree');assert.equal(q('friends-badger','riddle-6').answer,'water','watering questions still use water rather than a habitat');
- assert.equal(C.puzzle('friends-fish'),null);assert.equal(C.iterations('friends-fish').length,0);
-});
-test('«Lesen und verstehen» asks about every subject once with plausible wrong pictures; syllables have their own distractor',()=>{
- const C=setup().FK.puzzleCatalogue,reading=C.iterations('friends-badger'),R26=require('./review-changes-2026-11-25.cjs');
- assert.equal(reading.length,78);assert.equal(reading.filter(it=>it.id.startsWith('friends-mouse/')).length,0,'no single-word Aufgaben');
- // one Aufgabe per answer subject: a word, a sentence and a question never share their answer picture (25 Nov)
- const subject=p=>p.replace(/^(vocab|forest|alpine|habitat)-/,'').replace(/-(sit|run|swim|walk|stand|fly|sleep|jump|nut)$/,'').replace(/^nut$/,'acorn');
- const pictures=reading.filter(it=>it.question.kind==='reading').map(it=>subject(it.question.answer));
- assert.equal(new Set(pictures).size,pictures.length,'no subject is the answer twice');
- const colours=reading.filter(it=>it.question.kind==='colours');assert.equal(colours.length,6);assert.equal(new Set(colours.map(it=>it.question.text)).size,6);
- for(const key of ['friends-hedgehog/riddle-22','colour-words/gelb-blau-rosa'])assert.ok(R26.retired.has(key)&&!reading.some(it=>it.id===key),key+' is deleted as the review asked');
- // questions offer wrong pictures from the answer's own field: never a fish, an egg, cheese or a bucket as an easy give-away
- for(const it of reading.filter(it=>/\?$/.test(it.question.text)))for(const pic of it.question.choices)if(pic!==it.question.answer)assert.ok(!['fish','fish-swim','egg','cheese','bucket'].includes(pic),it.id+' offers '+pic);
- for(const it of reading){const names=it.question.choices.map(c=>Array.isArray(c)?c[0]:c);assert.ok(names.includes(it.question.answer),it.id);assert.equal(new Set(names).size,names.length,it.id);}
+test('syllables have their own distractor',()=>{
+ const C=setup().FK.puzzleCatalogue;
  // Silben zu Wörtern verbinden: one near-miss syllable per word instead of the same «ma» everywhere
  const syllables=C.iterations('read-puzzle'),extra=syllables.map(it=>it.question.chips.filter(chip=>!it.question.parts.includes(chip)));
  for(const [i,chips]of extra.entries()){assert.equal(chips.length,1,syllables[i].id);assert.ok(!syllables[i].question.parts.some(p=>p.toLowerCase()===chips[0]),syllables[i].id);}

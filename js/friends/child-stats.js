@@ -50,6 +50,7 @@
       case 'neighbours':return q.given?1:2;
       case 'treasure':return q.list?q.list.length+2:2;
       case 'count':return q.bugs?1:q.lay?4:Math.ceil(q.count/10)+1;
+      case 'tidy':return Object.keys(q.answer).length+1;
       case 'clock':return 2;
       default:return 1;
     }
@@ -97,7 +98,7 @@
       case 'frogs':return q.left+' und '+q.right+' Frösche: wie viele mehr?';
       case 'neighbours':return q.given==='left'?'Die Zahl nach '+q.n:'Die Nachbarn von '+q.n;
       case 'picnic':return q.text?'«'+q.text+'»':q.total+' Beeren auf '+q.friends+' Freunde verteilen';
-      case 'reading':case 'colours':return '«'+q.text+'»';
+      case 'reading':case 'colours':case 'tidy':return '«'+q.text+'»';
       case 'rhyme':return 'Was reimt sich auf «'+q.text+'»?';
       case 'syllable':return 'Silben von «'+q.word+'»';
       case 'syllables':return '«'+q.word+'» aus Silben bauen';
@@ -116,7 +117,7 @@
     }
   }
   function chosen(q,answers,name=String){
-    const said=answers.filter(a=>['string','number'].includes(typeof a)).map(a=>q?.kind==='compare'?{left:'links',right:'rechts',equal:'gleich viele'}[a]||a:typeof a==='number'||['rhyme','vowels','colours'].includes(q?.kind)?a:name(a));
+    const said=answers.filter(a=>['string','number'].includes(typeof a)).map(a=>q?.kind==='compare'?{left:'links',right:'rechts',equal:'gleich viele'}[a]||a:typeof a==='number'||['rhyme','vowels','colours','tidy'].includes(q?.kind)?a:name(a));
     return said.length?'zuerst '+[...new Set(said)].slice(0,3).join(', dann '):'';
   }
   const api={aufgaben,week,measure,steps,reached,describe,chosen,LAST,ENOUGH};

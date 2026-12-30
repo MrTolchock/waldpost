@@ -15,7 +15,7 @@ const games=[
     "host": "badger",
     "title": "Lesen und verstehen",
     "picture": "book",
-    "screen": "puzzle"
+    "screen": "board"
   },
   {
     "id": "friends-ibex",

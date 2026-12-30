@@ -34,14 +34,14 @@ test('habitat paintings reopen only their hosts, including both mouse word puzzl
 });
 test('typography corrections retain review compatibility while exact rendered revisions still change',()=>{
  const typography=changed('css/puzzle-rounds.css',s=>s+'\n.puzzle-read-text{font-size:32px;font-weight:700;line-height:1.4;letter-spacing:0;overflow-wrap:anywhere}\n');
- // the reading Aufgaben of Eule, Maus, Igel and Reh are part of Dachs' «Lesen und verstehen» since 9.4.43
- for(const id of ['friends-badger']){
+ // Mengen verteilen has Aufgaben to read and share
+ for(const id of ['picnic']){
   assert.notEqual(base.puzzles[id].presentation,typography.puzzles[id].presentation,id+' retains its exact display revision');
   assert.equal(base.puzzles[id].reviewPresentation,typography.puzzles[id].reviewPresentation,id+' keeps its content approval');
   assert.equal(base.puzzles[id].definition,typography.puzzles[id].definition);
  }
  const hidden=changed('css/puzzle-rounds.css',s=>s+'\n.puzzle-read-text{display:none}\n');
- different(base,hidden,'friends-badger');
+ different(base,hidden,'picnic');
 });
 test('the previous release stays review-compatible only for typography corrections and the same answer pictures',()=>{
  const {snapshotReader}=require('../tools/puzzle-review-build.cjs');
@@ -101,9 +101,9 @@ test('the iteration recovery release retained verified historical decisions with
  }
 });
 test('one edited question reopens only its iteration while menu text and summaries retain all approvals',()=>{
- const question=changed('js/friends/puzzle-catalogue.js',s=>s.replace('Wer hat schwarze Punkte?','Wer hat schwarze Tupfen?'));
+ const question=changed('js/friends/puzzle-catalogue.js',s=>s.replace('Leg die Kastanie auf den Baumstumpf.','Leg eine Kastanie auf den Baumstumpf.'));
  const affected=built=>Object.keys(base.iterations).filter(key=>JSON.stringify(base.iterations[key])!==JSON.stringify(built.iterations[key]));
- assert.deepEqual(affected(question),['friends-hedgehog/riddle-8']);
+ assert.deepEqual(affected(question),['friends-badger/leg-kastanie-stumpf']);
  const summary=changed('js/friends/puzzle-catalogue.js',s=>s.replace("'Mengen gezielt zählen'","'Anzahlen bestimmen'"));assert.deepEqual(affected(summary),[]);
  const menu=changed('css/puzzle-review.css',s=>s+'\n.review-grid{gap:31px}\n');assert.deepEqual(affected(menu),[]);
 });

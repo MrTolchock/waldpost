@@ -5,7 +5,7 @@
   const FK=window.FK;
   const base={squirrel:'Nüsse zählen',bird:'Reimpaare lesen',owl:'Lies und zeig',beaver:'Was fehlt im Wald?',mouse:'Wörter und Bilder',hedgehog:'Tierrätsel',fish:'Fische zählen',deer:'Wer wohnt wo?',kingfisher:'Am Bach zählen',frog:'Tierwörter lesen',badger:'Naturrätsel',ibex:'Bergmuster'};
   const instructions={
-    'friends-badger':'Lies den Satz oder die Frage. Tippe auf das passende Bild.',
+    'friends-badger':'Lies, was der Dachs möchte, und leg die Dinge an ihren Platz: in den Korb, auf den Baumstumpf, auf die Bank, unter die Bank oder daneben. Ziehe ein Ding mit dem Finger, oder tippe es an und dann seinen Platz. Tippe zum Schluss auf das Häkchen.',
     'friends-ibex':'Liegen drei Reihen da, dann hat jede Reihe die gleichen Dinge wie die erste. Welches fehlt? Bei einem Muster suche die Bildgruppe, die sich wiederholt. Welches Bild gehört in die Lücke?',
     'friends-bird':'Lies das Wort und die Wörter bei den Bildern. Wähle das Wort, das sich reimt.',
     count:'Streiche über die Kastanien, dann hüpfen sie in die Brettchen. In ein volles Brettchen passen zehn. Eicheln bleiben liegen. Wie viele Kastanien sind es? Manchmal legst du selbst so viele hin, wie der Igel möchte: Volle Brettchen kannst du antippen, einzelne Kastanien auch. Ein Tippen auf ein gelegtes Brettchen nimmt wieder weg.',
@@ -170,6 +170,8 @@
     neighbours:q=>[String(q.n)],count:q=>[String(q.count)],
     picnic:q=>[q.guests?q.guests.map((g,i)=>g+q.goal[i]).sort().join():q.friends+'x'+q.each],
     rhyme:q=>[q.text,q.answer],
+    // Not the same thing to move twice, nor twice the same kind of sentence.
+    tidy:q=>[...new Set(Object.keys(q.answer).map(i=>q.things[i][0].split(' ')[0]).concat(q.sit?'sit':[],/tauschen/.test(q.text)?'tauschen':[],/^(Liegt|Ist|Sind) .*\?/.test(q.text)?'wenn':[]))],
     // No picture twice, so an answer is never offered again as a wrong picture.
     reading:q=>q.choices.map(c=>Array.isArray(c)?c[0]:c)
   };

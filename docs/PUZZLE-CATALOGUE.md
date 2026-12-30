@@ -1,6 +1,6 @@
 # Rätselkatalog und Kompetenzübersicht
 
-Die aktive Sammlung enthält **17 Rätsel und 1130 einzeln prüfbare Aufgaben**. Each play is five randomly selected, distinct iterations. Children start puzzles only at the friend on their current letter; the full gallery is in adult Settings. [Parent letter limits](LETTER-SESSIONS.md) end the journey at the den after sleeping.
+Die aktive Sammlung enthält **17 Rätsel und 1115 einzeln prüfbare Aufgaben**. Each play is five randomly selected, distinct iterations. Children start puzzles only at the friend on their current letter; the full gallery is in adult Settings. [Parent letter limits](LETTER-SESSIONS.md) end the journey at the den after sleeping.
 
 Generated from the runtime catalogue with `node tools/puzzle-catalogue.cjs`. Every linked puzzle page lists all iteration IDs, content and expected solutions. No generated item is automatically approved.
 
@@ -13,7 +13,7 @@ Each Aufgabe also has a **Waldpost-Stufe** from 1.1 (1st grade, August–October
 | Rätsel / alle Aufgaben | Host | Related competence | Schwierigkeit | Stufe | Aufgaben |
 | --- | --- | --- | --- | --- | ---: |
 | [Reime erkennen](puzzles/friends-bird.md) | Blaumeise | D.2.A.1.b; D.1.A.1.b — Reime erkennen | 25 verschiedene Reimpaare ohne vertauschte Doppelungen; eingeführte Buchstaben | Stufe 1.1 | 25 |
-| [Lesen und verstehen](puzzles/friends-badger.md) | Dachs | D.2.A.1.b; D.2.B.1.b; NMG.2.1.a; NMG.2.3.a; NMG.2.4.a — Lesen und verstehen | Kurze Sätze und Naturfragen lesen; zwei oder drei Bildantworten | Stufe 1.2–1.4 | 78 |
+| [Lesen und verstehen](puzzles/friends-badger.md) | Dachs | D.2.A.1.b; D.2.B.1.b — Lesen und verstehen | Ein bis drei kurze Sätze lesen und danach handeln: drei bis fünf Dinge aus dem Wald, sechs Plätze | Stufe 1.2–2.2 | 63 |
 | [Muster fortsetzen](puzzles/friends-ibex.md) | Steinbock | MA.2.A.1.a; MA.2.A.2.a — Reihen ergänzen, Wiederholungsmuster fortsetzen und ergänzen | Zuerst drei Reihen mit den gleichen Dingen ergänzen; dann Muster aus drei bis fünf Dingen: ein Bild ergänzen oder das Muster weiterbauen | Stufe 1.1–1.4 | 105 |
 | [Mengen gezielt zählen](puzzles/count.md) | Igel | MA.1.A.2.a — Mengen gezielt zählen | 6–50 Kastanien in Brettchen mit zehn Mulden; Eicheln bleiben liegen; ab 27 sind volle Brettchen schon da; auch eine Anzahl selbst hinlegen | Stufe 1.1–1.4 | 32 |
 | [Addieren und abziehen](puzzles/add.md) | Fisch | MA.1.A.3.a — Sichtbar dazutun und wegnehmen | Fische schwimmen in den Teich oder hinaus; bis 20, ohne und mit Zehnerübergang; nie mehr als 20 Fische | Stufe 1.1–2.1 | 252 |

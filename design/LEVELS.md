@@ -72,7 +72,7 @@ First estimates (all current content lies in 1.1–1.4):
 | Uhrzeiten einstellen (Walduhr) | 1.2–2.3 | full hours / half hours / quarter hours / to five minutes (1.2 / 1.4 / 2.1 / 2.3) (new, version 14) |
 | Silben zu Wörtern verbinden | 1.2–1.3 | two / three syllables |
 | Einen Vokal ergänzen | 1.2–1.4 | up to 4 / 5–6 / more letters |
-| Lesen und verstehen | 1.2–1.4 | colour sentences / up to 5 words / longer questions |
+| Lesen und verstehen | 1.2–2.2 | read and do: one thing / two things / three, or things that already lie somewhere / one thing to find out / two (described, or with a condition) |
 | Gegenstände merken | M1–M3 | three or four / five / six things, written words, amounts, a change of mind |
 | Verstecke wiederfinden | M1–M3 | three / four acorns in 9 holes / five in 12 (new, 10.2.2) |
 
