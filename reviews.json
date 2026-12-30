@@ -44190,8 +44190,23 @@
     },
     {
       "key": "puzzle:clock",
+      "note": "Auch pysik zwischen uhr und fuchs stimmt nicht, die beiden überlappen sich teilweilse",
+      "at": "2026-12-30T19:04:36.931Z"
+    },
+    {
+      "key": "puzzle:clock",
+      "note": "Die uhr schaukelt hin und her ohne die eule, fixe das",
+      "at": "2026-12-30T19:04:38.040Z"
+    },
+    {
+      "key": "puzzle:clock",
       "note": "Halten und drehen nur am langen zeiger erlauben nicht am kurzen",
       "at": "2026-12-30T19:04:32.755Z"
+    },
+    {
+      "key": "puzzle:clock",
+      "note": "Nach einer gewissen anzahl falschen antworten soll es weiter gehen, weil sonst könnte man stuck forever sein wenn man die antwort nicht kennt",
+      "at": "2026-12-30T19:04:34.853Z"
     },
     {
       "key": "puzzle:compare",
