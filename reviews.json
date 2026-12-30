@@ -43779,6 +43779,294 @@
       "at": "2026-12-30T19:08:54.260Z",
       "seen": true,
       "operation": "f6213667-4263-4073-bd33-dfe75319e56f"
+    },
+    "treasure/0-0@f69f65f0d863a0a6": {
+      "key": "treasure/0-0",
+      "revision": "f69f65f0d863a0a6",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "16d4077c-3083-4ff5-8da9-72e1d34b97e8"
+    },
+    "treasure/0-1@beab1eafb5523965": {
+      "key": "treasure/0-1",
+      "revision": "beab1eafb5523965",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "4f7d8b38-d3b9-4890-8b5e-329bf5d66931"
+    },
+    "treasure/0-2@bcaaab2b1a681c37": {
+      "key": "treasure/0-2",
+      "revision": "bcaaab2b1a681c37",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "01a04432-c463-4017-9634-0d4c8365d24a"
+    },
+    "treasure/0-3@921efd1abd9de406": {
+      "key": "treasure/0-3",
+      "revision": "921efd1abd9de406",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "88b162d2-800c-4136-b7f4-4faf80c675ce"
+    },
+    "treasure/1-0@c71d475b236eb699": {
+      "key": "treasure/1-0",
+      "revision": "c71d475b236eb699",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "d552aa42-0ccb-4f9b-983b-73cc7008192d"
+    },
+    "treasure/1-1@f634891ff01c670d": {
+      "key": "treasure/1-1",
+      "revision": "f634891ff01c670d",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "672ab1b2-16f6-47e7-92c3-fce240b83268"
+    },
+    "treasure/1-2@e6f770b0f89cc3ee": {
+      "key": "treasure/1-2",
+      "revision": "e6f770b0f89cc3ee",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "3eed1799-4fb4-49aa-8196-420931e80cff"
+    },
+    "treasure/1-3@038dfa86b246e630": {
+      "key": "treasure/1-3",
+      "revision": "038dfa86b246e630",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "eb77f717-4ce2-49c9-b4a1-535ba3ca3eff"
+    },
+    "treasure/2-0@25df9686efe72d7c": {
+      "key": "treasure/2-0",
+      "revision": "25df9686efe72d7c",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "3c04bbf0-2651-457f-885e-b12d6ac41c96"
+    },
+    "treasure/2-1@7cbbc98e0ac95506": {
+      "key": "treasure/2-1",
+      "revision": "7cbbc98e0ac95506",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "bc2716ec-2ed4-4d38-b153-74ea9cae4127"
+    },
+    "treasure/2-2@31de48f5d128e24f": {
+      "key": "treasure/2-2",
+      "revision": "31de48f5d128e24f",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "58a8cfc5-73b4-4a92-aecf-54cd4f19c116"
+    },
+    "treasure/2-3@e5707a3a6cc07c06": {
+      "key": "treasure/2-3",
+      "revision": "e5707a3a6cc07c06",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "16fc8a7b-079c-41be-a854-d95ccb0f13a5"
+    },
+    "treasure/3-0@5a38c210f201bc4a": {
+      "key": "treasure/3-0",
+      "revision": "5a38c210f201bc4a",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "23dab25d-875c-4035-9d40-270a4bbf8f69"
+    },
+    "treasure/3-1@8bd797fa93937d20": {
+      "key": "treasure/3-1",
+      "revision": "8bd797fa93937d20",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "f773530a-631f-4bb4-9fdc-b387b989bd9b"
+    },
+    "treasure/3-2@72c2d3b13006fa55": {
+      "key": "treasure/3-2",
+      "revision": "72c2d3b13006fa55",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "4d98f473-886f-41cb-afdd-e443fcf8c589"
+    },
+    "treasure/3-3@f71315b8cbf15854": {
+      "key": "treasure/3-3",
+      "revision": "f71315b8cbf15854",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "864f8b03-b5a6-4404-bacb-6302583e5149"
+    },
+    "treasure/4-0@e942ab05ff9d6e55": {
+      "key": "treasure/4-0",
+      "revision": "e942ab05ff9d6e55",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "2cdbadf7-97ad-4fc7-8b1d-8d244725bfd6"
+    },
+    "treasure/4-1@5ff0f05a018c1bf8": {
+      "key": "treasure/4-1",
+      "revision": "5ff0f05a018c1bf8",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "d5f487ad-d0e7-47a7-8989-3059ab0c1115"
+    },
+    "treasure/4-2@c77ddcc3a6578f6d": {
+      "key": "treasure/4-2",
+      "revision": "c77ddcc3a6578f6d",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "788d17c7-5243-4cba-b97f-6970460e0bcc"
+    },
+    "treasure/4-3@f568ee49dc5adc0f": {
+      "key": "treasure/4-3",
+      "revision": "f568ee49dc5adc0f",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "74834618-a4af-4eed-bee3-6caa0bdc2b77"
+    },
+    "treasure/5-0@e7557444d6fa5c14": {
+      "key": "treasure/5-0",
+      "revision": "e7557444d6fa5c14",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "7b8c1ccd-30d0-441b-9b38-a811a27ee5ee"
+    },
+    "treasure/5-1@f9d82aa17dcc4f05": {
+      "key": "treasure/5-1",
+      "revision": "f9d82aa17dcc4f05",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "15ead008-5e17-4762-9e98-dc86c639bfbb"
+    },
+    "treasure/5-2@df36123c4d7aaf2c": {
+      "key": "treasure/5-2",
+      "revision": "df36123c4d7aaf2c",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "c92ab75f-38b8-481a-a9b8-7134b328aec0"
+    },
+    "treasure/5-3@5e882d5914a65fad": {
+      "key": "treasure/5-3",
+      "revision": "5e882d5914a65fad",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "72352cc1-4f7a-4018-8013-95171fd9e2eb"
+    },
+    "puzzle:treasure@751723dcabed1aa0": {
+      "key": "puzzle:treasure",
+      "revision": "751723dcabed1aa0",
+      "status": "approved",
+      "note": "",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "20721cde-8da2-482e-928d-3c765fa12673"
+    },
+    "treasure/6-0@fe41a7942ee6243e": {
+      "key": "treasure/6-0",
+      "revision": "fe41a7942ee6243e",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "9af91d1e-fd0d-41d9-9822-da253b5d09c5"
+    },
+    "treasure/6-1@7b2e879149594d3b": {
+      "key": "treasure/6-1",
+      "revision": "7b2e879149594d3b",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "61d692b1-4a39-4395-9cc2-a0af098f6516"
+    },
+    "treasure/6-2@7bb00cf64af6bbb4": {
+      "key": "treasure/6-2",
+      "revision": "7bb00cf64af6bbb4",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "b92779ab-f1d0-4d44-aa27-dd0b9c9978fe"
+    },
+    "treasure/6-3@e7f26eee75a8e252": {
+      "key": "treasure/6-3",
+      "revision": "e7f26eee75a8e252",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "2be72787-8a5e-4a71-bac9-3ff897ff4e99"
+    },
+    "treasure/7-0@067b4a1a6b749852": {
+      "key": "treasure/7-0",
+      "revision": "067b4a1a6b749852",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "90a4cb46-b0c7-4a37-9856-a3a3cd41cf73"
+    },
+    "treasure/7-1@b3b3ac886b90d322": {
+      "key": "treasure/7-1",
+      "revision": "b3b3ac886b90d322",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "1a418221-b691-4a64-9c07-fa9994fbd356"
+    },
+    "treasure/7-2@da49f5b32d431961": {
+      "key": "treasure/7-2",
+      "revision": "da49f5b32d431961",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2026-12-30T19:09:56.383Z",
+      "seen": true,
+      "operation": "86f179a9-6615-45f2-b72b-5b8f25369bee"
     }
   },
   "history": [
