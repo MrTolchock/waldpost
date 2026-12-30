@@ -30,6 +30,13 @@ test('her first rounds are easy, distinct and only hers',()=>{
  }
 });
 
+test('a new round begins at her easiest Stufe also when the lot first puts its few Aufgaben on later places',()=>{
+ const FK=young(),K=FK.kindergarten,C=FK.puzzleCatalogue,items=K.items('count'),low=K.distribution('count')[0][0],easy=items.filter(it=>K.level('count',it)===low),hard=items.filter(it=>K.level('count',it)!==low);assert.equal(easy.length,3);
+ K.select=()=>C.prepare([hard[0],hard[1],...easy],1);
+ for(let n=0;n<20;n++){FK.puzzleRounds.clear('count');const s=FK.puzzleRounds.start('count');assert.equal(new Set(s.iterationIds).size,5);
+  assert.deepEqual(s.iterationIds.slice(0,3).sort(),easy.map(it=>it.id).sort());}
+});
+
 // Plays whole rounds as she would; answer(level index of the Aufgabe within its Rätsel) → right on the first try?
 function play(id,rounds,answer,prime){
  const on={},{FK}=environment({review:false,fields:{on:(e,f)=>on[e]=f,player:{young:()=>true,namespace:()=>'child2',guest:()=>false}}}),K=FK.kindergarten,R=FK.puzzleRounds,out=[];
