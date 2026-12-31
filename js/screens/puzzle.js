@@ -122,6 +122,8 @@
     node.addEventListener('pointercancel',clean);node.addEventListener('lostpointercapture',clean);
     return node;
   }
+  // Right after solved(): the answer counts already. What she built is used, and the next Aufgabe waits for it.
+  function happens(kind,node){const ms=locked&&FK.puzzleHappens?.play(kind,node);if(ms)later(advance,ms);}
   function groupResult(){
     return h('p',{class:'puzzle-group-result','aria-hidden':'true',text:'Das passt!'});
   }
@@ -154,7 +156,7 @@
     const goal=q.goal||Array(q.friends).fill(q.each);
     function check(){
       if(locked)return;const wrong=counts.map((n,i)=>n===goal[i]?-1:i).filter(i=>i>=0);
-      if(!wrong.length){solved(places,counts.slice());return;}
+      if(!wrong.length){solved(places,counts.slice());happens('berries',places);return;}
       fail(places.children[wrong[0]],q.goal?'Lies noch einmal.':undefined,{plates:counts.slice()});wrong.slice(1).forEach(i=>places.children[i].classList.add('is-retry'));
     }
     if(q.goal){scene.classList.add('puzzle-reading');scene.append(h('p',{class:'puzzle-read-text',text:FK.text.word(q.text)}));}
@@ -280,7 +282,8 @@
     function update(){body.querySelectorAll('.is-retry').forEach(n=>n.classList.remove('is-retry'));work().placed=placed.slice();persist();redraw();
       FK.playLog?.place?.('log',{placed:placed.map(i=>q.logs[i])});
       if(sum()!==q.gap)return;
-      if(placed.length===q.count){track.querySelectorAll('.puzzle-log').forEach(n=>n.classList.add('is-correct'));solved(track,placed.map(i=>q.logs[i]));}
+      if(placed.length===q.count){track.querySelectorAll('.puzzle-log').forEach(n=>n.classList.add('is-correct'));solved(track,placed.map(i=>q.logs[i]));
+        happens('bridge',bridge);}
       else fail(track,'Nimm genau '+words[q.count]+' Stämme.',placed.map(i=>q.logs[i]));
     }
     scene.append(bridge,pile);redraw();

@@ -540,11 +540,13 @@ body .screen-puzzle .puzzle-hole:not(.filled):not(.covered){background:#fff !imp
 body .screen-puzzle[data-game=hide] .puzzle-paper>.puzzle-answers{min-height:calc(var(--pv-pic) + 28px) !important;align-items:center !important;align-content:center !important}
 
 /* Steinbock, close the gap: one field size for the gap and the logs, so lengths can be compared by eye. */
-body .screen-puzzle[data-game=bridge]{--pv-bank:56px}
+body .screen-puzzle[data-game=bridge]{--pv-bank:84px}
 /* Declared where --gap is set: var() in a custom property resolves on the declaring element; cqi resolves in the scene. */
 body .screen-puzzle[data-game=bridge] :is(.puzzle-bridge,.puzzle-bridge-pile){--pv-unit:min(44px,calc((100cqi - 2 * var(--pv-bank) - 16px) / var(--gap)))}
-@media(max-width:600px){body .screen-puzzle[data-game=bridge]{--pv-bank:36px}}
-body .screen-puzzle .puzzle-bridge{display:flex;align-items:flex-end;justify-content:center;gap:8px;width:100%}
+@media(max-width:600px){body .screen-puzzle[data-game=bridge]{--pv-bank:36px}
+ /* the pictures have air on both sides, so they may be larger than their place */
+ body .screen-puzzle[data-game=bridge] .puzzle-bridge-bank>:is(.forest-portrait,.puzzle-picture){width:52px !important;height:52px !important;margin:-16px -8px 0 !important}}
+body .screen-puzzle .puzzle-bridge{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:8px;width:100%}
 body .screen-puzzle .puzzle-bridge-bank{flex:none;width:var(--pv-bank);height:var(--pv-bank);display:grid;place-items:center}
 body .screen-puzzle .puzzle-bridge-bank>*{width:100% !important;height:100% !important}
 body .screen-puzzle .puzzle-bridge-bank :is(.puzzle-picture,.wa-illustration){width:100% !important;height:100% !important;min-width:0 !important}
@@ -568,6 +570,17 @@ body .screen-puzzle .puzzle-log>b{position:relative;color:#3f2f20;text-shadow:0 
 body .screen-puzzle .puzzle-bridge-pile{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;width:100%}
 body .screen-puzzle .puzzle-log-space{flex:none;width:max(48px,calc(var(--length) * var(--pv-unit)));height:56px}
 body .screen-puzzle .puzzle-log.placed.is-correct .puzzle-log-wood{border-color:#7f9a48;box-shadow:0 0 0 2px #8fa76055}
+/* The Steinbock on his way over the finished bridge (js/screens/puzzle-happens.js): the portrait, cut at the joints. */
+.puzzle-crossing{position:absolute;left:0;top:0;z-index:2;pointer-events:none;will-change:transform}
+body .screen-puzzle .puzzle-crossing>.forest-portrait{position:absolute;inset:0;width:100% !important;height:100% !important;margin:0 !important;max-width:none}
+/* The guests eat their berries: heads and berries move on a layer over the plates. */
+body .screen-puzzle .puzzle-scene:has(>.puzzle-happens){position:relative}
+.puzzle-happens{position:absolute;inset:0;z-index:2;pointer-events:none}
+.puzzle-guest{position:absolute;z-index:2;transform-origin:50% 93%}
+body .screen-puzzle .puzzle-guest>.forest-portrait{position:absolute;inset:0;width:100% !important;height:100% !important;margin:0 !important;max-width:none}
+body .screen-puzzle .puzzle-happens>.puzzle-berry-eaten{position:absolute;margin:0 !important;max-width:none}
+.puzzle-log-wood>i{transition:background-color .18s}
+.puzzle-log-wood>i.is-walked{background:#dcb27a}
 
 /* Biber, build the pattern on: built fields are the same cells as the shown ones and empty them on a tap. */
 body .screen-puzzle .puzzle-dam .puzzle-pattern-cell.built{min-width:0 !important;min-height:0 !important;padding:0 !important;border-radius:14px}
