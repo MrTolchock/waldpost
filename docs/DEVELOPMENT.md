@@ -26,6 +26,7 @@ node tests/navigation-browser.cjs   # map dismissal; same back/frame in menus, r
 node tests/puzzle-gallery-browser.cjs   # gallery: only signed-off puzzles, friend filter, five-task round without saving
 node tests/review-seen-browser.cjs   # an answered review task is approved even if its seen mark was lost; dialog buttons fit
 node tests/play-log-browser.cjs
+node tests/backup-browser.cjs   # one file for both children: saved without names, refused files, exact restore after deleted website data, undo, full storage, development copy
 node tests/review-categories-browser.cjs   # Rätsel-Prüfung: categories, steps side by side, no Stufe numbers
 node tests/single-tap-browser.cjs          # one tap is one action, also when iOS delivers the click late
 node tests/release-channel-browser.cjs   # children's version: released Rätsel only, no review, no GitHub traffic
@@ -51,7 +52,7 @@ node tests/water-browser.cjs   # still water moves and mirrors the wood; the mir
 node tests/world-streaming-browser.cjs   # walking the forest: tiles dissolve instead of popping, no holes or world edge on screen, trees on screen have their shadows, tile budget
 ```
 
-CI (`.github/workflows/puzzle-contract.yml`) runs the static checks and model tests, plus a browser job with the gallery, iPad layout, habitat background and letter-session suites. Run the other suites locally before publishing. `tests/updates-browser.cjs` needs its legacy release in the clone; in a shallow clone, set `FARBTUPF_LEGACY_REF` and `FARBTUPF_LEGACY_VERSION` to a reachable earlier release (for example the previous commit on main).
+CI (`.github/workflows/puzzle-contract.yml`) runs the static checks and model tests, plus the browser suites named there in three jobs side by side, once for each content. The other suites run before a release (`node tools/check.cjs browser all`). `tests/updates-browser.cjs` needs its legacy release in the clone; in a shallow clone, set `FARBTUPF_LEGACY_REF` and `FARBTUPF_LEGACY_VERSION` to a reachable earlier release (for example the previous commit on main).
 
 `node tools/to-dev.cjs` prepares a committed branch for `dev`: it merges `dev`, settles conflicts that only concern generated files, version numbers and hashes, gives the next build number, regenerates, checks, commits and pushes. It stops at any other conflict and never pushes to `dev` or `main`. `node tools/to-dev.cjs live` waits until the published version shows the build.
 
@@ -59,7 +60,7 @@ CI (`.github/workflows/puzzle-contract.yml`) runs the static checks and model te
 
 After a change to anything that moves in the forest, run `tools/secrets/motion.cjs` (floating, falling, jumps, size, sliding feet), `tools/secrets/contact.cjs` (what passes through what) and `tools/secrets/film.cjs` (a film strip to look at) on that scene; [how to read them](../.claude/skills/waldpost-scenes/SKILL.md). `tests/scene-motion.test.cjs` checks the measuring itself on a small scene with faults put in on purpose. They are aids for looking, not a gate: some findings are meant to be so.
 
-Browser suites require Playwright and Chromium. Set `PLAYWRIGHT_MODULE`, `CHROMIUM_PATH` and optionally `FARBTUPF_BASE_URL` for your installation. The review suite solves all 627 exact tasks, exercises native touch/mouse input for every puzzle, and checks whole-pool approval/rejection, gesture cancellation, persistence and offline review. The design suite compares review and child-play paper/writing dimensions for all 17 Rätsel at phone/tablet sizes; `FARBTUPF_GAMES=add,trace,trace-numbers` limits its content pass during targeted work. Letter sessions checks Settings, real invitations, access restrictions, ten actual answers, mailman, home, sleep, reload/offline and adult restart. The design suite checks asset/font roles and current entry points. Screenshots go to `/tmp` unless an output path is set.
+Browser suites require Playwright and Chromium. Set `PLAYWRIGHT_MODULE`, `CHROMIUM_PATH` and optionally `FARBTUPF_BASE_URL` for your installation. The review suite solves every exact task, exercises native touch/mouse input for every puzzle, and checks whole-pool approval/rejection, gesture cancellation, persistence and offline review. The design suite compares review and child-play paper/writing dimensions for all 17 Rätsel at phone/tablet sizes; `FARBTUPF_GAMES=add,trace,trace-numbers` limits its content pass during targeted work. Letter sessions checks Settings, real invitations, access restrictions, ten actual answers, mailman, home, sleep, reload/offline and adult restart. The design suite checks asset/font roles and current entry points. Screenshots go to `/tmp` unless an output path is set.
 
 `node tools/check-design.cjs` verifies current links, runtime/offline dependencies, picture roles and archived file hashes. The original 14 fixed visual references remain intact; run `python3 legacy/design-history/forest-friends/visuals/check-baseline.py`. Retired code, assets, drafts and browser/model tests live under `legacy/` and are excluded from current CI and offline downloads. `legacy/manifest.json` records original paths and hashes, including the former `archive/` tree; completed image requests keep their actual historical filenames. Current authoring sources and tools stay under `design/` and `tools/`.
 
@@ -83,7 +84,7 @@ See [REVIEW-STORAGE.md](REVIEW-STORAGE.md). Code changes stay on a feature branc
 
 ## Publish and installed-app updates
 
-GitHub Pages serves the children's version from `main` at <https://mrtolchock.github.io/waldpost/> and the development version from `dev` at `…/dev/` ([channels and release steps](CHANNELS.md)). A release to `main` regenerates `js/friends/released.js` with `node tools/release-manifest.cjs`. Bump `FK.VERSION` in `js/core/util.js` and the cache identifier in `sw.js` whenever cached runtime content changes. Include every active dependency in the offline list. Check CI and the Pages deployment, then compare live critical assets with the pushed commit before reporting deployment.
+GitHub Pages serves the children's version from `main` at <https://mrtolchock.github.io/waldpost/> and the development version from `dev` at `…/dev/` ([channels and release steps](CHANNELS.md)). Release with the skill [waldpost-release](../.claude/skills/waldpost-release/SKILL.md). Include every active dependency in the offline list. Check CI and the Pages deployment, then compare live critical assets with the pushed commit before reporting deployment.
 
 The game is named **Waldpost** (`FK.APP_NAME`). Browser/install labels and download filenames use this name. Keep historical `farbtupf`/`farbklecks` storage keys, JSON format IDs, updater messages, cache prefixes and the manifest's app identity/URLs stable so existing journeys, logs, reviews and installations remain compatible. Archived names stay historical.
 

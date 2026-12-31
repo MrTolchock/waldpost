@@ -354,8 +354,8 @@ test('version 14: Fuchs beside the Walduhr, and going on after three wrong tries
  assert.equal(kept,932);assert.equal(reopened,120);
 });
 
-test('version 15: Lesen und verstehen starts anew at the Dachs\'s; every other review of 14.0 stays',()=>{
- const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit.startsWith('dfa98223'));assert.ok(before,'the release before is recorded');let kept=0,fresh=0;
+test('version 15: Lesen und verstehen starts anew at the Dachs\'s; every other review of 14.1 stays',()=>{
+ const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit.startsWith('dacf6246'));assert.ok(before,'the release before is recorded');let kept=0,fresh=0;
  for(const game of FK.friendsLibrary.catalogue()){const stays=game.id!=='friends-badger';assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),stays,game.id);
   for(const it of C.iterations(game.id)){const old=before.iterations[it.id];if(stays){assert.equal(C.acceptsRevision(game.id,it.id,old.revision),true,it.id);kept++;}else{assert.equal(old,undefined,it.id);fresh++;}}}
  assert.equal(kept,1052);assert.equal(fresh,63);

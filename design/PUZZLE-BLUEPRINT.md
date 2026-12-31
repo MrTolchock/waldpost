@@ -35,7 +35,7 @@ Der [Vergleichsbogen vom 20. November](../legacy/before-10.0.0/design-evidence/r
 | Antwortkarten | Auf dem Tablet teilen sich gleichartige Auswahlkarten den Platz. Kurze Zahlen bekommen kompakte Karten. Längere Wörter erhalten Platz für ihre natürliche Breite. Auf dem Telefon dürfen die Karten umbrechen. |
 | Spielfeld | Bildzellen bleiben quadratisch. Anzahlen, Raster, Spiegelachsen und Wege behalten ihre fachlich notwendige Anordnung. Bei Zuordnungsaufgaben liegen die bedienbaren Teile direkt am Ziel. |
 | Falsche Eingabe | Die betroffene Karte oder Gruppe erhält eine warme, innen gestrichelte Kontur. Ihre Grösse bleibt stabil, der Tastaturfokus aussen sichtbar. Das Kind kann sofort einen weiteren Versuch machen. |
-| Richtige Eingabe | Karte, Ziel oder gelöste Gruppe wird sanft grün, Konfetti fliegt. Ein sichtbarer Text erscheint nicht. Nur der Bildschirmleser hört «Das passt!». Die Lösung bleibt 900 ms sichtbar. Nach der fünften Aufgabe folgt die gemeinsame Feier für 2,2 Sekunden. |
+| Richtige Eingabe | Karte, Ziel oder gelöste Gruppe wird sanft grün, Konfetti fliegt. Ein sichtbarer Text erscheint nicht. Nur der Bildschirmleser hört «Das passt!». Die Lösung bleibt 900 ms sichtbar. Bei zwei Rätseln wird sie zuerst gebraucht (`js/screens/puzzle-happens.js`, 2,5 bis 4 Sekunden, bei reduzierter Bewegung nicht): In Zahlen zerlegen trabt der Steinbock mit einem Schritt pro Feld über die Brücke, in Mengen verteilen essen die Freunde ihre Beeren, alle gleichzeitig eine. Nach der fünften Aufgabe folgt die gemeinsame Feier für 2,2 Sekunden. |
 
 ## The shared contract
 
