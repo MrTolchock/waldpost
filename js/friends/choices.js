@@ -2,7 +2,7 @@
    The older child starts with every Rätsel, the kindergarten child with the owner's picks for her
    (js/friends/kindergarten.js), who also gets a recommendation once she manages what a further Rätsel builds on.
    Kept on this device, per child: farbtupf.raetsel.v1 and farbtupf.kindergarten.child2.v1, both
-   {on:{id:true|false}, later:{id: letters when the recommendation was put off}}. A guest gets every Rätsel. */
+   {version, on:{id:true|false}, later:{id: letters when the recommendation was put off}}. A guest gets every Rätsel. */
 (function () {
   'use strict';
   const FK=window.FK,MIN_PLAYED=10,ASK_AGAIN=10,MIN_FRIENDS=3,books={};
@@ -16,7 +16,9 @@
       const on={...map(saved?.on)};
       // Switched on before it became part of another Rätsel: then that one is on.
       for(const [was,id]of Object.entries(FK.friendsLibrary.JOINED)){if(on[was]===true)on[id]=true;delete on[was];}
-      return choices={version:1,on,later:map(saved?.later)};
+      // Saved before the owner added these for her: on everywhere; a parent can switch them off again from then on (version 2).
+      if(young&&!(saved?.version>=2))for(const id of K.ADDED)delete on[id];
+      return choices={version:2,on,later:map(saved?.later)};
     }
     function keep(next){try{localStorage.setItem(key(child),JSON.stringify(next));}catch{return false;}choices=next;FK.emit?.('choices-change');return true;}
     const picked=id=>possible(id)&&(typeof chosen().on[id]==='boolean'?chosen().on[id]:!young||K.PICKS.includes(id));
