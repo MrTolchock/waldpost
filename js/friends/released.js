@@ -9,7 +9,7 @@ FK.RELEASED = {
   "friends-ibex": "689091d346e0f069",
   "count": "f8544987ff916667",
   "add": "4b2785617bc90bb1",
-  "picnic": "f7d5585d2ff2a919",
+  "picnic": "db065375b7800151",
   "syllable": "f4c6163ac84eb2ea",
   "robot": "de33b829cb401a57",
   "treasure": "751723dcabed1aa0",
@@ -18,7 +18,7 @@ FK.RELEASED = {
   "vowels": "ef27b001fd23d8bd",
   "read-puzzle": "8f1179d2d9c99eac",
   "hide": "0c75296b263c0751",
-  "bridge": "dba17af81ca4c55c",
+  "bridge": "b550cb3cc3956866",
   "balance": "eb12257d2e0b476b",
   "clock": "d54926edf1a3eb35"
  }
