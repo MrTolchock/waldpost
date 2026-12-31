@@ -355,16 +355,9 @@ test('version 14: Fuchs beside the Walduhr, and going on after three wrong tries
  assert.equal(kept,851);assert.equal(reopened,120);
 });
 
-test('version 15: Lesen und verstehen starts anew at the Dachs\'s; every other review of 14.0 stays',()=>{
- const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit.startsWith('dfa98223'));assert.ok(before,'the release before is recorded');let kept=0,fresh=0;
- for(const game of FK.friendsLibrary.catalogue()){if(game.id==='vowels')continue;const stays=game.id!=='friends-badger';assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),stays,game.id);
-  for(const it of C.iterations(game.id)){const old=before.iterations[it.id];if(stays){assert.equal(C.acceptsRevision(game.id,it.id,old.revision),true,it.id);kept++;}else{assert.equal(old,undefined,it.id);fresh++;}}}
- assert.equal(kept,971);assert.equal(fresh,63);
-});
-
-test('version 15: whole words start anew at the Maus\'s; every other review of the release before stays',()=>{
- const {FK}=setup(),C=FK.puzzleCatalogue,m=proof.migrations.find(m=>/whole words with the Maus/.test(m.reason)),before=baselines.releases.find(r=>r.commit===m.baselineCommit);assert.ok(before,'the release before is recorded');let kept=0,fresh=0;
- for(const game of FK.friendsLibrary.catalogue()){const stays=game.id!=='vowels';assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),stays,game.id);
-  for(const it of C.iterations(game.id)){const old=before.iterations[it.id];if(stays){assert.equal(C.acceptsRevision(game.id,it.id,old.revision),true,it.id);kept++;}else{assert.equal(old,undefined,it.id);fresh++;}}}
- assert.equal(kept,1034);assert.equal(fresh,64);
+test('version 15: the Aufgaben of the Dachs and the Maus start anew; every other review of 14.2 stays',()=>{
+ const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit.startsWith('dacf6246'));assert.ok(before,'the release before is recorded');let kept=0;const fresh={'friends-badger':0,vowels:0};
+ for(const game of FK.friendsLibrary.catalogue()){const stays=!(game.id in fresh);assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),stays,game.id);
+  for(const it of C.iterations(game.id)){const old=before.iterations[it.id];if(stays){assert.equal(C.acceptsRevision(game.id,it.id,old.revision),true,it.id);kept++;}else{assert.equal(old,undefined,it.id);fresh[game.id]++;}}}
+ assert.equal(kept,971);assert.deepEqual(fresh,{'friends-badger':63,vowels:64});
 });

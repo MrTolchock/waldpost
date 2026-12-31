@@ -56,6 +56,7 @@
     document.getElementById('screens').textContent = 'Der Wald konnte nicht geöffnet werden. Bitte lade die Seite neu.';
   });
 
+  FK.backup.announce();
   if(entry==='audio-credits')started.then(()=>FK.go('audio-credits'));
   if(entry==='puzzle-review'||entry==='hub')started.then(()=>FK.puzzleReview.open());
 
