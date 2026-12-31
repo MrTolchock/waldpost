@@ -13,6 +13,7 @@ Start with [current design](../design/README.md). The [visual style](../design/V
 - [Current game implementation](FOREST-FRIENDS.md)
 - [Puzzle implementation overview](PUZZLES.md)
 - [Scenes that move: how they are made and checked](../.claude/skills/waldpost-scenes/SKILL.md) and [shaders](../.claude/skills/waldpost-shaders/SKILL.md), and [releases](../.claude/skills/waldpost-release/SKILL.md), all loaded by Claude as skills
+- [A new Rätsel, from the page to the finished game](../.claude/skills/waldpost-raetsel/SKILL.md)
 - [Learning scope](LEARNING.md), [curriculum references](CURRICULUM.md) and [research sources](RESEARCH.md)
 - [Typography roles](TYPOGRAPHY.md)
 - [Development and deployment](DEVELOPMENT.md)

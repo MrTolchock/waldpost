@@ -67,7 +67,7 @@ Jede Ausnahme braucht einen fachlichen Grund und steht hier.
 | Mengen verteilen | Bilder 60 px auf dem Tablet | Bis zu 20 Beeren (2 × 10, 3 × 6, 4 × 5) müssen aufs Papier passen. Beeren und Freunde sind untereinander gleich gross. |
 | Muster spiegeln | Kästchen 46 px auf dem Handy | Zwei Raster und der Spiegel müssen nebeneinander passen. Das Rätsel hat keine Bild-Antworten. |
 | Reime erkennen | Im Querformat steht das Bild neben dem Wort, die drei Antworten untereinander | Drei Kacheln mit Bild über dem Wort sind für die linke Spalte zu hoch. |
-| Einen Vokal ergänzen | Lücke im Wort statt leerem Feld | Die Lücke gehört zum Wortbild. |
+| Wörter aus Buchstaben legen | Mulden im Holz, wo die Länge gegeben ist; sonst eine einzige lange Mulde | Leere Plätze am Ende sähen aus, als fehle noch etwas. |
 | Muster fortsetzen | Musterfelder und «?» schrumpfen gemeinsam (Tablet 9 Felder zu 68 px, Handy 390 px zu 32 px) | Die Folge steht in einer Zeile, damit kein Umbruch eine Wiederholungseinheit zerschneidet (siehe «Folgen und Muster»). |
 | Mengen verteilen | Jede Aufgabe endet erst mit dem Häkchen. Auf Handys steht jeder Freund in einer Zeile, die Beeren daneben (bei vier Freunden 40 px, bis 340 px Breite 30 px); auf dem Tablet stehen die Freunde beim Lesen nebeneinander | Satz, Beeren, Freunde und Häkchen müssen aufs Papier passen (10.2.19, alle Aufgaben 10.2.26). |
 | Mengen verteilen | Beeren 34 px auf Handys bis 340 px | Auf 320 px breiten Handys bleiben alle Freunde und die Antworten auf dem Bildschirm. |

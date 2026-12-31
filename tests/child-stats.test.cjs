@@ -70,6 +70,9 @@ test('Aufgaben played before version 14 are still read: older questions in the l
   [{kind:'count',count:6,answer:6,choices:[5,6,7],bugs:['ladybird','bee']},1,'6 Marienkäfer zählen'],
   [{kind:'compare',a:1,b:5,answer:'right'},1,'1 Fisch und 5 Fische vergleichen'],
   [{kind:'fireflies',total:12,filled:4,answer:8,choices:[7,8,9]},1,'Von 4 auf 12 ergänzen'],
+  [{kind:'reading',prompt:'Welches Bild passt zur Frage?',text:'Wer hat Fühler?',answer:'ant',choices:['ant','spider','hare-sit']},1,'«Wer hat Fühler?»'],
+  [{kind:'colours',text:'Die Blume ist rot.',answer:'rot',choices:[['rot','#bf5143'],['gelb','#deb845'],['blau','#5d91b4']]},1,'«Die Blume ist rot.»'],
+  [{kind:'vowels',word:'Hase',index:1,answer:'a',choices:['a','e','i'],picture:'hare-sit'},1,'«H_se»'],
   [{kind:'syllable',word:'Hase',parts:['Ha','se'],answer:2,choices:[2,3,4]},1,'Silben von «Hase»']];
  for(const [q,taps,text]of old){assert.equal(S.steps(q),taps,q.kind);assert.equal(S.describe(q,()=>'Bild'),text);}
  // and every Aufgabe of today has a number of taps

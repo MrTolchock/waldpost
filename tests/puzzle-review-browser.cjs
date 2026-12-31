@@ -138,7 +138,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
    }),false,it.id+' success has no check mark');checked++;
   }console.log('PASS every iteration:',g.id,pool.length);
  }
- if(!process.env.FARBTUPF_GAMES)assert.equal(checked,662);assert.deepEqual(await snapshot(),before,'review leaves child saves unchanged');
+ if(!process.env.FARBTUPF_GAMES)assert.equal(checked,503);assert.deepEqual(await snapshot(),before,'review leaves child saves unchanged');
  // All puzzle types accept real taps, including SVG/image descendants and redrawing controls.
  for(const width of [1080,390]){
   await page.setViewportSize({width,height:width===390?844:810});nativeInput=width===390?'mouse':true;
@@ -173,20 +173,20 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
  await page.evaluate(()=>{window.reviewWrite=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k===FK.puzzleReview.key)throw Error('quota');return reviewWrite.call(this,k,v);};});
  await answer(addPool.find(i=>i.id===reopen).question.answer);await page.getByRole('dialog',{name:'Prüfung nicht gespeichert',exact:true}).waitFor();assert.equal(await page.evaluate(id=>FK.puzzleReview.status('friends-bird',id).status,reopen),'improve');await page.evaluate(()=>Storage.prototype.setItem=reviewWrite);await page.getByRole('button',{name:'Erneut versuchen',exact:true}).click();await active().locator('.puzzle-completion').waitFor({state:'visible'});await page.waitForFunction(()=>FK.current()==='puzzle-review');
  await page.evaluate(()=>FK.reviewRepository.refresh());assert.equal(await page.evaluate(()=>FK.puzzleReview.ready('friends-bird')),true);
- // Vowels uses the same open-item queue beyond five, including rejection and its next pass.
- const childBeforeVowels=await snapshot();nativeInput=false;
- const vowels=await page.evaluate(()=>{
-  const pool=FK.puzzleCatalogue.iterations('vowels');
-  for(const it of pool)if(FK.puzzleReview.status('vowels',it.id).status!=='approved'){FK.puzzleReview.seen('vowels',it.id);FK.puzzleReview.decide('vowels',it.id,'approved');}
-  const open=pool.slice(0,7);for(const it of open)FK.puzzleReview.decide('vowels',it.id,'pending');FK.puzzleReview.decide('vowels',null,'pending');FK.puzzleReview.start('vowels');return open;
+ // Silben zu Wörtern uses the same open-item queue beyond five, including rejection and its next pass.
+ const childBeforeWords=await snapshot();nativeInput=false;
+ const words=await page.evaluate(()=>{
+  const pool=FK.puzzleCatalogue.iterations('read-puzzle');
+  for(const it of pool)if(FK.puzzleReview.status('read-puzzle',it.id).status!=='approved'){FK.puzzleReview.seen('read-puzzle',it.id);FK.puzzleReview.decide('read-puzzle',it.id,'approved');}
+  const open=pool.slice(0,7);for(const it of open)FK.puzzleReview.decide('read-puzzle',it.id,'pending');FK.puzzleReview.decide('read-puzzle',null,'pending');FK.puzzleReview.start('read-puzzle');return open;
  });
- for(let n=0;n<vowels.length;n++){
+ for(let n=0;n<words.length;n++){
   assert.equal(await active().locator('.puzzle-round').textContent(),await reviewCounter());const id=await currentId();
-  if(n===2){await reject('Vokale prüfen');assert.equal(await page.evaluate(id=>FK.puzzleReview.status('vowels',id).status,id),'improve');}
-  else {await solve(vowels[n].question);if(n<vowels.length-1)await page.waitForFunction(id=>document.querySelector('.screen:not([hidden])').dataset.reviewIteration!==id,id);}
+  if(n===2){await reject('Wörter prüfen');assert.equal(await page.evaluate(id=>FK.puzzleReview.status('read-puzzle',id).status,id),'improve');}
+  else {await solve(words[n].question);if(n<words.length-1)await page.waitForFunction(id=>document.querySelector('.screen:not([hidden])').dataset.reviewIteration!==id,id);}
  }
- await active().locator('.puzzle-completion').waitFor();await page.waitForFunction(()=>FK.current()==='puzzle-review');assert.equal(await page.evaluate(()=>FK.puzzleReview.status('vowels').status),'pending');
- await page.evaluate(()=>FK.puzzleReview.start('vowels'));assert.equal(await active().locator('.puzzle-round').textContent(),await reviewCounter());await solve(vowels[2].question);await active().locator('.puzzle-completion').waitFor();await page.waitForFunction(()=>FK.current()==='puzzle-review');assert.equal(await page.evaluate(()=>FK.puzzleReview.status('vowels').status),'approved');assert.deepEqual(await snapshot(),childBeforeVowels,'vowels review leaves child saves unchanged');
+ await active().locator('.puzzle-completion').waitFor();await page.waitForFunction(()=>FK.current()==='puzzle-review');assert.equal(await page.evaluate(()=>FK.puzzleReview.status('read-puzzle').status),'pending');
+ await page.evaluate(()=>FK.puzzleReview.start('read-puzzle'));assert.equal(await active().locator('.puzzle-round').textContent(),await reviewCounter());await solve(words[2].question);await active().locator('.puzzle-completion').waitFor();await page.waitForFunction(()=>FK.current()==='puzzle-review');assert.equal(await page.evaluate(()=>FK.puzzleReview.status('read-puzzle').status),'approved');assert.deepEqual(await snapshot(),childBeforeWords,'its review leaves child saves unchanged');
  // Flagging survives refresh and offline use; a fresh review resumes only unconfirmed items.
  await page.evaluate(id=>FK.puzzleReview.decide('friends-bird',id,'improve','Check image'),reopen);await page.reload();await page.waitForFunction(()=>!!window.FK?.puzzleReview);assert.equal(await page.evaluate(()=>FK.puzzleReview.ready('friends-bird')),false);
  await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.FK?.puzzleReview);assert.equal(await page.evaluate(id=>FK.puzzleReview.status('friends-bird',id).status,reopen),'improve');assert.equal(await page.evaluate(()=>window.reviewSpeechRequests?.length||0),0);

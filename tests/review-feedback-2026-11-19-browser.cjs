@@ -8,11 +8,11 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',out=process.en
  await page.goto(base+'/?screen=puzzle-review');await passGate(page);await page.waitForFunction(()=>FK.current()==='puzzle-review');await page.evaluate(()=>document.fonts.ready);
  const active=()=>page.locator('.screen:not([hidden])'),preview=async(id,it)=>{await page.evaluate(({id,it})=>FK.puzzleReview.preview(id,it),{id,it});await active().locator('.puzzle-scene').waitFor();};
  assert.equal(await page.getByRole('heading',{name:'Rätsel-Prüfung',exact:true}).count(),1);assert.equal(await page.locator('.review-puzzle').count(),17);for(const id of ['nature','pattern'])assert.equal(await page.locator('[data-puzzle="'+id+'"]').count(),0);assert.doesNotMatch(await active().innerText(),/\b(Puzzles?|Iterationen?)\b/);
- // The review numbers each Aufgabe by its place in the whole Rätsel (since 9.4.45 the 78 Aufgaben of «Lesen und verstehen»).
- await page.evaluate(()=>{const V=FK.puzzleReview;for(const it of FK.puzzleCatalogue.iterations('friends-badger').slice(0,24)){V.seen('friends-badger',it.id);V.decide('friends-badger',it.id,'approved');}V.start('friends-badger');});
- assert.equal(await active().locator('.puzzle-round').textContent(),'25 / 78');
- const word=await page.evaluate(()=>FK.puzzleCatalogue.iterations('friends-badger').findIndex(it=>it.id==='friends-owl/sentence-4')+1);
- await preview('friends-badger','friends-owl/sentence-4');assert.equal(await active().locator('.puzzle-round').textContent(),word+' / 78');
+ // The review numbers each Aufgabe by its place in the whole Rätsel.
+ await page.evaluate(()=>{const V=FK.puzzleReview;for(const it of FK.puzzleCatalogue.iterations('friends-ibex').slice(0,24)){V.seen('friends-ibex',it.id);V.decide('friends-ibex',it.id,'approved');}V.start('friends-ibex');});const all=await page.evaluate(()=>FK.puzzleCatalogue.iterations('friends-ibex').length);
+ assert.equal(await active().locator('.puzzle-round').textContent(),'25 / '+all);
+ const word=await page.evaluate(()=>FK.puzzleCatalogue.iterations('friends-ibex').findIndex(it=>it.id==='friends-ibex/bauen-4')+1);
+ await preview('friends-ibex','friends-ibex/bauen-4');assert.equal(await active().locator('.puzzle-round').textContent(),word+' / '+all);
  for(const [width,height]of [[1024,700],[390,844]]){
   await page.setViewportSize({width,height});
   await preview('friends-ibex','friends-beaver/matrix-three-0-6');assert.equal(await active().locator('.puzzle-matrix-row').count(),3);assert.equal(await active().locator('.puzzle-matrix-row').first().locator('[data-subject]').evaluateAll(n=>new Set(n.map(e=>e.dataset.subject)).size),3);await page.screenshot({path:out+'/three-objects-'+width+'.png'});

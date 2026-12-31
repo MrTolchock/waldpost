@@ -15,7 +15,7 @@ const games=[
     "host": "badger",
     "title": "Lesen und verstehen",
     "picture": "book",
-    "screen": "puzzle"
+    "screen": "board"
   },
   {
     "id": "friends-ibex",
@@ -83,9 +83,9 @@ const games=[
   {
     "id": "vowels",
     "host": "mouse",
-    "title": "Einen Vokal ergänzen",
+    "title": "Wörter aus Buchstaben legen",
     "picture": "words",
-    "screen": "puzzle"
+    "screen": "board"
   },
   {
     "id": "read-puzzle",
