@@ -29,7 +29,7 @@ Open the document for the kind of work at hand: [documentation overview](docs/RE
 
 - `node tools/check.cjs` runs the static checks and model tests, `node tools/check.cjs browser` the browser suites that belong to the changed files ([Development](docs/DEVELOPMENT.md)). `--regen` first writes everything that is generated. After visual changes add to the consistency audit.
 - Work on a branch. Changes go to `dev`, the development version with Rätsel review. `node tools/to-dev.cjs` prepares a branch for it: merges `dev`, gives the build number, regenerates, checks and pushes; `node tools/to-dev.cjs live` waits until it is online.
-- `main` is the children's version. Release `dev` to `main` only when the owner authorizes it and every Rätsel is approved, following the steps in [channels](docs/CHANNELS.md).
+- `main` is the children's version. Release `dev` to `main` only when the owner authorizes it and every Rätsel is approved, with the skill [waldpost-release](.claude/skills/waldpost-release/SKILL.md).
 
 ## Keep the work short
 

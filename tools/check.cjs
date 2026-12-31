@@ -5,11 +5,12 @@
    node tools/check.cjs                     static checks and model tests, side by side (what CI runs in `validate`)
    node tools/check.cjs browser             the browser suites that belong to the files changed since origin/dev
    node tools/check.cjs browser water map   the suites whose names contain one of these words
-   node tools/check.cjs browser all         every suite (before a release)
+   node tools/check.cjs browser all         every suite (before a release): ten minutes, so it can be split into two calls:
+   node tools/check.cjs browser all --part=1/2   the first half, then --part=2/2 (five to six minutes each)
    node tools/check.cjs … --regen           first writes everything that is generated (prompts, library, handoff, catalogue, hashes)
-   node tools/check.cjs … --jobs=3          how many browser suites run at once (2)
+   node tools/check.cjs … --jobs=3          how many browser suites run at once (3, fewer on a small machine)
 
-   A browser suite that fails runs once more by itself, because two at once can be too slow for its waits; both results are said. */
+   A browser suite that fails runs once more by itself, because several at once can be too slow for its waits; both results are said. */
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),os=require('node:os'),{spawn,spawnSync}=require('node:child_process');
 const root=path.resolve(__dirname,'..'),args=process.argv.slice(2),words=args.filter(a=>!a.startsWith('--')),flag=n=>args.find(a=>a===`--${n}`||a.startsWith(`--${n}=`));
@@ -48,6 +49,8 @@ function changed(){
 }
 /** The browser suites for these files, null for all of them. */
 function suitesFor(files){const set=new Set();for(const f of files){const area=AREAS.filter(([r])=>r.test(f));if(!area.length)return null;for(const [,s] of area)s.forEach(x=>set.add(x));}return [...set];}
+/** «1/2»: every second suite, so that both halves take about as long. */
+function partOf(list,part){const [n,of]=part.split('/').map(Number);if(!(n>=1&&n<=of))throw Error('--part=1/2 or --part=2/2');return list.filter((_,i)=>i%of===n-1);}
 const suites=()=>fs.readdirSync(path.join(root,'tests')).filter(f=>f.endsWith('-browser.cjs')).map(f=>f.replace('-browser.cjs',''));
 function serve(){
  const types={html:'text/html',js:'text/javascript',mjs:'text/javascript',css:'text/css',json:'application/json',webmanifest:'application/manifest+json',png:'image/png',webp:'image/webp',jpg:'image/jpeg',svg:'image/svg+xml',woff2:'font/woff2',mp3:'audio/mpeg',glb:'model/gltf-binary',wasm:'application/wasm'};
@@ -77,8 +80,9 @@ async function main(){
   if(asked.includes('all'))chosen=all;
   else{let names=asked;if(!asked.length){const files=changed();names=files&&suitesFor(files);if(names&&!names.length){console.log('No browser suite belongs to the changed files. Name one, or say `all`.');return;}}
    chosen=names?all.filter(s=>names.some(n=>asked.length?s.includes(n):s===n||n==='review'&&s.startsWith('review'))):all;}
+  const part=flag('part')?.split('=')[1];if(part)chosen=partOf(chosen,part);
   if(!chosen.length){console.error('No such suite. There are: '+all.join(', '));process.exit(2);}
-  const server=await serve(),env={...browser(),FARBTUPF_BASE_URL:`http://127.0.0.1:${server.address().port}`},size=Math.max(1,+(flag('jobs')?.split('=')[1]||2)),one=s=>run(s,[`tests/${s}-browser.cjs`],15*60e3,env);
+  const server=await serve(),env={...browser(),FARBTUPF_BASE_URL:`http://127.0.0.1:${server.address().port}`},size=Math.max(1,+(flag('jobs')?.split('=')[1]||Math.min(3,os.cpus().length-1))),one=s=>run(s,[`tests/${s}-browser.cjs`],15*60e3,env);
   results=await pool(chosen.map(s=>()=>one(s)),size);
   for(let i=0;i<results.length;i++)if(!results[i].ok){const first=results[i],again=await run(first.name+'-again',[`tests/${first.name}-browser.cjs`],15*60e3,env);results[i]=again.ok?{...again,name:first.name,note:'failed once, passed alone: '+why(first.text,1).trim()}:{...again,name:first.name};}
   server.closeAllConnections();server.close();
@@ -93,5 +97,5 @@ async function main(){
  console.log(`${bad.length?bad.length+' failed':'all passed'} in ${Math.round((Date.now()-started)/1000)} s, full output: ${logs}`);
  if(bad.length)process.exitCode=1;
 }
-module.exports={suitesFor,suites,why,AREAS};
+module.exports={suitesFor,suites,partOf,why,browser,AREAS};
 if(require.main===module)main();

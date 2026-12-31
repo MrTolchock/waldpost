@@ -48,7 +48,7 @@ function write(app,dev){
   fs.writeFileSync(swFile,read(swFile).replace(/const CACHE = 'farbtupf-v[^']+'/,`const CACHE = '${cacheName(app,dev)}'`));
   writeHashes();
 }
-module.exports={versions,nextRelease,cacheName,hashes,check};
+module.exports={versions,write,nextRelease,cacheName,hashes,check};
 if(require.main===module){
   const arg=process.argv[2];
   if(arg==='--check'){if(!check())process.exit(1);console.log('Versions consistent.');return;}
