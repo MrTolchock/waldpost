@@ -35,7 +35,7 @@ test('a write that fails leaves everything as it was',()=>{
 test('the development copy fills only its test games',()=>{
  const {file}=read(text()),before={...saves,...secret},s=store(before);load(s,file,['child','child2'],true);
  for(const [k,v]of Object.entries(before))if(!k.includes('development'))assert.equal(s.getItem(k),v,k);
- assert.equal(s.getItem('farbtupf.ratings.development.v1'),older['farbtupf.ratings.v1']);assert.equal(s.getItem('farbtupf.kindergarten.development.child2.v1'),younger['farbtupf.kindergarten.child2.v1']);
+ assert.equal(s.getItem('farbtupf.friends.development.v1.log'),null,'the test games need no log');assert.equal(s.getItem('farbtupf.ratings.development.v1'),older['farbtupf.ratings.v1']);assert.equal(s.getItem('farbtupf.kindergarten.development.child2.v1'),younger['farbtupf.kindergarten.child2.v1']);
 });
 test('foreign, cut off, damaged and newer files are refused',()=>{
  const good=JSON.parse(text()),change=f=>{const c=JSON.parse(text());f(c);return JSON.stringify(c);};
