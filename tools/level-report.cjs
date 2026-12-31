@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /* Level suggestions from an exported play log (Waldpost-Stufen, design/LEVELS.md).
 
-   node tools/level-report.cjs waldpost-spielprotokoll-YYYY-MM-DD.json [--from YYYY-MM-DD] [--json]
+   node tools/level-report.cjs <file> [--child child|child2] [--from YYYY-MM-DD] [--json]
 
-   Reads the parent's export (Einstellungen → Protokoll für KI exportieren), assigns every observed Aufgabe its
-   current Waldpost-Stufe and reports, per Rätsel and per Stufe, how often the child solved it at the first try
+   Reads the parent's file (Eltern → App → Sicherung, waldpost-spielstand-….json, both children) or an older export of one
+   play log (waldpost-spielprotokoll-….json), and assigns every observed Aufgabe its
+   current Waldpost-Stufe. It reports, per Rätsel and per Stufe, how often the child solved it at the first try
    (choice Aufgaben) or without a wrong check (construction Aufgaben), how fast and on how many days.
    The verdicts are suggestions for the adult. Nothing in the game or in the reviews is changed. */
 'use strict';
@@ -88,13 +89,27 @@ function markdown(r,L){
  return lines.join('\n')+'\n';
 }
 
-if(require.main===module){
- const args=process.argv.slice(2),file=args.find(a=>!a.startsWith('--')&&!/^\d{4}-\d{2}-\d{2}$/.test(a));
- if(!file){console.error('Usage: node tools/level-report.cjs <export.json> [--from YYYY-MM-DD] [--json]');process.exit(2);}
- const from=args.includes('--from')?args[args.indexOf('--from')+1]:null;
- const log=JSON.parse(fs.readFileSync(path.resolve(file),'utf8'));
- if(log.format!=='farbtupf-play-log'){console.error('Not a Waldpost play log export.');process.exit(2);}
- const L=catalogue(),r=report(log,{from,levels:L});
- process.stdout.write(args.includes('--json')?JSON.stringify(r,null,1)+'\n':markdown(r,L));
+/* The ratings the game itself holds for this child (only in the new file): the Stufe she solves three times in four. */
+function ratings(state,FK,child){
+ if(!state)return [];
+ const L=FK.puzzleLevels,K=FK.kindergarten,scale=child==='child2'?K.SCALE:L.SCALE;
+ return Object.entries(state.child||{}).map(([puzzleId,{r,n}])=>{
+  const steps=L.has(puzzleId)&&L.distribution(puzzleId)[0][0].startsWith('M')?L.MEMORY:scale,at=r-Math.log(3);let best=steps[0];
+  for(const s of steps)if(s.rank<=at+0.25)best=s;
+  return {puzzleId,rating:r,answers:n,stufe:best.id};
+ }).sort((a,b)=>a.puzzleId.localeCompare(b.puzzleId));
 }
-module.exports={report,markdown,observations,verdict,RULES,FLUENT};
+
+if(require.main===module){
+ const args=process.argv.slice(2),value=name=>args.includes(name)?args[args.indexOf(name)+1]:null,from=value('--from'),only=value('--child');
+ const file=args.find((a,i)=>!a.startsWith('--')&&!['--from','--child'].includes(args[i-1]));
+ if(!file){console.error('Usage: node tools/level-report.cjs <file> [--child child|child2] [--from YYYY-MM-DD] [--json]');process.exit(2);}
+ let logs;try{logs=require('./play-log-file.cjs').logs(fs.readFileSync(path.resolve(file),'utf8'));}catch(e){console.error(e.message);process.exit(2);}
+ const {FK}=require('./puzzle-catalogue.cjs').setup(),L=FK.puzzleLevels,out=[];
+ for(const {child,log,ratings:state}of logs.filter(l=>!only||l.child===only))out.push({child,...report(log,{from,levels:L}),ratings:ratings(state,FK,child)});
+ if(args.includes('--json'))process.stdout.write(JSON.stringify(out.length===1?out[0]:out,null,1)+'\n');
+ else for(const r of out){
+  process.stdout.write((out.length>1?'# '+(r.child==='child2'?'Kindergartenkind':'Schulkind')+'\n\n':'')+markdown(r,L)+(r.ratings.length?'\n## Wertungen des Spiels\n\n| Rätsel | Wertung | löst drei von vier auf Stufe | Antworten |\n| --- | ---: | --- | ---: |\n'+r.ratings.map(x=>'| '+x.puzzleId+' | '+x.rating+' | '+x.stufe+' | '+x.answers+' |').join('\n')+'\n':'')+'\n');
+ }
+}
+module.exports={report,ratings,markdown,observations,verdict,RULES,FLUENT};

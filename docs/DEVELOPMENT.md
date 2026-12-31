@@ -26,6 +26,7 @@ node tests/navigation-browser.cjs   # map dismissal; same back/frame in menus, r
 node tests/puzzle-gallery-browser.cjs   # gallery: only signed-off puzzles, friend filter, five-task round without saving
 node tests/review-seen-browser.cjs   # an answered review task is approved even if its seen mark was lost; dialog buttons fit
 node tests/play-log-browser.cjs
+node tests/backup-browser.cjs   # one file for both children: saved without names, refused files, exact restore after deleted website data, undo, full storage, development copy
 node tests/review-categories-browser.cjs   # Rätsel-Prüfung: categories, steps side by side, no Stufe numbers
 node tests/single-tap-browser.cjs          # one tap is one action, also when iOS delivers the click late
 node tests/release-channel-browser.cjs   # children's version: released Rätsel only, no review, no GitHub traffic

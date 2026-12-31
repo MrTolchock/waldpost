@@ -15,7 +15,6 @@
   function toggle(label,checked,onChange){const input=h('input',{type:'checkbox','aria-label':label});input.checked=checked;input.addEventListener('change',()=>onChange(input));return h('label',{class:'ff-setting-toggle'},h('span',{},h('b',{text:label})),input);}
   const row=(label,...controls)=>h('div',{class:'pa-row'},h('span',{text:label}),...controls);
   const children=()=>['child',...(P.kindergarten?['child2']:[]),...(P.who()==='guest'?['guest']:[])];
-  function download(name,data){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));h('a',{href:url,download:name}).click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 
   /* ---------- Neue Runde ---------- */
   function begin(status){
@@ -101,15 +100,49 @@
   }
 
   /* ---------- App ---------- */
-  // The log of the chosen child. In the development copy it is the real one: it can be exported, never cleared.
+  // One file with everything the game knows about both children, to keep or to send (js/core/backup.js, docs/BACKUP.md).
+  const when=(t,time=true)=>new Date(t).toLocaleString('de-CH',{day:'numeric',month:'long',year:'numeric',...(time?{hour:'2-digit',minute:'2-digit'}:{})})+(time?' Uhr':'');
+  function backup(){
+    const B=FK.backup,status=said(),last=h('p',{class:'pa-backup-last'}),box=h('section',{class:'pa-load',hidden:true,'aria-label':'Datei laden'}),undo=h('div',{class:'pa-undo'});
+    const showLast=()=>{last.textContent=B.last()?'Zuletzt gespeichert: '+when(B.last())+'.':'Auf diesem Gerät noch nie gespeichert.';};
+    const played=a=>a?briefe(a.letters)+(a.last?', zuletzt gespielt am '+when(a.last,false):''):'noch nichts gespielt';
+    const pick=h('input',{type:'file',accept:'.json,application/json',hidden:true,'aria-label':'Datei wählen'});
+    const close=()=>{box.hidden=true;box.replaceChildren();};
+    function offer(file){
+      const chosen=new Set(),all=B.CHILDREN.filter(id=>file.children[id]),load=btn('Laden',async()=>{
+        const list=all.filter(id=>chosen.has(id)),replaced=list.filter(id=>B.here(id));
+        if(replaced.length&&!await FK.ui.confirm('Den jetzigen Spielstand von '+replaced.map(id=>P.label(id)).join(' und ')+' ersetzen?','Ersetzen','Behalten',{danger:true}))return;
+        load.disabled=true;status.textContent=await B.load(file,list);load.disabled=false;
+      },'btn-go');
+      const lines=all.map(id=>{
+        const there=B.about(file.children[id].journey,file.children[id].log),here=B.here(id),later=B.newer(here,there);if(!later)chosen.add(id);
+        const line=toggle(P.label(id),!later,input=>{if(input.checked)chosen.add(id);else chosen.delete(id);load.disabled=!chosen.size;});line.dataset.load=id;
+        line.firstChild.append(h('small',{text:'In der Datei: '+played(there)+'.'}),h('small',{text:'Jetzt hier: '+played(here)+'.'}),later?h('small',{class:'is-later',text:'Hier wurde seither weitergespielt. Das ginge verloren.'}):'');
+        return line;
+      });
+      load.disabled=!chosen.size;
+      box.replaceChildren(h('b',{text:'Datei vom '+when(file.savedAt)}),FK.DEV_SITE?h('p',{text:'Hier wird nur das Testspiel ersetzt, nie der echte Spielstand.'}):'',...lines,h('div',{class:'setting-buttons'},load,btn('Abbrechen',close)));
+      box.hidden=false;box.scrollIntoView({block:'nearest'});
+    }
+    pick.addEventListener('change',async()=>{
+      const chosen=pick.files[0];pick.value='';if(!chosen)return;close();status.textContent='';
+      const {file,error}=B.check(await chosen.text().catch(()=>''));if(error)status.textContent=error;else offer(file);
+    });
+    B.undoable().then(at=>{if(at)undo.append(row('Der Spielstand von vor dem letzten Laden ('+when(at)+') ist noch da.',btn('Zurückholen',async()=>{
+      if(await FK.ui.confirm('Den Spielstand von vor dem Laden zurückholen? Was seither gespielt wurde, wird ersetzt.','Zurückholen','Behalten',{danger:true}))status.textContent=await B.undo();
+    })));});
+    showLast();
+    return [h('p',{text:'Briefreise, Lernstand und Spielprotokoll beider Kinder in einer Datei: zum Aufbewahren, für ein neues Gerät und zum Schicken.'}),last,
+      h('div',{class:'setting-buttons'},btn('Datei speichern',async()=>{const r=await B.save();status.textContent=r.text;showLast();}),btn('Datei laden',()=>pick.click())),pick,status,box,undo,
+      note('Alles liegt sonst nur auf diesem Gerät. Die Namen kommen nicht in die Datei.'+(FK.DEV_SITE?' Gespeichert wird der echte Spielstand aus der Kinderversion, geladen wird nur ins Testspiel.':''))];
+  }
+  // The log of the chosen child. In the development copy it is the real one, which is never cleared here.
   function protocol(){
-    const status=said(),own=P.who()===child&&!FK.DEV_SITE&&FK.friends;
-    const recorder=()=>own?{exportData:()=>FK.friends.exportLog(),clear:()=>FK.friends.clearLog()}:
-      window.PlayLog.createRecorder({storage:localStorage,key:P.key('friends',child,true)+'.log',enabled:()=>false});
-    if(child==='guest')return [h('p',{text:'Für den Gast wird kein Spielprotokoll geführt.'})];
-    return [row('Spielprotokoll von '+P.label(child),btn('Exportieren',()=>{try{const data=recorder().exportData();download('waldpost-spielprotokoll-'+(child==='child2'?'kindergarten-':'')+new Date().toISOString().slice(0,10)+'.json',data);status.textContent='Exportiert: '+data.events.length+' Ereignisse.';}catch{status.textContent='Das Spielprotokoll kann nicht gelesen werden.';}}),
-      FK.DEV_SITE?null:btn('Löschen',async()=>{if(await FK.ui.confirm('Das Spielprotokoll von '+P.label(child)+' löschen? Der Lernstand verliert damit die letzten Aufgaben.','Protokoll löschen','Behalten',{danger:true})){recorder().clear();status.textContent='Das Spielprotokoll ist gelöscht. Spielstand und Freigaben bleiben.';}})),status,
-      note('Aufgaben, Antworten und Zeiten der letzten 45 Tage, nur auf diesem Gerät. Keine Namen, nichts wird hochgeladen.')];
+    if(child==='guest'||FK.DEV_SITE)return [];
+    const status=said(),own=P.who()===child&&FK.friends;
+    const clear=()=>own?FK.friends.clearLog():window.PlayLog.createRecorder({storage:localStorage,key:P.key('friends',child,true)+'.log',enabled:()=>false}).clear();
+    return [row('Spielprotokoll von '+P.label(child),btn('Löschen',async()=>{if(await FK.ui.confirm('Das Spielprotokoll von '+P.label(child)+' löschen? Der Lernstand verliert damit die letzten Aufgaben.','Protokoll löschen','Behalten',{danger:true})){clear();status.textContent='Das Spielprotokoll ist gelöscht. Spielstand und Freigaben bleiben.';}})),status,
+      note('Aufgaben, Antworten und Zeiten der letzten 45 Tage, nur auf diesem Gerät. Nichts wird hochgeladen.')];
   }
   function app(){
     const names=said(),dev=said();
@@ -121,6 +154,7 @@
       h('h3',{text:'Version'}),FK.versions.show(),
       row(FK.DEV_SITE?'Hier läuft die Entwicklung':'Entwicklung mit Testspiel und Rätsel-Prüfung',btn(FK.DEV_SITE?'Zur Kinderversion':'Entwicklung öffnen',async()=>{dev.textContent=await FK.playLog.setDevelopment(!FK.DEV_SITE)||'';})),dev,
       FK.DEV_SITE&&P.young()?row('Testspiel des Kindergartenkindes',btn('Neu starten',async()=>{if(await FK.ui.confirm('Das Testspiel des Kindergartenkindes neu beginnen?','Neu starten','Behalten',{danger:true})){FK.friends?.flushLog?.();P.resetYoungTest();location.reload();}})):null,
+      h('h3',{text:'Sicherung'}),...backup(),
       h('h3',{text:'Weiteres'}),...protocol(),row('Tonaufnahmen und Lizenzen',btn('Ansehen',()=>FK.go('audio-credits')))];
   }
 

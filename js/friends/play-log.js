@@ -74,7 +74,7 @@
   }
   function dropOldest(rows,count,match){let left=count;return rows.filter(e=>!(left>0&&match(e)&&left--));}
   function createRecorder({storage,key,now=()=>Date.now(),metadata=()=>({}),enabled=()=>true,schedule=fn=>{const t=setTimeout(fn,800);t.unref?.();return t;},cancel=clearTimeout,maxCharacters=MAX_CHARS,immediate=important}){
-    let events=[],definitions={},truncated=false,dropped=0,droppedPuzzle=0,droppedWorld=0,summarized=0,expired=0,sequence=0,timer=null,error='',dirty=false,limit=maxCharacters,quotaLimited=false,stored=0;
+    let events=[],definitions={},truncated=false,dropped=0,droppedPuzzle=0,droppedWorld=0,summarized=0,expired=0,sequence=0,timer=null,error='',dirty=false,closed=false,limit=maxCharacters,quotaLimited=false,stored=0;
     const valid=e=>e&&typeof e.event==='string'&&Number.isFinite(e.timestamp);
     const count=v=>Number.isSafeInteger(v)?v:0;let encoder=createEncoder();
     try{const raw=storage.getItem(key),old=JSON.parse(raw),restored=old?.version===3&&Array.isArray(old.keys)?decode(old):{events:Array.isArray(old?.events)?old.events:[],definitions:old?.definitions};
@@ -100,6 +100,7 @@
       return {rows,raw,removed,collapsed};
     }
     function flush(){
+      if(closed)return false;
       if(timer!==null){cancel(timer);timer=null;}trim();if(!dirty)return !error;
       for(let attempt=0;attempt<8;attempt++){
         const {rows,raw,removed,collapsed}=fit(limit);
@@ -111,7 +112,7 @@
     }
     function record(event,details={}){
       try{
-        const meta=metadata();if(!enabled()||meta.development)return false;
+        const meta=metadata();if(closed||!enabled()||meta.development)return false;
         const data=copy(details);
         if(data.definition&&data.taskKey){definitions[data.taskKey]=data.definition;delete data.definition;}
         if(MOVEMENT.has(event)){data.x=round1(data.x);data.z=round1(data.z);}
@@ -135,7 +136,9 @@
       definitions:defs,summary:summarize(rows,defs),events:rows
     };}
     function clear(){try{storage.removeItem(key);}catch{error='Das lokale Protokoll konnte nicht gelöscht werden.';return false;}if(timer!==null)cancel(timer);timer=null;events=[];definitions={};truncated=false;dropped=droppedPuzzle=droppedWorld=summarized=expired=stored=0;dirty=false;error='';return true;}
-    return {record,flush,exportData,clear,status:()=>({enabled:enabled()&&!metadata().development,events:events.length,error,persisted:!dirty&&!error,truncated,droppedEvents:dropped,droppedPuzzleEvents:droppedPuzzle,droppedWorldEvents:droppedWorld,summarizedMovementEvents:summarized,storedCharacters:stored,maxStorageCharacters:maxCharacters})};
+    // Another saved game has taken the place of this one (js/core/backup.js): nothing more is written.
+    function close(){closed=true;if(timer!==null)cancel(timer);timer=null;}
+    return {record,flush,exportData,clear,close,status:()=>({enabled:enabled()&&!metadata().development,events:events.length,error,persisted:!dirty&&!error,truncated,droppedEvents:dropped,droppedPuzzleEvents:droppedPuzzle,droppedWorldEvents:droppedWorld,summarizedMovementEvents:summarized,storedCharacters:stored,maxStorageCharacters:maxCharacters})};
   }
   const BLOCKED_STEP='Hier ist kein freier Weg.';
   // Step by step, a bump into a rock is part of finding the way. A whole plan that ends at a rock is a wrong answer.

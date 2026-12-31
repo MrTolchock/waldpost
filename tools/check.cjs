@@ -28,7 +28,8 @@ const AREAS=[
  [/world-map/,['drawn-map','navigation']],
  [/^js\/friends\/(settings|child-stats|players)|^js\/ui\/parent-gate|^js\/core\/(adult|player)/,['parents','adult-menus','letter-sessions','kindergarten','release-channel']],
  [/^js\/friends\/(puzzle-review|review-)/,['review','adult-menus','release-channel','puzzle-gallery']],
- [/^js\/friends\/play-log/,['play-log','letter-sessions']]];
+ [/^js\/friends\/(play-log|state)/,['play-log','letter-sessions','backup']],
+ [/^js\/(core\/(backup|store|player)|friends\/(settings|choices|puzzle-rating|puzzle-rounds))/,['backup']]];
 const logs=fs.mkdtempSync(path.join(os.tmpdir(),'waldpost-checks-')),started=Date.now();
 const run=(name,command,limit=15*60e3,env={})=>new Promise(done=>{
  const log=path.join(logs,name+'.txt'),file=fs.openSync(log,'w'),child=spawn(process.execPath,command,{cwd:root,stdio:['ignore',file,file],env:{...process.env,...env},detached:true}),begin=Date.now();
