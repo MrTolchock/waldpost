@@ -12,8 +12,8 @@
   const step0=(q,label)=>({id:'0.'+q,grade:0,quarter:q,rank:q-5,label});
   const SCALE=[step0(1,'1. Kindergartenjahr, Anfang'),step0(2,'1. Kindergartenjahr'),step0(3,'2. Kindergartenjahr, Anfang'),step0(4,'2. Kindergartenjahr'),...L.SCALE];
   // The owner's Rätsel for her (22 and 23 Dec 2026); the parent can switch others on in her Settings.
-  // Mengen gezielt zählen and Gegenstände merken left with their new forms (owner, 28 Dec 2026: rather wait a bit when a Rätsel is too difficult); her Settings recommend them.
-  const PICKS=['picnic','friends-ibex','hide','robot','neighbours'];
+  // ADDED came later (owner, 31 Dec 2026: on for her on every device): a switch saved before that day does not keep them off (js/friends/choices.js).
+  const ADDED=['balance','count','treasure'],PICKS=['picnic','friends-ibex','hide','robot','neighbours',...ADDED];
   const written=id=>[L.rule(id),(q,stufe)=>stufe];
   // Every Rätsel that works without reading. [rule for adults, her Stufe for one Aufgabe (null: not for her, it needs reading)]
   const RULES={
@@ -50,9 +50,6 @@
   /* What a further Rätsel builds on: she manages each of these steps three times in four, over at least ten Aufgaben of
      that Rätsel. Reime and Silben are never recommended: nothing she plays shows it, and an adult has to read the words. */
   const NEEDS={
-    count:[['picnic','0.3'],['neighbours','0.3']],
-    treasure:[['hide','M1']],
-    balance:[['picnic','0.3'],['neighbours','0.3']],
     add:[['count','0.4'],['balance','0.3']],
     mirror:[['friends-ibex','0.4'],['robot','0.4']],
     bridge:[['count','1.1'],['balance','0.4'],['neighbours','0.4']]
@@ -60,5 +57,5 @@
   const says=(id,stufe)=>STEPS[id]?.[stufe]||FK.lernweg.step(id,stufe);
   // What the parents chose for her on this device (js/friends/choices.js).
   const mine=()=>FK.choices.of('child2'),picked=id=>mine().picked(id),pick=(id,on)=>mine().pick(id,on),later=id=>mine().later(id),recommend=()=>mine().recommend();
-  FK.kindergarten={PICKS,NEEDS,says,picked,pick,later,recommend,SCALE,MEMORY:L.MEMORY,SUBJECTS:L.SUBJECTS,STEPS,has,step,level,levels,items,distribution,select,subject:L.subject,path:L.path,rule:id=>RULES[id]?.[0]||null};
+  FK.kindergarten={PICKS,ADDED,NEEDS,says,picked,pick,later,recommend,SCALE,MEMORY:L.MEMORY,SUBJECTS:L.SUBJECTS,STEPS,has,step,level,levels,items,distribution,select,subject:L.subject,path:L.path,rule:id=>RULES[id]?.[0]||null};
 })();

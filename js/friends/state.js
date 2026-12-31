@@ -192,6 +192,8 @@
       flushLog:()=>log.flush(),
       get logStatus(){return log.status();},
       clearLog:()=>log.clear(),
+      // A loaded file has replaced this game in the storage (js/core/backup.js): this page saves nothing more.
+      close(){blocked=true;log.close();},
       exportSave:()=>({schema:SCHEMA,save:clone(state),original:blocked?expected:undefined}),
     };return api;
   }

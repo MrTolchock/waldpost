@@ -58,11 +58,9 @@ Until then an adult plays her game in the development copy, which always has her
 
 Release only when every Rätsel is approved in the development version.
 
-1. `git fetch origin puzzle-review-data dev main`, check out `dev`.
-2. `node tools/dev-version.cjs release`: the children's version goes to the next minor version and the development build starts again from it (main 10.1 → 10.2, dev 10.1.7 → 10.2.0); `node tools/dev-version.cjs release major` goes to the next main version instead (main 10.2 → 11.0, dev → 11.0.0), when the owner calls the release version 11 or 12. The cache identifier in `sw.js` changes with it. The release commit names the build it came from ("Release 10.2 = Entwicklung 10.1.7").
-3. `node tools/release-manifest.cjs` — asks the real app which Rätsel the published approvals release and writes `js/friends/released.js`. It stops when a Rätsel is not approved (`--allow-unapproved` releases without it). Then `node tools/dev-version.cjs hashes`, because the file is part of the offline copy.
-4. Run the checks in [Development](DEVELOPMENT.md), including `tests/release-channel.test.cjs` (every released Rätsel matches its current revision) and `tests/release-channel-browser.cjs`.
-5. Commit on `dev`, then fast-forward `main` to it and push both. The workflow publishes both copies; the children's app updates at its next idle update check, keeping save and play log.
+The skill [waldpost-release](../.claude/skills/waldpost-release/SKILL.md) leads through it with `tools/release.cjs`, for the whole development version or only some fixes. The release commit names the build it came from ("Release 10.2 = Entwicklung 10.1.7"), and `js/friends/released.js` lists the Rätsel the published approvals release, asked from the real app.
+
+GitHub checks the same content only once: a passed check leaves a marker named after the git tree (kept 14 days), so the same content on `dev` or `main` is published at once.
 
 At a release (development build 0) a code change to a released Rätsel without a new release list fails `tests/release-channel.test.cjs`, because it would hide that Rätsel in the children's version until it is reviewed and released again. On later development builds (10.2.1, 10.2.2, …) a released Rätsel may change on purpose; the test then only lists it as one to review again, and `node tools/release-manifest.cjs` must include its new approved revision before the next release.
 

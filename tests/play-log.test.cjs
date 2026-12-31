@@ -56,7 +56,7 @@ test('old forest movement is summarized before any other event is removed',()=>{
  assert.equal(data.events.at(-1).event,'movement_destination','the most recent walk stays in full detail');
 });
 test('storage quota failures shed world detail first and keep puzzle observations',()=>{
- const f=fixture(),set=f.storage.setItem;f.storage.setItem=(k,v)=>{if(v.length>40000)throw Error('quota');set(k,v);};
+ const f=fixture(),set=f.storage.setItem;f.storage.setItem=(k,v)=>{if(v.length>40000&&!k.endsWith('.room'))throw Error('quota');set(k,v);};
  const log=createRecorder({...f.options,immediate:new Set()});
  for(let n=0;n<20;n++){log.record('puzzle_attempt',{puzzleId:'add',runId:'r'+n,taskKey:'add/'+n+'@a',correct:true,activeMs:900});for(let i=0;i<200;i++)log.record('place_tapped',{placeId:'mouse',distance:i,note:'x'.repeat(30)});}
  assert.equal(log.flush(),true);const data=log.exportData();assert.equal(data.retention.quotaLimited,true);assert.equal(data.retention.droppedPuzzleEvents,0);assert.equal(data.events.filter(e=>e.event==='puzzle_attempt').length,20);
@@ -144,4 +144,16 @@ test('blocked route steps are not wrong answers; construction tasks get a clean-
  const s=f.log.exportData().summary,p=s.puzzles[0],it=s.iterations[0];
  assert.equal(p.wrongAnswers,0);assert.equal(p.blockedSteps,1);assert.equal(p.cleanSolveRate,1);assert.equal(p.firstTryRate,null);assert.equal(it.cleanSolveRate,1);assert.equal(it.blockedSteps,1);
  assert.deepEqual(s.flow.routeFailureKinds,{blockedTaps:1,stuckWalks:1,nearWonder:1,inCave:1});
+});
+
+test('the stored log is plain ASCII, one byte per character in Safari, and reads back unchanged',()=>{
+ const {encode,decode}=require('../js/friends/play-log.js'),events=[{event:'puzzle_attempt',timestamp:5,sequence:1,sessionId:'s',feedback:'Fünf – «genau» 🦊',selected:'a\\u2013"'}],raw=encode(events,{},{});
+ assert.match(raw,/^[\x00-\x7f]*$/);assert.deepEqual(decode(JSON.parse(raw)).events[0].feedback,events[0].feedback);assert.equal(decode(JSON.parse(raw)).events[0].selected,events[0].selected);
+});
+test('the log leaves room for the progress in a storage of limited size',()=>{
+ const {createRecorder}=require('../js/friends/play-log.js'),map=new Map([['reviews','x'.repeat(300000)]]),QUOTA=600000,size=()=>[...map.values()].reduce((n,v)=>n+v.length,0);let t=1e6,failed=0;
+ const storage={getItem:k=>map.get(k)??null,removeItem:k=>map.delete(k),setItem(k,v){if(size()-(map.get(k)?.length||0)+v.length>QUOTA){failed++;throw Error('quota');}map.set(k,v);}};
+ const log=createRecorder({storage,key:'log',now:()=>t+=1000,schedule:()=>null,cancel:()=>{}});
+ for(let i=0;i<9000;i++){log.record('movement_destination',{x:i%90,z:i%70,note:'way '+i});if(i%150===0){log.record('puzzle_attempt',{runId:'r'+i,taskKey:'add/1@a',correct:true});assert.ok(QUOTA-size()>=70000,'room after '+i+': '+(QUOTA-size()));}}
+ assert.ok(failed>0,'the limit was reached');assert.equal(map.has('log.room'),false);assert.equal(log.status().error,'');assert.equal(log.exportData().events.filter(e=>e.event==='puzzle_attempt').length,60,'no answer was lost');
 });

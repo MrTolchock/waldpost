@@ -2,6 +2,10 @@
 (function(root){
   'use strict';
   const copy=value=>JSON.parse(JSON.stringify(value));
+  // Half the storage in Safari (js/core/small-text.js).
+  const small=typeof module!=='undefined'?require('../core/small-text.js'):root.FK?.smallText||(text=>text);
+  // The log always leaves this many characters free, so that the children's progress can be saved.
+  const RESERVE=100000;
   // Sized for about six weeks of five letters a day. Puzzle observations are stored compactly and are the last data removed.
   const DAY=86400000,RETENTION_DAYS=45,MAX_EVENTS=200000,MAX_CHARS=1400000,REFILL=0.9;
   const important=new Set(['session_start','session_end','letter_opened','letter_session_started','letter_session_finished','mail_puzzle_completed','puzzle_started','puzzle_resumed','iteration_presented','puzzle_attempt','iteration_interrupted','puzzle_completed','puzzle_visit_ended','pause','answer_submitted','development_skip']);
@@ -40,7 +44,7 @@
       for(const [id,list] of groups){const names=SHARED.filter(n=>list.every(d=>d[n]!==undefined&&same(d[n],list[0][n])));if(names.length){shared.set(id,{index:puzzles.length,names});puzzles.push(pack(Object.fromEntries(names.map(n=>[n,list[0][n]]))));}}
       const definitions=Object.fromEntries(Object.entries(defs).map(([taskKey,def])=>{const group=shared.get(groupOf(def));return [k(taskKey),group?[group.index,pack(Object.fromEntries(Object.entries(def).filter(([n])=>!group.names.includes(n))))]:pack(def)];}));
       const head=JSON.stringify({version:3,...counters,puzzles,definitions,keys});
-      return head.slice(0,-1)+',"events":['+out.join(',')+']}';
+      return small(head.slice(0,-1)+',"events":['+out.join(',')+']}');
     };
   }
   const encode=(rows,defs,counters)=>createEncoder()(rows,defs,counters);
@@ -74,7 +78,7 @@
   }
   function dropOldest(rows,count,match){let left=count;return rows.filter(e=>!(left>0&&match(e)&&left--));}
   function createRecorder({storage,key,now=()=>Date.now(),metadata=()=>({}),enabled=()=>true,schedule=fn=>{const t=setTimeout(fn,800);t.unref?.();return t;},cancel=clearTimeout,maxCharacters=MAX_CHARS,immediate=important}){
-    let events=[],definitions={},truncated=false,dropped=0,droppedPuzzle=0,droppedWorld=0,summarized=0,expired=0,sequence=0,timer=null,error='',dirty=false,limit=maxCharacters,quotaLimited=false,stored=0;
+    let events=[],definitions={},truncated=false,dropped=0,droppedPuzzle=0,droppedWorld=0,summarized=0,expired=0,sequence=0,timer=null,error='',dirty=false,closed=false,limit=maxCharacters,quotaLimited=false,roomUpTo=0,stored=0;
     const valid=e=>e&&typeof e.event==='string'&&Number.isFinite(e.timestamp);
     const count=v=>Number.isSafeInteger(v)?v:0;let encoder=createEncoder();
     try{const raw=storage.getItem(key),old=JSON.parse(raw),restored=old?.version===3&&Array.isArray(old.keys)?decode(old):{events:Array.isArray(old?.events)?old.events:[],definitions:old?.definitions};
@@ -99,11 +103,15 @@
       while(raw.length>target&&rows.length){without(Math.max(1,Math.ceil(rows.length/10)),()=>true);raw=build();}
       return {rows,raw,removed,collapsed};
     }
+    // Throws when less than the reserve is left; checked again each time the log has grown by a quarter of it.
+    // After five attempts the log keeps what is left of it: then something else fills the storage.
+    function leaveRoom(){const test=key+'.room';try{storage.setItem(test,'0'.repeat(RESERVE));}finally{storage.removeItem(test);}}
     function flush(){
+      if(closed)return false;
       if(timer!==null){cancel(timer);timer=null;}trim();if(!dirty)return !error;
       for(let attempt=0;attempt<8;attempt++){
         const {rows,raw,removed,collapsed}=fit(limit);
-        try{storage.setItem(key,raw);}catch{if(!rows.length)break;quotaLimited=true;limit=Math.floor(Math.min(limit,raw.length)*0.75);continue;}
+        try{storage.setItem(key,raw);if(raw.length>roomUpTo&&attempt<5){leaveRoom();roomUpTo=raw.length+RESERVE/4;}}catch{if(!rows.length)break;quotaLimited=true;limit=Math.floor(Math.min(limit,raw.length)*0.75);continue;}
         events=rows;definitions=referenced(rows);tally(removed);summarized+=collapsed;stored=raw.length;dirty=false;error='';return true;
       }
       // Keep the in-memory observations available for an export if storage is unavailable.
@@ -111,7 +119,7 @@
     }
     function record(event,details={}){
       try{
-        const meta=metadata();if(!enabled()||meta.development)return false;
+        const meta=metadata();if(closed||!enabled()||meta.development)return false;
         const data=copy(details);
         if(data.definition&&data.taskKey){definitions[data.taskKey]=data.definition;delete data.definition;}
         if(MOVEMENT.has(event)){data.x=round1(data.x);data.z=round1(data.z);}
@@ -135,7 +143,9 @@
       definitions:defs,summary:summarize(rows,defs),events:rows
     };}
     function clear(){try{storage.removeItem(key);}catch{error='Das lokale Protokoll konnte nicht gelöscht werden.';return false;}if(timer!==null)cancel(timer);timer=null;events=[];definitions={};truncated=false;dropped=droppedPuzzle=droppedWorld=summarized=expired=stored=0;dirty=false;error='';return true;}
-    return {record,flush,exportData,clear,status:()=>({enabled:enabled()&&!metadata().development,events:events.length,error,persisted:!dirty&&!error,truncated,droppedEvents:dropped,droppedPuzzleEvents:droppedPuzzle,droppedWorldEvents:droppedWorld,summarizedMovementEvents:summarized,storedCharacters:stored,maxStorageCharacters:maxCharacters})};
+    // Another saved game has taken the place of this one (js/core/backup.js): nothing more is written.
+    function close(){closed=true;if(timer!==null)cancel(timer);timer=null;}
+    return {record,flush,exportData,clear,close,status:()=>({enabled:enabled()&&!metadata().development,events:events.length,error,persisted:!dirty&&!error,truncated,droppedEvents:dropped,droppedPuzzleEvents:droppedPuzzle,droppedWorldEvents:droppedWorld,summarizedMovementEvents:summarized,storedCharacters:stored,maxStorageCharacters:maxCharacters})};
   }
   const BLOCKED_STEP='Hier ist kein freier Weg.';
   // Step by step, a bump into a rock is part of finding the way. A whole plan that ends at a rock is a wrong answer.

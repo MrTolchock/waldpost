@@ -94,8 +94,8 @@ Code: `js/friends/puzzle-rating.js`, `pickAt`/`grow`/`begin` in `js/friends/puzz
 
 The younger child (kindergarten, 4 years old) is the second player on «Wer spielt?», [from version 12](../docs/CHANNELS.md#the-kindergarten-child-comes-with-version-12). She cannot read, and nothing is read aloud, so an adult says what to do the first time. Her selection is written in [`js/friends/kindergarten.js`](../js/friends/kindergarten.js):
 
-- **The owner picks whole Rätsel, never levels (23 Dec 2026).** From the start: Mengen verteilen, Muster fortsetzen (with the rows of Reihen ergänzen since version 14), Verstecke wiederfinden, Schritte im Raum planen and Zahlennachbarn bestimmen. (Mengen vergleichen and Mengen ergänzen were among them until version 14; the Waage that took them in is recommended to her once numbers and sharing go well. Mengen gezielt zählen and Gegenstände merken left her selection the same way when they got their new forms at the Igel's; Settings recommend them later.) All their Aufgaben are open to her, without an upper limit; only those that need reading (the sentences in Mengen verteilen) stay out.
-- **Her own Stufen** order the Aufgaben more finely than the written ones. They begin at 0.1 (rank −4), are close together, and the easiest step holds at least nine Aufgaben. Memory keeps its Merkstufen.
+- **The owner picks whole Rätsel, never levels (23 Dec 2026).** From the start: Mengen verteilen, Muster fortsetzen (with the rows of Reihen ergänzen since version 14), Verstecke wiederfinden, Schritte im Raum planen and Zahlennachbarn bestimmen. Since 31 Dec 2026 also Beide Seiten ausgleichen (the Waage, which took in Mengen vergleichen and Mengen ergänzen), Mengen gezielt zählen and Gegenstände merken, in their new forms. These three are on for her on every device: a switch saved there before that day does not count for them, one set later does (`ADDED` in the code). All their Aufgaben are open to her, without an upper limit; only those that need reading (the sentences in Mengen verteilen) stay out.
+- **Her own Stufen** order the Aufgaben more finely than the written ones. They begin at 0.1 (rank −4), are close together, and the easiest step holds at least nine Aufgaben (Gegenstände merken: eight; Mengen gezielt zählen: three, so its first round already goes to 10). Memory keeps its Merkstufen.
 - **Gentle rating.** Every Rätsel starts at its easiest Aufgaben, also when she does well in other Rätsel of the same Lernpfad. Her rounds aim at P ≈ 0.9, 0.8, 0.8, 0.8, 0.7, and an Aufgabe below 0.6 waits until she is ready. A guessed Aufgabe returns only while it is above that limit.
 - **Repeats.** Her Aufgaben of the last four rounds of a Rätsel are avoided, the latest ones most.
 - **Recommendations and switches (owner, 23 Dec 2026).** **Eltern → Rätsel** recommends a further Rätsel once she manages what it builds on (`NEEDS` in the code): each step three times in four, over at least ten Aufgaben. The parent accepts with one tap or is asked again after ten letters. A list switches every Rätsel without reading on or off; at least three friends keep one. The older child has such a list too (`js/friends/choices.js`, `farbtupf.raetsel.v1`), with everything on at the start. Reime and Silben are never recommended, because nothing she plays shows whether she is ready. The choices stay on the device (`farbtupf.kindergarten.child2.v1`), and her ratings are kept.
@@ -112,7 +112,7 @@ Until then (5 Dec 2026) the owner confirmed every Rätsel's levels once; those 1
 
 - Each Rätsel has **one level decision**, key `stufe:<id>`, in the same review ledger on GitHub. Its revision covers the scale version, the subject, the written rule and the level of every Aufgabe.
 - Any change to a rule or to one Aufgabe's level reopens that decision.
-- The decision is **separate from the Aufgaben approvals**. A level change does not reopen the 627 Aufgaben approvals, does not change the Rätsel revision and does not affect the children's release list.
+- The decision is **separate from the Aufgaben approvals**. A level change does not reopen approvals of Aufgaben, does not change the Rätsel revision and does not affect the children's release list.
 - In the Rätsel-Prüfung, every Rätsel card shows its range and «Stufe offen / bestätigt». The Rätsel page has a **Waldpost-Stufe** section with the rule, the count per Stufe and «Stufe bestätigen» / «Stufe passt nicht» (with a note). Each Aufgabe in the list shows its Stufe.
 - Levels do not change play until phase 3. From then on, the levels as set by the rules steer letters.
 
@@ -173,7 +173,7 @@ The adult library already exists (Settings → Rätsel-Galerie). A child-facing 
 ## Using the report
 
 ```sh
-node tools/level-report.cjs waldpost-spielprotokoll-YYYY-MM-DD.json --from 2026-11-25
+node tools/level-report.cjs waldpost-spielstand-YYYY-MM-DD.json --from 2026-11-25
 ```
 
 The report prints a table per Rätsel and Stufe, with Aufgaben, days, success, median time, mistakes and a suggestion, plus a suggested level per subject. `--json` prints the same as data. `--from` leaves out earlier days, for example adult test sessions.
