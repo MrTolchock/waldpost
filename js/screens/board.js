@@ -1,10 +1,10 @@
-/* The screen of the Rätsel that are played in the forest itself (the Waage at the pond, Walduhr, the pool of the Fisch, the drum, the chestnuts and the list of the Igel, the bench of the Dachs): no paper and no frame, the 3D forest
+/* The screen of the Rätsel that are played in the forest itself (the Waage at the pond, Walduhr, the pool of the Fisch, the drum, the chestnuts and the list of the Igel, the bench of the Dachs, the letters of the Maus): no paper and no frame, the 3D forest
    fills it, and only the question, the answer cards and the way back lie on it. Everything seen in 3D belongs to
    js/friends/boards/; rounds, records, reviews and the letters work exactly as on the painted page (js/screens/puzzle.js).
    A page of its own, so that a change here never reopens a review of the painted Rätsel. */
 (function () {
   'use strict';
-  const FK=window.FK,h=FK.h,R=FK.puzzleRounds,AFTER=1900,PLACE={add:'lake',syllable:'birch',balance:'pond',count:'stump',treasure:'bank','friends-badger':'sett'};
+  const FK=window.FK,h=FK.h,R=FK.puzzleRounds,AFTER=1900,PLACE={add:'lake',syllable:'birch',balance:'pond',count:'stump',treasure:'bank','friends-badger':'sett',vowels:'meadow'};
   let root,backButton,page,touch,gate,cover,context,ask,answers,low,status,session,game,host,origin,question,phase='',stroke=null,carries=false,locked=false,alive=false,entered=false,timer=0,run=0,laid=null;
   const S=()=>FK.friendsBoards,calm=()=>!!FK.reduced;
   const say=text=>{status.textContent=text;};
@@ -174,16 +174,30 @@
       put(text);S().hold(true);later(()=>{if(mine!==run)return;S().hold(false);S().untidy();},calm()?400:850);
     }),'bd-check',FK.icons.element('check'));node.disabled=true;answers.append(node);
   }
+  // ── At the Maus's: she lays the name of the thing from wooden letters; only the check mark answers. ──
+  function renderLetters(q){
+    ask.textContent=q.prompt;let node;const parts=q.parts.map((p,i)=>[q.parts.slice(0,i).join('').length,p.length]);
+    /** The word once more, syllable by syllable; then the text calls the thing by its name. */
+    const told=(done,good)=>{if(good)ask.classList.add('is-good');S().tell(parts,()=>{},()=>{const text='Das ist '+q.name+'.';ask.textContent=text;say(text);done();});};
+    node=button('Fertig',()=>when(()=>{
+      const B=S().board,now=B.said;if(B.right){solved(node,now,done=>told(done,true),2100);return;}
+      const text='Das stimmt noch nicht. Versuche es nochmals.',mine=run;again(node);wrong(now,text);
+      if(tried(now,()=>false)){reveal(done=>{const text='Schau, so ist es richtig.';ask.textContent=text;say(text);S().mend(q.word,()=>told(done,false));},1700);return;}
+      // She sees for a moment what she laid; then every letter goes back to its place.
+      ask.textContent=text;S().hold(true);later(()=>{if(mine!==run)return;S().hold(false);S().untidy();},calm()?400:850);
+    }),'bd-check',FK.icons.element('check'));node.disabled=true;answers.append(node);
+  }
   /** `did`: what her finger just did to a thing. */
   function moved(did){
-    if(!did)return;for(const b of answers.children)b.classList.remove('is-wrong');if(did==='take'){const r=ask.querySelector('.bd-count');if(r)r.textContent=question.prompt;}
+    if(!did)return;for(const b of answers.children)b.classList.remove('is-wrong');if(question.kind==='letters'){if(did==='take')ask.textContent=question.prompt;if(did==='put')FK.playLog?.place?.('letters',{laid:S().board.said});return;}if(did==='take'){const r=ask.querySelector('.bd-count');if(r)r.textContent=question.prompt;}
     if(did==='put')FK.playLog?.place?.('things',{lies:S().board.items.map(i=>i.w+' '+i.slot.at).join(', ')});
   }
   /** Every picture: what she may tap now. */
   function state(){
-    const q=question,B=S().board;if(!q||!B||!['count','treasure','tidy'].includes(q.kind)||locked)return;const free=!S().busy&&B.resting;let can;
+    const q=question,B=S().board;if(!q||!B||!['count','treasure','tidy','letters'].includes(q.kind)||locked)return;const free=!S().busy&&B.resting;let can;
     if(q.kind==='treasure')can=free&&(phase==='list'?B.shows==='list':B.packed.length>0);
     else if(q.kind==='tidy')can=free&&B.moved;
+    else if(q.kind==='letters')can=free&&B.ready;
     else if(q.lay)can=free&&B.total>0;
     else{can=free&&B.went>0&&!B.loose;if(can&&phase==='count'){phase='answer';ask.textContent=q.prompt;say(q.prompt);}}
     for(const b of answers.children){const off=!can||!q.lay&&q.kind==='count'&&b.classList.contains('is-wrong');if(b.disabled!==off)b.disabled=off;}
@@ -194,7 +208,7 @@
     if(question.lay)words(question.answer+' Kastanien',question.prompt);const B=S().board;if(first)FK.playLog?.place?.(question.kind==='count'?'chestnuts':'basket',question.kind==='count'?{total:B.total}:{things:B.packed.join(', ')});
   }
 
-  const renderers={balance:renderBalance,frogs:renderFrogs,clock:renderClock,add:renderPool,subtract:renderPool,syllable:renderDrum,count:renderNuts,treasure:renderList,tidy:renderTidy};
+  const renderers={balance:renderBalance,frogs:renderFrogs,clock:renderClock,add:renderPool,subtract:renderPool,syllable:renderDrum,count:renderNuts,treasure:renderList,tidy:renderTidy,letters:renderLetters};
   function draw(opening=false){
     clearTimeout(timer);run++;locked=false;laid=stroke=null;carries=false;phase='';page.querySelectorAll('.bd-fly').forEach(n=>n.remove());
     if(!session.review&&!session.gallery&&!FK.friendsLibrary.canPlay(game)){FK.go('friends');return;}
@@ -209,6 +223,7 @@
     else{for(const k of ['role','tabindex','aria-label','aria-valuemin','aria-valuemax','aria-valuenow','aria-valuetext'])touch.removeAttribute(k);}
     if(question.kind==='count'||question.kind==='treasure'){touch.setAttribute('role','img');touch.setAttribute('aria-label',question.kind==='count'?'Kastanien auf einem Baumstumpf und Brettchen mit zehn Mulden':'Die Liste des Igels, ein Laubhaufen und ein Korb');}
     if(question.kind==='tidy'){touch.setAttribute('role','img');touch.setAttribute('aria-label','Vor dem Bau des Dachses: ein Baumstumpf, eine Bank, ein Korb und Dinge aus dem Wald');}
+    if(question.kind==='letters'){touch.setAttribute('role','img');touch.setAttribute('aria-label','Bei der Maus: ein Baumstumpf, ein gespaltener Baumstamm mit Mulden und Buchstaben aus Holz');}
     if(question.kind==='syllable'){touch.setAttribute('role','button');touch.setAttribute('tabindex','0');touch.setAttribute('aria-label','Trommel');}
     if(session.review)FK.puzzleReview.attachPreview(root,session,advance);
     const kept=session.work,start=Number.isFinite(kept.time)?kept.time:question.start,card=question.choices?.includes(kept.laid)?kept.laid:null;
@@ -246,7 +261,7 @@
       touch.addEventListener('pointerdown',event=>{if(locked||!event.isPrimary||!S()?.on)return;const at=spot(event.clientX,event.clientY);
         if(question?.kind==='balance'){if(S().laid(...at))when(takeBack);return;}
         if(question?.kind==='count'||question?.kind==='treasure'){event.preventDefault();if(question.kind==='count'){touch.setPointerCapture(event.pointerId);stroke=at;}finger(...at,true);return;}
-        if(question?.kind==='tidy'){event.preventDefault();const did=S().grab(...at);if(did){touch.setPointerCapture(event.pointerId);carries=true;moved(did);}return;}
+        if(question?.kind==='tidy'||question?.kind==='letters'){event.preventDefault();const did=S().grab(...at);if(did){touch.setPointerCapture(event.pointerId);carries=true;moved(did);}return;}
         if(question?.kind==='syllable'){event.preventDefault();drummed(S().strike(...at));return;}
         if(S().grip(...at)){touch.setPointerCapture(event.pointerId);touch.classList.add('is-held');event.preventDefault();}});
       touch.addEventListener('pointermove',event=>{if(carries&&event.isPrimary){S().carry(...spot(event.clientX,event.clientY));FK.play?.consumeGesture(event);return;}if(stroke&&event.isPrimary){const [x,y]=stroke,at=spot(event.clientX,event.clientY),d=Math.hypot(at[0]-x,at[1]-y);if(d<9)return;const n=Math.ceil(d/12);for(let i=1;i<=n;i++)finger(x+(at[0]-x)*i/n,y+(at[1]-y)*i/n,false);stroke=at;FK.play?.consumeGesture(event);return;}if(event.isPrimary&&touch.classList.contains('is-held'))S().pull(...spot(event.clientX,event.clientY));});

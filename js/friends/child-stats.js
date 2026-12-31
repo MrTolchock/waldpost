@@ -50,6 +50,7 @@
       case 'neighbours':return q.given?1:2;
       case 'treasure':return q.list?q.list.length+2:2;
       case 'count':return q.bugs?1:q.lay?4:Math.ceil(q.count/10)+1;
+      case 'letters':return q.word.length-(q.given?.length||0)+1;
       case 'tidy':return Object.keys(q.answer).length+1;
       case 'clock':return 2;
       default:return 1;
@@ -102,6 +103,7 @@
       case 'rhyme':return 'Was reimt sich auf «'+q.text+'»?';
       case 'syllable':return 'Silben von «'+q.word+'»';
       case 'syllables':return '«'+q.word+'» aus Silben bauen';
+      case 'letters':return '«'+q.word+'» aus Buchstaben legen';
       case 'vowels':return '«'+q.word.slice(0,q.index)+'_'+q.word.slice(q.index+1)+'»';
       case 'pattern':return 'Muster: '+q.sequence.map((id,i)=>i===q.gap?'?':name(id)).join(', ');
       case 'matrix':return 'Reihe, in der '+name(q.answer)+' fehlt';
@@ -117,7 +119,7 @@
     }
   }
   function chosen(q,answers,name=String){
-    const said=answers.filter(a=>['string','number'].includes(typeof a)).map(a=>q?.kind==='compare'?{left:'links',right:'rechts',equal:'gleich viele'}[a]||a:typeof a==='number'||['rhyme','vowels','colours','tidy'].includes(q?.kind)?a:name(a));
+    const said=answers.filter(a=>['string','number'].includes(typeof a)).map(a=>q?.kind==='compare'?{left:'links',right:'rechts',equal:'gleich viele'}[a]||a:typeof a==='number'||['rhyme','vowels','colours','tidy','letters'].includes(q?.kind)?a:name(a));
     return said.length?'zuerst '+[...new Set(said)].slice(0,3).join(', dann '):'';
   }
   const api={aufgaben,week,measure,steps,reached,describe,chosen,LAST,ENOUGH};

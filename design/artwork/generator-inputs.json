@@ -3404,7 +3404,6 @@
             "🐜"
           ],
           "usedBy": [
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -3459,7 +3458,6 @@
           },
           "tokens": [],
           "usedBy": [
-            "vowels",
             "read-puzzle"
           ]
         }
@@ -3608,7 +3606,6 @@
             "🦔"
           ],
           "usedBy": [
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -3667,7 +3664,6 @@
           ],
           "usedBy": [
             "friends-bird",
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -3689,7 +3685,6 @@
           ],
           "usedBy": [
             "friends-bird",
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -3728,7 +3723,6 @@
             "🦋"
           ],
           "usedBy": [
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -3749,7 +3743,6 @@
             "🐛"
           ],
           "usedBy": [
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -3986,7 +3979,6 @@
             "🦫"
           ],
           "usedBy": [
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -4306,7 +4298,6 @@
             "🌧️"
           ],
           "usedBy": [
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -4327,7 +4318,6 @@
             "☁️"
           ],
           "usedBy": [
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -4440,9 +4430,7 @@
           "tokens": [
             "🪺"
           ],
-          "usedBy": [
-            "vowels"
-          ]
+          "usedBy": []
         },
         {
           "id": "chick",
@@ -5897,9 +5885,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "vowels"
-          ]
+          "usedBy": []
         },
         {
           "id": "plum",
@@ -5947,9 +5933,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "vowels"
-          ]
+          "usedBy": []
         },
         {
           "id": "walnut",
@@ -5966,8 +5950,7 @@
           },
           "tokens": [],
           "usedBy": [
-            "friends-bird",
-            "vowels"
+            "friends-bird"
           ]
         }
       ],
@@ -15839,7 +15822,6 @@
           "tokens": [],
           "usedBy": [
             "picnic",
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -15858,8 +15840,7 @@
           },
           "tokens": [],
           "usedBy": [
-            "friends-bird",
-            "vowels"
+            "friends-bird"
           ]
         },
         {
@@ -15894,7 +15875,6 @@
           "tokens": [],
           "usedBy": [
             "friends-bird",
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -15976,9 +15956,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "vowels"
-          ]
+          "usedBy": []
         },
         {
           "id": "dog-sleep",
@@ -16191,7 +16169,6 @@
           },
           "tokens": [],
           "usedBy": [
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -16213,7 +16190,6 @@
             "picnic",
             "robot",
             "neighbours",
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -16238,7 +16214,6 @@
             "robot",
             "neighbours",
             "mirror",
-            "vowels",
             "read-puzzle",
             "hide",
             "bridge"
@@ -16261,7 +16236,6 @@
           "usedBy": [
             "friends-bird",
             "friends-ibex",
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -16283,7 +16257,6 @@
             "friends-bird",
             "friends-ibex",
             "robot",
-            "vowels",
             "read-puzzle",
             "bridge"
           ]
@@ -16302,9 +16275,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "vowels"
-          ]
+          "usedBy": []
         },
         {
           "id": "forest-flower",
@@ -16327,7 +16298,6 @@
             "robot",
             "neighbours",
             "mirror",
-            "vowels",
             "read-puzzle",
             "hide",
             "bridge"
@@ -16365,7 +16335,6 @@
           "tokens": [],
           "usedBy": [
             "friends-bird",
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -17970,8 +17939,7 @@
           },
           "tokens": [],
           "usedBy": [
-            "friends-bird",
-            "vowels"
+            "friends-bird"
           ]
         },
         {
@@ -18061,8 +18029,7 @@
           },
           "tokens": [],
           "usedBy": [
-            "friends-bird",
-            "vowels"
+            "friends-bird"
           ]
         },
         {
@@ -18080,8 +18047,7 @@
           },
           "tokens": [],
           "usedBy": [
-            "friends-bird",
-            "vowels"
+            "friends-bird"
           ]
         },
         {
@@ -18099,8 +18065,7 @@
           },
           "tokens": [],
           "usedBy": [
-            "friends-bird",
-            "vowels"
+            "friends-bird"
           ]
         },
         {
@@ -18118,8 +18083,7 @@
           },
           "tokens": [],
           "usedBy": [
-            "friends-bird",
-            "vowels"
+            "friends-bird"
           ]
         },
         {
@@ -18587,8 +18551,7 @@
           },
           "tokens": [],
           "usedBy": [
-            "friends-bird",
-            "vowels"
+            "friends-bird"
           ]
         },
         {
@@ -18821,8 +18784,7 @@
             "👃"
           ],
           "usedBy": [
-            "friends-bird",
-            "vowels"
+            "friends-bird"
           ]
         },
         {
@@ -18880,8 +18842,7 @@
             "🥫"
           ],
           "usedBy": [
-            "friends-bird",
-            "vowels"
+            "friends-bird"
           ]
         },
         {
@@ -18901,8 +18862,7 @@
             "👖"
           ],
           "usedBy": [
-            "friends-bird",
-            "vowels"
+            "friends-bird"
           ]
         },
         {
@@ -18923,7 +18883,6 @@
             "🔍"
           ],
           "usedBy": [
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -18980,7 +18939,6 @@
             "🍌"
           ],
           "usedBy": [
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -19001,7 +18959,6 @@
             "🍅"
           ],
           "usedBy": [
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -19074,7 +19031,6 @@
             "📷"
           ],
           "usedBy": [
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -19113,7 +19069,6 @@
             "🪡"
           ],
           "usedBy": [
-            "vowels",
             "read-puzzle"
           ]
         }
@@ -19185,9 +19140,7 @@
           "tokens": [
             "🍐"
           ],
-          "usedBy": [
-            "vowels"
-          ]
+          "usedBy": []
         },
         {
           "id": "snowman",
@@ -19244,8 +19197,7 @@
             "📚"
           ],
           "usedBy": [
-            "friends-bird",
-            "vowels"
+            "friends-bird"
           ]
         },
         {
@@ -19322,7 +19274,6 @@
             "🍰"
           ],
           "usedBy": [
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -19418,8 +19369,7 @@
             "🎩"
           ],
           "usedBy": [
-            "friends-bird",
-            "vowels"
+            "friends-bird"
           ]
         },
         {
@@ -19439,8 +19389,7 @@
             "⚽"
           ],
           "usedBy": [
-            "friends-bird",
-            "vowels"
+            "friends-bird"
           ]
         },
         {
@@ -19553,7 +19502,6 @@
             "🍴"
           ],
           "usedBy": [
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -19594,7 +19542,6 @@
           ],
           "usedBy": [
             "friends-bird",
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -19671,7 +19618,6 @@
             "🥕"
           ],
           "usedBy": [
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -19782,7 +19728,6 @@
             "🔔"
           ],
           "usedBy": [
-            "vowels",
             "read-puzzle"
           ]
         },

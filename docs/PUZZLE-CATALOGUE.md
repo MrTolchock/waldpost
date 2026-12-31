@@ -1,6 +1,6 @@
 # Rätselkatalog und Kompetenzübersicht
 
-Die aktive Sammlung enthält **17 Rätsel und 1115 einzeln prüfbare Aufgaben**. Each play is five randomly selected, distinct iterations. Children start puzzles only at the friend on their current letter; the full gallery is in adult Settings. [Parent letter limits](LETTER-SESSIONS.md) end the journey at the den after sleeping.
+Die aktive Sammlung enthält **17 Rätsel und 1098 einzeln prüfbare Aufgaben**. Each play is five randomly selected, distinct iterations. Children start puzzles only at the friend on their current letter; the full gallery is in adult Settings. [Parent letter limits](LETTER-SESSIONS.md) end the journey at the den after sleeping.
 
 Generated from the runtime catalogue with `node tools/puzzle-catalogue.cjs`. Every linked puzzle page lists all iteration IDs, content and expected solutions. No generated item is automatically approved.
 
@@ -23,7 +23,7 @@ Each Aufgabe also has a **Waldpost-Stufe** from 1.1 (1st grade, August–October
 | [Gegenstände merken](puzzles/treasure.md) | Igel | Optionale Gedächtnisübung — Gegenstände wiedererkennen | 3–6 Dinge auf der Liste des Igels, als Bilder oder Wörter, auch mit Anzahl oder einer Änderung; aus 6–14 Dingen auf dem Moos; kein Zeitlimit | Merkstufe 1–3 | 32 |
 | [Zahlennachbarn bestimmen](puzzles/neighbours.md) | Eisvogel | MA.1.A.2.a/b — Zahlennachbarn bestimmen | Zahlen bis 100; ein Nachbar kann vorgegeben sein | Stufe 1.1–2.1 | 90 |
 | [Muster spiegeln](puzzles/mirror.md) | Biber | MA.2.A.2.c — Ein Muster spiegeln | 3 × 3 mit drei bis fünf Blättern oder 4 × 4 mit fünf bis acht; senkrechte Spiegelachse | Stufe 1.2–2.1 | 54 |
-| [Einen Vokal ergänzen](puzzles/vowels.md) | Maus | D.4.A.1.c (Unterstützung) — Einen Vokal ergänzen | Bildwörter; keine Lücke innerhalb von au/ei/ie/eu/äu | Stufe 1.2–1.4 | 81 |
+| [Wörter aus Buchstaben legen](puzzles/vowels.md) | Maus | D.4.A.1.c — Wörter aus Buchstaben legen | 29 Bildwörter mit vier bis acht Buchstaben; zuerst fehlen zwei Buchstaben, dann das ganze Wort, dann mit überzähligen Buchstaben und ohne vorgegebene Länge | Stufe 1.2–2.2 | 64 |
 | [Silben zu Wörtern verbinden](puzzles/read-puzzle.md) | Waldkauz | D.2.A.1.b — Silben zu Wörtern verbinden | 28 Bildwörter; zwei bis drei Silben; ein Ablenker | Stufe 1.2–1.3 | 28 |
 | [Verstecke wiederfinden](puzzles/hide.md) | Eichhörnchen | Optionale Gedächtnisübung — Verstecke wiederfinden | Drei bis fünf Eicheln in 9 oder 12 Löchern; das Kind deckt sie selbst zu; kein Zeitlimit | Merkstufe 1–3 | 30 |
 | [Zahlen zerlegen](puzzles/bridge.md) | Steinbock | MA.1.A.3.a; MA.1.A.4.a — Zahlen zerlegen | Lücke 6–15 Felder; zwei oder drei Stämme von 1 bis 9 Feldern; oft mehrere richtige Lösungen | Stufe 1.2–1.4 | 32 |

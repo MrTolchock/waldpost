@@ -32,7 +32,7 @@
     hide:['merken','Drei Eicheln in 9 Löchern: Merkstufe 1; vier in 9: Merkstufe 2; fünf in 12: Merkstufe 3',q=>'M'+(q.acorns.length-2)],
     'friends-bird':['laute','Reime hören: 1.1',()=>'1.1'],
     syllable:['laute','Ein oder zwei Silben: 1.1; drei: 1.2; vier oder fünf: 1.3',q=>q.answer<=2?'1.1':q.answer===3?'1.2':'1.3'],
-    vowels:['laute','Wörter bis 4 Buchstaben: 1.2; 5–6: 1.3; länger: 1.4',q=>q.word.length<=4?'1.2':q.word.length<=6?'1.3':'1.4'],
+    vowels:['laute','Zwei fehlende Buchstaben: 1.2; drei oder vier: 1.3; ein ganzes Wort aus fünf oder sechs Buchstaben: 1.4; mit Buchstaben, die nicht dazugehören: 2.1; auch die Länge selbst herausfinden, oder ab sieben Buchstaben: 2.2',q=>{const lay=q.word.length-(q.given?.length||0);return q.open||q.word.length>6?'2.2':lay===2?'1.2':q.given||lay<=4&&q.loose.length===lay?'1.3':q.loose.length===lay?'1.4':'2.1';}],
     'read-puzzle':['lesen','Zwei Silben: 1.2; drei Silben: 1.3',q=>q.parts.length<=2?'1.2':'1.3'],
     'friends-badger':['lesen','Lesen und danach handeln: ein Ding an einen Platz: 1.2; zwei Dinge: 1.3; drei Dinge, oder Dinge, die schon irgendwo liegen: 1.4; eines selbst herausfinden (umschrieben oder mit Bedingung): 2.1; zwei: 2.2',q=>{if(q.clues)return q.clues>1?'2.2':'2.1';const moved=Object.keys(q.answer).map(i=>q.things[i]),kinds=new Set(moved.map(t=>t[0])).size;return moved.some(t=>t[1])||kinds>2?'1.4':kinds>1?'1.3':'1.2';}],
     treasure:['merken','Drei oder vier Dinge oder Wörter: Merkstufe 1; fünf, oder vier mit einer Änderung: Merkstufe 2; sechs, fünf mit einer Änderung, oder drei Sorten mit Anzahl: Merkstufe 3',q=>'M'+Math.min(3,Math.max(1,q.list.length+(q.change?1:0)-3))]

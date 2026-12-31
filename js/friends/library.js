@@ -83,9 +83,9 @@ const games=[
   {
     "id": "vowels",
     "host": "mouse",
-    "title": "Einen Vokal ergänzen",
+    "title": "Wörter aus Buchstaben legen",
     "picture": "words",
-    "screen": "puzzle"
+    "screen": "board"
   },
   {
     "id": "read-puzzle",

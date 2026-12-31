@@ -1,13 +1,13 @@
-# Einen Vokal ergänzen
+# Wörter aus Buchstaben legen
 
 [Alle Rätsel](../PUZZLE-CATALOGUE.md) · [Shared blueprint](../PUZZLE-BLUEPRINT.md)
 
 - Stabile Rätsel-ID: `vowels`
 - Host: mouse
-- Related competence: **D.4.A.1.c (Unterstützung)** — Einen Vokal ergänzen
-- Difficulty: Bildwörter; keine Lücke innerhalb von au/ei/ie/eu/äu
-- Waldpost-Stufe: Stufe 1.2–1.4 (Lesen und Laute); Regel: Wörter bis 4 Buchstaben: 1.2; 5–6: 1.3; länger: 1.4; Verteilung: 1.2 × 23, 1.3 × 46, 1.4 × 12
-- Pool: 81 Aufgaben; eine Runde enthält fünf.
+- Related competence: **D.4.A.1.c** — Wörter aus Buchstaben legen
+- Difficulty: 29 Bildwörter mit vier bis acht Buchstaben; zuerst fehlen zwei Buchstaben, dann das ganze Wort, dann mit überzähligen Buchstaben und ohne vorgegebene Länge
+- Waldpost-Stufe: Stufe 1.2–2.2 (Lesen und Laute); Regel: Zwei fehlende Buchstaben: 1.2; drei oder vier: 1.3; ein ganzes Wort aus fünf oder sechs Buchstaben: 1.4; mit Buchstaben, die nicht dazugehören: 2.1; auch die Länge selbst herausfinden, oder ab sieben Buchstaben: 2.2; Verteilung: 1.2 × 12, 1.3 × 13, 1.4 × 14, 2.1 × 14, 2.2 × 11
+- Pool: 64 Aufgaben; eine Runde enthält fünf.
 - Review: solve every unconfirmed iteration to approve it; × rejects with an optional note. The puzzle is released when all current iterations passed. Exact per-iteration revisions gate release; only affected iterations require review after changes.
 
 ## Mapping to the blueprint
@@ -27,87 +27,70 @@
 
 | Stabile Aufgaben-ID | Inhalt / Konfiguration | Expected answer or solution | Stufe |
 | --- | --- | --- | --- |
-| `vowels/word-0-1` | Hase / Lücke 2 — Hase | "a" | 1.2 |
-| `vowels/word-0-3` | Hase / Lücke 4 — Hase | "e" | 1.2 |
-| `vowels/word-1-1` | Biber / Lücke 2 — Biber | "i" | 1.3 |
-| `vowels/word-1-3` | Biber / Lücke 4 — Biber | "e" | 1.3 |
-| `vowels/word-2-0` | Igel / Lücke 1 — Igel | "I" | 1.2 |
-| `vowels/word-2-2` | Igel / Lücke 3 — Igel | "e" | 1.2 |
-| `vowels/word-3-1` | Feder / Lücke 2 — Feder | "e" | 1.3 |
-| `vowels/word-3-3` | Feder / Lücke 4 — Feder | "e" | 1.3 |
-| `vowels/word-4-1` | Rose / Lücke 2 — Rose | "o" | 1.2 |
-| `vowels/word-4-3` | Rose / Lücke 4 — Rose | "e" | 1.2 |
-| `vowels/word-5-1` | Lupe / Lücke 2 — Lupe | "u" | 1.2 |
-| `vowels/word-5-3` | Lupe / Lücke 4 — Lupe | "e" | 1.2 |
-| `vowels/word-6-2` | Blume / Lücke 3 — Blume | "u" | 1.3 |
-| `vowels/word-6-4` | Blume / Lücke 5 — Blume | "e" | 1.3 |
-| `vowels/word-7-1` | Tanne / Lücke 2 — Tanne | "a" | 1.3 |
-| `vowels/word-7-4` | Tanne / Lücke 5 — Tanne | "e" | 1.3 |
-| `vowels/word-8-0` | Apfel / Lücke 1 — Apfel | "A" | 1.3 |
-| `vowels/word-8-3` | Apfel / Lücke 4 — Apfel | "e" | 1.3 |
-| `vowels/word-9-4` | Raupe / Lücke 5 — Raupe | "e" | 1.3 |
-| `vowels/word-10-1` | Beere / Lücke 2 — Beere | "e" | 1.3 |
-| `vowels/word-10-2` | Beere / Lücke 3 — Beere | "e" | 1.3 |
-| `vowels/word-10-4` | Beere / Lücke 5 — Beere | "e" | 1.3 |
-| `vowels/word-11-4` | Biene / Lücke 5 — Biene | "e" | 1.3 |
-| `vowels/word-14-1` | Pilz / Lücke 2 — Pilz | "i" | 1.2 |
-| `vowels/word-15-1` | Nuss / Lücke 2 — Nuss | "u" | 1.2 |
-| `vowels/word-16-1` | Fisch / Lücke 2 — Fisch | "i" | 1.3 |
-| `vowels/word-17-1` | Nest / Lücke 2 — Nest | "e" | 1.2 |
-| `vowels/word-18-2` | Blatt / Lücke 3 — Blatt | "a" | 1.3 |
-| `vowels/word-19-1` | Sonne / Lücke 2 — Sonne | "o" | 1.3 |
-| `vowels/word-19-4` | Sonne / Lücke 5 — Sonne | "e" | 1.3 |
-| `vowels/word-20-4` | Schmetterling / Lücke 5 — Schmetterling | "e" | 1.4 |
-| `vowels/word-20-7` | Schmetterling / Lücke 8 — Schmetterling | "e" | 1.4 |
-| `vowels/word-20-10` | Schmetterling / Lücke 11 — Schmetterling | "i" | 1.4 |
-| `vowels/word-21-0` | Ameise / Lücke 1 — Ameise | "A" | 1.3 |
-| `vowels/word-21-5` | Ameise / Lücke 6 — Ameise | "e" | 1.3 |
-| `vowels/word-22-1` | Banane / Lücke 2 — Banane | "a" | 1.3 |
-| `vowels/word-22-3` | Banane / Lücke 4 — Banane | "a" | 1.3 |
-| `vowels/word-22-5` | Banane / Lücke 6 — Banane | "e" | 1.3 |
-| `vowels/word-23-1` | Tomate / Lücke 2 — Tomate | "o" | 1.3 |
-| `vowels/word-23-3` | Tomate / Lücke 4 — Tomate | "a" | 1.3 |
-| `vowels/word-23-5` | Tomate / Lücke 6 — Tomate | "e" | 1.3 |
-| `vowels/word-24-1` | Kamera / Lücke 2 — Kamera | "a" | 1.3 |
-| `vowels/word-24-3` | Kamera / Lücke 4 — Kamera | "e" | 1.3 |
-| `vowels/word-24-5` | Kamera / Lücke 6 — Kamera | "a" | 1.3 |
-| `vowels/word-25-1` | Nadel / Lücke 2 — Nadel | "a" | 1.3 |
-| `vowels/word-25-3` | Nadel / Lücke 4 — Nadel | "e" | 1.3 |
-| `vowels/word-26-1` | Gabel / Lücke 2 — Gabel | "a" | 1.3 |
-| `vowels/word-26-3` | Gabel / Lücke 4 — Gabel | "e" | 1.3 |
-| `vowels/word-27-2` | Glocke / Lücke 3 — Glocke | "o" | 1.3 |
-| `vowels/word-27-5` | Glocke / Lücke 6 — Glocke | "e" | 1.3 |
-| `vowels/word-28-1` | Karotte / Lücke 2 — Karotte | "a" | 1.4 |
-| `vowels/word-28-3` | Karotte / Lücke 4 — Karotte | "o" | 1.4 |
-| `vowels/word-28-6` | Karotte / Lücke 7 — Karotte | "e" | 1.4 |
-| `vowels/word-29-1` | Wolke / Lücke 2 — Wolke | "o" | 1.3 |
-| `vowels/word-29-4` | Wolke / Lücke 5 — Wolke | "e" | 1.3 |
-| `vowels/word-30-6` | Schaufel / Lücke 7 — Schaufel | "e" | 1.4 |
-| `vowels/word-31-1` | Kuchen / Lücke 2 — Kuchen | "u" | 1.3 |
-| `vowels/word-31-4` | Kuchen / Lücke 5 — Kuchen | "e" | 1.3 |
-| `vowels/word-32-1` | Regen / Lücke 2 — Regen | "e" | 1.3 |
-| `vowels/word-32-3` | Regen / Lücke 4 — Regen | "e" | 1.3 |
-| `vowels/word-33-1` | Vogel / Lücke 2 — Vogel | "o" | 1.3 |
-| `vowels/word-33-3` | Vogel / Lücke 4 — Vogel | "e" | 1.3 |
-| `vowels/word-34-4` | Schnecke / Lücke 5 — Schnecke | "e" | 1.4 |
-| `vowels/word-34-7` | Schnecke / Lücke 8 — Schnecke | "e" | 1.4 |
-| `vowels/bild-hut-1` | Hut / Lücke 2 — Hut | "u" | 1.2 |
-| `vowels/bild-wurm-1` | Wurm / Lücke 2 — Wurm | "u" | 1.2 |
-| `vowels/bild-turm-1` | Turm / Lücke 2 — Turm | "u" | 1.2 |
-| `vowels/bild-hund-1` | Hund / Lücke 2 — Hund | "u" | 1.2 |
-| `vowels/bild-mund-1` | Mund / Lücke 2 — Mund | "u" | 1.2 |
-| `vowels/bild-buch-1` | Buch / Lücke 2 — Buch | "u" | 1.2 |
-| `vowels/bild-topf-1` | Topf / Lücke 2 — Topf | "o" | 1.2 |
-| `vowels/bild-hose-1` | Hose / Lücke 2 — Hose | "o" | 1.2 |
-| `vowels/bild-dose-1` | Dose / Lücke 2 — Dose | "o" | 1.2 |
-| `vowels/bild-kopf-1` | Kopf / Lücke 2 — Kopf | "o" | 1.2 |
-| `vowels/bild-ball-1` | Ball / Lücke 2 — Ball | "a" | 1.2 |
-| `vowels/bild-nase-1` | Nase / Lücke 2 — Nase | "a" | 1.2 |
-| `vowels/bild-tisch-1` | Tisch / Lücke 2 — Tisch | "i" | 1.3 |
-| `vowels/bild-birne-1` | Birne / Lücke 2 — Birne | "i" | 1.3 |
-| `vowels/bild-kirsche-1` | Kirsche / Lücke 2 — Kirsche | "i" | 1.4 |
-| `vowels/bild-zitrone-1` | Zitrone / Lücke 2 — Zitrone | "i" | 1.4 |
-| `vowels/bild-zitrone-4` | Zitrone / Lücke 5 — Zitrone | "o" | 1.4 |
+| `vowels/luecke-rose` | Rose — Rose | "Rose" | 1.2 |
+| `vowels/luecke-hase` | Hase — Hase | "Hase" | 1.2 |
+| `vowels/luecke-lupe` | Lupe — Lupe | "Lupe" | 1.2 |
+| `vowels/luecke-nest` | Nest — Nest | "Nest" | 1.2 |
+| `vowels/luecke-pilz` | Pilz — Pilz | "Pilz" | 1.2 |
+| `vowels/luecke-baum` | Baum — Baum | "Baum" | 1.2 |
+| `vowels/luecke-blume` | Blume — Blume | "Blume" | 1.2 |
+| `vowels/luecke-feder` | Feder — Feder | "Feder" | 1.2 |
+| `vowels/luecke-nadel` | Nadel — Nadel | "Nadel" | 1.2 |
+| `vowels/luecke-gabel` | Gabel — Gabel | "Gabel" | 1.2 |
+| `vowels/luecke-apfel` | Apfel — Apfel | "Apfel" | 1.2 |
+| `vowels/luecke-wolke` | Wolke — Wolke | "Wolke" | 1.2 |
+| `vowels/luecken-tanne` | Tanne — Tanne | "Tanne" | 1.3 |
+| `vowels/luecken-blume` | Blume — Blume | "Blume" | 1.3 |
+| `vowels/luecken-wolke` | Wolke — Wolke | "Wolke" | 1.3 |
+| `vowels/luecken-raupe` | Raupe — Raupe | "Raupe" | 1.3 |
+| `vowels/luecken-banane` | Banane — Banane | "Banane" | 1.3 |
+| `vowels/luecken-tomate` | Tomate — Tomate | "Tomate" | 1.3 |
+| `vowels/ganz-nuss` | Nuss — Nuss | "Nuss" | 1.3 |
+| `vowels/ganz-hase` | Hase — Hase | "Hase" | 1.3 |
+| `vowels/ganz-rose` | Rose — Rose | "Rose" | 1.3 |
+| `vowels/ganz-lupe` | Lupe — Lupe | "Lupe" | 1.3 |
+| `vowels/ganz-nest` | Nest — Nest | "Nest" | 1.3 |
+| `vowels/ganz-pilz` | Pilz — Pilz | "Pilz" | 1.3 |
+| `vowels/ganz-baum` | Baum — Baum | "Baum" | 1.3 |
+| `vowels/ganz-apfel` | Apfel — Apfel | "Apfel" | 1.4 |
+| `vowels/ganz-biene` | Biene — Biene | "Biene" | 1.4 |
+| `vowels/ganz-blatt` | Blatt — Blatt | "Blatt" | 1.4 |
+| `vowels/ganz-blume` | Blume — Blume | "Blume" | 1.4 |
+| `vowels/ganz-beere` | Beere — Beere | "Beere" | 1.4 |
+| `vowels/ganz-feder` | Feder — Feder | "Feder" | 1.4 |
+| `vowels/ganz-gabel` | Gabel — Gabel | "Gabel" | 1.4 |
+| `vowels/ganz-nadel` | Nadel — Nadel | "Nadel" | 1.4 |
+| `vowels/ganz-raupe` | Raupe — Raupe | "Raupe" | 1.4 |
+| `vowels/ganz-sonne` | Sonne — Sonne | "Sonne" | 1.4 |
+| `vowels/ganz-wolke` | Wolke — Wolke | "Wolke" | 1.4 |
+| `vowels/ganz-ameise` | Ameise — Ameise | "Ameise" | 1.4 |
+| `vowels/ganz-kuchen` | Kuchen — Kuchen | "Kuchen" | 1.4 |
+| `vowels/ganz-kamera` | Kamera — Kamera | "Kamera" | 1.4 |
+| `vowels/mehr-pilz` | Pilz — Pilz | "Pilz" | 2.1 |
+| `vowels/mehr-wolke` | Wolke — Wolke | "Wolke" | 2.1 |
+| `vowels/mehr-raupe` | Raupe — Raupe | "Raupe" | 2.1 |
+| `vowels/mehr-baum` | Baum — Baum | "Baum" | 2.1 |
+| `vowels/mehr-gabel` | Gabel — Gabel | "Gabel" | 2.1 |
+| `vowels/mehr-feder` | Feder — Feder | "Feder" | 2.1 |
+| `vowels/mehr-nadel` | Nadel — Nadel | "Nadel" | 2.1 |
+| `vowels/mehr-apfel` | Apfel — Apfel | "Apfel" | 2.1 |
+| `vowels/mehr-banane` | Banane — Banane | "Banane" | 2.1 |
+| `vowels/mehr-tomate` | Tomate — Tomate | "Tomate" | 2.1 |
+| `vowels/mehr-ameise` | Ameise — Ameise | "Ameise" | 2.1 |
+| `vowels/mehr-kuchen` | Kuchen — Kuchen | "Kuchen" | 2.1 |
+| `vowels/mehr-kamera` | Kamera — Kamera | "Kamera" | 2.1 |
+| `vowels/mehr-blume` | Blume — Blume | "Blume" | 2.1 |
+| `vowels/laenge-tanne` | Tanne — Tanne | "Tanne" | 2.2 |
+| `vowels/laenge-sonne` | Sonne — Sonne | "Sonne" | 2.2 |
+| `vowels/laenge-nuss` | Nuss — Nuss | "Nuss" | 2.2 |
+| `vowels/laenge-blatt` | Blatt — Blatt | "Blatt" | 2.2 |
+| `vowels/laenge-beere` | Beere — Beere | "Beere" | 2.2 |
+| `vowels/laenge-biene` | Biene — Biene | "Biene" | 2.2 |
+| `vowels/laenge-glocke` | Glocke — Glocke | "Glocke" | 2.2 |
+| `vowels/lang-karotte` | Karotte — Karotte | "Karotte" | 2.2 |
+| `vowels/lang-schnecke` | Schnecke — Schnecke | "Schnecke" | 2.2 |
+| `vowels/lang-schaufel` | Schaufel — Schaufel | "Schaufel" | 2.2 |
+| `vowels/lang-erdbeere` | Erdbeere — Erdbeere | "Erdbeere" | 2.2 |
 
 ## Exact definitions
 
@@ -116,1380 +99,1112 @@ These definitions are the same finite data used by the game and review previews.
 ```json
 [
   {
-    "id": "vowels/word-0-1",
-    "label": "Hase / Lücke 2",
+    "id": "vowels/luecke-rose",
+    "label": "Rose",
     "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Hase",
-      "picture": "hare-sit",
-      "index": 1,
-      "answer": "a",
-      "choices": [
-        "a",
-        "e",
-        "i"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-0-3",
-    "label": "Hase / Lücke 4",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Hase",
-      "picture": "hare-sit",
-      "index": 3,
-      "answer": "e",
-      "choices": [
-        "e",
-        "i",
-        "o"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-1-1",
-    "label": "Biber / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Biber",
-      "picture": "beaver",
-      "index": 1,
-      "answer": "i",
-      "choices": [
-        "i",
-        "e",
-        "u"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-1-3",
-    "label": "Biber / Lücke 4",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Biber",
-      "picture": "beaver",
-      "index": 3,
-      "answer": "e",
-      "choices": [
-        "e",
-        "u",
-        "a"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-2-0",
-    "label": "Igel / Lücke 1",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Igel",
-      "picture": "hedgehog",
-      "index": 0,
-      "answer": "I",
-      "choices": [
-        "I",
-        "E",
-        "O"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-2-2",
-    "label": "Igel / Lücke 3",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Igel",
-      "picture": "hedgehog",
-      "index": 2,
-      "answer": "e",
-      "choices": [
-        "e",
-        "i",
-        "o"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-3-1",
-    "label": "Feder / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Feder",
-      "picture": "forest-feather",
-      "index": 1,
-      "answer": "e",
-      "choices": [
-        "e",
-        "o",
-        "u"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-3-3",
-    "label": "Feder / Lücke 4",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Feder",
-      "picture": "forest-feather",
-      "index": 3,
-      "answer": "e",
-      "choices": [
-        "e",
-        "u",
-        "a"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-4-1",
-    "label": "Rose / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
       "word": "Rose",
-      "picture": "forest-rose",
-      "index": 1,
-      "answer": "o",
-      "choices": [
-        "o",
-        "e",
-        "u"
-      ]
+      "parts": [
+        "Ro",
+        "se"
+      ],
+      "name": "eine Rose",
+      "given": [
+        0,
+        2
+      ],
+      "loose": "ueo",
+      "answer": "Rose"
     }
   },
   {
-    "id": "vowels/word-4-3",
-    "label": "Rose / Lücke 4",
+    "id": "vowels/luecke-hase",
+    "label": "Hase",
     "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Rose",
-      "picture": "forest-rose",
-      "index": 3,
-      "answer": "e",
-      "choices": [
-        "e",
-        "i",
-        "o"
-      ]
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Hase",
+      "parts": [
+        "Ha",
+        "se"
+      ],
+      "name": "ein Hase",
+      "given": [
+        0,
+        2
+      ],
+      "loose": "iea",
+      "answer": "Hase"
     }
   },
   {
-    "id": "vowels/word-5-1",
-    "label": "Lupe / Lücke 2",
+    "id": "vowels/luecke-lupe",
+    "label": "Lupe",
     "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
       "word": "Lupe",
-      "picture": "magnifier",
-      "index": 1,
-      "answer": "u",
-      "choices": [
-        "u",
-        "e",
-        "i"
-      ]
+      "parts": [
+        "Lu",
+        "pe"
+      ],
+      "name": "eine Lupe",
+      "given": [
+        0,
+        2
+      ],
+      "loose": "oeu",
+      "answer": "Lupe"
     }
   },
   {
-    "id": "vowels/word-5-3",
-    "label": "Lupe / Lücke 4",
+    "id": "vowels/luecke-nest",
+    "label": "Nest",
     "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Lupe",
-      "picture": "magnifier",
-      "index": 3,
-      "answer": "e",
-      "choices": [
-        "e",
-        "u",
-        "a"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-6-2",
-    "label": "Blume / Lücke 3",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Blume",
-      "picture": "forest-flower",
-      "index": 2,
-      "answer": "u",
-      "choices": [
-        "u",
-        "e",
-        "a"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-6-4",
-    "label": "Blume / Lücke 5",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Blume",
-      "picture": "forest-flower",
-      "index": 4,
-      "answer": "e",
-      "choices": [
-        "e",
-        "i",
-        "o"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-7-1",
-    "label": "Tanne / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Tanne",
-      "picture": "forest-fir",
-      "index": 1,
-      "answer": "a",
-      "choices": [
-        "a",
-        "e",
-        "u"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-7-4",
-    "label": "Tanne / Lücke 5",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Tanne",
-      "picture": "forest-fir",
-      "index": 4,
-      "answer": "e",
-      "choices": [
-        "e",
-        "u",
-        "a"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-8-0",
-    "label": "Apfel / Lücke 1",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Apfel",
-      "picture": "forest-apple",
-      "index": 0,
-      "answer": "A",
-      "choices": [
-        "A",
-        "E",
-        "O"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-8-3",
-    "label": "Apfel / Lücke 4",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Apfel",
-      "picture": "forest-apple",
-      "index": 3,
-      "answer": "e",
-      "choices": [
-        "e",
-        "i",
-        "o"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-9-4",
-    "label": "Raupe / Lücke 5",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Raupe",
-      "picture": "caterpillar",
-      "index": 4,
-      "answer": "e",
-      "choices": [
-        "e",
-        "o",
-        "u"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-10-1",
-    "label": "Beere / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Beere",
-      "picture": "forest-berry",
-      "index": 1,
-      "answer": "e",
-      "choices": [
-        "e",
-        "u",
-        "a"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-10-2",
-    "label": "Beere / Lücke 3",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Beere",
-      "picture": "forest-berry",
-      "index": 2,
-      "answer": "e",
-      "choices": [
-        "e",
-        "a",
-        "i"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-10-4",
-    "label": "Beere / Lücke 5",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Beere",
-      "picture": "forest-berry",
-      "index": 4,
-      "answer": "e",
-      "choices": [
-        "e",
-        "i",
-        "o"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-11-4",
-    "label": "Biene / Lücke 5",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Biene",
-      "picture": "bee",
-      "index": 4,
-      "answer": "e",
-      "choices": [
-        "e",
-        "o",
-        "u"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-14-1",
-    "label": "Pilz / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Pilz",
-      "picture": "forest-mushroom",
-      "index": 1,
-      "answer": "i",
-      "choices": [
-        "i",
-        "e",
-        "u"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-15-1",
-    "label": "Nuss / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Nuss",
-      "picture": "walnut",
-      "index": 1,
-      "answer": "u",
-      "choices": [
-        "u",
-        "e",
-        "a"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-16-1",
-    "label": "Fisch / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Fisch",
-      "picture": "fish-swim",
-      "index": 1,
-      "answer": "i",
-      "choices": [
-        "i",
-        "e",
-        "o"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-17-1",
-    "label": "Nest / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
       "word": "Nest",
-      "picture": "nest",
-      "index": 1,
-      "answer": "e",
-      "choices": [
-        "e",
-        "o",
-        "u"
-      ]
+      "parts": [
+        "Nest"
+      ],
+      "name": "ein Nest",
+      "given": [
+        0,
+        3
+      ],
+      "loose": "ase",
+      "answer": "Nest"
     }
   },
   {
-    "id": "vowels/word-18-2",
-    "label": "Blatt / Lücke 3",
+    "id": "vowels/luecke-pilz",
+    "label": "Pilz",
     "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Pilz",
+      "parts": [
+        "Pilz"
+      ],
+      "name": "ein Pilz",
+      "given": [
+        0,
+        2
+      ],
+      "loose": "ezi",
+      "answer": "Pilz"
+    }
+  },
+  {
+    "id": "vowels/luecke-baum",
+    "label": "Baum",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Baum",
+      "parts": [
+        "Baum"
+      ],
+      "name": "ein Baum",
+      "given": [
+        0,
+        3
+      ],
+      "loose": "iua",
+      "answer": "Baum"
+    }
+  },
+  {
+    "id": "vowels/luecke-blume",
+    "label": "Blume",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Blume",
+      "parts": [
+        "Blu",
+        "me"
+      ],
+      "name": "eine Blume",
+      "given": [
+        0,
+        1,
+        3
+      ],
+      "loose": "eau",
+      "answer": "Blume"
+    }
+  },
+  {
+    "id": "vowels/luecke-feder",
+    "label": "Feder",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Feder",
+      "parts": [
+        "Fe",
+        "der"
+      ],
+      "name": "eine Feder",
+      "given": [
+        0,
+        2,
+        3
+      ],
+      "loose": "rne",
+      "answer": "Feder"
+    }
+  },
+  {
+    "id": "vowels/luecke-nadel",
+    "label": "Nadel",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Nadel",
+      "parts": [
+        "Na",
+        "del"
+      ],
+      "name": "eine Nadel",
+      "given": [
+        0,
+        2,
+        3
+      ],
+      "loose": "loa",
+      "answer": "Nadel"
+    }
+  },
+  {
+    "id": "vowels/luecke-gabel",
+    "label": "Gabel",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Gabel",
+      "parts": [
+        "Ga",
+        "bel"
+      ],
+      "name": "eine Gabel",
+      "given": [
+        0,
+        2,
+        3
+      ],
+      "loose": "lia",
+      "answer": "Gabel"
+    }
+  },
+  {
+    "id": "vowels/luecke-apfel",
+    "label": "Apfel",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Apfel",
+      "parts": [
+        "Ap",
+        "fel"
+      ],
+      "name": "ein Apfel",
+      "given": [
+        0,
+        3,
+        4
+      ],
+      "loose": "ftp",
+      "answer": "Apfel"
+    }
+  },
+  {
+    "id": "vowels/luecke-wolke",
+    "label": "Wolke",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Wolke",
+      "parts": [
+        "Wol",
+        "ke"
+      ],
+      "name": "eine Wolke",
+      "given": [
+        0,
+        3,
+        4
+      ],
+      "loose": "lao",
+      "answer": "Wolke"
+    }
+  },
+  {
+    "id": "vowels/luecken-tanne",
+    "label": "Tanne",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Tanne",
+      "parts": [
+        "Tan",
+        "ne"
+      ],
+      "name": "eine Tanne",
+      "given": [
+        0,
+        4
+      ],
+      "loose": "namn",
+      "answer": "Tanne"
+    }
+  },
+  {
+    "id": "vowels/luecken-blume",
+    "label": "Blume",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Blume",
+      "parts": [
+        "Blu",
+        "me"
+      ],
+      "name": "eine Blume",
+      "given": [
+        0,
+        1
+      ],
+      "loose": "nuem",
+      "answer": "Blume"
+    }
+  },
+  {
+    "id": "vowels/luecken-wolke",
+    "label": "Wolke",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Wolke",
+      "parts": [
+        "Wol",
+        "ke"
+      ],
+      "name": "eine Wolke",
+      "given": [
+        0,
+        1
+      ],
+      "loose": "ilek",
+      "answer": "Wolke"
+    }
+  },
+  {
+    "id": "vowels/luecken-raupe",
+    "label": "Raupe",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Raupe",
+      "parts": [
+        "Rau",
+        "pe"
+      ],
+      "name": "eine Raupe",
+      "given": [
+        0,
+        4
+      ],
+      "loose": "oapu",
+      "answer": "Raupe"
+    }
+  },
+  {
+    "id": "vowels/luecken-banane",
+    "label": "Banane",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Banane",
+      "parts": [
+        "Ba",
+        "na",
+        "ne"
+      ],
+      "name": "eine Banane",
+      "given": [
+        0,
+        1,
+        5
+      ],
+      "loose": "nnma",
+      "answer": "Banane"
+    }
+  },
+  {
+    "id": "vowels/luecken-tomate",
+    "label": "Tomate",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Tomate",
+      "parts": [
+        "To",
+        "ma",
+        "te"
+      ],
+      "name": "eine Tomate",
+      "given": [
+        0,
+        1,
+        5
+      ],
+      "loose": "mtna",
+      "answer": "Tomate"
+    }
+  },
+  {
+    "id": "vowels/ganz-nuss",
+    "label": "Nuss",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Nuss",
+      "parts": [
+        "Nuss"
+      ],
+      "name": "eine Nuss",
+      "loose": "sNsu",
+      "answer": "Nuss"
+    }
+  },
+  {
+    "id": "vowels/ganz-hase",
+    "label": "Hase",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Hase",
+      "parts": [
+        "Ha",
+        "se"
+      ],
+      "name": "ein Hase",
+      "loose": "Hesa",
+      "answer": "Hase"
+    }
+  },
+  {
+    "id": "vowels/ganz-rose",
+    "label": "Rose",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Rose",
+      "parts": [
+        "Ro",
+        "se"
+      ],
+      "name": "eine Rose",
+      "loose": "Reso",
+      "answer": "Rose"
+    }
+  },
+  {
+    "id": "vowels/ganz-lupe",
+    "label": "Lupe",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Lupe",
+      "parts": [
+        "Lu",
+        "pe"
+      ],
+      "name": "eine Lupe",
+      "loose": "Lepu",
+      "answer": "Lupe"
+    }
+  },
+  {
+    "id": "vowels/ganz-nest",
+    "label": "Nest",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Nest",
+      "parts": [
+        "Nest"
+      ],
+      "name": "ein Nest",
+      "loose": "Ntse",
+      "answer": "Nest"
+    }
+  },
+  {
+    "id": "vowels/ganz-pilz",
+    "label": "Pilz",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Pilz",
+      "parts": [
+        "Pilz"
+      ],
+      "name": "ein Pilz",
+      "loose": "Pzli",
+      "answer": "Pilz"
+    }
+  },
+  {
+    "id": "vowels/ganz-baum",
+    "label": "Baum",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Baum",
+      "parts": [
+        "Baum"
+      ],
+      "name": "ein Baum",
+      "loose": "Bmua",
+      "answer": "Baum"
+    }
+  },
+  {
+    "id": "vowels/ganz-apfel",
+    "label": "Apfel",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Apfel",
+      "parts": [
+        "Ap",
+        "fel"
+      ],
+      "name": "ein Apfel",
+      "loose": "peAlf",
+      "answer": "Apfel"
+    }
+  },
+  {
+    "id": "vowels/ganz-biene",
+    "label": "Biene",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Biene",
+      "parts": [
+        "Bie",
+        "ne"
+      ],
+      "name": "eine Biene",
+      "loose": "inBee",
+      "answer": "Biene"
+    }
+  },
+  {
+    "id": "vowels/ganz-blatt",
+    "label": "Blatt",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
       "word": "Blatt",
-      "picture": "forest-leaf",
-      "index": 2,
-      "answer": "a",
-      "choices": [
-        "a",
-        "e",
-        "i"
-      ]
+      "parts": [
+        "Blatt"
+      ],
+      "name": "ein Blatt",
+      "loose": "ltBta",
+      "answer": "Blatt"
     }
   },
   {
-    "id": "vowels/word-19-1",
-    "label": "Sonne / Lücke 2",
+    "id": "vowels/ganz-blume",
+    "label": "Blume",
     "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Blume",
+      "parts": [
+        "Blu",
+        "me"
+      ],
+      "name": "eine Blume",
+      "loose": "lmBeu",
+      "answer": "Blume"
+    }
+  },
+  {
+    "id": "vowels/ganz-beere",
+    "label": "Beere",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Beere",
+      "parts": [
+        "Bee",
+        "re"
+      ],
+      "name": "eine Beere",
+      "loose": "reeBe",
+      "answer": "Beere"
+    }
+  },
+  {
+    "id": "vowels/ganz-feder",
+    "label": "Feder",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Feder",
+      "parts": [
+        "Fe",
+        "der"
+      ],
+      "name": "eine Feder",
+      "loose": "eeFrd",
+      "answer": "Feder"
+    }
+  },
+  {
+    "id": "vowels/ganz-gabel",
+    "label": "Gabel",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Gabel",
+      "parts": [
+        "Ga",
+        "bel"
+      ],
+      "name": "eine Gabel",
+      "loose": "aeGlb",
+      "answer": "Gabel"
+    }
+  },
+  {
+    "id": "vowels/ganz-nadel",
+    "label": "Nadel",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Nadel",
+      "parts": [
+        "Na",
+        "del"
+      ],
+      "name": "eine Nadel",
+      "loose": "aeNld",
+      "answer": "Nadel"
+    }
+  },
+  {
+    "id": "vowels/ganz-raupe",
+    "label": "Raupe",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Raupe",
+      "parts": [
+        "Rau",
+        "pe"
+      ],
+      "name": "eine Raupe",
+      "loose": "apReu",
+      "answer": "Raupe"
+    }
+  },
+  {
+    "id": "vowels/ganz-sonne",
+    "label": "Sonne",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
       "word": "Sonne",
-      "picture": "sun",
-      "index": 1,
-      "answer": "o",
-      "choices": [
-        "o",
-        "e",
-        "i"
-      ]
+      "parts": [
+        "Son",
+        "ne"
+      ],
+      "name": "die Sonne",
+      "loose": "noSen",
+      "answer": "Sonne"
     }
   },
   {
-    "id": "vowels/word-19-4",
-    "label": "Sonne / Lücke 5",
+    "id": "vowels/ganz-wolke",
+    "label": "Wolke",
     "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Sonne",
-      "picture": "sun",
-      "index": 4,
-      "answer": "e",
-      "choices": [
-        "e",
-        "i",
-        "o"
-      ]
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Wolke",
+      "parts": [
+        "Wol",
+        "ke"
+      ],
+      "name": "eine Wolke",
+      "loose": "okWel",
+      "answer": "Wolke"
     }
   },
   {
-    "id": "vowels/word-20-4",
-    "label": "Schmetterling / Lücke 5",
+    "id": "vowels/ganz-ameise",
+    "label": "Ameise",
     "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Schmetterling",
-      "picture": "butterfly",
-      "index": 4,
-      "answer": "e",
-      "choices": [
-        "e",
-        "o",
-        "u"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-20-7",
-    "label": "Schmetterling / Lücke 8",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Schmetterling",
-      "picture": "butterfly",
-      "index": 7,
-      "answer": "e",
-      "choices": [
-        "e",
-        "u",
-        "a"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-20-10",
-    "label": "Schmetterling / Lücke 11",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Schmetterling",
-      "picture": "butterfly",
-      "index": 10,
-      "answer": "i",
-      "choices": [
-        "i",
-        "e",
-        "u"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-21-0",
-    "label": "Ameise / Lücke 1",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
       "word": "Ameise",
-      "picture": "ant",
-      "index": 0,
-      "answer": "A",
-      "choices": [
+      "parts": [
         "A",
-        "E",
-        "I"
-      ]
+        "mei",
+        "se"
+      ],
+      "name": "eine Ameise",
+      "loose": "Asmiee",
+      "answer": "Ameise"
     }
   },
   {
-    "id": "vowels/word-21-5",
-    "label": "Ameise / Lücke 6",
+    "id": "vowels/ganz-kuchen",
+    "label": "Kuchen",
     "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Kuchen",
+      "parts": [
+        "Ku",
+        "chen"
+      ],
+      "name": "ein Kuchen",
+      "loose": "Keuhnc",
+      "answer": "Kuchen"
+    }
+  },
+  {
+    "id": "vowels/ganz-kamera",
+    "label": "Kamera",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Kamera",
+      "parts": [
+        "Ka",
+        "me",
+        "ra"
+      ],
+      "name": "eine Kamera",
+      "loose": "eaKmar",
+      "answer": "Kamera"
+    }
+  },
+  {
+    "id": "vowels/mehr-pilz",
+    "label": "Pilz",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Pilz",
+      "parts": [
+        "Pilz"
+      ],
+      "name": "ein Pilz",
+      "loose": "iBPszl",
+      "answer": "Pilz"
+    }
+  },
+  {
+    "id": "vowels/mehr-wolke",
+    "label": "Wolke",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Wolke",
+      "parts": [
+        "Wol",
+        "ke"
+      ],
+      "name": "eine Wolke",
+      "loose": "lekgWuo",
+      "answer": "Wolke"
+    }
+  },
+  {
+    "id": "vowels/mehr-raupe",
+    "label": "Raupe",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Raupe",
+      "parts": [
+        "Rau",
+        "pe"
+      ],
+      "name": "eine Raupe",
+      "loose": "uepoRba",
+      "answer": "Raupe"
+    }
+  },
+  {
+    "id": "vowels/mehr-baum",
+    "label": "Baum",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Baum",
+      "parts": [
+        "Baum"
+      ],
+      "name": "ein Baum",
+      "loose": "aPBomu",
+      "answer": "Baum"
+    }
+  },
+  {
+    "id": "vowels/mehr-gabel",
+    "label": "Gabel",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Gabel",
+      "parts": [
+        "Ga",
+        "bel"
+      ],
+      "name": "eine Gabel",
+      "loose": "bleKGpa",
+      "answer": "Gabel"
+    }
+  },
+  {
+    "id": "vowels/mehr-feder",
+    "label": "Feder",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Feder",
+      "parts": [
+        "Fe",
+        "der"
+      ],
+      "name": "eine Feder",
+      "loose": "dreVFte",
+      "answer": "Feder"
+    }
+  },
+  {
+    "id": "vowels/mehr-nadel",
+    "label": "Nadel",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Nadel",
+      "parts": [
+        "Na",
+        "del"
+      ],
+      "name": "eine Nadel",
+      "loose": "dletNMa",
+      "answer": "Nadel"
+    }
+  },
+  {
+    "id": "vowels/mehr-apfel",
+    "label": "Apfel",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Apfel",
+      "parts": [
+        "Ap",
+        "fel"
+      ],
+      "name": "ein Apfel",
+      "loose": "flebAvp",
+      "answer": "Apfel"
+    }
+  },
+  {
+    "id": "vowels/mehr-banane",
+    "label": "Banane",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Banane",
+      "parts": [
+        "Ba",
+        "na",
+        "ne"
+      ],
+      "name": "eine Banane",
+      "loose": "nmPaaeBn",
+      "answer": "Banane"
+    }
+  },
+  {
+    "id": "vowels/mehr-tomate",
+    "label": "Tomate",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Tomate",
+      "parts": [
+        "To",
+        "ma",
+        "te"
+      ],
+      "name": "eine Tomate",
+      "loose": "DdtmTaoe",
+      "answer": "Tomate"
+    }
+  },
+  {
+    "id": "vowels/mehr-ameise",
+    "label": "Ameise",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
       "word": "Ameise",
-      "picture": "ant",
-      "index": 5,
-      "answer": "e",
-      "choices": [
-        "e",
-        "o",
-        "u"
-      ]
+      "parts": [
+        "A",
+        "mei",
+        "se"
+      ],
+      "name": "eine Ameise",
+      "loose": "eaiemsyA",
+      "answer": "Ameise"
     }
   },
   {
-    "id": "vowels/word-22-1",
-    "label": "Banane / Lücke 2",
+    "id": "vowels/mehr-kuchen",
+    "label": "Kuchen",
     "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Banane",
-      "picture": "banana",
-      "index": 1,
-      "answer": "a",
-      "choices": [
-        "a",
-        "e",
-        "u"
-      ]
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Kuchen",
+      "parts": [
+        "Ku",
+        "chen"
+      ],
+      "name": "ein Kuchen",
+      "loose": "GgecKhun",
+      "answer": "Kuchen"
     }
   },
   {
-    "id": "vowels/word-22-3",
-    "label": "Banane / Lücke 4",
+    "id": "vowels/mehr-kamera",
+    "label": "Kamera",
     "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Banane",
-      "picture": "banana",
-      "index": 3,
-      "answer": "a",
-      "choices": [
-        "a",
-        "e",
-        "i"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-22-5",
-    "label": "Banane / Lücke 6",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Banane",
-      "picture": "banana",
-      "index": 5,
-      "answer": "e",
-      "choices": [
-        "e",
-        "i",
-        "o"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-23-1",
-    "label": "Tomate / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Tomate",
-      "picture": "tomato",
-      "index": 1,
-      "answer": "o",
-      "choices": [
-        "o",
-        "e",
-        "u"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-23-3",
-    "label": "Tomate / Lücke 4",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Tomate",
-      "picture": "tomato",
-      "index": 3,
-      "answer": "a",
-      "choices": [
-        "a",
-        "e",
-        "i"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-23-5",
-    "label": "Tomate / Lücke 6",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Tomate",
-      "picture": "tomato",
-      "index": 5,
-      "answer": "e",
-      "choices": [
-        "e",
-        "a",
-        "i"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-24-1",
-    "label": "Kamera / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
       "word": "Kamera",
-      "picture": "camera",
-      "index": 1,
-      "answer": "a",
-      "choices": [
-        "a",
-        "e",
-        "u"
-      ]
+      "parts": [
+        "Ka",
+        "me",
+        "ra"
+      ],
+      "name": "eine Kamera",
+      "loose": "GnrmKeaa",
+      "answer": "Kamera"
     }
   },
   {
-    "id": "vowels/word-24-3",
-    "label": "Kamera / Lücke 4",
+    "id": "vowels/mehr-blume",
+    "label": "Blume",
     "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Kamera",
-      "picture": "camera",
-      "index": 3,
-      "answer": "e",
-      "choices": [
-        "e",
-        "o",
-        "u"
-      ]
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Blume",
+      "parts": [
+        "Blu",
+        "me"
+      ],
+      "name": "eine Blume",
+      "loose": "uemPBol",
+      "answer": "Blume"
     }
   },
   {
-    "id": "vowels/word-24-5",
-    "label": "Kamera / Lücke 6",
+    "id": "vowels/laenge-tanne",
+    "label": "Tanne",
     "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Kamera",
-      "picture": "camera",
-      "index": 5,
-      "answer": "a",
-      "choices": [
-        "a",
-        "e",
-        "o"
-      ]
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Tanne",
+      "parts": [
+        "Tan",
+        "ne"
+      ],
+      "name": "eine Tanne",
+      "loose": "nDnaTe",
+      "open": true,
+      "answer": "Tanne"
     }
   },
   {
-    "id": "vowels/word-25-1",
-    "label": "Nadel / Lücke 2",
+    "id": "vowels/laenge-sonne",
+    "label": "Sonne",
     "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Nadel",
-      "picture": "needle",
-      "index": 1,
-      "answer": "a",
-      "choices": [
-        "a",
-        "e",
-        "u"
-      ]
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Sonne",
+      "parts": [
+        "Son",
+        "ne"
+      ],
+      "name": "die Sonne",
+      "loose": "nZnoSe",
+      "open": true,
+      "answer": "Sonne"
     }
   },
   {
-    "id": "vowels/word-25-3",
-    "label": "Nadel / Lücke 4",
+    "id": "vowels/laenge-nuss",
+    "label": "Nuss",
     "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Nadel",
-      "picture": "needle",
-      "index": 3,
-      "answer": "e",
-      "choices": [
-        "e",
-        "i",
-        "o"
-      ]
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Nuss",
+      "parts": [
+        "Nuss"
+      ],
+      "name": "eine Nuss",
+      "loose": "Nszsu",
+      "open": true,
+      "answer": "Nuss"
     }
   },
   {
-    "id": "vowels/word-26-1",
-    "label": "Gabel / Lücke 2",
+    "id": "vowels/laenge-blatt",
+    "label": "Blatt",
     "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Gabel",
-      "picture": "fork",
-      "index": 1,
-      "answer": "a",
-      "choices": [
-        "a",
-        "e",
-        "o"
-      ]
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Blatt",
+      "parts": [
+        "Blatt"
+      ],
+      "name": "ein Blatt",
+      "loose": "lBtdtaP",
+      "open": true,
+      "answer": "Blatt"
     }
   },
   {
-    "id": "vowels/word-26-3",
-    "label": "Gabel / Lücke 4",
+    "id": "vowels/laenge-beere",
+    "label": "Beere",
     "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Gabel",
-      "picture": "fork",
-      "index": 3,
-      "answer": "e",
-      "choices": [
-        "e",
-        "u",
-        "a"
-      ]
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Beere",
+      "parts": [
+        "Bee",
+        "re"
+      ],
+      "name": "eine Beere",
+      "loose": "eheBrPe",
+      "open": true,
+      "answer": "Beere"
     }
   },
   {
-    "id": "vowels/word-27-2",
-    "label": "Glocke / Lücke 3",
+    "id": "vowels/laenge-biene",
+    "label": "Biene",
     "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Biene",
+      "parts": [
+        "Bie",
+        "ne"
+      ],
+      "name": "eine Biene",
+      "loose": "inPhBee",
+      "open": true,
+      "answer": "Biene"
+    }
+  },
+  {
+    "id": "vowels/laenge-glocke",
+    "label": "Glocke",
+    "question": {
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
       "word": "Glocke",
-      "picture": "bell",
-      "index": 2,
-      "answer": "o",
-      "choices": [
-        "o",
-        "e",
-        "a"
-      ]
+      "parts": [
+        "Glo",
+        "cke"
+      ],
+      "name": "eine Glocke",
+      "loose": "gKkoGcle",
+      "open": true,
+      "answer": "Glocke"
     }
   },
   {
-    "id": "vowels/word-27-5",
-    "label": "Glocke / Lücke 6",
+    "id": "vowels/lang-karotte",
+    "label": "Karotte",
     "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Glocke",
-      "picture": "bell",
-      "index": 5,
-      "answer": "e",
-      "choices": [
-        "e",
-        "i",
-        "o"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-28-1",
-    "label": "Karotte / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
       "word": "Karotte",
-      "picture": "carrot",
-      "index": 1,
-      "answer": "a",
-      "choices": [
-        "a",
-        "e",
-        "u"
-      ]
+      "parts": [
+        "Ka",
+        "rot",
+        "te"
+      ],
+      "name": "eine Karotte",
+      "loose": "todGtKrea",
+      "answer": "Karotte"
     }
   },
   {
-    "id": "vowels/word-28-3",
-    "label": "Karotte / Lücke 4",
+    "id": "vowels/lang-schnecke",
+    "label": "Schnecke",
     "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Karotte",
-      "picture": "carrot",
-      "index": 3,
-      "answer": "o",
-      "choices": [
-        "o",
-        "e",
-        "a"
-      ]
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Schnecke",
+      "parts": [
+        "Schne",
+        "cke"
+      ],
+      "name": "eine Schnecke",
+      "loose": "gnkcceehS",
+      "answer": "Schnecke"
     }
   },
   {
-    "id": "vowels/word-28-6",
-    "label": "Karotte / Lücke 7",
+    "id": "vowels/lang-schaufel",
+    "label": "Schaufel",
     "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Karotte",
-      "picture": "carrot",
-      "index": 6,
-      "answer": "e",
-      "choices": [
-        "e",
-        "a",
-        "i"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-29-1",
-    "label": "Wolke / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Wolke",
-      "picture": "cloud",
-      "index": 1,
-      "answer": "o",
-      "choices": [
-        "o",
-        "e",
-        "u"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-29-4",
-    "label": "Wolke / Lücke 5",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Wolke",
-      "picture": "cloud",
-      "index": 4,
-      "answer": "e",
-      "choices": [
-        "e",
-        "o",
-        "u"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-30-6",
-    "label": "Schaufel / Lücke 7",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
       "word": "Schaufel",
-      "picture": "spade",
-      "index": 6,
-      "answer": "e",
-      "choices": [
-        "e",
-        "u",
-        "a"
-      ]
+      "parts": [
+        "Schau",
+        "fel"
+      ],
+      "name": "eine Schaufel",
+      "loose": "vaefculhS",
+      "answer": "Schaufel"
     }
   },
   {
-    "id": "vowels/word-31-1",
-    "label": "Kuchen / Lücke 2",
+    "id": "vowels/lang-erdbeere",
+    "label": "Erdbeere",
     "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Kuchen",
-      "picture": "cake",
-      "index": 1,
-      "answer": "u",
-      "choices": [
-        "u",
-        "e",
-        "o"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-31-4",
-    "label": "Kuchen / Lücke 5",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Kuchen",
-      "picture": "cake",
-      "index": 4,
-      "answer": "e",
-      "choices": [
-        "e",
-        "i",
-        "o"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-32-1",
-    "label": "Regen / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Regen",
-      "picture": "rain",
-      "index": 1,
-      "answer": "e",
-      "choices": [
-        "e",
-        "o",
-        "u"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-32-3",
-    "label": "Regen / Lücke 4",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Regen",
-      "picture": "rain",
-      "index": 3,
-      "answer": "e",
-      "choices": [
-        "e",
-        "u",
-        "a"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-33-1",
-    "label": "Vogel / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Vogel",
-      "picture": "bird-sit",
-      "index": 1,
-      "answer": "o",
-      "choices": [
-        "o",
-        "e",
-        "a"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-33-3",
-    "label": "Vogel / Lücke 4",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Vogel",
-      "picture": "bird-sit",
-      "index": 3,
-      "answer": "e",
-      "choices": [
-        "e",
-        "i",
-        "o"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-34-4",
-    "label": "Schnecke / Lücke 5",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Schnecke",
-      "picture": "snail",
-      "index": 4,
-      "answer": "e",
-      "choices": [
-        "e",
-        "o",
-        "u"
-      ]
-    }
-  },
-  {
-    "id": "vowels/word-34-7",
-    "label": "Schnecke / Lücke 8",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Schnecke",
-      "picture": "snail",
-      "index": 7,
-      "answer": "e",
-      "choices": [
-        "e",
-        "u",
-        "a"
-      ]
-    }
-  },
-  {
-    "id": "vowels/bild-hut-1",
-    "label": "Hut / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Hut",
-      "picture": "hat",
-      "index": 1,
-      "answer": "u",
-      "choices": [
-        "u",
-        "e",
-        "i"
-      ]
-    }
-  },
-  {
-    "id": "vowels/bild-wurm-1",
-    "label": "Wurm / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Wurm",
-      "picture": "vocab-worm",
-      "index": 1,
-      "answer": "u",
-      "choices": [
-        "u",
-        "e",
-        "o"
-      ]
-    }
-  },
-  {
-    "id": "vowels/bild-turm-1",
-    "label": "Turm / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Turm",
-      "picture": "vocab-tower",
-      "index": 1,
-      "answer": "u",
-      "choices": [
-        "u",
-        "e",
-        "a"
-      ]
-    }
-  },
-  {
-    "id": "vowels/bild-hund-1",
-    "label": "Hund / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Hund",
-      "picture": "dog-run",
-      "index": 1,
-      "answer": "u",
-      "choices": [
-        "u",
-        "e",
-        "i"
-      ]
-    }
-  },
-  {
-    "id": "vowels/bild-mund-1",
-    "label": "Mund / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Mund",
-      "picture": "rhyme-mouth",
-      "index": 1,
-      "answer": "u",
-      "choices": [
-        "u",
-        "e",
-        "o"
-      ]
-    }
-  },
-  {
-    "id": "vowels/bild-buch-1",
-    "label": "Buch / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Buch",
-      "picture": "book",
-      "index": 1,
-      "answer": "u",
-      "choices": [
-        "u",
-        "e",
-        "a"
-      ]
-    }
-  },
-  {
-    "id": "vowels/bild-topf-1",
-    "label": "Topf / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Topf",
-      "picture": "vocab-pot",
-      "index": 1,
-      "answer": "o",
-      "choices": [
-        "o",
-        "e",
-        "i"
-      ]
-    }
-  },
-  {
-    "id": "vowels/bild-hose-1",
-    "label": "Hose / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Hose",
-      "picture": "trousers",
-      "index": 1,
-      "answer": "o",
-      "choices": [
-        "o",
-        "e",
-        "u"
-      ]
-    }
-  },
-  {
-    "id": "vowels/bild-dose-1",
-    "label": "Dose / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Dose",
-      "picture": "tin",
-      "index": 1,
-      "answer": "o",
-      "choices": [
-        "o",
-        "e",
-        "a"
-      ]
-    }
-  },
-  {
-    "id": "vowels/bild-kopf-1",
-    "label": "Kopf / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Kopf",
-      "picture": "vocab-head",
-      "index": 1,
-      "answer": "o",
-      "choices": [
-        "o",
-        "e",
-        "i"
-      ]
-    }
-  },
-  {
-    "id": "vowels/bild-ball-1",
-    "label": "Ball / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Ball",
-      "picture": "ball",
-      "index": 1,
-      "answer": "a",
-      "choices": [
-        "a",
-        "e",
-        "u"
-      ]
-    }
-  },
-  {
-    "id": "vowels/bild-nase-1",
-    "label": "Nase / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Nase",
-      "picture": "nose",
-      "index": 1,
-      "answer": "a",
-      "choices": [
-        "a",
-        "e",
-        "i"
-      ]
-    }
-  },
-  {
-    "id": "vowels/bild-tisch-1",
-    "label": "Tisch / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Tisch",
-      "picture": "vocab-table",
-      "index": 1,
-      "answer": "i",
-      "choices": [
-        "i",
-        "e",
-        "o"
-      ]
-    }
-  },
-  {
-    "id": "vowels/bild-birne-1",
-    "label": "Birne / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Birne",
-      "picture": "pear",
-      "index": 1,
-      "answer": "i",
-      "choices": [
-        "i",
-        "e",
-        "u"
-      ]
-    }
-  },
-  {
-    "id": "vowels/bild-kirsche-1",
-    "label": "Kirsche / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Kirsche",
-      "picture": "cherry",
-      "index": 1,
-      "answer": "i",
-      "choices": [
-        "i",
-        "e",
-        "a"
-      ]
-    }
-  },
-  {
-    "id": "vowels/bild-zitrone-1",
-    "label": "Zitrone / Lücke 2",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Zitrone",
-      "picture": "lemon",
-      "index": 1,
-      "answer": "i",
-      "choices": [
-        "i",
-        "e",
-        "o"
-      ]
-    }
-  },
-  {
-    "id": "vowels/bild-zitrone-4",
-    "label": "Zitrone / Lücke 5",
-    "question": {
-      "kind": "vowels",
-      "prompt": "Welcher Buchstabe fehlt?",
-      "word": "Zitrone",
-      "picture": "lemon",
-      "index": 4,
-      "answer": "o",
-      "choices": [
-        "o",
-        "e",
-        "u"
-      ]
+      "kind": "letters",
+      "prompt": "Wie heisst das? Lege das Wort.",
+      "word": "Erdbeere",
+      "parts": [
+        "Erd",
+        "bee",
+        "re"
+      ],
+      "name": "eine Erdbeere",
+      "loose": "rrbhedeEe",
+      "answer": "Erdbeere"
     }
   }
 ]

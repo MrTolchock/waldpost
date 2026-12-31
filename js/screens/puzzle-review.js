@@ -23,7 +23,7 @@
     treasure:'Das Kind merkt sich die Liste des Igels, als Dinge oder als geschriebene Wörter, und legt danach alles aus dem Kopf in den Korb. Dies ist eine ergänzende Gedächtnisübung ohne Lehrplancode.',
     neighbours:'Das Kind orientiert sich in der Zahlenfolge und bestimmt die Zahl unmittelbar vor oder nach einer gegebenen Zahl bis 100.',
     mirror:'Das Kind erkennt die Lage von Blättern zur senkrechten Spiegelachse und überträgt das Muster spiegelbildlich auf die andere Seite.',
-    vowels:'Das Kind verbindet ein Bild mit seinem Wort und ergänzt den fehlenden Vokal an der passenden Stelle.',
+    vowels:'Das Kind sieht ein Ding und legt sein Wort aus Buchstaben. Zuerst fehlen nur zwei Buchstaben, später legt es das ganze Wort. Bei schwierigeren Aufgaben liegen Buchstaben dabei, die nicht dazugehören, oder die Länge des Wortes ist nicht vorgegeben.',
     'read-puzzle':'Das Kind liest einzelne Silben und setzt sie in der richtigen Reihenfolge zu einem passenden Bildwort zusammen.',
     'read-word':'Das Kind liest vertraute Waldwörter und verbindet das gelesene Wort mit seiner bildlichen Bedeutung.',
     'read-leaves':'Das Kind erkennt Buchstabenfolgen in kurzen Silben und unterscheidet ähnlich aussehende Silben beim Lesen.',

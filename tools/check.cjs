@@ -22,7 +22,7 @@ const AREAS=[
  [/^(docs|design|legacy|tools|tests|\.claude|\.github)\/|\.md$|^sw\.js$|^js\/core\/util\.js$|puzzle-implementation\.js$|\.gitignore$/,[]],
  [/^js\/friends\/(world\/|forest3d|characters3d|joints|gestures|faces|fur|fox-gear|surround|weather|visits)|^js\/scene\/|^assets\/(characters|meadow|factory)\//,FOREST],
  [/^js\/friends\/thanks\//,['thanks']],
- [/^js\/(friends\/boards\/|screens\/board\.js)|^css\/boards\.css/,['boards','drum','igel','dachs']],
+ [/^js\/(friends\/boards\/|screens\/board\.js)|^css\/boards\.css/,['boards','drum','igel','dachs','maus']],
  [/^js\/friends\/(audio|soundscape|recordings)|^js\/core\/sound|^assets\/audio\//,['audio','puzzle-sound','forest-deeds','friend-faces']],
  [/world-map/,['drawn-map','navigation']],
  [/^js\/friends\/(settings|child-stats|players)|^js\/ui\/parent-gate|^js\/core\/(adult|player)/,['parents','adult-menus','letter-sessions','kindergarten','release-channel']],

@@ -602,3 +602,8 @@ Bemerkungen von Andreas aus der Rätsel-Prüfung. *Liste des Igels, Zahlen der W
 ## 30 December 2026: in front of the Dachs's home
 
 *Lesen und verstehen* left the painted page for the forest. Stump and basket are those of the Igel's Rätsel, the bench is half a trunk on two pieces of wood. One mushroom and one chestnut stand alone here, because the text names one. The text is left-aligned and keeps one size and height (128 px, on a phone 150 px). Every Aufgabe was played in the game at 1180×820 and 390×720: text, check mark and things stand on the screen, nothing is covered. Not checked: speed on iPad A16 and iPhone 13, sounds by ear.
+
+
+## 31 December 2026: at the edge of the Maus's meadow
+
+*Wörter aus Buchstaben legen* replaces *Einen Vokal ergänzen* and plays in the forest. Stump and twigs are those of the other Rätsel in the forest, the things are those of the drum; only the raspberries became a single one, because the word says «Beere». Where the length of the word is not given, the log has one long hollow instead of places. Every Aufgabe was played in the game at 1180×820 and 390×720 with drawing, tapping and wrong tries: text, check mark and letters stand on the screen, nothing is covered. Not checked: speed on iPad A16 and iPhone 13, sounds by ear.

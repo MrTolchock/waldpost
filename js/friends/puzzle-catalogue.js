@@ -15,7 +15,7 @@
     treasure:['Optionale Gedächtnisübung','Gegenstände wiedererkennen','3–6 Dinge auf der Liste des Igels, als Bilder oder Wörter, auch mit Anzahl oder einer Änderung; aus 6–14 Dingen auf dem Moos; kein Zeitlimit'],
     neighbours:['MA.1.A.2.a/b','Zahlennachbarn bestimmen','Mitte 1–18; Mengenrahmen bis 20; ein Nachbar kann vorgegeben sein','Zahlen bis 100; ein Nachbar kann vorgegeben sein'],
     mirror:['MA.2.A.2.c','Ein Muster spiegeln','3 × 3; drei bis fünf Blätter; senkrechte Spiegelachse','3 × 3 mit drei bis fünf Blättern oder 4 × 4 mit fünf bis acht; senkrechte Spiegelachse'],
-    vowels:['D.4.A.1.c (Unterstützung)','Einen Vokal ergänzen','Bildwörter; keine Lücke innerhalb von au/ei/ie/eu/äu'],
+    vowels:['D.4.A.1.c','Wörter aus Buchstaben legen','29 Bildwörter mit vier bis acht Buchstaben; zuerst fehlen zwei Buchstaben, dann das ganze Wort, dann mit überzähligen Buchstaben und ohne vorgegebene Länge'], // whole words since version 15
     'read-puzzle':['D.2.A.1.b','Silben zu Wörtern verbinden','28 Bildwörter; zwei bis drei Silben; ein Ablenker'],
     // 21 Dec 2026 (owner's picks from the ideas board): four Rätsel where the child does something and the forest answers.
     hide:['Optionale Gedächtnisübung','Verstecke wiederfinden','Drei bis fünf Eicheln in 9 oder 12 Löchern; das Kind deckt sie selbst zu; kein Zeitlimit'],
@@ -95,25 +95,28 @@
     const word=w.replaceAll('-',''),parts=w.split('-');
     add('syllable','word-'+i,word,{kind:'syllable',prompt:'Sprich das Wort und trommle seine Silben.',word,picture,parts,answer:parts.length});
   });
-  // Every eligible vowel position is a different spelling task. Distractors share the answer's case, so a capital never gives it away.
-  // The wrong vowels rotate, so no vowel is offered only when it is the answer (23 Nov review).
-  const vowelSet=['a','e','i','o','u'];let vowelTurn=0;
-  // «e» is the most frequent gap, so it is also offered as a wrong choice for every other vowel.
-  const vowelChoices=answer=>{const lower=answer.toLowerCase(),others=vowelSet.filter(v=>v!==lower&&v!=='e'),k=vowelTurn++%others.length,wrong=lower==='e'?[others[k],others[(k+1)%others.length]]:['e',others[k]];return [answer,...wrong.map(v=>answer===lower?v:v.toUpperCase())];};
-  function vowelTasks(key,word,picture,keep=()=>true){
-    Array.from(word).forEach((answer,index)=>{if(!/[aeiou]/i.test(answer)||/(au|ei|ie|eu|äu)/i.test(word.slice(Math.max(0,index-1),index+2))||!keep(answer))return;add('vowels',key+'-'+index,word+' / Lücke '+(index+1),{kind:'vowels',prompt:'Welcher Buchstabe fehlt?',word,picture,index,answer,choices:vowelChoices(answer)});});
-  }
   // 25 Nov (owner, release review C-4): every word gets its own near-miss syllable instead of the same «ma».
   // It differs from a real syllable of the word by one sound, so the child has to read it. Tomate keeps «lo».
   const nearSyllable={Hase:'ho',Biber:'bo',Igel:'gal',Feder:'fa',Rose:'ra',Lupe:'li',Blume:'bla',Tanne:'ton',Apfel:'op',Raupe:'rei',Beere:'bie',Biene:'ba',Sonne:'sen',Schmetterling:'lang',Ameise:'mau',Banane:'no',Kamera:'mo',Nadel:'dal',Gabel:'bal',Glocke:'gla',Karotte:'rat',Wolke:'wal',Schaufel:'schei',Kuchen:'ko',Regen:'ro',Vogel:'va',Schnecke:'schna'};
   words.forEach(([w,picture],i)=>{
     const word=w.replaceAll('-',''),parts=w.split('-');
     if(parts.length>1){const distractor=nearSyllable[word]||['ma','lo','su','ta','fe'].find(s=>!parts.some(p=>p.toLowerCase()===s)),chips=parts.concat(distractor);add('read-puzzle','word-'+i,word,{kind:'syllables',prompt:'Setze das Wort aus Silben zusammen.',word,picture,parts,chips,order:chips.map((_,n)=>n),answer:word});}
-    vowelTasks('word-'+i,word,picture);
   });
-  // More pictured words whose gap is a, i, o or u, so «e» is no longer the answer of most vowel tasks.
-  for(const [word,picture]of [['Hut','hat'],['Wurm','vocab-worm'],['Turm','vocab-tower'],['Hund','dog-run'],['Mund','rhyme-mouth'],['Buch','book'],['Topf','vocab-pot'],['Hose','trousers'],['Dose','tin'],['Kopf','vocab-head'],['Ball','ball'],['Nase','nose'],['Tisch','vocab-table'],['Birne','pear'],['Kirsche','cherry'],['Zitrone','lemon']])
-    vowelTasks('bild-'+word.toLowerCase(),word,picture,answer=>answer.toLowerCase()!=='e');
+  // Whole words with the Maus (owner, 31 Dec 2026): she lays the name of a thing from wooden letters. It replaces the single missing vowel.
+  // [word in syllables, what it is called at the end]; every thing is one of js/friends/boards/things.js.
+  const spelling=Object.fromEntries([['Ha-se','ein Hase'],['Ro-se','eine Rose'],['Lu-pe','eine Lupe'],['Nest','ein Nest'],['Nuss','eine Nuss'],['Pilz','ein Pilz'],['Baum','ein Baum'],['Blatt','ein Blatt'],['Blu-me','eine Blume'],['Fe-der','eine Feder'],['Ap-fel','ein Apfel'],['Bie-ne','eine Biene'],['Bee-re','eine Beere'],['Rau-pe','eine Raupe'],['Tan-ne','eine Tanne'],['Son-ne','die Sonne'],['Wol-ke','eine Wolke'],['Na-del','eine Nadel'],['Ga-bel','eine Gabel'],['A-mei-se','eine Ameise'],['Ba-na-ne','eine Banane'],['To-ma-te','eine Tomate'],['Glo-cke','eine Glocke'],['Ka-me-ra','eine Kamera'],['Ku-chen','ein Kuchen'],['Ka-rot-te','eine Karotte'],['Schne-cke','eine Schnecke'],['Schau-fel','eine Schaufel'],['Erd-bee-re','eine Erdbeere']].map(([w,name])=>[w.replaceAll('-',''),{parts:w.split('-'),name}]));
+  /** The letters in the grass lie in a fixed, mixed order, never so that they already read as the word. */
+  const mixed=(letters,word)=>{for(let seed=1;;seed++){const l=[...letters],r=R.rng(seed*7919+word.length);for(let i=l.length-1;i>0;i--){const k=Math.floor(r()*(i+1));[l[i],l[k]]=[l[k],l[i]];}const s=l.join('');if(![...s].some((c,i)=>i&&word.includes(s[i-1]+c)))return s;if(seed>400)return s;}};
+  // `gaps`: the word with _ where a letter is missing; `more`: letters that do not belong to it, mostly those one mixes up by ear;
+  // `open`: one long hollow without places, so that she finds out the length herself (owner's note on the Tanne).
+  const spell=(step,word,{gaps='',more='',open=false}={})=>{const {parts,name}=spelling[word],given=[...gaps].flatMap((c,i)=>c==='_'?[]:[i]),lay=[...word].filter((_,i)=>!given.includes(i));add('vowels',step+'-'+word.toLowerCase(),word,{kind:'letters',prompt:'Wie heisst das? Lege das Wort.',word,parts,name,...given.length?{given}:{},loose:mixed(lay.join('')+more,word),...open?{open}:{},answer:word});};
+  for(const [word,gaps,more]of [['Rose','R_s_','u'],['Hase','H_s_','i'],['Lupe','L_p_','o'],['Nest','N__t','a'],['Pilz','P_l_','e'],['Baum','B__m','i'],['Blume','Bl_m_','a'],['Feder','F_de_','n'],['Nadel','N_de_','o'],['Gabel','G_be_','i'],['Apfel','A__el','t'],['Wolke','W__ke','a']])spell('luecke',word,{gaps,more});
+  for(const [word,gaps,more]of [['Tanne','T__ne','m'],['Blume','Bl___','n'],['Wolke','Wo___','i'],['Raupe','R___e','o'],['Banane','Ba___e','m'],['Tomate','To___e','n']])spell('luecken',word,{gaps:word==='Tanne'?'T___e':gaps,more});
+  for(const word of ['Nuss','Hase','Rose','Lupe','Nest','Pilz','Baum'])spell('ganz',word);
+  for(const word of ['Apfel','Biene','Blatt','Blume','Beere','Feder','Gabel','Nadel','Raupe','Sonne','Wolke','Ameise','Kuchen','Kamera'])spell('ganz',word);
+  for(const [word,more]of [['Pilz','Bs'],['Wolke','gu'],['Raupe','ob'],['Baum','Po'],['Gabel','Kp'],['Feder','Vt'],['Nadel','tM'],['Apfel','bv'],['Banane','Pm'],['Tomate','Dd'],['Ameise','ay'],['Kuchen','Gg'],['Kamera','Gn'],['Blume','Po']])spell('mehr',word,{more});
+  for(const [word,more]of [['Tanne','D'],['Sonne','Z'],['Nuss','z'],['Blatt','dP'],['Beere','hP'],['Biene','hP'],['Glocke','gK']])spell('laenge',word,{more,open:true});
+  for(const [word,more]of [['Karotte','Gd'],['Schnecke','g'],['Schaufel','v'],['Erdbeere','h']])spell('lang',word,{more});
   // Fully authored routes (23 Nov review): in every Aufgabe the rocks block the straight way, so the Reh needs a detour of
   // at least two steps. Every free field stays reachable. The former opposite-corner routes never needed a detour.
   const routes=[

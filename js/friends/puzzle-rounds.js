@@ -16,7 +16,7 @@
     treasure:'Merke dir, was auf der Liste des Igels steht. Tippe dann auf das Häkchen: Die Liste verschwindet, und der Wind bläst das Laub weg. Lege alles, was auf der Liste war, in den Korb. Ein Ding im Korb lässt sich antippen und zurücklegen. Tippe dann wieder auf das Häkchen.',
     neighbours:'Tippe zuerst auf die Zahl davor, dann auf die Zahl danach.',
     mirror:'Ergänze rechts das Spiegelbild. Felder in derselben Reihe liegen gleich weit von der Spiegellinie entfernt. Ein zweites Tippen leert ein Feld wieder.',
-    vowels:'Lies das Bildwort. Welcher Buchstabe fehlt in der Lücke?',
+    vowels:'Schau, was auf dem Baumstumpf der Maus ist, und lege das Wort aus Buchstaben. Tippe einen Buchstaben an, oder ziehe ihn an seinen Platz. Ein Tippen auf einen gelegten Buchstaben nimmt ihn zurück. Tippe zum Schluss auf das Häkchen.',
     'read-puzzle':'Das Bild zeigt ein Wort. Tippe seine Silben in der richtigen Reihenfolge an.',
     hide:'Merke dir, in welchen Löchern die Eicheln liegen. Tippe auf das Häkchen, dann deckt das Moos sie zu. Tippe auf die Löcher mit den Eicheln.',
     bridge:'Lege Stämme in die Lücke, bis die Brücke genau passt. Nimm so viele Stämme, wie die Frage sagt. Ein gelegter Stamm lässt sich antippen und zurücknehmen.',

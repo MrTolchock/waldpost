@@ -23,11 +23,11 @@ test('puzzle-specific CSS stays scoped; shared progress CSS invalidates affected
  const matrix=changed('css/puzzle-rounds.css',s=>s+'\n.puzzle-matrix{row-gap:27px}\n');same(base,matrix,'bridge');different(base,matrix,'friends-ibex');
  const common=changed('css/puzzle-rounds.css',s=>s+'\n.puzzle-progress{gap:27px}\n');different(base,common,'bridge');different(base,common,'friends-bird');different(base,common,'picnic');
 });
-test('habitat paintings reopen only their hosts, including both mouse word puzzles',()=>{
+test('habitat paintings reopen only the painted Rätsel of their hosts; the Maus plays in the forest since version 15',()=>{
  const games=require('../tools/puzzle-catalogue.cjs').setup().FK.friendsLibrary.catalogue();
  for(const [file,host]of [['assets/forest-friends/puzzle-meadow.webp','deer'],['assets/forest-friends/puzzle-stump.webp','mouse']]){
   const imageChange=build({...reader,read:name=>name===file?Buffer.concat([reader.read(name),Buffer.from('changed scene')]):reader.read(name)});
-  for(const game of games)(game.host===host?different:same)(base,imageChange,game.id);
+  for(const game of games)(game.host===host&&game.screen!=='board'?different:same)(base,imageChange,game.id);
  }
  const meadow=changed('css/puzzle-rounds.css',s=>s.replace('[data-host="deer"]{','[data-host="deer"]{background-position:25% 50%;'));
  for(const game of games)(game.host==='deer'?different:same)(base,meadow,game.id);
