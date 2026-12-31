@@ -38,7 +38,8 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
     const p=places[host];forest.teleport(p.x,p.z);forest.summonMailman();const m=forest.mailman,fox=forest.position;forest.route('mailman');rows.push({host,distance:Math.hypot(fox.x-m.x,fox.z-m.z),reachable:!!forest.destination});forest.stop();
    }forest.teleport(start.x,start.z);return rows;
   });for(const row of courierSites){assert.ok(row.distance>=26&&row.distance<=38.1,row.host+' courier distance '+row.distance);assert.equal(row.reachable,true,row.host+' reachable courier');}console.log('PASS 26-38 m, reachable courier approach at all 12 friends');
-  await page.evaluate(()=>{FK.settings.set('sound',false);window.menuClicks=0;const tick=FK.sound.tick;FK.sound.tick=()=>{menuClicks++;tick();};});await seedFromPage(page,reviewServer,await page.evaluate(()=>FK.friendsLibrary.catalogue().filter(g=>g.id.startsWith('friends-')||g.id==='vowels').map(g=>g.id)));
+  await page.evaluate(()=>{FK.settings.set('sound',false);window.menuClicks=0;const tick=FK.sound.tick;FK.sound.tick=()=>{menuClicks++;tick();};});await seedFromPage(page,reviewServer,await page.evaluate(()=>FK.friendsLibrary.catalogue().filter(g=>(g.id.startsWith('friends-')&&g.id!=='friends-badger')||g.id==='vowels').map(g=>g.id)));
+  // The Dachs plays on the stage, not with answer cards: dachs-browser.cjs plays his Rätsel.
   // Even an approved puzzle cannot start before the letter or from the gallery/router.
   await page.evaluate(()=>FK.go('puzzle',{game:'friends-squirrel',from:'friends'}));assert.equal(await page.evaluate(()=>FK.current()),'friends');assert.equal((await mail()).phase,'den-letter');
   await settings();assert.equal(await active().getByRole('button',{name:/Stoppuhr|Countdown|Uhr starten/}).count(),0);
