@@ -7,6 +7,8 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
 (async()=>{const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']});try{
  const context=await browser.newContext({viewport:{width:1080,height:810},reducedMotion:'reduce',acceptDownloads:true,serviceWorkers:'block'}),page=(await releaseAll(context),await context.newPage()),errors=[];page.setDefaultTimeout(60000);page.on('pageerror',e=>errors.push(e.message));
  await context.route(u=>!u.toString().startsWith(base),r=>r.abort());
+ // A page of the same address without the game, whatever the server does with a missing file.
+ await context.route(base+'/blank',r=>r.fulfill({contentType:'text/html',body:'<!DOCTYPE html><title>blank</title>'}));
  const url=base+'/?software=1&channel=main&players=1',at=name=>page.waitForFunction(n=>window.FK?.current?.()===n,name),ready=()=>page.waitForFunction(()=>!!window.FK?.friendsView&&FK.current()==='friends');
  const main=page.locator('.pa-main'),click=name=>page.getByRole('button',{name,exact:true}).click(),status=text=>page.waitForFunction(t=>[...document.querySelectorAll('.pa-status')].some(n=>n.textContent.includes(t)),text);
  const app=async()=>{await page.evaluate(()=>FK.go('settings',{tab:'app'}));await main.getByRole('heading',{name:'Sicherung',exact:true}).scrollIntoViewIfNeeded();};
@@ -37,7 +39,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
  const broken=JSON.parse(text);broken.children.child.journey.mail.phase='nowhere';await pick(file('broken.json',JSON.stringify(broken)));await status('beschädigt');
  assert.equal(await page.locator('.pa-load').isVisible(),false);assert.deepEqual(games(await saves()),games(before));
  // The website data is deleted, as on a new iPad.
- const empty=async()=>{await page.goto(base+'/404-none').catch(()=>{});await page.evaluate(async()=>{localStorage.clear();sessionStorage.clear();await new Promise(r=>{const q=indexedDB.deleteDatabase('farbklecks');q.onsuccess=q.onerror=q.onblocked=r;});});await page.goto(url);await at('players');};
+ const empty=async()=>{await page.goto(base+'/blank');await page.evaluate(async()=>{localStorage.clear();sessionStorage.clear();await new Promise(r=>{const q=indexedDB.deleteDatabase('farbklecks');q.onsuccess=q.onerror=q.onblocked=r;});});await page.goto(url);await at('players');};
  await empty();await app();await pick(path);await page.locator('.pa-load').waitFor();assert.doesNotMatch(await main.innerText(),/null|undefined/);assert.equal((await offered()).match(/Jetzt hier: noch nichts gespielt/g).length,2);
  await page.screenshot({path:shots+'/new-device.png'});await click('Laden');await page.waitForFunction(()=>document.getElementById('toast')?.textContent==='Der Spielstand ist geladen.');await at('players');
  assert.deepEqual(await saves(),before,'exactly the same games, ratings, switches and logs');
