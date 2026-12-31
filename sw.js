@@ -3,7 +3,7 @@ const SCOPE=self.registration.scope;
 // The development copy lives inside the children's site (…/dev/). Each copy keeps its own cache, and the children's
 // worker leaves everything under dev/ alone: it neither answers those requests nor removes their cached files.
 const NESTED=new URL('dev/',SCOPE).href,DEV=/\/dev\/$/.test(new URL(SCOPE).pathname);
-const CACHE = 'farbtupf-v14.1-d14.1.1-waldpost'+(DEV?'-dev':'');
+const CACHE = 'farbtupf-v14.1-d14.1.2-waldpost'+(DEV?'-dev':'');
 const own=url=>url.startsWith(SCOPE)&&(DEV||!url.startsWith(NESTED));
 const INDEX=new URL('index.html',SCOPE).href;
 const ACTIVE_MARKER=new URL('.farbtupf-active-cache',SCOPE).href;
@@ -774,7 +774,7 @@ const HASHES = {
   './assets/waldatelier/discovery.webp':'41b72e4e03b70976',
   './assets/waldatelier/people.webp':'f718a68c558c538d',
   './assets/waldatelier/alphabet.webp':'0d6613bbf5c54cbc',
-  './js/core/util.js':'4fb2c8c5d1e7f67a',
+  './js/core/util.js':'e33eda885d3bd879',
   './js/core/store.js':'3b34e0a8b53de9e6',
   './js/core/backup.js':'b6cd1ad27d8071c6',
   './js/core/sound.js':'bbc2cba824f4aa46',
