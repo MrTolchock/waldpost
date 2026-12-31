@@ -17,13 +17,13 @@ Owner review previews never produce child puzzle observations. Developer mode ad
 
 ## Players
 
-Both children record, each in their own log (the kindergarten child from [version 12](CHANNELS.md#the-kindergarten-child-comes-with-version-12); the kindergarten child's key is `farbtupf.friends.child2.v1.log`, up to version 14.0 her export was named `waldpost-spielprotokoll-kindergarten-YYYY-MM-DD.json`). The file covers both, whoever is playing. On **«Wer spielt?»** ([children's and development version](CHANNELS.md)) **Gast** plays the children's version with its own save and no play log, and the development version has its own saves and records nothing. The children's play log and journey stay exactly as they were. The choice is never remembered: every fresh app start asks again. A setting `developerMode` left by an earlier version is cleared.
+Both children record, each in their own log (the kindergarten child from [version 12](CHANNELS.md#the-kindergarten-child-comes-with-version-12); the kindergarten child's key is `farbtupf.friends.child2.v1.log`, up to version 14.1 her export was named `waldpost-spielprotokoll-kindergarten-YYYY-MM-DD.json`). The file covers both, whoever is playing. On **«Wer spielt?»** ([children's and development version](CHANNELS.md)) **Gast** plays the children's version with its own save and no play log, and the development version has its own saves and records nothing. The children's play log and journey stay exactly as they were. The choice is never remembered: every fresh app start asks again. A setting `developerMode` left by an earlier version is cleared.
 
 The older `?dev=1` route still uses its isolated save/review namespaces and records no new events. Switching its checkbox off removes the URL flag and reloads the normal profile. No saved journey or editorial decision is deleted by changing modes.
 
 ## Export format
 
-In the file the log is stored compactly (about 1 MB instead of 15). `node tools/play-log-file.cjs <file> --child child --out log.json` writes the readable form described here, the same as the exports up to version 14.0 (`waldpost-spielprotokoll-YYYY-MM-DD.json`), which all tools still read. It identifies `appName: "Waldpost"`. Its existing `format: "farbtupf-play-log"`, `schema: 2` identifier stays compatible with older exports. It contains:
+In the file the log is stored compactly (about 1 MB instead of 15). `node tools/play-log-file.cjs <file> --child child --out log.json` writes the readable form described here, the same as the exports up to version 14.1 (`waldpost-spielprotokoll-YYYY-MM-DD.json`), which all tools still read. It identifies `appName: "Waldpost"`. Its existing `format: "farbtupf-play-log"`, `schema: 2` identifier stays compatible with older exports. It contains:
 
 | Field | Purpose |
 | --- | --- |
