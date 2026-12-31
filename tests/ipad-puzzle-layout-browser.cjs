@@ -62,12 +62,14 @@ const {installRemote}=require('./review-repository-support.cjs');
   // A short task must use the page's height as well as fitting inside it.
   if(width>600&&height>500){
    const balance=await page.evaluate(()=>{
-    const it=FK.puzzleCatalogue.iterations('vowels').find(it=>it.question.word==='Nest');
-    FK.puzzleRounds.start=()=>({id:'vowels',seed:1,round:0,solved:false,work:{},questions:Array(5).fill(it.question),iterationIds:Array(5).fill(it.id),gallery:true});FK.go('puzzle',{game:'vowels'});
-    const paper=document.querySelector('.screen-puzzle .puzzle-paper'),bounds=paper.getBoundingClientRect(),scene=paper.querySelector('.puzzle-scene').getBoundingClientRect(),answers=paper.querySelector('.puzzle-answers').getBoundingClientRect();
+    const show=id=>{const it=FK.puzzleCatalogue.iterations(id)[0];
+    FK.puzzleRounds.start=()=>({id,seed:1,round:0,solved:false,work:{},questions:Array(5).fill(it.question),iterationIds:Array(5).fill(it.id),gallery:true});FK.go('puzzle',{game:id});return document.querySelector('.screen-puzzle .puzzle-paper');};
+    // a word above its answers: the rhymes; the page itself is measured with the neighbours, whose answers are one row of numbers
+    const rhyme=show('friends-bird'),size=s=>getComputedStyle(rhyme.querySelector(s)).fontSize,wordSize=size('.puzzle-read-text'),answerSize=size('.puzzle-answer');
+    const paper=show('neighbours'),bounds=paper.getBoundingClientRect(),scene=paper.querySelector('.puzzle-scene').getBoundingClientRect(),answers=paper.querySelector('.puzzle-answers').getBoundingClientRect();
     const style=selector=>{const s=getComputedStyle(paper.querySelector(selector));return {width:s.width,height:s.height,border:s.border,borderRadius:s.borderRadius,backgroundColor:s.backgroundColor,boxShadow:s.boxShadow};};
     const text=[...paper.querySelectorAll('.puzzle-context>span:not(.forest-portrait),.puzzle-prompt,.puzzle-read-text,.puzzle-answer')].map(el=>{const s=getComputedStyle(el);return {font:s.fontFamily,size:s.fontSize};});
-    return {height:bounds.height,scene:scene.height,answerBottom:answers.bottom-bounds.top,answerGap:answers.top-scene.bottom,back:style('.btn-back'),text,wordSize:getComputedStyle(paper.querySelector('.puzzle-read-text')).fontSize,answerSize:getComputedStyle(paper.querySelector('.puzzle-answer')).fontSize};
+    return {height:bounds.height,scene:scene.height,answerBottom:answers.bottom-bounds.top,answerGap:answers.top-scene.bottom,back:style('.btn-back'),text,wordSize,answerSize};
    });
    assert.ok(balance.scene>=balance.height*.4,'task uses the middle of the page '+width+' × '+height);
    assert.ok(balance.answerBottom>=balance.height*.85&&balance.answerBottom<=balance.height-12,'answers use the lower page with breathing room');
@@ -77,7 +79,7 @@ const {installRemote}=require('./review-repository-support.cjs');
    assert.ok(balance.text.every(t=>t.font.includes('Andika')),'one puzzle font');
    assert.equal(new Set(balance.text.map(t=>t.size)).size,3,'three consistent text roles');
    assert.equal(balance.wordSize,balance.answerSize,'word and offered letters use the same size');
-   if(process.env.FARBTUPF_SHOTS){fs.mkdirSync(process.env.FARBTUPF_SHOTS,{recursive:true});await page.screenshot({path:process.env.FARBTUPF_SHOTS+'/vowels-'+width+'x'+height+'.png'});}
+   if(process.env.FARBTUPF_SHOTS){fs.mkdirSync(process.env.FARBTUPF_SHOTS,{recursive:true});await page.screenshot({path:process.env.FARBTUPF_SHOTS+'/neighbours-'+width+'x'+height+'.png'});}
   }
  }
  // Narrow phones (release review 2026-11-24, B-1): cell grids shrink with the paper, so no button,
