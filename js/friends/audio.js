@@ -443,6 +443,7 @@ export function createAudio(settings, environment = () => null) {
   document.addEventListener('keydown', key); document.addEventListener('visibilitychange', visibility); window.addEventListener('pageshow', visibility);
   const offSettings = window.FK.on('friends-audio', () => { unlock(); update(); });
   return {unlock, update, cue, setArea(value) { area = value; update(); }, get context() { return ctx; },
+    /** Where a voice speaks (voice.js): among the game's own sounds, beside the forest. */ get direct() { return direct; },
     get diagnostics() { const data = new Float32Array(analyser?.fftSize || 0); if (ctx) analyser?.getFloatTimeDomainData(data);
       return {recordedBirds: birds?.count || 0, state: ctx?.state || 'locked', area, layers: beds ? Object.keys(beds).length : 0, birdCalls, steps, cues, recoveries, audible: !!ctx && !!ambience && ambience.gain.value > .01, ambience: settings().ambience, rms: data.length ? Math.sqrt(data.reduce((n, v) => n + v * v, 0) / data.length) : 0}; },
     dispose() { teardown(); offSettings(); for (const type of gestures) document.removeEventListener(type, unlock, {capture: true}); document.removeEventListener('keydown', key); document.removeEventListener('visibilitychange', visibility); window.removeEventListener('pageshow', visibility); }
