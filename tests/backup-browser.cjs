@@ -59,12 +59,12 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
  assert.deepEqual(games(await saves()),games(played),'taken back');
  // Storage full: nothing changes and the game goes on.
  await app();const full=await saves();await page.evaluate(()=>{const set=Storage.prototype.setItem;let once=false;Storage.prototype.setItem=function(k,v){if(!once&&k==='farbtupf.ratings.v1'){once=true;throw new DOMException('full','QuotaExceededError');}return set.call(this,k,v);};});
- await pick(path);await page.locator('.pa-load').waitFor();await line.check();await click('Laden');await page.locator('.modal').getByRole('button',{name:'Ersetzen',exact:true}).click();await status('zu wenig Speicher');assert.deepEqual(games(await saves()),games(full));
+ await pick(path);await page.locator('.pa-load').waitFor();await line.check();await click('Laden');await page.locator('.modal').getByRole('button',{name:'Ersetzen',exact:true}).click();await status('nicht genug Platz');assert.deepEqual(games(await saves()),games(full));
  // The development copy saves the real games and loads only into its test games.
- await page.goto(base+'/?software=1&dev=1');await ready();const real=await saves();await page.evaluate(()=>{FK.DEV_SITE=true;});await app();assert.match(await main.innerText(),/geladen wird nur ins Testspiel/);
+ await page.goto(base+'/?software=1&dev=1');await ready();const real=await saves();await page.evaluate(()=>{FK.DEV_SITE=true;});await app();assert.match(await main.innerText(),/geladen wird nur ins Testspiel, ohne Spielprotokoll/);
  const [second]=await Promise.all([page.waitForEvent('download'),click('Datei speichern')]);assert.deepEqual(JSON.parse(fs.readFileSync(await second.path(),'utf8')).children.child.ratings,JSON.parse(real['farbtupf.ratings.v1']));
  await pick(path);await page.locator('.pa-load').waitFor();assert.match(await offered(),/nur das Testspiel/);await page.screenshot({path:shots+'/development.png'});
  for(const child of ['child','child2'])await page.locator('[data-load='+child+'] input').check();await click('Laden');const sure=page.locator('.modal').getByRole('button',{name:'Ersetzen',exact:true});await sure.click({noWaitAfter:true});await page.waitForFunction(()=>document.getElementById('toast')?.textContent==='Der Spielstand ist geladen.');
- assert.deepEqual(await saves(),real,'the real games stay');assert.equal(await page.evaluate(()=>localStorage.getItem('farbtupf.ratings.development.child2.v1')),before['farbtupf.ratings.child2.v1']);
+ assert.deepEqual(await saves(),real,'the real games stay');assert.equal(await page.evaluate(()=>localStorage.getItem('farbtupf.ratings.development.child2.v1')),before['farbtupf.ratings.child2.v1']);assert.equal(await page.evaluate(()=>localStorage.getItem('farbtupf.friends.development.v1.log')),null,'no second copy of the log');
  assert.deepEqual(errors,[]);console.log('PASS Sicherung: one file for both children, no names, refused files, exact restore on an empty device, choice per child, undo, full storage, development copy.');
 }finally{await browser.close();}})().catch(e=>{console.error(e);process.exit(1);});

@@ -21,6 +21,6 @@ Never in the file: the children's names, the GitHub sign-in, the Rätsel-Prüfun
 - What was there before is kept in IndexedDB; **Zurückholen** brings it back (one step).
 - Sound settings and towers are only filled in where the device has none. Names are typed again on a new device.
 - Damaged, incomplete, foreign and newer files are refused before anything is written, also a journey this version cannot continue.
-- **Development copy:** saving reads the children's real games, loading fills only the test games. So a file can be tried there without risk.
+- **Development copy:** saving reads the children's real games, loading fills only the test games, without the play log (they never use one, and a second copy does not fit). So a file can be tried there without risk.
 
 A new storage key that belongs to a child's progress must be added to `keys()` and `PARTS` in `js/core/backup.js`.

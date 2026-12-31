@@ -378,6 +378,7 @@ const ASSETS = [
   './assets/waldatelier/alphabet.webp',
   './js/core/util.js',
   './js/core/store.js',
+  './js/core/small-text.js',
   './js/core/backup.js',
   './js/core/sound.js',
   './js/learn/glyphs.js',

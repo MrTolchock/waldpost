@@ -134,7 +134,7 @@
     showLast();
     return [h('p',{text:'Briefreise, Lernstand und Spielprotokoll beider Kinder in einer Datei: zum Aufbewahren, für ein neues Gerät und zum Schicken.'}),last,
       h('div',{class:'setting-buttons'},btn('Datei speichern',async()=>{const r=await B.save();status.textContent=r.text;showLast();}),btn('Datei laden',()=>pick.click())),pick,status,box,undo,
-      note('Alles liegt sonst nur auf diesem Gerät. Die Namen kommen nicht in die Datei.'+(FK.DEV_SITE?' Gespeichert wird der echte Spielstand aus der Kinderversion, geladen wird nur ins Testspiel.':''))];
+      note('Alles liegt sonst nur auf diesem Gerät. Die Namen kommen nicht in die Datei.'+(FK.DEV_SITE?' Gespeichert wird der echte Spielstand aus der Kinderversion, geladen wird nur ins Testspiel, ohne Spielprotokoll.':''))];
   }
   // The log of the chosen child. In the development copy it is the real one, which is never cleared here.
   function protocol(){

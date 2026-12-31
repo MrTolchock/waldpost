@@ -13,7 +13,7 @@
   function persist(next,fromRepository=false){try{
     if(!fromRepository&&FK.reviewRepository)next=FK.reviewRepository.stage(next,data);
     const changed=C.canonical(next.decisions)!==C.canonical(data.decisions);
-    localStorage.setItem(key,JSON.stringify(next));data=next;error='';FK.emit?.('puzzle-review-change',{source:fromRepository?'github':'local',changed});
+    localStorage.setItem(key,(FK.smallText||String)(JSON.stringify(next)));data=next;error='';FK.emit?.('puzzle-review-change',{source:fromRepository?'github':'local',changed});
     if(!fromRepository)FK.reviewRepository?.schedule();return true;
   }catch{error='Prüfung konnte nicht gespeichert werden. Bitte Speicher freigeben und erneut versuchen.';return false;}}
   function item(id,iteration){return iteration?C.iterations(id).find(i=>i.id===iteration):null;}
