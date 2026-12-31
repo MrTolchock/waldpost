@@ -81,3 +81,7 @@ Each observed task retains its original question and exact iteration revision, s
 ## Validation
 
 `tests/play-log.test.cjs` covers durable exports, version/definition fidelity, active-time exclusions, interrupted visits, retention/size, exact compact-storage round trips (also after trimming), version 2 upgrade, movement summaries before any removal, world-before-puzzle removal on budget and quota limits, a six-week five-letters-a-day fixture, legacy migration, meaningful summary rates, disabled recording and storage failure isolation. Browser checks cover real answers, writing, review exclusion, local refresh/offline retention, the actual Settings download and developer mode's durable on/off, zero test events/definitions, separate resumed runs and legacy URL exit.
+
+## Room in the browser's storage
+
+Safari gives one web address 5 MB of `localStorage`, shared by the children's version, the development copy and the Rätsel-Prüfung (over 1 MB of decisions). It counts two bytes per character as soon as a text holds one character outside Latin-1. `js/core/small-text.js` therefore writes the logs and the decisions as plain ASCII, one byte per character; each log stays below 1.4 million characters. A log also checks that 100 000 characters stay free after it was written and otherwise drops its oldest forest events, so the letter journey and the ratings can always be saved.

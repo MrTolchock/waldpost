@@ -4,7 +4,7 @@
    GitHub sign-in, the Rätsel-Prüfung, the guest's game and the development copy's test games.
    - Saving always reads the children's real saves, also in the development copy (there it is read only).
    - Loading replaces the chosen children completely or, when a write fails, changes nothing. In the development copy it
-     fills the test games, so a file can be tried without touching the real ones.
+     fills the test games, without the play log, so a file can be tried without touching the real ones.
    - What was there before is kept in IndexedDB, so one loading can be taken back.
    - The play log stays in its compact stored form (15 MB as a readable export, 1 MB like this);
      tools/play-log-file.cjs turns it into the readable one. */
@@ -63,11 +63,12 @@
   }
   // The storage entries that loading writes: {key: text, or null for a part to remove}. A part missing in the file is
   // removed, so no newer rating or round mixes with the older journey.
-  function entries(storage,file,children,development){
+  function entries(storage,file,children,development,small=text=>text){
     const out={};
     for(const child of children){
       const at=keys(child,development),saved=file.children[child];
-      for(const part of PARTS)out[at[part]]=saved[part]===undefined?null:JSON.stringify(saved[part]);
+      // The test games never read or write a log, and a second copy of it does not fit into Safari's 5 MB.
+      for(const part of PARTS)out[at[part]]=saved[part]===undefined||development&&part==='log'?null:small(JSON.stringify(saved[part]));
       out[at.journey+'.backup']=null;
     }
     if(!development)for(const [name,key]of Object.entries(SHARED))if(storage.getItem(key)===null&&object(file.shared)&&file.shared[name]&&typeof file.shared[name]==='object')out[key]=JSON.stringify(file.shared[name]);
@@ -104,7 +105,7 @@
     const kept={at:Date.now(),entries:present(localStorage,Object.keys(next))};
     if(Object.values(kept.entries).some(v=>v!==null))
       try{await FK.store.put(undoKey(),kept);}catch{return 'Der jetzige Spielstand kann nicht aufbewahrt werden. Es wurde nichts verändert.';}
-    if(!write(localStorage,next))return 'Es ist zu wenig Speicher frei. Es wurde nichts verändert.';
+    if(!write(localStorage,next))return 'Der Browser gibt der App dafür nicht genug Platz. Am Speicher des Geräts liegt es nicht. Es wurde nichts verändert.';
     // The page still holds the old game; from now on it must not save it over the new one.
     FK.friends?.close?.();
     try{sessionStorage.setItem(LOADED,'1');}catch{/* only the message is missing */}
@@ -133,7 +134,7 @@
     check:text=>read(text,{checkJourney,decodeLog:root.PlayLog.decode}),
     // What this version of the game holds now for a child; loading would replace it.
     here(child){const at=keys(child,development());try{return about(parse(localStorage.getItem(at.journey)),parse(localStorage.getItem(at.log)));}catch{return null;}},
-    load:(file,children)=>replace(entries(localStorage,file,children,development())),
+    load:(file,children)=>replace(entries(localStorage,file,children,development(),FK.smallText)),
     // The time of the last loading that can be taken back, or null.
     async undoable(){try{return (await FK.store.get(undoKey()))?.at||null;}catch{return null;}},
     async undo(){const kept=await FK.store.get(undoKey()).catch(()=>null);return kept?replace(kept.entries):'Der frühere Spielstand ist nicht mehr da.';},
