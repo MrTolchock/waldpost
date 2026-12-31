@@ -1,9 +1,41 @@
 name: Puzzle contract
+# A branch is checked through its pull request, dev and main after each push. The same content (git tree) is checked only
+# once: a passed check leaves a small marker named after the tree, and a later run that finds one has nothing left to do.
+# Any doubt (no marker, an expired one, one from a fork) means the full check.
 on:
   push:
+    branches: [main, dev]
   pull_request:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  # a newer push to a pull request replaces the check of the older one; main and dev always finish
+  group: contract-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
 jobs:
+  known:
+    runs-on: ubuntu-latest
+    outputs:
+      tree: ${{ steps.look.outputs.tree }}
+      passed: ${{ steps.look.outputs.passed }}
+    steps:
+      - id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REPO_ID: ${{ github.repository_id }}
+          SHA: ${{ github.sha }}
+        run: |
+          passed=false; tree=$(gh api "repos/$REPO/git/commits/$SHA" --jq .tree.sha) || tree=
+          if [ -n "$tree" ]; then
+            found=$(gh api "repos/$REPO/actions/artifacts?name=passed-$tree&per_page=100" --jq "[.artifacts[]|select(.expired==false and .workflow_run.head_repository_id==$REPO_ID)]|length") || found=0
+            if [ "$found" -gt 0 ]; then passed=true; echo "This content passed before: nothing to check again."; fi
+          fi
+          echo "tree=$tree" >> "$GITHUB_OUTPUT"; echo "passed=$passed" >> "$GITHUB_OUTPUT"
   validate:
+    needs: known
+    if: needs.known.outputs.passed != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,7 +54,16 @@ jobs:
       - run: node --test tests/*.test.cjs
   browser:
     # Real-browser checks of the gallery, review queue and child journey (added after the 23 November release review:
-    # a stale browser expectation had gone unnoticed because CI ran no browser suite).
+    # a stale browser expectation had gone unnoticed because CI ran no browser suite). Three groups of about equal length.
+    needs: known
+    if: needs.known.outputs.passed != 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        suites:
+          - letter-sessions
+          - ipad-puzzle-layout puzzle-gallery habitat-backgrounds single-tap
+          - release-channel parents
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -42,10 +83,19 @@ jobs:
         run: |
           python3 -m http.server 8000 --bind 127.0.0.1 >/dev/null 2>&1 &
           sleep 2
-      - run: node tests/single-tap-browser.cjs
-      - run: node tests/puzzle-gallery-browser.cjs
-      - run: node tests/ipad-puzzle-layout-browser.cjs
-      - run: node tests/habitat-backgrounds-browser.cjs
-      - run: node tests/letter-sessions-browser.cjs
-      - run: node tests/parents-browser.cjs
-      - run: node tests/release-channel-browser.cjs
+      - name: Run the suites
+        run: |
+          failed=0
+          for suite in ${{ matrix.suites }}; do echo "== $suite"; node "tests/$suite-browser.cjs" || { echo "::error::$suite failed"; failed=1; }; done
+          exit $failed
+  remember:
+    needs: [known, validate, browser]   # runs only when both passed
+    if: needs.known.outputs.tree != ''
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ needs.known.outputs.tree }}" > passed.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: passed-${{ needs.known.outputs.tree }}
+          path: passed.txt
+          retention-days: 14
