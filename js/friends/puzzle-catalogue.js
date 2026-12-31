@@ -5,7 +5,7 @@
   const FK=window.FK,R=FK.puzzleRounds,C=window.FriendsContent;
   const meta={
     'friends-bird':['D.2.A.1.b; D.1.A.1.b','Reime erkennen','25 verschiedene Reimpaare ohne vertauschte Doppelungen; eingeführte Buchstaben'],
-    'friends-badger':['D.2.A.1.b; D.2.B.1.b; NMG.2.1.a; NMG.2.3.a; NMG.2.4.a','Lesen und verstehen','Kurze Sätze und Naturfragen lesen; zwei oder drei Bildantworten'], // no single words since 9.4.45; rule and difficulty say so since 9.4.47
+    'friends-badger':['D.2.A.1.b; D.2.B.1.b','Lesen und verstehen','Ein bis drei kurze Sätze lesen und danach handeln: drei bis fünf Dinge aus dem Wald, sechs Plätze'], // played in the forest since version 15
     'friends-ibex':['MA.2.A.1.a; MA.2.A.2.a','Reihen ergänzen, Wiederholungsmuster fortsetzen und ergänzen','Drei Reihen mit den gleichen Waldgegenständen; AAB, ABB, ABC, ABAC, AABC mit Stein, Tanne und Blume; Lücke am Ende oder in der zweiten Gruppe','Zuerst drei Reihen mit den gleichen Dingen ergänzen; dann Muster aus drei bis fünf Dingen: ein Bild ergänzen oder das Muster weiterbauen'],
     count:['MA.1.A.2.a','Mengen gezielt zählen','6–50 Kastanien in Brettchen mit zehn Mulden; Eicheln bleiben liegen; ab 27 sind volle Brettchen schon da; auch eine Anzahl selbst hinlegen'],
     add:['MA.1.A.3.a','Sichtbar dazutun und wegnehmen','Fische schwimmen in den Teich oder hinaus; bis 20, ohne und mit Zehnerübergang; nie mehr als 20 Fische'],
@@ -15,7 +15,7 @@
     treasure:['Optionale Gedächtnisübung','Gegenstände wiedererkennen','3–6 Dinge auf der Liste des Igels, als Bilder oder Wörter, auch mit Anzahl oder einer Änderung; aus 6–14 Dingen auf dem Moos; kein Zeitlimit'],
     neighbours:['MA.1.A.2.a/b','Zahlennachbarn bestimmen','Mitte 1–18; Mengenrahmen bis 20; ein Nachbar kann vorgegeben sein','Zahlen bis 100; ein Nachbar kann vorgegeben sein'],
     mirror:['MA.2.A.2.c','Ein Muster spiegeln','3 × 3; drei bis fünf Blätter; senkrechte Spiegelachse','3 × 3 mit drei bis fünf Blättern oder 4 × 4 mit fünf bis acht; senkrechte Spiegelachse'],
-    vowels:['D.4.A.1.c (Unterstützung)','Einen Vokal ergänzen','Bildwörter; keine Lücke innerhalb von au/ei/ie/eu/äu'],
+    vowels:['D.4.A.1.c','Wörter aus Buchstaben legen','29 Bildwörter mit vier bis acht Buchstaben; zuerst fehlen zwei Buchstaben, dann das ganze Wort, dann mit überzähligen Buchstaben und ohne vorgegebene Länge'], // whole words since version 15
     'read-puzzle':['D.2.A.1.b','Silben zu Wörtern verbinden','28 Bildwörter; zwei bis drei Silben; ein Ablenker'],
     // 21 Dec 2026 (owner's picks from the ideas board): four Rätsel where the child does something and the forest answers.
     hide:['Optionale Gedächtnisübung','Verstecke wiederfinden','Drei bis fünf Eicheln in 9 oder 12 Löchern; das Kind deckt sie selbst zu; kein Zeitlimit'],
@@ -32,8 +32,6 @@
   for(const p of C.mountainPatterns())add('friends-ibex','pattern-'+p.key,p.label,{kind:'pattern',prompt:'Welches Bild fehlt im Muster?',sequence:p.sequence,gap:p.gap,answer:p.answer,choices:p.choices});
   // «Nuss» shows the drawn Baumnuss; the acorn is called «Eichel» (23 Nov review).
   const wordArt={...R.wordArt,Bus:'bus',Hose:'trousers',Stern:'star',Topf:'vocab-pot',Nuss:'walnut'};
-  const reading=['Maus','Haus','Hut','Rose','Nase','Fisch','Tisch','Ball','Baum','Boot','Kuh','Schuh','Bein','Stein','Buch','Hase','Dose','Nuss','Hose','Bus','Stern','Turm','Wurm','Tuch','Topf'];
-  reading.forEach((text,i)=>add('friends-mouse','word-'+i,text,{kind:'reading',prompt:'Welches Bild passt zum Wort?',text,answer:wordArt[text],choices:[wordArt[text],wordArt[reading[(i+3)%reading.length]],wordArt[reading[(i+7)%reading.length]]]}));
   // A rhyme pair is unordered: Tisch/Fisch and Fisch/Tisch are the same task.
   // Keep the original distinct pairs and replace the nine reversed duplicates with new pictured words.
   const rhymes=C.pools.bird.map(t=>[t.target,t.answer,t.choices.find(c=>c!==t.answer)]).concat([
@@ -46,27 +44,6 @@
   // Hand/Hund count as rhymes for children, so those cards share only the first sound (Hase: Hund, Hose: Hand, Hand: Haus).
   const nearRhyme={Tisch:'Tasse',Bein:'Ball',Kuh:'Kopf',Hase:'Hund',Rose:'Nase',Buch:'Bus',Hose:'Hand',Turm:'Tuch',Topf:'Tonne',Hand:'Haus',Schal:'Schuh',Seil:'Stein',Tasse:'Tanne',Bank:'Ball',Stern:'Stein',Maus:'Mund',Nuss:'Nase',Boot:'Bach',Biene:'Bein',Schnecke:'Schrank',Sonne:'Sand',Kanne:'Kasse',Mund:'Maus',Dach:'Dose',Ziege:'Biene'};
   rhymes.forEach(([text,answer,wrong],i)=>add('friends-bird','rhyme-'+i,text+' – '+answer,{kind:'rhyme',prompt:'Welches Wort reimt sich?',text,picture:wordArt[text],answer,choices:[answer,wrong,nearRhyme[text]]}));
-  C.pools.owl.forEach((t,i)=>{
-    // Like the other short sentences, compare actions of the same animal.
-    // The fish has no alternative action drawing; use the sleeping mouse instead.
-    const q=i===4?{target:'Die Maus schläft.',answer:'mouse-sleep',choices:['mouse-sleep','mouse-run']}:t;
-    add('friends-owl','sentence-'+i,q.target,{kind:'reading',prompt:'Welches Bild passt zum Satz?',text:q.target,answer:q.answer,choices:q.choices});
-  });
-  // Retain the saved IDs while replacing the two-sentence tasks with newly drawn action pairs.
-  // Every task has the same one-sentence / two-picture format and compares actions of one animal.
-  const animalActions=[
-    ['Das Eichhörnchen sitzt.','squirrel-sit','squirrel-run'],
-    ['Das Eichhörnchen rennt.','squirrel-run','squirrel-sit'],
-    ['Der Igel läuft.','hedgehog-walk','hedgehog-sleep'],
-    ['Der Igel schläft.','hedgehog-sleep','hedgehog-walk'],
-    ['Der Dachs läuft.','badger-walk','badger-sleep'],
-    ['Der Dachs schläft.','badger-sleep','badger-walk'],
-    ['Das Reh steht.','roe-stand','roe-run'],
-    ['Das Reh rennt.','roe-run','roe-stand'],
-    ['Der Frosch sitzt.','frog-sit','frog-jump'],
-    ['Der Frosch springt.','frog-jump','frog-sit']
-  ];
-  animalActions.forEach(([text,answer,wrong],i)=>add('friends-owl','pair-'+i,text,{kind:'reading',prompt:'Welches Bild passt zum Satz?',text,answer,choices:[answer,wrong]}));
   // The first two rows establish a repeated quantity pattern (two of A, one of B).
   // The incomplete last row alone cannot tell whether A or B needs repeating.
   const shapes=['forest-leaf','forest-nut','forest-feather'],shapeOrders=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
@@ -80,76 +57,6 @@
     const matrix=Array.from({length:9},(_,i)=>shapes[order[(i%3+Math.floor(i/3))%3]]);
     add('friends-beaver','matrix-three-'+n+'-'+hole,'Drei Gegenstände / Reihe '+(n+1)+' / Lücke '+(hole-5),{kind:'matrix',prompt:'Welcher Gegenstand fehlt?',matrix,gap:hole,answer:matrix[hole],choices:shapes});
   }));
-  const extra={
-    deer:[['Wo sammelt der Schmetterling Nektar?','flower','water','egg'],['Was knabbert der Biber ab?','tree','fish','egg'],['Was pickt der Vogel aus der Erde?','vocab-worm','boat','moon'],['Was frisst die Schnecke?','leaf','fish','egg'],['Wo sucht der Igel kleine Tiere?','leaf','cloud','moon'],['Was stellt die Biene aus Nektar her?','honey','cheese','egg'],['Wo kann der Frosch schwimmen?','water','cloud','tree'],['Was knabbert der Hase auf der Wiese?','leaf','moon','nest'],['Was hängt an einer Weinrebe?','grapes','egg','fish']],
-    badger:[['Was braucht eine Pflanze zum Wachsen?','sun','moon','cheese'],['Was wird aus einer Apfelblüte?','apple','egg','snowman'],['Was wächst aus einem Samen in der Erde?','plant','fish','moon'],['Was sammelt das Eichhörnchen im Herbst?','forest-nut','egg','snowman'],['Was sehen wir bei klarem Himmel in der Nacht?','moon','sun','sunflower'],['Was wächst auf der Erdbeerpflanze?','strawberry','carrot','egg'],['Womit giessen wir die Pflanzen?','watering-can','fork','hat'],['Was wächst aus einer Eichel?','tree','cloud','snowman'],['Was ernten wir vom Birnbaum?','pear','fish','egg']]
-  };
-  // 23 November review: replace questions repeated in another Rätsel, off-topic questions and weak answer pictures.
-  // Stable IDs keep their positions; only these Aufgaben change.
-  const revised={
-    deer:{
-      11:['Wo wohnt der Biber?','beaver-lodge','ant-hill','nest'],
-      13:['Wo wohnt der Dachs?','badger-sett','habitat-pond','nest'],
-      14:['Wo wohnen viele Ameisen?','ant-hill','nest','habitat-pond'],
-      16:['Wo wohnt der Fuchs?','fox-den-entrance','nest','habitat-pond'],
-      20:['Wo wohnt der Waldkauz?','hollow-tree','habitat-pond','ant-hill'],
-      21:['Was frisst das Reh gern?','red-clover','fish','cheese'],
-      23:['Was knabbert der Hase auf der Wiese?','dandelion-flower','moon','nest'],
-      24:['Was fressen die Vögel im Herbst?','rowan-sprig','cheese','fish']
-    },
-    badger:{
-      1:['Was wird aus einer Kaulquappe?','frog-sit','fish-swim','bird'],
-      7:['Was hängt im Winter vom Dach?','icicle','apple','flower'],
-      9:['Was legt der Schmetterling auf ein Blatt?','butterfly-eggs','snowman','fish'],
-      10:['Was siehst du, wenn am Abend die Sonne untergeht?','sunset','chick','bucket'],
-      11:['Was fällt im Winter vom Himmel?','snowflake','sunflower','butterfly'],
-      15:['Was wächst an der Eiche?','forest-nut','banana','fish'],
-      18:['Welche Blume blüht im Frühling zuerst?','snowdrop','sunflower','forest-rose']
-    }
-  };
-  const forestRiddles=[
-    ["Wer hat Stacheln?","hedgehog","mouse-sit","fish-swim"],
-    ["Wer hat einen blauen Kopf?","bird-sit","forest-robin","hare-sit"],
-    ["Wer hat Flossen?","fish-swim","snail","hedgehog"],
-    ["Wer ist gelb und schwarz?","bee","mouse-sit","frog-sit"],
-    ["Wer trägt ein Haus?","snail","caterpillar","forest-owl"],
-    ["Wer hat acht Beine?","spider","bird-sit","mouse-sit"],
-    ["Wer hat bunte Flügel?","butterfly","vocab-worm","badger-walk"],
-    ["Wer hat viele Beine?","caterpillar","snail","fish-swim"],
-    ["Wer hat schwarze Punkte?","ladybird","bee","snail"],
-    ["Wer hat lange Ohren?","hare-sit","hedgehog","bee"],
-    ["Wer hält eine Eichel?","squirrel-nut","frog-sit","fish-swim"],
-    ["Wer hat Streifen im Gesicht?","badger-walk","forest-fox","snail"],
-    ["Wer hat einen breiten Schwanz?","beaver","hare-sit","snail"],
-    ["Wer ist grün?","frog-sit","mouse-sit","badger-walk"],
-    ["Wer hat Fühler?","ant","spider","hare-sit"],
-    ["Wer hat einen dünnen Schwanz?","mouse-sit","squirrel-sit","forest-owl"],
-    ["Wer hat eine weisse Schwanzspitze?","forest-fox","mouse-sit","snail"],
-    ["Wer hat ein Geweih?","roe-stand","hare-sit","fish-swim"],
-    ["Wessen Kopf ist oben rot?","forest-woodpecker","frog-sit","mouse-sit"],
-    ["Wer hängt am Ast?","forest-bat","squirrel-sit","frog-sit"],
-    ["Wer hat grosse Augen?","forest-owl","vocab-worm","ant"],
-    ["Wer hat eine rote Brust?","forest-robin","bird-sit","snail"],
-    ["Wer hat Flecken im Fell?","forest-lynx","forest-fox","bird-sit"],
-    ["Wer hat einen hellen Hals?","forest-marten","vocab-worm","fish-swim"],
-    ["Wer hat keine Beine?","vocab-worm","ant","hare-sit"]
-  ];
-  forestRiddles.forEach(([text,answer,wrong,other],i)=>add('friends-hedgehog','riddle-'+i,text,{kind:'reading',prompt:'Welches Tier passt?',text,answer,choices:[answer,wrong,other]}));
-  for(const host of ['deer','badger']){
-    const list=C.pools[host].map(t=>[t.target,t.answer,...t.choices.filter(c=>c!==t.answer)]).concat(extra[host]);
-    for(const [index,question]of Object.entries(revised[host]))list[index]=question;
-    list.forEach(([text,answer,...wrong],i)=>add('friends-'+host,'riddle-'+i,text,{kind:'reading',prompt:'Welches Bild passt zur Frage?',text,answer,choices:[answer,...wrong]}));
-  }
-  // Habitat questions need a visible place to swim, rather than a water droplet.
-  for(const it of pools['friends-deer']){it.question.choices=it.question.choices.map(pic=>pic==='water'?'habitat-pond':pic);if(it.question.answer==='water')it.question.answer='habitat-pond';}
-  const mouseWords=new Set(pools['friends-mouse'].map(it=>it.question.text));
-  function addMouseWord(key,text,answer,choices){
-    if(mouseWords.has(text))return;
-    mouseWords.add(text);
-    add('friends-mouse',key,text,{kind:'reading',prompt:'Welches Bild passt zum Wort?',text,answer,choices});
-  }
-  const animals=C.pools.frog.map(t=>t.answer==='nest'?['Ente','duck-swim']:t.answer==='egg'?['Fuchs','forest-fox']:['mushroom','forest-mushroom'].includes(t.answer)?['Eichhörnchen','squirrel-sit']:[t.target,t.answer]).concat([['Steinbock','alpine-ibex'],['Murmeltier','alpine-marmot'],['Storch','stork'],['Reiher','heron'],['Wildschwein','wild-boar'],['Maulwurf','mole'],['Libelle','dragonfly'],['Dachs','badger']]); // local animals instead of zoo animals (23 Nov)
-  animals.forEach(([text,answer],i)=>addMouseWord('friends-frog-animal-'+i,text,answer,[answer,animals[(i+4)%animals.length][1],animals[(i+9)%animals.length][1]]));
   // Grouping in tens (owner, 29 Dec 2026): n chestnuts among b acorns, id n-b; from 27 on full boards are already there; «lege-n»: she lays them herself.
   const swapped=n=>n>20?[[n,n+1,n+10],[n-1,n,n+10],[n-10,n-1,n]]:[[n,n+1,n+2],[n-1,n,n+1],[n-2,n-1,n]];
   [[6,2],[7,3],[8,4],[9,2],[10,3],[11,2],[12,4],[13,3],[14,2],[15,4],[16,3],[17,2],[18,4],[19,3],[20,2],[21,0],[24,0],[26,0],[29,0,1],[33,0,2],[37,0,2],[42,0,3],[46,0,3],[50,0,3]].forEach(([n,others,full=0],i)=>
@@ -165,36 +72,6 @@
   // Harder maths (owner, 21 Dec 2026, M3): from 11–19 fish without crossing ten (17 − 4), then crossing ten (13 − 5).
   for(let a=11;a<=19;a++)for(let b=1;b<=a-10;b++)add('subtract',a+'-'+b,a+' − '+b,{kind:'subtract',item:'fish-swim',prompt:'Wie viele Fische bleiben?',a,b,answer:a-b,choices:numeric(a-b)});
   for(let a=11;a<=18;a++)for(let b=a-9;b<=9;b++)add('subtract',a+'-'+b,a+' − '+b,{kind:'subtract',item:'fish-swim',prompt:'Wie viele Fische bleiben?',a,b,answer:a-b,choices:numeric(a-b)});
-  const animalQuestions=[
-    // Retired after the 22 November review; null keeps later stable IDs.
-    null,
-    null,
-    ["Wer quakt am Teich?","frog","cat","dog"],
-    ["Wer macht Honig aus Nektar?","bee","cow","fish"],
-    ["Wer bellt?","dog-run","frog","snail"],
-    ["Wer miaut?","cat","fish","pig"],
-    ["Wer gibt uns Milch?","cow","bee","ant"],
-    ["Wer baut ein Netz?","spider","bird","cow"],
-    null,
-    ["Wen schützt ein Panzer?","tortoise","rabbit","bee"],
-    null,
-    ["Wer entsteht aus einer Raupe?","butterfly","pig","fish"],
-    ["Wer baut ein Nest im Baum?","bird","cow","pig"],
-    null,
-    ["Wer hat weiche Wolle?","sheep","fish","bee"],
-    ["Wer hat einen buschigen Schwanz?","squirrel","spider","cow"],
-    // 23 November: local animals of the Alps, woods and waters replace the savannah, zoo and polar animals.
-    ["Wer klettert auf steile Felsen?","alpine-ibex","snail","fish"],
-    ["Wer pfeift in den Bergen?","alpine-marmot","sheep","fish"],
-    ["Wer wühlt mit der Schnauze im Waldboden?","wild-boar","bird","fish"],
-    ["Welcher Vogel steht lange still im Wasser?","heron","forest-robin","forest-owl"],
-    ["Wer schwimmt im Bach und fängt Fische?","otter","cow","sheep"],
-    ["Wer hat durchsichtige Flügel?","dragonfly","snail","frog-sit"],
-    ["Welcher Vogel hat lange rote Beine?","stork","forest-robin","forest-owl"],
-    null,
-    ["Wer baut einen Damm aus Ästen?","beaver","cat","bee"]
-  ];
-  animalQuestions.forEach((q,i)=>{if(!q)return;const [text,answer,wrong,other]=q;add('friends-hedgehog','nature-question-'+i,text,{kind:'reading',prompt:'Welches Tier passt?',text,answer,choices:[answer,wrong,other]});});
   for(let friends=2;friends<=4;friends++)for(let each=1;each<=Math.floor(20/friends);each++){
     add('picnic',friends+'-'+each,friends+' Freunde, '+(friends*each)+' Beeren',{kind:'picnic',prompt:'Teile alle Beeren gerecht auf.',friends,each,total:friends*each,answer:each});
   }
@@ -218,26 +95,28 @@
     const word=w.replaceAll('-',''),parts=w.split('-');
     add('syllable','word-'+i,word,{kind:'syllable',prompt:'Sprich das Wort und trommle seine Silben.',word,picture,parts,answer:parts.length});
   });
-  // Every eligible vowel position is a different spelling task. Distractors share the answer's case, so a capital never gives it away.
-  // The wrong vowels rotate, so no vowel is offered only when it is the answer (23 Nov review).
-  const vowelSet=['a','e','i','o','u'];let vowelTurn=0;
-  // «e» is the most frequent gap, so it is also offered as a wrong choice for every other vowel.
-  const vowelChoices=answer=>{const lower=answer.toLowerCase(),others=vowelSet.filter(v=>v!==lower&&v!=='e'),k=vowelTurn++%others.length,wrong=lower==='e'?[others[k],others[(k+1)%others.length]]:['e',others[k]];return [answer,...wrong.map(v=>answer===lower?v:v.toUpperCase())];};
-  function vowelTasks(key,word,picture,keep=()=>true){
-    Array.from(word).forEach((answer,index)=>{if(!/[aeiou]/i.test(answer)||/(au|ei|ie|eu|äu)/i.test(word.slice(Math.max(0,index-1),index+2))||!keep(answer))return;add('vowels',key+'-'+index,word+' / Lücke '+(index+1),{kind:'vowels',prompt:'Welcher Buchstabe fehlt?',word,picture,index,answer,choices:vowelChoices(answer)});});
-  }
   // 25 Nov (owner, release review C-4): every word gets its own near-miss syllable instead of the same «ma».
   // It differs from a real syllable of the word by one sound, so the child has to read it. Tomate keeps «lo».
   const nearSyllable={Hase:'ho',Biber:'bo',Igel:'gal',Feder:'fa',Rose:'ra',Lupe:'li',Blume:'bla',Tanne:'ton',Apfel:'op',Raupe:'rei',Beere:'bie',Biene:'ba',Sonne:'sen',Schmetterling:'lang',Ameise:'mau',Banane:'no',Kamera:'mo',Nadel:'dal',Gabel:'bal',Glocke:'gla',Karotte:'rat',Wolke:'wal',Schaufel:'schei',Kuchen:'ko',Regen:'ro',Vogel:'va',Schnecke:'schna'};
   words.forEach(([w,picture],i)=>{
-    const word=w.replaceAll('-',''),parts=w.split('-'),choices=[picture,words[(i+4)%words.length][1],words[(i+9)%words.length][1]];
-    addMouseWord('read-word-word-'+i,word,picture,choices);
+    const word=w.replaceAll('-',''),parts=w.split('-');
     if(parts.length>1){const distractor=nearSyllable[word]||['ma','lo','su','ta','fe'].find(s=>!parts.some(p=>p.toLowerCase()===s)),chips=parts.concat(distractor);add('read-puzzle','word-'+i,word,{kind:'syllables',prompt:'Setze das Wort aus Silben zusammen.',word,picture,parts,chips,order:chips.map((_,n)=>n),answer:word});}
-    vowelTasks('word-'+i,word,picture);
   });
-  // More pictured words whose gap is a, i, o or u, so «e» is no longer the answer of most vowel tasks.
-  for(const [word,picture]of [['Hut','hat'],['Wurm','vocab-worm'],['Turm','vocab-tower'],['Hund','dog-run'],['Mund','rhyme-mouth'],['Buch','book'],['Topf','vocab-pot'],['Hose','trousers'],['Dose','tin'],['Kopf','vocab-head'],['Ball','ball'],['Nase','nose'],['Tisch','vocab-table'],['Birne','pear'],['Kirsche','cherry'],['Zitrone','lemon']])
-    vowelTasks('bild-'+word.toLowerCase(),word,picture,answer=>answer.toLowerCase()!=='e');
+  // Whole words with the Maus (owner, 31 Dec 2026): she lays the name of a thing from wooden letters. It replaces the single missing vowel.
+  // [word in syllables, what it is called at the end]; every thing is one of js/friends/boards/things.js.
+  const spelling=Object.fromEntries([['Ha-se','ein Hase'],['Ro-se','eine Rose'],['Lu-pe','eine Lupe'],['Nest','ein Nest'],['Nuss','eine Nuss'],['Pilz','ein Pilz'],['Baum','ein Baum'],['Blatt','ein Blatt'],['Blu-me','eine Blume'],['Fe-der','eine Feder'],['Ap-fel','ein Apfel'],['Bie-ne','eine Biene'],['Bee-re','eine Beere'],['Rau-pe','eine Raupe'],['Tan-ne','eine Tanne'],['Son-ne','die Sonne'],['Wol-ke','eine Wolke'],['Na-del','eine Nadel'],['Ga-bel','eine Gabel'],['A-mei-se','eine Ameise'],['Ba-na-ne','eine Banane'],['To-ma-te','eine Tomate'],['Glo-cke','eine Glocke'],['Ka-me-ra','eine Kamera'],['Ku-chen','ein Kuchen'],['Ka-rot-te','eine Karotte'],['Schne-cke','eine Schnecke'],['Schau-fel','eine Schaufel'],['Erd-bee-re','eine Erdbeere']].map(([w,name])=>[w.replaceAll('-',''),{parts:w.split('-'),name}]));
+  /** The letters in the grass lie in a fixed, mixed order, never so that they already read as the word. */
+  const mixed=(letters,word)=>{for(let seed=1;;seed++){const l=[...letters],r=R.rng(seed*7919+word.length);for(let i=l.length-1;i>0;i--){const k=Math.floor(r()*(i+1));[l[i],l[k]]=[l[k],l[i]];}const s=l.join('');if(![...s].some((c,i)=>i&&word.includes(s[i-1]+c)))return s;if(seed>400)return s;}};
+  // `gaps`: the word with _ where a letter is missing; `more`: letters that do not belong to it, mostly those one mixes up by ear;
+  // `open`: one long hollow without places, so that she finds out the length herself (owner's note on the Tanne).
+  const spell=(step,word,{gaps='',more='',open=false}={})=>{const {parts,name}=spelling[word],given=[...gaps].flatMap((c,i)=>c==='_'?[]:[i]),lay=[...word].filter((_,i)=>!given.includes(i));add('vowels',step+'-'+word.toLowerCase(),word,{kind:'letters',prompt:'Wie heisst das? Lege das Wort.',word,parts,name,...given.length?{given}:{},loose:mixed(lay.join('')+more,word),...open?{open}:{},answer:word});};
+  for(const [word,gaps,more]of [['Rose','R_s_','u'],['Hase','H_s_','i'],['Lupe','L_p_','o'],['Nest','N__t','a'],['Pilz','P_l_','e'],['Baum','B__m','i'],['Blume','Bl_m_','a'],['Feder','F_de_','n'],['Nadel','N_de_','o'],['Gabel','G_be_','i'],['Apfel','A__el','t'],['Wolke','W__ke','a']])spell('luecke',word,{gaps,more});
+  for(const [word,gaps,more]of [['Tanne','T__ne','m'],['Blume','Bl___','n'],['Wolke','Wo___','i'],['Raupe','R___e','o'],['Banane','Ba___e','m'],['Tomate','To___e','n']])spell('luecken',word,{gaps:word==='Tanne'?'T___e':gaps,more});
+  for(const word of ['Nuss','Hase','Rose','Lupe','Nest','Pilz','Baum'])spell('ganz',word);
+  for(const word of ['Apfel','Biene','Blatt','Blume','Beere','Feder','Gabel','Nadel','Raupe','Sonne','Wolke','Ameise','Kuchen','Kamera'])spell('ganz',word);
+  for(const [word,more]of [['Pilz','Bs'],['Wolke','gu'],['Raupe','ob'],['Baum','Po'],['Gabel','Kp'],['Feder','Vt'],['Nadel','tM'],['Apfel','bv'],['Banane','Pm'],['Tomate','Dd'],['Ameise','ay'],['Kuchen','Gg'],['Kamera','Gn'],['Blume','Po']])spell('mehr',word,{more});
+  for(const [word,more]of [['Tanne','D'],['Sonne','Z'],['Nuss','z'],['Blatt','dP'],['Beere','hP'],['Biene','hP'],['Glocke','gK']])spell('laenge',word,{more,open:true});
+  for(const [word,more]of [['Karotte','Gd'],['Schnecke','g'],['Schaufel','v'],['Erdbeere','h']])spell('lang',word,{more});
   // Fully authored routes (23 Nov review): in every Aufgabe the rocks block the straight way, so the Reh needs a detour of
   // at least two steps. Every free field stays reachable. The former opposite-corner routes never needed a detour.
   const routes=[
@@ -393,86 +272,82 @@
   }
   // Strip legacy generator bookkeeping: question identity belongs to the editorial item.
   for(const pool of Object.values(pools))for(const item of pool){delete item.question.id;delete item.question.round;}
-  // The colour of the target stays the same within each set; the competing colours change.
-  const flowerColours=[['rot','#bf5143'],['gelb','#deb845'],['blau','#5d91b4'],['rosa','#ce8a9b'],['weiss','#f8f4df'],['lila','#9874b1']];
-  for(const colour of flowerColours){
-    const others=flowerColours.filter(other=>other[0]!==colour[0]);
-    for(let i=0;i<others.length;i++){
-      const choices=[colour,others[i],others[(i+1)%others.length]];
-      add('colour-words',choices.map(choice=>choice[0]).join('-'),'Farbe '+colour[0]+' zwischen '+choices.slice(1).map(choice=>choice[0]).join(' und '),{kind:'colours',prompt:'Welche Blume passt zum Satz?',text:'Die Blume ist '+colour[0]+'.',answer:colour[0],choices});
-    }
-  }
-  // 24 Nov (owner): the six reading Rätsel are one Rätsel of Dachs. Every Aufgabe keeps its ID, so its
-  // review follows it (tools/puzzle-layout-compatibility.cjs «merge» edges). Prompts are harmonised by text
-  // type: word, sentence or question. Choice counts stay as authored (two-picture minimal pairs stay two).
-  const readingParts=['friends-badger','friends-deer','friends-hedgehog','friends-owl','friends-mouse','colour-words'];
-  const harmonised={'Welches Tier passt?':'Welches Bild passt zur Frage?','Welche Blume passt zum Satz?':'Welches Bild passt zum Satz?'};
-  pools['friends-badger']=readingParts.flatMap(id=>pools[id]||[]).map(it=>{if(harmonised[it.question.prompt])it.question.prompt=harmonised[it.question.prompt];return it;});
-  for(const id of readingParts.slice(1))delete pools[id];
-  // 25 Nov (owner and review notes): «Lesen und verstehen» keeps one Aufgabe per answer subject, so a word, a
-  // sentence and a question never show the same animal or thing (where an animal has short sentences, one sentence
-  // stays). Each colour sentence appears once, and «Wer hat Flecken im Fell?» is gone. Kept Aufgaben keep their IDs.
-  const retiredReading={
-    'colour-words':['blau-gelb-rosa','blau-lila-rot','blau-rosa-weiss','blau-weiss-lila','gelb-blau-rosa','gelb-lila-rot','gelb-rosa-weiss','gelb-weiss-lila','lila-blau-rosa','lila-gelb-blau','lila-rosa-weiss','lila-weiss-rot','rosa-blau-weiss','rosa-gelb-blau','rosa-lila-rot','rosa-weiss-lila','rot-blau-rosa','rot-lila-gelb','rot-rosa-weiss','rot-weiss-lila','weiss-blau-rosa','weiss-gelb-blau','weiss-lila-rot','weiss-rosa-lila'],
-    'friends-badger':['riddle-1','riddle-19'],
-    'friends-deer':['riddle-15','riddle-17','riddle-18','riddle-19','riddle-22','riddle-4','riddle-5','riddle-7','riddle-8','riddle-9'],
-    'friends-hedgehog':['nature-question-12','nature-question-15','nature-question-2','nature-question-4','nature-question-5','riddle-0','riddle-1','riddle-10','riddle-11','riddle-12','riddle-13','riddle-14','riddle-15','riddle-16','riddle-17','riddle-22','riddle-24','riddle-3','riddle-5','riddle-6','riddle-7','riddle-9'],
-    'friends-mouse':['friends-frog-animal-0','friends-frog-animal-1','friends-frog-animal-11','friends-frog-animal-12','friends-frog-animal-14','friends-frog-animal-15','friends-frog-animal-16','friends-frog-animal-17','friends-frog-animal-18','friends-frog-animal-19','friends-frog-animal-2','friends-frog-animal-20','friends-frog-animal-21','friends-frog-animal-23','friends-frog-animal-24','friends-frog-animal-3','friends-frog-animal-4','friends-frog-animal-5','friends-frog-animal-6','friends-frog-animal-7','friends-frog-animal-9','read-word-word-1','read-word-word-14','read-word-word-17','read-word-word-18','read-word-word-19','read-word-word-20','read-word-word-28','read-word-word-32','read-word-word-33','read-word-word-6','read-word-word-7','read-word-word-8','word-0','word-10','word-15','word-22','word-5','word-8'],
-    'friends-owl':['pair-0','pair-3','pair-4','pair-7','pair-8','sentence-0','sentence-1','sentence-10','sentence-12','sentence-14','sentence-3','sentence-5','sentence-7']
-  };
-  // Wrong pictures come from the same field as the answer (animal, plant, weather, place, food), so a fish or an egg
-  // never gives the answer away. None of them is also right.
-  const plausibleReading={
-    'friends-badger/riddle-2':['forest-mushroom','strawberry'],
-    'friends-badger/riddle-4':['hare-sit','mouse-sit'],
-    'friends-badger/riddle-5':['snowflake','rain'],
-    'friends-badger/riddle-6':['honey','chocolate'],
-    'friends-badger/riddle-7':['snowman','snowflake'],
-    'friends-badger/riddle-8':['nest','flower'],
-    'friends-badger/riddle-9':['forest-berry','forest-feather'],
-    'friends-badger/riddle-10':['rain','snowflake'],
-    'friends-badger/riddle-11':['leaf','sun'],
-    'friends-badger/riddle-12':['snail','caterpillar'],
-    'friends-badger/riddle-15':['apple','pear'],
-    'friends-badger/riddle-16':['moon','vocab-stone'],
-    'friends-badger/riddle-17':['pear','strawberry'],
-    'friends-badger/riddle-20':['sun','cloud'],
-    'friends-badger/riddle-21':['carrot','banana'],
-    'friends-badger/riddle-22':['spade','fork'],
-    'friends-badger/riddle-23':['sunflower','forest-mushroom'],
-    'friends-badger/riddle-24':['apple','banana'],
-    'friends-deer/riddle-1':['habitat-pond','ant-hill'],
-    'friends-deer/riddle-2':['forest-nut','vocab-worm'],
-    'friends-deer/riddle-3':['forest-nut','vocab-stone'],
-    'friends-deer/riddle-6':['forest-mushroom','leaf'],
-    'friends-deer/riddle-10':['spider','forest-owl'],
-    'friends-deer/riddle-12':['apple','pear'],
-    'friends-deer/riddle-21':['vocab-worm','honey'],
-    'friends-deer/riddle-23':['vocab-stone','forest-feather'],
-    'friends-deer/riddle-24':['leaf','forest-mushroom'],
-    'friends-hedgehog/riddle-2':['duck-swim','frog-sit'],
-    'friends-hedgehog/riddle-4':['caterpillar','ladybird'],
-    'friends-hedgehog/riddle-8':['bee','ant'],
-    'friends-hedgehog/riddle-18':['forest-robin','bird-sit'],
-    'friends-hedgehog/riddle-19':['forest-owl','squirrel-sit'],
-    'friends-hedgehog/riddle-20':['forest-robin','forest-woodpecker'],
-    'friends-hedgehog/riddle-21':['bird-sit','forest-owl'],
-    'friends-hedgehog/riddle-23':['badger-walk','mole'],
-    'friends-hedgehog/nature-question-3':['butterfly','ladybird'],
-    'friends-hedgehog/nature-question-6':['pig','dog'],
-    'friends-hedgehog/nature-question-7':['ant','ladybird'],
-    'friends-hedgehog/nature-question-9':['hedgehog','frog-sit'],
-    'friends-hedgehog/nature-question-11':['bee','dragonfly'],
-    'friends-hedgehog/nature-question-14':['cow','pig'],
-    'friends-hedgehog/nature-question-16':['cow','wild-boar'],
-    'friends-hedgehog/nature-question-17':['alpine-ibex','cow'],
-    'friends-hedgehog/nature-question-18':['roe-stand','hare-sit'],
-    'friends-hedgehog/nature-question-20':['beaver','frog-sit'],
-    'friends-hedgehog/nature-question-21':['butterfly','ladybird'],
-    'friends-hedgehog/nature-question-24':['otter','alpine-marmot']
-  };
-  // 25 Nov (owner, second request): only sentences and questions are read; the single-word Aufgaben are retired.
-  pools['friends-badger']=pools['friends-badger'].filter(it=>{const [home,key]=it.id.split('/');return home!=='friends-mouse'&&!retiredReading[home]?.includes(key);}).map(it=>{const wrong=plausibleReading[it.id];if(wrong)it.question.choices=[it.question.answer,...wrong];return it;});
+  // Read, then do it (owner, 30 Dec 2026): the Dachs writes where he would like to have his things, and she puts them there. It replaces the
+  // sentences and questions with pictures. [key, things with their first place (none: on the ground), {thing: place in the end}, text in
+  // parts with the things each part speaks of, further marks]. All other things stay where they are. `clues`: what she has to find out
+  // herself, because the text names it by a property, a place or a condition; `sit`: at the end the Dachs hops onto the bench and dozes off.
+  const stumpTop='Baumstumpf',onBench='auf der Bank',underBench='unter der Bank',inBasket='Korb',byStump='neben dem Baumstumpf',byBasket='neben dem Korb';
+  const tidying=[
+    // one thing, one place
+    ['gelb-korb',[['Feder'],['Blatt rot'],['Pilz'],['Blatt gelb']],{3:inBasket},[['Leg das gelbe Blatt in den Korb.',[3]]]],
+    ['kastanie-stumpf',[['Eichel'],['Nuss'],['Kastanie'],['Zapfen']],{2:stumpTop},[['Leg die Kastanie auf den Baumstumpf.',[2]]]],
+    ['himbeere-unter',[['Himbeere'],['Heidelbeere'],['Hagebutte'],['Feder']],{0:underBench},[['Leg die Himbeeren unter die Bank.',[0]]]],
+    ['klein-auf',[['Stein gross'],['Pilz'],['Ast'],['Stein klein']],{3:onBench},[['Leg den kleinen Stein auf die Bank.',[3]]]],
+    ['haus-neben',[['Schneckenhaus'],['Blatt braun'],['Eichel'],['Feder']],{0:byBasket},[['Leg das Schneckenhaus neben den Korb.',[0]]]],
+    ['ast-neben',[['Zapfen'],['Ast'],['Hagebutte'],['Stein']],{1:byStump},[['Der Ast kommt neben den Baumstumpf.',[1]]]],
+    ['eicheln-korb',[['Eichel'],['Kastanie'],['Nuss'],['Eichel']],{0:inBasket,3:inBasket},[['Leg die beiden Eicheln in den Korb.',[0,3]]]],
+    ['blume-auf',[['Feder'],['Himbeere'],['Gänseblümchen'],['Blatt rot']],{2:onBench},[['Das Gänseblümchen kommt auf die Bank.',[2]]]],
+    // two things, each named with its place
+    ['feder-pilz',[['Pilz'],['Eichel'],['Feder'],['Schneckenhaus']],{2:underBench,0:onBench},[['Leg die Feder unter die Bank',[2]],['und den Pilz auf die Bank.',[0]]]],
+    ['steine',[['Stein gross'],['Zapfen'],['Stein klein'],['Kastanie']],{2:byStump,0:inBasket},[['Der kleine Stein kommt neben den Baumstumpf,',[2]],['der grosse Stein kommt in den Korb.',[0]]]],
+    ['nuss-zapfen',[['Zapfen'],['Ast'],['Nuss'],['Eichel']],{2:inBasket,0:stumpTop},[['Leg die Nuss in den Korb',[2]],['und den Zapfen auf den Baumstumpf.',[0]]]],
+    ['rot-braun',[['Blatt gelb'],['Blatt braun'],['Feder'],['Blatt rot']],{3:onBench,1:underBench},[['Das rote Blatt kommt auf die Bank,',[3]],['das braune Blatt kommt unter die Bank.',[1]]]],
+    ['hagebutte-ast',[['Ast'],['Himbeere'],['Pilz'],['Hagebutte']],{3:byBasket,0:underBench},[['Die Hagebutten kommen neben den Korb.',[3]],['Der Ast kommt unter die Bank.',[0]]]],
+    ['beeren',[['Heidelbeere'],['Hagebutte'],['Himbeere'],['Nuss']],{2:inBasket,0:stumpTop},[['Leg die Himbeeren in den Korb',[2]],['und die Heidelbeeren auf den Baumstumpf.',[0]]]],
+    ['haus-blume',[['Gänseblümchen'],['Stein'],['Schneckenhaus'],['Feder']],{2:onBench,0:byStump},[['Das Schneckenhaus kommt auf die Bank',[2]],['und das Gänseblümchen neben den Baumstumpf.',[0]]]],
+    ['zwei-kastanien',[['Kastanie'],['Eichel'],['Kastanie'],['Nuss'],['Kastanie']],{0:inBasket,2:inBasket,1:underBench},[['Leg zwei Kastanien in den Korb',[0,2]],['und die Eichel unter die Bank.',[1]]]],
+    ['unter-nuss',[['Feder'],['Nuss'],['Kastanie'],['Ast']],{1:underBench,0:onBench},[['Unter die Bank kommt die Nuss.',[1]],['Auf die Bank kommt die Feder.',[0]]]],
+    ['korb-pilz',[['Hagebutte'],['Himbeere'],['Pilz'],['Zapfen']],{2:inBasket,0:stumpTop},[['In den Korb kommt der Pilz,',[2]],['auf den Baumstumpf kommen die Hagebutten.',[0]]]],
+    ['beide-unter',[['Kastanie'],['Zapfen'],['Schneckenhaus'],['Eichel']],{1:underBench,3:underBench},[['Der Zapfen und die Eichel',[1,3]],['kommen beide unter die Bank.',[]]]],
+    ['stein-blatt',[['Pilz'],['Blatt braun'],['Feder'],['Stein']],{3:byBasket,1:inBasket},[['Leg den Stein neben den Korb',[3]],['und das Blatt in den Korb.',[1]]]],
+    ['ast-kastanie',[['Kastanie'],['Eichel'],['Ast'],['Heidelbeere']],{2:onBench,0:byStump},[['Leg den Ast auf die Bank',[2]],['und die Kastanie neben den Baumstumpf.',[0]]]],
+    ['blume-haus',[['Schneckenhaus'],['Stein'],['Nuss'],['Gänseblümchen']],{3:stumpTop,0:byStump},[['Auf den Baumstumpf kommt das Gänseblümchen,',[3]],['neben den Baumstumpf kommt das Schneckenhaus.',[0]]]],
+    ['grosse-steine',[['Stein gross'],['Stein klein'],['Zapfen'],['Stein gross']],{0:underBench,3:underBench,1:onBench},[['Die grossen Steine kommen unter die Bank,',[0,3]],['der kleine Stein kommt auf die Bank.',[1]]]],
+    // three things, or things that already lie somewhere
+    ['aus-dem-korb',[['Nuss',inBasket],['Hagebutte',inBasket],['Zapfen',onBench],['Nuss']],{0:byBasket,2:underBench},[['Nimm die Nuss aus dem Korb und leg sie neben den Korb.',[0]],['Der Zapfen kommt unter die Bank.',[2]]]],
+    ['alle-blaetter',[['Blatt gelb'],['Feder'],['Blatt rot'],['Blatt braun']],{0:inBasket,3:inBasket,2:stumpTop},[['Alle Blätter kommen in den Korb, nur das rote nicht.',[0,3]],['Es kommt auf den Baumstumpf.',[2]]]],
+    ['tauschen-zapfen',[['Zapfen',stumpTop],['Pilz',underBench],['Eichel',onBench],['Stein']],{0:underBench,1:stumpTop},[['Der Zapfen und der Pilz',[0,1]],['tauschen ihre Plätze.',[]]]],
+    ['tauschen-feder',[['Himbeere',inBasket],['Feder',underBench],['Nuss',onBench],['Ast']],{0:underBench,1:inBasket},[['Die Himbeeren und die Feder',[0,1]],['tauschen ihre Plätze.',[]]]],
+    ['muede',[['Nuss',onBench],['Pilz',onBench],['Feder',onBench]],{0:inBasket,1:underBench,2:underBench},[['Der Dachs ist müde und will auf die Bank.',[]],['Leg die Nuss in den Korb',[0]],['und alles andere unter die Bank.',[1,2]]],{sit:true}],
+    ['feder-vom-stumpf',[['Feder',stumpTop],['Kastanie'],['Stein'],['Himbeere']],{0:inBasket,2:stumpTop},[['Nimm die Feder vom Baumstumpf und leg sie in den Korb.',[0]],['Leg den Stein auf den Baumstumpf.',[2]]]],
+    ['nur-nuesse',[['Nuss',inBasket],['Zapfen',inBasket],['Nuss',inBasket],['Feder',inBasket]],{1:onBench,3:onBench},[['Im Korb bleiben nur die Nüsse.',[0,2]],['Alles andere kommt auf die Bank.',[1,3]]]],
+    ['drei-in-korb',[['Nuss'],['Eichel'],['Feder'],['Kastanie'],['Ast']],{1:inBasket,0:inBasket,3:inBasket,2:onBench},[['Leg die Eichel, die Nuss und die Kastanie in den Korb.',[1,0,3]],['Die Feder kommt auf die Bank.',[2]]]],
+    ['stumpf-und-bank',[['Pilz',stumpTop],['Heidelbeere',onBench],['Hagebutte',onBench],['Stein']],{0:inBasket,1:inBasket,2:inBasket},[['Räum den Baumstumpf und die Bank leer.',[]],['Alles, was dort liegt, kommt in den Korb.',[0,1,2]]]],
+    ['oben-unten',[['Ast',underBench],['Feder',onBench],['Schneckenhaus',underBench],['Pilz']],{0:onBench,2:onBench,1:underBench},[['Was unter der Bank liegt, kommt auf die Bank.',[0,2]],['Was auf der Bank liegt, kommt unter die Bank.',[1]]]],
+    ['kastanien-verteilen',[['Kastanie',inBasket],['Kastanie',inBasket],['Kastanie',inBasket],['Nuss',inBasket]],{0:stumpTop,1:underBench},[['Nimm zwei Kastanien aus dem Korb.',[0,1]],['Leg eine auf den Baumstumpf und eine unter die Bank.',[]]]],
+    ['nur-die-blume',[['Eichel'],['Gänseblümchen'],['Heidelbeere'],['Blatt gelb']],{0:onBench,2:onBench,3:onBench},[['Das Gänseblümchen bleibt liegen.',[1]],['Alles andere kommt auf die Bank.',[0,2,3]]]],
+    ['pilz-zapfen',[['Pilz',onBench],['Zapfen',stumpTop],['Eichel'],['Feder']],{0:inBasket,1:onBench},[['Der Pilz kommt von der Bank in den Korb.',[0]],['Der Zapfen kommt vom Baumstumpf auf die Bank.',[1]]]],
+    ['gehoert',[['Schneckenhaus',stumpTop],['Hagebutte'],['Blatt braun'],['Himbeere']],{0:inBasket,1:stumpTop},[['Das Schneckenhaus gehört in den Korb.',[0]],['Auf dem Baumstumpf sollen die Hagebutten liegen.',[1]]]],
+    // one thing to find out
+    ['vogel',[['Schneckenhaus',onBench],['Feder',onBench],['Ast',onBench],['Pilz']],{1:inBasket},[['Auf der Bank liegt etwas, das ein Vogel verloren hat.',[1]],['Leg es in den Korb.',[]]],{clues:1}],
+    ['pilz-auf-stumpf',[['Schneckenhaus',stumpTop],['Ast'],['Pilz',onBench],['Kastanie']],{1:inBasket},[['Liegt ein Pilz auf dem Baumstumpf? Dann leg den Ast unter die Bank.',[0]],['Wenn nicht, leg den Ast in den Korb.',[1]]],{clues:1}],
+    ['schnecke',[['Stein'],['Nuss'],['Schneckenhaus'],['Eichel']],{2:byStump},[['Hier wohnte einmal ein kleines Tier.',[2]],['Leg sein Haus neben den Baumstumpf.',[]]],{clues:1}],
+    ['zwei-beeren',[['Stein'],['Himbeere'],['Feder'],['Heidelbeere'],['Zapfen']],{1:onBench,3:onBench},[['Der Dachs hat Hunger.',[]],['Leg ihm alle Beeren auf die Bank.',[1,3]]],{clues:1}],
+    ['korb-leer',[['Nuss',inBasket],['Feder'],['Zapfen'],['Stein']],{2:onBench},[['Ist der Korb leer? Dann leg den Zapfen hinein.',[0]],['Wenn nicht, leg den Zapfen auf die Bank.',[2]]],{clues:1}],
+    ['etwas-unter',[['Stein',underBench],['Blatt gelb'],['Hagebutte'],['Eichel',onBench]],{1:inBasket},[['Liegt etwas unter der Bank? Dann leg das Blatt in den Korb.',[0,1]],['Wenn nicht, leg es auf den Baumstumpf.',[]]],{clues:1}],
+    ['mehr-kastanien',[['Kastanie',onBench],['Kastanie',inBasket],['Pilz'],['Kastanie',inBasket],['Kastanie',inBasket]],{2:inBasket},[['Schau auf die Bank und in den Korb.',[0,1,3,4]],['Leg den Pilz dorthin, wo mehr Kastanien liegen.',[2]]],{clues:1}],
+    ['herbst',[['Stein'],['Kastanie'],['Blatt gelb'],['Schneckenhaus']],{2:byBasket},[['Es ist flach und fällt im Herbst vom Baum.',[2]],['Leg es neben den Korb.',[]]],{clues:1}],
+    ['schwer',[['Feder'],['Eichel'],['Stein gross'],['Blatt braun']],{2:underBench},[['Das schwerste Ding kommt unter die Bank.',[2]]],{clues:1}],
+    ['blume-falsch',[['Gänseblümchen',underBench],['Ast',underBench],['Feder'],['Hagebutte']],{0:stumpTop},[['Unter der Bank liegt eine Blume.',[0]],['Leg sie auf den Baumstumpf.',[]]],{clues:1}],
+    ['blau',[['Hagebutte',onBench],['Heidelbeere',onBench],['Himbeere',onBench],['Ast']],{1:inBasket},[['Etwas auf der Bank ist blau.',[1]],['Leg es in den Korb.',[]]],{clues:1}],
+    ['wo-die-feder',[['Zapfen'],['Feder',underBench],['Nuss',inBasket],['Stein',onBench]],{0:underBench},[['Leg den Zapfen dorthin,',[0]],['wo schon eine Feder liegt.',[1]]],{clues:1}],
+    ['alles-rote',[['Blatt gelb'],['Hagebutte'],['Zapfen'],['Himbeere'],['Blatt rot']],{1:inBasket,3:inBasket,4:inBasket},[['Alles, was rot ist, kommt in den Korb.',[1,3,4]]],{clues:1}],
+    ['zur-feder',[['Zapfen'],['Schneckenhaus',stumpTop],['Feder',onBench],['Nuss']],{1:onBench,0:stumpTop},[['Das Schneckenhaus kommt zur Feder auf die Bank.',[1]],['Der Zapfen kommt dorthin, wo das Schneckenhaus war.',[0]]],{clues:1}],
+    ['zu-den-anderen',[['Zapfen',inBasket],['Nuss'],['Zapfen',inBasket],['Zapfen'],['Feder']],{3:inBasket},[['Ein Zapfen ist nicht bei den anderen.',[3]],['Leg ihn zu ihnen.',[0,2]]],{clues:1}],
+    // two things to find out
+    ['eiche',[['Zapfen'],['Eichel'],['Kastanie'],['Himbeere'],['Stein']],{1:underBench,3:stumpTop},[['Unter die Bank kommt, was an der Eiche wächst.',[1]],['Auf den Baumstumpf kommt, was man essen kann und rot ist.',[3]]],{clues:2}],
+    ['etwas-rotes',[['Pilz',onBench],['Hagebutte',onBench],['Ast'],['Feder']],{1:inBasket},[['Liegt etwas Rotes auf der Bank? Dann leg es in den Korb.',[1]],['Wenn nicht, leg den Ast auf die Bank.',[]]],{clues:2}],
+    ['zu-viel',[['Nuss',onBench],['Feder',onBench],['Ast',onBench]],{0:inBasket,2:inBasket},[['Auf der Bank bleibt nur, was ein Vogel verloren hat.',[1]],['Alles andere kommt in den Korb.',[0,2]]],{clues:2}],
+    ['beeren-blaetter',[['Himbeere'],['Blatt rot'],['Stein'],['Heidelbeere'],['Blatt braun']],{0:inBasket,3:inBasket,1:underBench,4:underBench},[['Die Beeren kommen in den Korb,',[0,3]],['die Blätter kommen unter die Bank.',[1,4]],['Der Rest bleibt liegen.',[2]]],{clues:2}],
+    ['schlafen',[['Hagebutte',onBench],['Zapfen',onBench],['Blatt rot',onBench]],{0:inBasket,2:inBasket,1:underBench},[['Der Dachs will auf der Bank schlafen.',[]],['Alles Rote kommt in den Korb,',[0,2]],['der Rest kommt unter die Bank.',[1]]],{clues:2,sit:true}],
+    ['zwei-gleiche',[['Eichel',inBasket],['Nuss',inBasket],['Eichel',inBasket],['Pilz']],{0:stumpTop,2:underBench},[['Im Korb sind zwei gleiche Dinge.',[0,2]],['Leg eines davon auf den Baumstumpf und das andere unter die Bank.',[]]],{clues:2}],
+    ['blueht',[['Nuss'],['Stein'],['Gänseblümchen'],['Feder'],['Blatt braun']],{2:onBench,0:inBasket},[['Auf die Bank kommt, was blüht.',[2]],['In den Korb kommt, was das Eichhörnchen frisst.',[0]]],{clues:2}],
+    ['nuesse-zaehlen',[['Nuss',inBasket],['Pilz'],['Nuss',inBasket],['Ast']],{1:underBench},[['Sind im Korb mehr als zwei Nüsse?',[0,2]],['Dann leg den Pilz auf den Baumstumpf. Wenn nicht, leg ihn unter die Bank.',[1]]],{clues:2}],
+    ['nur-blaetter',[['Blatt gelb',onBench],['Kastanie',onBench],['Blatt rot',onBench],['Stein']],{1:stumpTop},[['Auf der Bank dürfen nur Blätter liegen.',[0,2]],['Was nicht dorthin gehört, kommt auf den Baumstumpf.',[1]]],{clues:2}],
+    ['jetzt',[['Blatt gelb',stumpTop],['Kastanie',underBench],['Ast',onBench],['Feder']],{0:inBasket,1:stumpTop},[['Was auf dem Baumstumpf liegt, kommt in den Korb.',[0]],['Was unter der Bank liegt, kommt auf den Baumstumpf.',[1]]],{clues:2}],
+    ['leicht-schwer',[['Zapfen'],['Stein gross'],['Kastanie'],['Feder']],{3:stumpTop,1:underBench},[['Das leichteste Ding kommt auf den Baumstumpf,',[3]],['das schwerste kommt unter die Bank.',[1]]],{clues:2}],
+  ];
+  for(const [key,things,goal,parts,more]of tidying){const text=parts.map(p=>p[0]).join(' ');add('friends-badger','leg-'+key,text,{kind:'tidy',prompt:'Lies und leg alles an seinen Platz.',text,parts,things,answer:goal,...more});}
   // Version 14 (owner, 28 Dec 2026): plus and minus are one Rätsel, the pool of the Fisch. Every Aufgabe keeps its ID.
   pools.add.push(...pools.subtract);delete pools.subtract;
   // Version 14 (owner, 28 Dec 2026: the rows are easier than the patterns): Reihen ergänzen is the beginning of Muster fortsetzen.

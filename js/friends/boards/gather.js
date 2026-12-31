@@ -11,7 +11,7 @@ export const BASKET = {a: .84, b: .43, h: .23, floor: .105};
 const ROW = [{y: .47, z: -.50}, {y: .17, z: .02}], bank = (x, z) => { const a = Math.abs(x), side = sm(1.66, 1.10, a + .07 * Math.sin(z * 5 + x * 2)), up = sm(1.40 - .16 * z, 1.02, a + .05 * Math.sin(z * 7 + x)), low = sm(.42, .12, z + .035 * Math.sin(x * 6) + .10 * a * a * .5), high = sm(-.12, -.38, z + .035 * Math.sin(x * 5 + 1)) * sm(-2.05, -1.68, z); return side * ROW[1].y * low * sm(-2.1, -1.66, z) + up * (ROW[0].y - ROW[1].y) * high + .035 * side * high * Math.cos(x * 1.4); };
 const UP = 3.4, T_FLY = .56, SLOTS = [[-.19, -.15], [.19, -.15], [-.56, -.13], [.56, -.13], [-.37, .17], [.02, .19], [.40, .17], [-.72, .08]];
 
-function basket({P}) {
+export function basket({P}) {
   const g = new THREE.Group(), {a, b, h} = BASKET, N = 40, willow = P.std({color: '#b98346', roughness: .7}), dark = P.std({color: '#94602f', roughness: .75}), pale = P.std({color: '#d0a062', roughness: .7}), mesh = (t, m) => { const o = new THREE.Mesh(t, m); g.add(o); return o; };
   const wide = y => .86 + .16 * Math.sin(clamp(y / h) * 1.35), oval = (w, y, out = 0) => { const k = wide(y); return V(Math.cos(w) * (a * k + out), y, Math.sin(w) * (b * k + out)); };
   const tube = (f, n, r, m, sides = 6) => mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({length: n}, (_, i) => f(i / n)), true), n * 2, r, sides, true), m);

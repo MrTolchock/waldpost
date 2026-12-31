@@ -597,3 +597,13 @@ Andreas in der Rätsel-Prüfung: «Improve graphics of the scene and the objects
 ## Scharfe Schrift im Wald, Walduhr (29. Dezember 2026)
 
 Bemerkungen von Andreas aus der Rätsel-Prüfung. *Liste des Igels, Zahlen der Waage*: Die Schrift steht nicht mehr im 3D-Bild, sondern liegt mit allen Bildpunkten des Geräts darüber und folgt ihrem Ding (`pen.js`); Schrift, Grösse und Ort sind gleich geblieben. *Walduhr*: Der Waldkauz schwingt mit dem Ast mit. Fuchs steht neben der Uhr statt halb dahinter, auf dem Telefon hängt sie dafür weiter links; gemessen über alle fünf Gesten bei 390×664 und 1180×820, der kleinste Abstand ist 5 cm auf dem Telefon und knapp 1 cm beim Tanz auf dem Tablet. Nach drei verschiedenen falschen Zeiten gehen die Zeiger selbst auf die richtige, dann folgt die nächste Aufgabe; ebenso bei Silben trommeln, der Liste des Igels und dem Legen von Kastanien, wo sich die richtige Antwort nach drei falschen Versuchen selbst zeigt. Die Knoten der Seile am Ast waren weiss und sind jetzt aus Schnur. Ein einzelner fehlerhafter Bildpunkt des Waldes wird in der Unschärfe nicht mehr zu einer hellen Scheibe.
+
+
+## 30 December 2026: in front of the Dachs's home
+
+*Lesen und verstehen* left the painted page for the forest. Stump and basket are those of the Igel's Rätsel, the bench is half a trunk on two pieces of wood. One mushroom and one chestnut stand alone here, because the text names one. The text is left-aligned and keeps one size and height (128 px, on a phone 150 px). Every Aufgabe was played in the game at 1180×820 and 390×720: text, check mark and things stand on the screen, nothing is covered. Not checked: speed on iPad A16 and iPhone 13, sounds by ear.
+
+
+## 31 December 2026: at the edge of the Maus's meadow
+
+*Wörter aus Buchstaben legen* replaces *Einen Vokal ergänzen* and plays in the forest. Stump and twigs are those of the other Rätsel in the forest, the things are those of the drum; only the raspberries became a single one, because the word says «Beere». Where the length of the word is not given, the log has one long hollow instead of places. Every Aufgabe was played in the game at 1180×820 and 390×720 with drawing, tapping and wrong tries: text, check mark and letters stand on the screen, nothing is covered. Not checked: speed on iPad A16 and iPhone 13, sounds by ear.

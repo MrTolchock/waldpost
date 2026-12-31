@@ -18,9 +18,9 @@
     robot:{'1.1':'Das Reh Schritt für Schritt führen','1.2':'Einen Weg bis 5 Schritte planen','1.3':'Einen Weg bis 7 Schritte planen','1.4':'Lange Wege mit Umweg planen'},
     'friends-bird':{'1.1':'Reime hören'},
     syllable:{'1.1':'Silben bei kurzen Wörtern trommeln','1.2':'Drei Silben trommeln','1.3':'Vier oder fünf Silben trommeln'},
-    vowels:{'1.2':'Vokale in kurzen Wörtern','1.3':'Vokale in Wörtern bis 6 Buchstaben','1.4':'Vokale in langen Wörtern'},
+    vowels:{'1.2':'Zwei fehlende Buchstaben in ein Wort legen','1.3':'Kurze Wörter aus Buchstaben legen','1.4':'Wörter aus fünf oder sechs Buchstaben legen','2.1':'Die richtigen Buchstaben für ein Wort auswählen','2.2':'Lange Wörter und Wörter mit doppelten Buchstaben schreiben'},
     'read-puzzle':{'1.2':'Wörter aus zwei Silben lesen','1.3':'Wörter aus drei Silben lesen'},
-    'friends-badger':{'1.2':'Farbsätze lesen','1.3':'Kurze Sätze und Fragen lesen','1.4':'Längere Fragen lesen'},
+    'friends-badger':{'1.2':'Einen kurzen Satz lesen und danach handeln','1.3':'Zwei Anweisungen lesen und ausführen','1.4':'Mehrere Anweisungen genau lesen und ausführen','2.1':'Beim Lesen selbst herausfinden, was gemeint ist','2.2':'Bedingungen und Umschreibungen lesen und verstehen'},
     treasure:{M1:'Drei oder vier Dinge einer Liste merken',M2:'Fünf Dinge einer Liste merken',M3:'Sechs Dinge einer Liste merken'},
     hide:{M1:'Drei Verstecke merken',M2:'Vier Verstecke merken',M3:'Fünf Verstecke merken'}
   };

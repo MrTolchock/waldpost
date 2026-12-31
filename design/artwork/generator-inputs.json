@@ -3385,9 +3385,7 @@
           "tokens": [
             "🌻"
           ],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "ant",
@@ -3406,8 +3404,6 @@
             "🐜"
           ],
           "usedBy": [
-            "friends-badger",
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -3462,8 +3458,6 @@
           },
           "tokens": [],
           "usedBy": [
-            "friends-badger",
-            "vowels",
             "read-puzzle"
           ]
         }
@@ -3536,8 +3530,7 @@
             "🐕"
           ],
           "usedBy": [
-            "friends-bird",
-            "friends-badger"
+            "friends-bird"
           ]
         },
         {
@@ -3613,8 +3606,6 @@
             "🦔"
           ],
           "usedBy": [
-            "friends-badger",
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -3673,8 +3664,6 @@
           ],
           "usedBy": [
             "friends-bird",
-            "friends-badger",
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -3696,8 +3685,6 @@
           ],
           "usedBy": [
             "friends-bird",
-            "friends-badger",
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -3717,9 +3704,7 @@
           "tokens": [
             "🕷️"
           ],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "butterfly",
@@ -3738,8 +3723,6 @@
             "🦋"
           ],
           "usedBy": [
-            "friends-badger",
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -3760,8 +3743,6 @@
             "🐛"
           ],
           "usedBy": [
-            "friends-badger",
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -3781,9 +3762,7 @@
           "tokens": [
             "🐞"
           ],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "cow",
@@ -3803,8 +3782,7 @@
             "🐮"
           ],
           "usedBy": [
-            "friends-bird",
-            "friends-badger"
+            "friends-bird"
           ]
         },
         {
@@ -3823,9 +3801,7 @@
           "tokens": [
             "🐑"
           ],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "pig",
@@ -3843,9 +3819,7 @@
           "tokens": [
             "🐷"
           ],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         }
       ],
       "kind": "learning-sheet",
@@ -4005,8 +3979,6 @@
             "🦫"
           ],
           "usedBy": [
-            "friends-badger",
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -4116,9 +4088,7 @@
           "tokens": [
             "🐢"
           ],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "tram",
@@ -4272,9 +4242,7 @@
             "height": 313.5
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "plant",
@@ -4311,9 +4279,7 @@
             "💧",
             "🌊"
           ],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "rain",
@@ -4332,8 +4298,6 @@
             "🌧️"
           ],
           "usedBy": [
-            "friends-badger",
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -4354,8 +4318,6 @@
             "☁️"
           ],
           "usedBy": [
-            "friends-badger",
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -4376,9 +4338,7 @@
             "🌇",
             "🌄"
           ],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "bucket",
@@ -4470,10 +4430,7 @@
           "tokens": [
             "🪺"
           ],
-          "usedBy": [
-            "friends-badger",
-            "vowels"
-          ]
+          "usedBy": []
         },
         {
           "id": "chick",
@@ -4492,9 +4449,7 @@
             "🐣",
             "🐤"
           ],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "cocoon",
@@ -4512,9 +4467,7 @@
           "tokens": [
             "🟤"
           ],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "leaf",
@@ -4535,9 +4488,7 @@
             "🍂",
             "🍁"
           ],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "fire-engine",
@@ -5934,9 +5885,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "vowels"
-          ]
+          "usedBy": []
         },
         {
           "id": "plum",
@@ -5984,9 +5933,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "vowels"
-          ]
+          "usedBy": []
         },
         {
           "id": "walnut",
@@ -6003,8 +5950,7 @@
           },
           "tokens": [],
           "usedBy": [
-            "friends-bird",
-            "vowels"
+            "friends-bird"
           ]
         }
       ],
@@ -7447,9 +7393,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "white-clover",
@@ -7832,9 +7776,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "grasshopper",
@@ -8010,9 +7952,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "stork",
@@ -8028,9 +7968,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "dipper",
@@ -8062,9 +8000,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         }
       ],
       "manifest": "design/illustrations/expansion-meadow-pond.json",
@@ -8676,9 +8612,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "butterfly-chrysalis",
@@ -9849,9 +9783,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "juniper-berry",
@@ -11344,9 +11276,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "icicle",
@@ -11362,9 +11292,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "snowball",
@@ -14406,9 +14334,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "boar-piglet",
@@ -14504,9 +14430,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "shrew",
@@ -14602,9 +14526,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "alpine-marmot",
@@ -14620,9 +14542,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "field-vole",
@@ -14832,9 +14752,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "fox-den-entrance",
@@ -14850,9 +14768,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "badger-sett",
@@ -14868,9 +14784,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "ant-hill",
@@ -14886,9 +14800,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "beaver-lodge",
@@ -14904,9 +14816,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "bird-nest-empty",
@@ -15326,9 +15236,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "violet-flower",
@@ -15360,9 +15268,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         }
       ],
       "manifest": "design/illustrations/expansion-woodland-trees.json",
@@ -15849,7 +15755,6 @@
           "tokens": [],
           "usedBy": [
             "friends-bird",
-            "friends-badger",
             "picnic"
           ]
         },
@@ -15867,9 +15772,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "mouse-sleep",
@@ -15885,9 +15788,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "bird-fly",
@@ -15903,9 +15804,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "bird-sit",
@@ -15922,9 +15821,7 @@
           },
           "tokens": [],
           "usedBy": [
-            "friends-badger",
             "picnic",
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -15943,9 +15840,7 @@
           },
           "tokens": [],
           "usedBy": [
-            "friends-bird",
-            "friends-badger",
-            "vowels"
+            "friends-bird"
           ]
         },
         {
@@ -15962,9 +15857,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "hare-sit",
@@ -15982,8 +15875,6 @@
           "tokens": [],
           "usedBy": [
             "friends-bird",
-            "friends-badger",
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -16001,9 +15892,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "fox-run",
@@ -16019,9 +15908,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "cat-sleep",
@@ -16037,9 +15924,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "cat-sit",
@@ -16055,9 +15940,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "dog-run",
@@ -16073,10 +15956,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger",
-            "vowels"
-          ]
+          "usedBy": []
         },
         {
           "id": "dog-sleep",
@@ -16093,8 +15973,7 @@
           },
           "tokens": [],
           "usedBy": [
-            "friends-bird",
-            "friends-badger"
+            "friends-bird"
           ]
         },
         {
@@ -16111,9 +15990,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "duck-fly",
@@ -16129,9 +16006,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         }
       ],
       "priorPreparationManifest": "design/illustrations/forest-actions.json",
@@ -16273,7 +16148,6 @@
           ],
           "usedBy": [
             "friends-bird",
-            "friends-badger",
             "friends-ibex",
             "robot",
             "hide",
@@ -16295,8 +16169,6 @@
           },
           "tokens": [],
           "usedBy": [
-            "friends-badger",
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -16315,11 +16187,9 @@
           },
           "tokens": [],
           "usedBy": [
-            "friends-badger",
             "picnic",
             "robot",
             "neighbours",
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -16339,13 +16209,11 @@
           "tokens": [],
           "usedBy": [
             "friends-bird",
-            "friends-badger",
             "friends-ibex",
             "picnic",
             "robot",
             "neighbours",
             "mirror",
-            "vowels",
             "read-puzzle",
             "hide",
             "bridge"
@@ -16367,9 +16235,7 @@
           "tokens": [],
           "usedBy": [
             "friends-bird",
-            "friends-badger",
             "friends-ibex",
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -16389,10 +16255,8 @@
           "tokens": [],
           "usedBy": [
             "friends-bird",
-            "friends-badger",
             "friends-ibex",
             "robot",
-            "vowels",
             "read-puzzle",
             "bridge"
           ]
@@ -16411,10 +16275,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger",
-            "vowels"
-          ]
+          "usedBy": []
         },
         {
           "id": "forest-flower",
@@ -16432,13 +16293,11 @@
           "tokens": [],
           "usedBy": [
             "friends-bird",
-            "friends-badger",
             "friends-ibex",
             "picnic",
             "robot",
             "neighbours",
             "mirror",
-            "vowels",
             "read-puzzle",
             "hide",
             "bridge"
@@ -16458,9 +16317,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "forest-rose",
@@ -16478,8 +16335,6 @@
           "tokens": [],
           "usedBy": [
             "friends-bird",
-            "friends-badger",
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -16651,9 +16506,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "squirrel-run",
@@ -16669,9 +16522,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "hedgehog-walk",
@@ -16687,9 +16538,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "hedgehog-sleep",
@@ -16705,9 +16554,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "badger-walk",
@@ -16723,9 +16570,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "badger-sleep",
@@ -16741,9 +16586,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "roe-stand",
@@ -16759,9 +16602,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "roe-run",
@@ -16777,9 +16618,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "frog-sit",
@@ -16795,9 +16634,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "frog-jump",
@@ -16813,9 +16650,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "forest-woodpecker",
@@ -16831,9 +16666,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "forest-bat",
@@ -16849,9 +16682,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "forest-owl",
@@ -16867,9 +16698,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "forest-robin",
@@ -16885,9 +16714,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "forest-lynx",
@@ -16919,9 +16746,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         }
       ],
       "priorPreparationManifest": "design/illustrations/forest-wildlife.json",
@@ -17691,9 +17516,7 @@
           "tokens": [
             "🍯"
           ],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "cheese",
@@ -17825,9 +17648,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "puzzle-flower-gelb",
@@ -17843,9 +17664,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "puzzle-flower-blau",
@@ -17861,9 +17680,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "puzzle-flower-rosa",
@@ -17879,9 +17696,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "puzzle-flower-weiss",
@@ -17897,9 +17712,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "puzzle-flower-lila",
@@ -17915,9 +17728,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         }
       ],
       "manifest": "design/illustrations/puzzle-flowers.json",
@@ -18028,9 +17839,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         }
       ],
       "manifest": "design/illustrations/puzzle-garden.json",
@@ -18130,8 +17939,7 @@
           },
           "tokens": [],
           "usedBy": [
-            "friends-bird",
-            "vowels"
+            "friends-bird"
           ]
         },
         {
@@ -18185,8 +17993,7 @@
           },
           "tokens": [],
           "usedBy": [
-            "friends-bird",
-            "friends-badger"
+            "friends-bird"
           ]
         },
         {
@@ -18222,8 +18029,7 @@
           },
           "tokens": [],
           "usedBy": [
-            "friends-bird",
-            "vowels"
+            "friends-bird"
           ]
         },
         {
@@ -18241,9 +18047,7 @@
           },
           "tokens": [],
           "usedBy": [
-            "friends-bird",
-            "friends-badger",
-            "vowels"
+            "friends-bird"
           ]
         },
         {
@@ -18261,8 +18065,7 @@
           },
           "tokens": [],
           "usedBy": [
-            "friends-bird",
-            "vowels"
+            "friends-bird"
           ]
         },
         {
@@ -18280,8 +18083,7 @@
           },
           "tokens": [],
           "usedBy": [
-            "friends-bird",
-            "vowels"
+            "friends-bird"
           ]
         },
         {
@@ -18559,9 +18361,7 @@
             "height": 320
           },
           "tokens": [],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "squirrel-nut",
@@ -18751,8 +18551,7 @@
           },
           "tokens": [],
           "usedBy": [
-            "friends-bird",
-            "vowels"
+            "friends-bird"
           ]
         },
         {
@@ -18985,8 +18784,7 @@
             "👃"
           ],
           "usedBy": [
-            "friends-bird",
-            "vowels"
+            "friends-bird"
           ]
         },
         {
@@ -19044,8 +18842,7 @@
             "🥫"
           ],
           "usedBy": [
-            "friends-bird",
-            "vowels"
+            "friends-bird"
           ]
         },
         {
@@ -19065,8 +18862,7 @@
             "👖"
           ],
           "usedBy": [
-            "friends-bird",
-            "vowels"
+            "friends-bird"
           ]
         },
         {
@@ -19087,7 +18883,6 @@
             "🔍"
           ],
           "usedBy": [
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -19144,8 +18939,6 @@
             "🍌"
           ],
           "usedBy": [
-            "friends-badger",
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -19166,7 +18959,6 @@
             "🍅"
           ],
           "usedBy": [
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -19239,7 +19031,6 @@
             "📷"
           ],
           "usedBy": [
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -19278,7 +19069,6 @@
             "🪡"
           ],
           "usedBy": [
-            "vowels",
             "read-puzzle"
           ]
         }
@@ -19350,10 +19140,7 @@
           "tokens": [
             "🍐"
           ],
-          "usedBy": [
-            "friends-badger",
-            "vowels"
-          ]
+          "usedBy": []
         },
         {
           "id": "snowman",
@@ -19371,9 +19158,7 @@
           "tokens": [
             "⛄"
           ],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "heart",
@@ -19412,8 +19197,7 @@
             "📚"
           ],
           "usedBy": [
-            "friends-bird",
-            "vowels"
+            "friends-bird"
           ]
         },
         {
@@ -19470,8 +19254,7 @@
             "🌳"
           ],
           "usedBy": [
-            "friends-bird",
-            "friends-badger"
+            "friends-bird"
           ]
         },
         {
@@ -19491,7 +19274,6 @@
             "🍰"
           ],
           "usedBy": [
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -19511,9 +19293,7 @@
           "tokens": [
             "🍓"
           ],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "grapes",
@@ -19568,8 +19348,7 @@
             "⛵"
           ],
           "usedBy": [
-            "friends-bird",
-            "friends-badger"
+            "friends-bird"
           ]
         },
         {
@@ -19590,8 +19369,7 @@
             "🎩"
           ],
           "usedBy": [
-            "friends-bird",
-            "vowels"
+            "friends-bird"
           ]
         },
         {
@@ -19611,8 +19389,7 @@
             "⚽"
           ],
           "usedBy": [
-            "friends-bird",
-            "vowels"
+            "friends-bird"
           ]
         },
         {
@@ -19725,8 +19502,6 @@
             "🍴"
           ],
           "usedBy": [
-            "friends-badger",
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -19767,8 +19542,6 @@
           ],
           "usedBy": [
             "friends-bird",
-            "friends-badger",
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -19788,9 +19561,7 @@
           "tokens": [
             "🌙"
           ],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "flower",
@@ -19809,9 +19580,7 @@
             "🌸",
             "🌼"
           ],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "apple",
@@ -19830,9 +19599,7 @@
             "🍎",
             "🍏"
           ],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "carrot",
@@ -19851,8 +19618,6 @@
             "🥕"
           ],
           "usedBy": [
-            "friends-badger",
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -19908,9 +19673,7 @@
           "tokens": [
             "🍫"
           ],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "scooter",
@@ -19946,9 +19709,7 @@
           "tokens": [
             "🥚"
           ],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "bell",
@@ -19967,7 +19728,6 @@
             "🔔"
           ],
           "usedBy": [
-            "vowels",
             "read-puzzle"
           ]
         },
@@ -19987,9 +19747,7 @@
           "tokens": [
             "🌲"
           ],
-          "usedBy": [
-            "friends-badger"
-          ]
+          "usedBy": []
         },
         {
           "id": "mushroom",

@@ -39,7 +39,7 @@ Children are uneven, so the level is held per subject, not as one number.
 | --- | --- |
 | Zahlen und Rechnen | Mengen gezielt zählen, Addieren und abziehen, Zahlennachbarn bestimmen, Beide Seiten ausgleichen, Mengen verteilen |
 | Formen, Muster und Raum | Muster fortsetzen, Muster spiegeln, Schritte im Raum planen |
-| Laute und Silben | Reime erkennen, Wörter in Silben zerlegen, Einen Vokal ergänzen |
+| Laute und Silben | Reime erkennen, Wörter in Silben zerlegen, Wörter aus Buchstaben legen |
 | Lesen und Verstehen | Silben zu Wörtern verbinden, Lesen und verstehen |
 | Denken und Merken | Gegenstände merken (Merkstufen) |
 
@@ -71,8 +71,8 @@ First estimates (all current content lies in 1.1–1.4):
 | Beide Seiten ausgleichen (Waage) | 1.2–2.1 | little frogs, how many more there are on one side: up to 7 on a side (1.2) / 8–10 (1.3); numbers: a missing number to 10, or to 20 without crossing ten (1.3) / crossing ten, or a sum on both sides to 10 (1.4) / a sum on both sides to 20 (2.1); plain sums belong to the fish (new, version 14) |
 | Uhrzeiten einstellen (Walduhr) | 1.2–2.3 | full hours / half hours / quarter hours / to five minutes (1.2 / 1.4 / 2.1 / 2.3) (new, version 14) |
 | Silben zu Wörtern verbinden | 1.2–1.3 | two / three syllables |
-| Einen Vokal ergänzen | 1.2–1.4 | up to 4 / 5–6 / more letters |
-| Lesen und verstehen | 1.2–1.4 | colour sentences / up to 5 words / longer questions |
+| Wörter aus Buchstaben legen | 1.2–2.2 | two letters missing / more missing, or a short whole word / a longer whole word / with letters that do not belong / length not given, or seven and more letters |
+| Lesen und verstehen | 1.2–2.2 | read and do: one thing / two things / three, or things that already lie somewhere / one thing to find out / two (described, or with a condition) |
 | Gegenstände merken | M1–M3 | three or four / five / six things, written words, amounts, a change of mind |
 | Verstecke wiederfinden | M1–M3 | three / four acorns in 9 holes / five in 12 (new, 10.2.2) |
 

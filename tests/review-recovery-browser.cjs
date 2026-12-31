@@ -57,7 +57,7 @@ const initialReady=expected?expected.filter(r=>r.ready).map(r=>r.id):syntheticRe
    // A withdrawal and a general hold must survive the same background bridge.
    const key=C.iterations('robot')[0].id; // Reh's remaining Rätsel since 9.4.43
    next.entries[key+'@later-withdrawal']={key,revision:'later-withdrawal',status:'pending',note:'Freigabe zurückgezogen.',at:'2099-01-01T00:00:00Z',seen:true};
-   const hold={key:'puzzle:vowels',revision:'later-general-hold',status:'improve',note:'Allgemeiner Hinweis bleibt offen.',at:'2099-01-01T00:00:00Z',seen:true};
+   const hold={key:'puzzle:read-puzzle',revision:'later-general-hold',status:'improve',note:'Allgemeiner Hinweis bleibt offen.',at:'2099-01-01T00:00:00Z',seen:true};
    next.entries[R.address(hold)]=hold;server.ledger=next;
   }
   await page.evaluate(()=>FK.reviewRepository.refresh());assert.equal(await page.evaluate(()=>FK.puzzleReview.ready('friends-ibex')),false);
@@ -66,8 +66,8 @@ const initialReady=expected?expected.filter(r=>r.ready).map(r=>r.id):syntheticRe
   if(process.env.WALDPOST_REVIEW_REF){
    for(const readerPage of [page,fresh.page]){
     assert.equal(await readerPage.evaluate(()=>FK.puzzleReview.ready('robot')),false,'a withdrawn approval stays open');
-    assert.equal(await readerPage.evaluate(()=>FK.puzzleReview.ready('vowels')),false,'a general comment stays open');
-    assert.equal(await readerPage.evaluate(()=>FK.puzzleReview.progress('vowels').approved),C.iterations('vowels').filter(it=>!require('./review-changes-2026-11-23.cjs').changed(it.id)).length,'the general hold retains task approvals');
+    assert.equal(await readerPage.evaluate(()=>FK.puzzleReview.ready('read-puzzle')),false,'a general comment stays open');
+    assert.equal(await readerPage.evaluate(()=>FK.puzzleReview.progress('read-puzzle').approved),C.iterations('read-puzzle').filter(it=>!require('./review-changes-2026-11-23.cjs').changed(it.id)).length,'the general hold retains task approvals');
    }
   }
   server.offline=true;await page.reload();await page.waitForFunction(()=>FK.reviewRepository.state.phase==='error');assert.equal(await page.evaluate(()=>FK.puzzleReview.ready('friends-ibex')),false,'the flag survives offline restart');
