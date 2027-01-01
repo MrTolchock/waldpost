@@ -44283,6 +44283,15 @@
       "at": "2027-01-01T10:40:36.316Z",
       "seen": true,
       "operation": "86d7a847-ac86-415f-8472-77e0a9d2de62"
+    },
+    "vowels/ganz-apfel@67837dbb67c77ebf": {
+      "key": "vowels/ganz-apfel",
+      "revision": "67837dbb67c77ebf",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:40:44.565Z",
+      "seen": true,
+      "operation": "5c1b1628-643f-4af1-810f-ed4d1bc5618f"
     }
   },
   "history": [
