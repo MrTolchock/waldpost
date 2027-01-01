@@ -44292,6 +44292,15 @@
       "at": "2027-01-01T10:40:44.565Z",
       "seen": true,
       "operation": "5c1b1628-643f-4af1-810f-ed4d1bc5618f"
+    },
+    "vowels/ganz-biene@322315e289d8803a": {
+      "key": "vowels/ganz-biene",
+      "revision": "322315e289d8803a",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:40:52.495Z",
+      "seen": true,
+      "operation": "08e75f5c-6e96-40cc-a3af-b054aaa58bc9"
     }
   },
   "history": [
