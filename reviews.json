@@ -44787,6 +44787,15 @@
       "at": "2027-01-01T12:36:03.655Z",
       "seen": true,
       "operation": "cf23a9e4-cff7-475c-8af3-17239cb27f07"
+    },
+    "friends-badger/leg-aepfel-korb@0ac3924b6958b5cd": {
+      "key": "friends-badger/leg-aepfel-korb",
+      "revision": "0ac3924b6958b5cd",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:36:13.188Z",
+      "seen": true,
+      "operation": "71725982-4405-46fc-9906-5175be9687ef"
     }
   },
   "history": [
