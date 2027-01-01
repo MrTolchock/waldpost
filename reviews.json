@@ -44598,6 +44598,15 @@
       "at": "2027-01-01T10:46:15.847Z",
       "seen": true,
       "operation": "0da4c7a9-28b6-4f95-aecf-b6bd24535b80"
+    },
+    "vowels/lang-schnecke@e4bc13053dba858b": {
+      "key": "vowels/lang-schnecke",
+      "revision": "e4bc13053dba858b",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:46:28.196Z",
+      "seen": true,
+      "operation": "23c290ee-7683-423c-8a17-dea5f52ade21"
     }
   },
   "history": [
