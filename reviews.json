@@ -44301,6 +44301,24 @@
       "at": "2027-01-01T10:40:52.495Z",
       "seen": true,
       "operation": "08e75f5c-6e96-40cc-a3af-b054aaa58bc9"
+    },
+    "vowels/ganz-blatt@f45ed0ef623fb653": {
+      "key": "vowels/ganz-blatt",
+      "revision": "f45ed0ef623fb653",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:41:01.595Z",
+      "seen": true,
+      "operation": "da03c9e2-155d-4899-aea4-9ed85fb48fbb"
+    },
+    "vowels/ganz-blume@39950e3299f088fa": {
+      "key": "vowels/ganz-blume",
+      "revision": "39950e3299f088fa",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:41:09.278Z",
+      "seen": true,
+      "operation": "7573a7e2-8156-48cf-9b9f-174cab7cd860"
     }
   },
   "history": [
