@@ -2,24 +2,24 @@
    exact released revision. Do not edit by hand. The dev channel ignores this file and reviews live. */
 window.FK = window.FK || {};
 FK.RELEASED = {
- "source": "puzzle-review-data@940baeb75b98",
+ "source": "puzzle-review-data@7c9c452eaa62",
  "puzzles": {
   "friends-bird": "186abc7b9157e03d",
-  "friends-badger": "ea319e5cf906c6ae",
+  "friends-badger": "d4b2d73fb36dd79b",
   "friends-ibex": "689091d346e0f069",
-  "count": "f8544987ff916667",
-  "add": "4b2785617bc90bb1",
+  "count": "90c1ea1ed291c0e0",
+  "add": "bd5a7cd04f405eb6",
   "picnic": "db065375b7800151",
-  "syllable": "f4c6163ac84eb2ea",
+  "syllable": "d287a91a820d627a",
   "robot": "de33b829cb401a57",
-  "treasure": "751723dcabed1aa0",
+  "treasure": "b32cc2f91b77d4f7",
   "neighbours": "32e0dc4c9a986fcc",
   "mirror": "be485fc9e3f495db",
-  "vowels": "ef27b001fd23d8bd",
+  "vowels": "d9e3525a7bd44dc4",
   "read-puzzle": "8f1179d2d9c99eac",
   "hide": "0c75296b263c0751",
   "bridge": "b550cb3cc3956866",
-  "balance": "eb12257d2e0b476b",
-  "clock": "d54926edf1a3eb35"
+  "balance": "c16ac150dac5dd4a",
+  "clock": "3566a6ab21fefd01"
  }
 };
