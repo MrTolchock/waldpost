@@ -45615,6 +45615,15 @@
       "at": "2027-01-01T21:26:10.432Z",
       "seen": true,
       "operation": "a8b547bc-ff69-4d46-8e05-9c35b85b76d0"
+    },
+    "bridge/luecke-1@24ad772fa221ea15": {
+      "key": "bridge/luecke-1",
+      "revision": "24ad772fa221ea15",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T21:26:17.500Z",
+      "seen": true,
+      "operation": "776d1408-96f9-444f-be3b-3cdb2f95dd7a"
     }
   },
   "history": [
