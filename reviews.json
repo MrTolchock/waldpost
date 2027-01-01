@@ -45300,6 +45300,15 @@
       "at": "2027-01-01T12:54:31.782Z",
       "seen": true,
       "operation": "7548e5eb-b30b-46cf-86b5-fa3e5ba81339"
+    },
+    "friends-badger/leg-leicht-schwer@f790e55dae8bfba3": {
+      "key": "friends-badger/leg-leicht-schwer",
+      "revision": "f790e55dae8bfba3",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:54:47.313Z",
+      "seen": true,
+      "operation": "9cc0ef9a-d74d-47af-93ee-bcb39c86b8a1"
     }
   },
   "history": [
