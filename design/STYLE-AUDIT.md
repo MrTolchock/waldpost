@@ -611,3 +611,7 @@ Bemerkungen von Andreas aus der Rätsel-Prüfung. *Liste des Igels, Zahlen der W
 ## 1 January 2027: things nobody mixes up
 
 The owner's note from the Rätsel-Prüfung: nut, acorn and chestnut, and the kinds of berries, were too easily taken for each other, and knowing them apart is not what is learned. They are gone from *Lesen und verstehen* and *Gegenstände merken*. New in `finds.js`: bell, enamel cup with dots, ball and key; from the drum come apple, one banana, carrot and strawberry. The mushroom stands alone. A thin golden key was lost on the moss, so it is thick and dark. Apple and strawberry never lie together on the Igel's list. All 95 Aufgaben were played at 1180×820 and 390×720 and looked at from sheets.
+
+## 1 January 2027: Zahlen zerlegen shows how many logs
+
+The text named the number of logs, and reading it was a hurdle in a Rätsel that is not about reading. It now only says «Baue die Brücke.» Over the gap the measure became a sum with one dashed, log-shaped place for each log and the whole number. A laid log fills a place in the colour of the logs. When all places are full, another log is refused and the sum gets the usual dashed ring; the same ring shows when the gap is closed with a place still empty. Compared as Heute/Vorschlag and signed off by the owner. Not checked: the real iPad A16 and iPhone 13.

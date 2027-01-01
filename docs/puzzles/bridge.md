@@ -27,38 +27,38 @@
 
 | Stabile Aufgaben-ID | Inhalt / Konfiguration | Expected answer or solution | Stufe |
 | --- | --- | --- | --- |
-| `bridge/luecke-0` | Lücke 9 aus 2 Stämmen: 4, 2, 7, 1, 2 — Baue die Brücke aus zwei Stämmen. | 9 | 1.2 |
-| `bridge/luecke-1` | Lücke 10 aus 2 Stämmen: 1, 4, 4, 6, 2 — Baue die Brücke aus zwei Stämmen. | 10 | 1.2 |
-| `bridge/luecke-2` | Lücke 9 aus 2 Stämmen: 2, 2, 6, 8, 7 — Baue die Brücke aus zwei Stämmen. | 9 | 1.2 |
-| `bridge/luecke-3` | Lücke 8 aus 2 Stämmen: 6, 3, 5, 4, 5 — Baue die Brücke aus zwei Stämmen. | 8 | 1.2 |
-| `bridge/luecke-4` | Lücke 9 aus 2 Stämmen: 4, 3, 5, 6, 2 — Baue die Brücke aus zwei Stämmen. | 9 | 1.2 |
-| `bridge/luecke-5` | Lücke 8 aus 2 Stämmen: 1, 6, 1, 3, 5 — Baue die Brücke aus zwei Stämmen. | 8 | 1.2 |
-| `bridge/luecke-6` | Lücke 8 aus 2 Stämmen: 6, 2, 3, 4, 3 — Baue die Brücke aus zwei Stämmen. | 8 | 1.2 |
-| `bridge/luecke-7` | Lücke 10 aus 2 Stämmen: 8, 9, 2, 1, 4 — Baue die Brücke aus zwei Stämmen. | 10 | 1.2 |
-| `bridge/luecke-8` | Lücke 10 aus 2 Stämmen: 4, 3, 3, 5, 7 — Baue die Brücke aus zwei Stämmen. | 10 | 1.2 |
-| `bridge/luecke-9` | Lücke 7 aus 2 Stämmen: 6, 6, 4, 4, 3 — Baue die Brücke aus zwei Stämmen. | 7 | 1.2 |
-| `bridge/luecke-10` | Lücke 8 aus 2 Stämmen: 2, 4, 3, 4, 5 — Baue die Brücke aus zwei Stämmen. | 8 | 1.2 |
-| `bridge/luecke-11` | Lücke 10 aus 2 Stämmen: 8, 3, 6, 7, 4 — Baue die Brücke aus zwei Stämmen. | 10 | 1.2 |
-| `bridge/luecke-12` | Lücke 12 aus 2 Stämmen: 5, 4, 3, 7, 6 — Baue die Brücke aus zwei Stämmen. | 12 | 1.3 |
-| `bridge/luecke-13` | Lücke 14 aus 2 Stämmen: 1, 2, 9, 3, 5 — Baue die Brücke aus zwei Stämmen. | 14 | 1.3 |
-| `bridge/luecke-14` | Lücke 13 aus 2 Stämmen: 9, 4, 6, 2, 3 — Baue die Brücke aus zwei Stämmen. | 13 | 1.3 |
-| `bridge/luecke-15` | Lücke 14 aus 2 Stämmen: 7, 5, 8, 3, 7 — Baue die Brücke aus zwei Stämmen. | 14 | 1.3 |
-| `bridge/luecke-16` | Lücke 12 aus 2 Stämmen: 4, 3, 8, 8, 7 — Baue die Brücke aus zwei Stämmen. | 12 | 1.3 |
-| `bridge/luecke-17` | Lücke 11 aus 2 Stämmen: 5, 2, 6, 7, 2 — Baue die Brücke aus zwei Stämmen. | 11 | 1.3 |
-| `bridge/luecke-18` | Lücke 13 aus 2 Stämmen: 9, 9, 6, 9, 7 — Baue die Brücke aus zwei Stämmen. | 13 | 1.3 |
-| `bridge/luecke-19` | Lücke 15 aus 2 Stämmen: 8, 6, 7, 5, 9 — Baue die Brücke aus zwei Stämmen. | 15 | 1.3 |
-| `bridge/luecke-20` | Lücke 11 aus 2 Stämmen: 6, 2, 6, 9, 1 — Baue die Brücke aus zwei Stämmen. | 11 | 1.3 |
-| `bridge/luecke-21` | Lücke 11 aus 2 Stämmen: 6, 9, 4, 5, 2 — Baue die Brücke aus zwei Stämmen. | 11 | 1.3 |
-| `bridge/luecke-22` | Lücke 12 aus 2 Stämmen: 7, 2, 5, 9, 5 — Baue die Brücke aus zwei Stämmen. | 12 | 1.3 |
-| `bridge/luecke-23` | Lücke 11 aus 2 Stämmen: 8, 2, 9, 9, 7 — Baue die Brücke aus zwei Stämmen. | 11 | 1.3 |
-| `bridge/luecke-24` | Lücke 14 aus 3 Stämmen: 9, 3, 5, 6, 9, 7 — Baue die Brücke aus drei Stämmen. | 14 | 1.4 |
-| `bridge/luecke-25` | Lücke 15 aus 3 Stämmen: 8, 2, 5, 1, 7, 8 — Baue die Brücke aus drei Stämmen. | 15 | 1.4 |
-| `bridge/luecke-26` | Lücke 14 aus 3 Stämmen: 9, 4, 6, 8, 5, 2 — Baue die Brücke aus drei Stämmen. | 14 | 1.4 |
-| `bridge/luecke-27` | Lücke 14 aus 3 Stämmen: 9, 9, 5, 4, 2, 1 — Baue die Brücke aus drei Stämmen. | 14 | 1.4 |
-| `bridge/luecke-28` | Lücke 9 aus 3 Stämmen: 5, 1, 7, 1, 6, 6 — Baue die Brücke aus drei Stämmen. | 9 | 1.4 |
-| `bridge/luecke-29` | Lücke 13 aus 3 Stämmen: 9, 4, 7, 1, 2, 8 — Baue die Brücke aus drei Stämmen. | 13 | 1.4 |
-| `bridge/luecke-30` | Lücke 10 aus 3 Stämmen: 4, 2, 3, 9, 2, 6 — Baue die Brücke aus drei Stämmen. | 10 | 1.4 |
-| `bridge/luecke-31` | Lücke 9 aus 3 Stämmen: 5, 2, 7, 7, 6, 1 — Baue die Brücke aus drei Stämmen. | 9 | 1.4 |
+| `bridge/luecke-0` | Lücke 9 aus 2 Stämmen: 4, 2, 7, 1, 2 — Baue die Brücke. | 9 | 1.2 |
+| `bridge/luecke-1` | Lücke 10 aus 2 Stämmen: 1, 4, 4, 6, 2 — Baue die Brücke. | 10 | 1.2 |
+| `bridge/luecke-2` | Lücke 9 aus 2 Stämmen: 2, 2, 6, 8, 7 — Baue die Brücke. | 9 | 1.2 |
+| `bridge/luecke-3` | Lücke 8 aus 2 Stämmen: 6, 3, 5, 4, 5 — Baue die Brücke. | 8 | 1.2 |
+| `bridge/luecke-4` | Lücke 9 aus 2 Stämmen: 4, 3, 5, 6, 2 — Baue die Brücke. | 9 | 1.2 |
+| `bridge/luecke-5` | Lücke 8 aus 2 Stämmen: 1, 6, 1, 3, 5 — Baue die Brücke. | 8 | 1.2 |
+| `bridge/luecke-6` | Lücke 8 aus 2 Stämmen: 6, 2, 3, 4, 3 — Baue die Brücke. | 8 | 1.2 |
+| `bridge/luecke-7` | Lücke 10 aus 2 Stämmen: 8, 9, 2, 1, 4 — Baue die Brücke. | 10 | 1.2 |
+| `bridge/luecke-8` | Lücke 10 aus 2 Stämmen: 4, 3, 3, 5, 7 — Baue die Brücke. | 10 | 1.2 |
+| `bridge/luecke-9` | Lücke 7 aus 2 Stämmen: 6, 6, 4, 4, 3 — Baue die Brücke. | 7 | 1.2 |
+| `bridge/luecke-10` | Lücke 8 aus 2 Stämmen: 2, 4, 3, 4, 5 — Baue die Brücke. | 8 | 1.2 |
+| `bridge/luecke-11` | Lücke 10 aus 2 Stämmen: 8, 3, 6, 7, 4 — Baue die Brücke. | 10 | 1.2 |
+| `bridge/luecke-12` | Lücke 12 aus 2 Stämmen: 5, 4, 3, 7, 6 — Baue die Brücke. | 12 | 1.3 |
+| `bridge/luecke-13` | Lücke 14 aus 2 Stämmen: 1, 2, 9, 3, 5 — Baue die Brücke. | 14 | 1.3 |
+| `bridge/luecke-14` | Lücke 13 aus 2 Stämmen: 9, 4, 6, 2, 3 — Baue die Brücke. | 13 | 1.3 |
+| `bridge/luecke-15` | Lücke 14 aus 2 Stämmen: 7, 5, 8, 3, 7 — Baue die Brücke. | 14 | 1.3 |
+| `bridge/luecke-16` | Lücke 12 aus 2 Stämmen: 4, 3, 8, 8, 7 — Baue die Brücke. | 12 | 1.3 |
+| `bridge/luecke-17` | Lücke 11 aus 2 Stämmen: 5, 2, 6, 7, 2 — Baue die Brücke. | 11 | 1.3 |
+| `bridge/luecke-18` | Lücke 13 aus 2 Stämmen: 9, 9, 6, 9, 7 — Baue die Brücke. | 13 | 1.3 |
+| `bridge/luecke-19` | Lücke 15 aus 2 Stämmen: 8, 6, 7, 5, 9 — Baue die Brücke. | 15 | 1.3 |
+| `bridge/luecke-20` | Lücke 11 aus 2 Stämmen: 6, 2, 6, 9, 1 — Baue die Brücke. | 11 | 1.3 |
+| `bridge/luecke-21` | Lücke 11 aus 2 Stämmen: 6, 9, 4, 5, 2 — Baue die Brücke. | 11 | 1.3 |
+| `bridge/luecke-22` | Lücke 12 aus 2 Stämmen: 7, 2, 5, 9, 5 — Baue die Brücke. | 12 | 1.3 |
+| `bridge/luecke-23` | Lücke 11 aus 2 Stämmen: 8, 2, 9, 9, 7 — Baue die Brücke. | 11 | 1.3 |
+| `bridge/luecke-24` | Lücke 14 aus 3 Stämmen: 9, 3, 5, 6, 9, 7 — Baue die Brücke. | 14 | 1.4 |
+| `bridge/luecke-25` | Lücke 15 aus 3 Stämmen: 8, 2, 5, 1, 7, 8 — Baue die Brücke. | 15 | 1.4 |
+| `bridge/luecke-26` | Lücke 14 aus 3 Stämmen: 9, 4, 6, 8, 5, 2 — Baue die Brücke. | 14 | 1.4 |
+| `bridge/luecke-27` | Lücke 14 aus 3 Stämmen: 9, 9, 5, 4, 2, 1 — Baue die Brücke. | 14 | 1.4 |
+| `bridge/luecke-28` | Lücke 9 aus 3 Stämmen: 5, 1, 7, 1, 6, 6 — Baue die Brücke. | 9 | 1.4 |
+| `bridge/luecke-29` | Lücke 13 aus 3 Stämmen: 9, 4, 7, 1, 2, 8 — Baue die Brücke. | 13 | 1.4 |
+| `bridge/luecke-30` | Lücke 10 aus 3 Stämmen: 4, 2, 3, 9, 2, 6 — Baue die Brücke. | 10 | 1.4 |
+| `bridge/luecke-31` | Lücke 9 aus 3 Stämmen: 5, 2, 7, 7, 6, 1 — Baue die Brücke. | 9 | 1.4 |
 
 ## Exact definitions
 
@@ -71,7 +71,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 9 aus 2 Stämmen: 4, 2, 7, 1, 2",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus zwei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 9,
       "count": 2,
       "logs": [
@@ -89,7 +89,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 10 aus 2 Stämmen: 1, 4, 4, 6, 2",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus zwei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 10,
       "count": 2,
       "logs": [
@@ -107,7 +107,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 9 aus 2 Stämmen: 2, 2, 6, 8, 7",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus zwei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 9,
       "count": 2,
       "logs": [
@@ -125,7 +125,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 8 aus 2 Stämmen: 6, 3, 5, 4, 5",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus zwei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 8,
       "count": 2,
       "logs": [
@@ -143,7 +143,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 9 aus 2 Stämmen: 4, 3, 5, 6, 2",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus zwei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 9,
       "count": 2,
       "logs": [
@@ -161,7 +161,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 8 aus 2 Stämmen: 1, 6, 1, 3, 5",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus zwei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 8,
       "count": 2,
       "logs": [
@@ -179,7 +179,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 8 aus 2 Stämmen: 6, 2, 3, 4, 3",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus zwei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 8,
       "count": 2,
       "logs": [
@@ -197,7 +197,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 10 aus 2 Stämmen: 8, 9, 2, 1, 4",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus zwei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 10,
       "count": 2,
       "logs": [
@@ -215,7 +215,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 10 aus 2 Stämmen: 4, 3, 3, 5, 7",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus zwei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 10,
       "count": 2,
       "logs": [
@@ -233,7 +233,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 7 aus 2 Stämmen: 6, 6, 4, 4, 3",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus zwei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 7,
       "count": 2,
       "logs": [
@@ -251,7 +251,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 8 aus 2 Stämmen: 2, 4, 3, 4, 5",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus zwei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 8,
       "count": 2,
       "logs": [
@@ -269,7 +269,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 10 aus 2 Stämmen: 8, 3, 6, 7, 4",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus zwei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 10,
       "count": 2,
       "logs": [
@@ -287,7 +287,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 12 aus 2 Stämmen: 5, 4, 3, 7, 6",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus zwei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 12,
       "count": 2,
       "logs": [
@@ -305,7 +305,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 14 aus 2 Stämmen: 1, 2, 9, 3, 5",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus zwei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 14,
       "count": 2,
       "logs": [
@@ -323,7 +323,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 13 aus 2 Stämmen: 9, 4, 6, 2, 3",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus zwei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 13,
       "count": 2,
       "logs": [
@@ -341,7 +341,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 14 aus 2 Stämmen: 7, 5, 8, 3, 7",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus zwei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 14,
       "count": 2,
       "logs": [
@@ -359,7 +359,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 12 aus 2 Stämmen: 4, 3, 8, 8, 7",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus zwei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 12,
       "count": 2,
       "logs": [
@@ -377,7 +377,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 11 aus 2 Stämmen: 5, 2, 6, 7, 2",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus zwei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 11,
       "count": 2,
       "logs": [
@@ -395,7 +395,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 13 aus 2 Stämmen: 9, 9, 6, 9, 7",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus zwei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 13,
       "count": 2,
       "logs": [
@@ -413,7 +413,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 15 aus 2 Stämmen: 8, 6, 7, 5, 9",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus zwei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 15,
       "count": 2,
       "logs": [
@@ -431,7 +431,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 11 aus 2 Stämmen: 6, 2, 6, 9, 1",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus zwei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 11,
       "count": 2,
       "logs": [
@@ -449,7 +449,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 11 aus 2 Stämmen: 6, 9, 4, 5, 2",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus zwei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 11,
       "count": 2,
       "logs": [
@@ -467,7 +467,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 12 aus 2 Stämmen: 7, 2, 5, 9, 5",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus zwei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 12,
       "count": 2,
       "logs": [
@@ -485,7 +485,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 11 aus 2 Stämmen: 8, 2, 9, 9, 7",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus zwei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 11,
       "count": 2,
       "logs": [
@@ -503,7 +503,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 14 aus 3 Stämmen: 9, 3, 5, 6, 9, 7",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus drei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 14,
       "count": 3,
       "logs": [
@@ -522,7 +522,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 15 aus 3 Stämmen: 8, 2, 5, 1, 7, 8",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus drei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 15,
       "count": 3,
       "logs": [
@@ -541,7 +541,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 14 aus 3 Stämmen: 9, 4, 6, 8, 5, 2",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus drei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 14,
       "count": 3,
       "logs": [
@@ -560,7 +560,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 14 aus 3 Stämmen: 9, 9, 5, 4, 2, 1",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus drei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 14,
       "count": 3,
       "logs": [
@@ -579,7 +579,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 9 aus 3 Stämmen: 5, 1, 7, 1, 6, 6",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus drei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 9,
       "count": 3,
       "logs": [
@@ -598,7 +598,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 13 aus 3 Stämmen: 9, 4, 7, 1, 2, 8",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus drei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 13,
       "count": 3,
       "logs": [
@@ -617,7 +617,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 10 aus 3 Stämmen: 4, 2, 3, 9, 2, 6",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus drei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 10,
       "count": 3,
       "logs": [
@@ -636,7 +636,7 @@ These definitions are the same finite data used by the game and review previews.
     "label": "Lücke 9 aus 3 Stämmen: 5, 2, 7, 7, 6, 1",
     "question": {
       "kind": "bridge",
-      "prompt": "Baue die Brücke aus drei Stämmen.",
+      "prompt": "Baue die Brücke.",
       "gap": 9,
       "count": 3,
       "logs": [
