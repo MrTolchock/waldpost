@@ -44364,6 +44364,15 @@
       "at": "2027-01-01T10:41:50.224Z",
       "seen": true,
       "operation": "eb89f347-463f-419c-8dec-7c253ffe77ea"
+    },
+    "vowels/ganz-sonne@aa1f4c61f62e8cf5": {
+      "key": "vowels/ganz-sonne",
+      "revision": "aa1f4c61f62e8cf5",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:41:58.939Z",
+      "seen": true,
+      "operation": "475ad999-47eb-403d-8248-96667efa1b0d"
     }
   },
   "history": [
