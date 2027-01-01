@@ -45147,6 +45147,15 @@
       "at": "2027-01-01T12:50:40.370Z",
       "seen": true,
       "operation": "c77716be-546d-498a-a957-fdbc44f53982"
+    },
+    "friends-badger/leg-schwer@52cf79d9ec829d2d": {
+      "key": "friends-badger/leg-schwer",
+      "revision": "52cf79d9ec829d2d",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:50:49.271Z",
+      "seen": true,
+      "operation": "e08ec3c9-dff5-4641-9d12-7ed2165a5819"
     }
   },
   "history": [
