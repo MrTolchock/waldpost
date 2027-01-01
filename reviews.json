@@ -45480,6 +45480,15 @@
       "at": "2027-01-01T13:44:00.603Z",
       "seen": true,
       "operation": "b44ecde1-86ba-4a4b-8ab7-5e69b44dfa9e"
+    },
+    "treasure/5-0@a1433d27693cad89": {
+      "key": "treasure/5-0",
+      "revision": "a1433d27693cad89",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T13:44:40.949Z",
+      "seen": true,
+      "operation": "0de1ae5d-1277-4dca-9176-94f75d4aa78a"
     }
   },
   "history": [
