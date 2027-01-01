@@ -44211,6 +44211,24 @@
       "at": "2027-01-01T10:39:23.637Z",
       "seen": true,
       "operation": "a9fe8ec4-240a-4be5-8e10-5bcc3ecd6d2c"
+    },
+    "vowels/luecken-tomate@fd5a3f3a3b8a8cbc": {
+      "key": "vowels/luecken-tomate",
+      "revision": "fd5a3f3a3b8a8cbc",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:39:32.347Z",
+      "seen": true,
+      "operation": "97ef2421-e07b-4d1a-94a2-bce3dbdcbf44"
+    },
+    "vowels/ganz-nuss@29033d74a62473b6": {
+      "key": "vowels/ganz-nuss",
+      "revision": "29033d74a62473b6",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:39:41.454Z",
+      "seen": true,
+      "operation": "c09d3292-124f-4e4a-a550-dc218c73cd68"
     }
   },
   "history": [
