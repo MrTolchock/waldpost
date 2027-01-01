@@ -44814,6 +44814,15 @@
       "at": "2027-01-01T12:36:29.303Z",
       "seen": true,
       "operation": "974a58ff-e843-4e03-8e6c-e77e4af2722d"
+    },
+    "friends-badger/leg-steine@0f58a65d1a50323f": {
+      "key": "friends-badger/leg-steine",
+      "revision": "0f58a65d1a50323f",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:36:39.150Z",
+      "seen": true,
+      "operation": "34ecd1bf-3a1a-442a-82e1-781d37961c05"
     }
   },
   "history": [
