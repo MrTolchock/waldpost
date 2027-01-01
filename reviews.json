@@ -44944,11 +44944,11 @@
     "puzzle:friends-badger@6f4122cdf0b79ae7": {
       "key": "puzzle:friends-badger",
       "revision": "6f4122cdf0b79ae7",
-      "status": "improve",
+      "status": "approved",
       "note": "Wenn gegenstände unter die bank gelegt, dann bewegt sich gegenstand nach ablegen noch hoch unter die bank. Mache leichte korrektur an dieser animation ohne rätsel neu zu öffnen",
-      "at": "2027-01-01T12:41:15.768Z",
+      "at": "2027-01-01T12:54:55.908Z",
       "seen": true,
-      "operation": "386e81a1-b254-4c77-89c6-e30d89c5961f"
+      "operation": "3d941451-a779-4112-bdcb-dd25d039ff23"
     },
     "friends-badger/leg-aus-dem-korb@380dbe6d4c0440ad": {
       "key": "friends-badger/leg-aus-dem-korb",
@@ -45725,6 +45725,15 @@
       "at": "2026-12-29T20:27:36.669Z",
       "seen": true,
       "operation": "8d30082b-e0a0-40d8-b903-0d98fa30fa82"
+    },
+    {
+      "key": "puzzle:friends-badger",
+      "revision": "6f4122cdf0b79ae7",
+      "status": "improve",
+      "note": "Wenn gegenstände unter die bank gelegt, dann bewegt sich gegenstand nach ablegen noch hoch unter die bank. Mache leichte korrektur an dieser animation ohne rätsel neu zu öffnen",
+      "at": "2027-01-01T12:41:15.768Z",
+      "seen": true,
+      "operation": "386e81a1-b254-4c77-89c6-e30d89c5961f"
     }
   ],
   "deletedNotes": [
