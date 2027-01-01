@@ -45219,6 +45219,15 @@
       "at": "2027-01-01T12:51:59.613Z",
       "seen": true,
       "operation": "9d5742cf-3dd5-4f04-bd7b-bd1d6a0d8680"
+    },
+    "friends-badger/leg-etwas-rotes@567a86e68202333a": {
+      "key": "friends-badger/leg-etwas-rotes",
+      "revision": "567a86e68202333a",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:52:53.758Z",
+      "seen": true,
+      "operation": "05f5cb72-0e57-4cfc-bd1a-cd6176b75493"
     }
   },
   "history": [
