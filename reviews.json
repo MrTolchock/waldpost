@@ -44931,6 +44931,15 @@
       "at": "2027-01-01T12:39:03.304Z",
       "seen": true,
       "operation": "c3230f99-4d8b-40f3-b49d-f82f8a1753d0"
+    },
+    "friends-badger/leg-grosse-steine@f4a7078ca1671020": {
+      "key": "friends-badger/leg-grosse-steine",
+      "revision": "f4a7078ca1671020",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:39:15.837Z",
+      "seen": true,
+      "operation": "0d813418-3efe-4a46-acc9-686783334c13"
     }
   },
   "history": [
