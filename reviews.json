@@ -45471,6 +45471,15 @@
       "at": "2027-01-01T13:43:44.253Z",
       "seen": true,
       "operation": "f5a10b55-8975-4f23-9374-a02d37ac46d9"
+    },
+    "treasure/4-3@30962a1e5f70898a": {
+      "key": "treasure/4-3",
+      "revision": "30962a1e5f70898a",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T13:44:00.603Z",
+      "seen": true,
+      "operation": "b44ecde1-86ba-4a4b-8ab7-5e69b44dfa9e"
     }
   },
   "history": [
