@@ -44490,6 +44490,15 @@
       "at": "2027-01-01T10:44:00.512Z",
       "seen": true,
       "operation": "1ca9d4ce-6328-4ebd-89b2-f7f7a149fece"
+    },
+    "vowels/mehr-tomate@6f81745e19986ff6": {
+      "key": "vowels/mehr-tomate",
+      "revision": "6f81745e19986ff6",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:44:11.177Z",
+      "seen": true,
+      "operation": "7072f4db-2597-4820-a754-6d45a0d17a39"
     }
   },
   "history": [
