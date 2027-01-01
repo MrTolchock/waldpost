@@ -39,5 +39,6 @@ function open(done){
   document.addEventListener('keydown',keyboard);draw();
 }
 // Every way from the game to something for adults passes here.
-FK.ui.parentGate=fn=>{if(A.unlocked()){A.unlock();fn();return;}open(fn);};
+// always: ask also within the minute in which an adult is not asked again (the Gast, js/friends/players.js).
+FK.ui.parentGate=(fn,{always=false}={})=>{if(!always&&A.unlocked()){A.unlock();fn();return;}open(fn);};
 })();

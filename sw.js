@@ -3,7 +3,7 @@ const SCOPE=self.registration.scope;
 // The development copy lives inside the children's site (…/dev/). Each copy keeps its own cache, and the children's
 // worker leaves everything under dev/ alone: it neither answers those requests nor removes their cached files.
 const NESTED=new URL('dev/',SCOPE).href,DEV=/\/dev\/$/.test(new URL(SCOPE).pathname);
-const CACHE = 'farbtupf-v15.0-d15.0.1-waldpost'+(DEV?'-dev':'');
+const CACHE = 'farbtupf-v15.0-d15.0.2-waldpost'+(DEV?'-dev':'');
 const own=url=>url.startsWith(SCOPE)&&(DEV||!url.startsWith(NESTED));
 const INDEX=new URL('index.html',SCOPE).href;
 const ACTIVE_MARKER=new URL('.farbtupf-active-cache',SCOPE).href;
@@ -455,7 +455,7 @@ const HASHES = {
   './assets/interface/letter-paper.webp':'1890da11074d1871',
   './js/core/channel.js':'8c2e86dabf28876e',
   './js/core/player.js':'6caafe25fe952c72',
-  './js/core/adult.js':'17632b8795688ad2',
+  './js/core/adult.js':'52fa1b2e887c9a0f',
   './js/friends/released.js':'398bea3e33699733',
   './js/friends/review-repository.js':'92704103b8de5dc3',
   './js/ui/review-connection.js':'14224abb23c44634',
@@ -543,7 +543,7 @@ const HASHES = {
   './js/friends/hud-art.js':'94a73bfaf53e1179',
   './js/friends/versions.js':'6144f903ea869fa5',
   './js/friends/settings.js':'d53161a5f2b23ada',
-  './js/friends/players.js':'694c877a5f140fb4',
+  './js/friends/players.js':'a27348bb2bea5bb2',
   './assets/forest-friends/world-map.webp':'086dda580536ba81',
   './assets/forest-friends/den-v2.webp':'64d409b3ec6da974',
   './css/friends.css':'c2505c503b0ed26c',
@@ -779,14 +779,14 @@ const HASHES = {
   './assets/waldatelier/discovery.webp':'41b72e4e03b70976',
   './assets/waldatelier/people.webp':'f718a68c558c538d',
   './assets/waldatelier/alphabet.webp':'0d6613bbf5c54cbc',
-  './js/core/util.js':'5b152fdcb374fa45',
+  './js/core/util.js':'b5ff3377d28e7df2',
   './js/core/store.js':'3b34e0a8b53de9e6',
   './js/core/small-text.js':'3fe99191f94d0c7f',
   './js/core/backup.js':'d1b55e1811668def',
   './js/core/sound.js':'bbc2cba824f4aa46',
   './js/learn/glyphs.js':'ab725f1136abe9b5',
   './js/ui/fx.js':'11c0506b687acbdf',
-  './js/ui/parent-gate.js':'b495aa304b94a6f9',
+  './js/ui/parent-gate.js':'8f060d0d57ebad07',
   './js/ui/ui.js':'e1869068975b6a5a',
   './js/ui/pictures.js':'7636dd8920d55c22',
   './js/screens/trace.js':'b712d7055ba47c91',
