@@ -45084,6 +45084,15 @@
       "at": "2027-01-01T12:46:22.215Z",
       "seen": true,
       "operation": "22a2e7b5-4e6b-4fbd-98b8-c2bab2205fd5"
+    },
+    "friends-badger/leg-pilz-auf-stumpf@b965bc50cfd43e44": {
+      "key": "friends-badger/leg-pilz-auf-stumpf",
+      "revision": "b965bc50cfd43e44",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:46:33.047Z",
+      "seen": true,
+      "operation": "98aea81a-d1bf-46dd-9ccc-e76404f6e224"
     }
   },
   "history": [
