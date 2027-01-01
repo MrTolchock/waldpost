@@ -44337,6 +44337,24 @@
       "at": "2027-01-01T10:41:26.459Z",
       "seen": true,
       "operation": "8c3e9a0c-45ef-4a21-acc0-5d2b6edf7ae4"
+    },
+    "vowels/ganz-gabel@9fe7fd28c919e81a": {
+      "key": "vowels/ganz-gabel",
+      "revision": "9fe7fd28c919e81a",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:41:34.859Z",
+      "seen": true,
+      "operation": "b91baa96-b46f-4184-a8c6-081fa4aacd1c"
+    },
+    "vowels/ganz-nadel@959c4170c8e566da": {
+      "key": "vowels/ganz-nadel",
+      "revision": "959c4170c8e566da",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:41:43.008Z",
+      "seen": true,
+      "operation": "282059a4-374f-4fe7-acd5-8671eb0705a6"
     }
   },
   "history": [
