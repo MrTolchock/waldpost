@@ -45246,6 +45246,15 @@
       "at": "2027-01-01T12:53:15.973Z",
       "seen": true,
       "operation": "5ca67cb9-601a-40b7-96e0-9ac120872375"
+    },
+    "friends-badger/leg-schlafen@52e4d09928374707": {
+      "key": "friends-badger/leg-schlafen",
+      "revision": "52e4d09928374707",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:53:28.288Z",
+      "seen": true,
+      "operation": "af45795d-b624-4ff8-81c7-e969728505e5"
     }
   },
   "history": [
