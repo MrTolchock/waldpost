@@ -44625,6 +44625,15 @@
       "at": "2027-01-01T10:46:54.140Z",
       "seen": true,
       "operation": "b6ad39bc-ec40-4656-b914-dc313c36b84b"
+    },
+    "vowels/luecken-tanne@79362b60938a3980": {
+      "key": "vowels/luecken-tanne",
+      "revision": "79362b60938a3980",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:47:09.924Z",
+      "seen": true,
+      "operation": "e2e49103-577a-49b0-8dc9-eb51e1225420"
     }
   },
   "history": [
