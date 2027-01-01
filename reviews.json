@@ -44139,6 +44139,15 @@
       "at": "2027-01-01T10:38:03.930Z",
       "seen": true,
       "operation": "f6badf30-4cc2-49aa-97e9-526d14f267e5"
+    },
+    "vowels/luecke-nadel@4732a91b4b81926b": {
+      "key": "vowels/luecke-nadel",
+      "revision": "4732a91b4b81926b",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:38:11.277Z",
+      "seen": true,
+      "operation": "24a9b9e0-9505-4c29-bbc5-560764249f96"
     }
   },
   "history": [
