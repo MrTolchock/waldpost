@@ -45255,6 +45255,15 @@
       "at": "2027-01-01T12:53:28.288Z",
       "seen": true,
       "operation": "af45795d-b624-4ff8-81c7-e969728505e5"
+    },
+    "friends-badger/leg-zwei-gleiche@22f80758e96b6392": {
+      "key": "friends-badger/leg-zwei-gleiche",
+      "revision": "22f80758e96b6392",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:53:41.737Z",
+      "seen": true,
+      "operation": "b99d2239-99c8-4923-bf78-b8d0e5529a40"
     }
   },
   "history": [
