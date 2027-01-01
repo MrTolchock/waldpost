@@ -44085,6 +44085,15 @@
       "at": "2027-01-01T10:37:20.905Z",
       "seen": true,
       "operation": "30bf999c-1cc0-4957-a575-b2eca9741863"
+    },
+    "vowels/luecke-lupe@48048d4fe8e45087": {
+      "key": "vowels/luecke-lupe",
+      "revision": "48048d4fe8e45087",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:37:27.949Z",
+      "seen": true,
+      "operation": "62962104-4ddb-4c53-8cbd-41b8ab0757be"
     }
   },
   "history": [
