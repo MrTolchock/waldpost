@@ -44688,6 +44688,15 @@
       "at": "2027-01-01T10:48:33.665Z",
       "seen": true,
       "operation": "53d181ff-6e6c-4b7d-bb92-128df4f9bab9"
+    },
+    "friends-badger/leg-haus-neben@7c1d6b3c1b818e84": {
+      "key": "friends-badger/leg-haus-neben",
+      "revision": "7c1d6b3c1b818e84",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:48:42.383Z",
+      "seen": true,
+      "operation": "b50d6b0c-9c17-4e2b-a1fd-eaf4b5a62154"
     }
   },
   "history": [
