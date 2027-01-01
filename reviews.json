@@ -44463,6 +44463,15 @@
       "at": "2027-01-01T10:43:30.647Z",
       "seen": true,
       "operation": "eed93852-1d58-4c1f-8c1e-5831dac08011"
+    },
+    "vowels/mehr-nadel@c41356d5221b56c3": {
+      "key": "vowels/mehr-nadel",
+      "revision": "c41356d5221b56c3",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:43:39.763Z",
+      "seen": true,
+      "operation": "04f2271b-c287-4c97-a917-99f29447d733"
     }
   },
   "history": [
