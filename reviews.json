@@ -44148,6 +44148,24 @@
       "at": "2027-01-01T10:38:11.277Z",
       "seen": true,
       "operation": "24a9b9e0-9505-4c29-bbc5-560764249f96"
+    },
+    "vowels/luecke-gabel@68d98bfaf71b8ac2": {
+      "key": "vowels/luecke-gabel",
+      "revision": "68d98bfaf71b8ac2",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:38:17.860Z",
+      "seen": true,
+      "operation": "994444e3-72b1-4374-b779-422e2c8ac626"
+    },
+    "vowels/luecke-apfel@d1c3173e00f54f54": {
+      "key": "vowels/luecke-apfel",
+      "revision": "d1c3173e00f54f54",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:38:25.143Z",
+      "seen": true,
+      "operation": "a0be47a7-6da3-4d04-878e-d44288acaee4"
     }
   },
   "history": [
