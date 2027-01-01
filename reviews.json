@@ -45273,6 +45273,15 @@
       "at": "2027-01-01T12:53:54.519Z",
       "seen": true,
       "operation": "bfa0756c-153c-4805-941c-44165bbb1c30"
+    },
+    "friends-badger/leg-aepfel-zaehlen@c6d9ce1cda7432fa": {
+      "key": "friends-badger/leg-aepfel-zaehlen",
+      "revision": "c6d9ce1cda7432fa",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:54:04.984Z",
+      "seen": true,
+      "operation": "3276d265-9a87-4cf0-9374-be60cec6f01e"
     }
   },
   "history": [
