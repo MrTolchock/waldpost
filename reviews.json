@@ -44868,6 +44868,15 @@
       "at": "2027-01-01T12:37:34.578Z",
       "seen": true,
       "operation": "6677684f-3a93-40e2-99fa-4a3092525b79"
+    },
+    "friends-badger/leg-zwei-karotten@ea32fb358ebcd767": {
+      "key": "friends-badger/leg-zwei-karotten",
+      "revision": "ea32fb358ebcd767",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:37:45.561Z",
+      "seen": true,
+      "operation": "1025c2ac-631f-4665-8466-e84c5d651bcf"
     }
   },
   "history": [
