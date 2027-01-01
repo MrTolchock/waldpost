@@ -115643,6 +115643,499 @@
           "after": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39"
         }
       }
+    },
+    {
+      "reason": "Review notes of 1 Jan 2027: where things lie in the Igel's basket and how they go under the Dachs's bench; owner asked to keep the approvals without another review",
+      "baselineCommit": "c6f789a",
+      "puzzles": {
+        "friends-badger": {
+          "definition": "701e871a3f8d1432261e88fd6f52f5fa7803092633bfcd65999134dfc0fea096",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "treasure": {
+          "definition": "20c3b9333b010a72c4c6689a92d5d3d37775c4510bc73103c9bee2542691a9bd",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        }
+      },
+      "iterations": {
+        "friends-badger/leg-gelb-korb": {
+          "definition": "b15f4748de7794c59aee29842948a89f73190270623e6a5c944c1ab776ae569b",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-karotte-stumpf": {
+          "definition": "d9d68ea1010983ffc23289a8eff40e183f6e53435316b804ebdcdc3ca9f624b1",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-ball-unter": {
+          "definition": "48805a726a9e76bb3795e1dbc2949d027d51d91f2fffc6a19e37f08cee4949de",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-klein-auf": {
+          "definition": "65953ac0893bb7db764eaf787a429c1058736c7b87c0358ea8c89e690012107f",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-haus-neben": {
+          "definition": "160be97d45f63fef602005e701e7402c776a601aec4b9d63a39d59c24cb87d3c",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-ast-neben": {
+          "definition": "6fc817d012309814e7f331444c2d6a0f3e84d5a1458041ef9545535d547bd73f",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-aepfel-korb": {
+          "definition": "7bf9732b2441469ffd4b6f236b7592ca0d46217bc35eeed8ba1dd791a108e15d",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-blume-auf": {
+          "definition": "ddc511381b03118c7a50ad7442c435fb546a6d5567b154c40db77f34644ba453",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-feder-pilz": {
+          "definition": "1583fbb02d859ebcfe2e9b615ab77debfc9aac662c2c9745a2ba46fbc61e03c1",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-steine": {
+          "definition": "cb85e9b11882d1f62109f4884a831fbaf84c3ec3a330a29f0926831b92beff6f",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-glocke-zapfen": {
+          "definition": "080db2213eaab431b4b785089a36597ff87d93311af236ff722ea545796cce4c",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-rot-braun": {
+          "definition": "a664313351b8a515e750aa25d392583395dfb4d48df2f2d703532f3f62e62b48",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-karotte-ast": {
+          "definition": "96cdcf68f6c5efdb7202bf0c03a4568bcb0e2c263e073b8949b2721bbb92f80e",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-ball-tasse": {
+          "definition": "fcfdf542aa822218896867b0e95e7e6bf5fbe1d3f184103e44f5d1150b745d64",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-haus-blume": {
+          "definition": "7c69685b5086578d99172bb99bafd7bba1083c75eb99349c6979a1d1b6826091",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-zwei-karotten": {
+          "definition": "422a3fc01130ed475e5532546905b8e62404555e99bdcce2cdc2f289067d136f",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-unter-glocke": {
+          "definition": "401791f0778cd7a550cc30f920e1ab69306fdebf1c9ef325df5470fe7ba63987",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-korb-pilz": {
+          "definition": "48ab39e0868707e33e6dcf87ee021c260358057b07ce62d6ff3f4652d7808d9f",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-beide-unter": {
+          "definition": "4088813f6f38b41bbac3f053e2a79de5f908db7cba044123132f7b5e7dba65a9",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-stein-blatt": {
+          "definition": "cfbf9523eaec3c69f0543719013d2d1bda84a2bf98ed92c851e4d3afb35585bd",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-ast-banane": {
+          "definition": "43858721d7fd2e6ab83c64706678597a1206c4896f0de6af18267845299b5607",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-blume-haus": {
+          "definition": "c1f76f9871957c21ea7f730f6c06a8f336b6c4c44626edffdba6f17501a07448",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-grosse-steine": {
+          "definition": "4a90f851f38dfb0cda25ad188b77a32c65ad5b0b7b0a177421018153ceb820a9",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-aus-dem-korb": {
+          "definition": "10c920c7f5974824296d2da01e73f083be9ca7e70f453c8cb57905986a7f60ed",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-alle-blaetter": {
+          "definition": "537525c309a1720c4deb2c5450df6315b84f38b59ccb8425e056c6962e4e469f",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-tauschen-zapfen": {
+          "definition": "873b2ccf4e32e789f283c698fccf88b2644eae5004ed70506b32930b386dedf7",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-tauschen-feder": {
+          "definition": "acf9b7e140770ac6b4772623b92d82f4cf59bed5c5b922318b5013005ea83e68",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-muede": {
+          "definition": "c36a4bdcd6d9d18570828aa002e05ea731b34fbcf153cbef8b2be9d11d5d18bc",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-feder-vom-stumpf": {
+          "definition": "c7dc63302379f751deeaa9891f3dfef5ee2cb2269eb97f33299a2642aa92849f",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-nur-aepfel": {
+          "definition": "6dfc0065e46f1100f87be2f537ecd2307f728172acb03408d4d925d2dea2bf5c",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-drei-in-korb": {
+          "definition": "cc256c8bf3278b81996be7b38b3522da90c4296a1971bf501f0733a01724c8d9",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-stumpf-und-bank": {
+          "definition": "2177cddb738f8b18e32bb2c2d48ae30af0321ca4f52d111e6d07d8ca3025fbf4",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-oben-unten": {
+          "definition": "5bb487a79aeae2fdb1122410fdabddb442ff4e246d515892318ba660539b7e28",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-baelle-verteilen": {
+          "definition": "250c8ce8befe68f0720436bed467480d22924130fb616365a5df3a27159a0b2c",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-nur-die-blume": {
+          "definition": "422a121c3f3646efa280af321ddf2174c008d387b663a5e9762d947ed968c8ab",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-pilz-zapfen": {
+          "definition": "b380b0f23c007c00cd0981e9ee294edeef89b903df2d39db1023350243e60da3",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-gehoert": {
+          "definition": "7b9b4ca906b9b00d270fcac16db0119fb1a18668171f6cda2880035d6d6657e6",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-vogel": {
+          "definition": "3925242a3285d85d9ca34c7a980126b3de9ea56e4facfaa2ad02c55821bcf658",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-pilz-auf-stumpf": {
+          "definition": "9cab720f380e3307199ff0a9672c0e081a015a5c54ea75e89b27645b8b8b9cad",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-schnecke": {
+          "definition": "9578f059cab4f914f78602b4dfd2269d181b8ba85b4c8bbbb712284ccc6a6fdc",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-fruechte": {
+          "definition": "347a11d6342e230d52a2642f2c5fa66199944fd9c8bed474f955f42949e288c9",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-korb-leer": {
+          "definition": "bf32055ee75128b562bff1406b7503f0d05c64eaae2c48ca1971ad8dcba937b3",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-etwas-unter": {
+          "definition": "acff0288006fcad5b489cc3fcdfc41e0e7bd877c96db64bfa9a0b75fc10e04fa",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-mehr-aepfel": {
+          "definition": "f1c244287a184337695999544196167be7ad774536e626508d0cfc94c002690c",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-herbst": {
+          "definition": "e968081a5392a4f0d899d498f77b0bd5bd67b79b747f4c837993c243fdabbede",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-schwer": {
+          "definition": "5d5e1d08f73a256ae2d4e9392cff61169e2796733ad0c1979ff1876fe032ccab",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-blume-falsch": {
+          "definition": "113dad86d3fce7f317363a1208da2ffc95d49e35294da60a0529676d1a3213e4",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-blau": {
+          "definition": "f3d45f0206d732731c915b1cd409d477eda7ebb4c8a57bb0292cfa72be428e9e",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-wo-die-feder": {
+          "definition": "cf7462da2ce8339879bedd9f22207fa6b3c20a432d8034923d0c014b8da76b51",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-alles-rote": {
+          "definition": "4d592813fbd63c1be894751d6d0a3bce357134e01ec9fea1d370882368f98b87",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-zur-feder": {
+          "definition": "4184377bf95e6052aac654785e01189cb8bf3520c9c0bb28c165a5cc1e77a087",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-zu-den-anderen": {
+          "definition": "bac163bf595e666a35a9ed8ca12f093735c4b75882baf279c218afa95cd8cd1b",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-tuer": {
+          "definition": "44924cbacfdd295ac9e6c7783dce49d7e864bb10e55ee8f1c0c97224ef9f1030",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-etwas-rotes": {
+          "definition": "0f138969bd75f94c6ef208120d09f5f2a9c1d23b7b2b74bcfa7d20ecae38e498",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-zu-viel": {
+          "definition": "a436f97d7e5283ebd310c5455133b5137dff29cd3320b39c03944c0b77ebdae0",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-fruechte-blaetter": {
+          "definition": "8cd0a7e33fa901bd14703bf086dfa54698f99df713441e24830efec0fb59c365",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-schlafen": {
+          "definition": "e7cccb865d49cc2268c79f526c4c2f094ab0a83267bb38571511a9f0c29176eb",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-zwei-gleiche": {
+          "definition": "19228d1f5e70aee30c71d36a42cd1f42a0d76a0e73d69d082d1dcd512bc9b72c",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-blueht": {
+          "definition": "cf17a950d3d650ee8433a29877bb46c2465e6929f74a962a0e8be4c2dd44236b",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-aepfel-zaehlen": {
+          "definition": "d869e4e9b89947b239174eb562c49194a2528e55b1105443a7caae1120161fdb",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-nur-blaetter": {
+          "definition": "4f45f40a677ba022efde0f843c9117b360c96a68224de9d14370437e9854cbb0",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-jetzt": {
+          "definition": "770b2a73815267d7cd41b4669ad3526e92dcc52d51229e89efd618d7ea822492",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "friends-badger/leg-leicht-schwer": {
+          "definition": "27a853219bffa38e6ab415473fd99088b9c7fa3b7065cd5f3b5386b287837615",
+          "before": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+          "after": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd"
+        },
+        "treasure/0-0": {
+          "definition": "ca6d84a84cdc3066ea652017075cbd03485f0523003a75495974d1a706872b82",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/0-1": {
+          "definition": "7d88f51d369f4c73a97617165a1358536ea369fda9ed8071ba05217108a41f89",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/0-2": {
+          "definition": "d6c72f16e33b3d6308824f2d39a7af2c601295a431a95db18af3d1b3617f5c35",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/0-3": {
+          "definition": "7392447944b8f1364bc6247c60816b55afb1e19bb5e819e9334eb211ee35125d",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/1-0": {
+          "definition": "8bd2184908146035aee63aae0fd3bfcabd4e3c9ff5c68ca2da51ad5c9dd34b1b",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/1-1": {
+          "definition": "1e1c4435468e0c27a3326040e4f25fa1729ccda9b306b62368dc5427946e85b2",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/1-2": {
+          "definition": "890046ead2cc005ac3d9f3a7d4147f6e50f6a5ab9639efcf940d77294a186258",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/1-3": {
+          "definition": "41659a5997341300fef3abf983a1c5f72c483a78ed40f2396e8ed8bc85843a29",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/2-0": {
+          "definition": "b80f6392c1f815edf56200bbe4b049664c43d55d846e443998d9708e303d73b7",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/2-1": {
+          "definition": "e0af69b89deeab7f4b5add520fee8d54a897185037955392572ac15477f03ef2",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/2-2": {
+          "definition": "fafe957395a4df0ce4679a95d7ec41a1d644f28a6be853b867ab34502840b882",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/2-3": {
+          "definition": "e39a0ea446d6e5fd49971de78bfa1d41d43869ae12f6fd0513e6f195be8670f5",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/3-0": {
+          "definition": "b668a85870677a9a8cd312c7c127826a132c99b10573a370ace45250207296fb",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/3-1": {
+          "definition": "6fc1a756a271d798eeb5ebfaa8c6101568cf5d07d21ad507c48248575de28c1a",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/3-2": {
+          "definition": "c6dd162691ebd91af9261eb72f591527eca64d57e9c830060b6aea1b35abbb71",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/3-3": {
+          "definition": "b709d9a1b9f25ff89a44f2b46581880d19a97757cbb977fc74619bdcbee58a1c",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/4-0": {
+          "definition": "0cb5319e8bf1e78d9c04e277b098ca0ce7def246736ab0b70b4d2dc1a3c5af63",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/4-1": {
+          "definition": "56914ed2c1712b5c878078def5267992aeb28a24a072dd32a148f253510a0ca5",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/4-2": {
+          "definition": "5e81e0a82744ba67dd3586c970f615fe76ca3ea3a11a3f7ca8d147f73a252ac3",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/4-3": {
+          "definition": "2ada218924d6410b0e2902392d7d834ccdacdbf78f5dc8017e5749036e0ca380",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/5-0": {
+          "definition": "a3cdb7871a9173657ce165ac149e4755b3d2642f72a000538f3e5afaa405d3c0",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/5-1": {
+          "definition": "dd654ec41f88ad2250001d536ed95c4aa7b9454718100423a060c588b08833e6",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/5-2": {
+          "definition": "12265320c58b238fb5659d5165f8d1e839cf701968635a09e9f422199a55da86",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/5-3": {
+          "definition": "8ce4547402feda814c81ea01dbccf74c7809d4eab40c8342be0b2857dcac61af",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/6-0": {
+          "definition": "94316cfcb0d16164e1326e3a54a64699f549d91f72bbb9593ee85530d2ae047f",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/6-1": {
+          "definition": "fa1106d6d74e50ee2bc120726378da6765b3cf68f6fb5d3f84c0c70207b4f4a4",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/6-2": {
+          "definition": "93888fc5065b16c8b4d6e9807334f6f026b031362dec9f3b5fb6016c24b7254b",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/6-3": {
+          "definition": "957193742eeff5120156f420e410d8542c94e2217a338c37c30d23e10b4d07b9",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/7-0": {
+          "definition": "b94a0fe15c782b5da54a169619627a31e657d03af0951e20d6074432fbc6594a",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/7-1": {
+          "definition": "8a11255e124651cc73d65fcbe99cdb1f0d9409b5fc2f64a752524de1d9b7879c",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/7-2": {
+          "definition": "6ff8be43a7aa385b89032d3ee6f03606f592d53a6d483b53160ead521a625041",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        },
+        "treasure/7-3": {
+          "definition": "bbe71d62ec9da1f29f620a9df6f9fd958a48590c5a9995dd59d48f6c1811b793",
+          "before": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+          "after": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5"
+        }
+      }
     }
   ]
 }
