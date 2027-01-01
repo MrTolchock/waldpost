@@ -44895,6 +44895,15 @@
       "at": "2027-01-01T12:38:09.992Z",
       "seen": true,
       "operation": "eabfbaee-c156-42ec-bdd5-79b6a473174f"
+    },
+    "friends-badger/leg-beide-unter@393ef6c50517a355": {
+      "key": "friends-badger/leg-beide-unter",
+      "revision": "393ef6c50517a355",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:38:31.058Z",
+      "seen": true,
+      "operation": "e579b381-29c3-4dac-ad38-56ca5edbf25c"
     }
   },
   "history": [
