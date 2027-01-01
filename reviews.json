@@ -44616,6 +44616,15 @@
       "at": "2027-01-01T10:46:41.331Z",
       "seen": true,
       "operation": "af27612d-ad60-4c01-ace3-1b316b4c1769"
+    },
+    "vowels/lang-erdbeere@5c2b63dafccbe688": {
+      "key": "vowels/lang-erdbeere",
+      "revision": "5c2b63dafccbe688",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:46:54.140Z",
+      "seen": true,
+      "operation": "b6ad39bc-ec40-4656-b914-dc313c36b84b"
     }
   },
   "history": [
