@@ -45390,6 +45390,15 @@
       "at": "2027-01-01T13:40:17.687Z",
       "seen": true,
       "operation": "0f22c3e1-6877-430c-a767-9d5dc7309eba"
+    },
+    "treasure/2-2@994df74f89adc409": {
+      "key": "treasure/2-2",
+      "revision": "994df74f89adc409",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T13:40:30.018Z",
+      "seen": true,
+      "operation": "5bd4e4e0-ca79-408c-953e-1dbce3013cdc"
     }
   },
   "history": [
