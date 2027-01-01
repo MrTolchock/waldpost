@@ -44247,6 +44247,15 @@
       "at": "2027-01-01T10:39:57.085Z",
       "seen": true,
       "operation": "870b9dfb-e177-4a01-920a-aaef3f874715"
+    },
+    "vowels/ganz-lupe@a0778944ac1f8f1a": {
+      "key": "vowels/ganz-lupe",
+      "revision": "a0778944ac1f8f1a",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:40:11.486Z",
+      "seen": true,
+      "operation": "18fe78c7-3418-4a12-b127-f4ec8036c16a"
     }
   },
   "history": [
