@@ -45183,6 +45183,15 @@
       "at": "2027-01-01T12:51:14.901Z",
       "seen": true,
       "operation": "57b98c83-b032-4662-b2bd-87392c835e3d"
+    },
+    "friends-badger/leg-alles-rote@62cf6601409f2627": {
+      "key": "friends-badger/leg-alles-rote",
+      "revision": "62cf6601409f2627",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:51:23.753Z",
+      "seen": true,
+      "operation": "59e2896c-2858-4804-bfaf-6fb643f7286d"
     }
   },
   "history": [
