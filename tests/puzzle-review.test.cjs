@@ -189,7 +189,7 @@ test('the expanded mouse reading pool keeps approval for all 25 original word ca
  for(const item of items)assert.equal(current.acceptsRevision(R25.owner(id),item.id,former.iterationRevision(id,item)),!R23.changed(item.id)&&!(R25.changed(item.id)||R26.changed(item.id)||R27.changed(item.id)||R28.changed(item.id)),item.id);
 });
 test('verified unchanged partial rounds resume verbatim; changed questions remain archived',()=>{
- const {FK,memory}=setup(),id='bridge',s=FK.puzzleRounds.start(id);s.round=2; // add gained Aufgaben in 10.2.3, bridge is unchanged
+ const {FK,memory}=setup(),id='hide',s=FK.puzzleRounds.start(id);s.round=2; // bridge changed on 1 January 2027, hide is unchanged
  s.work={};s.catalogueRevision=FK.puzzleCatalogue.formerPuzzleRevisions(id)[0];FK.puzzleRounds.save(s);
  assert.deepEqual(plain(setup(memory).FK.puzzleRounds.start(id)),plain(s));
  s.questions[0].a=99;FK.puzzleRounds.save(s);const restored=setup(memory),next=restored.FK.puzzleRounds.start(id);assert.equal(next.round,0);assert.equal(JSON.parse(restored.memory.get('farbtupf.puzzles.v1')).legacy[id].questions[0].a,99,'the earlier snapshot is archived');

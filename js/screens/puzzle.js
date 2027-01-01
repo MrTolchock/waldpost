@@ -263,20 +263,24 @@
     else body.querySelector('.puzzle-prompt').textContent='Wo liegen die Eicheln?';
   }
   // Zahlen zerlegen: logs close the gap. A log that is too long goes back; the gap must be filled with exactly the
-  // number of logs the question names. Logs keep one field size in the pile and in the gap, so lengths can be compared.
+  // number of logs that has an empty place in the sum over it. Logs keep one field size in the pile and in the gap, so lengths can be compared.
   function renderBridge(q) {
     let placed=Array.isArray(work().placed)?work().placed.filter((v,i,a)=>Number.isInteger(v)&&v>=0&&v<q.logs.length&&a.indexOf(v)===i):[];
     const sum=()=>placed.reduce((n,i)=>n+q.logs[i],0);if(sum()>q.gap)placed=[];
-    const words={2:'zwei',3:'drei'},track=h('div',{class:'puzzle-bridge-track',style:{'--gap':q.gap},'aria-label':'Lücke mit '+q.gap+' Feldern'});
-    // The total stands over the whole gap as a number, like the number on every log.
-    const span=h('span',{class:'puzzle-bridge-span'},h('span',{class:'puzzle-bridge-total','aria-hidden':'true'},h('b',{text:q.gap})),track);
+    const track=h('div',{class:'puzzle-bridge-track',style:{'--gap':q.gap},'aria-label':'Lücke mit '+q.gap+' Feldern'});
+    // The sum over the gap: one empty place for every log she may use, then the whole number. It says how many logs, so that the
+    // text does not have to; a laid log fills its place with its number.
+    const places=h('span',{class:'puzzle-bridge-sum',role:'img'}),span=h('span',{class:'puzzle-bridge-span'},places,track);
     const bridge=h('div',{class:'puzzle-bridge',style:{'--gap':q.gap}},h('span',{class:'puzzle-bridge-bank'},FK.friendsLibrary.portrait('ibex')),span,h('span',{class:'puzzle-bridge-bank'},picture('forest-fir')));
     const pile=h('div',{class:'puzzle-bridge-pile',style:{'--gap':q.gap}});
     const log=(length,label,fn,cls)=>{const node=button(label,fn,'puzzle-log '+cls,[h('span',{class:'puzzle-log-wood','aria-hidden':'true'},...Array.from({length},()=>h('i'))),h('b',{text:length})]);node.style.setProperty('--length',length);node.dataset.answer=length;return node;};
     function redraw(){
+      places.replaceChildren(...Array.from({length:q.count},(_,n)=>[n?h('span',{text:'+'}):null,h('i',{class:n<placed.length?'is-full':'',text:n<placed.length?q.logs[placed[n]]:''})]).flat().filter(Boolean),h('span',{text:'='}),h('b',{text:q.gap}));
+      places.setAttribute('aria-label',Array.from({length:q.count},(_,n)=>n<placed.length?q.logs[placed[n]]:'leerer Platz').join(' plus ')+' gleich '+q.gap);
       track.replaceChildren(...placed.map(i=>log(q.logs[i],'Stamm '+q.logs[i]+' zurücknehmen',()=>{if(locked)return;placed=placed.filter(x=>x!==i);update();},'placed')),...Array.from({length:q.gap-sum()},()=>h('span',{class:'puzzle-bridge-water','aria-hidden':'true'})));
       pile.replaceChildren(...q.logs.map((length,i)=>placed.includes(i)?h('span',{class:'puzzle-log-space',style:{'--length':length},'aria-hidden':'true'}):log(length,'Stamm '+length+' legen',()=>{
         if(locked)return;if(length>q.gap-sum()){fail(pile.children[i],'Dieser Stamm ist zu lang.',{log:length,free:q.gap-sum()});return;}
+        if(placed.length===q.count){fail(places,'Alle Plätze sind voll. Nimm einen Stamm zurück.',{log:length,full:true});return;}
         placed.push(i);update();},'')));
     }
     function update(){body.querySelectorAll('.is-retry').forEach(n=>n.classList.remove('is-retry'));work().placed=placed.slice();persist();redraw();
@@ -284,7 +288,7 @@
       if(sum()!==q.gap)return;
       if(placed.length===q.count){track.querySelectorAll('.puzzle-log').forEach(n=>n.classList.add('is-correct'));solved(track,placed.map(i=>q.logs[i]));
         happens('bridge',bridge);}
-      else fail(track,'Nimm genau '+words[q.count]+' Stämme.',placed.map(i=>q.logs[i]));
+      else fail(places,'Ein Platz ist noch leer.',placed.map(i=>q.logs[i]));
     }
     scene.append(bridge,pile);redraw();
   }
