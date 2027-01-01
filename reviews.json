@@ -44589,6 +44589,15 @@
       "at": "2027-01-01T10:46:04.198Z",
       "seen": true,
       "operation": "0e6cc750-6a67-4f2a-8d30-bf0a61d0368a"
+    },
+    "vowels/lang-karotte@3c1eef17d352e603": {
+      "key": "vowels/lang-karotte",
+      "revision": "3c1eef17d352e603",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:46:15.847Z",
+      "seen": true,
+      "operation": "0da4c7a9-28b6-4f95-aecf-b6bd24535b80"
     }
   },
   "history": [
