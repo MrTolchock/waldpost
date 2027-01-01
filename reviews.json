@@ -44607,6 +44607,15 @@
       "at": "2027-01-01T10:46:28.196Z",
       "seen": true,
       "operation": "23c290ee-7683-423c-8a17-dea5f52ade21"
+    },
+    "vowels/lang-schaufel@75000e9c4689613a": {
+      "key": "vowels/lang-schaufel",
+      "revision": "75000e9c4689613a",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:46:41.331Z",
+      "seen": true,
+      "operation": "af27612d-ad60-4c01-ace3-1b316b4c1769"
     }
   },
   "history": [
