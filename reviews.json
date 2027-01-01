@@ -44877,6 +44877,15 @@
       "at": "2027-01-01T12:37:45.561Z",
       "seen": true,
       "operation": "1025c2ac-631f-4665-8466-e84c5d651bcf"
+    },
+    "friends-badger/leg-unter-glocke@addf4c7d132e8ee7": {
+      "key": "friends-badger/leg-unter-glocke",
+      "revision": "addf4c7d132e8ee7",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:37:57.144Z",
+      "seen": true,
+      "operation": "7dd1c89d-bbe5-426b-8157-f4cdb1b7377c"
     }
   },
   "history": [
