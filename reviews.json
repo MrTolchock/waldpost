@@ -45192,6 +45192,15 @@
       "at": "2027-01-01T12:51:23.753Z",
       "seen": true,
       "operation": "59e2896c-2858-4804-bfaf-6fb643f7286d"
+    },
+    "friends-badger/leg-zur-feder@dc356c02d530e482": {
+      "key": "friends-badger/leg-zur-feder",
+      "revision": "dc356c02d530e482",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:51:34.702Z",
+      "seen": true,
+      "operation": "8cffac5e-8aab-4688-ba8e-403f69448361"
     }
   },
   "history": [
