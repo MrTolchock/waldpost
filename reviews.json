@@ -45498,6 +45498,15 @@
       "at": "2027-01-01T13:45:08.664Z",
       "seen": true,
       "operation": "d81a54ce-2a86-4ce2-a13e-4c681a2facef"
+    },
+    "treasure/5-2@927cb07d5236a46f": {
+      "key": "treasure/5-2",
+      "revision": "927cb07d5236a46f",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T13:45:25.410Z",
+      "seen": true,
+      "operation": "ce1dca5f-7298-44e9-94ee-bf21dad06ef7"
     }
   },
   "history": [
