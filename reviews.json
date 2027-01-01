@@ -44634,6 +44634,15 @@
       "at": "2027-01-01T10:47:09.924Z",
       "seen": true,
       "operation": "e2e49103-577a-49b0-8dc9-eb51e1225420"
+    },
+    "vowels/laenge-sonne@2897738d49c68a6d": {
+      "key": "vowels/laenge-sonne",
+      "revision": "2897738d49c68a6d",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:47:17.807Z",
+      "seen": true,
+      "operation": "e71bd955-e73d-4403-9753-4956f410221b"
     }
   },
   "history": [
