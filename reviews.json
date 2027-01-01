@@ -45318,6 +45318,15 @@
       "at": "2027-01-01T13:36:36.580Z",
       "seen": true,
       "operation": "f6630e28-19d2-4133-8ba3-bf13bc3e73bf"
+    },
+    "treasure/0-1@8acdb1da8fa8cbf0": {
+      "key": "treasure/0-1",
+      "revision": "8acdb1da8fa8cbf0",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T13:36:52.311Z",
+      "seen": true,
+      "operation": "f7b6d7e0-2c4a-43c3-ac03-fb1ea4aeb1bb"
     }
   },
   "history": [
