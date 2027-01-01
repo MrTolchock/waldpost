@@ -44445,6 +44445,15 @@
       "at": "2027-01-01T10:43:11.865Z",
       "seen": true,
       "operation": "fb2fc3cf-fa0c-47db-ac73-37a7b1a8275e"
+    },
+    "vowels/mehr-gabel@ab1df91b7155f4c1": {
+      "key": "vowels/mehr-gabel",
+      "revision": "ab1df91b7155f4c1",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:43:21.599Z",
+      "seen": true,
+      "operation": "f5b25570-3dcf-4ff4-afe2-36cba6f339a5"
     }
   },
   "history": [
