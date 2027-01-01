@@ -44229,6 +44229,15 @@
       "at": "2027-01-01T10:39:41.454Z",
       "seen": true,
       "operation": "c09d3292-124f-4e4a-a550-dc218c73cd68"
+    },
+    "vowels/ganz-hase@422026cddea4359f": {
+      "key": "vowels/ganz-hase",
+      "revision": "422026cddea4359f",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:39:48.020Z",
+      "seen": true,
+      "operation": "72ccacd0-a122-44fa-b487-c28d2e57c45d"
     }
   },
   "history": [
