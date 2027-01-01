@@ -44571,6 +44571,24 @@
       "at": "2027-01-01T10:45:46.687Z",
       "seen": true,
       "operation": "a8d90eec-e14f-49ab-a6b7-738679c8d2b1"
+    },
+    "vowels/laenge-biene@7edafe7cee56c180": {
+      "key": "vowels/laenge-biene",
+      "revision": "7edafe7cee56c180",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:45:55.483Z",
+      "seen": true,
+      "operation": "8d6906e6-2559-40ed-b4ad-de0d6ff59a51"
+    },
+    "vowels/laenge-glocke@dbd8a23ce20b84d4": {
+      "key": "vowels/laenge-glocke",
+      "revision": "dbd8a23ce20b84d4",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:46:04.198Z",
+      "seen": true,
+      "operation": "0e6cc750-6a67-4f2a-8d30-bf0a61d0368a"
     }
   },
   "history": [
