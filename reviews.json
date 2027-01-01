@@ -44958,6 +44958,15 @@
       "at": "2027-01-01T12:43:16.617Z",
       "seen": true,
       "operation": "abf9b1c6-3173-40da-b725-9c6b586bca4d"
+    },
+    "friends-badger/leg-alle-blaetter@d86d6999d2c6f805": {
+      "key": "friends-badger/leg-alle-blaetter",
+      "revision": "d86d6999d2c6f805",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:43:30.280Z",
+      "seen": true,
+      "operation": "0fd23772-7fca-403c-8082-eb82d1b441ff"
     }
   },
   "history": [
