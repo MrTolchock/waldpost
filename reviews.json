@@ -45237,6 +45237,15 @@
       "at": "2027-01-01T12:53:03.541Z",
       "seen": true,
       "operation": "06ae2869-6fce-475f-b049-c927c73089c0"
+    },
+    "friends-badger/leg-fruechte-blaetter@83636496788a6368": {
+      "key": "friends-badger/leg-fruechte-blaetter",
+      "revision": "83636496788a6368",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:53:15.973Z",
+      "seen": true,
+      "operation": "5ca67cb9-601a-40b7-96e0-9ac120872375"
     }
   },
   "history": [
