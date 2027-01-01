@@ -44427,6 +44427,24 @@
       "at": "2027-01-01T10:42:56.034Z",
       "seen": true,
       "operation": "c7fa8167-b8b3-4726-8e04-7a7743e224d3"
+    },
+    "vowels/mehr-raupe@8204a9e1696c5c77": {
+      "key": "vowels/mehr-raupe",
+      "revision": "8204a9e1696c5c77",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:43:04.716Z",
+      "seen": true,
+      "operation": "762f3187-5b22-47db-ba1e-0f1946c9e464"
+    },
+    "vowels/mehr-baum@f655da1283811a2c": {
+      "key": "vowels/mehr-baum",
+      "revision": "f655da1283811a2c",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:43:11.865Z",
+      "seen": true,
+      "operation": "fb2fc3cf-fa0c-47db-ac73-37a7b1a8275e"
     }
   },
   "history": [
