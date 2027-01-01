@@ -44121,6 +44121,24 @@
       "at": "2027-01-01T10:37:50.415Z",
       "seen": true,
       "operation": "7346279b-a372-4a62-9843-d2feb5b42492"
+    },
+    "vowels/luecke-blume@d1e5fba0f9c3a0ea": {
+      "key": "vowels/luecke-blume",
+      "revision": "d1e5fba0f9c3a0ea",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:37:56.748Z",
+      "seen": true,
+      "operation": "94b4a8f6-8eee-444a-b9ff-9e42b5ad41eb"
+    },
+    "vowels/luecke-feder@6e4c97a4739e5ee2": {
+      "key": "vowels/luecke-feder",
+      "revision": "6e4c97a4739e5ee2",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:38:03.930Z",
+      "seen": true,
+      "operation": "f6badf30-4cc2-49aa-97e9-526d14f267e5"
     }
   },
   "history": [
