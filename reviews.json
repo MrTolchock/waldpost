@@ -44535,6 +44535,15 @@
       "at": "2027-01-01T10:44:50.020Z",
       "seen": true,
       "operation": "45d60ba0-25da-40b3-921c-e659f8792f4a"
+    },
+    "vowels/laenge-tanne@8530fd189e929fbc": {
+      "key": "vowels/laenge-tanne",
+      "revision": "8530fd189e929fbc",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:45:00.556Z",
+      "seen": true,
+      "operation": "077606fb-bec7-4c56-a61d-1145c00c5b95"
     }
   },
   "history": [
