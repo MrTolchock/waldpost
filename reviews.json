@@ -45228,6 +45228,15 @@
       "at": "2027-01-01T12:52:53.758Z",
       "seen": true,
       "operation": "05f5cb72-0e57-4cfc-bd1a-cd6176b75493"
+    },
+    "friends-badger/leg-zu-viel@a764553c38f8ab36": {
+      "key": "friends-badger/leg-zu-viel",
+      "revision": "a764553c38f8ab36",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:53:03.541Z",
+      "seen": true,
+      "operation": "06ae2869-6fce-475f-b049-c927c73089c0"
     }
   },
   "history": [
