@@ -45129,6 +45129,15 @@
       "at": "2027-01-01T12:50:17.589Z",
       "seen": true,
       "operation": "350be9bd-8c1a-46e9-8866-63bee2e63775"
+    },
+    "friends-badger/leg-mehr-aepfel@77aca5a273c4da38": {
+      "key": "friends-badger/leg-mehr-aepfel",
+      "revision": "77aca5a273c4da38",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:50:28.955Z",
+      "seen": true,
+      "operation": "6ba0a7ec-d070-4649-a6d3-15da2100a4be"
     }
   },
   "history": [
