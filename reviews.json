@@ -45138,6 +45138,15 @@
       "at": "2027-01-01T12:50:28.955Z",
       "seen": true,
       "operation": "6ba0a7ec-d070-4649-a6d3-15da2100a4be"
+    },
+    "friends-badger/leg-herbst@1a51d2f8a5ea38ee": {
+      "key": "friends-badger/leg-herbst",
+      "revision": "1a51d2f8a5ea38ee",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:50:40.370Z",
+      "seen": true,
+      "operation": "c77716be-546d-498a-a957-fdbc44f53982"
     }
   },
   "history": [
