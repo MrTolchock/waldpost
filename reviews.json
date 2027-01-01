@@ -45385,11 +45385,11 @@
     "treasure/2-1@6541cde13cc748f9": {
       "key": "treasure/2-1",
       "revision": "6541cde13cc748f9",
-      "status": "improve",
-      "note": "Pilz im korb verdeckt zapfen, ähnliches überall prüfen und fixen",
-      "at": "2027-01-01T13:40:17.687Z",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T16:37:27.104Z",
       "seen": true,
-      "operation": "0f22c3e1-6877-430c-a767-9d5dc7309eba"
+      "operation": "ee5c5564-eea1-4b80-9724-7ce15b8029f5"
     },
     "treasure/2-2@994df74f89adc409": {
       "key": "treasure/2-2",
@@ -45561,6 +45561,42 @@
       "at": "2027-01-01T13:47:16.566Z",
       "seen": true,
       "operation": "46edc998-4980-4052-bb3a-2378b7a319f7"
+    },
+    "treasure/1-3@29a601b7380031f5": {
+      "key": "treasure/1-3",
+      "revision": "29a601b7380031f5",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T16:37:27.104Z",
+      "seen": true,
+      "operation": "436d92ec-5ec7-43be-ac97-474e56a36ff7"
+    },
+    "treasure/7-1@9cd583c6181c06bc": {
+      "key": "treasure/7-1",
+      "revision": "9cd583c6181c06bc",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T16:37:27.104Z",
+      "seen": true,
+      "operation": "961457d7-a95b-4ce2-aa56-821eb457d8d9"
+    },
+    "treasure/7-2@1385d81cd6fa0402": {
+      "key": "treasure/7-2",
+      "revision": "1385d81cd6fa0402",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T16:37:27.104Z",
+      "seen": true,
+      "operation": "06f88322-755d-47b6-85a8-6c055fa069b5"
+    },
+    "treasure/7-3@4f3b7e41f9b1147f": {
+      "key": "treasure/7-3",
+      "revision": "4f3b7e41f9b1147f",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T16:37:27.104Z",
+      "seen": true,
+      "operation": "bda1c19e-6dfb-45f9-8834-5ab4325d4bc0"
     }
   },
   "history": [
@@ -45986,6 +46022,15 @@
       "at": "2027-01-01T12:41:15.768Z",
       "seen": true,
       "operation": "386e81a1-b254-4c77-89c6-e30d89c5961f"
+    },
+    {
+      "key": "treasure/2-1",
+      "revision": "6541cde13cc748f9",
+      "status": "improve",
+      "note": "Pilz im korb verdeckt zapfen, ähnliches überall prüfen und fixen",
+      "at": "2027-01-01T13:40:17.687Z",
+      "seen": true,
+      "operation": "0f22c3e1-6877-430c-a767-9d5dc7309eba"
     }
   ],
   "deletedNotes": [
