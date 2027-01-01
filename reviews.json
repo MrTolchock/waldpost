@@ -45102,6 +45102,15 @@
       "at": "2027-01-01T12:46:42.547Z",
       "seen": true,
       "operation": "ef9994c0-3933-4405-93f4-76d8aabe78b5"
+    },
+    "friends-badger/leg-fruechte@559bb87e070ae6d0": {
+      "key": "friends-badger/leg-fruechte",
+      "revision": "559bb87e070ae6d0",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:46:51.164Z",
+      "seen": true,
+      "operation": "02a2530e-5d33-43b9-aa68-f859bc0f3141"
     }
   },
   "history": [
