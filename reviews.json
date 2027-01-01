@@ -44382,6 +44382,15 @@
       "at": "2027-01-01T10:42:10.889Z",
       "seen": true,
       "operation": "22c9ac7d-e8d0-45c3-a50b-f4f3dd51d6c6"
+    },
+    "vowels/ganz-ameise@5d357dfcd0d71536": {
+      "key": "vowels/ganz-ameise",
+      "revision": "5d357dfcd0d71536",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:42:19.553Z",
+      "seen": true,
+      "operation": "1f27ace8-456a-4b51-b3f9-1f9fded1423e"
     }
   },
   "history": [
