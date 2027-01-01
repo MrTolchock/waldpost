@@ -45291,6 +45291,15 @@
       "at": "2027-01-01T12:54:16.517Z",
       "seen": true,
       "operation": "c274e810-9456-45f5-9b8f-faa280495383"
+    },
+    "friends-badger/leg-jetzt@22294de844005150": {
+      "key": "friends-badger/leg-jetzt",
+      "revision": "22294de844005150",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:54:31.782Z",
+      "seen": true,
+      "operation": "7548e5eb-b30b-46cf-86b5-fa3e5ba81339"
     }
   },
   "history": [
