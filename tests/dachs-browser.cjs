@@ -3,7 +3,7 @@
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'/opt/codex/cua_node/lib/node_modules/playwright');
 const assert=require('node:assert/strict'),{installRemote}=require('./review-repository-support.cjs');
 const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000';
-const game='friends-badger',ROUND=['kastanie-stumpf','zwei-kastanien','tauschen-zapfen','pilz-auf-stumpf','muede'].map(k=>'friends-badger/leg-'+k);
+const game='friends-badger',ROUND=['karotte-stumpf','zwei-karotten','tauschen-zapfen','pilz-auf-stumpf','muede'].map(k=>'friends-badger/leg-'+k);
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  const run=async size=>{

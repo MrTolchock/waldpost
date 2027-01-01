@@ -27,38 +27,38 @@
 
 | Stabile Aufgaben-ID | Inhalt / Konfiguration | Expected answer or solution | Stufe |
 | --- | --- | --- | --- |
-| `treasure/0-0` | Pilz, Feder, Hagebutte — Merke dir die drei Dinge. | ["Pilz","Feder","Hagebutte"] | M1 |
-| `treasure/0-1` | Zapfen, Himbeere, Stein — Merke dir die drei Dinge. | ["Zapfen","Himbeere","Stein"] | M1 |
-| `treasure/0-2` | Schneckenhaus, Blatt, Nuss — Merke dir die drei Dinge. | ["Schneckenhaus","Blatt","Nuss"] | M1 |
-| `treasure/0-3` | Eichel, Heidelbeere, Ast — Merke dir die drei Dinge. | ["Eichel","Heidelbeere","Ast"] | M1 |
-| `treasure/1-0` | Kastanie, Gänseblümchen, Pilz, Stein — Merke dir die vier Dinge. | ["Kastanie","Gänseblümchen","Pilz","Stein"] | M1 |
-| `treasure/1-1` | Feder, Zapfen, Himbeere, Schneckenhaus — Merke dir die vier Dinge. | ["Feder","Zapfen","Himbeere","Schneckenhaus"] | M1 |
-| `treasure/1-2` | Ast, Hagebutte, Eichel, Blatt — Merke dir die vier Dinge. | ["Ast","Hagebutte","Eichel","Blatt"] | M1 |
-| `treasure/1-3` | Heidelbeere, Stein, Nuss, Pilz — Merke dir die vier Dinge. | ["Heidelbeere","Stein","Nuss","Pilz"] | M1 |
-| `treasure/2-0` | Feder, Stein, Nuss, Ast — Lies die Liste und merke sie dir. | ["Feder","Stein","Nuss","Ast"] | M1 |
-| `treasure/2-1` | Pilz, Eichel, Blatt, Zapfen — Lies die Liste und merke sie dir. | ["Pilz","Eichel","Blatt","Zapfen"] | M1 |
-| `treasure/2-2` | Himbeere, Ast, Kastanie, Stein — Lies die Liste und merke sie dir. | ["Himbeere","Ast","Kastanie","Stein"] | M1 |
-| `treasure/2-3` | Nuss, Feder, Pilz, Blatt — Lies die Liste und merke sie dir. | ["Nuss","Feder","Pilz","Blatt"] | M1 |
-| `treasure/3-0` | Zapfen, Kastanie, Blatt, Schneckenhaus, Heidelbeere — Merke dir die fünf Dinge. | ["Zapfen","Kastanie","Blatt","Schneckenhaus","Heidelbeere"] | M2 |
-| `treasure/3-1` | Pilz, Himbeere, Feder, Stein, Eichel — Merke dir die fünf Dinge. | ["Pilz","Himbeere","Feder","Stein","Eichel"] | M2 |
-| `treasure/3-2` | Hagebutte, Nuss, Ast, Gänseblümchen, Zapfen — Merke dir die fünf Dinge. | ["Hagebutte","Nuss","Ast","Gänseblümchen","Zapfen"] | M2 |
-| `treasure/3-3` | Schneckenhaus, Kastanie, Pilz, Heidelbeere, Feder — Merke dir die fünf Dinge. | ["Schneckenhaus","Kastanie","Pilz","Heidelbeere","Feder"] | M2 |
-| `treasure/4-0` | Stein, Blatt, Eichel, Feder, Ast — Lies die Liste und merke sie dir. | ["Stein","Blatt","Eichel","Feder","Ast"] | M2 |
-| `treasure/4-1` | Kastanie, Pilz, Zapfen, Nuss, Himbeere — Lies die Liste und merke sie dir. | ["Kastanie","Pilz","Zapfen","Nuss","Himbeere"] | M2 |
-| `treasure/4-2` | Feder, Schneckenhaus, Stein, Pilz, Eichel — Lies die Liste und merke sie dir. | ["Feder","Schneckenhaus","Stein","Pilz","Eichel"] | M2 |
-| `treasure/4-3` | Ast, Nuss, Blatt, Hagebutte, Zapfen — Lies die Liste und merke sie dir. | ["Ast","Nuss","Blatt","Hagebutte","Zapfen"] | M2 |
-| `treasure/5-0` | Blatt, Ast, Eichel, Pilz (statt Eichel: Kastanie) — Merke dir die vier Dinge. | ["Blatt","Ast","Kastanie","Pilz"] | M2 |
-| `treasure/5-1` | Himbeere, Stein, Zapfen, Schneckenhaus (statt Himbeere: Heidelbeere) — Merke dir die vier Dinge. | ["Heidelbeere","Stein","Zapfen","Schneckenhaus"] | M2 |
-| `treasure/5-2` | Pilz, Feder, Gänseblümchen, Nuss (statt Feder: Hagebutte) — Merke dir die vier Dinge. | ["Pilz","Hagebutte","Gänseblümchen","Nuss"] | M2 |
-| `treasure/5-3` | Kastanie, Zapfen, Ast, Stein (statt Kastanie: Eichel) — Merke dir die vier Dinge. | ["Eichel","Zapfen","Ast","Stein"] | M2 |
-| `treasure/6-0` | 2 Zapfen, 3 Nüsse, 1 Pilz — Lies die Liste und merke sie dir. | ["Zapfen","Zapfen","Nuss","Nuss","Nuss","Pilz"] | M3 |
-| `treasure/6-1` | 1 Stein, 2 Eicheln, 3 Federn — Lies die Liste und merke sie dir. | ["Stein","Eichel","Eichel","Feder","Feder","Feder"] | M3 |
-| `treasure/6-2` | 3 Kastanien, 1 Blatt, 2 Äste — Lies die Liste und merke sie dir. | ["Kastanie","Kastanie","Kastanie","Blatt","Ast","Ast"] | M3 |
-| `treasure/6-3` | 2 Pilze, 1 Himbeere, 3 Steine — Lies die Liste und merke sie dir. | ["Pilz","Pilz","Himbeere","Stein","Stein","Stein"] | M3 |
-| `treasure/7-0` | Feder, Pilz, Kastanie, Heidelbeere, Schneckenhaus, Ast — Merke dir die sechs Dinge. | ["Feder","Pilz","Kastanie","Heidelbeere","Schneckenhaus","Ast"] | M3 |
-| `treasure/7-1` | Hagebutte, Stein, Zapfen, Gänseblümchen, Nuss, Blatt — Merke dir die sechs Dinge. | ["Hagebutte","Stein","Zapfen","Gänseblümchen","Nuss","Blatt"] | M3 |
-| `treasure/7-2` | Eichel, Stein, Blatt, Feder, Zapfen (statt Feder: Nuss) — Lies die Liste und merke sie dir. | ["Eichel","Stein","Blatt","Nuss","Zapfen"] | M3 |
-| `treasure/7-3` | Pilz, Ast, Nuss, Schneckenhaus, Kastanie (statt Nuss: Eichel) — Lies die Liste und merke sie dir. | ["Pilz","Ast","Eichel","Schneckenhaus","Kastanie"] | M3 |
+| `treasure/0-0` | Pilz, Feder, Schlüssel — Merke dir die drei Dinge. | ["Pilz","Feder","Schlüssel"] | M1 |
+| `treasure/0-1` | Zapfen, Apfel, Ball — Merke dir die drei Dinge. | ["Zapfen","Apfel","Ball"] | M1 |
+| `treasure/0-2` | Schneckenhaus, Blatt, Glocke — Merke dir die drei Dinge. | ["Schneckenhaus","Blatt","Glocke"] | M1 |
+| `treasure/0-3` | Tasse, Banane, Ast — Merke dir die drei Dinge. | ["Tasse","Banane","Ast"] | M1 |
+| `treasure/1-0` | Karotte, Gänseblümchen, Pilz, Stein — Merke dir die vier Dinge. | ["Karotte","Gänseblümchen","Pilz","Stein"] | M1 |
+| `treasure/1-1` | Feder, Zapfen, Erdbeere, Schneckenhaus — Merke dir die vier Dinge. | ["Feder","Zapfen","Erdbeere","Schneckenhaus"] | M1 |
+| `treasure/1-2` | Ast, Schlüssel, Tasse, Blatt — Merke dir die vier Dinge. | ["Ast","Schlüssel","Tasse","Blatt"] | M1 |
+| `treasure/1-3` | Ball, Stein, Glocke, Pilz — Merke dir die vier Dinge. | ["Ball","Stein","Glocke","Pilz"] | M1 |
+| `treasure/2-0` | Feder, Stein, Tasse, Ast — Lies die Liste und merke sie dir. | ["Feder","Stein","Tasse","Ast"] | M1 |
+| `treasure/2-1` | Pilz, Karotte, Blatt, Zapfen — Lies die Liste und merke sie dir. | ["Pilz","Karotte","Blatt","Zapfen"] | M1 |
+| `treasure/2-2` | Apfel, Ast, Ball, Stein — Lies die Liste und merke sie dir. | ["Apfel","Ast","Ball","Stein"] | M1 |
+| `treasure/2-3` | Glocke, Feder, Pilz, Blatt — Lies die Liste und merke sie dir. | ["Glocke","Feder","Pilz","Blatt"] | M1 |
+| `treasure/3-0` | Zapfen, Tasse, Blatt, Schneckenhaus, Banane — Merke dir die fünf Dinge. | ["Zapfen","Tasse","Blatt","Schneckenhaus","Banane"] | M2 |
+| `treasure/3-1` | Pilz, Apfel, Feder, Stein, Schlüssel — Merke dir die fünf Dinge. | ["Pilz","Apfel","Feder","Stein","Schlüssel"] | M2 |
+| `treasure/3-2` | Karotte, Glocke, Ast, Gänseblümchen, Zapfen — Merke dir die fünf Dinge. | ["Karotte","Glocke","Ast","Gänseblümchen","Zapfen"] | M2 |
+| `treasure/3-3` | Schneckenhaus, Ball, Pilz, Erdbeere, Feder — Merke dir die fünf Dinge. | ["Schneckenhaus","Ball","Pilz","Erdbeere","Feder"] | M2 |
+| `treasure/4-0` | Stein, Blatt, Banane, Feder, Ast — Lies die Liste und merke sie dir. | ["Stein","Blatt","Banane","Feder","Ast"] | M2 |
+| `treasure/4-1` | Tasse, Pilz, Zapfen, Schlüssel, Apfel — Lies die Liste und merke sie dir. | ["Tasse","Pilz","Zapfen","Schlüssel","Apfel"] | M2 |
+| `treasure/4-2` | Feder, Schneckenhaus, Stein, Ball, Karotte — Lies die Liste und merke sie dir. | ["Feder","Schneckenhaus","Stein","Ball","Karotte"] | M2 |
+| `treasure/4-3` | Ast, Glocke, Blatt, Erdbeere, Zapfen — Lies die Liste und merke sie dir. | ["Ast","Glocke","Blatt","Erdbeere","Zapfen"] | M2 |
+| `treasure/5-0` | Blatt, Ast, Karotte, Pilz (statt Karotte: Banane) — Merke dir die vier Dinge. | ["Blatt","Ast","Banane","Pilz"] | M2 |
+| `treasure/5-1` | Erdbeere, Stein, Zapfen, Schneckenhaus (statt Erdbeere: Glocke) — Merke dir die vier Dinge. | ["Glocke","Stein","Zapfen","Schneckenhaus"] | M2 |
+| `treasure/5-2` | Pilz, Feder, Gänseblümchen, Schlüssel (statt Feder: Karotte) — Merke dir die vier Dinge. | ["Pilz","Karotte","Gänseblümchen","Schlüssel"] | M2 |
+| `treasure/5-3` | Tasse, Zapfen, Ball, Stein (statt Tasse: Glocke) — Merke dir die vier Dinge. | ["Glocke","Zapfen","Ball","Stein"] | M2 |
+| `treasure/6-0` | 2 Zapfen, 3 Äpfel, 1 Pilz — Lies die Liste und merke sie dir. | ["Zapfen","Zapfen","Apfel","Apfel","Apfel","Pilz"] | M3 |
+| `treasure/6-1` | 1 Stein, 2 Karotten, 3 Federn — Lies die Liste und merke sie dir. | ["Stein","Karotte","Karotte","Feder","Feder","Feder"] | M3 |
+| `treasure/6-2` | 3 Bälle, 1 Blatt, 2 Äste — Lies die Liste und merke sie dir. | ["Ball","Ball","Ball","Blatt","Ast","Ast"] | M3 |
+| `treasure/6-3` | 2 Pilze, 1 Banane, 3 Steine — Lies die Liste und merke sie dir. | ["Pilz","Pilz","Banane","Stein","Stein","Stein"] | M3 |
+| `treasure/7-0` | Feder, Pilz, Tasse, Banane, Schneckenhaus, Ast — Merke dir die sechs Dinge. | ["Feder","Pilz","Tasse","Banane","Schneckenhaus","Ast"] | M3 |
+| `treasure/7-1` | Schlüssel, Stein, Zapfen, Gänseblümchen, Ball, Blatt — Merke dir die sechs Dinge. | ["Schlüssel","Stein","Zapfen","Gänseblümchen","Ball","Blatt"] | M3 |
+| `treasure/7-2` | Apfel, Stein, Blatt, Feder, Zapfen (statt Feder: Tasse) — Lies die Liste und merke sie dir. | ["Apfel","Stein","Blatt","Tasse","Zapfen"] | M3 |
+| `treasure/7-3` | Pilz, Ast, Glocke, Schneckenhaus, Karotte (statt Glocke: Banane) — Lies die Liste und merke sie dir. | ["Pilz","Ast","Banane","Schneckenhaus","Karotte"] | M3 |
 
 ## Exact definitions
 
@@ -68,152 +68,152 @@ These definitions are the same finite data used by the game and review previews.
 [
   {
     "id": "treasure/0-0",
-    "label": "Pilz, Feder, Hagebutte",
+    "label": "Pilz, Feder, Schlüssel",
     "question": {
       "kind": "treasure",
       "prompt": "Merke dir die drei Dinge.",
       "list": [
         "Pilz",
         "Feder",
-        "Hagebutte"
+        "Schlüssel"
       ],
       "bank": [
         [
+          "Feder",
           "Pilz",
-          "Blatt",
-          "Eichel"
+          "Banane"
         ],
         [
-          "Feder",
-          "Heidelbeere",
-          "Hagebutte"
+          "Karotte",
+          "Schlüssel",
+          "Schneckenhaus"
         ]
       ],
       "answer": [
         "Pilz",
         "Feder",
-        "Hagebutte"
+        "Schlüssel"
       ]
     }
   },
   {
     "id": "treasure/0-1",
-    "label": "Zapfen, Himbeere, Stein",
+    "label": "Zapfen, Apfel, Ball",
     "question": {
       "kind": "treasure",
       "prompt": "Merke dir die drei Dinge.",
       "list": [
         "Zapfen",
-        "Himbeere",
-        "Stein"
+        "Apfel",
+        "Ball"
       ],
       "bank": [
         [
-          "Feder",
           "Pilz",
-          "Heidelbeere"
+          "Ast",
+          "Ball"
         ],
         [
+          "Glocke",
           "Zapfen",
-          "Himbeere",
-          "Stein"
+          "Apfel"
         ]
       ],
       "answer": [
         "Zapfen",
-        "Himbeere",
-        "Stein"
+        "Apfel",
+        "Ball"
       ]
     }
   },
   {
     "id": "treasure/0-2",
-    "label": "Schneckenhaus, Blatt, Nuss",
+    "label": "Schneckenhaus, Blatt, Glocke",
     "question": {
       "kind": "treasure",
       "prompt": "Merke dir die drei Dinge.",
       "list": [
         "Schneckenhaus",
         "Blatt",
-        "Nuss"
+        "Glocke"
       ],
       "bank": [
         [
-          "Zapfen",
-          "Hagebutte",
-          "Heidelbeere"
+          "Ball",
+          "Schneckenhaus",
+          "Glocke"
         ],
         [
-          "Nuss",
-          "Blatt",
-          "Schneckenhaus"
+          "Tasse",
+          "Zapfen",
+          "Blatt"
         ]
       ],
       "answer": [
         "Schneckenhaus",
         "Blatt",
-        "Nuss"
+        "Glocke"
       ]
     }
   },
   {
     "id": "treasure/0-3",
-    "label": "Eichel, Heidelbeere, Ast",
+    "label": "Tasse, Banane, Ast",
     "question": {
       "kind": "treasure",
       "prompt": "Merke dir die drei Dinge.",
       "list": [
-        "Eichel",
-        "Heidelbeere",
+        "Tasse",
+        "Banane",
         "Ast"
       ],
       "bank": [
         [
           "Ast",
-          "Heidelbeere",
-          "Blatt"
+          "Schlüssel",
+          "Banane"
         ],
         [
-          "Stein",
-          "Eichel",
-          "Zapfen"
+          "Gänseblümchen",
+          "Karotte",
+          "Tasse"
         ]
       ],
       "answer": [
-        "Eichel",
-        "Heidelbeere",
+        "Tasse",
+        "Banane",
         "Ast"
       ]
     }
   },
   {
     "id": "treasure/1-0",
-    "label": "Kastanie, Gänseblümchen, Pilz, Stein",
+    "label": "Karotte, Gänseblümchen, Pilz, Stein",
     "question": {
       "kind": "treasure",
       "prompt": "Merke dir die vier Dinge.",
       "list": [
-        "Kastanie",
+        "Karotte",
         "Gänseblümchen",
         "Pilz",
         "Stein"
       ],
       "bank": [
         [
-          "Stein",
+          "Pilz",
           "Zapfen",
-          "Gänseblümchen",
-          "Pilz"
+          "Schneckenhaus",
+          "Gänseblümchen"
         ],
         [
-          "Kastanie",
+          "Stein",
+          "Karotte",
           "Ast",
-          "Hagebutte",
-          "Eichel"
+          "Apfel"
         ]
       ],
       "answer": [
-        "Kastanie",
+        "Karotte",
         "Gänseblümchen",
         "Pilz",
         "Stein"
@@ -222,181 +222,181 @@ These definitions are the same finite data used by the game and review previews.
   },
   {
     "id": "treasure/1-1",
-    "label": "Feder, Zapfen, Himbeere, Schneckenhaus",
+    "label": "Feder, Zapfen, Erdbeere, Schneckenhaus",
     "question": {
       "kind": "treasure",
       "prompt": "Merke dir die vier Dinge.",
       "list": [
         "Feder",
         "Zapfen",
-        "Himbeere",
+        "Erdbeere",
         "Schneckenhaus"
       ],
       "bank": [
         [
+          "Erdbeere",
           "Feder",
           "Zapfen",
-          "Heidelbeere",
-          "Himbeere"
+          "Pilz"
         ],
         [
+          "Ast",
           "Schneckenhaus",
-          "Pilz",
-          "Eichel",
-          "Blatt"
+          "Karotte",
+          "Stein"
         ]
       ],
       "answer": [
         "Feder",
         "Zapfen",
-        "Himbeere",
+        "Erdbeere",
         "Schneckenhaus"
       ]
     }
   },
   {
     "id": "treasure/1-2",
-    "label": "Ast, Hagebutte, Eichel, Blatt",
+    "label": "Ast, Schlüssel, Tasse, Blatt",
     "question": {
       "kind": "treasure",
       "prompt": "Merke dir die vier Dinge.",
       "list": [
         "Ast",
-        "Hagebutte",
-        "Eichel",
+        "Schlüssel",
+        "Tasse",
         "Blatt"
       ],
       "bank": [
         [
+          "Schneckenhaus",
           "Blatt",
           "Ast",
-          "Hagebutte",
-          "Eichel"
+          "Schlüssel"
         ],
         [
-          "Kastanie",
+          "Tasse",
+          "Glocke",
           "Pilz",
-          "Gänseblümchen",
-          "Himbeere"
+          "Feder"
         ]
       ],
       "answer": [
         "Ast",
-        "Hagebutte",
-        "Eichel",
+        "Schlüssel",
+        "Tasse",
         "Blatt"
       ]
     }
   },
   {
     "id": "treasure/1-3",
-    "label": "Heidelbeere, Stein, Nuss, Pilz",
+    "label": "Ball, Stein, Glocke, Pilz",
     "question": {
       "kind": "treasure",
       "prompt": "Merke dir die vier Dinge.",
       "list": [
-        "Heidelbeere",
+        "Ball",
         "Stein",
-        "Nuss",
+        "Glocke",
         "Pilz"
       ],
       "bank": [
         [
+          "Glocke",
+          "Ast",
           "Stein",
-          "Pilz",
-          "Nuss",
-          "Kastanie"
+          "Pilz"
         ],
         [
-          "Blatt",
-          "Heidelbeere",
           "Schneckenhaus",
-          "Eichel"
+          "Karotte",
+          "Ball",
+          "Gänseblümchen"
         ]
       ],
       "answer": [
-        "Heidelbeere",
+        "Ball",
         "Stein",
-        "Nuss",
+        "Glocke",
         "Pilz"
       ]
     }
   },
   {
     "id": "treasure/2-0",
-    "label": "Feder, Stein, Nuss, Ast",
+    "label": "Feder, Stein, Tasse, Ast",
     "question": {
       "kind": "treasure",
       "prompt": "Lies die Liste und merke sie dir.",
       "list": [
         "Feder",
         "Stein",
-        "Nuss",
+        "Tasse",
         "Ast"
       ],
       "lines": [
         "Feder",
         "Stein",
-        "Nuss",
+        "Tasse",
         "Ast"
       ],
       "bank": [
         [
-          "Hagebutte",
-          "Eichel",
-          "Nuss",
-          "Feder"
-        ],
-        [
-          "Heidelbeere",
           "Stein",
+          "Schneckenhaus",
           "Zapfen",
           "Ast"
+        ],
+        [
+          "Feder",
+          "Glocke",
+          "Tasse",
+          "Karotte"
         ]
       ],
       "answer": [
         "Feder",
         "Stein",
-        "Nuss",
+        "Tasse",
         "Ast"
       ]
     }
   },
   {
     "id": "treasure/2-1",
-    "label": "Pilz, Eichel, Blatt, Zapfen",
+    "label": "Pilz, Karotte, Blatt, Zapfen",
     "question": {
       "kind": "treasure",
       "prompt": "Lies die Liste und merke sie dir.",
       "list": [
         "Pilz",
-        "Eichel",
+        "Karotte",
         "Blatt",
         "Zapfen"
       ],
       "lines": [
         "Pilz",
-        "Eichel",
+        "Karotte",
         "Blatt",
         "Zapfen"
       ],
       "bank": [
         [
+          "Karotte",
+          "Schlüssel",
           "Feder",
-          "Heidelbeere",
-          "Schneckenhaus",
-          "Pilz"
+          "Glocke"
         ],
         [
+          "Pilz",
+          "Zapfen",
           "Blatt",
-          "Eichel",
-          "Stein",
-          "Zapfen"
+          "Erdbeere"
         ]
       ],
       "answer": [
         "Pilz",
-        "Eichel",
+        "Karotte",
         "Blatt",
         "Zapfen"
       ]
@@ -404,78 +404,78 @@ These definitions are the same finite data used by the game and review previews.
   },
   {
     "id": "treasure/2-2",
-    "label": "Himbeere, Ast, Kastanie, Stein",
+    "label": "Apfel, Ast, Ball, Stein",
     "question": {
       "kind": "treasure",
       "prompt": "Lies die Liste und merke sie dir.",
       "list": [
-        "Himbeere",
+        "Apfel",
         "Ast",
-        "Kastanie",
+        "Ball",
         "Stein"
       ],
       "lines": [
-        "Himbeere",
+        "Apfel",
         "Ast",
-        "Kastanie",
+        "Ball",
         "Stein"
       ],
       "bank": [
         [
-          "Kastanie",
+          "Tasse",
           "Stein",
-          "Feder",
-          "Eichel"
+          "Schneckenhaus",
+          "Ast"
         ],
         [
-          "Ast",
-          "Zapfen",
-          "Himbeere",
-          "Gänseblümchen"
+          "Karotte",
+          "Ball",
+          "Feder",
+          "Apfel"
         ]
       ],
       "answer": [
-        "Himbeere",
+        "Apfel",
         "Ast",
-        "Kastanie",
+        "Ball",
         "Stein"
       ]
     }
   },
   {
     "id": "treasure/2-3",
-    "label": "Nuss, Feder, Pilz, Blatt",
+    "label": "Glocke, Feder, Pilz, Blatt",
     "question": {
       "kind": "treasure",
       "prompt": "Lies die Liste und merke sie dir.",
       "list": [
-        "Nuss",
+        "Glocke",
         "Feder",
         "Pilz",
         "Blatt"
       ],
       "lines": [
-        "Nuss",
+        "Glocke",
         "Feder",
         "Pilz",
         "Blatt"
       ],
       "bank": [
         [
-          "Zapfen",
-          "Pilz",
-          "Nuss",
-          "Eichel"
+          "Glocke",
+          "Gänseblümchen",
+          "Karotte",
+          "Feder"
         ],
         [
-          "Feder",
-          "Hagebutte",
-          "Blatt",
-          "Stein"
+          "Zapfen",
+          "Pilz",
+          "Ball",
+          "Blatt"
         ]
       ],
       "answer": [
-        "Nuss",
+        "Glocke",
         "Feder",
         "Pilz",
         "Blatt"
@@ -484,112 +484,112 @@ These definitions are the same finite data used by the game and review previews.
   },
   {
     "id": "treasure/3-0",
-    "label": "Zapfen, Kastanie, Blatt, Schneckenhaus, Heidelbeere",
+    "label": "Zapfen, Tasse, Blatt, Schneckenhaus, Banane",
     "question": {
       "kind": "treasure",
       "prompt": "Merke dir die fünf Dinge.",
       "list": [
         "Zapfen",
-        "Kastanie",
+        "Tasse",
         "Blatt",
         "Schneckenhaus",
-        "Heidelbeere"
+        "Banane"
       ],
       "bank": [
         [
-          "Schneckenhaus",
-          "Pilz",
           "Zapfen",
-          "Kastanie",
-          "Gänseblümchen"
+          "Banane",
+          "Schneckenhaus",
+          "Tasse",
+          "Stein"
         ],
         [
-          "Heidelbeere",
-          "Blatt",
-          "Eichel",
           "Ast",
-          "Nuss"
+          "Pilz",
+          "Blatt",
+          "Apfel",
+          "Schlüssel"
         ]
       ],
       "answer": [
         "Zapfen",
-        "Kastanie",
+        "Tasse",
         "Blatt",
         "Schneckenhaus",
-        "Heidelbeere"
+        "Banane"
       ]
     }
   },
   {
     "id": "treasure/3-1",
-    "label": "Pilz, Himbeere, Feder, Stein, Eichel",
+    "label": "Pilz, Apfel, Feder, Stein, Schlüssel",
     "question": {
       "kind": "treasure",
       "prompt": "Merke dir die fünf Dinge.",
       "list": [
         "Pilz",
-        "Himbeere",
+        "Apfel",
         "Feder",
         "Stein",
-        "Eichel"
+        "Schlüssel"
       ],
       "bank": [
         [
-          "Blatt",
+          "Ball",
+          "Stein",
           "Pilz",
-          "Ast",
-          "Himbeere",
-          "Stein"
+          "Karotte",
+          "Apfel"
         ],
         [
+          "Schlüssel",
           "Feder",
-          "Hagebutte",
-          "Gänseblümchen",
-          "Kastanie",
-          "Eichel"
+          "Banane",
+          "Schneckenhaus",
+          "Ast"
         ]
       ],
       "answer": [
         "Pilz",
-        "Himbeere",
+        "Apfel",
         "Feder",
         "Stein",
-        "Eichel"
+        "Schlüssel"
       ]
     }
   },
   {
     "id": "treasure/3-2",
-    "label": "Hagebutte, Nuss, Ast, Gänseblümchen, Zapfen",
+    "label": "Karotte, Glocke, Ast, Gänseblümchen, Zapfen",
     "question": {
       "kind": "treasure",
       "prompt": "Merke dir die fünf Dinge.",
       "list": [
-        "Hagebutte",
-        "Nuss",
+        "Karotte",
+        "Glocke",
         "Ast",
         "Gänseblümchen",
         "Zapfen"
       ],
       "bank": [
         [
-          "Gänseblümchen",
           "Ast",
-          "Eichel",
-          "Hagebutte",
-          "Pilz"
+          "Zapfen",
+          "Gänseblümchen",
+          "Schneckenhaus",
+          "Karotte"
         ],
         [
-          "Zapfen",
-          "Blatt",
-          "Nuss",
-          "Himbeere",
-          "Feder"
+          "Feder",
+          "Pilz",
+          "Stein",
+          "Glocke",
+          "Ball"
         ]
       ],
       "answer": [
-        "Hagebutte",
-        "Nuss",
+        "Karotte",
+        "Glocke",
         "Ast",
         "Gänseblümchen",
         "Zapfen"
@@ -598,82 +598,82 @@ These definitions are the same finite data used by the game and review previews.
   },
   {
     "id": "treasure/3-3",
-    "label": "Schneckenhaus, Kastanie, Pilz, Heidelbeere, Feder",
+    "label": "Schneckenhaus, Ball, Pilz, Erdbeere, Feder",
     "question": {
       "kind": "treasure",
       "prompt": "Merke dir die fünf Dinge.",
       "list": [
         "Schneckenhaus",
-        "Kastanie",
+        "Ball",
         "Pilz",
-        "Heidelbeere",
+        "Erdbeere",
         "Feder"
       ],
       "bank": [
         [
-          "Eichel",
+          "Ast",
+          "Erdbeere",
           "Pilz",
-          "Heidelbeere",
-          "Kastanie",
-          "Schneckenhaus"
+          "Blatt",
+          "Ball"
         ],
         [
+          "Schneckenhaus",
           "Zapfen",
-          "Himbeere",
-          "Nuss",
-          "Feder",
-          "Hagebutte"
+          "Tasse",
+          "Karotte",
+          "Feder"
         ]
       ],
       "answer": [
         "Schneckenhaus",
-        "Kastanie",
+        "Ball",
         "Pilz",
-        "Heidelbeere",
+        "Erdbeere",
         "Feder"
       ]
     }
   },
   {
     "id": "treasure/4-0",
-    "label": "Stein, Blatt, Eichel, Feder, Ast",
+    "label": "Stein, Blatt, Banane, Feder, Ast",
     "question": {
       "kind": "treasure",
       "prompt": "Lies die Liste und merke sie dir.",
       "list": [
         "Stein",
         "Blatt",
-        "Eichel",
+        "Banane",
         "Feder",
         "Ast"
       ],
       "lines": [
         "Stein",
         "Blatt",
-        "Eichel",
+        "Banane",
         "Feder",
         "Ast"
       ],
       "bank": [
         [
-          "Schneckenhaus",
+          "Pilz",
+          "Zapfen",
+          "Ball",
           "Blatt",
-          "Gänseblümchen",
-          "Heidelbeere",
-          "Feder"
+          "Karotte"
         ],
         [
-          "Eichel",
+          "Feder",
+          "Banane",
           "Ast",
-          "Zapfen",
-          "Stein",
-          "Pilz"
+          "Schlüssel",
+          "Stein"
         ]
       ],
       "answer": [
         "Stein",
         "Blatt",
-        "Eichel",
+        "Banane",
         "Feder",
         "Ast"
       ]
@@ -681,52 +681,52 @@ These definitions are the same finite data used by the game and review previews.
   },
   {
     "id": "treasure/4-1",
-    "label": "Kastanie, Pilz, Zapfen, Nuss, Himbeere",
+    "label": "Tasse, Pilz, Zapfen, Schlüssel, Apfel",
     "question": {
       "kind": "treasure",
       "prompt": "Lies die Liste und merke sie dir.",
       "list": [
-        "Kastanie",
+        "Tasse",
         "Pilz",
         "Zapfen",
-        "Nuss",
-        "Himbeere"
+        "Schlüssel",
+        "Apfel"
       ],
       "lines": [
-        "Kastanie",
+        "Tasse",
         "Pilz",
         "Zapfen",
-        "Nuss",
-        "Himbeere"
+        "Schlüssel",
+        "Apfel"
       ],
       "bank": [
         [
-          "Feder",
+          "Schneckenhaus",
           "Zapfen",
+          "Schlüssel",
           "Pilz",
-          "Ast",
-          "Schneckenhaus"
+          "Gänseblümchen"
         ],
         [
-          "Nuss",
-          "Himbeere",
           "Stein",
-          "Kastanie",
-          "Eichel"
+          "Karotte",
+          "Apfel",
+          "Feder",
+          "Tasse"
         ]
       ],
       "answer": [
-        "Kastanie",
+        "Tasse",
         "Pilz",
         "Zapfen",
-        "Nuss",
-        "Himbeere"
+        "Schlüssel",
+        "Apfel"
       ]
     }
   },
   {
     "id": "treasure/4-2",
-    "label": "Feder, Schneckenhaus, Stein, Pilz, Eichel",
+    "label": "Feder, Schneckenhaus, Stein, Ball, Karotte",
     "question": {
       "kind": "treasure",
       "prompt": "Lies die Liste und merke sie dir.",
@@ -734,156 +734,156 @@ These definitions are the same finite data used by the game and review previews.
         "Feder",
         "Schneckenhaus",
         "Stein",
-        "Pilz",
-        "Eichel"
+        "Ball",
+        "Karotte"
       ],
       "lines": [
         "Feder",
         "Schneckenhaus",
         "Stein",
-        "Pilz",
-        "Eichel"
+        "Ball",
+        "Karotte"
       ],
       "bank": [
         [
-          "Gänseblümchen",
+          "Glocke",
+          "Ball",
           "Feder",
-          "Heidelbeere",
-          "Eichel",
-          "Nuss"
+          "Banane",
+          "Ast"
         ],
         [
-          "Kastanie",
-          "Hagebutte",
+          "Schlüssel",
+          "Blatt",
           "Schneckenhaus",
-          "Pilz",
-          "Stein"
+          "Stein",
+          "Karotte"
         ]
       ],
       "answer": [
         "Feder",
         "Schneckenhaus",
         "Stein",
-        "Pilz",
-        "Eichel"
+        "Ball",
+        "Karotte"
       ]
     }
   },
   {
     "id": "treasure/4-3",
-    "label": "Ast, Nuss, Blatt, Hagebutte, Zapfen",
+    "label": "Ast, Glocke, Blatt, Erdbeere, Zapfen",
     "question": {
       "kind": "treasure",
       "prompt": "Lies die Liste und merke sie dir.",
       "list": [
         "Ast",
-        "Nuss",
+        "Glocke",
         "Blatt",
-        "Hagebutte",
+        "Erdbeere",
         "Zapfen"
       ],
       "lines": [
         "Ast",
-        "Nuss",
+        "Glocke",
         "Blatt",
-        "Hagebutte",
+        "Erdbeere",
         "Zapfen"
       ],
       "bank": [
         [
-          "Pilz",
-          "Feder",
-          "Nuss",
+          "Stein",
+          "Blatt",
+          "Karotte",
           "Zapfen",
-          "Kastanie"
+          "Glocke"
         ],
         [
-          "Schneckenhaus",
+          "Schlüssel",
+          "Feder",
           "Ast",
-          "Blatt",
-          "Himbeere",
-          "Hagebutte"
+          "Erdbeere",
+          "Ball"
         ]
       ],
       "answer": [
         "Ast",
-        "Nuss",
+        "Glocke",
         "Blatt",
-        "Hagebutte",
+        "Erdbeere",
         "Zapfen"
       ]
     }
   },
   {
     "id": "treasure/5-0",
-    "label": "Blatt, Ast, Eichel, Pilz (statt Eichel: Kastanie)",
+    "label": "Blatt, Ast, Karotte, Pilz (statt Karotte: Banane)",
     "question": {
       "kind": "treasure",
       "prompt": "Merke dir die vier Dinge.",
       "list": [
         "Blatt",
         "Ast",
-        "Eichel",
+        "Karotte",
         "Pilz"
       ],
       "change": [
-        "Eichel",
-        "Kastanie"
+        "Karotte",
+        "Banane"
       ],
       "bank": [
         [
-          "Kastanie",
+          "Karotte",
+          "Zapfen",
           "Ast",
-          "Pilz",
-          "Nuss"
+          "Banane"
         ],
         [
-          "Eichel",
+          "Schneckenhaus",
+          "Pilz",
           "Blatt",
-          "Zapfen",
-          "Schneckenhaus"
+          "Gänseblümchen"
         ]
       ],
       "answer": [
         "Blatt",
         "Ast",
-        "Kastanie",
+        "Banane",
         "Pilz"
       ]
     }
   },
   {
     "id": "treasure/5-1",
-    "label": "Himbeere, Stein, Zapfen, Schneckenhaus (statt Himbeere: Heidelbeere)",
+    "label": "Erdbeere, Stein, Zapfen, Schneckenhaus (statt Erdbeere: Glocke)",
     "question": {
       "kind": "treasure",
       "prompt": "Merke dir die vier Dinge.",
       "list": [
-        "Himbeere",
+        "Erdbeere",
         "Stein",
         "Zapfen",
         "Schneckenhaus"
       ],
       "change": [
-        "Himbeere",
-        "Heidelbeere"
+        "Erdbeere",
+        "Glocke"
       ],
       "bank": [
         [
-          "Blatt",
           "Schneckenhaus",
-          "Ast",
-          "Heidelbeere"
+          "Ball",
+          "Glocke",
+          "Blatt"
         ],
         [
-          "Himbeere",
+          "Banane",
+          "Erdbeere",
           "Zapfen",
-          "Stein",
-          "Gänseblümchen"
+          "Stein"
         ]
       ],
       "answer": [
-        "Heidelbeere",
+        "Glocke",
         "Stein",
         "Zapfen",
         "Schneckenhaus"
@@ -892,7 +892,7 @@ These definitions are the same finite data used by the game and review previews.
   },
   {
     "id": "treasure/5-2",
-    "label": "Pilz, Feder, Gänseblümchen, Nuss (statt Feder: Hagebutte)",
+    "label": "Pilz, Feder, Gänseblümchen, Schlüssel (statt Feder: Karotte)",
     "question": {
       "kind": "treasure",
       "prompt": "Merke dir die vier Dinge.",
@@ -900,160 +900,160 @@ These definitions are the same finite data used by the game and review previews.
         "Pilz",
         "Feder",
         "Gänseblümchen",
-        "Nuss"
+        "Schlüssel"
       ],
       "change": [
         "Feder",
-        "Hagebutte"
+        "Karotte"
       ],
       "bank": [
         [
-          "Nuss",
+          "Feder",
+          "Banane",
           "Zapfen",
-          "Eichel",
-          "Pilz"
+          "Ball"
         ],
         [
-          "Feder",
-          "Hagebutte",
+          "Pilz",
           "Gänseblümchen",
-          "Blatt"
+          "Karotte",
+          "Schlüssel"
         ]
       ],
       "answer": [
         "Pilz",
-        "Hagebutte",
+        "Karotte",
         "Gänseblümchen",
-        "Nuss"
+        "Schlüssel"
       ]
     }
   },
   {
     "id": "treasure/5-3",
-    "label": "Kastanie, Zapfen, Ast, Stein (statt Kastanie: Eichel)",
+    "label": "Tasse, Zapfen, Ball, Stein (statt Tasse: Glocke)",
     "question": {
       "kind": "treasure",
       "prompt": "Merke dir die vier Dinge.",
       "list": [
-        "Kastanie",
+        "Tasse",
         "Zapfen",
-        "Ast",
+        "Ball",
         "Stein"
       ],
       "change": [
-        "Kastanie",
-        "Eichel"
+        "Tasse",
+        "Glocke"
       ],
       "bank": [
         [
           "Zapfen",
-          "Ast",
-          "Kastanie",
-          "Nuss"
+          "Ball",
+          "Feder",
+          "Tasse"
         ],
         [
+          "Pilz",
           "Blatt",
           "Stein",
-          "Eichel",
-          "Pilz"
+          "Glocke"
         ]
       ],
       "answer": [
-        "Eichel",
+        "Glocke",
         "Zapfen",
-        "Ast",
+        "Ball",
         "Stein"
       ]
     }
   },
   {
     "id": "treasure/6-0",
-    "label": "2 Zapfen, 3 Nüsse, 1 Pilz",
+    "label": "2 Zapfen, 3 Äpfel, 1 Pilz",
     "question": {
       "kind": "treasure",
       "prompt": "Lies die Liste und merke sie dir.",
       "list": [
         "Zapfen",
         "Zapfen",
-        "Nuss",
-        "Nuss",
-        "Nuss",
+        "Apfel",
+        "Apfel",
+        "Apfel",
         "Pilz"
       ],
       "lines": [
         "2 Zapfen",
-        "3 Nüsse",
+        "3 Äpfel",
         "1 Pilz"
       ],
       "bank": [
         [
+          "Apfel",
           "Zapfen",
-          "Pilz",
-          "Nuss",
-          "Blatt",
+          "Tasse",
           "Zapfen",
-          "Stein"
+          "Glocke",
+          "Zapfen"
         ],
         [
-          "Nuss",
-          "Nuss",
+          "Apfel",
           "Pilz",
-          "Stein",
-          "Nuss",
-          "Zapfen"
+          "Glocke",
+          "Pilz",
+          "Apfel",
+          "Apfel"
         ]
       ],
       "answer": [
         "Zapfen",
         "Zapfen",
-        "Nuss",
-        "Nuss",
-        "Nuss",
+        "Apfel",
+        "Apfel",
+        "Apfel",
         "Pilz"
       ]
     }
   },
   {
     "id": "treasure/6-1",
-    "label": "1 Stein, 2 Eicheln, 3 Federn",
+    "label": "1 Stein, 2 Karotten, 3 Federn",
     "question": {
       "kind": "treasure",
       "prompt": "Lies die Liste und merke sie dir.",
       "list": [
         "Stein",
-        "Eichel",
-        "Eichel",
+        "Karotte",
+        "Karotte",
         "Feder",
         "Feder",
         "Feder"
       ],
       "lines": [
         "1 Stein",
-        "2 Eicheln",
+        "2 Karotten",
         "3 Federn"
       ],
       "bank": [
         [
+          "Karotte",
+          "Gänseblümchen",
           "Feder",
-          "Eichel",
-          "Ast",
-          "Eichel",
-          "Feder",
-          "Feder"
+          "Banane",
+          "Karotte",
+          "Banane"
         ],
         [
-          "Eichel",
-          "Stein",
-          "Gänseblümchen",
-          "Gänseblümchen",
           "Feder",
-          "Stein"
+          "Karotte",
+          "Stein",
+          "Stein",
+          "Feder",
+          "Feder"
         ]
       ],
       "answer": [
         "Stein",
-        "Eichel",
-        "Eichel",
+        "Karotte",
+        "Karotte",
         "Feder",
         "Feder",
         "Feder"
@@ -1062,45 +1062,45 @@ These definitions are the same finite data used by the game and review previews.
   },
   {
     "id": "treasure/6-2",
-    "label": "3 Kastanien, 1 Blatt, 2 Äste",
+    "label": "3 Bälle, 1 Blatt, 2 Äste",
     "question": {
       "kind": "treasure",
       "prompt": "Lies die Liste und merke sie dir.",
       "list": [
-        "Kastanie",
-        "Kastanie",
-        "Kastanie",
+        "Ball",
+        "Ball",
+        "Ball",
         "Blatt",
         "Ast",
         "Ast"
       ],
       "lines": [
-        "3 Kastanien",
+        "3 Bälle",
         "1 Blatt",
         "2 Äste"
       ],
       "bank": [
         [
-          "Feder",
-          "Kastanie",
-          "Kastanie",
           "Ast",
+          "Ball",
+          "Ball",
           "Ast",
-          "Kastanie"
+          "Banane",
+          "Schlüssel"
         ],
         [
-          "Gänseblümchen",
+          "Ball",
+          "Banane",
           "Ast",
-          "Gänseblümchen",
           "Blatt",
-          "Kastanie",
-          "Blatt"
+          "Blatt",
+          "Ball"
         ]
       ],
       "answer": [
-        "Kastanie",
-        "Kastanie",
-        "Kastanie",
+        "Ball",
+        "Ball",
+        "Ball",
         "Blatt",
         "Ast",
         "Ast"
@@ -1109,45 +1109,45 @@ These definitions are the same finite data used by the game and review previews.
   },
   {
     "id": "treasure/6-3",
-    "label": "2 Pilze, 1 Himbeere, 3 Steine",
+    "label": "2 Pilze, 1 Banane, 3 Steine",
     "question": {
       "kind": "treasure",
       "prompt": "Lies die Liste und merke sie dir.",
       "list": [
         "Pilz",
         "Pilz",
-        "Himbeere",
+        "Banane",
         "Stein",
         "Stein",
         "Stein"
       ],
       "lines": [
         "2 Pilze",
-        "1 Himbeere",
+        "1 Banane",
         "3 Steine"
       ],
       "bank": [
         [
-          "Stein",
-          "Himbeere",
-          "Stein",
+          "Banane",
+          "Zapfen",
           "Pilz",
-          "Pilz",
-          "Stein"
+          "Stein",
+          "Stein",
+          "Pilz"
         ],
         [
           "Stein",
-          "Schneckenhaus",
+          "Stein",
+          "Gänseblümchen",
           "Pilz",
-          "Himbeere",
-          "Schneckenhaus",
+          "Banane",
           "Gänseblümchen"
         ]
       ],
       "answer": [
         "Pilz",
         "Pilz",
-        "Himbeere",
+        "Banane",
         "Stein",
         "Stein",
         "Stein"
@@ -1156,39 +1156,39 @@ These definitions are the same finite data used by the game and review previews.
   },
   {
     "id": "treasure/7-0",
-    "label": "Feder, Pilz, Kastanie, Heidelbeere, Schneckenhaus, Ast",
+    "label": "Feder, Pilz, Tasse, Banane, Schneckenhaus, Ast",
     "question": {
       "kind": "treasure",
       "prompt": "Merke dir die sechs Dinge.",
       "list": [
         "Feder",
         "Pilz",
-        "Kastanie",
-        "Heidelbeere",
+        "Tasse",
+        "Banane",
         "Schneckenhaus",
         "Ast"
       ],
       "bank": [
         [
           "Feder",
-          "Ast",
-          "Kastanie",
-          "Himbeere",
-          "Pilz"
+          "Blatt",
+          "Zapfen",
+          "Tasse",
+          "Ball"
         ],
         [
-          "Hagebutte",
+          "Pilz",
+          "Glocke",
+          "Ast",
           "Schneckenhaus",
-          "Eichel",
-          "Heidelbeere",
-          "Zapfen"
+          "Banane"
         ]
       ],
       "answer": [
         "Feder",
         "Pilz",
-        "Kastanie",
-        "Heidelbeere",
+        "Tasse",
+        "Banane",
         "Schneckenhaus",
         "Ast"
       ]
@@ -1196,59 +1196,59 @@ These definitions are the same finite data used by the game and review previews.
   },
   {
     "id": "treasure/7-1",
-    "label": "Hagebutte, Stein, Zapfen, Gänseblümchen, Nuss, Blatt",
+    "label": "Schlüssel, Stein, Zapfen, Gänseblümchen, Ball, Blatt",
     "question": {
       "kind": "treasure",
       "prompt": "Merke dir die sechs Dinge.",
       "list": [
-        "Hagebutte",
+        "Schlüssel",
         "Stein",
         "Zapfen",
         "Gänseblümchen",
-        "Nuss",
+        "Ball",
         "Blatt"
       ],
       "bank": [
         [
           "Blatt",
-          "Stein",
-          "Himbeere",
-          "Nuss",
-          "Eichel"
+          "Ball",
+          "Ast",
+          "Tasse",
+          "Stein"
         ],
         [
-          "Pilz",
-          "Hagebutte",
+          "Schneckenhaus",
+          "Banane",
+          "Schlüssel",
           "Zapfen",
-          "Gänseblümchen",
-          "Schneckenhaus"
+          "Gänseblümchen"
         ]
       ],
       "answer": [
-        "Hagebutte",
+        "Schlüssel",
         "Stein",
         "Zapfen",
         "Gänseblümchen",
-        "Nuss",
+        "Ball",
         "Blatt"
       ]
     }
   },
   {
     "id": "treasure/7-2",
-    "label": "Eichel, Stein, Blatt, Feder, Zapfen (statt Feder: Nuss)",
+    "label": "Apfel, Stein, Blatt, Feder, Zapfen (statt Feder: Tasse)",
     "question": {
       "kind": "treasure",
       "prompt": "Lies die Liste und merke sie dir.",
       "list": [
-        "Eichel",
+        "Apfel",
         "Stein",
         "Blatt",
         "Feder",
         "Zapfen"
       ],
       "lines": [
-        "Eichel",
+        "Apfel",
         "Stein",
         "Blatt",
         "Feder",
@@ -1256,79 +1256,79 @@ These definitions are the same finite data used by the game and review previews.
       ],
       "change": [
         "Feder",
-        "Nuss"
+        "Tasse"
       ],
       "bank": [
         [
-          "Eichel",
-          "Schneckenhaus",
-          "Pilz",
-          "Gänseblümchen",
-          "Nuss"
+          "Apfel",
+          "Glocke",
+          "Schlüssel",
+          "Feder",
+          "Tasse"
         ],
         [
+          "Schneckenhaus",
           "Blatt",
           "Stein",
-          "Feder",
-          "Kastanie",
-          "Zapfen"
+          "Zapfen",
+          "Karotte"
         ]
       ],
       "answer": [
-        "Eichel",
+        "Apfel",
         "Stein",
         "Blatt",
-        "Nuss",
+        "Tasse",
         "Zapfen"
       ]
     }
   },
   {
     "id": "treasure/7-3",
-    "label": "Pilz, Ast, Nuss, Schneckenhaus, Kastanie (statt Nuss: Eichel)",
+    "label": "Pilz, Ast, Glocke, Schneckenhaus, Karotte (statt Glocke: Banane)",
     "question": {
       "kind": "treasure",
       "prompt": "Lies die Liste und merke sie dir.",
       "list": [
         "Pilz",
         "Ast",
-        "Nuss",
+        "Glocke",
         "Schneckenhaus",
-        "Kastanie"
+        "Karotte"
       ],
       "lines": [
         "Pilz",
         "Ast",
-        "Nuss",
+        "Glocke",
         "Schneckenhaus",
-        "Kastanie"
+        "Karotte"
       ],
       "change": [
-        "Nuss",
-        "Eichel"
+        "Glocke",
+        "Banane"
       ],
       "bank": [
         [
-          "Feder",
-          "Zapfen",
+          "Schneckenhaus",
+          "Blatt",
+          "Erdbeere",
           "Ast",
-          "Nuss",
-          "Kastanie"
+          "Glocke"
         ],
         [
-          "Schneckenhaus",
+          "Banane",
+          "Karotte",
           "Pilz",
-          "Stein",
-          "Eichel",
-          "Gänseblümchen"
+          "Schlüssel",
+          "Zapfen"
         ]
       ],
       "answer": [
         "Pilz",
         "Ast",
-        "Eichel",
+        "Banane",
         "Schneckenhaus",
-        "Kastanie"
+        "Karotte"
       ]
     }
   }

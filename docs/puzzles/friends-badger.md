@@ -28,49 +28,49 @@
 | Stabile Aufgaben-ID | Inhalt / Konfiguration | Expected answer or solution | Stufe |
 | --- | --- | --- | --- |
 | `friends-badger/leg-gelb-korb` | Leg das gelbe Blatt in den Korb. — Leg das gelbe Blatt in den Korb. | {"3":"Korb"} | 1.2 |
-| `friends-badger/leg-kastanie-stumpf` | Leg die Kastanie auf den Baumstumpf. — Leg die Kastanie auf den Baumstumpf. | {"2":"Baumstumpf"} | 1.2 |
-| `friends-badger/leg-himbeere-unter` | Leg die Himbeeren unter die Bank. — Leg die Himbeeren unter die Bank. | {"0":"unter der Bank"} | 1.2 |
+| `friends-badger/leg-karotte-stumpf` | Leg die Karotte auf den Baumstumpf. — Leg die Karotte auf den Baumstumpf. | {"2":"Baumstumpf"} | 1.2 |
+| `friends-badger/leg-ball-unter` | Leg den Ball unter die Bank. — Leg den Ball unter die Bank. | {"0":"unter der Bank"} | 1.2 |
 | `friends-badger/leg-klein-auf` | Leg den kleinen Stein auf die Bank. — Leg den kleinen Stein auf die Bank. | {"3":"auf der Bank"} | 1.2 |
 | `friends-badger/leg-haus-neben` | Leg das Schneckenhaus neben den Korb. — Leg das Schneckenhaus neben den Korb. | {"0":"neben dem Korb"} | 1.2 |
 | `friends-badger/leg-ast-neben` | Der Ast kommt neben den Baumstumpf. — Der Ast kommt neben den Baumstumpf. | {"1":"neben dem Baumstumpf"} | 1.2 |
-| `friends-badger/leg-eicheln-korb` | Leg die beiden Eicheln in den Korb. — Leg die beiden Eicheln in den Korb. | {"0":"Korb","3":"Korb"} | 1.2 |
+| `friends-badger/leg-aepfel-korb` | Leg die beiden Äpfel in den Korb. — Leg die beiden Äpfel in den Korb. | {"0":"Korb","3":"Korb"} | 1.2 |
 | `friends-badger/leg-blume-auf` | Das Gänseblümchen kommt auf die Bank. — Das Gänseblümchen kommt auf die Bank. | {"2":"auf der Bank"} | 1.2 |
 | `friends-badger/leg-feder-pilz` | Leg die Feder unter die Bank und den Pilz auf die Bank. — Leg die Feder unter die Bank und den Pilz auf die Bank. | {"0":"auf der Bank","2":"unter der Bank"} | 1.3 |
 | `friends-badger/leg-steine` | Der kleine Stein kommt neben den Baumstumpf, der grosse Stein kommt in den Korb. — Der kleine Stein kommt neben den Baumstumpf, der grosse Stein kommt in den Korb. | {"0":"Korb","2":"neben dem Baumstumpf"} | 1.3 |
-| `friends-badger/leg-nuss-zapfen` | Leg die Nuss in den Korb und den Zapfen auf den Baumstumpf. — Leg die Nuss in den Korb und den Zapfen auf den Baumstumpf. | {"0":"Baumstumpf","2":"Korb"} | 1.3 |
+| `friends-badger/leg-glocke-zapfen` | Leg die Glocke in den Korb und den Zapfen auf den Baumstumpf. — Leg die Glocke in den Korb und den Zapfen auf den Baumstumpf. | {"0":"Baumstumpf","2":"Korb"} | 1.3 |
 | `friends-badger/leg-rot-braun` | Das rote Blatt kommt auf die Bank, das braune Blatt kommt unter die Bank. — Das rote Blatt kommt auf die Bank, das braune Blatt kommt unter die Bank. | {"1":"unter der Bank","3":"auf der Bank"} | 1.3 |
-| `friends-badger/leg-hagebutte-ast` | Die Hagebutten kommen neben den Korb. Der Ast kommt unter die Bank. — Die Hagebutten kommen neben den Korb. Der Ast kommt unter die Bank. | {"0":"unter der Bank","3":"neben dem Korb"} | 1.3 |
-| `friends-badger/leg-beeren` | Leg die Himbeeren in den Korb und die Heidelbeeren auf den Baumstumpf. — Leg die Himbeeren in den Korb und die Heidelbeeren auf den Baumstumpf. | {"0":"Baumstumpf","2":"Korb"} | 1.3 |
+| `friends-badger/leg-karotte-ast` | Die Karotte kommt neben den Korb. Der Ast kommt unter die Bank. — Die Karotte kommt neben den Korb. Der Ast kommt unter die Bank. | {"0":"unter der Bank","3":"neben dem Korb"} | 1.3 |
+| `friends-badger/leg-ball-tasse` | Leg den Ball in den Korb und die Tasse auf den Baumstumpf. — Leg den Ball in den Korb und die Tasse auf den Baumstumpf. | {"0":"Baumstumpf","2":"Korb"} | 1.3 |
 | `friends-badger/leg-haus-blume` | Das Schneckenhaus kommt auf die Bank und das Gänseblümchen neben den Baumstumpf. — Das Schneckenhaus kommt auf die Bank und das Gänseblümchen neben den Baumstumpf. | {"0":"neben dem Baumstumpf","2":"auf der Bank"} | 1.3 |
-| `friends-badger/leg-zwei-kastanien` | Leg zwei Kastanien in den Korb und die Eichel unter die Bank. — Leg zwei Kastanien in den Korb und die Eichel unter die Bank. | {"0":"Korb","1":"unter der Bank","2":"Korb"} | 1.3 |
-| `friends-badger/leg-unter-nuss` | Unter die Bank kommt die Nuss. Auf die Bank kommt die Feder. — Unter die Bank kommt die Nuss. Auf die Bank kommt die Feder. | {"0":"auf der Bank","1":"unter der Bank"} | 1.3 |
-| `friends-badger/leg-korb-pilz` | In den Korb kommt der Pilz, auf den Baumstumpf kommen die Hagebutten. — In den Korb kommt der Pilz, auf den Baumstumpf kommen die Hagebutten. | {"0":"Baumstumpf","2":"Korb"} | 1.3 |
-| `friends-badger/leg-beide-unter` | Der Zapfen und die Eichel kommen beide unter die Bank. — Der Zapfen und die Eichel kommen beide unter die Bank. | {"1":"unter der Bank","3":"unter der Bank"} | 1.3 |
+| `friends-badger/leg-zwei-karotten` | Leg zwei Karotten in den Korb und den Schlüssel unter die Bank. — Leg zwei Karotten in den Korb und den Schlüssel unter die Bank. | {"0":"Korb","1":"unter der Bank","2":"Korb"} | 1.3 |
+| `friends-badger/leg-unter-glocke` | Unter die Bank kommt die Glocke. Auf die Bank kommt die Feder. — Unter die Bank kommt die Glocke. Auf die Bank kommt die Feder. | {"0":"auf der Bank","1":"unter der Bank"} | 1.3 |
+| `friends-badger/leg-korb-pilz` | In den Korb kommt der Pilz, auf den Baumstumpf kommt der Schlüssel. — In den Korb kommt der Pilz, auf den Baumstumpf kommt der Schlüssel. | {"0":"Baumstumpf","2":"Korb"} | 1.3 |
+| `friends-badger/leg-beide-unter` | Der Zapfen und die Tasse kommen beide unter die Bank. — Der Zapfen und die Tasse kommen beide unter die Bank. | {"1":"unter der Bank","3":"unter der Bank"} | 1.3 |
 | `friends-badger/leg-stein-blatt` | Leg den Stein neben den Korb und das Blatt in den Korb. — Leg den Stein neben den Korb und das Blatt in den Korb. | {"1":"Korb","3":"neben dem Korb"} | 1.3 |
-| `friends-badger/leg-ast-kastanie` | Leg den Ast auf die Bank und die Kastanie neben den Baumstumpf. — Leg den Ast auf die Bank und die Kastanie neben den Baumstumpf. | {"0":"neben dem Baumstumpf","2":"auf der Bank"} | 1.3 |
+| `friends-badger/leg-ast-banane` | Leg den Ast auf die Bank und die Banane neben den Baumstumpf. — Leg den Ast auf die Bank und die Banane neben den Baumstumpf. | {"0":"neben dem Baumstumpf","2":"auf der Bank"} | 1.3 |
 | `friends-badger/leg-blume-haus` | Auf den Baumstumpf kommt das Gänseblümchen, neben den Baumstumpf kommt das Schneckenhaus. — Auf den Baumstumpf kommt das Gänseblümchen, neben den Baumstumpf kommt das Schneckenhaus. | {"0":"neben dem Baumstumpf","3":"Baumstumpf"} | 1.3 |
 | `friends-badger/leg-grosse-steine` | Die grossen Steine kommen unter die Bank, der kleine Stein kommt auf die Bank. — Die grossen Steine kommen unter die Bank, der kleine Stein kommt auf die Bank. | {"0":"unter der Bank","1":"auf der Bank","3":"unter der Bank"} | 1.3 |
-| `friends-badger/leg-aus-dem-korb` | Nimm die Nuss aus dem Korb und leg sie neben den Korb. Der Zapfen kommt unter die Bank. — Nimm die Nuss aus dem Korb und leg sie neben den Korb. Der Zapfen kommt unter die Bank. | {"0":"neben dem Korb","2":"unter der Bank"} | 1.4 |
+| `friends-badger/leg-aus-dem-korb` | Nimm die Tasse aus dem Korb und leg sie neben den Korb. Der Zapfen kommt unter die Bank. — Nimm die Tasse aus dem Korb und leg sie neben den Korb. Der Zapfen kommt unter die Bank. | {"0":"neben dem Korb","2":"unter der Bank"} | 1.4 |
 | `friends-badger/leg-alle-blaetter` | Alle Blätter kommen in den Korb, nur das rote nicht. Es kommt auf den Baumstumpf. — Alle Blätter kommen in den Korb, nur das rote nicht. Es kommt auf den Baumstumpf. | {"0":"Korb","2":"Baumstumpf","3":"Korb"} | 1.4 |
 | `friends-badger/leg-tauschen-zapfen` | Der Zapfen und der Pilz tauschen ihre Plätze. — Der Zapfen und der Pilz tauschen ihre Plätze. | {"0":"unter der Bank","1":"Baumstumpf"} | 1.4 |
-| `friends-badger/leg-tauschen-feder` | Die Himbeeren und die Feder tauschen ihre Plätze. — Die Himbeeren und die Feder tauschen ihre Plätze. | {"0":"unter der Bank","1":"Korb"} | 1.4 |
-| `friends-badger/leg-muede` | Der Dachs ist müde und will auf die Bank. Leg die Nuss in den Korb und alles andere unter die Bank. — Der Dachs ist müde und will auf die Bank. Leg die Nuss in den Korb und alles andere unter die Bank. | {"0":"Korb","1":"unter der Bank","2":"unter der Bank"} | 1.4 |
+| `friends-badger/leg-tauschen-feder` | Die Glocke und die Feder tauschen ihre Plätze. — Die Glocke und die Feder tauschen ihre Plätze. | {"0":"unter der Bank","1":"Korb"} | 1.4 |
+| `friends-badger/leg-muede` | Der Dachs ist müde und will auf die Bank. Leg den Apfel in den Korb und alles andere unter die Bank. — Der Dachs ist müde und will auf die Bank. Leg den Apfel in den Korb und alles andere unter die Bank. | {"0":"Korb","1":"unter der Bank","2":"unter der Bank"} | 1.4 |
 | `friends-badger/leg-feder-vom-stumpf` | Nimm die Feder vom Baumstumpf und leg sie in den Korb. Leg den Stein auf den Baumstumpf. — Nimm die Feder vom Baumstumpf und leg sie in den Korb. Leg den Stein auf den Baumstumpf. | {"0":"Korb","2":"Baumstumpf"} | 1.4 |
-| `friends-badger/leg-nur-nuesse` | Im Korb bleiben nur die Nüsse. Alles andere kommt auf die Bank. — Im Korb bleiben nur die Nüsse. Alles andere kommt auf die Bank. | {"1":"auf der Bank","3":"auf der Bank"} | 1.4 |
-| `friends-badger/leg-drei-in-korb` | Leg die Eichel, die Nuss und die Kastanie in den Korb. Die Feder kommt auf die Bank. — Leg die Eichel, die Nuss und die Kastanie in den Korb. Die Feder kommt auf die Bank. | {"0":"Korb","1":"Korb","2":"auf der Bank","3":"Korb"} | 1.4 |
+| `friends-badger/leg-nur-aepfel` | Im Korb bleiben nur die Äpfel. Alles andere kommt auf die Bank. — Im Korb bleiben nur die Äpfel. Alles andere kommt auf die Bank. | {"1":"auf der Bank","3":"auf der Bank"} | 1.4 |
+| `friends-badger/leg-drei-in-korb` | Leg den Schlüssel, die Banane und die Karotte in den Korb. Die Feder kommt auf die Bank. — Leg den Schlüssel, die Banane und die Karotte in den Korb. Die Feder kommt auf die Bank. | {"0":"Korb","1":"Korb","2":"auf der Bank","3":"Korb"} | 1.4 |
 | `friends-badger/leg-stumpf-und-bank` | Räum den Baumstumpf und die Bank leer. Alles, was dort liegt, kommt in den Korb. — Räum den Baumstumpf und die Bank leer. Alles, was dort liegt, kommt in den Korb. | {"0":"Korb","1":"Korb","2":"Korb"} | 1.4 |
 | `friends-badger/leg-oben-unten` | Was unter der Bank liegt, kommt auf die Bank. Was auf der Bank liegt, kommt unter die Bank. — Was unter der Bank liegt, kommt auf die Bank. Was auf der Bank liegt, kommt unter die Bank. | {"0":"auf der Bank","1":"unter der Bank","2":"auf der Bank"} | 1.4 |
-| `friends-badger/leg-kastanien-verteilen` | Nimm zwei Kastanien aus dem Korb. Leg eine auf den Baumstumpf und eine unter die Bank. — Nimm zwei Kastanien aus dem Korb. Leg eine auf den Baumstumpf und eine unter die Bank. | {"0":"Baumstumpf","1":"unter der Bank"} | 1.4 |
+| `friends-badger/leg-baelle-verteilen` | Nimm zwei Bälle aus dem Korb. Leg einen auf den Baumstumpf und einen unter die Bank. — Nimm zwei Bälle aus dem Korb. Leg einen auf den Baumstumpf und einen unter die Bank. | {"0":"Baumstumpf","1":"unter der Bank"} | 1.4 |
 | `friends-badger/leg-nur-die-blume` | Das Gänseblümchen bleibt liegen. Alles andere kommt auf die Bank. — Das Gänseblümchen bleibt liegen. Alles andere kommt auf die Bank. | {"0":"auf der Bank","2":"auf der Bank","3":"auf der Bank"} | 1.4 |
 | `friends-badger/leg-pilz-zapfen` | Der Pilz kommt von der Bank in den Korb. Der Zapfen kommt vom Baumstumpf auf die Bank. — Der Pilz kommt von der Bank in den Korb. Der Zapfen kommt vom Baumstumpf auf die Bank. | {"0":"Korb","1":"auf der Bank"} | 1.4 |
-| `friends-badger/leg-gehoert` | Das Schneckenhaus gehört in den Korb. Auf dem Baumstumpf sollen die Hagebutten liegen. — Das Schneckenhaus gehört in den Korb. Auf dem Baumstumpf sollen die Hagebutten liegen. | {"0":"Korb","1":"Baumstumpf"} | 1.4 |
+| `friends-badger/leg-gehoert` | Das Schneckenhaus gehört in den Korb. Auf dem Baumstumpf soll der Schlüssel liegen. — Das Schneckenhaus gehört in den Korb. Auf dem Baumstumpf soll der Schlüssel liegen. | {"0":"Korb","1":"Baumstumpf"} | 1.4 |
 | `friends-badger/leg-vogel` | Auf der Bank liegt etwas, das ein Vogel verloren hat. Leg es in den Korb. — Auf der Bank liegt etwas, das ein Vogel verloren hat. Leg es in den Korb. | {"1":"Korb"} | 2.1 |
 | `friends-badger/leg-pilz-auf-stumpf` | Liegt ein Pilz auf dem Baumstumpf? Dann leg den Ast unter die Bank. Wenn nicht, leg den Ast in den Korb. — Liegt ein Pilz auf dem Baumstumpf? Dann leg den Ast unter die Bank. Wenn nicht, leg den Ast in den Korb. | {"1":"Korb"} | 2.1 |
 | `friends-badger/leg-schnecke` | Hier wohnte einmal ein kleines Tier. Leg sein Haus neben den Baumstumpf. — Hier wohnte einmal ein kleines Tier. Leg sein Haus neben den Baumstumpf. | {"2":"neben dem Baumstumpf"} | 2.1 |
-| `friends-badger/leg-zwei-beeren` | Der Dachs hat Hunger. Leg ihm alle Beeren auf die Bank. — Der Dachs hat Hunger. Leg ihm alle Beeren auf die Bank. | {"1":"auf der Bank","3":"auf der Bank"} | 2.1 |
+| `friends-badger/leg-fruechte` | Der Dachs hat Hunger. Leg ihm alle Früchte auf die Bank. — Der Dachs hat Hunger. Leg ihm alle Früchte auf die Bank. | {"1":"auf der Bank","3":"auf der Bank"} | 2.1 |
 | `friends-badger/leg-korb-leer` | Ist der Korb leer? Dann leg den Zapfen hinein. Wenn nicht, leg den Zapfen auf die Bank. — Ist der Korb leer? Dann leg den Zapfen hinein. Wenn nicht, leg den Zapfen auf die Bank. | {"2":"auf der Bank"} | 2.1 |
 | `friends-badger/leg-etwas-unter` | Liegt etwas unter der Bank? Dann leg das Blatt in den Korb. Wenn nicht, leg es auf den Baumstumpf. — Liegt etwas unter der Bank? Dann leg das Blatt in den Korb. Wenn nicht, leg es auf den Baumstumpf. | {"1":"Korb"} | 2.1 |
-| `friends-badger/leg-mehr-kastanien` | Schau auf die Bank und in den Korb. Leg den Pilz dorthin, wo mehr Kastanien liegen. — Schau auf die Bank und in den Korb. Leg den Pilz dorthin, wo mehr Kastanien liegen. | {"2":"Korb"} | 2.1 |
+| `friends-badger/leg-mehr-aepfel` | Schau auf die Bank und in den Korb. Leg den Pilz dorthin, wo mehr Äpfel liegen. — Schau auf die Bank und in den Korb. Leg den Pilz dorthin, wo mehr Äpfel liegen. | {"2":"Korb"} | 2.1 |
 | `friends-badger/leg-herbst` | Es ist flach und fällt im Herbst vom Baum. Leg es neben den Korb. — Es ist flach und fällt im Herbst vom Baum. Leg es neben den Korb. | {"2":"neben dem Korb"} | 2.1 |
 | `friends-badger/leg-schwer` | Das schwerste Ding kommt unter die Bank. — Das schwerste Ding kommt unter die Bank. | {"2":"unter der Bank"} | 2.1 |
 | `friends-badger/leg-blume-falsch` | Unter der Bank liegt eine Blume. Leg sie auf den Baumstumpf. — Unter der Bank liegt eine Blume. Leg sie auf den Baumstumpf. | {"0":"Baumstumpf"} | 2.1 |
@@ -79,14 +79,14 @@
 | `friends-badger/leg-alles-rote` | Alles, was rot ist, kommt in den Korb. — Alles, was rot ist, kommt in den Korb. | {"1":"Korb","3":"Korb","4":"Korb"} | 2.1 |
 | `friends-badger/leg-zur-feder` | Das Schneckenhaus kommt zur Feder auf die Bank. Der Zapfen kommt dorthin, wo das Schneckenhaus war. — Das Schneckenhaus kommt zur Feder auf die Bank. Der Zapfen kommt dorthin, wo das Schneckenhaus war. | {"0":"Baumstumpf","1":"auf der Bank"} | 2.1 |
 | `friends-badger/leg-zu-den-anderen` | Ein Zapfen ist nicht bei den anderen. Leg ihn zu ihnen. — Ein Zapfen ist nicht bei den anderen. Leg ihn zu ihnen. | {"3":"Korb"} | 2.1 |
-| `friends-badger/leg-eiche` | Unter die Bank kommt, was an der Eiche wächst. Auf den Baumstumpf kommt, was man essen kann und rot ist. — Unter die Bank kommt, was an der Eiche wächst. Auf den Baumstumpf kommt, was man essen kann und rot ist. | {"1":"unter der Bank","3":"Baumstumpf"} | 2.2 |
+| `friends-badger/leg-tuer` | Unter die Bank kommt, was eine Tür öffnet. Auf den Baumstumpf kommt, was man essen kann und rot ist. — Unter die Bank kommt, was eine Tür öffnet. Auf den Baumstumpf kommt, was man essen kann und rot ist. | {"1":"unter der Bank","3":"Baumstumpf"} | 2.2 |
 | `friends-badger/leg-etwas-rotes` | Liegt etwas Rotes auf der Bank? Dann leg es in den Korb. Wenn nicht, leg den Ast auf die Bank. — Liegt etwas Rotes auf der Bank? Dann leg es in den Korb. Wenn nicht, leg den Ast auf die Bank. | {"1":"Korb"} | 2.2 |
 | `friends-badger/leg-zu-viel` | Auf der Bank bleibt nur, was ein Vogel verloren hat. Alles andere kommt in den Korb. — Auf der Bank bleibt nur, was ein Vogel verloren hat. Alles andere kommt in den Korb. | {"0":"Korb","2":"Korb"} | 2.2 |
-| `friends-badger/leg-beeren-blaetter` | Die Beeren kommen in den Korb, die Blätter kommen unter die Bank. Der Rest bleibt liegen. — Die Beeren kommen in den Korb, die Blätter kommen unter die Bank. Der Rest bleibt liegen. | {"0":"Korb","1":"unter der Bank","3":"Korb","4":"unter der Bank"} | 2.2 |
+| `friends-badger/leg-fruechte-blaetter` | Die Früchte kommen in den Korb, die Blätter kommen unter die Bank. Der Rest bleibt liegen. — Die Früchte kommen in den Korb, die Blätter kommen unter die Bank. Der Rest bleibt liegen. | {"0":"Korb","1":"unter der Bank","3":"Korb","4":"unter der Bank"} | 2.2 |
 | `friends-badger/leg-schlafen` | Der Dachs will auf der Bank schlafen. Alles Rote kommt in den Korb, der Rest kommt unter die Bank. — Der Dachs will auf der Bank schlafen. Alles Rote kommt in den Korb, der Rest kommt unter die Bank. | {"0":"Korb","1":"unter der Bank","2":"Korb"} | 2.2 |
 | `friends-badger/leg-zwei-gleiche` | Im Korb sind zwei gleiche Dinge. Leg eines davon auf den Baumstumpf und das andere unter die Bank. — Im Korb sind zwei gleiche Dinge. Leg eines davon auf den Baumstumpf und das andere unter die Bank. | {"0":"Baumstumpf","2":"unter der Bank"} | 2.2 |
-| `friends-badger/leg-blueht` | Auf die Bank kommt, was blüht. In den Korb kommt, was das Eichhörnchen frisst. — Auf die Bank kommt, was blüht. In den Korb kommt, was das Eichhörnchen frisst. | {"0":"Korb","2":"auf der Bank"} | 2.2 |
-| `friends-badger/leg-nuesse-zaehlen` | Sind im Korb mehr als zwei Nüsse? Dann leg den Pilz auf den Baumstumpf. Wenn nicht, leg ihn unter die Bank. — Sind im Korb mehr als zwei Nüsse? Dann leg den Pilz auf den Baumstumpf. Wenn nicht, leg ihn unter die Bank. | {"1":"unter der Bank"} | 2.2 |
+| `friends-badger/leg-blueht` | Auf die Bank kommt, was blüht. In den Korb kommt, woraus man trinkt. — Auf die Bank kommt, was blüht. In den Korb kommt, woraus man trinkt. | {"0":"Korb","2":"auf der Bank"} | 2.2 |
+| `friends-badger/leg-aepfel-zaehlen` | Sind im Korb mehr als zwei Äpfel? Dann leg den Pilz auf den Baumstumpf. Wenn nicht, leg ihn unter die Bank. — Sind im Korb mehr als zwei Äpfel? Dann leg den Pilz auf den Baumstumpf. Wenn nicht, leg ihn unter die Bank. | {"1":"unter der Bank"} | 2.2 |
 | `friends-badger/leg-nur-blaetter` | Auf der Bank dürfen nur Blätter liegen. Was nicht dorthin gehört, kommt auf den Baumstumpf. — Auf der Bank dürfen nur Blätter liegen. Was nicht dorthin gehört, kommt auf den Baumstumpf. | {"1":"Baumstumpf"} | 2.2 |
 | `friends-badger/leg-jetzt` | Was auf dem Baumstumpf liegt, kommt in den Korb. Was unter der Bank liegt, kommt auf den Baumstumpf. — Was auf dem Baumstumpf liegt, kommt in den Korb. Was unter der Bank liegt, kommt auf den Baumstumpf. | {"0":"Korb","1":"Baumstumpf"} | 2.2 |
 | `friends-badger/leg-leicht-schwer` | Das leichteste Ding kommt auf den Baumstumpf, das schwerste kommt unter die Bank. — Das leichteste Ding kommt auf den Baumstumpf, das schwerste kommt unter die Bank. | {"1":"unter der Bank","3":"Baumstumpf"} | 2.2 |
@@ -132,15 +132,15 @@ These definitions are the same finite data used by the game and review previews.
     }
   },
   {
-    "id": "friends-badger/leg-kastanie-stumpf",
-    "label": "Leg die Kastanie auf den Baumstumpf.",
+    "id": "friends-badger/leg-karotte-stumpf",
+    "label": "Leg die Karotte auf den Baumstumpf.",
     "question": {
       "kind": "tidy",
       "prompt": "Lies und leg alles an seinen Platz.",
-      "text": "Leg die Kastanie auf den Baumstumpf.",
+      "text": "Leg die Karotte auf den Baumstumpf.",
       "parts": [
         [
-          "Leg die Kastanie auf den Baumstumpf.",
+          "Leg die Karotte auf den Baumstumpf.",
           [
             2
           ]
@@ -148,13 +148,13 @@ These definitions are the same finite data used by the game and review previews.
       ],
       "things": [
         [
-          "Eichel"
+          "Tasse"
         ],
         [
-          "Nuss"
+          "Glocke"
         ],
         [
-          "Kastanie"
+          "Karotte"
         ],
         [
           "Zapfen"
@@ -166,15 +166,15 @@ These definitions are the same finite data used by the game and review previews.
     }
   },
   {
-    "id": "friends-badger/leg-himbeere-unter",
-    "label": "Leg die Himbeeren unter die Bank.",
+    "id": "friends-badger/leg-ball-unter",
+    "label": "Leg den Ball unter die Bank.",
     "question": {
       "kind": "tidy",
       "prompt": "Lies und leg alles an seinen Platz.",
-      "text": "Leg die Himbeeren unter die Bank.",
+      "text": "Leg den Ball unter die Bank.",
       "parts": [
         [
-          "Leg die Himbeeren unter die Bank.",
+          "Leg den Ball unter die Bank.",
           [
             0
           ]
@@ -182,13 +182,13 @@ These definitions are the same finite data used by the game and review previews.
       ],
       "things": [
         [
-          "Himbeere"
+          "Ball"
         ],
         [
-          "Heidelbeere"
+          "Apfel"
         ],
         [
-          "Hagebutte"
+          "Schlüssel"
         ],
         [
           "Feder"
@@ -256,7 +256,7 @@ These definitions are the same finite data used by the game and review previews.
           "Blatt braun"
         ],
         [
-          "Eichel"
+          "Tasse"
         ],
         [
           "Feder"
@@ -290,7 +290,7 @@ These definitions are the same finite data used by the game and review previews.
           "Ast"
         ],
         [
-          "Hagebutte"
+          "Banane"
         ],
         [
           "Stein"
@@ -302,15 +302,15 @@ These definitions are the same finite data used by the game and review previews.
     }
   },
   {
-    "id": "friends-badger/leg-eicheln-korb",
-    "label": "Leg die beiden Eicheln in den Korb.",
+    "id": "friends-badger/leg-aepfel-korb",
+    "label": "Leg die beiden Äpfel in den Korb.",
     "question": {
       "kind": "tidy",
       "prompt": "Lies und leg alles an seinen Platz.",
-      "text": "Leg die beiden Eicheln in den Korb.",
+      "text": "Leg die beiden Äpfel in den Korb.",
       "parts": [
         [
-          "Leg die beiden Eicheln in den Korb.",
+          "Leg die beiden Äpfel in den Korb.",
           [
             0,
             3
@@ -319,16 +319,16 @@ These definitions are the same finite data used by the game and review previews.
       ],
       "things": [
         [
-          "Eichel"
+          "Apfel"
         ],
         [
-          "Kastanie"
+          "Ball"
         ],
         [
-          "Nuss"
+          "Glocke"
         ],
         [
-          "Eichel"
+          "Apfel"
         ]
       ],
       "answer": {
@@ -357,7 +357,7 @@ These definitions are the same finite data used by the game and review previews.
           "Feder"
         ],
         [
-          "Himbeere"
+          "Schlüssel"
         ],
         [
           "Gänseblümchen"
@@ -397,7 +397,7 @@ These definitions are the same finite data used by the game and review previews.
           "Pilz"
         ],
         [
-          "Eichel"
+          "Apfel"
         ],
         [
           "Feder"
@@ -444,7 +444,7 @@ These definitions are the same finite data used by the game and review previews.
           "Stein klein"
         ],
         [
-          "Kastanie"
+          "Banane"
         ]
       ],
       "answer": {
@@ -454,15 +454,15 @@ These definitions are the same finite data used by the game and review previews.
     }
   },
   {
-    "id": "friends-badger/leg-nuss-zapfen",
-    "label": "Leg die Nuss in den Korb und den Zapfen auf den Baumstumpf.",
+    "id": "friends-badger/leg-glocke-zapfen",
+    "label": "Leg die Glocke in den Korb und den Zapfen auf den Baumstumpf.",
     "question": {
       "kind": "tidy",
       "prompt": "Lies und leg alles an seinen Platz.",
-      "text": "Leg die Nuss in den Korb und den Zapfen auf den Baumstumpf.",
+      "text": "Leg die Glocke in den Korb und den Zapfen auf den Baumstumpf.",
       "parts": [
         [
-          "Leg die Nuss in den Korb",
+          "Leg die Glocke in den Korb",
           [
             2
           ]
@@ -482,10 +482,10 @@ These definitions are the same finite data used by the game and review previews.
           "Ast"
         ],
         [
-          "Nuss"
+          "Glocke"
         ],
         [
-          "Eichel"
+          "Erdbeere"
         ]
       ],
       "answer": {
@@ -536,15 +536,15 @@ These definitions are the same finite data used by the game and review previews.
     }
   },
   {
-    "id": "friends-badger/leg-hagebutte-ast",
-    "label": "Die Hagebutten kommen neben den Korb. Der Ast kommt unter die Bank.",
+    "id": "friends-badger/leg-karotte-ast",
+    "label": "Die Karotte kommt neben den Korb. Der Ast kommt unter die Bank.",
     "question": {
       "kind": "tidy",
       "prompt": "Lies und leg alles an seinen Platz.",
-      "text": "Die Hagebutten kommen neben den Korb. Der Ast kommt unter die Bank.",
+      "text": "Die Karotte kommt neben den Korb. Der Ast kommt unter die Bank.",
       "parts": [
         [
-          "Die Hagebutten kommen neben den Korb.",
+          "Die Karotte kommt neben den Korb.",
           [
             3
           ]
@@ -561,13 +561,13 @@ These definitions are the same finite data used by the game and review previews.
           "Ast"
         ],
         [
-          "Himbeere"
+          "Tasse"
         ],
         [
           "Pilz"
         ],
         [
-          "Hagebutte"
+          "Karotte"
         ]
       ],
       "answer": {
@@ -577,21 +577,21 @@ These definitions are the same finite data used by the game and review previews.
     }
   },
   {
-    "id": "friends-badger/leg-beeren",
-    "label": "Leg die Himbeeren in den Korb und die Heidelbeeren auf den Baumstumpf.",
+    "id": "friends-badger/leg-ball-tasse",
+    "label": "Leg den Ball in den Korb und die Tasse auf den Baumstumpf.",
     "question": {
       "kind": "tidy",
       "prompt": "Lies und leg alles an seinen Platz.",
-      "text": "Leg die Himbeeren in den Korb und die Heidelbeeren auf den Baumstumpf.",
+      "text": "Leg den Ball in den Korb und die Tasse auf den Baumstumpf.",
       "parts": [
         [
-          "Leg die Himbeeren in den Korb",
+          "Leg den Ball in den Korb",
           [
             2
           ]
         ],
         [
-          "und die Heidelbeeren auf den Baumstumpf.",
+          "und die Tasse auf den Baumstumpf.",
           [
             0
           ]
@@ -599,16 +599,16 @@ These definitions are the same finite data used by the game and review previews.
       ],
       "things": [
         [
-          "Heidelbeere"
+          "Tasse"
         ],
         [
-          "Hagebutte"
+          "Apfel"
         ],
         [
-          "Himbeere"
+          "Ball"
         ],
         [
-          "Nuss"
+          "Schlüssel"
         ]
       ],
       "answer": {
@@ -659,22 +659,22 @@ These definitions are the same finite data used by the game and review previews.
     }
   },
   {
-    "id": "friends-badger/leg-zwei-kastanien",
-    "label": "Leg zwei Kastanien in den Korb und die Eichel unter die Bank.",
+    "id": "friends-badger/leg-zwei-karotten",
+    "label": "Leg zwei Karotten in den Korb und den Schlüssel unter die Bank.",
     "question": {
       "kind": "tidy",
       "prompt": "Lies und leg alles an seinen Platz.",
-      "text": "Leg zwei Kastanien in den Korb und die Eichel unter die Bank.",
+      "text": "Leg zwei Karotten in den Korb und den Schlüssel unter die Bank.",
       "parts": [
         [
-          "Leg zwei Kastanien in den Korb",
+          "Leg zwei Karotten in den Korb",
           [
             0,
             2
           ]
         ],
         [
-          "und die Eichel unter die Bank.",
+          "und den Schlüssel unter die Bank.",
           [
             1
           ]
@@ -682,19 +682,19 @@ These definitions are the same finite data used by the game and review previews.
       ],
       "things": [
         [
-          "Kastanie"
+          "Karotte"
         ],
         [
-          "Eichel"
+          "Schlüssel"
         ],
         [
-          "Kastanie"
+          "Karotte"
         ],
         [
-          "Nuss"
+          "Tasse"
         ],
         [
-          "Kastanie"
+          "Karotte"
         ]
       ],
       "answer": {
@@ -705,15 +705,15 @@ These definitions are the same finite data used by the game and review previews.
     }
   },
   {
-    "id": "friends-badger/leg-unter-nuss",
-    "label": "Unter die Bank kommt die Nuss. Auf die Bank kommt die Feder.",
+    "id": "friends-badger/leg-unter-glocke",
+    "label": "Unter die Bank kommt die Glocke. Auf die Bank kommt die Feder.",
     "question": {
       "kind": "tidy",
       "prompt": "Lies und leg alles an seinen Platz.",
-      "text": "Unter die Bank kommt die Nuss. Auf die Bank kommt die Feder.",
+      "text": "Unter die Bank kommt die Glocke. Auf die Bank kommt die Feder.",
       "parts": [
         [
-          "Unter die Bank kommt die Nuss.",
+          "Unter die Bank kommt die Glocke.",
           [
             1
           ]
@@ -730,10 +730,10 @@ These definitions are the same finite data used by the game and review previews.
           "Feder"
         ],
         [
-          "Nuss"
+          "Glocke"
         ],
         [
-          "Kastanie"
+          "Banane"
         ],
         [
           "Ast"
@@ -747,11 +747,11 @@ These definitions are the same finite data used by the game and review previews.
   },
   {
     "id": "friends-badger/leg-korb-pilz",
-    "label": "In den Korb kommt der Pilz, auf den Baumstumpf kommen die Hagebutten.",
+    "label": "In den Korb kommt der Pilz, auf den Baumstumpf kommt der Schlüssel.",
     "question": {
       "kind": "tidy",
       "prompt": "Lies und leg alles an seinen Platz.",
-      "text": "In den Korb kommt der Pilz, auf den Baumstumpf kommen die Hagebutten.",
+      "text": "In den Korb kommt der Pilz, auf den Baumstumpf kommt der Schlüssel.",
       "parts": [
         [
           "In den Korb kommt der Pilz,",
@@ -760,7 +760,7 @@ These definitions are the same finite data used by the game and review previews.
           ]
         ],
         [
-          "auf den Baumstumpf kommen die Hagebutten.",
+          "auf den Baumstumpf kommt der Schlüssel.",
           [
             0
           ]
@@ -768,10 +768,10 @@ These definitions are the same finite data used by the game and review previews.
       ],
       "things": [
         [
-          "Hagebutte"
+          "Schlüssel"
         ],
         [
-          "Himbeere"
+          "Erdbeere"
         ],
         [
           "Pilz"
@@ -788,14 +788,14 @@ These definitions are the same finite data used by the game and review previews.
   },
   {
     "id": "friends-badger/leg-beide-unter",
-    "label": "Der Zapfen und die Eichel kommen beide unter die Bank.",
+    "label": "Der Zapfen und die Tasse kommen beide unter die Bank.",
     "question": {
       "kind": "tidy",
       "prompt": "Lies und leg alles an seinen Platz.",
-      "text": "Der Zapfen und die Eichel kommen beide unter die Bank.",
+      "text": "Der Zapfen und die Tasse kommen beide unter die Bank.",
       "parts": [
         [
-          "Der Zapfen und die Eichel",
+          "Der Zapfen und die Tasse",
           [
             1,
             3
@@ -808,7 +808,7 @@ These definitions are the same finite data used by the game and review previews.
       ],
       "things": [
         [
-          "Kastanie"
+          "Ball"
         ],
         [
           "Zapfen"
@@ -817,7 +817,7 @@ These definitions are the same finite data used by the game and review previews.
           "Schneckenhaus"
         ],
         [
-          "Eichel"
+          "Tasse"
         ]
       ],
       "answer": {
@@ -868,12 +868,12 @@ These definitions are the same finite data used by the game and review previews.
     }
   },
   {
-    "id": "friends-badger/leg-ast-kastanie",
-    "label": "Leg den Ast auf die Bank und die Kastanie neben den Baumstumpf.",
+    "id": "friends-badger/leg-ast-banane",
+    "label": "Leg den Ast auf die Bank und die Banane neben den Baumstumpf.",
     "question": {
       "kind": "tidy",
       "prompt": "Lies und leg alles an seinen Platz.",
-      "text": "Leg den Ast auf die Bank und die Kastanie neben den Baumstumpf.",
+      "text": "Leg den Ast auf die Bank und die Banane neben den Baumstumpf.",
       "parts": [
         [
           "Leg den Ast auf die Bank",
@@ -882,7 +882,7 @@ These definitions are the same finite data used by the game and review previews.
           ]
         ],
         [
-          "und die Kastanie neben den Baumstumpf.",
+          "und die Banane neben den Baumstumpf.",
           [
             0
           ]
@@ -890,16 +890,16 @@ These definitions are the same finite data used by the game and review previews.
       ],
       "things": [
         [
-          "Kastanie"
+          "Banane"
         ],
         [
-          "Eichel"
+          "Ball"
         ],
         [
           "Ast"
         ],
         [
-          "Heidelbeere"
+          "Glocke"
         ]
       ],
       "answer": {
@@ -937,7 +937,7 @@ These definitions are the same finite data used by the game and review previews.
           "Stein"
         ],
         [
-          "Nuss"
+          "Apfel"
         ],
         [
           "Gänseblümchen"
@@ -994,14 +994,14 @@ These definitions are the same finite data used by the game and review previews.
   },
   {
     "id": "friends-badger/leg-aus-dem-korb",
-    "label": "Nimm die Nuss aus dem Korb und leg sie neben den Korb. Der Zapfen kommt unter die Bank.",
+    "label": "Nimm die Tasse aus dem Korb und leg sie neben den Korb. Der Zapfen kommt unter die Bank.",
     "question": {
       "kind": "tidy",
       "prompt": "Lies und leg alles an seinen Platz.",
-      "text": "Nimm die Nuss aus dem Korb und leg sie neben den Korb. Der Zapfen kommt unter die Bank.",
+      "text": "Nimm die Tasse aus dem Korb und leg sie neben den Korb. Der Zapfen kommt unter die Bank.",
       "parts": [
         [
-          "Nimm die Nuss aus dem Korb und leg sie neben den Korb.",
+          "Nimm die Tasse aus dem Korb und leg sie neben den Korb.",
           [
             0
           ]
@@ -1015,11 +1015,11 @@ These definitions are the same finite data used by the game and review previews.
       ],
       "things": [
         [
-          "Nuss",
+          "Tasse",
           "Korb"
         ],
         [
-          "Hagebutte",
+          "Schlüssel",
           "Korb"
         ],
         [
@@ -1027,7 +1027,7 @@ These definitions are the same finite data used by the game and review previews.
           "auf der Bank"
         ],
         [
-          "Nuss"
+          "Tasse"
         ]
       ],
       "answer": {
@@ -1109,7 +1109,7 @@ These definitions are the same finite data used by the game and review previews.
           "unter der Bank"
         ],
         [
-          "Eichel",
+          "Ball",
           "auf der Bank"
         ],
         [
@@ -1124,14 +1124,14 @@ These definitions are the same finite data used by the game and review previews.
   },
   {
     "id": "friends-badger/leg-tauschen-feder",
-    "label": "Die Himbeeren und die Feder tauschen ihre Plätze.",
+    "label": "Die Glocke und die Feder tauschen ihre Plätze.",
     "question": {
       "kind": "tidy",
       "prompt": "Lies und leg alles an seinen Platz.",
-      "text": "Die Himbeeren und die Feder tauschen ihre Plätze.",
+      "text": "Die Glocke und die Feder tauschen ihre Plätze.",
       "parts": [
         [
-          "Die Himbeeren und die Feder",
+          "Die Glocke und die Feder",
           [
             0,
             1
@@ -1144,7 +1144,7 @@ These definitions are the same finite data used by the game and review previews.
       ],
       "things": [
         [
-          "Himbeere",
+          "Glocke",
           "Korb"
         ],
         [
@@ -1152,7 +1152,7 @@ These definitions are the same finite data used by the game and review previews.
           "unter der Bank"
         ],
         [
-          "Nuss",
+          "Karotte",
           "auf der Bank"
         ],
         [
@@ -1167,18 +1167,18 @@ These definitions are the same finite data used by the game and review previews.
   },
   {
     "id": "friends-badger/leg-muede",
-    "label": "Der Dachs ist müde und will auf die Bank. Leg die Nuss in den Korb und alles andere unter die Bank.",
+    "label": "Der Dachs ist müde und will auf die Bank. Leg den Apfel in den Korb und alles andere unter die Bank.",
     "question": {
       "kind": "tidy",
       "prompt": "Lies und leg alles an seinen Platz.",
-      "text": "Der Dachs ist müde und will auf die Bank. Leg die Nuss in den Korb und alles andere unter die Bank.",
+      "text": "Der Dachs ist müde und will auf die Bank. Leg den Apfel in den Korb und alles andere unter die Bank.",
       "parts": [
         [
           "Der Dachs ist müde und will auf die Bank.",
           []
         ],
         [
-          "Leg die Nuss in den Korb",
+          "Leg den Apfel in den Korb",
           [
             0
           ]
@@ -1193,7 +1193,7 @@ These definitions are the same finite data used by the game and review previews.
       ],
       "things": [
         [
-          "Nuss",
+          "Apfel",
           "auf der Bank"
         ],
         [
@@ -1240,13 +1240,13 @@ These definitions are the same finite data used by the game and review previews.
           "Baumstumpf"
         ],
         [
-          "Kastanie"
+          "Banane"
         ],
         [
           "Stein"
         ],
         [
-          "Himbeere"
+          "Erdbeere"
         ]
       ],
       "answer": {
@@ -1256,15 +1256,15 @@ These definitions are the same finite data used by the game and review previews.
     }
   },
   {
-    "id": "friends-badger/leg-nur-nuesse",
-    "label": "Im Korb bleiben nur die Nüsse. Alles andere kommt auf die Bank.",
+    "id": "friends-badger/leg-nur-aepfel",
+    "label": "Im Korb bleiben nur die Äpfel. Alles andere kommt auf die Bank.",
     "question": {
       "kind": "tidy",
       "prompt": "Lies und leg alles an seinen Platz.",
-      "text": "Im Korb bleiben nur die Nüsse. Alles andere kommt auf die Bank.",
+      "text": "Im Korb bleiben nur die Äpfel. Alles andere kommt auf die Bank.",
       "parts": [
         [
-          "Im Korb bleiben nur die Nüsse.",
+          "Im Korb bleiben nur die Äpfel.",
           [
             0,
             2
@@ -1280,7 +1280,7 @@ These definitions are the same finite data used by the game and review previews.
       ],
       "things": [
         [
-          "Nuss",
+          "Apfel",
           "Korb"
         ],
         [
@@ -1288,7 +1288,7 @@ These definitions are the same finite data used by the game and review previews.
           "Korb"
         ],
         [
-          "Nuss",
+          "Apfel",
           "Korb"
         ],
         [
@@ -1304,14 +1304,14 @@ These definitions are the same finite data used by the game and review previews.
   },
   {
     "id": "friends-badger/leg-drei-in-korb",
-    "label": "Leg die Eichel, die Nuss und die Kastanie in den Korb. Die Feder kommt auf die Bank.",
+    "label": "Leg den Schlüssel, die Banane und die Karotte in den Korb. Die Feder kommt auf die Bank.",
     "question": {
       "kind": "tidy",
       "prompt": "Lies und leg alles an seinen Platz.",
-      "text": "Leg die Eichel, die Nuss und die Kastanie in den Korb. Die Feder kommt auf die Bank.",
+      "text": "Leg den Schlüssel, die Banane und die Karotte in den Korb. Die Feder kommt auf die Bank.",
       "parts": [
         [
-          "Leg die Eichel, die Nuss und die Kastanie in den Korb.",
+          "Leg den Schlüssel, die Banane und die Karotte in den Korb.",
           [
             1,
             0,
@@ -1327,16 +1327,16 @@ These definitions are the same finite data used by the game and review previews.
       ],
       "things": [
         [
-          "Nuss"
+          "Banane"
         ],
         [
-          "Eichel"
+          "Schlüssel"
         ],
         [
           "Feder"
         ],
         [
-          "Kastanie"
+          "Karotte"
         ],
         [
           "Ast"
@@ -1377,11 +1377,11 @@ These definitions are the same finite data used by the game and review previews.
           "Baumstumpf"
         ],
         [
-          "Heidelbeere",
+          "Tasse",
           "auf der Bank"
         ],
         [
-          "Hagebutte",
+          "Ball",
           "auf der Bank"
         ],
         [
@@ -1442,40 +1442,40 @@ These definitions are the same finite data used by the game and review previews.
     }
   },
   {
-    "id": "friends-badger/leg-kastanien-verteilen",
-    "label": "Nimm zwei Kastanien aus dem Korb. Leg eine auf den Baumstumpf und eine unter die Bank.",
+    "id": "friends-badger/leg-baelle-verteilen",
+    "label": "Nimm zwei Bälle aus dem Korb. Leg einen auf den Baumstumpf und einen unter die Bank.",
     "question": {
       "kind": "tidy",
       "prompt": "Lies und leg alles an seinen Platz.",
-      "text": "Nimm zwei Kastanien aus dem Korb. Leg eine auf den Baumstumpf und eine unter die Bank.",
+      "text": "Nimm zwei Bälle aus dem Korb. Leg einen auf den Baumstumpf und einen unter die Bank.",
       "parts": [
         [
-          "Nimm zwei Kastanien aus dem Korb.",
+          "Nimm zwei Bälle aus dem Korb.",
           [
             0,
             1
           ]
         ],
         [
-          "Leg eine auf den Baumstumpf und eine unter die Bank.",
+          "Leg einen auf den Baumstumpf und einen unter die Bank.",
           []
         ]
       ],
       "things": [
         [
-          "Kastanie",
+          "Ball",
           "Korb"
         ],
         [
-          "Kastanie",
+          "Ball",
           "Korb"
         ],
         [
-          "Kastanie",
+          "Ball",
           "Korb"
         ],
         [
-          "Nuss",
+          "Glocke",
           "Korb"
         ]
       ],
@@ -1510,13 +1510,13 @@ These definitions are the same finite data used by the game and review previews.
       ],
       "things": [
         [
-          "Eichel"
+          "Tasse"
         ],
         [
           "Gänseblümchen"
         ],
         [
-          "Heidelbeere"
+          "Karotte"
         ],
         [
           "Blatt gelb"
@@ -1560,7 +1560,7 @@ These definitions are the same finite data used by the game and review previews.
           "Baumstumpf"
         ],
         [
-          "Eichel"
+          "Glocke"
         ],
         [
           "Feder"
@@ -1574,11 +1574,11 @@ These definitions are the same finite data used by the game and review previews.
   },
   {
     "id": "friends-badger/leg-gehoert",
-    "label": "Das Schneckenhaus gehört in den Korb. Auf dem Baumstumpf sollen die Hagebutten liegen.",
+    "label": "Das Schneckenhaus gehört in den Korb. Auf dem Baumstumpf soll der Schlüssel liegen.",
     "question": {
       "kind": "tidy",
       "prompt": "Lies und leg alles an seinen Platz.",
-      "text": "Das Schneckenhaus gehört in den Korb. Auf dem Baumstumpf sollen die Hagebutten liegen.",
+      "text": "Das Schneckenhaus gehört in den Korb. Auf dem Baumstumpf soll der Schlüssel liegen.",
       "parts": [
         [
           "Das Schneckenhaus gehört in den Korb.",
@@ -1587,7 +1587,7 @@ These definitions are the same finite data used by the game and review previews.
           ]
         ],
         [
-          "Auf dem Baumstumpf sollen die Hagebutten liegen.",
+          "Auf dem Baumstumpf soll der Schlüssel liegen.",
           [
             1
           ]
@@ -1599,13 +1599,13 @@ These definitions are the same finite data used by the game and review previews.
           "Baumstumpf"
         ],
         [
-          "Hagebutte"
+          "Schlüssel"
         ],
         [
           "Blatt braun"
         ],
         [
-          "Himbeere"
+          "Apfel"
         ]
       ],
       "answer": {
@@ -1690,7 +1690,7 @@ These definitions are the same finite data used by the game and review previews.
           "auf der Bank"
         ],
         [
-          "Kastanie"
+          "Ball"
         ]
       ],
       "answer": {
@@ -1723,13 +1723,13 @@ These definitions are the same finite data used by the game and review previews.
           "Stein"
         ],
         [
-          "Nuss"
+          "Glocke"
         ],
         [
           "Schneckenhaus"
         ],
         [
-          "Eichel"
+          "Banane"
         ]
       ],
       "answer": {
@@ -1739,19 +1739,19 @@ These definitions are the same finite data used by the game and review previews.
     }
   },
   {
-    "id": "friends-badger/leg-zwei-beeren",
-    "label": "Der Dachs hat Hunger. Leg ihm alle Beeren auf die Bank.",
+    "id": "friends-badger/leg-fruechte",
+    "label": "Der Dachs hat Hunger. Leg ihm alle Früchte auf die Bank.",
     "question": {
       "kind": "tidy",
       "prompt": "Lies und leg alles an seinen Platz.",
-      "text": "Der Dachs hat Hunger. Leg ihm alle Beeren auf die Bank.",
+      "text": "Der Dachs hat Hunger. Leg ihm alle Früchte auf die Bank.",
       "parts": [
         [
           "Der Dachs hat Hunger.",
           []
         ],
         [
-          "Leg ihm alle Beeren auf die Bank.",
+          "Leg ihm alle Früchte auf die Bank.",
           [
             1,
             3
@@ -1763,13 +1763,13 @@ These definitions are the same finite data used by the game and review previews.
           "Stein"
         ],
         [
-          "Himbeere"
+          "Apfel"
         ],
         [
           "Feder"
         ],
         [
-          "Heidelbeere"
+          "Banane"
         ],
         [
           "Zapfen"
@@ -1805,7 +1805,7 @@ These definitions are the same finite data used by the game and review previews.
       ],
       "things": [
         [
-          "Nuss",
+          "Glocke",
           "Korb"
         ],
         [
@@ -1853,10 +1853,10 @@ These definitions are the same finite data used by the game and review previews.
           "Blatt gelb"
         ],
         [
-          "Hagebutte"
+          "Schlüssel"
         ],
         [
-          "Eichel",
+          "Tasse",
           "auf der Bank"
         ]
       ],
@@ -1867,12 +1867,12 @@ These definitions are the same finite data used by the game and review previews.
     }
   },
   {
-    "id": "friends-badger/leg-mehr-kastanien",
-    "label": "Schau auf die Bank und in den Korb. Leg den Pilz dorthin, wo mehr Kastanien liegen.",
+    "id": "friends-badger/leg-mehr-aepfel",
+    "label": "Schau auf die Bank und in den Korb. Leg den Pilz dorthin, wo mehr Äpfel liegen.",
     "question": {
       "kind": "tidy",
       "prompt": "Lies und leg alles an seinen Platz.",
-      "text": "Schau auf die Bank und in den Korb. Leg den Pilz dorthin, wo mehr Kastanien liegen.",
+      "text": "Schau auf die Bank und in den Korb. Leg den Pilz dorthin, wo mehr Äpfel liegen.",
       "parts": [
         [
           "Schau auf die Bank und in den Korb.",
@@ -1884,7 +1884,7 @@ These definitions are the same finite data used by the game and review previews.
           ]
         ],
         [
-          "Leg den Pilz dorthin, wo mehr Kastanien liegen.",
+          "Leg den Pilz dorthin, wo mehr Äpfel liegen.",
           [
             2
           ]
@@ -1892,22 +1892,22 @@ These definitions are the same finite data used by the game and review previews.
       ],
       "things": [
         [
-          "Kastanie",
+          "Apfel",
           "auf der Bank"
         ],
         [
-          "Kastanie",
+          "Apfel",
           "Korb"
         ],
         [
           "Pilz"
         ],
         [
-          "Kastanie",
+          "Apfel",
           "Korb"
         ],
         [
-          "Kastanie",
+          "Apfel",
           "Korb"
         ]
       ],
@@ -1941,7 +1941,7 @@ These definitions are the same finite data used by the game and review previews.
           "Stein"
         ],
         [
-          "Kastanie"
+          "Ball"
         ],
         [
           "Blatt gelb"
@@ -1976,7 +1976,7 @@ These definitions are the same finite data used by the game and review previews.
           "Feder"
         ],
         [
-          "Eichel"
+          "Erdbeere"
         ],
         [
           "Stein gross"
@@ -2023,7 +2023,7 @@ These definitions are the same finite data used by the game and review previews.
           "Feder"
         ],
         [
-          "Hagebutte"
+          "Karotte"
         ]
       ],
       "answer": {
@@ -2053,15 +2053,15 @@ These definitions are the same finite data used by the game and review previews.
       ],
       "things": [
         [
-          "Hagebutte",
+          "Erdbeere",
           "auf der Bank"
         ],
         [
-          "Heidelbeere",
+          "Tasse",
           "auf der Bank"
         ],
         [
-          "Himbeere",
+          "Banane",
           "auf der Bank"
         ],
         [
@@ -2104,7 +2104,7 @@ These definitions are the same finite data used by the game and review previews.
           "unter der Bank"
         ],
         [
-          "Nuss",
+          "Karotte",
           "Korb"
         ],
         [
@@ -2140,13 +2140,13 @@ These definitions are the same finite data used by the game and review previews.
           "Blatt gelb"
         ],
         [
-          "Hagebutte"
+          "Apfel"
         ],
         [
           "Zapfen"
         ],
         [
-          "Himbeere"
+          "Erdbeere"
         ],
         [
           "Blatt rot"
@@ -2194,7 +2194,7 @@ These definitions are the same finite data used by the game and review previews.
           "auf der Bank"
         ],
         [
-          "Nuss"
+          "Glocke"
         ]
       ],
       "answer": {
@@ -2232,7 +2232,7 @@ These definitions are the same finite data used by the game and review previews.
           "Korb"
         ],
         [
-          "Nuss"
+          "Schlüssel"
         ],
         [
           "Zapfen",
@@ -2252,15 +2252,15 @@ These definitions are the same finite data used by the game and review previews.
     }
   },
   {
-    "id": "friends-badger/leg-eiche",
-    "label": "Unter die Bank kommt, was an der Eiche wächst. Auf den Baumstumpf kommt, was man essen kann und rot ist.",
+    "id": "friends-badger/leg-tuer",
+    "label": "Unter die Bank kommt, was eine Tür öffnet. Auf den Baumstumpf kommt, was man essen kann und rot ist.",
     "question": {
       "kind": "tidy",
       "prompt": "Lies und leg alles an seinen Platz.",
-      "text": "Unter die Bank kommt, was an der Eiche wächst. Auf den Baumstumpf kommt, was man essen kann und rot ist.",
+      "text": "Unter die Bank kommt, was eine Tür öffnet. Auf den Baumstumpf kommt, was man essen kann und rot ist.",
       "parts": [
         [
-          "Unter die Bank kommt, was an der Eiche wächst.",
+          "Unter die Bank kommt, was eine Tür öffnet.",
           [
             1
           ]
@@ -2274,16 +2274,16 @@ These definitions are the same finite data used by the game and review previews.
       ],
       "things": [
         [
-          "Zapfen"
+          "Banane"
         ],
         [
-          "Eichel"
+          "Schlüssel"
         ],
         [
-          "Kastanie"
+          "Blatt rot"
         ],
         [
-          "Himbeere"
+          "Erdbeere"
         ],
         [
           "Stein"
@@ -2321,7 +2321,7 @@ These definitions are the same finite data used by the game and review previews.
           "auf der Bank"
         ],
         [
-          "Hagebutte",
+          "Erdbeere",
           "auf der Bank"
         ],
         [
@@ -2361,7 +2361,7 @@ These definitions are the same finite data used by the game and review previews.
       ],
       "things": [
         [
-          "Nuss",
+          "Glocke",
           "auf der Bank"
         ],
         [
@@ -2381,15 +2381,15 @@ These definitions are the same finite data used by the game and review previews.
     }
   },
   {
-    "id": "friends-badger/leg-beeren-blaetter",
-    "label": "Die Beeren kommen in den Korb, die Blätter kommen unter die Bank. Der Rest bleibt liegen.",
+    "id": "friends-badger/leg-fruechte-blaetter",
+    "label": "Die Früchte kommen in den Korb, die Blätter kommen unter die Bank. Der Rest bleibt liegen.",
     "question": {
       "kind": "tidy",
       "prompt": "Lies und leg alles an seinen Platz.",
-      "text": "Die Beeren kommen in den Korb, die Blätter kommen unter die Bank. Der Rest bleibt liegen.",
+      "text": "Die Früchte kommen in den Korb, die Blätter kommen unter die Bank. Der Rest bleibt liegen.",
       "parts": [
         [
-          "Die Beeren kommen in den Korb,",
+          "Die Früchte kommen in den Korb,",
           [
             0,
             3
@@ -2411,7 +2411,7 @@ These definitions are the same finite data used by the game and review previews.
       ],
       "things": [
         [
-          "Himbeere"
+          "Apfel"
         ],
         [
           "Blatt rot"
@@ -2420,7 +2420,7 @@ These definitions are the same finite data used by the game and review previews.
           "Stein"
         ],
         [
-          "Heidelbeere"
+          "Banane"
         ],
         [
           "Blatt braun"
@@ -2463,7 +2463,7 @@ These definitions are the same finite data used by the game and review previews.
       ],
       "things": [
         [
-          "Hagebutte",
+          "Erdbeere",
           "auf der Bank"
         ],
         [
@@ -2506,15 +2506,15 @@ These definitions are the same finite data used by the game and review previews.
       ],
       "things": [
         [
-          "Eichel",
+          "Ball",
           "Korb"
         ],
         [
-          "Nuss",
+          "Karotte",
           "Korb"
         ],
         [
-          "Eichel",
+          "Ball",
           "Korb"
         ],
         [
@@ -2530,11 +2530,11 @@ These definitions are the same finite data used by the game and review previews.
   },
   {
     "id": "friends-badger/leg-blueht",
-    "label": "Auf die Bank kommt, was blüht. In den Korb kommt, was das Eichhörnchen frisst.",
+    "label": "Auf die Bank kommt, was blüht. In den Korb kommt, woraus man trinkt.",
     "question": {
       "kind": "tidy",
       "prompt": "Lies und leg alles an seinen Platz.",
-      "text": "Auf die Bank kommt, was blüht. In den Korb kommt, was das Eichhörnchen frisst.",
+      "text": "Auf die Bank kommt, was blüht. In den Korb kommt, woraus man trinkt.",
       "parts": [
         [
           "Auf die Bank kommt, was blüht.",
@@ -2543,7 +2543,7 @@ These definitions are the same finite data used by the game and review previews.
           ]
         ],
         [
-          "In den Korb kommt, was das Eichhörnchen frisst.",
+          "In den Korb kommt, woraus man trinkt.",
           [
             0
           ]
@@ -2551,7 +2551,7 @@ These definitions are the same finite data used by the game and review previews.
       ],
       "things": [
         [
-          "Nuss"
+          "Tasse"
         ],
         [
           "Stein"
@@ -2574,15 +2574,15 @@ These definitions are the same finite data used by the game and review previews.
     }
   },
   {
-    "id": "friends-badger/leg-nuesse-zaehlen",
-    "label": "Sind im Korb mehr als zwei Nüsse? Dann leg den Pilz auf den Baumstumpf. Wenn nicht, leg ihn unter die Bank.",
+    "id": "friends-badger/leg-aepfel-zaehlen",
+    "label": "Sind im Korb mehr als zwei Äpfel? Dann leg den Pilz auf den Baumstumpf. Wenn nicht, leg ihn unter die Bank.",
     "question": {
       "kind": "tidy",
       "prompt": "Lies und leg alles an seinen Platz.",
-      "text": "Sind im Korb mehr als zwei Nüsse? Dann leg den Pilz auf den Baumstumpf. Wenn nicht, leg ihn unter die Bank.",
+      "text": "Sind im Korb mehr als zwei Äpfel? Dann leg den Pilz auf den Baumstumpf. Wenn nicht, leg ihn unter die Bank.",
       "parts": [
         [
-          "Sind im Korb mehr als zwei Nüsse?",
+          "Sind im Korb mehr als zwei Äpfel?",
           [
             0,
             2
@@ -2597,14 +2597,14 @@ These definitions are the same finite data used by the game and review previews.
       ],
       "things": [
         [
-          "Nuss",
+          "Apfel",
           "Korb"
         ],
         [
           "Pilz"
         ],
         [
-          "Nuss",
+          "Apfel",
           "Korb"
         ],
         [
@@ -2645,7 +2645,7 @@ These definitions are the same finite data used by the game and review previews.
           "auf der Bank"
         ],
         [
-          "Kastanie",
+          "Tasse",
           "auf der Bank"
         ],
         [
@@ -2689,7 +2689,7 @@ These definitions are the same finite data used by the game and review previews.
           "Baumstumpf"
         ],
         [
-          "Kastanie",
+          "Ball",
           "unter der Bank"
         ],
         [
@@ -2736,7 +2736,7 @@ These definitions are the same finite data used by the game and review previews.
           "Stein gross"
         ],
         [
-          "Kastanie"
+          "Apfel"
         ],
         [
           "Feder"

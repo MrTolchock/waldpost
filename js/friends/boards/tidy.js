@@ -47,11 +47,9 @@ export function createTidy({forest, renderer, free, heard = () => {}}) {
 
   /* ---------- the things ---------- */
   const tones = {rot: [0, '#ff6a58'], gelb: [3, '#fff0a0'], braun: [1, '#c98a5a']}, leafs = {};
-  /** One mushroom, one chestnut: the text says «der Pilz», and she counts the chestnuts. The small second one beside it stays away. */
-  function alone(m) { const g = m.children[0].children[0]; g.children[1].removeFromParent(); m.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(m); m.children[0].position.x -= (b.min.x + b.max.x) / 2; }
   function thing(word) {
     const k0 = SIZE[n_ ? 'tall' : 'wide'], g = new THREE.Group(), [name, how] = word.split(' '); if (name === 'Blatt' && how) { const [k, c] = tones[how], m = leafs[how] ||= Object.assign(F.leaves.clone(), {color: new THREE.Color(c)}); const o = new THREE.Mesh(leafSheet(k, k ? .84 : .74, {bend: .13, cup: .20, n: 18}), m), h = new THREE.Group(); o.rotation.set(.50, .30, 0); o.position.y = .19; h.add(o); h.scale.setScalar(k0); g.add(h); }
-    else { const m = F.find(name); if (name === 'Pilz' || name === 'Kastanie') alone(m); m.scale.multiplyScalar(k0 * (how === 'gross' ? 1.12 : how === 'klein' ? .56 : 1)); g.add(m); }
+    else { const m = F.find(name); m.scale.multiplyScalar(k0 * (how === 'gross' ? 1.12 : how === 'klein' ? .56 : 1)); g.add(m); }
     PL.mark(g); return g;
   }
   const at = s => items.find(i => i.slot === s), empty = where => slots.find(s => s.at === where && !at(s) && !items.some(i => i.trip?.to === s));

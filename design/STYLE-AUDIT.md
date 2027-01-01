@@ -607,3 +607,7 @@ Bemerkungen von Andreas aus der Rätsel-Prüfung. *Liste des Igels, Zahlen der W
 ## 31 December 2026: at the edge of the Maus's meadow
 
 *Wörter aus Buchstaben legen* replaces *Einen Vokal ergänzen* and plays in the forest. Stump and twigs are those of the other Rätsel in the forest, the things are those of the drum; only the raspberries became a single one, because the word says «Beere». Where the length of the word is not given, the log has one long hollow instead of places. Every Aufgabe was played in the game at 1180×820 and 390×720 with drawing, tapping and wrong tries: text, check mark and letters stand on the screen, nothing is covered. Not checked: speed on iPad A16 and iPhone 13, sounds by ear.
+
+## 1 January 2027: things nobody mixes up
+
+The owner's note from the Rätsel-Prüfung: nut, acorn and chestnut, and the kinds of berries, were too easily taken for each other, and knowing them apart is not what is learned. They are gone from *Lesen und verstehen* and *Gegenstände merken*. New in `finds.js`: bell, enamel cup with dots, ball and key; from the drum come apple, one banana, carrot and strawberry. The mushroom stands alone. A thin golden key was lost on the moss, so it is thick and dark. Apple and strawberry never lie together on the Igel's list. All 95 Aufgaben were played at 1180×820 and 390×720 and looked at from sheets.
