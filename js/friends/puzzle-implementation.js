@@ -15,7 +15,7 @@ window.FK.puzzleImplementations = {
   "vowels": "7f40c1025ac6877681a012863abff6cb915fe4f6519211b3bef6e3a19acf2466",
   "read-puzzle": "d21fdcc737e4fc785f79a7f17d7fd2e52d3ef174380a1cbcb673ee9c9de358af",
   "hide": "cbd734203da4ab27b5f1f7dfbe3ef9154e97739188872ed06cfd7cebd3d192b7",
-  "bridge": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
+  "bridge": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
   "balance": "46a90c67081b446e350766549389c6045b6b5003fded3424fb299042e1bd7a6f",
   "clock": "d589d0a90db24143dd891b6cb87ac231bd8fcc59d92d9015e9b048c001365f0c"
 };
@@ -981,38 +981,38 @@ window.FK.puzzleIterationImplementations = {
   "hide/nest-27": "cbd734203da4ab27b5f1f7dfbe3ef9154e97739188872ed06cfd7cebd3d192b7",
   "hide/nest-28": "cbd734203da4ab27b5f1f7dfbe3ef9154e97739188872ed06cfd7cebd3d192b7",
   "hide/nest-29": "cbd734203da4ab27b5f1f7dfbe3ef9154e97739188872ed06cfd7cebd3d192b7",
-  "bridge/luecke-0": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-1": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-2": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-3": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-4": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-5": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-6": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-7": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-8": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-9": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-10": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-11": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-12": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-13": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-14": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-15": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-16": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-17": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-18": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-19": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-20": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-21": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-22": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-23": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-24": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-25": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-26": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-27": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-28": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-29": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-30": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
-  "bridge/luecke-31": "71ad05664922b9605aaa0d830dfe2464a36ca8dc35219f968d250d1b8bd7a543",
+  "bridge/luecke-0": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-1": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-2": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-3": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-4": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-5": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-6": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-7": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-8": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-9": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-10": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-11": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-12": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-13": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-14": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-15": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-16": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-17": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-18": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-19": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-20": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-21": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-22": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-23": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-24": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-25": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-26": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-27": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-28": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-29": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-30": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
+  "bridge/luecke-31": "cca651a74272759a4d23b6e8dfd380d11d3cf137311d27d4e4a4edd40a03330a",
   "rocket/5-1": "46a90c67081b446e350766549389c6045b6b5003fded3424fb299042e1bd7a6f",
   "rocket/5-2": "46a90c67081b446e350766549389c6045b6b5003fded3424fb299042e1bd7a6f",
   "rocket/5-4": "46a90c67081b446e350766549389c6045b6b5003fded3424fb299042e1bd7a6f",
@@ -1138,7 +1138,8 @@ window.FK.puzzleReviewCompatibility = {
     "friends-badger": {
       "current": "d4b2d73fb36dd79b",
       "former": [
-        "6f4122cdf0b79ae7"
+        "6f4122cdf0b79ae7",
+        "d4b2d73fb36dd79b"
       ]
     },
     "friends-ibex": {
@@ -1213,7 +1214,8 @@ window.FK.puzzleReviewCompatibility = {
     "treasure": {
       "current": "b32cc2f91b77d4f7",
       "former": [
-        "1c1e9ab59002597f"
+        "1c1e9ab59002597f",
+        "b32cc2f91b77d4f7"
       ]
     },
     "neighbours": {
@@ -1262,19 +1264,8 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "bridge": {
-      "current": "b550cb3cc3956866",
-      "former": [
-        "591abb3377cb60af",
-        "d8cf006e09c1fb8a",
-        "dd32b2ebe2c69595",
-        "9838488d9e31dc79",
-        "b92f639478b8ecc0",
-        "49187baf307fb92f",
-        "cc9f2d656f957d7d",
-        "48b9270107740787",
-        "dba17af81ca4c55c",
-        "b550cb3cc3956866"
-      ]
+      "current": "43196cc4600f6800",
+      "former": []
     },
     "balance": {
       "current": "c16ac150dac5dd4a",
@@ -1654,387 +1645,450 @@ window.FK.puzzleReviewCompatibility = {
       "current": "7d4fa12f20787b15",
       "former": [
         "caa3dd1bf9332a01",
-        "2b881418da6b8204"
+        "2b881418da6b8204",
+        "7d4fa12f20787b15"
       ]
     },
     "friends-badger/leg-karotte-stumpf": {
       "current": "80981c4d4ae3c067",
       "former": [
-        "a58e6df8455fed96"
+        "a58e6df8455fed96",
+        "80981c4d4ae3c067"
       ]
     },
     "friends-badger/leg-ball-unter": {
       "current": "f9219e657fc9d079",
       "former": [
-        "9af7bb52677a6d68"
+        "9af7bb52677a6d68",
+        "f9219e657fc9d079"
       ]
     },
     "friends-badger/leg-klein-auf": {
       "current": "8fc213d5bca77145",
       "former": [
         "6cb85029a197cdd1",
-        "a6b116148db717f4"
+        "a6b116148db717f4",
+        "8fc213d5bca77145"
       ]
     },
     "friends-badger/leg-haus-neben": {
       "current": "454e30164b84dcee",
       "former": [
-        "71c190ebd5f2881f"
+        "71c190ebd5f2881f",
+        "454e30164b84dcee"
       ]
     },
     "friends-badger/leg-ast-neben": {
       "current": "36064b1d0137fe79",
       "former": [
-        "d63145ee8cf1fea8"
+        "d63145ee8cf1fea8",
+        "36064b1d0137fe79"
       ]
     },
     "friends-badger/leg-aepfel-korb": {
       "current": "1e7ba83aace7043c",
       "former": [
-        "0ac3924b6958b5cd"
+        "0ac3924b6958b5cd",
+        "1e7ba83aace7043c"
       ]
     },
     "friends-badger/leg-blume-auf": {
       "current": "e9cf33d00cf1f276",
       "former": [
-        "046383873fe86727"
+        "046383873fe86727",
+        "e9cf33d00cf1f276"
       ]
     },
     "friends-badger/leg-feder-pilz": {
       "current": "86157fa8845912fe",
       "former": [
-        "d4bd683d622d568f"
+        "d4bd683d622d568f",
+        "86157fa8845912fe"
       ]
     },
     "friends-badger/leg-steine": {
       "current": "8085e5b61758d5ae",
       "former": [
-        "0f58a65d1a50323f"
+        "0f58a65d1a50323f",
+        "8085e5b61758d5ae"
       ]
     },
     "friends-badger/leg-glocke-zapfen": {
       "current": "e722229d346d8ef3",
       "former": [
-        "390a562e0c497322"
+        "390a562e0c497322",
+        "e722229d346d8ef3"
       ]
     },
     "friends-badger/leg-rot-braun": {
       "current": "0df7b83c25b595ac",
       "former": [
         "36167b4853a177b8",
-        "535d7a079bbaec3d"
+        "535d7a079bbaec3d",
+        "0df7b83c25b595ac"
       ]
     },
     "friends-badger/leg-karotte-ast": {
       "current": "71b6089f235eff3d",
       "former": [
-        "b1fad8d0b612b0ac"
+        "b1fad8d0b612b0ac",
+        "71b6089f235eff3d"
       ]
     },
     "friends-badger/leg-ball-tasse": {
       "current": "a6f54c38c4b5de4c",
       "former": [
-        "00b53bad34c4577d"
+        "00b53bad34c4577d",
+        "a6f54c38c4b5de4c"
       ]
     },
     "friends-badger/leg-haus-blume": {
       "current": "0c26284a8ed11cdc",
       "former": [
         "c36661f6431881c8",
-        "afd6a9c959f3fd8d"
+        "afd6a9c959f3fd8d",
+        "0c26284a8ed11cdc"
       ]
     },
     "friends-badger/leg-zwei-karotten": {
       "current": "e5fe3b769834df76",
       "former": [
-        "ea32fb358ebcd767"
+        "ea32fb358ebcd767",
+        "e5fe3b769834df76"
       ]
     },
     "friends-badger/leg-unter-glocke": {
       "current": "601551deddde96f6",
       "former": [
-        "addf4c7d132e8ee7"
+        "addf4c7d132e8ee7",
+        "601551deddde96f6"
       ]
     },
     "friends-badger/leg-korb-pilz": {
       "current": "cdd037e46d4a6fc6",
       "former": [
-        "90410e6bfc324b97"
+        "90410e6bfc324b97",
+        "cdd037e46d4a6fc6"
       ]
     },
     "friends-badger/leg-beide-unter": {
       "current": "3744d2ce2cef7444",
       "former": [
-        "393ef6c50517a355"
+        "393ef6c50517a355",
+        "3744d2ce2cef7444"
       ]
     },
     "friends-badger/leg-stein-blatt": {
       "current": "8cf95d0ac3745b6e",
       "former": [
         "be9c061699221a7a",
-        "ce59eb31d55e137f"
+        "ce59eb31d55e137f",
+        "8cf95d0ac3745b6e"
       ]
     },
     "friends-badger/leg-ast-banane": {
       "current": "9393386663789fe4",
       "former": [
-        "8900e4b787c61b95"
+        "8900e4b787c61b95",
+        "9393386663789fe4"
       ]
     },
     "friends-badger/leg-blume-haus": {
       "current": "043a3a412f0c5ea7",
       "former": [
-        "8a594f76840ba076"
+        "8a594f76840ba076",
+        "043a3a412f0c5ea7"
       ]
     },
     "friends-badger/leg-grosse-steine": {
       "current": "0048b3f1aec44851",
       "former": [
         "e12af8dda08a48c5",
-        "f4a7078ca1671020"
+        "f4a7078ca1671020",
+        "0048b3f1aec44851"
       ]
     },
     "friends-badger/leg-aus-dem-korb": {
       "current": "7c706ad2ca0d9afc",
       "former": [
-        "380dbe6d4c0440ad"
+        "380dbe6d4c0440ad",
+        "7c706ad2ca0d9afc"
       ]
     },
     "friends-badger/leg-alle-blaetter": {
       "current": "fc868bb40f59c934",
       "former": [
         "52517cb8e6b295a0",
-        "d86d6999d2c6f805"
+        "d86d6999d2c6f805",
+        "fc868bb40f59c934"
       ]
     },
     "friends-badger/leg-tauschen-zapfen": {
       "current": "443465d87b168b48",
       "former": [
-        "b92b16c343cddb59"
+        "b92b16c343cddb59",
+        "443465d87b168b48"
       ]
     },
     "friends-badger/leg-tauschen-feder": {
       "current": "50f207e60d63e95c",
       "former": [
-        "2bf83bcb9face6ad"
+        "2bf83bcb9face6ad",
+        "50f207e60d63e95c"
       ]
     },
     "friends-badger/leg-muede": {
       "current": "3f15fd363652f8e4",
       "former": [
-        "eefd73f97c5d12b5"
+        "eefd73f97c5d12b5",
+        "3f15fd363652f8e4"
       ]
     },
     "friends-badger/leg-feder-vom-stumpf": {
       "current": "4d4d5fc34a2f9239",
       "former": [
-        "dffebbfa95d6d988"
+        "dffebbfa95d6d988",
+        "4d4d5fc34a2f9239"
       ]
     },
     "friends-badger/leg-nur-aepfel": {
       "current": "439b36459d7defd3",
       "former": [
-        "1e6ad9d0228dbc22"
+        "1e6ad9d0228dbc22",
+        "439b36459d7defd3"
       ]
     },
     "friends-badger/leg-drei-in-korb": {
       "current": "222dc5546ac6d70a",
       "former": [
-        "36649e3d084521fb"
+        "36649e3d084521fb",
+        "222dc5546ac6d70a"
       ]
     },
     "friends-badger/leg-stumpf-und-bank": {
       "current": "b9337433d2be65ed",
       "former": [
-        "dbe0f9382680923c"
+        "dbe0f9382680923c",
+        "b9337433d2be65ed"
       ]
     },
     "friends-badger/leg-oben-unten": {
       "current": "f36f8d03dcee050d",
       "former": [
         "6770f987e5c8ed99",
-        "bdfcb666082f1ebc"
+        "bdfcb666082f1ebc",
+        "f36f8d03dcee050d"
       ]
     },
     "friends-badger/leg-baelle-verteilen": {
       "current": "f6816d511921f6b1",
       "former": [
-        "d15b3be414c4d0c0"
+        "d15b3be414c4d0c0",
+        "f6816d511921f6b1"
       ]
     },
     "friends-badger/leg-nur-die-blume": {
       "current": "5bb222c1223ba8ef",
       "former": [
-        "4111b7249293081e"
+        "4111b7249293081e",
+        "5bb222c1223ba8ef"
       ]
     },
     "friends-badger/leg-pilz-zapfen": {
       "current": "0a308e3eeab4beaa",
       "former": [
-        "3d09350951c4d33b"
+        "3d09350951c4d33b",
+        "0a308e3eeab4beaa"
       ]
     },
     "friends-badger/leg-gehoert": {
       "current": "1bcc176d9e35cec3",
       "former": [
-        "df48259e21a7c952"
+        "df48259e21a7c952",
+        "1bcc176d9e35cec3"
       ]
     },
     "friends-badger/leg-vogel": {
       "current": "f2eed3edbf1ebd8b",
       "former": [
         "de08c11914d0b81f",
-        "9539b70cf940023a"
+        "9539b70cf940023a",
+        "f2eed3edbf1ebd8b"
       ]
     },
     "friends-badger/leg-pilz-auf-stumpf": {
       "current": "55327c13fb5b69d5",
       "former": [
-        "b965bc50cfd43e44"
+        "b965bc50cfd43e44",
+        "55327c13fb5b69d5"
       ]
     },
     "friends-badger/leg-schnecke": {
       "current": "e1979eadcba1e053",
       "former": [
-        "de677fb277bd1042"
+        "de677fb277bd1042",
+        "e1979eadcba1e053"
       ]
     },
     "friends-badger/leg-fruechte": {
       "current": "90395f33be441be1",
       "former": [
-        "559bb87e070ae6d0"
+        "559bb87e070ae6d0",
+        "90395f33be441be1"
       ]
     },
     "friends-badger/leg-korb-leer": {
       "current": "6028338d35b34857",
       "former": [
-        "508d12188bd4cce6"
+        "508d12188bd4cce6",
+        "6028338d35b34857"
       ]
     },
     "friends-badger/leg-etwas-unter": {
       "current": "c4439ec3baabf251",
       "former": [
-        "0f5327c0786acec0"
+        "0f5327c0786acec0",
+        "c4439ec3baabf251"
       ]
     },
     "friends-badger/leg-mehr-aepfel": {
       "current": "b08287c7d8a84489",
       "former": [
-        "77aca5a273c4da38"
+        "77aca5a273c4da38",
+        "b08287c7d8a84489"
       ]
     },
     "friends-badger/leg-herbst": {
       "current": "0629ae0760b8c93f",
       "former": [
-        "1a51d2f8a5ea38ee"
+        "1a51d2f8a5ea38ee",
+        "0629ae0760b8c93f"
       ]
     },
     "friends-badger/leg-schwer": {
       "current": "79d82f1a57d499fc",
       "former": [
-        "52cf79d9ec829d2d"
+        "52cf79d9ec829d2d",
+        "79d82f1a57d499fc"
       ]
     },
     "friends-badger/leg-blume-falsch": {
       "current": "232c381080de93ba",
       "former": [
-        "43c3f80b3843bbeb"
+        "43c3f80b3843bbeb",
+        "232c381080de93ba"
       ]
     },
     "friends-badger/leg-blau": {
       "current": "2167844da0fa3f57",
       "former": [
-        "601d8550f0255f26"
+        "601d8550f0255f26",
+        "2167844da0fa3f57"
       ]
     },
     "friends-badger/leg-wo-die-feder": {
       "current": "d768767c8258e5aa",
       "former": [
-        "1b88daf58a2f00db"
+        "1b88daf58a2f00db",
+        "d768767c8258e5aa"
       ]
     },
     "friends-badger/leg-alles-rote": {
       "current": "8c54a2f2926411f6",
       "former": [
-        "62cf6601409f2627"
+        "62cf6601409f2627",
+        "8c54a2f2926411f6"
       ]
     },
     "friends-badger/leg-zur-feder": {
       "current": "28bf76ff22696673",
       "former": [
-        "dc356c02d530e482"
+        "dc356c02d530e482",
+        "28bf76ff22696673"
       ]
     },
     "friends-badger/leg-zu-den-anderen": {
       "current": "1692aa3725bd6df5",
       "former": [
-        "a9104560c46063e4"
+        "a9104560c46063e4",
+        "1692aa3725bd6df5"
       ]
     },
     "friends-badger/leg-tuer": {
       "current": "739b5734f8476a50",
       "former": [
-        "8cc69c3b0e4205c1"
+        "8cc69c3b0e4205c1",
+        "739b5734f8476a50"
       ]
     },
     "friends-badger/leg-etwas-rotes": {
       "current": "54e68a2b943d9a4b",
       "former": [
-        "567a86e68202333a"
+        "567a86e68202333a",
+        "54e68a2b943d9a4b"
       ]
     },
     "friends-badger/leg-zu-viel": {
       "current": "0a5bb61516378b07",
       "former": [
-        "a764553c38f8ab36"
+        "a764553c38f8ab36",
+        "0a5bb61516378b07"
       ]
     },
     "friends-badger/leg-fruechte-blaetter": {
       "current": "0c556ff12d349639",
       "former": [
-        "83636496788a6368"
+        "83636496788a6368",
+        "0c556ff12d349639"
       ]
     },
     "friends-badger/leg-schlafen": {
       "current": "6da41e4e20d62696",
       "former": [
-        "52e4d09928374707"
+        "52e4d09928374707",
+        "6da41e4e20d62696"
       ]
     },
     "friends-badger/leg-zwei-gleiche": {
       "current": "d5d89d45e48dc963",
       "former": [
-        "22f80758e96b6392"
+        "22f80758e96b6392",
+        "d5d89d45e48dc963"
       ]
     },
     "friends-badger/leg-blueht": {
       "current": "dc487f69b8f45a0f",
       "former": [
-        "d53b0ad663f1409e"
+        "d53b0ad663f1409e",
+        "dc487f69b8f45a0f"
       ]
     },
     "friends-badger/leg-aepfel-zaehlen": {
       "current": "87e6562bd3eca8eb",
       "former": [
-        "c6d9ce1cda7432fa"
+        "c6d9ce1cda7432fa",
+        "87e6562bd3eca8eb"
       ]
     },
     "friends-badger/leg-nur-blaetter": {
       "current": "6f144c0ef38e56b8",
       "former": [
-        "e0e7a7cf93f4ce49"
+        "e0e7a7cf93f4ce49",
+        "6f144c0ef38e56b8"
       ]
     },
     "friends-badger/leg-jetzt": {
       "current": "1105a4b30b0ac441",
       "former": [
-        "22294de844005150"
+        "22294de844005150",
+        "1105a4b30b0ac441"
       ]
     },
     "friends-badger/leg-leicht-schwer": {
       "current": "b0e4c05aa34cf032",
       "former": [
-        "f790e55dae8bfba3"
+        "f790e55dae8bfba3",
+        "b0e4c05aa34cf032"
       ]
     },
     "friends-beaver/matrix-0": {
@@ -9767,193 +9821,225 @@ window.FK.puzzleReviewCompatibility = {
     "treasure/0-0": {
       "current": "825aeaab52fd800d",
       "former": [
-        "46c493e23b22cc9e"
+        "46c493e23b22cc9e",
+        "825aeaab52fd800d"
       ]
     },
     "treasure/0-1": {
       "current": "4184ea0f8985c763",
       "former": [
-        "8acdb1da8fa8cbf0"
+        "8acdb1da8fa8cbf0",
+        "4184ea0f8985c763"
       ]
     },
     "treasure/0-2": {
       "current": "f25dcecba3452c57",
       "former": [
-        "7da14230afa7fe24"
+        "7da14230afa7fe24",
+        "f25dcecba3452c57"
       ]
     },
     "treasure/0-3": {
       "current": "791ccefecab3d01c",
       "former": [
-        "55da694d51cd8c6f"
+        "55da694d51cd8c6f",
+        "791ccefecab3d01c"
       ]
     },
     "treasure/1-0": {
       "current": "b509ceaf3ba535f7",
       "former": [
-        "90673eaa866c68e4"
+        "90673eaa866c68e4",
+        "b509ceaf3ba535f7"
       ]
     },
     "treasure/1-1": {
       "current": "0deb79a03272feda",
       "former": [
-        "14f248c3a10e6269"
+        "14f248c3a10e6269",
+        "0deb79a03272feda"
       ]
     },
     "treasure/1-2": {
       "current": "b4411b0d415a0339",
       "former": [
-        "ecc81f6460bb532a"
+        "ecc81f6460bb532a",
+        "b4411b0d415a0339"
       ]
     },
     "treasure/1-3": {
       "current": "795d02102598fec6",
       "former": [
-        "29a601b7380031f5"
+        "29a601b7380031f5",
+        "795d02102598fec6"
       ]
     },
     "treasure/2-0": {
       "current": "c01cec013b1c7757",
       "former": [
-        "8aab3b6c25314704"
+        "8aab3b6c25314704",
+        "c01cec013b1c7757"
       ]
     },
     "treasure/2-1": {
       "current": "b0a0ed7484a9c4aa",
       "former": [
-        "6541cde13cc748f9"
+        "6541cde13cc748f9",
+        "b0a0ed7484a9c4aa"
       ]
     },
     "treasure/2-2": {
       "current": "b0846d8aecc1999a",
       "former": [
-        "994df74f89adc409"
+        "994df74f89adc409",
+        "b0846d8aecc1999a"
       ]
     },
     "treasure/2-3": {
       "current": "85da998d82ee70e5",
       "former": [
-        "82385a14201a2476"
+        "82385a14201a2476",
+        "85da998d82ee70e5"
       ]
     },
     "treasure/3-0": {
       "current": "c7c1564cafe56fe0",
       "former": [
-        "deeef617e319c293"
+        "deeef617e319c293",
+        "c7c1564cafe56fe0"
       ]
     },
     "treasure/3-1": {
       "current": "75a885055afbfd99",
       "former": [
-        "0fc46af202096faa"
+        "0fc46af202096faa",
+        "75a885055afbfd99"
       ]
     },
     "treasure/3-2": {
       "current": "ecb49601456e9e29",
       "former": [
-        "c2d27ef4392324fa"
+        "c2d27ef4392324fa",
+        "ecb49601456e9e29"
       ]
     },
     "treasure/3-3": {
       "current": "4d202bdfeecb1f19",
       "former": [
-        "af9d23b625b5200a"
+        "af9d23b625b5200a",
+        "4d202bdfeecb1f19"
       ]
     },
     "treasure/4-0": {
       "current": "f293e6f0574017a6",
       "former": [
-        "14e363c3fad401d5"
+        "14e363c3fad401d5",
+        "f293e6f0574017a6"
       ]
     },
     "treasure/4-1": {
       "current": "eddd54bc149da802",
       "former": [
-        "52a544796955e351"
+        "52a544796955e351",
+        "eddd54bc149da802"
       ]
     },
     "treasure/4-2": {
       "current": "63a179e3a0e6a55b",
       "former": [
-        "041eb96e9761cd48"
+        "041eb96e9761cd48",
+        "63a179e3a0e6a55b"
       ]
     },
     "treasure/4-3": {
       "current": "eefdedd9cbd82b39",
       "former": [
-        "30962a1e5f70898a"
+        "30962a1e5f70898a",
+        "eefdedd9cbd82b39"
       ]
     },
     "treasure/5-0": {
       "current": "2529220e3e50f3da",
       "former": [
-        "a1433d27693cad89"
+        "a1433d27693cad89",
+        "2529220e3e50f3da"
       ]
     },
     "treasure/5-1": {
       "current": "085900b72baff84d",
       "former": [
-        "a0097c26fff0acde"
+        "a0097c26fff0acde",
+        "085900b72baff84d"
       ]
     },
     "treasure/5-2": {
       "current": "973684e62029e1dc",
       "former": [
-        "927cb07d5236a46f"
+        "927cb07d5236a46f",
+        "973684e62029e1dc"
       ]
     },
     "treasure/5-3": {
       "current": "29d52e10f207041e",
       "former": [
-        "ba0d243fa2dcde6d"
+        "ba0d243fa2dcde6d",
+        "29d52e10f207041e"
       ]
     },
     "treasure/6-0": {
       "current": "67a232b700e84109",
       "former": [
-        "e9bf917c9738ffba"
+        "e9bf917c9738ffba",
+        "67a232b700e84109"
       ]
     },
     "treasure/6-1": {
       "current": "00e707d36a2846fd",
       "former": [
-        "983635eaf79789ee"
+        "983635eaf79789ee",
+        "00e707d36a2846fd"
       ]
     },
     "treasure/6-2": {
       "current": "96a8b302677246c2",
       "former": [
-        "76fa740d12f354b1"
+        "76fa740d12f354b1",
+        "96a8b302677246c2"
       ]
     },
     "treasure/6-3": {
       "current": "ddd4312c7dde0eca",
       "former": [
-        "1435452d96d69799"
+        "1435452d96d69799",
+        "ddd4312c7dde0eca"
       ]
     },
     "treasure/7-0": {
       "current": "a4be1fde0c354678",
       "former": [
-        "b1c9b5c7b91d412b"
+        "b1c9b5c7b91d412b",
+        "a4be1fde0c354678"
       ]
     },
     "treasure/7-1": {
       "current": "e9cc855b943873af",
       "former": [
-        "9cd583c6181c06bc"
+        "9cd583c6181c06bc",
+        "e9cc855b943873af"
       ]
     },
     "treasure/7-2": {
       "current": "8e96e10981ec0951",
       "former": [
-        "1385d81cd6fa0402"
+        "1385d81cd6fa0402",
+        "8e96e10981ec0951"
       ]
     },
     "treasure/7-3": {
       "current": "5ef972c45653c7ec",
       "former": [
-        "4f3b7e41f9b1147f"
+        "4f3b7e41f9b1147f",
+        "5ef972c45653c7ec"
       ]
     },
     "neighbours/23-both": {
@@ -13285,484 +13371,132 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "bridge/luecke-0": {
-      "current": "397d202b09874c55",
-      "former": [
-        "10e9376c815c54a2",
-        "f0ba2e03a0872705",
-        "0438355c81316548",
-        "d9b8b20749cc8d77",
-        "5063246d7b93994f",
-        "52cd2cd62a471430",
-        "012aa7603e2e973a",
-        "df65348bff47557b",
-        "e3c37d4b2d01e2ff",
-        "397d202b09874c55"
-      ]
+      "current": "7248a5c9d2a98f93",
+      "former": []
     },
     "bridge/luecke-1": {
-      "current": "c4e4e22d6e55cfd3",
-      "former": [
-        "b0673b824b3d0a24",
-        "a4fbabc54b833983",
-        "b6bf3cb2ec7026ce",
-        "d6794c41400e5071",
-        "fb4b76c37c83cec9",
-        "5a5f8000814e8eb6",
-        "7124f95ecd59b4bc",
-        "c16f078d5f72c67d",
-        "7576054d0a1f2bf9",
-        "c4e4e22d6e55cfd3"
-      ]
+      "current": "24ad772fa221ea15",
+      "former": []
     },
     "bridge/luecke-2": {
-      "current": "6adb641cf726ee5c",
-      "former": [
-        "42ac3da38826ce2b",
-        "302c4d44245c020c",
-        "ed791d53aa88e541",
-        "17b76f2837b9dcfe",
-        "4489fad6346a7546",
-        "c30a0bc5ef28b5b9",
-        "329e59d7e95228b3",
-        "b8a3007caf3d7cf2",
-        "71b8253ce607c876",
-        "6adb641cf726ee5c"
-      ]
+      "current": "56cd83122c47ea9a",
+      "former": []
     },
     "bridge/luecke-3": {
-      "current": "19d5b6d78e008a95",
-      "former": [
-        "e338e298cae6b3e2",
-        "c1cc38ef3b639d45",
-        "74141ac82ac2eb08",
-        "6cef66731c721337",
-        "e29800c96c55558f",
-        "24c85d92715b9c70",
-        "47c9959c6d1ef07a",
-        "af245137f456b73b",
-        "83653bf7e9fd24bf",
-        "19d5b6d78e008a95"
-      ]
+      "current": "ae342c1d1880bbd3",
+      "former": []
     },
     "bridge/luecke-4": {
-      "current": "4b5d99830ee7a5d5",
-      "former": [
-        "ca1df59457b8a322",
-        "07c2f45be580fa85",
-        "8e8b338455f09ec8",
-        "6b88cfef9361f7f7",
-        "b575a6bdcfde5fcf",
-        "7b04e8368313f5b0",
-        "04f43b0889addbba",
-        "6b77ace3bafbdffb",
-        "da11f6a3f001437f",
-        "4b5d99830ee7a5d5"
-      ]
+      "current": "9707ef592a4a7813",
+      "former": []
     },
     "bridge/luecke-5": {
-      "current": "131797bec5012612",
-      "former": [
-        "808cb805f3da7765",
-        "701f6fd616637dc2",
-        "8cedf0756271a28f",
-        "ee2b6652faa0f9b0",
-        "33b08af434a69e08",
-        "5b57f0c3ede172f7",
-        "4b0aa901e0d5f5fd",
-        "a0de631e196979bc",
-        "e30e42de3b740338",
-        "131797bec5012612"
-      ]
+      "current": "4031b7a813610554",
+      "former": []
     },
     "bridge/luecke-6": {
-      "current": "7eb925b7cd039291",
-      "former": [
-        "7a8a00005f4729e6",
-        "c041276f6674a541",
-        "8f42d3b07dbcc30c",
-        "431145cbe641fd33",
-        "afac40592e803f8b",
-        "779425aa9399b274",
-        "181a5f7cd0352a7e",
-        "49ab4217710f3f3f",
-        "9f9c62d7d15352bb",
-        "7eb925b7cd039291"
-      ]
+      "current": "6ae58d6df8ccb7d7",
+      "former": []
     },
     "bridge/luecke-7": {
-      "current": "8af1f402dceb9c56",
-      "former": [
-        "9d64c8d5366b49a1",
-        "957c96fafbcf7d06",
-        "091aa685684f1d4b",
-        "69b75aee7878e0f4",
-        "6057bcb00e60964c",
-        "611477fbffbd4333",
-        "81306ba931a37039",
-        "4e9a1e62e60764f8",
-        "76105e2256917a7c",
-        "8af1f402dceb9c56"
-      ]
+      "current": "6153b3bc1678af90",
+      "former": []
     },
     "bridge/luecke-8": {
-      "current": "40de9ef30564ae59",
-      "former": [
-        "e9290f80ebe84cae",
-        "9fcebb5b6333db09",
-        "90dedcb003bac244",
-        "77235ab7e5db1afb",
-        "7c790a6d4c07f143",
-        "a394277296d47f3c",
-        "72cf790cc0c4b136",
-        "8f644153707732f7",
-        "ce42e51328457473",
-        "40de9ef30564ae59"
-      ]
+      "current": "b650520925bd259f",
+      "former": []
     },
     "bridge/luecke-9": {
-      "current": "c68ef20ba6643add",
-      "former": [
-        "886eb2948e51a42a",
-        "7ffab7d3b8c8308d",
-        "8cae0b848a4306c0",
-        "ea7057375f1fedff",
-        "d25161f526e83fc7",
-        "2ca7d606c48237b8",
-        "09fc7a78243ae4b2",
-        "a2b7866b307fa1f3",
-        "cf13c12b95ec0177",
-        "c68ef20ba6643add"
-      ]
+      "current": "d3d024a12515151b",
+      "former": []
     },
     "bridge/luecke-10": {
-      "current": "b4da11ca88e17ce2",
-      "former": [
-        "91f0af0f3a485135",
-        "7f9d47d217f408b2",
-        "f1418b3f3ea536df",
-        "0027bc765cef9980",
-        "6252edf451ab25b8",
-        "100ea989443d63e7",
-        "ac8fa943f36b2cad",
-        "8d0ac12afc22f10c",
-        "dda4d76a6cc8f608",
-        "b4da11ca88e17ce2"
-      ]
+      "current": "61b8a5289b1cd464",
+      "former": []
     },
     "bridge/luecke-11": {
-      "current": "821ca827341b2529",
-      "former": [
-        "e665b226dfd7097e",
-        "de2d0a3f03f6cef9",
-        "72e15c96116f4414",
-        "a7e7e093b1045d4b",
-        "b79b9e653bdbd5f3",
-        "cb640fbcb417ef2c",
-        "b206e3baa1956ae6",
-        "6e9f9f07e9b0eac7",
-        "a6467047d0b11fc3",
-        "821ca827341b2529"
-      ]
+      "current": "fe7a5311979652af",
+      "former": []
     },
     "bridge/luecke-12": {
-      "current": "3332ddd989879e67",
-      "former": [
-        "552d6d7045d0da30",
-        "bdfc59a14f027c37",
-        "33d94e20caf131da",
-        "c0f9c61d99d2f385",
-        "ef7bfaab15cd37bd",
-        "fed1ad12a916d362",
-        "d027f5fc92a06da8",
-        "4bcb22393e017309",
-        "bcb11b797d88600d",
-        "3332ddd989879e67"
-      ]
+      "current": "3f862247e352d061",
+      "former": []
     },
     "bridge/luecke-13": {
-      "current": "7270bef31926e229",
-      "former": [
-        "e10a752a75bb4c7e",
-        "831d1e6b9ca74ff9",
-        "271a949a45edc594",
-        "56b562ef31d6ddcb",
-        "b5feb0d9b3f6a4f3",
-        "86ed33403bfd202c",
-        "beee76de95216de6",
-        "31c657d3da1a7247",
-        "77702a13bbe85e43",
-        "7270bef31926e229"
-      ]
+      "current": "be8c8c2d08dde5af",
+      "former": []
     },
     "bridge/luecke-14": {
-      "current": "e38113f622d58b08",
-      "former": [
-        "ec522663c65ca49f",
-        "47c6ab4e1fd22bd8",
-        "fa44db1389a8b9b5",
-        "e799a9d2fc5e59aa",
-        "cb6c265ca8a97852",
-        "7a2dfc99eacf58cd",
-        "d505a4f7aada4a07",
-        "b31570d6aa424d26",
-        "d8d2211667d82022",
-        "e38113f622d58b08"
-      ]
+      "current": "d51c99e09780738e",
+      "former": []
     },
     "bridge/luecke-15": {
-      "current": "54a79533998e1b2d",
-      "former": [
-        "19d4d932e02f517a",
-        "d86b8a4bc4fd84fd",
-        "8c7b0462ca51df10",
-        "1a9d9157f821c24f",
-        "022b7db91b127cf7",
-        "bf2650d08e724a28",
-        "6697d88e4483f6e2",
-        "60a23f938de5b4c3",
-        "753201d3901b44c7",
-        "54a79533998e1b2d"
-      ]
+      "current": "8c72bb4dac2225ab",
+      "former": []
     },
     "bridge/luecke-16": {
-      "current": "5df286b06ff7ed60",
-      "former": [
-        "ff4654a9cba61a37",
-        "2c65a1b8c65cfc30",
-        "0d569519974942dd",
-        "7cd1addcfc89db82",
-        "9f7d899e87ec61ba",
-        "2dca92c774986665",
-        "305b4fad7396a7af",
-        "b440c91078c4d70e",
-        "714af3502461c80a",
-        "5df286b06ff7ed60"
-      ]
+      "current": "f66bb56acd7a0966",
+      "former": []
     },
     "bridge/luecke-17": {
-      "current": "f9231fc59dca4a85",
-      "former": [
-        "f17205d007a43a12",
-        "4376504d8637ef55",
-        "6b220000d6166f38",
-        "2e4f68595bac2127",
-        "3ffa9043bbb4ee5f",
-        "d16d3fbeae225dc0",
-        "c211334cd9ff438a",
-        "c3206da54592a6ab",
-        "e325d6e5ba5f8baf",
-        "f9231fc59dca4a85"
-      ]
+      "current": "36d8362f0aa91b83",
+      "former": []
     },
     "bridge/luecke-18": {
-      "current": "a5a814e8511f8c86",
-      "former": [
-        "231d4821a6884f11",
-        "f449b2700ac13956",
-        "4ac0d311664d653b",
-        "595cd0ecf1fd6a24",
-        "d17dc4427701b4dc",
-        "80567fab2eb99443",
-        "910f727d39968489",
-        "f9a73cc8f393d7a8",
-        "5c56dc08610602ac",
-        "a5a814e8511f8c86"
-      ]
+      "current": "5bbc02c6e66fd700",
+      "former": []
     },
     "bridge/luecke-19": {
-      "current": "bd386b7c71e96c8a",
-      "former": [
-        "82991731c1b7d81d",
-        "92a76ef4c5e5545a",
-        "f73ca02108eeb837",
-        "dd42e7a88bcdd828",
-        "612677763565d050",
-        "57e456930c8c3dcf",
-        "3df193352d486185",
-        "1ec582dcd9a89ca4",
-        "fcc2d41cfda248a0",
-        "bd386b7c71e96c8a"
-      ]
+      "current": "fd0b8132016f7d8c",
+      "former": []
     },
     "bridge/luecke-20": {
-      "current": "14b055d9cfb7edaf",
-      "former": [
-        "f6b76e988370c078",
-        "eea2faf1e36ad67f",
-        "1a428808acb61f92",
-        "56f4aa5d517fb64d",
-        "1d5a494bc6a181f5",
-        "0a58190ab946c8aa",
-        "a7fbcb4443c925e0",
-        "0d56ffb9b8c14fc1",
-        "772331f9565efac5",
-        "14b055d9cfb7edaf"
-      ]
+      "current": "c577ae27b4b420a9",
+      "former": []
     },
     "bridge/luecke-21": {
-      "current": "0a499f0c9ff2fe68",
-      "former": [
-        "447a53d5d98defbf",
-        "01f8eea499f45438",
-        "157d3f059f3cb855",
-        "d5bcab08a939e38a",
-        "b457c6aa152092b2",
-        "970c8d536ac7b7ed",
-        "8080a5e960be5327",
-        "eb5fedece369f306",
-        "febe552ce42ae802",
-        "0a499f0c9ff2fe68"
-      ]
+      "current": "088d1d5e9a65d56e",
+      "former": []
     },
     "bridge/luecke-22": {
-      "current": "01c7f073ed3a6f0b",
-      "former": [
-        "69b7376a7e9bfb1c",
-        "7b3710cba4a818db",
-        "9c0353dad5291db6",
-        "3f574cdf3d00b929",
-        "255396e5b7aa20d1",
-        "44bb07cc9f0532ce",
-        "5e065d4e74592284",
-        "c04dcbd327a7e2a5",
-        "bf9f2913e55cf7a1",
-        "01c7f073ed3a6f0b"
-      ]
+      "current": "865bf411124afd0d",
+      "former": []
     },
     "bridge/luecke-23": {
-      "current": "d4db95797f08026b",
-      "former": [
-        "d22117b89a2ba4bc",
-        "b8fcc4718ff1e33b",
-        "8c4094a82e2087d6",
-        "505c3ab56b4ed709",
-        "e01f0a336d8196b1",
-        "905ad09aa8fc34ee",
-        "0cd04fccc5594224",
-        "1b0ea259b2dc0285",
-        "a24d5e99483dd981",
-        "d4db95797f08026b"
-      ]
+      "current": "16ca0f1fcad69a6d",
+      "former": []
     },
     "bridge/luecke-24": {
-      "current": "91ffcd8c050437a0",
-      "former": [
-        "3340434963a1bc77",
-        "68c44b742c821e70",
-        "8e8bf47992d5679d",
-        "63a739581bfa4cc2",
-        "577ba60a393408fa",
-        "b5d71a17e2f0a8a5",
-        "5612874deb473bef",
-        "5079346c017d7c4e",
-        "a53ea8ac88a1254a",
-        "91ffcd8c050437a0"
-      ]
+      "current": "114e56aba391cc7d",
+      "former": []
     },
     "bridge/luecke-25": {
-      "current": "c5ae0bef57cf7747",
-      "former": [
-        "cc6cc41ecd373b50",
-        "9d80f3579d933617",
-        "03e1534e8971a37a",
-        "ebde55731bbdf465",
-        "afba8af10bd87d9d",
-        "b460b0104a7cb182",
-        "921dc7fa089474c8",
-        "0ca63c4fb2432fe9",
-        "80efb58f3089ceed",
-        "c5ae0bef57cf7747"
-      ]
+      "current": "b778676814c73f1a",
+      "former": []
     },
     "bridge/luecke-26": {
-      "current": "894e9feb3d253821",
-      "former": [
-        "b55a7c82076900f6",
-        "633d82f3531d55f1",
-        "45ec1232a1ecb19c",
-        "a9b426272450c7c3",
-        "4304b1290ab9727b",
-        "aaf722e0712b3624",
-        "6e7a317620b5be6e",
-        "b417bdcbd3fad14f",
-        "60e50b0b62c81c4b",
-        "894e9feb3d253821"
-      ]
+      "current": "9e7ddb80f7989bfc",
+      "former": []
     },
     "bridge/luecke-27": {
-      "current": "265d7a4e12b28566",
-      "former": [
-        "f6de7c8f891ef3b1",
-        "9413d1960b0bd336",
-        "38594bbf8f588cdb",
-        "91193ca28d36a884",
-        "cb4821d880303abc",
-        "d00e79299b3575e3",
-        "402f647b23c03129",
-        "fdc9c42eeb704008",
-        "7591bf6e0fb6ff0c",
-        "265d7a4e12b28566"
-      ]
+      "current": "97b7f86d6eed66bb",
+      "former": []
     },
     "bridge/luecke-28": {
-      "current": "099bcf3defac5809",
-      "former": [
-        "ae2bda2c188f4a9e",
-        "52b74f35559364d9",
-        "cf3cdc5c2147fbb4",
-        "8572dd1912ba37ab",
-        "f9e4dec31d732753",
-        "355667ea02bc1dcc",
-        "e8dc0d80d0b15206",
-        "68107c9d4ed64627",
-        "ae0420ddfb96ba23",
-        "099bcf3defac5809"
-      ]
+      "current": "9ef1099ec9cd3154",
+      "former": []
     },
     "bridge/luecke-29": {
-      "current": "bf2d3c334406a70b",
-      "former": [
-        "309e5c0ecee2329c",
-        "83c731eb02e75cdb",
-        "5012af3e89139236",
-        "bad0186fdcb136a9",
-        "4092588d47ed2ad1",
-        "6d55c5109a974f4e",
-        "c4c7b792cfdd5004",
-        "412172134cee2f25",
-        "9a6c6153fcf6b521",
-        "bf2d3c334406a70b"
-      ]
+      "current": "4389d59c7a04f156",
+      "former": []
     },
     "bridge/luecke-30": {
-      "current": "dcf632c8c994728a",
-      "former": [
-        "816542f5168de89d",
-        "d035a9c0215eb35a",
-        "0db2cde5ddc11db7",
-        "faf844a4d2c789a8",
-        "4a4942aa5c68dfd0",
-        "662d60d71ab9edcf",
-        "6ff984f926086005",
-        "49645ca8f1ae1024",
-        "a6ad5ce849225620",
-        "dcf632c8c994728a"
-      ]
+      "current": "0592d34b2fd49a57",
+      "former": []
     },
     "bridge/luecke-31": {
-      "current": "8384848162cc72a3",
-      "former": [
-        "c8dd751083a99674",
-        "9be581091b40c273",
-        "8dd16280ae5cd91e",
-        "fe7b0a8d8d1708c1",
-        "2f66ca0b490d3bf9",
-        "5b5a3cba315930a6",
-        "04b5fe94de38a1ec",
-        "9748546121ef9d4d",
-        "3751a3a1714d1349",
-        "8384848162cc72a3"
-      ]
+      "current": "b37622866f4b7ffe",
+      "former": []
     },
     "rocket/5-1": {
       "current": "78ecc2ce9a4fbf74",

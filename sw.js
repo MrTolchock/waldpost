@@ -3,7 +3,7 @@ const SCOPE=self.registration.scope;
 // The development copy lives inside the children's site (…/dev/). Each copy keeps its own cache, and the children's
 // worker leaves everything under dev/ alone: it neither answers those requests nor removes their cached files.
 const NESTED=new URL('dev/',SCOPE).href,DEV=/\/dev\/$/.test(new URL(SCOPE).pathname);
-const CACHE = 'farbtupf-v15.0-d15.0.0-waldpost'+(DEV?'-dev':'');
+const CACHE = 'farbtupf-v15.0-d15.0.1-waldpost'+(DEV?'-dev':'');
 const own=url=>url.startsWith(SCOPE)&&(DEV||!url.startsWith(NESTED));
 const INDEX=new URL('index.html',SCOPE).href;
 const ACTIVE_MARKER=new URL('.farbtupf-active-cache',SCOPE).href;
@@ -463,9 +463,9 @@ const HASHES = {
   './css/parents.css':'2a28a8b55273de73',
   './css/players.css':'5ef10d13f70ac056',
   './css/typography.css':'f9eb7a17595ae5b8',
-  './js/friends/puzzle-rounds.js':'64d22b4fcd09bc1b',
-  './js/friends/puzzle-implementation.js':'f83b71b645903447',
-  './js/friends/puzzle-catalogue.js':'4e5c46b35da7dae6',
+  './js/friends/puzzle-rounds.js':'afb092ff566cdf88',
+  './js/friends/puzzle-implementation.js':'60ab043b86cc18e3',
+  './js/friends/puzzle-catalogue.js':'35a9316d1275ef06',
   './js/friends/puzzle-levels.js':'5bbe1ff39e1e3889',
   './js/friends/choices.js':'f18f7a002464183d',
   './js/friends/kindergarten.js':'4a150b2142650f21',
@@ -477,9 +477,9 @@ const HASHES = {
   './js/screens/puzzle-gallery.js':'1249966ec786e596',
   './css/puzzle-review.css':'68a5400809e91605',
   './js/screens/puzzle-happens.js':'8367ac9e61168288',
-  './js/screens/puzzle.js':'cae413ee4b8d7b1b',
+  './js/screens/puzzle.js':'618d36ad89149b9e',
   './js/screens/board.js':'1814e2dd8e947b1e',
-  './css/puzzle-rounds.css':'46862e288857dd4c',
+  './css/puzzle-rounds.css':'eee0af3bff5edc39',
   './css/boards.css':'1d530695e05b40cf',
   './assets/waldatelier/puzzle-vocabulary.webp':'f60a27e0c270e405',
   './assets/waldatelier/puzzle-flowers.webp':'78baf1dcf9409af9',
@@ -779,7 +779,7 @@ const HASHES = {
   './assets/waldatelier/discovery.webp':'41b72e4e03b70976',
   './assets/waldatelier/people.webp':'f718a68c558c538d',
   './assets/waldatelier/alphabet.webp':'0d6613bbf5c54cbc',
-  './js/core/util.js':'3a4711cfad014488',
+  './js/core/util.js':'5b152fdcb374fa45',
   './js/core/store.js':'3b34e0a8b53de9e6',
   './js/core/small-text.js':'3fe99191f94d0c7f',
   './js/core/backup.js':'d1b55e1811668def',

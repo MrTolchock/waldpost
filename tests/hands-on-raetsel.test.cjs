@@ -60,7 +60,8 @@ test('the new Rätsel and building Stufen have 30 or more distinct, solvable Auf
   for(const it of items){assert.equal(it.question.kind,kind,it.id);assert.ok(L.level(id,it),it.id+' has a Stufe');}
   assert.ok(L.distribution(id).length>=2,id+' spans several Stufen');
  }
- for(const {question:q}of C.iterations('bridge')){assert.equal(q.answer,q.gap);const ok=(from,left,need)=>need===0?left===0:q.logs.slice(from).some((v,i)=>ok(from+i+1,left-v,need-1));assert.ok(ok(0,q.gap,q.count),'logs can build gap '+q.gap);}
+ for(const {question:q}of C.iterations('bridge')){assert.equal(q.answer,q.gap);const ok=(from,left,need)=>need===0?left===0:q.logs.slice(from).some((v,i)=>ok(from+i+1,left-v,need-1));assert.ok(ok(0,q.gap,q.count),'logs can build gap '+q.gap);
+  assert.equal(q.prompt,'Baue die Brücke.','the places over the gap say how many logs, not the text');}
  // Muster fortsetzen builds its harder patterns (owner, 21 Dec 2026).
  for(const {question:q}of C.iterations('friends-ibex').filter(it=>it.question.kind==='dam'))assert.deepEqual([...q.answer],[...q.row.slice(q.shown)]);
 });

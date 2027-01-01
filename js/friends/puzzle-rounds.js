@@ -19,7 +19,7 @@
     vowels:'Schau, was auf dem Baumstumpf der Maus ist, und lege das Wort aus Buchstaben. Tippe einen Buchstaben an, oder ziehe ihn an seinen Platz. Ein Tippen auf einen gelegten Buchstaben nimmt ihn zurück. Tippe zum Schluss auf das Häkchen.',
     'read-puzzle':'Das Bild zeigt ein Wort. Tippe seine Silben in der richtigen Reihenfolge an.',
     hide:'Merke dir, in welchen Löchern die Eicheln liegen. Tippe auf das Häkchen, dann deckt das Moos sie zu. Tippe auf die Löcher mit den Eicheln.',
-    bridge:'Lege Stämme in die Lücke, bis die Brücke genau passt. Nimm so viele Stämme, wie die Frage sagt. Ein gelegter Stamm lässt sich antippen und zurücknehmen.',
+    bridge:'Lege Stämme in die Lücke, bis die Brücke genau passt. Nimm so viele Stämme, wie über der Lücke Plätze frei sind. Ein gelegter Stamm lässt sich antippen und zurücknehmen.',
     balance:'Sitzen Frösche auf der Waage, dann finde heraus, wie viele Frösche mehr auf der schweren Seite sitzen. Tippe auf die Zahl: So viele springen von dort ins Wasser. Hängen Zahlen daran, dann rechne aus, welche Zahl rechts fehlt, und lege die Karte auf die Waage. Sind beide Seiten gleich schwer, steht die Waage gerade. Tippst du die gelegte Karte an, geht sie zurück zu den anderen.',
     clock:'Lies den Satz. Drehe den langen Zeiger der Walduhr, bis die Uhr diese Zeit zeigt. Tippe dann auf das Häkchen.',
   };

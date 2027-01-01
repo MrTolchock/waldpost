@@ -116136,6 +116136,12 @@
           "after": "e4e960f2d636ef204a37337bd3f7fe6b1eeaa7ab18b61e23e0ec529f29e3b29c"
         }
       }
+    },
+    {
+      "reason": "Owner request 2027-01-01: Zahlen zerlegen shows the number of logs as empty places",
+      "baselineCommit": "2507feb8365eb7bf8c2a5094fbef5fa0a3b1b6e8",
+      "puzzles": {},
+      "iterations": {}
     }
   ]
 }
