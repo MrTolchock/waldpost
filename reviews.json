@@ -44994,6 +44994,15 @@
       "at": "2027-01-01T12:44:04.944Z",
       "seen": true,
       "operation": "d1f98d7f-6684-4ca0-80a5-276ca93f971e"
+    },
+    "friends-badger/leg-feder-vom-stumpf@dffebbfa95d6d988": {
+      "key": "friends-badger/leg-feder-vom-stumpf",
+      "revision": "dffebbfa95d6d988",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:44:20.660Z",
+      "seen": true,
+      "operation": "76115d43-7db5-4fde-b78c-5e2feb4e872b"
     }
   },
   "history": [
