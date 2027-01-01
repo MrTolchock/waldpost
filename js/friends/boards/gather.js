@@ -13,7 +13,7 @@ const UP = 3.4, T_FLY = .56, PACKED = .85;
 /* The Igel's own basket, and where things go in it: a back row of four places and a front row. Tall things go to the back and flat
    ones to the front, drawn together a little, so that nothing covers what is behind (owner, 1 Jan 2027: a mushroom hid the cone). */
 const ROOMY = {...BASKET, a: 1.0, b: .48};
-const SLOTS = [[-.26, -.25], [.26, -.25], [-.76, -.23], [.76, -.23], [0, .18], [-.50, .17], [.50, .17], [-.86, .0]];
+const SLOTS = [[-.26, -.25], [.26, -.25], [-.80, -.23], [.80, -.23], [0, .18], [-.50, .17], [.50, .17], [-.86, .0]];
 const TALL = ['Pilz', 'Gänseblümchen', 'Glocke', 'Schneckenhaus', 'Erdbeere', 'Ball', 'Apfel', 'Blatt']
 
 export function basket({P}, dims = BASKET) {
@@ -85,7 +85,7 @@ export function createList({forest, renderer, free, font = 'Andika', heard = () 
   const home = it => V(it.x, land(it.x, ROW[it.r].z) - .006, ROW[it.r].z), into = k => V(SLOTS[k][0], base + BASKET.floor + (SLOTS[k][1] > 0 ? .035 : 0), BZ + SLOTS[k][1]);
   const go = way => { if (list.way === way) return; list.way = way; list.t = 0; list.from = list.y; if (way === 'down') heard('ropes'); };
   /** The place in the basket for `w`: tall things to the back, the others to the front, and where that row is full, the other. */
-  const room = w => { const back = [0, 1, 2, 3], front = [4, 5, 6, 7], k = (TALL.includes(w) ? [...back, ...front] : [...front, ...back]).find(i => !slots[i]); return k ?? -1; };
+  const room = w => { const back = [0, 1, 2, 3], front = [4, 5, 6], k = (TALL.includes(w) ? [...back, ...front, 7] : [...front, 2, 3, 0, 1, 7]).find(i => !slots[i]); return k ?? -1; };
   function send(it, k) { const was = it.slot; it.slot = k; if (was !== null) slots[was] = null; if (k !== null) slots[k] = it; it.trip = {t: 0, from: V(it.p.x, it.p.y + it.h, it.p.z)}; it.h = it.v = 0; }
   function start(task, now) { q = plan(task); n_ = narrow(); now ||= calm; if (now) { pend = null; ups = 0; heap.go(true, true); fillList(); fillBank(); Object.assign(list, {way: 'down', t: 9, y: 0, sway: 0, vs: 0}); } else { pend = q; short = false; items.filter(i => i.slot !== null).forEach(i => send(i, null)); if (!heap.on) { heap.go(true); heard('fall'); } if (list.y < UP) go('up'); } step1(0); PL.api.open(); }
   function ready() { go('up'); ups = 1; }
