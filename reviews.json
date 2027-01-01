@@ -44076,6 +44076,15 @@
       "at": "2027-01-01T10:37:12.502Z",
       "seen": true,
       "operation": "9d7a359f-287c-456e-9605-34b9ea580969"
+    },
+    "vowels/luecke-hase@7f101ad7304238a3": {
+      "key": "vowels/luecke-hase",
+      "revision": "7f101ad7304238a3",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:37:20.905Z",
+      "seen": true,
+      "operation": "30bf999c-1cc0-4957-a575-b2eca9741863"
     }
   },
   "history": [
