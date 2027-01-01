@@ -45066,6 +45066,15 @@
       "at": "2027-01-01T12:46:03.816Z",
       "seen": true,
       "operation": "8b9805a6-6787-4fc3-9f9a-ee4163b99333"
+    },
+    "friends-badger/leg-gehoert@df48259e21a7c952": {
+      "key": "friends-badger/leg-gehoert",
+      "revision": "df48259e21a7c952",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:46:13.632Z",
+      "seen": true,
+      "operation": "4630eed1-91bc-48bf-a028-a7cd9992fc0a"
     }
   },
   "history": [
