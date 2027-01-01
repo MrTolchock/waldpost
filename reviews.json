@@ -45075,6 +45075,15 @@
       "at": "2027-01-01T12:46:13.632Z",
       "seen": true,
       "operation": "4630eed1-91bc-48bf-a028-a7cd9992fc0a"
+    },
+    "friends-badger/leg-vogel@9539b70cf940023a": {
+      "key": "friends-badger/leg-vogel",
+      "revision": "9539b70cf940023a",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:46:22.215Z",
+      "seen": true,
+      "operation": "22a2e7b5-4e6b-4fbd-98b8-c2bab2205fd5"
     }
   },
   "history": [
