@@ -44823,6 +44823,15 @@
       "at": "2027-01-01T12:36:39.150Z",
       "seen": true,
       "operation": "34ecd1bf-3a1a-442a-82e1-781d37961c05"
+    },
+    "friends-badger/leg-glocke-zapfen@390a562e0c497322": {
+      "key": "friends-badger/leg-glocke-zapfen",
+      "revision": "390a562e0c497322",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:36:49.886Z",
+      "seen": true,
+      "operation": "76aadded-50d6-4c90-972a-97062a9409fc"
     }
   },
   "history": [
