@@ -45633,6 +45633,267 @@
       "at": "2027-01-01T21:26:24.600Z",
       "seen": true,
       "operation": "9ce49c32-5da6-4fc4-8397-18a75ad01938"
+    },
+    "bridge/luecke-3@ae342c1d1880bbd3": {
+      "key": "bridge/luecke-3",
+      "revision": "ae342c1d1880bbd3",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2027-01-01T21:26:32.766Z",
+      "seen": true,
+      "operation": "8c1fd0d4-3828-4c25-aebb-6f9e358a2ff8"
+    },
+    "bridge/luecke-4@9707ef592a4a7813": {
+      "key": "bridge/luecke-4",
+      "revision": "9707ef592a4a7813",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2027-01-01T21:26:32.766Z",
+      "seen": true,
+      "operation": "c4d13f89-938d-495a-9fd5-64de579f3109"
+    },
+    "bridge/luecke-5@4031b7a813610554": {
+      "key": "bridge/luecke-5",
+      "revision": "4031b7a813610554",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2027-01-01T21:26:32.766Z",
+      "seen": true,
+      "operation": "4112ca0d-da51-4d4f-8b88-a68adda27395"
+    },
+    "bridge/luecke-6@6ae58d6df8ccb7d7": {
+      "key": "bridge/luecke-6",
+      "revision": "6ae58d6df8ccb7d7",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2027-01-01T21:26:32.766Z",
+      "seen": true,
+      "operation": "88ded735-3fd3-4f96-9244-9b3145296714"
+    },
+    "bridge/luecke-7@6153b3bc1678af90": {
+      "key": "bridge/luecke-7",
+      "revision": "6153b3bc1678af90",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2027-01-01T21:26:32.766Z",
+      "seen": true,
+      "operation": "d117843e-ef36-422f-90c1-034d893d324a"
+    },
+    "bridge/luecke-8@b650520925bd259f": {
+      "key": "bridge/luecke-8",
+      "revision": "b650520925bd259f",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2027-01-01T21:26:32.766Z",
+      "seen": true,
+      "operation": "69eca201-e2c5-410b-80b9-397ed5152afa"
+    },
+    "bridge/luecke-9@d3d024a12515151b": {
+      "key": "bridge/luecke-9",
+      "revision": "d3d024a12515151b",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2027-01-01T21:26:32.766Z",
+      "seen": true,
+      "operation": "de265a27-c2a3-4670-ab78-57df7d176642"
+    },
+    "bridge/luecke-10@61b8a5289b1cd464": {
+      "key": "bridge/luecke-10",
+      "revision": "61b8a5289b1cd464",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2027-01-01T21:26:32.766Z",
+      "seen": true,
+      "operation": "1db0b487-8dc1-4016-9a44-86d3b71342c8"
+    },
+    "bridge/luecke-11@fe7a5311979652af": {
+      "key": "bridge/luecke-11",
+      "revision": "fe7a5311979652af",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2027-01-01T21:26:32.766Z",
+      "seen": true,
+      "operation": "3d0e0f94-1827-41ef-94e9-95bcafc8fc5e"
+    },
+    "bridge/luecke-12@3f862247e352d061": {
+      "key": "bridge/luecke-12",
+      "revision": "3f862247e352d061",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2027-01-01T21:26:32.766Z",
+      "seen": true,
+      "operation": "13e6c861-8ffc-4679-844d-e26298995044"
+    },
+    "bridge/luecke-13@be8c8c2d08dde5af": {
+      "key": "bridge/luecke-13",
+      "revision": "be8c8c2d08dde5af",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2027-01-01T21:26:32.766Z",
+      "seen": true,
+      "operation": "5d189d68-fe22-4b3d-9096-ef592e50b046"
+    },
+    "bridge/luecke-14@d51c99e09780738e": {
+      "key": "bridge/luecke-14",
+      "revision": "d51c99e09780738e",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2027-01-01T21:26:32.766Z",
+      "seen": true,
+      "operation": "d57e9c06-87b3-45f3-99ca-8102928404e4"
+    },
+    "bridge/luecke-15@8c72bb4dac2225ab": {
+      "key": "bridge/luecke-15",
+      "revision": "8c72bb4dac2225ab",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2027-01-01T21:26:32.766Z",
+      "seen": true,
+      "operation": "a1ca1eef-a720-49cf-83fc-dde2b1aff985"
+    },
+    "bridge/luecke-16@f66bb56acd7a0966": {
+      "key": "bridge/luecke-16",
+      "revision": "f66bb56acd7a0966",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2027-01-01T21:26:32.766Z",
+      "seen": true,
+      "operation": "0fb70adc-2b73-4b84-be16-b0defebba3d6"
+    },
+    "bridge/luecke-17@36d8362f0aa91b83": {
+      "key": "bridge/luecke-17",
+      "revision": "36d8362f0aa91b83",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2027-01-01T21:26:32.766Z",
+      "seen": true,
+      "operation": "131aaad7-98e9-41d3-bbe4-e6c8c45280f2"
+    },
+    "bridge/luecke-18@5bbc02c6e66fd700": {
+      "key": "bridge/luecke-18",
+      "revision": "5bbc02c6e66fd700",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2027-01-01T21:26:32.766Z",
+      "seen": true,
+      "operation": "4574069e-528e-42e6-88c2-6b7b17b949a1"
+    },
+    "bridge/luecke-19@fd0b8132016f7d8c": {
+      "key": "bridge/luecke-19",
+      "revision": "fd0b8132016f7d8c",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2027-01-01T21:26:32.766Z",
+      "seen": true,
+      "operation": "b8636a69-f4c2-4846-8edb-c8e26604bf65"
+    },
+    "bridge/luecke-20@c577ae27b4b420a9": {
+      "key": "bridge/luecke-20",
+      "revision": "c577ae27b4b420a9",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2027-01-01T21:26:32.766Z",
+      "seen": true,
+      "operation": "e3d9ea55-d09a-4b58-a494-de0752c4d874"
+    },
+    "bridge/luecke-21@088d1d5e9a65d56e": {
+      "key": "bridge/luecke-21",
+      "revision": "088d1d5e9a65d56e",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2027-01-01T21:26:32.766Z",
+      "seen": true,
+      "operation": "94a2d153-9c82-4b00-83ac-b32f7490a07f"
+    },
+    "bridge/luecke-22@865bf411124afd0d": {
+      "key": "bridge/luecke-22",
+      "revision": "865bf411124afd0d",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2027-01-01T21:26:32.766Z",
+      "seen": true,
+      "operation": "e227c005-4025-4094-9397-6b43ffdf9e10"
+    },
+    "bridge/luecke-23@16ca0f1fcad69a6d": {
+      "key": "bridge/luecke-23",
+      "revision": "16ca0f1fcad69a6d",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2027-01-01T21:26:32.766Z",
+      "seen": true,
+      "operation": "c68fdf04-6d01-4983-88d7-71fa9ffba86b"
+    },
+    "bridge/luecke-24@114e56aba391cc7d": {
+      "key": "bridge/luecke-24",
+      "revision": "114e56aba391cc7d",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2027-01-01T21:26:32.766Z",
+      "seen": true,
+      "operation": "68fc08f8-3ad9-42c9-bbe1-5f4206fafd8a"
+    },
+    "bridge/luecke-25@b778676814c73f1a": {
+      "key": "bridge/luecke-25",
+      "revision": "b778676814c73f1a",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2027-01-01T21:26:32.766Z",
+      "seen": true,
+      "operation": "1dd6a094-04f2-4ceb-a4c4-78f313aa64c0"
+    },
+    "bridge/luecke-26@9e7ddb80f7989bfc": {
+      "key": "bridge/luecke-26",
+      "revision": "9e7ddb80f7989bfc",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2027-01-01T21:26:32.766Z",
+      "seen": true,
+      "operation": "b8aaba78-456f-410e-9ac1-50f3652b0282"
+    },
+    "bridge/luecke-28@9ef1099ec9cd3154": {
+      "key": "bridge/luecke-28",
+      "revision": "9ef1099ec9cd3154",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2027-01-01T21:26:32.766Z",
+      "seen": true,
+      "operation": "b8b69e5a-548b-41c2-9e80-e4e8e1373cfc"
+    },
+    "bridge/luecke-29@4389d59c7a04f156": {
+      "key": "bridge/luecke-29",
+      "revision": "4389d59c7a04f156",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2027-01-01T21:26:32.766Z",
+      "seen": true,
+      "operation": "fba8667a-8f96-4192-90cd-fee5eaa284db"
+    },
+    "bridge/luecke-30@0592d34b2fd49a57": {
+      "key": "bridge/luecke-30",
+      "revision": "0592d34b2fd49a57",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2027-01-01T21:26:32.766Z",
+      "seen": true,
+      "operation": "aedb0bc9-f9f0-4e7d-b918-3f5b31773243"
+    },
+    "bridge/luecke-31@b37622866f4b7ffe": {
+      "key": "bridge/luecke-31",
+      "revision": "b37622866f4b7ffe",
+      "status": "approved",
+      "note": "Alle Aufgaben zusammen bestätigt",
+      "at": "2027-01-01T21:26:32.766Z",
+      "seen": true,
+      "operation": "2af7696c-e951-4c12-979c-e177bcd3fa13"
+    },
+    "puzzle:bridge@43196cc4600f6800": {
+      "key": "puzzle:bridge",
+      "revision": "43196cc4600f6800",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T21:26:32.766Z",
+      "seen": true,
+      "operation": "beb5b057-274c-4dc1-a48a-c18f85afdb92"
     }
   },
   "history": [
