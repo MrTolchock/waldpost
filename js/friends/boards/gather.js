@@ -9,10 +9,15 @@ export const HOME = {spot: {x: 55.0, z: 41.2}, wide: {x: 1.86, z: .26, yaw: -.62
 export const BASKET = {a: .84, b: .43, h: .23, floor: .105};
 /* the bank: a front step and a back step of moss, each with a row of things */
 const ROW = [{y: .47, z: -.50}, {y: .17, z: .02}], bank = (x, z) => { const a = Math.abs(x), side = sm(1.66, 1.10, a + .07 * Math.sin(z * 5 + x * 2)), up = sm(1.40 - .16 * z, 1.02, a + .05 * Math.sin(z * 7 + x)), low = sm(.42, .12, z + .035 * Math.sin(x * 6) + .10 * a * a * .5), high = sm(-.12, -.38, z + .035 * Math.sin(x * 5 + 1)) * sm(-2.05, -1.68, z); return side * ROW[1].y * low * sm(-2.1, -1.66, z) + up * (ROW[0].y - ROW[1].y) * high + .035 * side * high * Math.cos(x * 1.4); };
-const UP = 3.4, T_FLY = .56, SLOTS = [[-.19, -.15], [.19, -.15], [-.56, -.13], [.56, -.13], [-.37, .17], [.02, .19], [.40, .17], [-.72, .08]];
+const UP = 3.4, T_FLY = .56, PACKED = .85;
+/* The Igel's own basket, and where things go in it: a back row of four places and a front row. Tall things go to the back and flat
+   ones to the front, drawn together a little, so that nothing covers what is behind (owner, 1 Jan 2027: a mushroom hid the cone). */
+const ROOMY = {...BASKET, a: 1.0, b: .48};
+const SLOTS = [[-.26, -.25], [.26, -.25], [-.76, -.23], [.76, -.23], [0, .18], [-.50, .17], [.50, .17], [-.86, .0]];
+const TALL = ['Pilz', 'Gänseblümchen', 'Glocke', 'Schneckenhaus', 'Erdbeere', 'Ball', 'Apfel', 'Blatt']
 
-export function basket({P}) {
-  const g = new THREE.Group(), {a, b, h} = BASKET, N = 40, willow = P.std({color: '#b98346', roughness: .7}), dark = P.std({color: '#94602f', roughness: .75}), pale = P.std({color: '#d0a062', roughness: .7}), mesh = (t, m) => { const o = new THREE.Mesh(t, m); g.add(o); return o; };
+export function basket({P}, dims = BASKET) {
+  const g = new THREE.Group(), {a, b, h} = dims, N = 40, willow = P.std({color: '#b98346', roughness: .7}), dark = P.std({color: '#94602f', roughness: .75}), pale = P.std({color: '#d0a062', roughness: .7}), mesh = (t, m) => { const o = new THREE.Mesh(t, m); g.add(o); return o; };
   const wide = y => .86 + .16 * Math.sin(clamp(y / h) * 1.35), oval = (w, y, out = 0) => { const k = wide(y); return V(Math.cos(w) * (a * k + out), y, Math.sin(w) * (b * k + out)); };
   const tube = (f, n, r, m, sides = 6) => mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({length: n}, (_, i) => f(i / n)), true), n * 2, r, sides, true), m);
   for (let k = 0; k < 9; k++) { const y = .014 + k * .0235; tube(u => oval(u * TAU, y, .011 * Math.cos(u * Math.PI * N + k * Math.PI)), N * 2, .0135, k === 6 ? pale : k % 3 ? willow : dark); }
@@ -33,14 +38,14 @@ export function createList({forest, renderer, free, font = 'Andika', heard = () 
   const PL = createPlace({forest, renderer, free, spot: HOME.spot, friend: 'hedgehog',
     seen: n => ({pitch: n ? .34 : .34, near: n ? [[-1.18, 0, 1.2], [1.18, 0, 1.2], [0, 3.16, -.5]] : [[-2.3, 0, 1.24], [2.25, 0, 1.24], [0, 2.16, -.6]], far: n ? [[-1.5, 0, 1.6], [1.5, 0, 1.6], [0, 3.7, -.8]] : [[-2.8, 0, 1.5], [2.8, 0, 1.5], [0, 2.85, -.9]]}),
     cast: n => n ? {fox: {x: -.60, z: -1.40, yaw: .20, y: .47}, friend: HOME.tall, branch: {x: 0, y: 3.16, z: -.75, k: .66}} : {fox: {x: -1.94, z: -.10, yaw: .55}, friend: HOME.wide, branch: {x: 0, y: 2.20, z: -.9, k: .62}}});
-  const {root, P, W, floor, lies, narrow} = PL, F = createFinds(P), BZ = .78, box = basket(PL), base = floor(0, BZ) - .01; box.position.set(0, base, BZ); root.add(box); lies(.05, BZ + .05, 2.25, 1.35); lies(.03, BZ + .03, 1.95, 1.1);
+  const {root, P, W, floor, lies, narrow} = PL, F = createFinds(P), BZ = .78, box = basket(PL, ROOMY), base = floor(0, BZ) - .01; box.position.set(0, base, BZ); root.add(box); lies(.05, BZ + .05, 2.65, 1.45); lies(.03, BZ + .03, 2.3, 1.2);
   const land = (x, z) => floor(x, z) * sm(1.2, 1.7, Math.abs(x)) + bank(x, z);
 
   /* ---------- the bank of moss ---------- */
   { const t = new THREE.PlaneGeometry(3.3, 2.8, 110, 94).rotateX(-Math.PI / 2).translate(0, 0, -.83), p = t.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), h = bank(x, z); p.setY(i, land(x, z) - .05 * (1 - sm(0, .07, h)) + .016 * Math.sin(x * 11 + z * 5) * Math.sin(z * 13 - x * 3) * sm(.02, .15, h)); } t.computeVertexNormals(); const c = W.craft(), a = new THREE.Color('#7f9c38'), b = new THREE.Color('#b3bf55'), q = new THREE.Color(); c.skin(t, MOSS, (x, y, z) => { const e = .06, bend = (bank(x + e, z) + bank(x - e, z) + bank(x, z + e) + bank(x, z - e) - 4 * bank(x, z)) / (e * e), steep = Math.abs(bank(x, z + e) - bank(x, z - e)) / (2 * e); return q.copy(a).lerp(b, clamp(.45 + .5 * Math.sin(x * 4 + z * 3) * Math.sin(z * 6 - x) - bend * .09)).multiplyScalar(1 - .42 * clamp(bend * .13) - .20 * clamp(steep - .3)); }); root.add(W.mesh(c, 'bank')); }
   { // little moss stars that stand up all over it, and the shadow at its foot
     const n = 1750, r = rng(31), g = new THREE.ConeGeometry(.014, .06, 5).translate(0, .025, 0), m = new THREE.InstancedMesh(g, P.std({roughness: .95, emissive: '#5d6d1c', emissiveIntensity: .3}), n), o = new THREE.Object3D(), c = new THREE.Color(); for (let i = 0; i < n;) { const x = (r() - .5) * 2.9, z = -1.95 + r() * 2.35, h = bank(x, z); if (h < .03) continue; o.position.set(x, land(x, z) - .008, z); o.rotation.set((r() - .5) * .9 + .3, r() * TAU, (r() - .5) * .9); o.scale.setScalar(.5 + r() * .8); o.updateMatrix(); m.setMatrixAt(i, o.matrix); m.setColorAt(i, c.set('#86a53a').lerp(new THREE.Color(r() < .5 ? '#c5cb62' : '#5f8030'), r() * .8)); i++; } m.frustumCulled = false; root.add(m); lies(.05, -.6, 3.7, 2.9); }
-  { const r = rng(15), l = []; for (let i = 0; i < 90; i++) { const a = r() * TAU, d = 1.05 + r() * .10; if (Math.sin(a) > .1 && r() < .5) continue; if (Math.sin(a) < -.3) continue; l.push([Math.cos(a) * BASKET.a * d, BZ + Math.sin(a) * BASKET.b * d]); } for (let i = 0; i < 600; i++) { const x = (r() - .5) * 3.3, z = -2.15 + r() * 2.65; const h = bank(x, z); if (h < .05 && bank(x * .88, z * .88) > .004) l.push([x, z]); } for (let i = 0; i < 240; i++) { const x = (r() - .5) * 8, z = -2 + r() * 3.6; if (Math.abs(x) > 1.5 || z < -2.1) l.push([x, z]); } PL.grass(l); }
+  { const r = rng(15), l = []; for (let i = 0; i < 90; i++) { const a = r() * TAU, d = 1.05 + r() * .10; if (Math.sin(a) > .1 && r() < .5) continue; if (Math.sin(a) < -.3) continue; l.push([Math.cos(a) * ROOMY.a * d, BZ + Math.sin(a) * BASKET.b * d]); } for (let i = 0; i < 600; i++) { const x = (r() - .5) * 3.3, z = -2.15 + r() * 2.65; const h = bank(x, z); if (h < .05 && bank(x * .88, z * .88) > .004) l.push([x, z]); } for (let i = 0; i < 240; i++) { const x = (r() - .5) * 8, z = -2 + r() * 3.6; if (Math.abs(x) > 1.5 || z < -2.1) l.push([x, z]); } PL.grass(l); }
 
   /* ---------- the leaves on it: a heap that the wind takes and that comes down again ---------- */
   const heap = (() => {
@@ -76,9 +81,11 @@ export function createList({forest, renderer, free, font = 'Andika', heard = () 
   const K = () => q.k * (n_ ? 1 : 1.08), line = (n, i) => n < 2 ? 0 : (i / (n - 1) - .5) * Math.min(n_ ? 1.96 : 2.08, (n - 1) * (n_ ? .48 : .52));
   function fillList() { list.hold.clear(); const text = !!q.lines; sheet.visible = text; boardL.visible = !text; knots.forEach(k => { k.visible = !text; }); note.text = text ? q.lines.join('\n') : '';
     list.has = text ? [] : q.list.map((w, i) => { const g = thing(w, K()); g.position.set(line(q.list.length, i), 0, .01); const s = lies(g.position.x + .01, .02, .52, .26, .005, list.hold); s.renderOrder = 1; list.hold.add(g); return {g, x: g.position.x, w}; }); PL.mark(root); }
-  function fillBank() { for (const it of items) { it.g.removeFromParent(); it.s.removeFromParent(); } items = []; slots = SLOTS.map(() => null); q.shelf.forEach((row, r) => { row.forEach((w, i) => { const g = thing(w, K()), x = line(row.length, i) * (row.length > 6 ? 1.04 : 1), s = lies(0, 0, .55 * q.k / .44, .25); s.renderOrder = 1; root.add(g); g.rotation.y = 0; items.push({w, g, s, r, x, i: items.length, turn: ((items.length * 7) % 5 - 2) * .07, slot: null, p: V(), trip: null, h: 0, v: 0, tilt: 0, vt: 0}); }); }); PL.mark(root); }
-  const home = it => V(it.x, land(it.x, ROW[it.r].z) - .006, ROW[it.r].z), into = k => V(SLOTS[k][0], base + BASKET.floor, BZ + SLOTS[k][1]);
+  function fillBank() { for (const it of items) { it.g.removeFromParent(); it.s.removeFromParent(); } items = []; slots = SLOTS.map(() => null); q.shelf.forEach((row, r) => { row.forEach((w, i) => { const g = thing(w, K()), x = line(row.length, i) * (row.length > 6 ? 1.04 : 1), s = lies(0, 0, .55 * q.k / .44, .25); s.renderOrder = 1; root.add(g); g.rotation.y = 0; items.push({w, g, s, r, x, i: items.length, turn: ((items.length * 7) % 5 - 2) * .07, slot: null, size: 1, p: V(), trip: null, h: 0, v: 0, tilt: 0, vt: 0}); }); }); PL.mark(root); }
+  const home = it => V(it.x, land(it.x, ROW[it.r].z) - .006, ROW[it.r].z), into = k => V(SLOTS[k][0], base + BASKET.floor + (SLOTS[k][1] > 0 ? .035 : 0), BZ + SLOTS[k][1]);
   const go = way => { if (list.way === way) return; list.way = way; list.t = 0; list.from = list.y; if (way === 'down') heard('ropes'); };
+  /** The place in the basket for `w`: tall things to the back, the others to the front, and where that row is full, the other. */
+  const room = w => { const back = [0, 1, 2, 3], front = [4, 5, 6, 7], k = (TALL.includes(w) ? [...back, ...front] : [...front, ...back]).find(i => !slots[i]); return k ?? -1; };
   function send(it, k) { const was = it.slot; it.slot = k; if (was !== null) slots[was] = null; if (k !== null) slots[k] = it; it.trip = {t: 0, from: V(it.p.x, it.p.y + it.h, it.p.z)}; it.h = it.v = 0; }
   function start(task, now) { q = plan(task); n_ = narrow(); now ||= calm; if (now) { pend = null; ups = 0; heap.go(true, true); fillList(); fillBank(); Object.assign(list, {way: 'down', t: 9, y: 0, sway: 0, vs: 0}); } else { pend = q; short = false; items.filter(i => i.slot !== null).forEach(i => send(i, null)); if (!heap.on) { heap.go(true); heard('fall'); } if (list.y < UP) go('up'); } step1(0); PL.api.open(); }
   function ready() { go('up'); ups = 1; }
@@ -93,8 +100,8 @@ export function createList({forest, renderer, free, font = 'Andika', heard = () 
       const T = it.trip, to = it.slot === null ? home(it) : into(it.slot); let spin = 0;
       if (T) { T.t += dt; if (calm) T.t = 9; const u = clamp(T.t / T_FLY), x = u * T_FLY, v0 = (to.y - T.from.y + G * T_FLY * T_FLY / 2) / T_FLY; it.p.lerpVectors(T.from, to, u); it.p.y = T.from.y + v0 * x - G * x * x / 2; spin = Math.sin(Math.PI * u) * .2 * (it.x > 0 ? 1 : -1); if (u === 1) { it.trip = null; it.v = .5; it.vt = it.i % 2 ? 1.6 : -1.6; if (!calm) heard(it.slot === null ? 'moss' : 'hay'); } }
       else { it.p.copy(to); it.v -= G * dt; it.h += it.v * dt; if (it.h <= 0) { it.h = 0; it.v = it.v < -.3 ? -it.v * .28 : 0; } }
-      it.vt += (-it.tilt * 160 - it.vt * 10) * dt; it.tilt += it.vt * dt; it.g.position.set(it.p.x, it.p.y + it.h, it.p.z); it.g.rotation.set(0, it.turn, spin + it.tilt); it.g.visible = !heap.covered;
-      const y = it.slot === null ? it.p.y + .016 : base + BASKET.floor + .006; it.s.visible = !it.trip && it.g.visible; it.s.position.set(it.p.x + .01, y, it.p.z + .01); it.s.material.opacity = 1 - clamp(it.h * 3) * .6;
+      it.vt += (-it.tilt * 160 - it.vt * 10) * dt; it.tilt += it.vt * dt; it.g.position.set(it.p.x, it.p.y + it.h, it.p.z); it.g.rotation.set(0, it.turn, spin + it.tilt); const size = it.slot === null ? 1 : PACKED; it.size = calm || !dt ? size : it.size + (size - it.size) * Math.min(1, dt * 9); it.g.scale.setScalar(it.size); it.g.visible = !heap.covered;
+      const y = it.slot === null ? it.p.y + .016 : it.p.y + .006; it.s.visible = !it.trip && it.g.visible; it.s.position.set(it.p.x + .01, y, it.p.z + .01); it.s.material.opacity = 1 - clamp(it.h * 3) * .6;
     }
     for (const l of list.has) { l.h ??= 0; l.v ??= 0; l.v -= G * dt; l.h += l.v * dt; if (l.h <= 0) { l.h = 0; l.v = l.v < -.3 ? -l.v * .28 : 0; } l.g.position.y = l.h; }
   }
@@ -104,10 +111,10 @@ export function createList({forest, renderer, free, font = 'Andika', heard = () 
     fit() { n_ = narrow(); step1(0); PL.api.fit(); },
     touch(x, y, first) {
       if (!first || !packing()) return null; const k = S(.5, 1, BZ).x - S(-.5, 1, BZ).x, tall = q.k * .72, l = items.filter(i => !i.trip).map(it => { const c = S(it.p.x, it.p.y + tall * .45, it.p.z), w = Math.max(.23 * k, 24), h = Math.max(.23 * k, 24), dx = Math.abs(c.x - x) / w, dy = Math.abs(c.y - y) / h; return [Math.max(dx, dy) + (it.slot === null ? 0 : -it.p.z * .2 + BZ * .2), it]; }).filter(([d]) => d < 1).sort((a, b) => a[0] - b[0]); const it = l[0]?.[1]; if (!it) return null;
-      if (it.slot !== null) { send(it, null); return 'out'; } const free_ = slots.indexOf(null); if (free_ < 0) { it.v = .9; return 'other'; } send(it, free_); return 'in';
+      if (it.slot !== null) { send(it, null); return 'out'; } const free_ = room(it.w); if (free_ < 0) { it.v = .9; return 'other'; } send(it, free_); return 'in';
     },
     /** One move towards a basket with the things `l`: what is wrong goes back first; false when nothing is left to do. */
-    mend(l) { const need = [...l]; for (const s of slots) { if (!s) continue; const k = need.indexOf(s.w); if (k < 0) { send(s, null); return true; } need.splice(k, 1); } const it = need.length && items.find(i => i.slot === null && !i.trip && i.w === need[0]), k = slots.indexOf(null); if (!it || k < 0) return false; send(it, k); return true; },
+    mend(l) { const need = [...l]; for (const s of slots) { if (!s) continue; const k = need.indexOf(s.w); if (k < 0) { send(s, null); return true; } need.splice(k, 1); } const it = need.length && items.find(i => i.slot === null && !i.trip && i.w === need[0]), k = it ? room(need[0]) : -1; if (k < 0) return false; send(it, k); return true; },
     /** Thing `w` of the solved basket jumps, or on the list while she looks at it. */
     tell(w) { for (const s of slots) if (s?.w === w) { s.v = 1.5; s.vt = 2; } },
     stir() { if (list.way === 'down') list.has.forEach((l, i) => { l.v = .5 + .1 * (i % 3); }); else items.forEach((i, k) => { if (i.slot === null && k % 3 === ((time | 0) % 3)) i.v = .55; }); },
