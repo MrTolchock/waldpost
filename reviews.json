@@ -44679,6 +44679,15 @@
       "at": "2027-01-01T10:48:19.836Z",
       "seen": true,
       "operation": "55eea0b8-7cb8-4f51-9389-558a5cfeb08a"
+    },
+    "friends-badger/leg-klein-auf@6cb85029a197cdd1": {
+      "key": "friends-badger/leg-klein-auf",
+      "revision": "6cb85029a197cdd1",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:48:33.665Z",
+      "seen": true,
+      "operation": "53d181ff-6e6c-4b7d-bb92-128df4f9bab9"
     }
   },
   "history": [
