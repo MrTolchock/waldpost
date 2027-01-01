@@ -44238,6 +44238,15 @@
       "at": "2027-01-01T10:39:48.020Z",
       "seen": true,
       "operation": "72ccacd0-a122-44fa-b487-c28d2e57c45d"
+    },
+    "vowels/ganz-rose@01ea4668bc5adc1a": {
+      "key": "vowels/ganz-rose",
+      "revision": "01ea4668bc5adc1a",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:39:57.085Z",
+      "seen": true,
+      "operation": "870b9dfb-e177-4a01-920a-aaef3f874715"
     }
   },
   "history": [
