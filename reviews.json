@@ -44328,6 +44328,15 @@
       "at": "2027-01-01T10:41:18.044Z",
       "seen": true,
       "operation": "08029031-8fda-40b0-8a4d-8cd44a1c0836"
+    },
+    "vowels/ganz-feder@448e03b8f2f7c55a": {
+      "key": "vowels/ganz-feder",
+      "revision": "448e03b8f2f7c55a",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:41:26.459Z",
+      "seen": true,
+      "operation": "8c3e9a0c-45ef-4a21-acc0-5d2b6edf7ae4"
     }
   },
   "history": [
