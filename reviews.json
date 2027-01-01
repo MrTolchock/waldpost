@@ -45282,6 +45282,15 @@
       "at": "2027-01-01T12:54:04.984Z",
       "seen": true,
       "operation": "3276d265-9a87-4cf0-9374-be60cec6f01e"
+    },
+    "friends-badger/leg-nur-blaetter@e0e7a7cf93f4ce49": {
+      "key": "friends-badger/leg-nur-blaetter",
+      "revision": "e0e7a7cf93f4ce49",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:54:16.517Z",
+      "seen": true,
+      "operation": "c274e810-9456-45f5-9b8f-faa280495383"
     }
   },
   "history": [
