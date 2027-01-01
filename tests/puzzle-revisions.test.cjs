@@ -101,9 +101,9 @@ test('the iteration recovery release retained verified historical decisions with
  }
 });
 test('one edited question reopens only its iteration while menu text and summaries retain all approvals',()=>{
- const question=changed('js/friends/puzzle-catalogue.js',s=>s.replace('Leg die Kastanie auf den Baumstumpf.','Leg eine Kastanie auf den Baumstumpf.'));
+ const question=changed('js/friends/puzzle-catalogue.js',s=>s.replace('Leg die Karotte auf den Baumstumpf.','Leg eine Karotte auf den Baumstumpf.'));
  const affected=built=>Object.keys(base.iterations).filter(key=>JSON.stringify(base.iterations[key])!==JSON.stringify(built.iterations[key]));
- assert.deepEqual(affected(question),['friends-badger/leg-kastanie-stumpf']);
+ assert.deepEqual(affected(question),['friends-badger/leg-karotte-stumpf']);
  const summary=changed('js/friends/puzzle-catalogue.js',s=>s.replace("'Mengen gezielt zählen'","'Anzahlen bestimmen'"));assert.deepEqual(affected(summary),[]);
  const menu=changed('css/puzzle-review.css',s=>s+'\n.review-grid{gap:31px}\n');assert.deepEqual(affected(menu),[]);
 });

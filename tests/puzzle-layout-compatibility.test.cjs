@@ -343,21 +343,28 @@ test('version 14: harder Aufgaben for Muster spiegeln and Zahlennachbarn start o
 
 test('version 14: the new graphics of the drum reopen the 47 Aufgaben of Silben trommeln; every other review of 13.2.4 stays',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit.startsWith('ab40fcac'));assert.ok(before,'the release before is recorded');let kept=0,reopened=0;
- for(const game of was(FK).filter(notClock)){assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),true,game.id+': an unfinished round goes on');
+ for(const game of was(FK).filter(notClock)){assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),game.id!=='treasure',game.id+': an unfinished round goes on');
   for(const it of C.iterations(game.id)){const stays=notDrum(game);if(stays&&GOES_ON.test(it.id))continue;assert.equal(C.acceptsRevision(game.id,it.id,before.iterations[it.id].revision),stays,it.id);stays?kept++:reopened++;}}
  assert.equal(kept,851);assert.equal(reopened,47);
 });
 
 test('version 14: Fuchs beside the Walduhr, and going on after three wrong tries where nothing narrows the choice, reopen 120 Aufgaben; every other review of 13.2.5 stays',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit.startsWith('ecf0c181'));assert.ok(before,'the release before is recorded');let kept=0,reopened=0;
- for(const game of was(FK)){assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),true,game.id+': an unfinished round goes on');
+ for(const game of was(FK)){assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),game.id!=='treasure',game.id+': an unfinished round goes on');
   for(const it of C.iterations(game.id)){const stays=!GOES_ON.test(it.id);assert.equal(C.acceptsRevision(game.id,it.id,before.iterations[it.id].revision),stays,it.id);stays?kept++:reopened++;}}
  assert.equal(kept,851);assert.equal(reopened,120);
 });
 
 test('version 15: the Aufgaben of the Dachs and the Maus start anew; every other review of 14.2 stays',()=>{
  const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit.startsWith('dacf6246'));assert.ok(before,'the release before is recorded');let kept=0;const fresh={'friends-badger':0,vowels:0};
- for(const game of FK.friendsLibrary.catalogue()){const stays=!(game.id in fresh);assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),stays,game.id);
+ for(const game of FK.friendsLibrary.catalogue()){if(game.id==='treasure')continue;const stays=!(game.id in fresh);assert.equal(C.acceptsRevision(game.id,null,before.puzzles[game.id].revision),stays,game.id);
   for(const it of C.iterations(game.id)){const old=before.iterations[it.id];if(stays){assert.equal(C.acceptsRevision(game.id,it.id,old.revision),true,it.id);kept++;}else{assert.equal(old,undefined,it.id);fresh[game.id]++;}}}
- assert.equal(kept,971);assert.deepEqual(fresh,{'friends-badger':63,vowels:64});
+ assert.equal(kept,939);assert.deepEqual(fresh,{'friends-badger':63,vowels:64});
+});
+
+test('1 January 2027: things nobody mixes up, at the Dachs and on the Igel\'s list, reopen 86 Aufgaben; nine of the Dachs and every other review of 14.2.2 stay',()=>{
+ const {FK}=setup(),C=FK.puzzleCatalogue,before=baselines.releases.find(r=>r.commit.startsWith('eb59f66'));assert.ok(before,'the release before is recorded');
+ const SAME=['gelb-korb','klein-auf','rot-braun','haus-blume','stein-blatt','grosse-steine','alle-blaetter','oben-unten','vogel'].map(k=>'friends-badger/leg-'+k);let kept=0,reopened=0;
+ for(const game of FK.friendsLibrary.catalogue())for(const it of C.iterations(game.id)){const old=before.iterations[it.id],stays=game.id==='friends-badger'?SAME.includes(it.id):game.id!=='treasure';assert.equal(!!old&&C.acceptsRevision(game.id,it.id,old.revision),stays,it.id);stays?kept++:reopened++;}
+ assert.equal(reopened,86);assert.equal(kept,1012);
 });

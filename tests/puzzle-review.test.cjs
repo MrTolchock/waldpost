@@ -211,14 +211,14 @@ test('general puzzle comments reopen the puzzle and retain individual decisions'
 });
 test('one changed iteration leaves all other approvals intact and the puzzle opens until that item passes',()=>{
  const {FK,execute}=setup(),id='friends-badger';approve(FK,id);const before=plain(FK.puzzleReview.exportData().decisions);
- execute('js/friends/puzzle-catalogue.js',source=>source.replace('Leg die Kastanie auf den Baumstumpf.','Leg eine Kastanie auf den Baumstumpf.'));execute('js/friends/puzzle-review.js');
- const C=FK.puzzleCatalogue,V=owner(FK),key='friends-badger/leg-kastanie-stumpf';assert.equal(V.progress(id).approved,C.iterations(id).length-1);assert.equal(V.status(id).status,'pending');assert.equal(V.ready(id),false);
+ execute('js/friends/puzzle-catalogue.js',source=>source.replace('Leg die Karotte auf den Baumstumpf.','Leg eine Karotte auf den Baumstumpf.'));execute('js/friends/puzzle-review.js');
+ const C=FK.puzzleCatalogue,V=owner(FK),key='friends-badger/leg-karotte-stumpf';assert.equal(V.progress(id).approved,C.iterations(id).length-1);assert.equal(V.status(id).status,'pending');assert.equal(V.ready(id),false);
  assert.deepEqual(plain(V.previewSession(id).iterationIds),[key]);
  for(const it of C.iterations(id))if(it.id!==key){assert.equal(V.status(id,it.id).status,'approved');assert.deepEqual(plain(V.status(id,it.id).decision),before[it.id]);}
  assert.ok(V.seen(id,key));assert.ok(V.decide(id,key,'approved'));assert.equal(V.ready(id),true);assert.equal(V.status(id).status,'approved','no unrelated whole-puzzle sign-off is required');
 });
 test('an unrelated iteration change cannot invalidate the task currently being inspected',()=>{
- const {FK}=setup(),V=owner(FK),id='friends-badger',session=V.previewSession(id),changed='friends-badger/leg-kastanie-stumpf';FK.puzzleIterationImplementations[changed]='changed-rendering';
+ const {FK}=setup(),V=owner(FK),id='friends-badger',session=V.previewSession(id),changed='friends-badger/leg-karotte-stumpf';FK.puzzleIterationImplementations[changed]='changed-rendering';
  assert.ok(V.sessionDecision(session,'approved'),'the unchanged task on screen can still be confirmed');session.round=session.iterationIds.indexOf(changed);assert.equal(V.sessionDecision(session,'approved'),false,'the changed task itself requires a fresh preview');assert.match(V.error,/geändert/);
 });
 

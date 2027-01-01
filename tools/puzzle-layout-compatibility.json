@@ -115591,6 +115591,58 @@
           "after": "d589d0a90db24143dd891b6cb87ac231bd8fcc59d92d9015e9b048c001365f0c"
         }
       }
+    },
+    {
+      "reason": "Things nobody mixes up at the Dachs and on the Igel's list (owner, 1 January 2027); all other Aufgaben are unchanged",
+      "baselineCommit": "eb59f662c485e9ae66480d78779aac878879149b",
+      "puzzles": {},
+      "iterations": {
+        "friends-badger/leg-gelb-korb": {
+          "definition": "b15f4748de7794c59aee29842948a89f73190270623e6a5c944c1ab776ae569b",
+          "before": "1ee985daa2ed6aa735fa3d0d2d01621543b5b96b65b785c07be4f8d203b714f1",
+          "after": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39"
+        },
+        "friends-badger/leg-klein-auf": {
+          "definition": "65953ac0893bb7db764eaf787a429c1058736c7b87c0358ea8c89e690012107f",
+          "before": "1ee985daa2ed6aa735fa3d0d2d01621543b5b96b65b785c07be4f8d203b714f1",
+          "after": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39"
+        },
+        "friends-badger/leg-rot-braun": {
+          "definition": "a664313351b8a515e750aa25d392583395dfb4d48df2f2d703532f3f62e62b48",
+          "before": "1ee985daa2ed6aa735fa3d0d2d01621543b5b96b65b785c07be4f8d203b714f1",
+          "after": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39"
+        },
+        "friends-badger/leg-haus-blume": {
+          "definition": "7c69685b5086578d99172bb99bafd7bba1083c75eb99349c6979a1d1b6826091",
+          "before": "1ee985daa2ed6aa735fa3d0d2d01621543b5b96b65b785c07be4f8d203b714f1",
+          "after": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39"
+        },
+        "friends-badger/leg-stein-blatt": {
+          "definition": "cfbf9523eaec3c69f0543719013d2d1bda84a2bf98ed92c851e4d3afb35585bd",
+          "before": "1ee985daa2ed6aa735fa3d0d2d01621543b5b96b65b785c07be4f8d203b714f1",
+          "after": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39"
+        },
+        "friends-badger/leg-grosse-steine": {
+          "definition": "4a90f851f38dfb0cda25ad188b77a32c65ad5b0b7b0a177421018153ceb820a9",
+          "before": "1ee985daa2ed6aa735fa3d0d2d01621543b5b96b65b785c07be4f8d203b714f1",
+          "after": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39"
+        },
+        "friends-badger/leg-alle-blaetter": {
+          "definition": "537525c309a1720c4deb2c5450df6315b84f38b59ccb8425e056c6962e4e469f",
+          "before": "1ee985daa2ed6aa735fa3d0d2d01621543b5b96b65b785c07be4f8d203b714f1",
+          "after": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39"
+        },
+        "friends-badger/leg-oben-unten": {
+          "definition": "5bb487a79aeae2fdb1122410fdabddb442ff4e246d515892318ba660539b7e28",
+          "before": "1ee985daa2ed6aa735fa3d0d2d01621543b5b96b65b785c07be4f8d203b714f1",
+          "after": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39"
+        },
+        "friends-badger/leg-vogel": {
+          "definition": "3925242a3285d85d9ca34c7a980126b3de9ea56e4facfaa2ad02c55821bcf658",
+          "before": "1ee985daa2ed6aa735fa3d0d2d01621543b5b96b65b785c07be4f8d203b714f1",
+          "after": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39"
+        }
+      }
     }
   ]
 }

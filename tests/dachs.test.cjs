@@ -5,7 +5,7 @@ const ROOM={Baumstumpf:1,'auf der Bank':3,'unter der Bank':3,Korb:4,'neben dem B
 test('it belongs to the Dachs, is played in the forest and replaces the pictures',()=>{const p=C.puzzle('friends-badger');assert.equal(p.host,'badger');assert.equal(p.screen,'board');assert.equal(items.length,63);assert.ok(items.every(it=>it.question.kind==='tidy'));assert.equal(new Set(items.map(it=>it.question.text)).size,63);});
 test('the places are those of the scene',()=>{const code=read('tidy.js');for(const at of Object.keys(ROOM))assert.ok(code.includes("'"+at+"'"),at);});
 test('every thing is made, finds room at the start and at the end, and something moves',()=>{
- const code=read('finds.js'),made=new Set([...code.matchAll(/^ {4}(\p{Lu}\p{L}+)(?:\(\)|:)/gmu)].map(m=>m[1]).concat([...code.match(/FROM = \{(.*?)\}/)[1].matchAll(/(\p{L}+): \[/gu)].map(m=>m[1])));
+ const code=read('finds.js'),made=new Set([...code.matchAll(/^ {4}(\p{Lu}\p{L}+)(?:\(\)|:)/gmu)].map(m=>m[1]).concat([...code.match(/FROM = \{(.*)\};/)[1].matchAll(/(\p{Lu}\p{L}+): (?:\[|null)/gu)].map(m=>m[1])));
  for(const {id,question:q} of items){
   const first=q.things.map(t=>t[1]||GROUND),end=first.map((at,i)=>q.answer[i]||at),many=(l,at)=>l.filter(x=>x===at).length;
   for(const [w] of q.things){const [name,how]=w.split(' ');assert.ok(made.has(name),id+' '+w);if(how)assert.ok((name==='Blatt'?['rot','gelb','braun']:name==='Stein'?['gross','klein']:[]).includes(how),id+' '+w);}
@@ -20,3 +20,6 @@ test('the text fits its place and names, part by part, everything that moves',()
   if(/alles andere/i.test(q.text)&&!/bleibt liegen/.test(q.text))assert.ok(q.things.every(t=>t[1]),id);}
 });
 test('the Stufen follow the written rule and each has enough for a round',()=>{const n={};for(const it of items){const l=L.level('friends-badger',it).id||L.level('friends-badger',it);n[l]=(n[l]||0)+1;}assert.deepEqual(n,{'1.2':8,'1.3':15,'1.4':14,'2.1':15,'2.2':11});});
+test('nothing there is easily taken for something else (owner, 1 Jan 2027)',()=>{
+ const gone=/Nuss|Nüsse|Eichel|Kastanie|Hagebutte|Heidelbeere|Himbeere/;for(const {id,question:q} of items){assert.doesNotMatch(JSON.stringify(q),gone,id);}
+});
