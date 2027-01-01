@@ -44913,6 +44913,15 @@
       "at": "2027-01-01T12:38:43.706Z",
       "seen": true,
       "operation": "1cf5faed-e471-46c7-969d-a0dd3298036d"
+    },
+    "friends-badger/leg-ast-banane@8900e4b787c61b95": {
+      "key": "friends-badger/leg-ast-banane",
+      "revision": "8900e4b787c61b95",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:38:53.554Z",
+      "seen": true,
+      "operation": "2d5e33af-b01f-4877-8824-2ad8060c9bf0"
     }
   },
   "history": [
