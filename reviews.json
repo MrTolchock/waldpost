@@ -44373,6 +44373,15 @@
       "at": "2027-01-01T10:41:58.939Z",
       "seen": true,
       "operation": "475ad999-47eb-403d-8248-96667efa1b0d"
+    },
+    "vowels/ganz-wolke@a148153c4483101a": {
+      "key": "vowels/ganz-wolke",
+      "revision": "a148153c4483101a",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:42:10.889Z",
+      "seen": true,
+      "operation": "22c9ac7d-e8d0-45c3-a50b-f4f3dd51d6c6"
     }
   },
   "history": [
