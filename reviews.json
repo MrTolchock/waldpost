@@ -44202,6 +44202,15 @@
       "at": "2027-01-01T10:39:13.824Z",
       "seen": true,
       "operation": "bf90510d-f27b-4615-bb51-b0ace162062d"
+    },
+    "vowels/luecken-banane@0b973e5581edc8c7": {
+      "key": "vowels/luecken-banane",
+      "revision": "0b973e5581edc8c7",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:39:23.637Z",
+      "seen": true,
+      "operation": "a9fe8ec4-240a-4be5-8e10-5bcc3ecd6d2c"
     }
   },
   "history": [
