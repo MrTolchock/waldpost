@@ -44751,6 +44751,15 @@
       "at": "2027-01-01T10:52:45.646Z",
       "seen": true,
       "operation": "bf0e2395-95b7-426b-9185-9272cdd7619e"
+    },
+    "friends-badger/leg-karotte-stumpf@a58e6df8455fed96": {
+      "key": "friends-badger/leg-karotte-stumpf",
+      "revision": "a58e6df8455fed96",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:35:42.689Z",
+      "seen": true,
+      "operation": "471bd17a-f130-4018-a566-79aece8f0c9f"
     }
   },
   "history": [
