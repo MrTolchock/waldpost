@@ -45354,6 +45354,15 @@
       "at": "2027-01-01T13:37:30.815Z",
       "seen": true,
       "operation": "6b132d1b-1a69-4a5f-adac-0994eba7a146"
+    },
+    "treasure/1-1@14f248c3a10e6269": {
+      "key": "treasure/1-1",
+      "revision": "14f248c3a10e6269",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T13:37:58.638Z",
+      "seen": true,
+      "operation": "de147d41-2a40-4dd1-9249-449d248f40fd"
     }
   },
   "history": [
