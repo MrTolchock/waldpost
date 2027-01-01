@@ -44319,6 +44319,15 @@
       "at": "2027-01-01T10:41:09.278Z",
       "seen": true,
       "operation": "7573a7e2-8156-48cf-9b9f-174cab7cd860"
+    },
+    "vowels/ganz-beere@b150d28ea2c425fa": {
+      "key": "vowels/ganz-beere",
+      "revision": "b150d28ea2c425fa",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:41:18.044Z",
+      "seen": true,
+      "operation": "08029031-8fda-40b0-8a4d-8cd44a1c0836"
     }
   },
   "history": [
