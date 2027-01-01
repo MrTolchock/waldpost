@@ -44652,6 +44652,15 @@
       "at": "2027-01-01T10:47:25.750Z",
       "seen": true,
       "operation": "5ed40357-ebdb-4179-b223-209afae53ec1"
+    },
+    "friends-badger/leg-gelb-korb@caa3dd1bf9332a01": {
+      "key": "friends-badger/leg-gelb-korb",
+      "revision": "caa3dd1bf9332a01",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:47:59.255Z",
+      "seen": true,
+      "operation": "3b54ba95-59de-4e26-afc9-c2f0afb40faa"
     }
   },
   "history": [
