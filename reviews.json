@@ -44643,6 +44643,15 @@
       "at": "2027-01-01T10:47:17.807Z",
       "seen": true,
       "operation": "e71bd955-e73d-4403-9753-4956f410221b"
+    },
+    "puzzle:vowels@d9e3525a7bd44dc4": {
+      "key": "puzzle:vowels",
+      "revision": "d9e3525a7bd44dc4",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:47:25.750Z",
+      "seen": true,
+      "operation": "5ed40357-ebdb-4179-b223-209afae53ec1"
     }
   },
   "history": [
