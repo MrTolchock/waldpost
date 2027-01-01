@@ -44472,6 +44472,15 @@
       "at": "2027-01-01T10:43:39.763Z",
       "seen": true,
       "operation": "04f2271b-c287-4c97-a917-99f29447d733"
+    },
+    "vowels/mehr-apfel@301a8db5b5b5f7cb": {
+      "key": "vowels/mehr-apfel",
+      "revision": "301a8db5b5b5f7cb",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:43:48.762Z",
+      "seen": true,
+      "operation": "bb08182a-5411-4d48-8e2e-cd1c1e39e1f2"
     }
   },
   "history": [
