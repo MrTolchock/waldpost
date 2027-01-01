@@ -45039,6 +45039,15 @@
       "at": "2027-01-01T12:45:16.104Z",
       "seen": true,
       "operation": "b69e45af-1519-4e51-9d80-2a23d0e1e5a3"
+    },
+    "friends-badger/leg-baelle-verteilen@d15b3be414c4d0c0": {
+      "key": "friends-badger/leg-baelle-verteilen",
+      "revision": "d15b3be414c4d0c0",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:45:26.920Z",
+      "seen": true,
+      "operation": "b07e9da8-67da-4f44-ad21-4ee091be1ec4"
     }
   },
   "history": [
