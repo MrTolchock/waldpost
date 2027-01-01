@@ -45174,6 +45174,15 @@
       "at": "2027-01-01T12:51:05.101Z",
       "seen": true,
       "operation": "d4296635-a736-46a0-b832-78f8cadc47c7"
+    },
+    "friends-badger/leg-wo-die-feder@1b88daf58a2f00db": {
+      "key": "friends-badger/leg-wo-die-feder",
+      "revision": "1b88daf58a2f00db",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:51:14.901Z",
+      "seen": true,
+      "operation": "57b98c83-b032-4662-b2bd-87392c835e3d"
     }
   },
   "history": [
