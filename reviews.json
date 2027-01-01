@@ -44742,6 +44742,15 @@
       "at": "2027-01-01T10:49:34.663Z",
       "seen": true,
       "operation": "8e4c6a79-f1cd-4495-a7e8-64ea68fb03f5"
+    },
+    "puzzle:friends-badger@0f9c3b2dc8eb368f": {
+      "key": "puzzle:friends-badger",
+      "revision": "0f9c3b2dc8eb368f",
+      "status": "improve",
+      "note": "Generell gegenstände sind sehr limitiert und leicht verwechselbar. Ich habe sicher mal gesagt das ich waldgegenstände will, aber nuss und eichel und kastanie sind sehr leicht verwechselbar. Lieber restriktion der waldgegenstände sufweichen dafür gegenstände die klar zuordnenbar sind. Eichel und nuss oder die verschiedenen beeren verwechsle sogar ich, und das ist gar nicht der punkt, diese gegenstände hier genau zu lernen. Gilt auch für shopping list rätsel,passe dieses auch an.",
+      "at": "2027-01-01T10:52:45.646Z",
+      "seen": true,
+      "operation": "bf0e2395-95b7-426b-9185-9272cdd7619e"
     }
   },
   "history": [
