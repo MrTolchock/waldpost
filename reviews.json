@@ -44544,6 +44544,15 @@
       "at": "2027-01-01T10:45:00.556Z",
       "seen": true,
       "operation": "077606fb-bec7-4c56-a61d-1145c00c5b95"
+    },
+    "vowels/laenge-nuss@78594b423c1fc0ee": {
+      "key": "vowels/laenge-nuss",
+      "revision": "78594b423c1fc0ee",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:45:29.320Z",
+      "seen": true,
+      "operation": "27902f47-36af-40c7-bcb3-10e8acc3457a"
     }
   },
   "history": [
