@@ -2,14 +2,14 @@
 window.FK.puzzleImplementation = "58dc132291d4a1570169a46f85a872ffb1e49291ef95360425b243f877c6ae50";
 window.FK.puzzleImplementations = {
   "friends-bird": "09beecb31bc241ad32b62ec7b295c4a6b64b58d7725fef7ab08e168b919d9baf",
-  "friends-badger": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+  "friends-badger": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
   "friends-ibex": "fb1004ae5b55cde5e4a2cbc8fcfbbe7ff9449f4d813438803243a451f7e0b953",
   "count": "826189248f3ef0b30e63c77c49d1bb05d09f31f7761b41a1df158b8da11747cf",
   "add": "86bf69b30de3c516e6979139376d426c3304f1ff0047042968cefd7ce28b7935",
   "picnic": "f8160058c4d3dc09702f7d11188397c6f9e4f2811f9ca173c95a272ac1565bef",
   "syllable": "110f419a5170065f2fdcd74357a8b2964d5e27afa7f67db1a7c9850311dddaec",
   "robot": "4e8595333d4f0327a9493cb49810714a18a34f1de9584861159c086584e5d5f4",
-  "treasure": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+  "treasure": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
   "neighbours": "ab004112043b30a54c81a1cd35b709f5521c948850b109b57360a9489494f619",
   "mirror": "3f1537c3a941005a925a9443d2a36bb943b893822471995004215b45d6615b36",
   "vowels": "7f40c1025ac6877681a012863abff6cb915fe4f6519211b3bef6e3a19acf2466",
@@ -45,69 +45,69 @@ window.FK.puzzleIterationImplementations = {
   "friends-bird/rhyme-22": "0460371b0c8b227606e0106f396286fc7071e8df636fc8bb38b69b9a219acfad",
   "friends-bird/rhyme-23": "ef3245208e5992903600170175d1b9ec12ed214c33fd13e37f272c72ef20f0d2",
   "friends-bird/rhyme-24": "e7c31867e46e9a2561b6135b37a83b94c755c3e7b58ab4689386799e5c77cd13",
-  "friends-badger/leg-gelb-korb": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-karotte-stumpf": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-ball-unter": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-klein-auf": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-haus-neben": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-ast-neben": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-aepfel-korb": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-blume-auf": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-feder-pilz": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-steine": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-glocke-zapfen": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-rot-braun": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-karotte-ast": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-ball-tasse": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-haus-blume": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-zwei-karotten": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-unter-glocke": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-korb-pilz": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-beide-unter": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-stein-blatt": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-ast-banane": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-blume-haus": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-grosse-steine": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-aus-dem-korb": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-alle-blaetter": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-tauschen-zapfen": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-tauschen-feder": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-muede": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-feder-vom-stumpf": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-nur-aepfel": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-drei-in-korb": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-stumpf-und-bank": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-oben-unten": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-baelle-verteilen": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-nur-die-blume": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-pilz-zapfen": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-gehoert": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-vogel": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-pilz-auf-stumpf": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-schnecke": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-fruechte": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-korb-leer": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-etwas-unter": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-mehr-aepfel": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-herbst": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-schwer": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-blume-falsch": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-blau": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-wo-die-feder": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-alles-rote": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-zur-feder": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-zu-den-anderen": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-tuer": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-etwas-rotes": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-zu-viel": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-fruechte-blaetter": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-schlafen": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-zwei-gleiche": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-blueht": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-aepfel-zaehlen": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-nur-blaetter": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-jetzt": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
-  "friends-badger/leg-leicht-schwer": "c40fb3ed42d8a8b0c41cdf7d445ee64a59656067515415d98259cf24a54bdc39",
+  "friends-badger/leg-gelb-korb": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-karotte-stumpf": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-ball-unter": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-klein-auf": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-haus-neben": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-ast-neben": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-aepfel-korb": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-blume-auf": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-feder-pilz": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-steine": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-glocke-zapfen": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-rot-braun": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-karotte-ast": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-ball-tasse": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-haus-blume": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-zwei-karotten": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-unter-glocke": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-korb-pilz": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-beide-unter": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-stein-blatt": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-ast-banane": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-blume-haus": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-grosse-steine": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-aus-dem-korb": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-alle-blaetter": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-tauschen-zapfen": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-tauschen-feder": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-muede": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-feder-vom-stumpf": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-nur-aepfel": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-drei-in-korb": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-stumpf-und-bank": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-oben-unten": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-baelle-verteilen": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-nur-die-blume": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-pilz-zapfen": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-gehoert": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-vogel": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-pilz-auf-stumpf": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-schnecke": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-fruechte": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-korb-leer": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-etwas-unter": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-mehr-aepfel": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-herbst": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-schwer": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-blume-falsch": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-blau": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-wo-die-feder": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-alles-rote": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-zur-feder": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-zu-den-anderen": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-tuer": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-etwas-rotes": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-zu-viel": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-fruechte-blaetter": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-schlafen": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-zwei-gleiche": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-blueht": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-aepfel-zaehlen": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-nur-blaetter": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-jetzt": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
+  "friends-badger/leg-leicht-schwer": "0b123f5885043bf94d7e817992cfcf7952d241f91fad7e5e4a67c91dd1dc10fd",
   "friends-beaver/matrix-0": "cd7235ac4002b59d72b898705666fd7054431a80b7a413573090b4337605345c",
   "friends-beaver/matrix-1": "cd7235ac4002b59d72b898705666fd7054431a80b7a413573090b4337605345c",
   "friends-beaver/matrix-2": "cd7235ac4002b59d72b898705666fd7054431a80b7a413573090b4337605345c",
@@ -683,38 +683,38 @@ window.FK.puzzleIterationImplementations = {
   "robot/eichel-13": "4e8595333d4f0327a9493cb49810714a18a34f1de9584861159c086584e5d5f4",
   "robot/eichel-14": "4e8595333d4f0327a9493cb49810714a18a34f1de9584861159c086584e5d5f4",
   "robot/eichel-15": "4e8595333d4f0327a9493cb49810714a18a34f1de9584861159c086584e5d5f4",
-  "treasure/0-0": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/0-1": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/0-2": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/0-3": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/1-0": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/1-1": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/1-2": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/1-3": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/2-0": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/2-1": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/2-2": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/2-3": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/3-0": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/3-1": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/3-2": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/3-3": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/4-0": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/4-1": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/4-2": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/4-3": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/5-0": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/5-1": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/5-2": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/5-3": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/6-0": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/6-1": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/6-2": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/6-3": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/7-0": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/7-1": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/7-2": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
-  "treasure/7-3": "e02c5e7df992c2ecf4688b504ad4f643f5da68265892ee05a2813fa6ecf43e86",
+  "treasure/0-0": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/0-1": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/0-2": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/0-3": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/1-0": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/1-1": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/1-2": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/1-3": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/2-0": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/2-1": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/2-2": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/2-3": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/3-0": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/3-1": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/3-2": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/3-3": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/4-0": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/4-1": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/4-2": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/4-3": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/5-0": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/5-1": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/5-2": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/5-3": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/6-0": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/6-1": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/6-2": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/6-3": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/7-0": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/7-1": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/7-2": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
+  "treasure/7-3": "2d51470c579a2c06f49c841a02db6cd72258e9817ce2a874cc0438e0ffca5ff5",
   "neighbours/23-both": "ab004112043b30a54c81a1cd35b709f5521c948850b109b57360a9489494f619",
   "neighbours/29-left": "ab004112043b30a54c81a1cd35b709f5521c948850b109b57360a9489494f619",
   "neighbours/30-both": "ab004112043b30a54c81a1cd35b709f5521c948850b109b57360a9489494f619",
@@ -1136,8 +1136,10 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "friends-badger": {
-      "current": "6f4122cdf0b79ae7",
-      "former": []
+      "current": "c9950f935d482e13",
+      "former": [
+        "6f4122cdf0b79ae7"
+      ]
     },
     "friends-ibex": {
       "current": "689091d346e0f069",
@@ -1209,8 +1211,10 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "treasure": {
-      "current": "1c1e9ab59002597f",
-      "former": []
+      "current": "b685f02c762f1486",
+      "former": [
+        "1c1e9ab59002597f"
+      ]
     },
     "neighbours": {
       "current": "32e0dc4c9a986fcc",
@@ -1647,274 +1651,391 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "friends-badger/leg-gelb-korb": {
-      "current": "2b881418da6b8204",
+      "current": "6f354e45a7c8b407",
       "former": [
-        "caa3dd1bf9332a01"
+        "caa3dd1bf9332a01",
+        "2b881418da6b8204"
       ]
     },
     "friends-badger/leg-karotte-stumpf": {
-      "current": "a58e6df8455fed96",
-      "former": []
+      "current": "20d5c663dcc234b5",
+      "former": [
+        "a58e6df8455fed96"
+      ]
     },
     "friends-badger/leg-ball-unter": {
-      "current": "9af7bb52677a6d68",
-      "former": []
+      "current": "9a04dafb86dee8eb",
+      "former": [
+        "9af7bb52677a6d68"
+      ]
     },
     "friends-badger/leg-klein-auf": {
-      "current": "a6b116148db717f4",
+      "current": "5d13753f6e856417",
       "former": [
-        "6cb85029a197cdd1"
+        "6cb85029a197cdd1",
+        "a6b116148db717f4"
       ]
     },
     "friends-badger/leg-haus-neben": {
-      "current": "71c190ebd5f2881f",
-      "former": []
+      "current": "b6bb31d4f49bf5bc",
+      "former": [
+        "71c190ebd5f2881f"
+      ]
     },
     "friends-badger/leg-ast-neben": {
-      "current": "d63145ee8cf1fea8",
-      "former": []
+      "current": "73435ec3eb21926b",
+      "former": [
+        "d63145ee8cf1fea8"
+      ]
     },
     "friends-badger/leg-aepfel-korb": {
-      "current": "0ac3924b6958b5cd",
-      "former": []
+      "current": "f7533424464316ee",
+      "former": [
+        "0ac3924b6958b5cd"
+      ]
     },
     "friends-badger/leg-blume-auf": {
-      "current": "046383873fe86727",
-      "former": []
+      "current": "ea1807529c8eeb64",
+      "former": [
+        "046383873fe86727"
+      ]
     },
     "friends-badger/leg-feder-pilz": {
-      "current": "d4bd683d622d568f",
-      "former": []
+      "current": "b4e91776ef24f3ac",
+      "former": [
+        "d4bd683d622d568f"
+      ]
     },
     "friends-badger/leg-steine": {
-      "current": "0f58a65d1a50323f",
-      "former": []
+      "current": "5d9bd9806ec691bc",
+      "former": [
+        "0f58a65d1a50323f"
+      ]
     },
     "friends-badger/leg-glocke-zapfen": {
-      "current": "390a562e0c497322",
-      "former": []
+      "current": "0c3bc88f2a1c7f61",
+      "former": [
+        "390a562e0c497322"
+      ]
     },
     "friends-badger/leg-rot-braun": {
-      "current": "535d7a079bbaec3d",
+      "current": "595d4b2a71a5ec3e",
       "former": [
-        "36167b4853a177b8"
+        "36167b4853a177b8",
+        "535d7a079bbaec3d"
       ]
     },
     "friends-badger/leg-karotte-ast": {
-      "current": "b1fad8d0b612b0ac",
-      "former": []
+      "current": "1f2cc5a5371e68af",
+      "former": [
+        "b1fad8d0b612b0ac"
+      ]
     },
     "friends-badger/leg-ball-tasse": {
-      "current": "00b53bad34c4577d",
-      "former": []
+      "current": "e0bec452cb5fcb1e",
+      "former": [
+        "00b53bad34c4577d"
+      ]
     },
     "friends-badger/leg-haus-blume": {
-      "current": "afd6a9c959f3fd8d",
+      "current": "798a7e001185924e",
       "former": [
-        "c36661f6431881c8"
+        "c36661f6431881c8",
+        "afd6a9c959f3fd8d"
       ]
     },
     "friends-badger/leg-zwei-karotten": {
-      "current": "ea32fb358ebcd767",
-      "former": []
+      "current": "0edecaf0e70d0d64",
+      "former": [
+        "ea32fb358ebcd767"
+      ]
     },
     "friends-badger/leg-unter-glocke": {
-      "current": "addf4c7d132e8ee7",
-      "former": []
+      "current": "6fad4790faf5fa64",
+      "former": [
+        "addf4c7d132e8ee7"
+      ]
     },
     "friends-badger/leg-korb-pilz": {
-      "current": "90410e6bfc324b97",
-      "former": []
+      "current": "db98583ee2c55654",
+      "former": [
+        "90410e6bfc324b97"
+      ]
     },
     "friends-badger/leg-beide-unter": {
-      "current": "393ef6c50517a355",
-      "former": []
+      "current": "7ad4854c1ea47fd6",
+      "former": [
+        "393ef6c50517a355"
+      ]
     },
     "friends-badger/leg-stein-blatt": {
-      "current": "ce59eb31d55e137f",
+      "current": "3f56d03494966cfc",
       "former": [
-        "be9c061699221a7a"
+        "be9c061699221a7a",
+        "ce59eb31d55e137f"
       ]
     },
     "friends-badger/leg-ast-banane": {
-      "current": "8900e4b787c61b95",
-      "former": []
+      "current": "b1a8a980b4e527b6",
+      "former": [
+        "8900e4b787c61b95"
+      ]
     },
     "friends-badger/leg-blume-haus": {
-      "current": "8a594f76840ba076",
-      "former": []
+      "current": "259bf8e3fee96d35",
+      "former": [
+        "8a594f76840ba076"
+      ]
     },
     "friends-badger/leg-grosse-steine": {
-      "current": "f4a7078ca1671020",
+      "current": "9ac76f7b31b13283",
       "former": [
-        "e12af8dda08a48c5"
+        "e12af8dda08a48c5",
+        "f4a7078ca1671020"
       ]
     },
     "friends-badger/leg-aus-dem-korb": {
-      "current": "380dbe6d4c0440ad",
-      "former": []
+      "current": "8f073e606b5eba6e",
+      "former": [
+        "380dbe6d4c0440ad"
+      ]
     },
     "friends-badger/leg-alle-blaetter": {
-      "current": "d86d6999d2c6f805",
+      "current": "05259dfeca789de6",
       "former": [
-        "52517cb8e6b295a0"
+        "52517cb8e6b295a0",
+        "d86d6999d2c6f805"
       ]
     },
     "friends-badger/leg-tauschen-zapfen": {
-      "current": "b92b16c343cddb59",
-      "former": []
+      "current": "a1723736062409da",
+      "former": [
+        "b92b16c343cddb59"
+      ]
     },
     "friends-badger/leg-tauschen-feder": {
-      "current": "2bf83bcb9face6ad",
-      "former": []
+      "current": "78654b704dd0080e",
+      "former": [
+        "2bf83bcb9face6ad"
+      ]
     },
     "friends-badger/leg-muede": {
-      "current": "eefd73f97c5d12b5",
-      "former": []
+      "current": "4ec3a644148c5876",
+      "former": [
+        "eefd73f97c5d12b5"
+      ]
     },
     "friends-badger/leg-feder-vom-stumpf": {
-      "current": "dffebbfa95d6d988",
-      "former": []
+      "current": "96700ca5a305316b",
+      "former": [
+        "dffebbfa95d6d988"
+      ]
     },
     "friends-badger/leg-nur-aepfel": {
-      "current": "1e6ad9d0228dbc22",
-      "former": []
+      "current": "bb07a5132ee71881",
+      "former": [
+        "1e6ad9d0228dbc22"
+      ]
     },
     "friends-badger/leg-drei-in-korb": {
-      "current": "36649e3d084521fb",
-      "former": []
+      "current": "e855ce3adcb6d658",
+      "former": [
+        "36649e3d084521fb"
+      ]
     },
     "friends-badger/leg-stumpf-und-bank": {
-      "current": "dbe0f9382680923c",
-      "former": []
+      "current": "67d4f9b13f83d57f",
+      "former": [
+        "dbe0f9382680923c"
+      ]
     },
     "friends-badger/leg-oben-unten": {
-      "current": "bdfcb666082f1ebc",
+      "current": "577d29256ab855df",
       "former": [
-        "6770f987e5c8ed99"
+        "6770f987e5c8ed99",
+        "bdfcb666082f1ebc"
       ]
     },
     "friends-badger/leg-baelle-verteilen": {
-      "current": "d15b3be414c4d0c0",
-      "former": []
+      "current": "ee93d6bb79c21a63",
+      "former": [
+        "d15b3be414c4d0c0"
+      ]
     },
     "friends-badger/leg-nur-die-blume": {
-      "current": "4111b7249293081e",
-      "former": []
+      "current": "d5df833f2f3a1dbd",
+      "former": [
+        "4111b7249293081e"
+      ]
     },
     "friends-badger/leg-pilz-zapfen": {
-      "current": "3d09350951c4d33b",
-      "former": []
+      "current": "8b9e08582d51bdb8",
+      "former": [
+        "3d09350951c4d33b"
+      ]
     },
     "friends-badger/leg-gehoert": {
-      "current": "df48259e21a7c952",
-      "former": []
+      "current": "758ed1b76edbb2d1",
+      "former": [
+        "df48259e21a7c952"
+      ]
     },
     "friends-badger/leg-vogel": {
-      "current": "9539b70cf940023a",
+      "current": "aeea180b7ced2759",
       "former": [
-        "de08c11914d0b81f"
+        "de08c11914d0b81f",
+        "9539b70cf940023a"
       ]
     },
     "friends-badger/leg-pilz-auf-stumpf": {
-      "current": "b965bc50cfd43e44",
-      "former": []
+      "current": "1349f781c4faefc7",
+      "former": [
+        "b965bc50cfd43e44"
+      ]
     },
     "friends-badger/leg-schnecke": {
-      "current": "de677fb277bd1042",
-      "former": []
+      "current": "fc76f427555ad441",
+      "former": [
+        "de677fb277bd1042"
+      ]
     },
     "friends-badger/leg-fruechte": {
-      "current": "559bb87e070ae6d0",
-      "former": []
+      "current": "e3bf78fd75d74d33",
+      "former": [
+        "559bb87e070ae6d0"
+      ]
     },
     "friends-badger/leg-korb-leer": {
-      "current": "508d12188bd4cce6",
-      "former": []
+      "current": "a080fc3bcaf7bb85",
+      "former": [
+        "508d12188bd4cce6"
+      ]
     },
     "friends-badger/leg-etwas-unter": {
-      "current": "0f5327c0786acec0",
-      "former": []
+      "current": "844fcac944b4d843",
+      "former": [
+        "0f5327c0786acec0"
+      ]
     },
     "friends-badger/leg-mehr-aepfel": {
-      "current": "77aca5a273c4da38",
-      "former": []
+      "current": "ac8ada9112b8ca5b",
+      "former": [
+        "77aca5a273c4da38"
+      ]
     },
     "friends-badger/leg-herbst": {
-      "current": "1a51d2f8a5ea38ee",
-      "former": []
+      "current": "e17b76d9fb46b7ad",
+      "former": [
+        "1a51d2f8a5ea38ee"
+      ]
     },
     "friends-badger/leg-schwer": {
-      "current": "52cf79d9ec829d2d",
-      "former": []
+      "current": "a612c0888f2060ee",
+      "former": [
+        "52cf79d9ec829d2d"
+      ]
     },
     "friends-badger/leg-blume-falsch": {
-      "current": "43c3f80b3843bbeb",
-      "former": []
+      "current": "a31af57a3a03fda8",
+      "former": [
+        "43c3f80b3843bbeb"
+      ]
     },
     "friends-badger/leg-blau": {
-      "current": "601d8550f0255f26",
-      "former": []
+      "current": "eb865ca37914aa05",
+      "former": [
+        "601d8550f0255f26"
+      ]
     },
     "friends-badger/leg-wo-die-feder": {
-      "current": "1b88daf58a2f00db",
-      "former": []
+      "current": "36d9fd2ae6e97a78",
+      "former": [
+        "1b88daf58a2f00db"
+      ]
     },
     "friends-badger/leg-alles-rote": {
-      "current": "62cf6601409f2627",
-      "former": []
+      "current": "63daecdc00ca2264",
+      "former": [
+        "62cf6601409f2627"
+      ]
     },
     "friends-badger/leg-zur-feder": {
-      "current": "dc356c02d530e482",
-      "former": []
+      "current": "d0a95eddfa832aa1",
+      "former": [
+        "dc356c02d530e482"
+      ]
     },
     "friends-badger/leg-zu-den-anderen": {
-      "current": "a9104560c46063e4",
-      "former": []
+      "current": "9ffd15c5a9ba8fe7",
+      "former": [
+        "a9104560c46063e4"
+      ]
     },
     "friends-badger/leg-tuer": {
-      "current": "8cc69c3b0e4205c1",
-      "former": []
+      "current": "9cda627abd0c89c2",
+      "former": [
+        "8cc69c3b0e4205c1"
+      ]
     },
     "friends-badger/leg-etwas-rotes": {
-      "current": "567a86e68202333a",
-      "former": []
+      "current": "95fcede9f6777999",
+      "former": [
+        "567a86e68202333a"
+      ]
     },
     "friends-badger/leg-zu-viel": {
-      "current": "a764553c38f8ab36",
-      "former": []
+      "current": "78157ac38d40df55",
+      "former": [
+        "a764553c38f8ab36"
+      ]
     },
     "friends-badger/leg-fruechte-blaetter": {
-      "current": "83636496788a6368",
-      "former": []
+      "current": "7d767a6fa9ed562b",
+      "former": [
+        "83636496788a6368"
+      ]
     },
     "friends-badger/leg-schlafen": {
-      "current": "52e4d09928374707",
-      "former": []
+      "current": "9784c8f04c2e4584",
+      "former": [
+        "52e4d09928374707"
+      ]
     },
     "friends-badger/leg-zwei-gleiche": {
-      "current": "22f80758e96b6392",
-      "former": []
+      "current": "f00902938deb7f31",
+      "former": [
+        "22f80758e96b6392"
+      ]
     },
     "friends-badger/leg-blueht": {
-      "current": "d53b0ad663f1409e",
-      "former": []
+      "current": "87204f933df5b51d",
+      "former": [
+        "d53b0ad663f1409e"
+      ]
     },
     "friends-badger/leg-aepfel-zaehlen": {
-      "current": "c6d9ce1cda7432fa",
-      "former": []
+      "current": "6d69e2050438ce79",
+      "former": [
+        "c6d9ce1cda7432fa"
+      ]
     },
     "friends-badger/leg-nur-blaetter": {
-      "current": "e0e7a7cf93f4ce49",
-      "former": []
+      "current": "cf1d41c854b3b76a",
+      "former": [
+        "e0e7a7cf93f4ce49"
+      ]
     },
     "friends-badger/leg-jetzt": {
-      "current": "22294de844005150",
-      "former": []
+      "current": "525194515cd1fc53",
+      "former": [
+        "22294de844005150"
+      ]
     },
     "friends-badger/leg-leicht-schwer": {
-      "current": "f790e55dae8bfba3",
-      "former": []
+      "current": "01857ed422b68da0",
+      "former": [
+        "f790e55dae8bfba3"
+      ]
     },
     "friends-beaver/matrix-0": {
       "current": "4c0709f3a0e38fff",
@@ -9644,132 +9765,196 @@ window.FK.puzzleReviewCompatibility = {
       ]
     },
     "treasure/0-0": {
-      "current": "46c493e23b22cc9e",
-      "former": []
+      "current": "4323b3b2a66b9460",
+      "former": [
+        "46c493e23b22cc9e"
+      ]
     },
     "treasure/0-1": {
-      "current": "8acdb1da8fa8cbf0",
-      "former": []
+      "current": "3492eaea0c5b7bce",
+      "former": [
+        "8acdb1da8fa8cbf0"
+      ]
     },
     "treasure/0-2": {
-      "current": "7da14230afa7fe24",
-      "former": []
+      "current": "2c3aa9004517469a",
+      "former": [
+        "7da14230afa7fe24"
+      ]
     },
     "treasure/0-3": {
-      "current": "55da694d51cd8c6f",
-      "former": []
+      "current": "0009825d9b1f94d1",
+      "former": [
+        "55da694d51cd8c6f"
+      ]
     },
     "treasure/1-0": {
-      "current": "90673eaa866c68e4",
-      "former": []
+      "current": "b15dcedacf1b375a",
+      "former": [
+        "90673eaa866c68e4"
+      ]
     },
     "treasure/1-1": {
-      "current": "14f248c3a10e6269",
-      "former": []
+      "current": "cf639293361ad9d7",
+      "former": [
+        "14f248c3a10e6269"
+      ]
     },
     "treasure/1-2": {
-      "current": "ecc81f6460bb532a",
-      "former": []
+      "current": "4cb77154158a3414",
+      "former": [
+        "ecc81f6460bb532a"
+      ]
     },
     "treasure/1-3": {
-      "current": "29a601b7380031f5",
-      "former": []
+      "current": "426368a7d88bf7cb",
+      "former": [
+        "29a601b7380031f5"
+      ]
     },
     "treasure/2-0": {
-      "current": "8aab3b6c25314704",
-      "former": []
+      "current": "f3529e5cbd5bbb7a",
+      "former": [
+        "8aab3b6c25314704"
+      ]
     },
     "treasure/2-1": {
-      "current": "6541cde13cc748f9",
-      "former": []
+      "current": "f8019c31bf7429c7",
+      "former": [
+        "6541cde13cc748f9"
+      ]
     },
     "treasure/2-2": {
-      "current": "994df74f89adc409",
-      "former": []
+      "current": "05072f3ff15e00f7",
+      "former": [
+        "994df74f89adc409"
+      ]
     },
     "treasure/2-3": {
-      "current": "82385a14201a2476",
-      "former": []
+      "current": "f9c92564de1bfb48",
+      "former": [
+        "82385a14201a2476"
+      ]
     },
     "treasure/3-0": {
-      "current": "deeef617e319c293",
-      "former": []
+      "current": "abaaa78710f9566d",
+      "former": [
+        "deeef617e319c293"
+      ]
     },
     "treasure/3-1": {
-      "current": "0fc46af202096faa",
-      "former": []
+      "current": "f6699742ae1ca994",
+      "former": [
+        "0fc46af202096faa"
+      ]
     },
     "treasure/3-2": {
-      "current": "c2d27ef4392324fa",
-      "former": []
+      "current": "6139fb84c787cc44",
+      "former": [
+        "c2d27ef4392324fa"
+      ]
     },
     "treasure/3-3": {
-      "current": "af9d23b625b5200a",
-      "former": []
+      "current": "f10280a69de25874",
+      "former": [
+        "af9d23b625b5200a"
+      ]
     },
     "treasure/4-0": {
-      "current": "14e363c3fad401d5",
-      "former": []
+      "current": "53c42d730564e86b",
+      "former": [
+        "14e363c3fad401d5"
+      ]
     },
     "treasure/4-1": {
-      "current": "52a544796955e351",
-      "former": []
+      "current": "51961e8924ac706f",
+      "former": [
+        "52a544796955e351"
+      ]
     },
     "treasure/4-2": {
-      "current": "041eb96e9761cd48",
-      "former": []
+      "current": "378fcc9ebe6b40f6",
+      "former": [
+        "041eb96e9761cd48"
+      ]
     },
     "treasure/4-3": {
-      "current": "30962a1e5f70898a",
-      "former": []
+      "current": "995ae86e8c6dcd34",
+      "former": [
+        "30962a1e5f70898a"
+      ]
     },
     "treasure/5-0": {
-      "current": "a1433d27693cad89",
-      "former": []
+      "current": "720495579d2a04f7",
+      "former": [
+        "a1433d27693cad89"
+      ]
     },
     "treasure/5-1": {
-      "current": "a0097c26fff0acde",
-      "former": []
+      "current": "b5826fb6d73b5c20",
+      "former": [
+        "a0097c26fff0acde"
+      ]
     },
     "treasure/5-2": {
-      "current": "927cb07d5236a46f",
-      "former": []
+      "current": "a31b7f0d560671d1",
+      "former": [
+        "927cb07d5236a46f"
+      ]
     },
     "treasure/5-3": {
-      "current": "ba0d243fa2dcde6d",
-      "former": []
+      "current": "555f358fcb08dfd3",
+      "former": [
+        "ba0d243fa2dcde6d"
+      ]
     },
     "treasure/6-0": {
-      "current": "e9bf917c9738ffba",
-      "former": []
+      "current": "995093ac187a4d44",
+      "former": [
+        "e9bf917c9738ffba"
+      ]
     },
     "treasure/6-1": {
-      "current": "983635eaf79789ee",
-      "former": []
+      "current": "4867b8dacf7c9510",
+      "former": [
+        "983635eaf79789ee"
+      ]
     },
     "treasure/6-2": {
-      "current": "76fa740d12f354b1",
-      "former": []
+      "current": "7b4db2bdfa2ab4cf",
+      "former": [
+        "76fa740d12f354b1"
+      ]
     },
     "treasure/6-3": {
-      "current": "1435452d96d69799",
-      "former": []
+      "current": "6b8ba67d0df18a27",
+      "former": [
+        "1435452d96d69799"
+      ]
     },
     "treasure/7-0": {
-      "current": "b1c9b5c7b91d412b",
-      "former": []
+      "current": "e6fcf8375ecb0815",
+      "former": [
+        "b1c9b5c7b91d412b"
+      ]
     },
     "treasure/7-1": {
-      "current": "9cd583c6181c06bc",
-      "former": []
+      "current": "053c4796a3705b82",
+      "former": [
+        "9cd583c6181c06bc"
+      ]
     },
     "treasure/7-2": {
-      "current": "1385d81cd6fa0402",
-      "former": []
+      "current": "25c30b0c450b5ebc",
+      "former": [
+        "1385d81cd6fa0402"
+      ]
     },
     "treasure/7-3": {
-      "current": "4f3b7e41f9b1147f",
-      "former": []
+      "current": "abf395d174a03581",
+      "former": [
+        "4f3b7e41f9b1147f"
+      ]
     },
     "neighbours/23-both": {
       "current": "be6bf41024e671cc",
