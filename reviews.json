@@ -45093,6 +45093,15 @@
       "at": "2027-01-01T12:46:33.047Z",
       "seen": true,
       "operation": "98aea81a-d1bf-46dd-9ccc-e76404f6e224"
+    },
+    "friends-badger/leg-schnecke@de677fb277bd1042": {
+      "key": "friends-badger/leg-schnecke",
+      "revision": "de677fb277bd1042",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:46:42.547Z",
+      "seen": true,
+      "operation": "ef9994c0-3933-4405-93f4-76d8aabe78b5"
     }
   },
   "history": [
