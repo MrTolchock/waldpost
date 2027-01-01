@@ -2,7 +2,7 @@
    SHOTS=<folder> also saves the screens. */
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'/opt/codex/cua_node/lib/node_modules/playwright');
 const assert=require('node:assert/strict');
-const {releaseAll}=require('./parents-support.cjs');
+const {releaseAll,gate:passGate}=require('./parents-support.cjs');
 const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.env.SHOTS;
 (async()=>{const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});try{
  const context=await browser.newContext({viewport:{width:1080,height:810},deviceScaleFactor:shots?2:1,hasTouch:true,reducedMotion:'reduce',serviceWorkers:'block'}),page=await context.newPage(),errors=[];page.setDefaultTimeout(60000);
@@ -45,7 +45,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
  await page.goto(url);await ready();assert.ok(await page.evaluate(()=>FK.friendsLibrary.forPlayer().some(g=>g.id==='friends-bird')&&!!FK.friendsLibrary.pick(FK.friends.mail().host)),'the choice and the letter survive a reload');
  assert.ok(await page.evaluate(()=>{const F=FK.friends,seen=new Set();for(let r=0;r<5;r++){F.startLetterSession(8);for(let i=0;i<8;i++){F.openLetter();seen.add(F.mail().host);if(!FK.friendsLibrary.pick(F.mail().host))return false;F.completeMail(F.mail().host);}}return seen.has('bird');}),'Blaumeise gets letters after Reime erkennen is switched on');
  // A guest's Rätsel stay out of both children's memory too.
- await page.evaluate(()=>FK.player.change());await page.waitForFunction(()=>window.FK?.current?.()==='players');await page.locator('[data-player=guest]').click();await ready();
+ await page.evaluate(()=>FK.player.change());await page.waitForFunction(()=>window.FK?.current?.()==='players');await page.locator('[data-player=guest]').click();await passGate(page);await ready();
  assert.deepEqual(await page.evaluate(()=>{const old=localStorage.getItem('farbtupf.puzzles.child2.v1');FK.puzzleRounds.start('count');return [!!localStorage.getItem('farbtupf.puzzles.guest.v1'),localStorage.getItem('farbtupf.puzzles.v1'),localStorage.getItem('farbtupf.puzzles.child2.v1')===old];}),[true,null,true]);
  assert.deepEqual(errors,[]);console.log('PASS kindergarten player: name, own save and log, six letters with her Rätsel only ('+letters.map(l=>l[1]).join(', ')+').');
 }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

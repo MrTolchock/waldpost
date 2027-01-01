@@ -1,5 +1,6 @@
 /* The lock between the children's game and everything for adults: a small calculation, and how long one correct answer
    counts (owner, 24 Dec 2026: "simple calc as before, but not all the time"). The keypad is js/ui/parent-gate.js.
+   The Gast on «Wer spielt?» asks it every time (js/friends/players.js).
 
    Kept in localStorage, so the children's version and the development copy share it (same web address) and it
    survives a reload:

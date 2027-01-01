@@ -57,7 +57,10 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
  await page.locator('.pl-lock').click();await gate();await page.waitForFunction(()=>FK.current()==='settings');await page.locator('[data-tab=app]').click();await page.getByRole('button',{name:'Entwicklung öffnen',exact:true}).click();await page.waitForFunction(()=>[...document.querySelectorAll('.pa-status')].some(n=>/noch nicht veröffentlicht/.test(n.textContent)));assert.equal(await page.evaluate(()=>FK.current()),'settings','without a published development copy the parents\' area stays');
  await page.getByRole('button',{name:'Fertig',exact:true}).click();await page.waitForFunction(()=>FK.current()==='players');
  // A guest: own save, no play log, the child's journey and log untouched.
- await page.locator('[data-player=guest]').click();await ready();
+ // Gast asks the parents' calculation every time, also within the minute after an adult menu, and locks behind itself.
+ await page.evaluate(()=>FK.adult.unlock());await page.locator('[data-player=guest]').click();await page.locator('.gate-task').waitFor();
+ assert.equal(await page.evaluate(()=>FK.current()),'players','no guest game without the calculation');
+ await passGate(page);await ready();assert.equal(await page.evaluate(()=>FK.adult.unlocked()),false);
  assert.deepEqual(await page.evaluate(()=>({player:FK.player.id(),key:FK.friends.key,recording:FK.friends.exportLog().recording.enabled,marker:document.querySelector('.ff-guest')?.textContent})),{player:'guest',key:'farbtupf.friends.guest.v1',recording:false,marker:'GAST'});
  assert.deepEqual(await page.evaluate(()=>({area:FK.friendsView().area,map:[...document.querySelectorAll('.screen:not([hidden]) .ff-nav button')].some(b=>b.getAttribute('aria-label')==='Bildkarte')})),{area:'den',map:false},'the den has no map, for every player');
  await page.evaluate(()=>{FK.friends.openLetter();FK.friends.start(FK.friends.mail().host);});
@@ -90,7 +93,7 @@ const base=process.env.FARBTUPF_BASE_URL||'http://127.0.0.1:8000',shots=process.
  data=await log();assert.equal(data.recording.enabled,true);assert.deepEqual(data.events.filter(e=>e.event==='puzzle_attempt'),history.events.filter(e=>e.event==='puzzle_attempt'),'no development answers in the children\'s log');assert.deepEqual(await page.evaluate(()=>FK.friends.get().mail),journey.mail,'the children\'s journey is untouched');
  // An adult tries the kindergarten child's game in the development copy, from its Settings, with its own save.
  const kids=await page.evaluate(()=>localStorage.getItem('farbtupf.friends.v1.log'));
- await page.evaluate(()=>sessionStorage.removeItem('waldpost.player'));await page.goto(base+'/?software=1&players=1&channel=main');await page.waitForFunction(()=>window.FK?.current?.()==='players');await page.locator('[data-player=guest]').click();await ready();
+ await page.evaluate(()=>sessionStorage.removeItem('waldpost.player'));await page.goto(base+'/?software=1&players=1&channel=main');await page.waitForFunction(()=>window.FK?.current?.()==='players');await page.locator('[data-player=guest]').click();await passGate(page);await ready();
  await page.evaluate(()=>FK.go('settings',{tab:'app'}));assert.equal(await page.locator('[data-player-name=child2]').count(),1);assert.equal(await page.locator('[data-child=guest]').getAttribute('aria-pressed'),'true','the area opens for whoever plays');
  // Leaving the parents' area starts the minute again.
  await page.evaluate(()=>{FK.adult.lock();FK.player.change();});await page.waitForFunction(()=>window.FK?.current?.()==='players');await develop();await page.waitForURL(/\/dev\//);await page.waitForFunction(()=>window.FK?.friends&&FK.current()==='friends');

@@ -18,11 +18,11 @@ Since **10.0.0** Waldpost exists twice on the same site:
 
 ## «Wer spielt?»
 
-Every fresh app start shows **«Wer spielt?»** (`js/friends/players.js`, `js/core/player.js`): a large card per child with picture, name and whether a letter waits, a small one for a guest, and a lock for the parents. A child can only choose who plays; the leaf with the name in the forest leads back here, and the same player goes straight on. Everything else is behind a small calculation, in the [parents' area](#the-parents-area).
+Every fresh app start shows **«Wer spielt?»** (`js/friends/players.js`, `js/core/player.js`): a large card per child with picture, name and whether a letter waits, a small one for a guest, and a lock for the parents. A child can only choose who plays (the guest needs an adult); the leaf with the name in the forest leads back here, and the same player goes straight on. Everything else is behind a small calculation, in the [parents' area](#the-parents-area).
 
 - **The child** (Ahornblatt; the pictures are one set of painted forest finds, never an animal, because the fox is the game's own character; «Kind 1» until a name is typed): the children's version with the existing save and play log.
 - **The kindergarten child** (from version 12, see [below](#the-kindergarten-child-comes-with-version-12); Birkenblatt; «Kind 2» until a name is typed): the children's version with the [kindergarten Rätsel](../design/LEVELS.md), her own save (`farbtupf.friends.child2.v1`, `farbtupf.puzzles.child2.v1`, `farbtupf.ratings.child2.v1`, `farbtupf.kindergarten.child2.v1` for the Rätsel switched on or off) and her own play log.
-- **Gast** (Tannenzapfen): the children's version with its own save (`farbtupf.friends.guest.v1`, `farbtupf.puzzles.guest.v1`, `farbtupf.ratings.guest.v1`) and no play log.
+- **Gast** (Tannenzapfen): the children's version with its own save (`farbtupf.friends.guest.v1`, `farbtupf.puzzles.guest.v1`, `farbtupf.ratings.guest.v1`) and no play log. A guest's game is a game beside the children's rounds, so the calculation for parents is asked every time, also within the minute in which it is otherwise not asked again.
 
 The choice lasts one app session and is never remembered. A local test server shows the screen only with `?players=1`.
 
