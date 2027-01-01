@@ -44193,6 +44193,15 @@
       "at": "2027-01-01T10:39:06.708Z",
       "seen": true,
       "operation": "c42e515b-7e94-4afe-80a8-9d59d92cd58a"
+    },
+    "vowels/luecken-raupe@edf6cf4428a9e6c4": {
+      "key": "vowels/luecken-raupe",
+      "revision": "edf6cf4428a9e6c4",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:39:13.824Z",
+      "seen": true,
+      "operation": "bf90510d-f27b-4615-bb51-b0ace162062d"
     }
   },
   "history": [
