@@ -44499,6 +44499,15 @@
       "at": "2027-01-01T10:44:11.177Z",
       "seen": true,
       "operation": "7072f4db-2597-4820-a754-6d45a0d17a39"
+    },
+    "vowels/mehr-ameise@ee402b22c7470fce": {
+      "key": "vowels/mehr-ameise",
+      "revision": "ee402b22c7470fce",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:44:21.709Z",
+      "seen": true,
+      "operation": "cc8edd71-37e5-4eec-a0d2-4864aa64aff7"
     }
   },
   "history": [
