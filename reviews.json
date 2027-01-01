@@ -44391,6 +44391,24 @@
       "at": "2027-01-01T10:42:19.553Z",
       "seen": true,
       "operation": "1f27ace8-456a-4b51-b3f9-1f9fded1423e"
+    },
+    "vowels/ganz-kuchen@37a076b795d5627f": {
+      "key": "vowels/ganz-kuchen",
+      "revision": "37a076b795d5627f",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:42:29.322Z",
+      "seen": true,
+      "operation": "79365700-ce99-4240-b419-0be5831d9002"
+    },
+    "vowels/ganz-kamera@f30755fca80976f6": {
+      "key": "vowels/ganz-kamera",
+      "revision": "f30755fca80976f6",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:42:37.636Z",
+      "seen": true,
+      "operation": "3bcb88c7-8d8a-4559-86c9-187b94390199"
     }
   },
   "history": [
