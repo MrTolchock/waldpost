@@ -44949,6 +44949,15 @@
       "at": "2027-01-01T12:41:15.768Z",
       "seen": true,
       "operation": "386e81a1-b254-4c77-89c6-e30d89c5961f"
+    },
+    "friends-badger/leg-aus-dem-korb@380dbe6d4c0440ad": {
+      "key": "friends-badger/leg-aus-dem-korb",
+      "revision": "380dbe6d4c0440ad",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T12:43:16.617Z",
+      "seen": true,
+      "operation": "abf9b1c6-3173-40da-b725-9c6b586bca4d"
     }
   },
   "history": [
