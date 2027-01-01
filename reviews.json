@@ -44481,6 +44481,15 @@
       "at": "2027-01-01T10:43:48.762Z",
       "seen": true,
       "operation": "bb08182a-5411-4d48-8e2e-cd1c1e39e1f2"
+    },
+    "vowels/mehr-banane@c013c6fbed0ad74b": {
+      "key": "vowels/mehr-banane",
+      "revision": "c013c6fbed0ad74b",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T10:44:00.512Z",
+      "seen": true,
+      "operation": "1ca9d4ce-6328-4ebd-89b2-f7f7a149fece"
     }
   },
   "history": [
