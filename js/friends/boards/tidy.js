@@ -59,7 +59,8 @@ export function createTidy({forest, renderer, free, heard = () => {}}) {
     const time = (a, b) => dropped ? a.y - b.y > .08 ? Math.max(.20, Math.sqrt(2 * (a.y - b.y) / G)) : .38 : T_HOP;
     const from = it.p.clone(), a = it.slot, end = rest(to), way = []; let p = from;
     if (a?.front && !it.free) { const f = V(from.x, floor(from.x, a.front), a.front); way.push({a: p, b: f, t: T_SLIDE, flat: true}); p = f; }
-    if (to.front) { const f = V(end.x, floor(end.x, to.front), to.front); way.push({a: p, b: f, t: time(p, f)}, {a: f, b: end, t: T_SLIDE, flat: true}); } else way.push({a: p, b: end, t: time(p, end)});
+    // under the bench: let go there, or coming from low down, it goes there in one motion; only from higher up it lands in front and slides in, past the seat
+    if (to.front && !dropped && from.y - end.y > .2) { const f = V(end.x, floor(end.x, to.front), to.front); way.push({a: p, b: f, t: time(p, f)}, {a: f, b: end, t: T_SLIDE, flat: true}); } else way.push({a: p, b: end, t: dropped && to.front && from.y - end.y <= .08 ? .18 : time(p, end)});
     it.slot = to; it.free = false; it.trip = {way, k: 0, t: -wait, to, long: way.reduce((s, w) => s + w.t, 0)}; it.h = it.v = 0;
   }
   function start(task, now) {
