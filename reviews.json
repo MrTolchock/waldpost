@@ -45408,6 +45408,15 @@
       "at": "2027-01-01T13:40:43.922Z",
       "seen": true,
       "operation": "6eb57160-9c43-49ac-a850-8441dcb7d122"
+    },
+    "treasure/3-0@deeef617e319c293": {
+      "key": "treasure/3-0",
+      "revision": "deeef617e319c293",
+      "status": "approved",
+      "note": "",
+      "at": "2027-01-01T13:41:11.883Z",
+      "seen": true,
+      "operation": "a42322d0-8bbe-4a84-a814-427ea0a34ec6"
     }
   },
   "history": [
