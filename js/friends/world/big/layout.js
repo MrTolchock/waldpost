@@ -234,6 +234,11 @@ SOLIDS.push([-86.6, -79.3, 1.8], [-85.3, -79.2, 1.6], [-84.9, -78.5, 1.1], [-87.
 SOLIDS.push([-101, -51.2, .32], [-102.62, -51.1, .24], [-99.26, -51.1, .24], [-101.75, -52.65, .24], [-102.95, -53.05, .3], [-99.65, -52.9, .26], [-103.35, -52.25, .2], [-98.7, -52.3, .6]);   // the stone towers and the heap between them (secrets/towers.js)
 SOLIDS.push([-103.7, -10.8, .66], [-86.6, 30.2, .42]);   // the letter tree, the hole of the field cricket
 SOLIDS.push([-79.5, 56.5, .42]);   // the old birch (secrets/birch.js)
+/* The springing plank at the top of the waterfall and the boulder on its end (secrets/springboard.js). */
+export const PLANK = [[67.76, -55.73, 0.62], [67.31, -55.13, 0.3], [66.98, -54.69, 0.3], [66.65, -54.25, 0.3], [66.31, -53.82, 0.34]];
+SOLIDS.push(...PLANK);
+/* Where Fuchs comes down in the pool [x, z, radius without lily pads]: clear of the falling water and of the Fisch's round. */
+export const SPLASH = [60.87, -47.47, .95];
 SOLIDS.push(...Array.from({length: 13}, (_, i) => { const a = .2 + .92 + i / 12 * (Math.PI * 2 - 1.84); return [-99.6 + Math.sin(a) * 1.65, 70.4 + Math.cos(a) * 1.65, .42]; }));   // round the hut of branches, open to the south (secrets/hut.js)
 /* What Biber felled for his dam: gnawed stumps [x, z, radius] and trunks lying beside some of them
    [x, z, radius, yaw, length] (colliders; built with the pond site). Each trunk lies against its own stump and
