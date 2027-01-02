@@ -38,8 +38,8 @@ export function createSwim({world, spray, cue = () => {}, drop = () => {}}) {
     under(ray) { for (const {p} of pools) { const k = (p.level - ray.origin.y) / ray.direction.y; if (k > 0) { const x = ray.origin.x + ray.direction.x * k, z = ray.origin.z + ray.direction.z * k; if (poolAt(x, z)?.p === p) return {x, z}; } } return null; },
     /** Where on the bank he goes in, coming from (x, z), to swim to `to`. */
     entry(x, z, to) { const q = survey(poolAt(to.x, to.z)); return shore(q, spread(q, q.cell(to.x, to.z)), x, z); },
-    /** Into the water at (x, z): to swim to `to`, or as the stick pushes him (`push`, m/s). */
-    start(x, z, yaw, to = null, push = null) { const q = to ? poolAt(to.x, to.z) : poolAt(x + push.x * .2, z + push.y * .2); if (!q) return; pool = survey(q); Object.assign(at, {x, z, yaw}); t = flat = vx = vz = 0; wet = false; route = []; after = null; if (to) api.to(to.x, to.z); },
+    /** Into the water at (x, z): to swim to `to`, or as the stick pushes him (`push`, m/s); `inside`: he is in it already, without a splash. */
+    start(x, z, yaw, to = null, push = null, inside = false) { const q = to ? poolAt(to.x, to.z) : poolAt(x + push.x * .2, z + push.y * .2); if (!q) return; pool = survey(q); Object.assign(at, {x, z, yaw}); t = flat = vx = vz = 0; wet = inside; route = []; after = null; if (to) api.to(to.x, to.z); },
     /** Swim to (x, z); `then` is called when he is there. */
     to(x, z, then = null) { const field = spread(pool, pool.cell(x, z)), here = pool.cell(at.x, at.z); if (field.far[here] === Infinity) return; route = way(pool, field, here, [at.x, at.z], free(pool.p, x, z) ? [x, z] : null); after = then; },
     /** Out of the water where it is best for going on to (x, z) on land. */

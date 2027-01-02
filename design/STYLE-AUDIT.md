@@ -615,3 +615,7 @@ The owner's note from the Rätsel-Prüfung: nut, acorn and chestnut, and the kin
 ## 1 January 2027: Zahlen zerlegen shows how many logs
 
 The text named the number of logs, and reading it was a hurdle in a Rätsel that is not about reading. It now only says «Baue die Brücke.» Over the gap the measure became a sum with one dashed, log-shaped place for each log and the whole number. A laid log fills a place in the colour of the logs. When all places are full, another log is refused and the sum gets the usual dashed ring; the same ring shows when the gap is closed with a place still empty. Compared as Heute/Vorschlag and signed off by the owner. Not checked: the real iPad A16 and iPhone 13.
+
+## 2 January 2027: Fuchs jumps from the waterfall
+
+At the top of the waterfall lies a springing plank, half a hewn larch trunk held down by a mossy boulder, in the colours of the fitness trail and the rock. Fuchs runs to its tip, looks down, is thrown up once and jumps about ten metres into the pool, in turn with a somersault and head first. The splash (a crown of water, drops on thrown paths, foam) is drawn in the whites and greens of the waterfall. No lily pads grow where he lands. Filmed and measured with the scene tools, looked at on 1180×820 and 390×844; the before and after pictures differ only round the plank and at that spot in the pool. Not checked: the real iPad A16 and iPhone 13.
